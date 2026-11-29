@@ -1,0 +1,59 @@
+.rotacion-mapas {
+  margin-top: 0.5rem;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--mc4-ambar-claro);
+}
+
+.image-grid {
+  display: grid;
+  margin: 10px 0 20px 0;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.image-card {
+  position: relative;
+  width: 300px;
+  max-width: 100%;
+  height: 100px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 163, 61, 0.18);
+}
+
+/* Fondos alternos en tonos militar (sustituyen a las capturas de BF4) */
+.image-card:nth-child(4n + 1) .mapa-fondo { background: linear-gradient(135deg, #2e3b26 0%, #141a10 100%); }
+.image-card:nth-child(4n + 2) .mapa-fondo { background: linear-gradient(135deg, #3a3423 0%, #171408 100%); }
+.image-card:nth-child(4n + 3) .mapa-fondo { background: linear-gradient(135deg, #26302e 0%, #0e1413 100%); }
+.image-card:nth-child(4n + 4) .mapa-fondo { background: linear-gradient(135deg, #33302b 0%, #161310 100%); }
+
+.mapa-fondo {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.2s ease-in-out;
+}
+
+.image-card:hover .mapa-fondo {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.image-text {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 4px 8px;
+  text-align: left;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  background-color: rgba(5, 8, 4, 0.72);
+}
+
+.image-text .modo {
+  color: #9aa08d;
+  font-size: 0.72rem;
+}
+
+.image-text .nombre {
+  color: var(--mc4-ambar-claro);
+  font-weight: 700;
+}

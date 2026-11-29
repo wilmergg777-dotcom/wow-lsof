@@ -1,0 +1,90 @@
+/* Tema MC4: carbón oscuro, verde oliva y ámbar (adaptación de la plantilla BF4) */
+
+:root {
+  --mc4-fondo: #0a0d08;
+  --mc4-panel: rgba(14, 19, 10, 0.92);
+  --mc4-linea: rgba(232, 163, 61, 0.35);
+  --mc4-ambar: #e8a33d;
+  --mc4-ambar-claro: #ffc46b;
+  --mc4-oliva: #4a5d3a;
+  --mc4-texto: #e8e6df;
+  --mc4-texto-suave: #9aa08d;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 72% -8%, rgba(232, 163, 61, 0.10), transparent 60%),
+    radial-gradient(900px 700px at -10% 110%, rgba(74, 93, 58, 0.18), transparent 55%),
+    linear-gradient(160deg, #0e130a 0%, #0a0d08 45%, #05070a 100%);
+  font-family: "Rajdhani", sans-serif;
+  color: var(--mc4-texto);
+}
+
+/* ---------- Barra lateral izquierda: rangos MC4 ---------- */
+
+.left-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  margin-top: 8rem;
+  gap: 0.5rem;
+}
+
+.rank-chip {
+  margin-left: 1rem;
+  margin-bottom: 0.25rem;
+  padding: 0.45rem 0.9rem;
+  min-width: 110px;
+  text-align: left;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--mc4-texto-suave);
+  background: var(--mc4-panel);
+  border-left: 3px solid var(--mc4-oliva);
+  transition: color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.rank-chip:hover {
+  color: var(--mc4-ambar-claro);
+  border-left-color: var(--mc4-ambar);
+}
+
+.rank-chip.carrera {
+  margin-top: 1.2rem;
+  border-left-color: var(--mc4-ambar);
+  color: var(--mc4-ambar-claro);
+}
+
+/* ---------- Botones comunes ---------- */
+
+.mc4-btn {
+  background: transparent;
+  border: 1px solid var(--mc4-linea);
+  padding: 0.55rem 1.4rem;
+  cursor: pointer;
+  color: var(--mc4-texto);
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin: 0.15rem;
+  transition: background 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.mc4-btn:hover {
+  background: var(--mc4-ambar);
+  color: #14120b;
+  border-color: var(--mc4-ambar);
+}
+
+.mc4-btn.principal {
+  border-color: var(--mc4-ambar);
+  color: var(--mc4-ambar-claro);
+}
+
+.mc4-btn.principal:hover {
+  background: var(--mc4-ambar);
+  color: #14120b;
+}
