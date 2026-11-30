@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="com_facebook_dialogloginactivity_ok_button">Aceptar</string>
+    <string name="com_facebook_loginview_log_out_button">Cerrar Sesión</string>
+    <string name="com_facebook_loginview_log_in_button">Iniciar Sesión</string>
+    <string name="com_facebook_loginview_logged_in_as">Sesión iniciada como: %1$s</string>
+    <string name="com_facebook_loginview_logged_in_using_facebook">Sesión iniciada con Facebook</string>
+    <string name="com_facebook_loginview_log_out_action">Cerrar sesión</string>
+    <string name="com_facebook_loginview_cancel_action">Cancelar</string>
+    <string name="com_facebook_logo_content_description">Logo de Facebook</string>
+    <string name="com_facebook_usersettingsfragment_log_in_button">Iniciar Sesión…</string>
+    <string name="com_facebook_usersettingsfragment_logged_in">Sesión iniciada</string>
+    <string name="com_facebook_usersettingsfragment_not_logged_in">No has iniciado sesión</string>
+    <string name="com_facebook_placepicker_subtitle_format">%1$s • %2$,d estuvieron aquí</string>
+    <string name="com_facebook_placepicker_subtitle_catetory_only_format">%1$s</string>
+    <string name="com_facebook_placepicker_subtitle_were_here_only_format">es:%1$,d estuvieron aquí</string>
+    <string name="com_facebook_picker_done_button_text">Aceptar</string>
+    <string name="com_facebook_choose_friends">Elige Amigos</string>
+    <string name="com_facebook_nearby">Cercano</string>
+    <string name="com_facebook_loading">Cargando</string>
+    <string name="com_facebook_internet_permission_error_title">Error de AndroidManifest</string>
+    <string name="com_facebook_internet_permission_error_message">WebView inicio de sesión requiere permiso INTERNET</string>
+    <string name="com_facebook_requesterror_web_login">Por favor, iniciar sesión a través https://www.facebook.com o https://m.facebook.com para volver a activar la aplicación para conectar con Facebook.</string>
+    <string name="com_facebook_requesterror_relogin">La aplicación no se conecta con Facebook, inicie sesión y volver a conectar esta aplicación.</string>
+    <string name="com_facebook_requesterror_password_changed">Su contraseña de Facebook ha cambiado, por favor vuelva a conectar la aplicación con Facebook.</string>
+    <string name="com_facebook_requesterror_reconnect">Se produjo un error al conectar con Facebook, por favor vuelva a conectar la aplicación con Facebook.</string>
+    <string name="com_facebook_requesterror_permissions">Una conexión de aplicación con Facebook falló debido a permisos insuficientes, por favor, conceda los permisos de aplicaciones para realizar la operación.</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TITLE">Permiso necesario</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TEXT">Para poder jugar, tienes que autorizar el acceso al almacenamiento. Si no autorizas el acceso al almacenamiento del dispositivo, no podrás jugar.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_TITLE">Error de permisos</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE">Tienes que permitir el acceso a Contactos para disfrutar del juego al máximo con los servicios de Google Play Juegos.</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE_DENY_ALL">Has rechazado el acceso a Contactos, por lo que la aplicación no puede iniciar sesión en los servicios de Google Play Juegos. Ve a los ajustes del dispositivo para permitir el acceso.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE">Tienes que permitir el acceso al almacenamiento para jugar.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE_DENY_ALL">Tienes que permitir el acceso al almacenamiento en los ajustes de la aplicación para poder jugar a este juego.</string>
+    <string name="NOTIFY_MESSAGE_OK">Descarga del juego completada</string>
+    <string name="NOTIFY_MESSAGE_FAIL">No se ha podido completar la descarga</string>
+    <string name="YES">Sí</string>
+    <string name="NO">No</string>
+    <string name="OK">OK</string>
+    <string name="RETRY_WIFI">"Volver a
+intentar Wi-Fi"</string>
+    <string name="CARRIER">Operadora</string>
+    <string name="CANCEL">Cancelar</string>
+    <string name="EXIT">Salir</string>
+    <string name="DOWNLOADING">Descargando {SIZE} MB / {TOTAL_SIZE} MB...</string>
+    <string name="EXTRACTING">Instalación en progreso</string>
+    <string name="VERIFYING">Verificando archivos...</string>
+    <string name="NO_ENOUGH_SPACE_AVAILABLE">No hay espacio suficiente para instalar el juego en la tarjeta de memoria. Es necesario borrar {SIZE} MB de tus aplicaciones (vídeo, imágenes).</string>
+    <string name="NO_EXTERNAL_STORAGE_FOUND">Se necesita una tarjeta SD con al menos {SIZE} MB de espacio libres para descargar los datos adicionales.</string>
+    <string name="MEEP_NO_SD">Se necesita una tarjeta SD con al menos {SIZE} MB de espacio libre para jugar al juego.</string>
+    <string name="DOWNLOAD_FILES_QUESTION">Este juego requiere datos adicionales ({SIZE} MB) para poder funcionar en tu dispositivo. ¿Quieres iniciar la descarga ahora?</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION">Te recomendamos que cambies a una conexión Wi-Fi, para evitar potenciales cargos adicionales durante la descarga, en función de tu tarifa o tu plan de tráfico de datos.</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION_3G_ORANGE_IL">Por favor, elige una red para comenzar la descarga del juego. Te recomendamos que uses la red 3G.</string>
+    <string name="WAIT_WHILE_ACTIVATING_WIFI">Por favor, espera a que la conexión Wi-Fi esté activada.</string>
+    <string name="ERROR_NO_WIFI_DETECTED">"No se ha detectado ninguna conexión Wi-Fi.
+¿Quieres volver a intentar establecer una conexión Wi-Fi o prefieres usar la red de la operadora móvil?"</string>
+    <string name="ERROR_NO_WIFI_DETECTED_2">No se ha detectado ninguna conexión Wi-Fi. La descarga comenzará cuando se establezca una conexión Wi-Fi. Puedes comenzar el proceso de descarga en cualquier momento haciendo clic en el icono del juego en tus aplicaciones.</string>
+    <string name="ERROR_NO_WIFI_DETECTED_3G_ORANGE_IL">"No se ha detectado ninguna conexión Wi-Fi.
+¿Quieres volver a intentar establecer una conexión Wi-Fi o prefieres usar la red 3G?"</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION">¿Quieres descargar los datos restantes a través de la red de tu operadora?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION_3G_ORANGE_IL">¿Quieres descargar los datos restantes a través de la red 3G?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_EXTRA">Dependiendo del plan que tengas contratado, se podrán aplicar las tarifas estándar derivadas del tráfico de datos.</string>
+    <string name="ERROR_NO_CARRIER_DATA_DETECTED">"No se ha detectado ninguna conexión móvil.
+¿Quieres activar la conexión Wi-Fi?"</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE">Puedes comenzar la descarga en cualquier momento a través de Wi-Fi o de la red móvil haciendo clic en el icono del juego en tus aplicaciones.</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_3G_ORANGE_IL">Puedes comenzar la descarga en cualquier momento a través de Wi-Fi o de la red 3G haciendo clic en el icono del juego en tus aplicaciones.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE">Por favor, no apagues el dispositivo mientras se realiza la descarga.</string>
+    <string name="DOWNLOADING_SIMPLE">Descargando...</string>
+    <string name="NO_INTERNET_CONNECTION_FOUND">Activa tu conexión a internet para continuar.</string>
+    <string name="RETRY_CONNECTION">Reintentar</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_CARRIER_NETWORK">Estás descargando a través dela red de una operadora.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI2">Estás descargando a través de una conexión Wi-Fi.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI">Estás descargando a través de una conexión Wi-Fi.</string>
+    <string name="DOWNLOAD_SUCCESSFULLY">"El juego se ha descargado con éxito.
+¡Toca OK para empezar a jugar!"</string>
+    <string name="DOWNLOAD_SUCCESSFULLY_NO_TOUCH">"El juego se ha descargado.
+¡Selecciona OK y empieza a jugar!"</string>
+    <string name="DOWNLOAD_FAIL">"Ha ocurrido un problema y no se ha podido completar la descarga. ¿Quieres volver a iniciarla?
+El uso de una red poco estable puede causar problemas durante la descarga."</string>
+    <string name="DOWNLOAD_FILE_CANCEL_QUESTION">¿Seguro que quieres cancelar la descarga y salir del juego?</string>
+    <string name="STATE_SEND_REQUEST">Comprobando si hay una nueva versión...</string>
+    <string name="STATE_NO_NEW_VERSION">Ya estás utilizando la última versión.</string>
+    <string name="STATE_CONFIRM_UPDATE">¿Quieres actualizar a la nueva versión?</string>
+    <string name="STATE_MANDATORY_UPDATE">"Se necesita una actualización para continuar. Elige OK para actualizar el juego.
+Si seleccionas NO, el juego se cerrará hasta que lo actualices."</string>
+    <string name="STATE_CONNECT_FAIL">Fallo en la conexión. ¿Quieres volver a intentarlo?</string>
+    <string name="INSTALLING">Instalando...</string>
+    <string name="LATER">Más tarde</string>
+    <string name="ERROR_NO_WIFI_DETECTED_MINIMAL">Tienes que realizar la descarga a través de una conexión Wi-Fi y no hemos podido detectar ninguna conexión activada. ¿Quieres configurar tu conexión Wi-Fi ahora?</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_MINIMAL">Puedes hacer clic sobre el icono del juego en tu lista de aplicaciones cuando quieras para iniciar la descarga.</string>
+    <string name="USE_WIFI">Wi-Fi</string>
+    <string name="USE_3G">Red del operador</string>
+    <string name="USE_3G_ORANGE_IL">3G</string>
+    <string name="CHECKING_REQUIRED_FILES">Comprobando archivos requeridos...</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_GOOGLE_WAY">"Tenemos problemas a la hora de identificar tu dispositivo.
+Nuestro equipo de soporte recibió la información de tu dispositivo de forma automática y está intentando resolver el problema.
+Puedes volver a intentar ejecutar el juego en 48 o puedes ponerte en contacto directamente con nuestro equipo de soporte.
+support.android@gameloft.com."</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_CODE_DOWNLOAD">"Tu dispositivo no es compatible con este juego.
+Por favor, solicita un reembolso."</string>
+    <string name="HEP_DEVICE_INVALID">Solo puedes usar este juego con el siguiente dispositivo: {DEVICE_NAMES}.</string>
+    <string name="JP_DH_SUBSCRIPTION">For Japan only</string>
+    <string name="JP_DH_SUBSCRIPTION_NO_NETWORK">For Japan only</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_TITLE">¡La opción de Fuentes desconocidas está desactivada!</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_MESSAGE">Por favor, activa la opción de Fuentes desconocidas para continuar el proceso de actualización.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION1">Ver ajustes.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION2">Cancelar.</string>
+    <string name="NO_GP_ACCOUNT_DETECTED">"No tienes una cuenta de Google Play registrada.
+Por favor, añade una y vuelve a intentarlo."</string>
+    <string name="billing_not_supported_title">No se pueden realizar compras</string>
+    <string name="billing_not_supported_message">El servicio de facturación de Google Play Store no está disponible en estos momentos. Puedes seguir usando esta aplicación pero no podrás realizar ninguna compra.</string>
+    <string name="cannot_connect_title">No se puede conectar con Google Play Store</string>
+    <string name="cannot_connect_message">Esta aplicación no puede conectar con Google Play Store. Puede que tu versión de Google Play Store esté obsoleta. Puedes seguir usando esta aplicación pero no podrás realizar ninguna compra.</string>
+    <string name="waitting_confirm">Estamos esperando a que Google valide tu compra. Cuando se complete, actualizaremos tu lista de objetos.</string>
+    <string name="pending_transaction">Tienes una transacción pendiente.</string>
+    <string name="purchase_success">Compra realizada.</string>
+    <string name="purchase_unsuccess">Compra no realizada.</string>
+    <string name="iab_retry">Reintentar</string>
+    <string name="iab_cancel">Cancelar</string>
+    <string name="iab_ok">Aceptar</string>
+    <string name="CHECKING_LICENSE">Comprobando licencia...</string>
+    <string name="UNLICENSED_DIALOG_TITLE">Comprobar licencia</string>
+    <string name="UNLICENSED_DIALOG_BODY">Licencia no válida</string>
+    <string name="BUY_BUTTON">Comprar juego</string>
+    <string name="QUIT_BUTTON">Salir</string>
+    <string name="RETRY">Volver a intentar</string>
+    <string name="NETWORK_ERROR_TITLE">Atención</string>
+    <string name="NETWORK_ERROR_BODY">Ha ocurrido un error de red. ¿Quieres volver a intentarlo?</string>
+    <string name="IAB20_SK_OK">Aceptar</string>
+    <string name="IAB20_SK_BACK">Atrás</string>
+    <string name="IAB20_SK_NEXT">Siguiente</string>
+    <string name="IAB_TRANSACTION_FAILED">Fallo en la transacción</string>
+    <string name="IAB_SKB_OK">Aceptar</string>
+    <string name="eula_info_1">Algunos objetos se pueden comprar con dinero real. Puede controlar las compras dentro de la aplicación desde el menú de ajustes de Play Store. Para jugar a este juego, debe leer y aceptar lo siguiente:</string>
+    <string name="eula_info_3">Debes tener 13 años o más (16 o más en la Unión Europea) para para acceder al juego.</string>
+    <string name="gl_privacy_policy">"POLÍTICA DE PRIVACIDAD DE GAMELOFT "</string>
+    <string name="terms_of_use">Términos de uso</string>
+    <string name="license_agreement">"ACUERDO DE LICENCIA DE USUARIO FINAL "</string>
+    <string name="accept">Aceptar</string>
+    <string name="CAN_GO_BACK">No puedes volver a esta fase.</string>
+    <string name="UTILS_SKB_NEXT">Siguiente</string>
+    <string name="UTILS_SKB_OPEN_SETTINGS">Ajustes</string>
+    <string name="UTILS_SKB_OK">OK</string>
+    <string name="UTILS_SKB_RETRY">Volver a intentar</string>
+    <string name="UTILS_SKB_CANCEL">Cancelar</string>
+    <string name="NATIVE_MESSAGE_TITLE">¡Lee esto!</string>
+    <string name="NATIVE_MESSAGE_TEXT">"El nuevo sistema de ID de jugador de Google necesita que vuelvas a vincular tu cuenta de BIA3 con tu cuenta de Google.
+
+Deberás vincular tu cuenta con tu ID de jugador o con Facebook para continuar con tu progreso en una nueva instalación de BIA3.
+
+Si has perdido tu partida local, contacta con nuestro servicio de Atención al cliente para recuperar tu cuenta."</string>
+    <string name="NATIVE_MESSAGE_BUTTON_LEFT">NO MOSTRAR DE NUEVO</string>
+    <string name="NATIVE_MESSAGE_BUTTON_RIGHT">CONTINUAR</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/llymv" android:background="@color/iab20_fade" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:id="@id/llymvt" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="@integer/iab20_tb_dialog_margin" />
+        <LinearLayout android:orientation="horizontal" android:id="@id/llymh" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="100.0">
+            <LinearLayout android:id="@id/llymhl" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="@integer/iab20_lr_dialog_margin" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llyroot" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="100.0">
+                <LinearLayout android:orientation="vertical" android:id="@id/llyMainContent" android:background="@drawable/iab20_dlg_bg" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textAppearance="?android:textAppearanceLarge" android:textColor="@color/iab20_tittle" android:id="@id/tvHeader" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" />
+                    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/iab20_form_element_gap" android:layout_marginBottom="@dimen/iab20_form_element_gap">
+                            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llycontent" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                                <ScrollView android:layout_gravity="center" android:id="@id/scrollView1" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                                    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llyScontent" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                                        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                                            <ProgressBar android:id="@id/pbBarDialog" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" style="?android:progressBarStyleInverse" />
+                                            <TextView android:textAppearance="?android:textAppearanceMedium" android:textColor="@color/iab20_textview" android:id="@id/tvInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </ScrollView>
+                            </LinearLayout>
+                            <LinearLayout android:orientation="horizontal" android:id="@id/llyBotton" android:paddingLeft="@dimen/iab20_lr_padding_bg" android:paddingTop="@dimen/iab20_bottom_padding_bg" android:paddingRight="@dimen/iab20_lr_padding_bg" android:paddingBottom="@dimen/iab20_bottom_padding_bg" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="0.3">
+                                    <Button android:id="@id/btId1" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minWidth="@dimen/iab20_button_min_width" android:text="@string/IAB20_SK_BACK" style="@style/iab20_Cancel_Button" />
+                                </LinearLayout>
+                                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="0.3">
+                                    <Button android:textAppearance="?android:textAppearanceMedium" android:id="@id/btId2" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minWidth="@dimen/iab20_button_min_width" android:text="@string/IAB20_SK_OK" style="@style/iab20_Buttons" />
+                                </LinearLayout>
+                                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="0.3">
+                                    <Button android:id="@id/btId3" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minWidth="@dimen/iab20_button_min_width" android:text="@string/IAB20_SK_NEXT" style="@style/iab20_Buttons" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:id="@id/llymhr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_weight="@integer/iab20_lr_dialog_margin" />
+        </LinearLayout>
+        <LinearLayout android:id="@id/llymvb" android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="@integer/iab20_tb_dialog_margin" />
+    </LinearLayout>
+</merge>

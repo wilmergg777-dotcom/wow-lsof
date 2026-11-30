@@ -1,0 +1,7 @@
+Archive:  assets/gamedata.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+2052015324  2019-06-24 14:19   main.1100.com.gameloft.android.ANMP.GloftM4HM.obb
+ 15093838  2019-06-24 14:21   patch.12222.com.gameloft.android.ANMP.GloftM4HM.obb
+---------                     -------
+2067109162                     2 files

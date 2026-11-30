@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white_transparent">\\\\#00FFFFFF\\u0009\u0009 </color>
+    <color name="black_transparent">\\\\#0000\\u0009\u0009 </color>
+    <color name="eula_text_color">\\\\@android:color/white\\u0009\u0009 </color>
+    <color name="eula_text_shadow_color">\\\\@android:color/black\\u0009\u0009 </color>
+</resources>

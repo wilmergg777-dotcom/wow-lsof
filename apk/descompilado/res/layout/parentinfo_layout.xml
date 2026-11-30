@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@drawable/data_downloader_background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:background="#bf000000" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <RelativeLayout android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="12.0dip">
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:gravity="center" android:id="@id/top_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="PARENT INFO" />
+        <ScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="4.0dip" android:layout_above="@id/bottom_layout" android:layout_below="@id/top_layout">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="15.0sp" android:gravity="center" android:id="@id/txtParent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Thanks for stopping by, parents! \nYou can open up bonus content for even more fun by purchasing Spiders. \nIf that's not cool with you, you can control this kind of transaction for your kids simply by adjusting your device settings. Just like that, you have total control over what can or can't be bought in the game. \n \nPasswords are a great way to make sure nobody but you can make in-app purchases on Google Play. \nHere are some quick steps to do this: \nGo to the Google Play Store app >> Touch the Play Store icon >> Settings >> User Controls -- Select &quot;Require password for purchases.&quot; \nNaturally, it's a good idea to keep your password a secret, even from your kids. \nPlease review your device's user manual or contact your device manufacturer for additional information." android:textAlignment="center" />
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:orientation="horizontal" android:id="@id/bottom_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <Button android:textColor="#ffffffff" android:layout_gravity="center" android:id="@id/button_ok" android:background="@drawable/parentinfo_button" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="OK" android:layout_weight="1.0" />
+            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

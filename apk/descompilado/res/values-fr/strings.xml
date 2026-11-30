@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PERMISSION_STORAGE_INITIAL_TITLE">Autorisation requise</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TEXT">"Pour jouer à ce jeu, vous devez autoriser l'accès à votre mémoire de stockage. Si vous n'autorisez pas le jeu à accéder à la mémoire de stockage de l'appareil, vous ne pourrez pas y jouer."</string>
+    <string name="PERMISSION_STORAGE_DISABLED_TITLE">"Erreur d'autorisation"</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE">"Vous devez activer l'autorisation d'accès aux contacts pour profiter pleinement du jeu avec les services Google Play Jeux."</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE_DENY_ALL">"Puisque vous avez refusé l'autorisation d'accès aux contacts, votre application ne peut pas se connecter aux services Google Play Jeux. Veuillez aller dans les réglages de l'appareil pour l'activer."</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE">"Vous devez autoriser l'accès à votre mémoire de stockage pour jouer à ce jeu."</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE_DENY_ALL">"Vous devez autoriser l'accès à votre mémoire de stockage dans les paramètres de l'application pour jouer à ce jeu."</string>
+    <string name="NOTIFY_MESSAGE_OK">Votre jeu a été téléchargé.</string>
+    <string name="NOTIFY_MESSAGE_FAIL">"Le téléchargement n'a pas pu aboutir."</string>
+    <string name="YES">Oui</string>
+    <string name="NO">Non</string>
+    <string name="OK">OK</string>
+    <string name="RETRY_WIFI">Réessayer Wi-Fi</string>
+    <string name="CARRIER">Opérateur</string>
+    <string name="CANCEL">Annuler</string>
+    <string name="EXIT">Quitter</string>
+    <string name="DOWNLOADING">Téléchargement {SIZE} Mo / {TOTAL_SIZE} Mo...</string>
+    <string name="EXTRACTING">Installation en cours</string>
+    <string name="VERIFYING">Vérification des fichiers...</string>
+    <string name="NO_ENOUGH_SPACE_AVAILABLE">"L'espace disponible sur votre carte mémoire est insuffisant pour procéder à l'installation du jeu. Veuillez effacer {SIZE} Mo parmi vos applications (vidéos, images)."</string>
+    <string name="NO_EXTERNAL_STORAGE_FOUND">"Une carte SD contenant au moins {SIZE} Mo d'espace libre est nécessaire pour télécharger les données supplémentaires."</string>
+    <string name="MEEP_NO_SD">"Une carte SD avec au moins {SIZE} Mo d'espace libre est nécessaire pour jouer à ce jeu."</string>
+    <string name="DOWNLOAD_FILES_QUESTION">Le jeu nécessite des données supplémentaires ({SIZE} Mo) pour fonctionner sur votre appareil. Lancer le téléchargement ?</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION">"Nous vous recommandons d'activer votre connexion Wi-Fi pour vous éviter de payer des frais de données lors du téléchargement, en fonction de votre forfait."</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION_3G_ORANGE_IL">Pour lancer le téléchargement du jeu, choisissez votre connexion. Une connexion à un réseau 3G est recommandée.</string>
+    <string name="WAIT_WHILE_ACTIVATING_WIFI">"Veuillez patienter pendant l'activation de votre connexion Wi-Fi."</string>
+    <string name="ERROR_NO_WIFI_DETECTED">"Aucune connexion Wi-Fi détectée.
+Souhaitez-vous réessayer maintenant ou passer par le réseau de votre opérateur ?"</string>
+    <string name="ERROR_NO_WIFI_DETECTED_2">"Aucune connexion Wi-Fi détectée. Nous surveillerons le réseau et lancerons le téléchargement lorsqu'une connexion Wi-Fi sera détectée. Vous pouvez aussi démarrer le téléchargement à tout moment en touchant l'icône du jeu dans vos applications."</string>
+    <string name="ERROR_NO_WIFI_DETECTED_3G_ORANGE_IL">"Aucune connexion Wi-Fi détectée.
+Souhaitez-vous réessayer votre connexion Wi-Fi maintenant ou passer par votre réseau 3G ?"</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION">Souhaitez-vous télécharger les données restantes via le réseau de votre opérateur ?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION_3G_ORANGE_IL">Souhaitez-vous télécharger les données restantes via votre réseau 3G ?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_EXTRA">"Des frais de données peuvent s'appliquer selon votre forfait."</string>
+    <string name="ERROR_NO_CARRIER_DATA_DETECTED">"Aucune connexion Wi-Fi détectée.
+Souhaitez-vous activer votre connexion Wi-Fi ?"</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE">"Vous pouvez démarrer le téléchargement à tout moment via une connexion Wi-Fi ou le réseau de votre opérateur en appuyant sur l'icône du jeu dans vos applications."</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_3G_ORANGE_IL">"Vous pouvez démarrer le téléchargement à tout moment via une connexion Wi-Fi ou le réseau de votre réseau 3G en appuyant sur l'icône du jeu dans vos applications."</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE">Veuillez ne pas éteindre votre appareil durant le téléchargement.</string>
+    <string name="DOWNLOADING_SIMPLE">Téléchargement...</string>
+    <string name="NO_INTERNET_CONNECTION_FOUND">Veuillez activer votre connexion Internet pour continuer.</string>
+    <string name="RETRY_CONNECTION">Réessayer</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_CARRIER_NETWORK">"Vous téléchargez via le réseau d'un opérateur."</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI2">Vous téléchargez via le Wi-Fi.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI">Vous téléchargez via le Wi-Fi.</string>
+    <string name="DOWNLOAD_SUCCESSFULLY">"Le jeu a été téléchargé avec succès.
+Touchez OK et commencez à jouer !"</string>
+    <string name="DOWNLOAD_SUCCESSFULLY_NO_TOUCH">"Le jeu a été téléchargé.
+Sélectionnez OK et commencez à jouer !"</string>
+    <string name="DOWNLOAD_FAIL">"Un problème est survenu et le téléchargement n'a pas pu se terminer. Redémarrer le téléchargement ?
+Un réseau instable pourrait causer des problèmes pendant le téléchargement."</string>
+    <string name="DOWNLOAD_FILE_CANCEL_QUESTION">Etes-vous sûr de vouloir annuler le téléchargement et quitter le jeu ?</string>
+    <string name="STATE_SEND_REQUEST">Recherche des mises à jour...</string>
+    <string name="STATE_NO_NEW_VERSION">Pas de mise à jour.</string>
+    <string name="STATE_CONFIRM_UPDATE">Faire la mise à jour ?</string>
+    <string name="STATE_MANDATORY_UPDATE">"Une mise à jour est nécessaire pour continuer. Choisissez OK pour mettre votre jeu à jour. 
+Si vous choisissez NON, le jeu se fermera jusqu'à ce que la mise à jour soit effectuée."</string>
+    <string name="STATE_CONNECT_FAIL">Échec de la connexion. Réessayer ?</string>
+    <string name="INSTALLING">Installation en cours...</string>
+    <string name="LATER">Plus tard</string>
+    <string name="ERROR_NO_WIFI_DETECTED_MINIMAL">"Le téléchargement doit être effectué via une connexion Wi-Fi et nous n'avons pas détecté de connexion activée. Voulez-vous configurer votre connexion Wi-Fi maintenant ?"</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_MINIMAL">"Vous pouvez commencer le téléchargement à tout moment en cliquant sur l'icône du jeu dans votre liste des applications."</string>
+    <string name="USE_WIFI">Wi-Fi</string>
+    <string name="USE_3G">Réseau opérateur</string>
+    <string name="USE_3G_ORANGE_IL">3G</string>
+    <string name="CHECKING_REQUIRED_FILES">Vérification des fichiers requis...</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_GOOGLE_WAY">"Nous ne sommes pas en mesure d'identifier votre appareil.
+Nos équipes d'assistance ont reçu des informations concernant votre téléphone et tentent de résoudre le problème.
+Vous pouvez essayer de relancer le jeu dans 48 h ou contacter notre équipe d'assistance :
+support.android@gameloft.com."</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_CODE_DOWNLOAD">"Votre appareil n'est pas compatible avec ce jeu.
+Veuillez demander un remboursement."</string>
+    <string name="HEP_DEVICE_INVALID">Ce jeu peut être utilisé uniquement sur {DEVICE_NAMES}.</string>
+    <string name="JP_DH_SUBSCRIPTION">For Japan only</string>
+    <string name="JP_DH_SUBSCRIPTION_NO_NETWORK">For Japan only</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_TITLE">Option Sources inconnues désactivée!</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_MESSAGE">"Veuillez activer l'option Sources inconnues pour poursuivre la mise à jour."</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION1">Afficher les paramètres.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION2">Annuler.</string>
+    <string name="NO_GP_ACCOUNT_DETECTED">"Vous n'avez pas de compte Google Play enregistré. 
+Veuillez en ajouter un et réessayer."</string>
+    <string name="billing_not_supported_title">Achats impossibles</string>
+    <string name="billing_not_supported_message">"Le service de facturation de Google Play Store n'est pas disponible pour le moment. Vous pouvez continuer à utiliser cette application, mais vous ne pourrez pas faire d'achats."</string>
+    <string name="cannot_connect_title">Connexion à Google Play Store impossible</string>
+    <string name="cannot_connect_message">"Cette application ne peut pas se connecter au Google Play Store. Votre version du Google Play Store est peut-être obsolète. Vous pouvez continuer à utiliser cette application, mais vous ne pourrez pas faire d'achats."</string>
+    <string name="waitting_confirm">"Nous attendons que Google valide votre achat. Une fois l'achat terminé, nous mettrons votre liste d'items à jour."</string>
+    <string name="pending_transaction">Vous avez une transaction en attente.</string>
+    <string name="purchase_success">Achat réussi.</string>
+    <string name="purchase_unsuccess">"L'achat a échoué."</string>
+    <string name="iab_retry">Réessayer</string>
+    <string name="iab_cancel">Annuler</string>
+    <string name="iab_ok">OK</string>
+    <string name="CHECKING_LICENSE">Vérification de la licence...</string>
+    <string name="UNLICENSED_DIALOG_TITLE">Vérifier la licence</string>
+    <string name="UNLICENSED_DIALOG_BODY">Licence invalide</string>
+    <string name="BUY_BUTTON">Acheter jeu</string>
+    <string name="QUIT_BUTTON">Quitter</string>
+    <string name="RETRY">Réessayer</string>
+    <string name="NETWORK_ERROR_TITLE">Attention</string>
+    <string name="NETWORK_ERROR_BODY">Une erreur réseau est survenue. Réessayer ?</string>
+    <string name="IAB20_SK_OK">OK</string>
+    <string name="IAB20_SK_BACK">Retour</string>
+    <string name="IAB20_SK_NEXT">Suivant</string>
+    <string name="IAB_TRANSACTION_FAILED">Échec de la transaction</string>
+    <string name="IAB_SKB_OK">OK</string>
+    <string name="eula_info_1">"Certains items du jeu peuvent être achetés avec de l'argent réel. Vous pouvez contrôler les achats intégrés dans les paramètres de l'application Play Store. Pour jouer à ce jeu, vous devez lire et accepter ce qui suit :"</string>
+    <string name="eula_info_3">"Vous devez avoir 13 ans (16 ans dans l'Union européenne) ou plus pour accéder au jeu."</string>
+    <string name="gl_privacy_policy">POLITIQUE DE CONFIDENTIALITÉ GAMELOFT</string>
+    <string name="terms_of_use">"Conditions d'utilisation"</string>
+    <string name="license_agreement">CONTRAT DE LICENCE UTILISATEUR FINAL</string>
+    <string name="accept">Accepter</string>
+    <string name="CAN_GO_BACK">Tu ne peux pas revenir en arrière à cette étape.</string>
+    <string name="UTILS_SKB_NEXT">Suivant</string>
+    <string name="UTILS_SKB_OPEN_SETTINGS">Paramètres</string>
+    <string name="UTILS_SKB_OK">OK</string>
+    <string name="UTILS_SKB_RETRY">Réessayer</string>
+    <string name="UTILS_SKB_CANCEL">Annuler</string>
+    <string name="NATIVE_MESSAGE_TITLE">À lire !</string>
+    <string name="NATIVE_MESSAGE_TEXT">"Le nouveau système d'identifiant de joueur de Google nécessite que vous liiez à nouveau votre compte BIA3 à votre compte Google.
+
+Vous devez lier votre compte avec votre identifiant de joueur ou Facebook pour continuer votre progression lors d'une nouvelle installation de BIA3.
+
+Si vous avez perdu votre fichier de sauvegarde local, veuillez contacter le Service Client pour récupérer votre compte."</string>
+    <string name="NATIVE_MESSAGE_BUTTON_LEFT">NE PLUS AFFICHER</string>
+    <string name="NATIVE_MESSAGE_BUTTON_RIGHT">CONCONTINUERTINUE</string>
+</resources>

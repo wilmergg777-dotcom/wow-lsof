@@ -1,0 +1,618 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: 6KkGr3fg0juMGz0wYoLnD2ZkDqoOO9XqjrvCFoq+Y2o=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: qmM1SmAGEWQCnGqUvTt47VBorkwbNsoLc2fcMItvZ+g=
+
+Name: assets/eventParameters.json
+SHA-256-Digest: Xw0YvUHHEqEu3eLxaCWkuTDCnh6PGqSVgGGl5D2Ipy8=
+
+Name: assets/gamedata.zip
+SHA-256-Digest: Wa0GA7Y8bsGA6zFcyKrmG7kolH1KxxtJ/0Whl0hFAcA=
+
+Name: classes.dex
+SHA-256-Digest: J3fw9fkTailO/+A3hrkAqatfXeprwsvQWAPUVgRG67M=
+
+Name: classes2.dex
+SHA-256-Digest: rVJt8SgxrOHfR4VGt8R+P3caDzhKCi62kWO3rGW6w4Q=
+
+Name: classes3.dex
+SHA-256-Digest: 3qA7qFAwC6j0QgIs8eW5O9Yziu3AXfOL2Aq1IPgrCFU=
+
+Name: lib/arm64-v8a/libModernCombat4.so
+SHA-256-Digest: 7QczFDo2WEaVTi2zoEBfuyUIUOOGwfLKNnCmtzsMgEw=
+
+Name: lib/arm64-v8a/libModernCombat4aot.so
+SHA-256-Digest: JtZojsueG2kOp8Ng/PVHgW7Q6t4OanmncnedLPTtAto=
+
+Name: lib/arm64-v8a/libModernCombat4arm32.so
+SHA-256-Digest: CS8uRmBTtCfp9TsdemDWjg+2ZPJ8G5f4W+dwuIkv2Bg=
+
+Name: res/drawable-hdpi-v11/pn_status_icon.png
+SHA-256-Digest: jbut55t5ydamHEto9JCNpAYGUdMI0Azn6GzWg67xnb0=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_grey_focused.9.png
+SHA-256-Digest: UBx5YrGY2pjxAS2O54crZl1b8JA57G3rCs3yo42rMls=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_grey_normal.9.png
+SHA-256-Digest: ZIeJSf05ip6uaQO7lZGLNK1t+6uGp1iG8rtLB9O+7CY=
+
+Name: res/drawable-hdpi-v4/com_facebook_button_grey_pressed.9.png
+SHA-256-Digest: uWV54WNgwpMJufjFkfJ3PD2UaGsEhAKB8h5k8+01Ik4=
+
+Name: res/drawable-hdpi-v4/com_facebook_close.png
+SHA-256-Digest: WhowTanblxRRhUadF4GgaxrSpUm3AWhptsDTukEIffk=
+
+Name: res/drawable-hdpi-v4/com_facebook_icon.png
+SHA-256-Digest: JgpOMYp4rXhxu2uZeeC0sx0Q4tNo1PIVMXnEPxBxsVk=
+
+Name: res/drawable-hdpi-v4/com_facebook_loginbutton_blue_focused.png
+SHA-256-Digest: BHXQIMOZRXVNNSr9j4W8guBg/gJQcOnB2wM+XFvVkW8=
+
+Name: res/drawable-hdpi-v4/com_facebook_loginbutton_blue_normal.png
+SHA-256-Digest: LWU7hCI7itSDKTBHL1kTXzi+dZq8aNB+VhS/pqPNmyQ=
+
+Name: res/drawable-hdpi-v4/com_facebook_loginbutton_blue_pressed.png
+SHA-256-Digest: +ev2O5hmH7C4KhCqm+e4q9rCPF/Bs6X1dPOWYfPiWV0=
+
+Name: res/drawable-hdpi-v4/com_facebook_logo.png
+SHA-256-Digest: 78mZYu5rztGDmjFQjRuvQuluZW5WwW6Y0dLxo+3ZbjM=
+
+Name: res/drawable-hdpi-v4/iab_button_gradient.png
+SHA-256-Digest: EPR7y6REbHnwfpYYc9Vpl6grsqf1BTSZrGWlUwhZ+Eg=
+
+Name: res/drawable-hdpi-v4/icon.png
+SHA-256-Digest: QrGmOKWIVGHV7S5m5MHaulhtN+xj54AVNgrEGsnM0hI=
+
+Name: res/drawable-large-mdpi-v4/icon.png
+SHA-256-Digest: KDnx62vSToRtLM651nzCW54yxArMG/MwlsJUXsP0v/A=
+
+Name: res/drawable-ldpi-v11/pn_status_icon.png
+SHA-256-Digest: c9DhFYY9iDWZP21TL7Ty1K9uvpTQwSep0XBw8t1NjLk=
+
+Name: res/drawable-ldpi-v4/com_facebook_close.png
+SHA-256-Digest: SUCT1E19NrhP8C0bSaKy67rBk/Ss3EcjHJ+ZfsThhFw=
+
+Name: res/drawable-ldpi-v4/com_facebook_icon.png
+SHA-256-Digest: 6128EX8Hjt3qhN73K6988AWn2RxtWFv05Ks+qkypayA=
+
+Name: res/drawable-mdpi-v11/pn_status_icon.png
+SHA-256-Digest: Dpy2Ik74N/lpLN2Y5y3HaeFuxG0Uivb/yR824OtI4Qk=
+
+Name: res/drawable-mdpi-v4/icon.png
+SHA-256-Digest: mTVhd92VpIIoGFawDzr4V1Ot1iypnsMi9AIUowQRG0M=
+
+Name: res/drawable-xhdpi-v11/pn_status_icon.png
+SHA-256-Digest: EIe86Kxd3nVkWunWHHSjGnGEZBU8HyTeN1rdJsbzufU=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_grey_focused.9.png
+SHA-256-Digest: OA6kFuThDOfwxYw+pBraTaj8bE/a3YulXxwysXfqGKk=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_grey_normal.9.png
+SHA-256-Digest: ANzEFgzer1AjPbpQw1M/Pd8ehDDUNtjznXpeyQRB5Js=
+
+Name: res/drawable-xhdpi-v4/com_facebook_button_grey_pressed.9.png
+SHA-256-Digest: 0SqAZpUEuQ3+XntCZyUhgA1TaBPICZ05ToSsS4Zzm7w=
+
+Name: res/drawable-xhdpi-v4/com_facebook_close.png
+SHA-256-Digest: VpimAaLLYMx72izmIm/6BWNVjCifwtXshrJoTTq2Jvo=
+
+Name: res/drawable-xhdpi-v4/com_facebook_loginbutton_blue_focused.png
+SHA-256-Digest: QRSQ8od1YX+hk9w8HJ+KHXMZTlj6QCtlhXEK8lLTtTs=
+
+Name: res/drawable-xhdpi-v4/com_facebook_loginbutton_blue_normal.png
+SHA-256-Digest: ilkgsAmvS39pwTnFnf6e0RntaP6H/QHyAYSKuMYTAuw=
+
+Name: res/drawable-xhdpi-v4/com_facebook_loginbutton_blue_pressed.png
+SHA-256-Digest: VcHsZ+Wu1/u65neoquLgj5onYrwbRQfFs5CtNRB6n14=
+
+Name: res/drawable-xhdpi-v4/com_facebook_logo.png
+SHA-256-Digest: 4FTD1bnKzfwMHBa5kOv4Hy6yuLQK5MUzZODZSFJ7o1Y=
+
+Name: res/drawable-xlarge-v4/data_downloader_title_logo.png
+SHA-256-Digest: hZlyHF2iTW+Uo598moL/qLhtL4LtacxNE+nxpq8PUYY=
+
+Name: res/drawable-xlarge-v4/iab20_dlg_bg.9.png
+SHA-256-Digest: PtN0jF0qzQrcg89yLn99jI69+oiQI8qUOSLrxpQ6SNY=
+
+Name: res/drawable/backward.png
+SHA-256-Digest: 2OcO/rljCLzCUr3UpDoA9+aDpEDF6nmIVJX9LQccnCE=
+
+Name: res/drawable/close_but.png
+SHA-256-Digest: kg2a0vh/IGQBGRU9jjSTX/R9NO0APiAmQctosW0dWaI=
+
+Name: res/drawable/colors_eula.xml
+SHA-256-Digest: 1LTTKP7CRRsC8nZYowfy/tu7/fX+8SrodzPw1nKBBgA=
+
+Name: res/drawable/com_facebook_button_check.xml
+SHA-256-Digest: SRnJJpBwdiLabwPDsLC7q/TAf0E98tMlSEsl6f8mU7w=
+
+Name: res/drawable/com_facebook_button_check_off.png
+SHA-256-Digest: 1NsnqPdl4+UvxcFjGovBqm0vmFMp8fwfdcBAt/m5a3o=
+
+Name: res/drawable/com_facebook_button_check_on.png
+SHA-256-Digest: Q3IkfFo6pL4LrMuJlr0N1huF44RahHdkUXjZGz23gLw=
+
+Name: res/drawable/com_facebook_button_grey_focused.9.png
+SHA-256-Digest: O4RxGaGP7PntsZZAEGIpuDNrdXHqSleZ4hgJ7G8XLBY=
+
+Name: res/drawable/com_facebook_button_grey_normal.9.png
+SHA-256-Digest: vKWmDfVZIEw7287AcRbDQE6TQ/TZA98q+wER+IDp1xo=
+
+Name: res/drawable/com_facebook_button_grey_pressed.9.png
+SHA-256-Digest: 9iB61uNjYP3YXxuwtSMQfWveFBmPDCCqNJGjIjdoYXk=
+
+Name: res/drawable/com_facebook_close.png
+SHA-256-Digest: MOMSV5TO28RH24S1d9knJ5WlyS1i8GzwiMenqHSTsnw=
+
+Name: res/drawable/com_facebook_icon.png
+SHA-256-Digest: 2Qp1yR093OhtkXldcssArIG0QuQWWLIN5P+ouMddSm4=
+
+Name: res/drawable/com_facebook_list_divider.9.png
+SHA-256-Digest: FFrgrm/tlh9OGxwKVTlMvdin7bpt+ZwzfhiUMlL3F2c=
+
+Name: res/drawable/com_facebook_list_section_header_background.9.png
+SHA-256-Digest: 3R/q5WwX50eDGyWY9vuFzI09S2LsPw36JcpFGeSfxWU=
+
+Name: res/drawable/com_facebook_loginbutton_blue.xml
+SHA-256-Digest: pC3XTT9mn+HUABpMC4tDSod8x0Wr537zwltpJ0hhEdk=
+
+Name: res/drawable/com_facebook_loginbutton_blue_focused.png
+SHA-256-Digest: TUaNUCsiSx1o5WnWFKbzxob0KAbpq54UvYi/b8my4gY=
+
+Name: res/drawable/com_facebook_loginbutton_blue_normal.png
+SHA-256-Digest: OdIvnveqU/AX22zSIo4CLA3K5gE3JGPqlBHv316XQm8=
+
+Name: res/drawable/com_facebook_loginbutton_blue_pressed.png
+SHA-256-Digest: SlBMXpeL+QeXuB9rJdihruKUuhdMG2th6RB0Iq4ZJHE=
+
+Name: res/drawable/com_facebook_loginbutton_silver.xml
+SHA-256-Digest: jB3aXdlvlEtN5k3/wCEK7yl5/xNkmfvdxQM1r9hWRYg=
+
+Name: res/drawable/com_facebook_logo.png
+SHA-256-Digest: GkAflyvssSCOxhifRvJveFlXpii4QISeOwaO7F2nYaM=
+
+Name: res/drawable/com_facebook_picker_item_background.xml
+SHA-256-Digest: C14pWXA/YFJiT8fCtOYD+Qgnph/AMFu83YIsGwBQpU8=
+
+Name: res/drawable/com_facebook_picker_list_focused.9.png
+SHA-256-Digest: c0MtMow8FPnpsUn+OCMpiAgLbsgO7ZQLaM4/zdsCb68=
+
+Name: res/drawable/com_facebook_picker_list_longpressed.9.png
+SHA-256-Digest: eE2MbHZIEso4Lr0tAXDACiD1QRVpmT4xvPbpUaGCBjM=
+
+Name: res/drawable/com_facebook_picker_list_pressed.9.png
+SHA-256-Digest: C52xVBaFfdpGNtpOBQhU+vb9tlbxtLul0wcIL9pLfaw=
+
+Name: res/drawable/com_facebook_picker_list_selector.xml
+SHA-256-Digest: hWrfyg5is4WAx+ddTcrntBTG3Q77dbU/KVcxynpM5lQ=
+
+Name: res/drawable/com_facebook_picker_list_selector_bkg_transition.xm
+ l
+SHA-256-Digest: 5FiMK50ZxquAepQurIAI3fE8BAn3JsLJiCQa4aBvAp0=
+
+Name: res/drawable/com_facebook_picker_list_selector_disabled.9.png
+SHA-256-Digest: JS3UEIUrWFizAAmUX4M93Nn1lnGauKhWdsg3CG6ZqZE=
+
+Name: res/drawable/com_facebook_picker_top_button.xml
+SHA-256-Digest: X0K/ywcUzFfUad8BLtD3jOSo2slRqKIWSpo+JpV7mvw=
+
+Name: res/drawable/com_facebook_place_default_icon.png
+SHA-256-Digest: +kJps2v5owsBPLCs/D9Wzb0eJX3cCliko3LNU+Cx+0o=
+
+Name: res/drawable/com_facebook_profile_default_icon.png
+SHA-256-Digest: 4swVqsb0UVcJIbGopvXRiWNehCyDcJiLmZz2rNXrbKA=
+
+Name: res/drawable/com_facebook_profile_picture_blank_portrait.png
+SHA-256-Digest: 2YaFp1h+hGZdEjElNuU83FHyy3vBtRl7mcl6IPvC97g=
+
+Name: res/drawable/com_facebook_profile_picture_blank_square.png
+SHA-256-Digest: jwyRNQ4nvHYQOVGxbyvUHoCFNeUyrvjC/Q+oBnrdV1M=
+
+Name: res/drawable/com_facebook_top_background.xml
+SHA-256-Digest: YkLECVqlyjxSGpr1KeUOC+Q9F0LhCclm5Z4XctOG/Nk=
+
+Name: res/drawable/com_facebook_top_button.xml
+SHA-256-Digest: 8HWHv1+I9To37/Gs/zUBztUVP0eSQkw/xie7Bej48Vk=
+
+Name: res/drawable/com_facebook_usersettingsfragment_bkg_gradient.xml
+SHA-256-Digest: ZEY6TXu66UxNVmvYMf9BtKHsn4LTKu91o+hMKVJR2Iw=
+
+Name: res/drawable/content_cursor.png
+SHA-256-Digest: x8erOqNcFrchcRjY5g3o3DafJaE5YSJwMmSZJlT8wPw=
+
+Name: res/drawable/content_undo.png
+SHA-256-Digest: 4za6ESiJ2zBNmy82A3KxM+X373Odiuoj59q9zuxfGZI=
+
+Name: res/drawable/data_downloader_background.9.png
+SHA-256-Digest: yEWEnKsbSNaBbAUZAvanVzMNDXXNnJ0pQko4R21m+mQ=
+
+Name: res/drawable/data_downloader_button_focus.9.png
+SHA-256-Digest: UvPHCYcrA+ZdL5+HfOAwMV5vLf6G5e7P3T3q137atEY=
+
+Name: res/drawable/data_downloader_button_normal.9.png
+SHA-256-Digest: 40nkcSmjxIIqciQBY5K8gZtw2HG5ZCFR8TnMLbeEdHU=
+
+Name: res/drawable/data_downloader_button_pressed.9.png
+SHA-256-Digest: w41rjNAOayeEuRbQ/ADwJD4Tng+OSOmCyeuUTn2JewY=
+
+Name: res/drawable/data_downloader_button_selector.xml
+SHA-256-Digest: ug7ILLunPv8synoWQ6vV55lLyo/YkRJIBJZBBKxNf8Q=
+
+Name: res/drawable/data_downloader_main_text_image.9.png
+SHA-256-Digest: 05dSdwpgMWm4dkoKVPvvwPRb3tqNSlhgHKhKwZ87WYY=
+
+Name: res/drawable/data_downloader_progressbar.xml
+SHA-256-Digest: vqFeLKLCs3YhzMUEq068sQLlpLe5dkj+NzDc67Il4Tc=
+
+Name: res/drawable/data_downloader_spash_logo.png
+SHA-256-Digest: CImqlnQyQOsPyQU8EmaC92bD+TooHhXEURBqIS2M57Y=
+
+Name: res/drawable/data_downloader_title_background.9.png
+SHA-256-Digest: /g2belQVgcJr7gZCbDXpCptv/0l9QjyDBZdrGcnVV/4=
+
+Name: res/drawable/data_downloader_title_logo.png
+SHA-256-Digest: bQ5pZM9oE4qxlusvDswZbtu7e1oPS5zkPOIjLbJHzpE=
+
+Name: res/drawable/data_downloader_toast_background.9.png
+SHA-256-Digest: 5udOw/bzrlMgYIARBG5j0KPDsD1n9kBHNrLSlMjJw+A=
+
+Name: res/drawable/eula_btn_blue_bg.xml
+SHA-256-Digest: F57QW2QW6SylVyJTXwY8zuOCfHn6aMXtK8gkUwp0KFk=
+
+Name: res/drawable/eula_btn_blue_bg_clicked.xml
+SHA-256-Digest: 2H1IX1teM+ydliS6/m4V7NEok88VX5FbYrBZ/hlrFy4=
+
+Name: res/drawable/eula_btn_blue_bg_effect.xml
+SHA-256-Digest: ZA01VF+5T8gbBu4bdBGTq9nDvzXZrUC7zk0nNts9QaI=
+
+Name: res/drawable/eula_btn_green_bg.xml
+SHA-256-Digest: tpM/YmbNM+i9l15oFHsvozHPvKIMjaSoq6giSLif7mo=
+
+Name: res/drawable/eula_btn_green_bg_clicked.xml
+SHA-256-Digest: SxPCJM/OzB3Iiyaz+bKAjvbzWSibpN9Avany77w62A8=
+
+Name: res/drawable/eula_btn_green_bg_effect.xml
+SHA-256-Digest: SydaQ2GGHBIvE6FE/H1Vnz/ZrGah7uJ4VgU3e72ehRg=
+
+Name: res/drawable/forward.png
+SHA-256-Digest: ArDNikpFJ07Ce6H4ELf7VXbIXCMp+4T7TlOh03zU7rY=
+
+Name: res/drawable/gi_logo_tittle_horiz.png
+SHA-256-Digest: KDL01QjMrpbHkppZBH8/+u8QQcpzzXDdcpCca/NgeI4=
+
+Name: res/drawable/gl_background.png
+SHA-256-Digest: OL0VGwfYItjPKIFjiIPdK62H+u46u/rkC1QTpqA8OA0=
+
+Name: res/drawable/gl_cursor.png
+SHA-256-Digest: Zygngj1Iv009xJROwx4LWUQNEjUEI6rmxfq9mN5kv/Q=
+
+Name: res/drawable/google.png
+SHA-256-Digest: a5iEX1EWaGU2OxOK2jb4zZFkvgPMwRPFcHQZw+Slpgs=
+
+Name: res/drawable/horizontal_gradient_bg.xml
+SHA-256-Digest: i9Dykp/F3VD7KbpY5W6mQitjJadwXw16OGUcybYJafY=
+
+Name: res/drawable/iab20_back_btna.9.png
+SHA-256-Digest: lLR1ZmyIKL+RDsNdXlZvL1BLM0mt6axEy8sXWNTzjBA=
+
+Name: res/drawable/iab20_back_btnb.9.png
+SHA-256-Digest: eLiJ3xMpyFNqW/pTTk1l+zZRdhGn/NnM74Fht0qrnZ8=
+
+Name: res/drawable/iab20_back_button_selector.xml
+SHA-256-Digest: kPFtAyrh6UxyGvrhgc79nIXcT/DsV++2aFc+y2DIFLc=
+
+Name: res/drawable/iab20_btn_sel_a.9.png
+SHA-256-Digest: WSyUCgnt6k4ee1X8h3H8A/aCl9r1TURuXSmdnK/f8zY=
+
+Name: res/drawable/iab20_btn_sel_b.9.png
+SHA-256-Digest: m2mLeku72Uzgo+lGOOz1LVHXJmag7DFpaT/2zi0hQ8A=
+
+Name: res/drawable/iab20_btna.9.png
+SHA-256-Digest: ZANGARpEc9I0gowWyKEu+gJrbm4XK/9r3BDY/TWls6c=
+
+Name: res/drawable/iab20_btnb.9.png
+SHA-256-Digest: jNkKxgokFHnY/T3u/R8hp8ZSPUvPUBTqTxqJMNNjgxs=
+
+Name: res/drawable/iab20_button_selector.xml
+SHA-256-Digest: Ulukbce0W6ePdWzyTsM8vQZxFDcvrMfFLsx2EJkI10s=
+
+Name: res/drawable/iab20_dlg_bg.9.png
+SHA-256-Digest: DKqEVEJmOEeWxyq207ed5dZEGtMABMGQng/BwPWcsq4=
+
+Name: res/drawable/iab20_obtna.9.png
+SHA-256-Digest: KiVYuyu/IHTxSgxnqc/O6W7DjzCfRdkh4DVjzI6z4wU=
+
+Name: res/drawable/iab20_obtnb.9.png
+SHA-256-Digest: VLFK4SlpmT9UCxCXAnSZSUgmRAa8qPwccSDAxVyo1wQ=
+
+Name: res/drawable/iab20_obutton_selector.xml
+SHA-256-Digest: fQkoiG6EKEeSC7l7r7ypTqoSgodc2E/C8fHuGT3mF7w=
+
+Name: res/drawable/iab20_sel_button_selector.xml
+SHA-256-Digest: Ww3b2a91n0vbM6CZUh+18HkHpcx4IcKZ/EgS6EG3lLU=
+
+Name: res/drawable/iab20_textfield.xml
+SHA-256-Digest: f8RKYzVNq8X5aDicSYsGKA/CrZwF/rC3t7hajHPH7q0=
+
+Name: res/drawable/iab20_textfield_a.9.png
+SHA-256-Digest: 8E9qpxU+c6bRS70v+rDd/C3fH8/93SGupyFPwakqEEc=
+
+Name: res/drawable/iab20_textfield_b.9.png
+SHA-256-Digest: JNICeDSQVQW8DGTB8jAMybsJsP9B/JfJdwaLWhq7/e8=
+
+Name: res/drawable/iab20_textfield_c.9.png
+SHA-256-Digest: nzg8awG4B7MULv0POSDVFn7j1E9vrpv/yARdOVgyM4Y=
+
+Name: res/drawable/icon.png
+SHA-256-Digest: 5/WNc9G92jRcc8TlPAbwMLHenvEqCpsGEiTolgsyWYk=
+
+Name: res/drawable/icon170x.png
+SHA-256-Digest: uix+ymP1WNegZYgNpa/b3G9CsGVbv3nA2bicKpWTuxo=
+
+Name: res/drawable/navigation_back.png
+SHA-256-Digest: wYC9o8XDy/1Z7nZdpLKMrFve/ZFbG2XmHh4Y9rKIXRU=
+
+Name: res/drawable/navigation_cancel.png
+SHA-256-Digest: i7O2Nus/N6T4fo80BjqBg64lxVVRZw2IQQtwNrf0cIY=
+
+Name: res/drawable/navigation_forward.png
+SHA-256-Digest: StQy+1QSn4yR2naKTCMme/PR3kYQblnc0bd4mf/EtPI=
+
+Name: res/drawable/navigation_refresh.png
+SHA-256-Digest: Ou3f++ZHaEW1WHSY1RJNvrI8UkgnY0wU2y9yfVGjcaw=
+
+Name: res/drawable/parentinfo_button.xml
+SHA-256-Digest: wmGEGr9IxLx1OMzK4IscgtLQmkSgReVZVhgwkG4HiZo=
+
+Name: res/drawable/pause.png
+SHA-256-Digest: F4BopcjgIMNZWzgUpMQRyp9rQusmy/WIWeYb7qaKNI4=
+
+Name: res/drawable/play.png
+SHA-256-Digest: cEbFuEP0uRyQDnScgYfwPyRTN6bpE3Rn4gCqhpz4uNs=
+
+Name: res/drawable/pn_custom_icon.png
+SHA-256-Digest: iVIcTtcF01UXTE3+oxtPw77ssTV8K7pBaCA/Xvj326E=
+
+Name: res/drawable/pn_icon.png
+SHA-256-Digest: K2mFoDUkiLpdotzUmWJIHpVRW48hqwOiJLpBnNNFAQQ=
+
+Name: res/drawable/pn_status_icon.png
+SHA-256-Digest: ISjP+dLEPcq/fnc+j7vcJP1Ipo08+ZO0BnhNiWhmYNo=
+
+Name: res/drawable/progress_background.png
+SHA-256-Digest: BMWvl7NFVNH+v1583YvTPZxq++avfCPypALwILzEDYU=
+
+Name: res/drawable/progress_foreground.png
+SHA-256-Digest: sgF7G2YYJj7zUUno/OGf34LU1heQTMt+2o44+olD5HA=
+
+Name: res/drawable/skip.png
+SHA-256-Digest: rqXmKeUQOmPi6fO51EP+gzQX2mjnYGnH/1pk8909mpc=
+
+Name: res/drawable/stop.png
+SHA-256-Digest: 78DLcwXyVQ7kYy4f24hb/4BG/tJFTnP6m98ZNAWvMb8=
+
+Name: res/drawable/strings_eula.xml
+SHA-256-Digest: tLEWJx8pqB3QjmOXTDBuSWSi6S4SKwJNEgQhTy+9vP0=
+
+Name: res/drawable/text_demo.png
+SHA-256-Digest: RGGnVkduVZ1vsbHiwU/lfLlgcjddwHfaClf/fDGhlUU=
+
+Name: res/drawable/window_br.png
+SHA-256-Digest: NF+IN+m5QJtrboGprZvABF5sBDUCwcOVjtVku5mYJCM=
+
+Name: res/drawable/window_cn.png
+SHA-256-Digest: IANeYBFJV1jjcgkUVuhl+pmYGllamlTkwabVia+wd2Q=
+
+Name: res/drawable/window_de.png
+SHA-256-Digest: OYxWYsbJemfULczhUm5Ce7M1mrIhfVkYx8cKK5j2jls=
+
+Name: res/drawable/window_en.png
+SHA-256-Digest: 1lNW00pozTXaywzeVWTFFjwwOqobqxxtVpee8yBfgmU=
+
+Name: res/drawable/window_fr.png
+SHA-256-Digest: Ch/7rc7ddqiUXoUCkbhOBXbEpF5UrETxtb2xWfC7Uv0=
+
+Name: res/drawable/window_it.png
+SHA-256-Digest: p4dQQtMmhJ8MjnC8qyJ4UPdhkjHsZDUvrebp3JXzQxY=
+
+Name: res/drawable/window_jp.png
+SHA-256-Digest: 2K0ScUELPtLsqcEuqRTOBGCmLaMwAfBNpkAmgOPvaW4=
+
+Name: res/drawable/window_kr.png
+SHA-256-Digest: NvAn/d/mWb8bmLIMmj+B4Ll5/zEsYBxeoUwwwW5TdSw=
+
+Name: res/drawable/window_portrait_br.png
+SHA-256-Digest: fv+hmOr5I0pyXyrQPwzW1i2FzDWTNlUDnoO0aVPo64I=
+
+Name: res/drawable/window_portrait_cn.png
+SHA-256-Digest: RWPdckSUj6dkr7rju5VlnL139BYkr6WGA0+p48Ug1WI=
+
+Name: res/drawable/window_portrait_de.png
+SHA-256-Digest: MZIzU/pk9+VfshR+ua57TsBoGEdNXCnLJoajCvTpS9Q=
+
+Name: res/drawable/window_portrait_en.png
+SHA-256-Digest: WhO9uh8UaVuelXIuhQIqLcJpVQOe8+XAWz6XS+vJykc=
+
+Name: res/drawable/window_portrait_fr.png
+SHA-256-Digest: KFdg9PXnpqNVUMQFsrN1EEz5zbs1zrtb9YEEg9hkTN8=
+
+Name: res/drawable/window_portrait_it.png
+SHA-256-Digest: tojBVdOZOw6FNqWsearhRTNxGhgshqkHWyfo7/D1Rfo=
+
+Name: res/drawable/window_portrait_jp.png
+SHA-256-Digest: ZczSQm+a0hdCMVDCG5eC/nvLOJsQ5u3K+hMTMtFBjWw=
+
+Name: res/drawable/window_portrait_kr.png
+SHA-256-Digest: kL80sw74Rh1dlwnfzyc3m7RCwwPsLusHeIzfoL6DIns=
+
+Name: res/drawable/window_portrait_ru.png
+SHA-256-Digest: DTpKKY52LOnnc3W/hEutzI8sf4qO9Fa4wqHqzcoW4Co=
+
+Name: res/drawable/window_portrait_sp.png
+SHA-256-Digest: Uh+1zY6GM3yBC8+hqWp8PUsw/A6mdp4XnRuOh/KbsyE=
+
+Name: res/drawable/window_portrait_tr.png
+SHA-256-Digest: EL6JQzmDpfB5EtfHN2+sH6gmdIs6gnUf6mta7ooGEEg=
+
+Name: res/drawable/window_ru.png
+SHA-256-Digest: Cit9wLHTpZKga25FhOBEL/CDCHn14op2OlnOY2w2CGs=
+
+Name: res/drawable/window_sp.png
+SHA-256-Digest: BfAqRcaD5VD8vZu/Gipe58GQBZrpZZsVRdHrB896sTo=
+
+Name: res/drawable/window_tr.png
+SHA-256-Digest: JTbUC5Meb4wH65w0odBVRihbAJUHZKdseF9fBBOxt74=
+
+Name: res/layout-land/activity_in_game_browser.xml
+SHA-256-Digest: IWHSuXwfytzKUpeNX0AZi8nCPKgya1Cy5V6P/5upX+8=
+
+Name: res/layout-port/activity_in_game_browser.xml
+SHA-256-Digest: ergUsDXmW8sDTeyPp6mjRFB/gJEzc66OVUcBJfMeE60=
+
+Name: res/layout-v17/eula_dialog.xml
+SHA-256-Digest: v6sp1wO/Y7O473ISfP/4JuuETVZDVGPOxg1jH20I8LM=
+
+Name: res/layout-v17/parentinfo_layout.xml
+SHA-256-Digest: +NL19BObuxElk8rSHRSC6nv3CPoZDCo6EXG1cKfvJZI=
+
+Name: res/layout-v9/gi_notification_message.xml
+SHA-256-Digest: cIQK10k5OEsfhwRnE3xJb73oc0U80kWAcFpoesR23nc=
+
+Name: res/layout-v9/gi_notification_progress_bar.xml
+SHA-256-Digest: 18s3LWmhkRo6kehwa+SeTcKbklDqdjFXAHsTLT9HBY0=
+
+Name: res/layout/com_facebook_friendpickerfragment.xml
+SHA-256-Digest: Enrdtk0HWmyEp1nNAsqfrcsNaudc1VlbdsdnlmivcMQ=
+
+Name: res/layout/com_facebook_login_activity_layout.xml
+SHA-256-Digest: Yz6t9U5u60VaJyw01mo4sGkPGYIOX0NSVokSMI9PwI8=
+
+Name: res/layout/com_facebook_picker_activity_circle_row.xml
+SHA-256-Digest: 28ZTQtq43zV6oVls1C0KDnxU1A35amW2IeBs58tt2UQ=
+
+Name: res/layout/com_facebook_picker_checkbox.xml
+SHA-256-Digest: TsNgztOGT+ieqb2h3MDGa7zcqPd+XKALMasWVeZxoxo=
+
+Name: res/layout/com_facebook_picker_image.xml
+SHA-256-Digest: b4sj9Vxey8SxKOBDTiNqEl15lUk0/8SE0t131djOSWY=
+
+Name: res/layout/com_facebook_picker_list_row.xml
+SHA-256-Digest: LNvZDvNzSZXrqupe8NfxGDrbmmAuHR2CYTKK8EOp/zo=
+
+Name: res/layout/com_facebook_picker_list_section_header.xml
+SHA-256-Digest: Br36WGgG3SW39DeZjGFFunJLYej0esOWVovN9xSlC18=
+
+Name: res/layout/com_facebook_picker_search_box.xml
+SHA-256-Digest: 24TzB55M1JvPB9c2555jt8P6cQDTZ0uCS+klYUxsGPk=
+
+Name: res/layout/com_facebook_picker_title_bar.xml
+SHA-256-Digest: czhYwLc+xHiYgffAg/VD5n2AirDFkADg9UiaYhO33Ck=
+
+Name: res/layout/com_facebook_picker_title_bar_stub.xml
+SHA-256-Digest: c7lEy/Jwf6hUYc3BzORfNGfhiv0R+4UZWuW6apMnrOE=
+
+Name: res/layout/com_facebook_placepickerfragment.xml
+SHA-256-Digest: deXEKBjEtZXHXD8Ffl/h+7pngEyeMA4q5g3ghSx7zYA=
+
+Name: res/layout/com_facebook_placepickerfragment_list_row.xml
+SHA-256-Digest: ftB5n3aB8fqTOc/NAOqzRlmvWHkcbWa8fRCg1hL2WEo=
+
+Name: res/layout/com_facebook_usersettingsfragment.xml
+SHA-256-Digest: BWBbuN3iA6Rym3pZ2QtfwGyTPZgzjpDATCmflePofO4=
+
+Name: res/layout/custom_notification_layout.xml
+SHA-256-Digest: gHtzrxaomhLXcGRu4s5pVCxS11LViP0fZfJg3I/JD+0=
+
+Name: res/layout/data_downloader_buttons_layout.xml
+SHA-256-Digest: xYOwCTelY1uLJ8xYtc46s7lPfv79duMH12gYoo5IpfE=
+
+Name: res/layout/data_downloader_linear_progressbar_layout.xml
+SHA-256-Digest: 4ekVs/mBFNKKl9h2zxxxbJWz8S6r3YdtZrPsNgGpLAo=
+
+Name: res/layout/data_downloader_linear_progressbar_layout_v2.xml
+SHA-256-Digest: FjpEuYhrj+ulu+NHTNt+C0uayy8e58J+ErXkU/2g3Mk=
+
+Name: res/layout/data_downloader_progressbar_layout.xml
+SHA-256-Digest: jLHFAhxY3FiabAlcbBltzD/OIKj0gNhr4ZwJhNXYdJM=
+
+Name: res/layout/gi_layout_download_toast_message.xml
+SHA-256-Digest: q19FkFJPtUTJVs7Eh3xyX4h05P62prnuiP64MTIvOCs=
+
+Name: res/layout/gi_layout_logo.xml
+SHA-256-Digest: gCHDuz5biiPgc4uxSOLaf36UsaHMgxIGx6I7yiNeDVE=
+
+Name: res/layout/gi_layout_manage_space.xml
+SHA-256-Digest: SfaD+rclgAOgtRWfUAkjJf6pauU7BnU4MZ1X3045laA=
+
+Name: res/layout/gi_main.xml
+SHA-256-Digest: pCrBG2fqKmQKTg6lpCCZnGpx8A6fwaOek1KQor/htug=
+
+Name: res/layout/gpgsbtn_layout.xml
+SHA-256-Digest: fc/e1QMi1LBpii9/WH+x6rI9YyMPJRLPhFjJF4iMMSQ=
+
+Name: res/layout/iab20_gldialogs.xml
+SHA-256-Digest: 2hc3J69p89rIKS1WnHA8wtnE75T4nyCP6ae/8TNaeqU=
+
+Name: res/layout/iab_dialog_single_button.xml
+SHA-256-Digest: RSVF3odMcP11Heooa82uEcKKbbrYNU8Sjfdfq9CFu3s=
+
+Name: res/layout/loading.xml
+SHA-256-Digest: ho1MuIoqGWTDYBxbZ9KRn6728TE5lYeaRL6dSLX9Hx4=
+
+Name: res/layout/main.xml
+SHA-256-Digest: ocObzebt5pa20KVUjfDhsl1IwFoADmauOvf8He+3Hgo=
+
+Name: res/layout/parentbutton_layout.xml
+SHA-256-Digest: E8u3WMGnvPIWIoG368wdLYuDhkkpOrd+yssFQxLkNpQ=
+
+Name: res/layout/title_layout.xml
+SHA-256-Digest: 0yNXwLozCq4bcWhcJp6Zh8CbMe03N7fcJ1JWaMFGjRg=
+
+Name: res/layout/videoview.xml
+SHA-256-Digest: OZFFQnEZVWHtkNKaBnkjrCs8LrVHhyoZYi5sikqnZ+g=
+
+Name: res/layout/webbrowser_main_layout.xml
+SHA-256-Digest: 7OP+YN3cxwYqKMAInJM13G+uRO3Or2Lt8z2WgLqh5x8=
+
+Name: res/mipmap-anydpi-v26/icon.xml
+SHA-256-Digest: ie3ch/Sacm1wrr0cN4jXOFPNdpRLyiteFUIk/9++pHo=
+
+Name: res/mipmap/icon.png
+SHA-256-Digest: RIeM0KUdTDGqr9TMnDR1gN66i0T0p7swsTeDfQuerno=
+
+Name: res/mipmap/icon_foreground.png
+SHA-256-Digest: jO0Vnu/7iLXSW+K1PvgeU0u7x5/Gy8Qaa6FUug+kVxs=
+
+Name: res/raw/crc.bin
+SHA-256-Digest: uA97Y4k+j9s5S9aNxHzNavtiJrOzaozMyTfA1GOOlYM=
+
+Name: res/raw/data.txt
+SHA-256-Digest: LZCfNBZjBkeEsxrPqrI5I1aEmIJD0HocScoMXC3BHuk=
+
+Name: res/raw/gi_settings.xml
+SHA-256-Digest: iCRq0HAcihH0NDzgI/Eyp9J0NuqOZZC5V1pGwXbDTSU=
+
+Name: res/raw/igli.bin
+SHA-256-Digest: zGMHtBaeExwx+qyR0W9013ymdzh97YDvWk0b9iDtUsQ=
+
+Name: res/raw/infoversion.txt
+SHA-256-Digest: 5qkLLa0nJzneW7Zc60xk714OS9EZP3rQIo0UhQyyXCA=
+
+Name: res/raw/raw_000.ogg
+SHA-256-Digest: w+/TJist4XwHvHH1LApPPYS47X8TtlXQ07mTUojetts=
+
+Name: res/raw/serialkey.txt
+SHA-256-Digest: IWsBVBAwE0wv5llUl1aVyA+SDK4pdhDJeRK1E0jXn1c=
+
+Name: res/xml/analytics.xml
+SHA-256-Digest: 8ZZ6g7n+qSI4V2IDoEDAZolcZ7iNKty05ftUbB7ztVk=
+
+Name: res/xml/global_config.xml
+SHA-256-Digest: LmcXBH+5qSDSZcgccKF3m2R/EJSoXkEKQCYmXYDBPic=
+
+Name: resources.arsc
+SHA-256-Digest: wbhr5En9SF5WfHVhUvfW5jdUtujUZxrH286xgcmwaMA=
+

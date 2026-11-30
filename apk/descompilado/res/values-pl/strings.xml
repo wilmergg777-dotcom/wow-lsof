@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PERMISSION_STORAGE_INITIAL_TITLE">Permission required</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TEXT">"In order to play the game, you need to enable the Storage permission. Without access to the device's storage, the game can't be played."</string>
+    <string name="PERMISSION_STORAGE_DISABLED_TITLE">Błąd uprawnień</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE">Aby grać w tę grę, musisz jej udzielić pozwolenia na korzystanie z pamięci.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE_DENY_ALL">Musisz włączyć uprawnienia do pamięci w ustawieniach aplikacji, aby móc grać w tę grę.</string>
+    <string name="NOTIFY_MESSAGE_OK">Twoja gra została pobrana</string>
+    <string name="NOTIFY_MESSAGE_FAIL">Nie udało się dokończyć pobierania</string>
+    <string name="YES">Tak</string>
+    <string name="NO">Nie</string>
+    <string name="OK">OK</string>
+    <string name="RETRY_WIFI">Ponów Wi-Fi</string>
+    <string name="CARRIER">Operator</string>
+    <string name="CANCEL">Anuluj</string>
+    <string name="EXIT">Wyjście</string>
+    <string name="DOWNLOADING">Pobieranie {SIZE} MB / {TOTAL_SIZE} MB...</string>
+    <string name="EXTRACTING">Instalacja w toku</string>
+    <string name="VERIFYING">Weryfikacja plików...</string>
+    <string name="NO_ENOUGH_SPACE_AVAILABLE">Nie masz dość miejsca na karcie pamięci, by zainstalować grę. Musisz usunąć {SIZE} MB ze swoich aplikacji (filmów, obrazków).</string>
+    <string name="NO_EXTERNAL_STORAGE_FOUND">Aby pobrać nową zawartość, potrzebna jest karta SD z co najmniej {SIZE} MB wolnego miejsca.</string>
+    <string name="MEEP_NO_SD">Gra wymaga karty SD z minimum {SIZE} MB wolnej pamięci.</string>
+    <string name="DOWNLOAD_FILES_QUESTION">Do uruchomienia na twoim urządzeniu gra wymaga dodatkowej przestrzeni w pamięci ({SIZE} MB). Czy chcesz teraz rozpocząć pobieranie?</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION">Aby pobierać szybciej i bez dodatkowych opłat za dane, zalecamy przełączenie w tryb Wi-Fi. W przeciwnym wypadku mogą zostać doliczone opłaty za przesył danych, zgodnie z Twoim abonamentem lub wykupionym pakietem danych.</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION_3G_ORANGE_IL">Aby rozpocząć pobieranie wybierz połączenie. Zalecamy wybór połączenia 3G.</string>
+    <string name="WAIT_WHILE_ACTIVATING_WIFI">Proszę czekać na inicjalizację połączenia Wi-Fi.</string>
+    <string name="ERROR_NO_WIFI_DETECTED">"Nie wykryto połączenia Wi-Fi.
+Chcesz ponowić połączenie Wi-Fi teraz czy spróbować połączyć się przez sieć operatora?"</string>
+    <string name="ERROR_NO_WIFI_DETECTED_2">Nie wykryto połączenia Wi-Fi. Będziemy sprawdzali dostępność sieci i uruchomimy pobieranie, gdy tylko wykryte zostanie połączenie Wi-Fi. Możesz też rozpocząć pobieranie w dowolnej chwili, klikając na ikonę gry w dziale aplikacji.</string>
+    <string name="ERROR_NO_WIFI_DETECTED_3G_ORANGE_IL">"Nie wykryto połączenia Wi-Fi.
+Chcesz ponowić połączenie Wi-Fi teraz czy spróbować połączyć się przez sieć 3G?"</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION">Chcesz pobrać pozostałe dane przez sieć operatora?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION_3G_ORANGE_IL">Chcesz pobrać pozostałe dane przez sieć 3G?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_EXTRA">Mogą zostać naliczone opłaty za dane, w zależności od twojego planu taryfowego</string>
+    <string name="ERROR_NO_CARRIER_DATA_DETECTED">"Nie wykryto połączenia danych.
+Chcesz włączyć połączenie Wi-Fi?"</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE">Możesz rozpocząć pobieranie w dowolnym momencie poprzez Wi-Fi albo sieć operatora, klikając na ikonę gry w dziale aplikacji.</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_3G_ORANGE_IL">Możesz rozpocząć pobieranie w dowolnym momencie poprzez Wi-Fi albo sieć 3G, klikając na ikonę gry w dziale aplikacji.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE">Nie wyłączaj urządzenia w trakcie pobierania.</string>
+    <string name="DOWNLOADING_SIMPLE">Pobieranie...</string>
+    <string name="NO_INTERNET_CONNECTION_FOUND">Aby kontynuować włącz połączenie z Internetem.</string>
+    <string name="RETRY_CONNECTION">Ponów</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_CARRIER_NETWORK">Pobierasz przez sieć operatora.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI2">Pobierasz przez Wi-Fi.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI">Pobierasz przez Wi-Fi.</string>
+    <string name="DOWNLOAD_SUCCESSFULLY">"Gra została pobrana poprawnie.
+Dotknij OK, by rozpocząć grę!"</string>
+    <string name="DOWNLOAD_SUCCESSFULLY_NO_TOUCH">"Gra została pobrana poprawnie.
+Wybierz OK i rozpocznij grę!"</string>
+    <string name="DOWNLOAD_FAIL">"Wystąpił błąd i nie udało się poprawnie pobrać aplikacji. Chcesz rozpocząć pobieranie od początku?
+Powodem może być niestabilne połączenie z siecią."</string>
+    <string name="DOWNLOAD_FILE_CANCEL_QUESTION">Na pewno chcesz anulować pobieranie i opuścić grę?</string>
+    <string name="STATE_SEND_REQUEST">Szukanie nowej wersji...</string>
+    <string name="STATE_NO_NEW_VERSION">Nie istnieje nowsza wersja.</string>
+    <string name="STATE_CONFIRM_UPDATE">Czy chcesz zaktualizować do nowszej wersji?</string>
+    <string name="STATE_MANDATORY_UPDATE">"Aby kontynuować, musisz dokonać aktualizacji. Wybierz OK, by zaktualizować grę. 
+Wybór opcji NIE spowoduje zamknięcie gry do momentu aktualizacji."</string>
+    <string name="STATE_CONNECT_FAIL">Połączenie nieudane. Chcesz ponowić?</string>
+    <string name="INSTALLING">Instalowanie...</string>
+    <string name="LATER">Później</string>
+    <string name="ERROR_NO_WIFI_DETECTED_MINIMAL">Pobranie gry musi nastąpić poprzez połączenie Wi-Fi, a nie zostało wykryte połączenie tego typu. Chcesz teraz skonfigurować połączenie Wi-Fi?</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_MINIMAL">Możesz rozpocząć pobieranie w dowolnym momencie, klikając na ikonę gry w dziale aplikacji.</string>
+    <string name="USE_WIFI">Wi-Fi</string>
+    <string name="USE_3G">Sieć operatora</string>
+    <string name="USE_3G_ORANGE_IL">3G</string>
+    <string name="CHECKING_REQUIRED_FILES">Sprawdzanie wymaganych plików...</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_GOOGLE_WAY">"Mamy problem z identyfikacją Twojego urządzenia.
+Nasz zespół pomocy otrzymał automatyczną informację o Twoim telefonie i postara się rozwiązać problem.
+Możesz spróbować uruchomić grę jeszcze raz za 48 godzin lub skontaktować się bezpośrednio z naszym zespołem pomocy:
+support.android@gameloft.com"</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_CODE_DOWNLOAD">"Twoje urządzenie nie jest kompatybilne z tą grą.
+Zgłoś żądanie zwrotu pieniędzy."</string>
+    <string name="HEP_DEVICE_INVALID">Tej gry można używać tylko na urządzeniach z kategorii {DEVICE_NAMES}.</string>
+    <string name="JP_DH_SUBSCRIPTION">For Japan only</string>
+    <string name="JP_DH_SUBSCRIPTION_NO_NETWORK">For Japan only</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_TITLE">Ustawienie nieznanych źródeł jest wyłączone!</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_MESSAGE">Włącz opcję pobierania z nieznanych źródeł, by kontynuować proces aktualizacji.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION1">Wyświetl ustawienia.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION2">Anuluj.</string>
+    <string name="NO_GP_ACCOUNT_DETECTED">"Nie posiadasz zarejestrowanego konta Google Play.
+Dodaj konto i spróbuj ponownie."</string>
+    <string name="billing_not_supported_title">Dokonywanie zakupów niemożliwe</string>
+    <string name="billing_not_supported_message">Usługa dokonywania opłat Google Play Store nie jest w tej chwili dostępna. Możesz kontynuować używanie tej aplikacji, ale niemożliwe będzie dokonywanie jakichkolwiek zakupów.</string>
+    <string name="cannot_connect_title">Nie udało się połączyć z Google Play Store</string>
+    <string name="cannot_connect_message">Aplikacja nie może się połączyć z Google Play Store. Twoja wersja Google Play Store może być nieaktualna. Możesz kontynuować używanie tej aplikacji, ale niemożliwe będzie dokonywanie jakichkolwiek zakupów.</string>
+    <string name="waitting_confirm">Czekamy, aż Google zweryfikuje twój zakup. Po zakończeniu zakupu, zaktualizujemy twoją listę przedmiotów.</string>
+    <string name="pending_transaction">Transakcja w toku.</string>
+    <string name="purchase_success">Zakup udany.</string>
+    <string name="purchase_unsuccess">Zakup nieudany.</string>
+    <string name="iab_retry">Ponów</string>
+    <string name="iab_cancel">Anuluj</string>
+    <string name="iab_ok">OK</string>
+    <string name="CHECKING_LICENSE">Sprawdzanie licencji...</string>
+    <string name="UNLICENSED_DIALOG_TITLE">Sprawdź licencję</string>
+    <string name="UNLICENSED_DIALOG_BODY">Błędna licencja</string>
+    <string name="BUY_BUTTON">Kup grę</string>
+    <string name="QUIT_BUTTON">Wyjście</string>
+    <string name="RETRY">Ponów</string>
+    <string name="NETWORK_ERROR_TITLE">Uwaga</string>
+    <string name="NETWORK_ERROR_BODY">Wystąpił błąd sieci. Chcesz spróbować ponownie?</string>
+    <string name="IAB20_SK_OK">OK</string>
+    <string name="IAB20_SK_BACK">Wstecz</string>
+    <string name="IAB20_SK_NEXT">Dalej</string>
+    <string name="IAB_TRANSACTION_FAILED">Transakcja nieudana</string>
+    <string name="CAN_GO_BACK">Na tym etapie nie możesz przejść wstecz.</string>
+    <string name="UTILS_SKB_NEXT">Next</string>
+    <string name="UTILS_SKB_OPEN_SETTINGS">Ustawienia</string>
+    <string name="UTILS_SKB_OK">OK</string>
+    <string name="UTILS_SKB_RETRY">Ponów</string>
+    <string name="UTILS_SKB_CANCEL">Anuluj</string>
+</resources>

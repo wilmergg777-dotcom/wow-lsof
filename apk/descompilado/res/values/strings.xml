@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kakao_app_id">87801776877628656</string>
+    <string name="kakao_app_secret_key">iugzh+yVWI9tOLt+pOuQS2L0zbtrkwkV5hvSp62VnJAe5btr1/3Q55zuBrk49By2clfIpMIZUs+XwnrB1yv+JA==</string>
+    <string name="game_api_achievement_houston_liftoff">CgkIieHrjqoBEAIQAQ</string>
+    <string name="game_api_achievement_good_side">CgkIieHrjqoBEAIQAg</string>
+    <string name="game_api_achievement_backup">CgkIieHrjqoBEAIQBA</string>
+    <string name="game_api_achievement_paper_or_plastic">CgkIieHrjqoBEAIQBQ</string>
+    <string name="game_api_achievement_mad_props">CgkIieHrjqoBEAIQBg</string>
+    <string name="game_api_achievement_ears_bleeding">CgkIieHrjqoBEAIQBw</string>
+    <string name="game_api_achievement_heaven">CgkIieHrjqoBEAIQCA</string>
+    <string name="game_api_achievement_best_day">CgkIieHrjqoBEAIQCQ</string>
+    <string name="game_api_achievement_party_1999">CgkIieHrjqoBEAIQCg</string>
+    <string name="game_api_achievement_first_time_samsung">CgkIieHrjqoBEAIQCw</string>
+    <string name="game_api_achievement_first_time_tegra">CgkIieHrjqoBEAIQDA</string>
+    <string name="game_api_achievement_sucker_punch">CgkIieHrjqoBEAIQDQ</string>
+    <string name="game_api_achievement_meticulous_tester">CgkIieHrjqoBEAIQDg</string>
+    <string name="game_api_achievement_online_obsession">CgkIieHrjqoBEAIQDw</string>
+    <string name="game_api_achievement_first_time_enthusiast">CgkIieHrjqoBEAIQEA</string>
+    <string name="game_api_achievement_still_stuck">CgkIieHrjqoBEAIQEQ</string>
+    <string name="game_api_achievement_no_touch">CgkIieHrjqoBEAIQEg</string>
+    <string name="game_api_leaderboard_glot_events">CgkIieHrjqoBEAIQEw</string>
+    <string name="game_api_leaderboard_button_clicks">CgkIieHrjqoBEAIQFA</string>
+    <string name="gamehelper_sign_in_failed">Failed to sign in. Please check your network connection and try again.</string>
+    <string name="gamehelper_app_misconfigured">The application is incorrectly configured. Check that the package name and signing certificate match the client ID created in Developer Console. Also, if the application is not yet published, check that the account you are trying to sign in with is listed as a tester account. See logs for more information.</string>
+    <string name="gamehelper_license_failed">License check failed.</string>
+    <string name="gamehelper_unknown_error">Unknown error.</string>
+    <string name="data_downloader_custom_font_name">font.ttf</string>
+    <string name="com_facebook_dialogloginactivity_ok_button">OK</string>
+    <string name="com_facebook_loginview_log_out_button">Log Out</string>
+    <string name="com_facebook_loginview_log_in_button">Log In</string>
+    <string name="com_facebook_loginview_logged_in_as">Logged in as: %1$s</string>
+    <string name="com_facebook_loginview_logged_in_using_facebook">Logged in using Facebook</string>
+    <string name="com_facebook_loginview_log_out_action">Log Out</string>
+    <string name="com_facebook_loginview_cancel_action">Cancel</string>
+    <string name="com_facebook_logo_content_description">Facebook Logo</string>
+    <string name="com_facebook_usersettingsfragment_log_in_button">Log In…</string>
+    <string name="com_facebook_usersettingsfragment_logged_in">Logged In</string>
+    <string name="com_facebook_usersettingsfragment_not_logged_in">Not Logged In</string>
+    <string name="com_facebook_placepicker_subtitle_format">%1$s • %2$,d were here</string>
+    <string name="com_facebook_placepicker_subtitle_catetory_only_format">%1$s</string>
+    <string name="com_facebook_placepicker_subtitle_were_here_only_format">%1$,d were here</string>
+    <string name="com_facebook_picker_done_button_text">Done</string>
+    <string name="com_facebook_choose_friends">Choose Friends</string>
+    <string name="com_facebook_nearby">Nearby</string>
+    <string name="com_facebook_loading">Loading...</string>
+    <string name="com_facebook_internet_permission_error_title">AndroidManifest Error</string>
+    <string name="com_facebook_internet_permission_error_message">WebView login requires INTERNET permission</string>
+    <string name="com_facebook_requesterror_web_login">Your Facebook account is locked. Please log into www.facebook.com to continue.</string>
+    <string name="com_facebook_requesterror_relogin">Please log into this app again to reconnect your Facebook account.</string>
+    <string name="com_facebook_requesterror_password_changed">Your Facebook password has changed. Please log into this app again to reconnect your Facebook account.</string>
+    <string name="com_facebook_requesterror_reconnect">Please log into this app again to reconnect your Facebook account.</string>
+    <string name="com_facebook_requesterror_permissions">This app doesn’t have permission to do this. To change permissions, try logging into the app again.</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TITLE">Permission required</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TEXT">"In order to play the game, you need to enable the Storage permission. Without access to the device's storage, the game can't be played."</string>
+    <string name="PERMISSION_STORAGE_DISABLED_TITLE">Permission error</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE">You need to enable the Contacts Permission to fully experience the game with Google Play Games Services.</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE_DENY_ALL">"Since you denied the Contacts permission, your application cannot log in to Play Games Services. Please go to the device's Settings to enable it."</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE">You need to enable the Storage Permission in order to play this game.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE_DENY_ALL">"You need to enable the Storage Permission in the app's settings in order to play this game."</string>
+    <string name="NOTIFY_MESSAGE_OK">Your game has been downloaded</string>
+    <string name="NOTIFY_MESSAGE_FAIL">The download could not be completed</string>
+    <string name="YES">Yes</string>
+    <string name="NO">No</string>
+    <string name="OK">OK</string>
+    <string name="RETRY_WIFI">Retry Wi-Fi</string>
+    <string name="CARRIER">Carrier</string>
+    <string name="CANCEL">Cancel</string>
+    <string name="EXIT">Exit</string>
+    <string name="DOWNLOADING">Downloading {SIZE} MB/{TOTAL_SIZE} MB...</string>
+    <string name="EXTRACTING">Installation in progress</string>
+    <string name="VERIFYING">Verifying files...</string>
+    <string name="NO_ENOUGH_SPACE_AVAILABLE">You do not have enough available space on your memory card to install the game. You need to delete {SIZE} MB from your applications (video, images).</string>
+    <string name="NO_EXTERNAL_STORAGE_FOUND">An SD card with at least {SIZE} MB free is required in order to download the additional data.</string>
+    <string name="MEEP_NO_SD">An SD Card with at least {SIZE} MB of free space is required to play the game.</string>
+    <string name="DOWNLOAD_FILES_QUESTION">The game requires additional data ({SIZE} MB) to run on your device. Do you want to launch the download now?</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION">We recommend switching to a Wi-Fi connection, otherwise data charges may apply during the download according to your plan or data package.</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION_3G_ORANGE_IL">To start downloading the game, please choose your connection. We recommend that you use a 3G network connection.</string>
+    <string name="WAIT_WHILE_ACTIVATING_WIFI">Please wait while your Wi-Fi connection is being activated</string>
+    <string name="ERROR_NO_WIFI_DETECTED">"No Wi-Fi connection detected.
+Do you want to retry your Wi-Fi connection now or go through your carrier network?"</string>
+    <string name="ERROR_NO_WIFI_DETECTED_2">No Wi-Fi connection detected. We will monitor the network and launch the download when a Wi-Fi connection is detected. You can also start the download anytime by selecting the game icon in your applications.</string>
+    <string name="ERROR_NO_WIFI_DETECTED_3G_ORANGE_IL">"No Wi-Fi connection detected.
+Do you want to retry your Wi-Fi connection now or go through your 3G network?"</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION">Do you wish to download the remaining data through your carrier network?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION_3G_ORANGE_IL">Do you wish to download the remaining data through your 3G network?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_EXTRA">Data charges may apply according to your data plan</string>
+    <string name="ERROR_NO_CARRIER_DATA_DETECTED">"No data connection detected.
+Do you want to activate your Wi-Fi connection?"</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE">You can start the download anytime through Wi-Fi or from your carrier network by selecting the game icon in your applications.</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_3G_ORANGE_IL">You can start the download anytime through Wi-Fi or from your 3G network by selecting the game icon in your applications.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE">Please do not turn off your device while the download is in progress.</string>
+    <string name="DOWNLOADING_SIMPLE">Downloading...</string>
+    <string name="NO_INTERNET_CONNECTION_FOUND">Please activate your internet connection in order to continue.</string>
+    <string name="RETRY_CONNECTION">Retry</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_CARRIER_NETWORK">You are downloading using a carrier network.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI2">You are downloading using Wi-Fi.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI">You are downloading using Wi-Fi.</string>
+    <string name="DOWNLOAD_SUCCESSFULLY">"The game has been successfully downloaded.
+Touch OK and start playing!"</string>
+    <string name="DOWNLOAD_SUCCESSFULLY_NO_TOUCH">"The game has been successfully downloaded.
+Select OK and start playing!"</string>
+    <string name="DOWNLOAD_FAIL">"A problem occurred and the download could not be completed successfully. Do you want to restart the download?
+An unstable network may cause problems when downloading."</string>
+    <string name="DOWNLOAD_FILE_CANCEL_QUESTION">Are you sure that you want to cancel the download and exit the game?</string>
+    <string name="STATE_SEND_REQUEST">Checking for a new version...</string>
+    <string name="STATE_NO_NEW_VERSION">There is no new version to update.</string>
+    <string name="STATE_CONFIRM_UPDATE">Do you want to update to the new version?</string>
+    <string name="STATE_MANDATORY_UPDATE">"An update is necessary to continue. Choose OK to update your game. 
+Selecting NO will cause your game to close until you have updated it."</string>
+    <string name="STATE_CONNECT_FAIL">Connection failed. Do you want to retry?</string>
+    <string name="INSTALLING">Installing...</string>
+    <string name="LATER">Later</string>
+    <string name="ERROR_NO_WIFI_DETECTED_MINIMAL">The download must be performed through a Wi-Fi connection and we did not detect any active connection. Do you want to configure your Wi-Fi connection now?</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_MINIMAL">"You can start the download at any time by selecting the game's icon in your applications list."</string>
+    <string name="USE_WIFI">Wi-Fi</string>
+    <string name="USE_3G">Carrier Network</string>
+    <string name="USE_3G_ORANGE_IL">3G</string>
+    <string name="CHECKING_REQUIRED_FILES">Checking required files...</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_GOOGLE_WAY">"We are having trouble identifying your device.
+Our support teams automatically received information about your phone and are trying to solve the issue for you.
+You can try to launch the game again in 48 h or, alternatively, you can contact our support team directly:
+support.android@gameloft.com."</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_CODE_DOWNLOAD">"Your device is not compatible with this game.
+Please request a refund."</string>
+    <string name="HEP_DEVICE_INVALID">This game can only be used on {DEVICE_NAMES}.</string>
+    <string name="JP_DH_SUBSCRIPTION">No account or credits</string>
+    <string name="JP_DH_SUBSCRIPTION_NO_NETWORK">No connection available</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_TITLE">Unknown Sources setting is disabled!</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_MESSAGE">Please enable the Unknown Sources option to continue the update process.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION1">View Settings</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION2">Cancel</string>
+    <string name="NO_GP_ACCOUNT_DETECTED">"You don't have a Google Play account registered. 
+Please add one and try again."</string>
+    <string name="GLIVE_EMBED_YES_EN">Yes</string>
+    <string name="GLIVE_EMBED_YES_FR">Oui</string>
+    <string name="GLIVE_EMBED_YES_DE">Ja</string>
+    <string name="GLIVE_EMBED_YES_IT">Sì</string>
+    <string name="GLIVE_EMBED_YES_SP">Sí</string>
+    <string name="GLIVE_EMBED_YES_JP">はい</string>
+    <string name="GLIVE_EMBED_YES_KR">예</string>
+    <string name="GLIVE_EMBED_YES_CN">是</string>
+    <string name="GLIVE_EMBED_YES_BR">Sim</string>
+    <string name="GLIVE_EMBED_YES_RU">Да</string>
+    <string name="GLIVE_EMBED_YES_ZT">是</string>
+    <string name="GLIVE_EMBED_NO_EN">No</string>
+    <string name="GLIVE_EMBED_NO_FR">Non</string>
+    <string name="GLIVE_EMBED_NO_DE">Nein</string>
+    <string name="GLIVE_EMBED_NO_IT">No</string>
+    <string name="GLIVE_EMBED_NO_SP">No</string>
+    <string name="GLIVE_EMBED_NO_JP">いいえ</string>
+    <string name="GLIVE_EMBED_NO_KR">아니요</string>
+    <string name="GLIVE_EMBED_NO_CN">否</string>
+    <string name="GLIVE_EMBED_NO_BR">Não</string>
+    <string name="GLIVE_EMBED_NO_RU">Нет</string>
+    <string name="GLIVE_EMBED_NO_ZT">否</string>
+    <string name="GLIVE_EMBED_BUY_OK_EN">Purchase successful.</string>
+    <string name="GLIVE_EMBED_BUY_OK_FR">Achat réussi.</string>
+    <string name="GLIVE_EMBED_BUY_OK_DE">Einkauf erfolgreich</string>
+    <string name="GLIVE_EMBED_BUY_OK_IT">Acquisto completato.</string>
+    <string name="GLIVE_EMBED_BUY_OK_SP">Compra realizada con éxito.</string>
+    <string name="GLIVE_EMBED_BUY_OK_JP">購入完了しました</string>
+    <string name="GLIVE_EMBED_BUY_OK_KR">구매 성공</string>
+    <string name="GLIVE_EMBED_BUY_OK_CN">购买成功</string>
+    <string name="GLIVE_EMBED_BUY_OK_BR">Compra efetuada com sucesso.</string>
+    <string name="GLIVE_EMBED_BUY_OK_RU">Покупка выполнена.</string>
+    <string name="GLIVE_EMBED_BUY_OK_ZT">购买成功</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_EN">Purchase unsuccessful.</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_FR">"Échec de l'achat."</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_DE">Einkauf fehlgeschlagen</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_IT">Acquisto non riuscito.</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_SP">No se ha podido completar la compra.</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_JP">購入できませんでした</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_KR">구매 실패</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_CN">购买失败</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_BR">Falha na compra.</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_RU">Покупка не выполнена.</string>
+    <string name="GLIVE_EMBED_BUY_FAIL_ZT">购买失败</string>
+    <string name="GLIVE_EMBED_OK_EN">OK</string>
+    <string name="GLIVE_EMBED_OK_FR">OK</string>
+    <string name="GLIVE_EMBED_OK_DE">OK</string>
+    <string name="GLIVE_EMBED_OK_IT">OK</string>
+    <string name="GLIVE_EMBED_OK_SP">Acep.</string>
+    <string name="GLIVE_EMBED_OK_JP">OK</string>
+    <string name="GLIVE_EMBED_OK_KR">OK</string>
+    <string name="GLIVE_EMBED_OK_CN">OK</string>
+    <string name="GLIVE_EMBED_OK_BR">OK</string>
+    <string name="GLIVE_EMBED_OK_RU">OK</string>
+    <string name="GLIVE_EMBED_OK_ZT">確定</string>
+    <string name="GLIVE_EMBED_CANCEL_EN">Cancel</string>
+    <string name="GLIVE_EMBED_CANCEL_FR">Annuler</string>
+    <string name="GLIVE_EMBED_CANCEL_DE">Abbrechen</string>
+    <string name="GLIVE_EMBED_CANCEL_IT">Annulla</string>
+    <string name="GLIVE_EMBED_CANCEL_SP">Cancelar</string>
+    <string name="GLIVE_EMBED_CANCEL_JP">キャンセル</string>
+    <string name="GLIVE_EMBED_CANCEL_KR">취소</string>
+    <string name="GLIVE_EMBED_CANCEL_CN">退出</string>
+    <string name="GLIVE_EMBED_CANCEL_BR">Cancelar</string>
+    <string name="GLIVE_EMBED_CANCEL_RU">Отмена</string>
+    <string name="GLIVE_EMBED_CANCEL_ZT">取消</string>
+    <string name="GLIVE_EMBED_LOADING_EN">Loading...</string>
+    <string name="GLIVE_EMBED_LOADING_FR">Chargement...</string>
+    <string name="GLIVE_EMBED_LOADING_DE">Lädt...</string>
+    <string name="GLIVE_EMBED_LOADING_IT">Caricamento in corso...</string>
+    <string name="GLIVE_EMBED_LOADING_SP">Cargando...</string>
+    <string name="GLIVE_EMBED_LOADING_JP">読み込んでいます...</string>
+    <string name="GLIVE_EMBED_LOADING_KR">불러오는 중...</string>
+    <string name="GLIVE_EMBED_LOADING_CN">载入中……</string>
+    <string name="GLIVE_EMBED_LOADING_BR">Carregando...</string>
+    <string name="GLIVE_EMBED_LOADING_RU">Загрузка...</string>
+    <string name="GLIVE_EMBED_LOADING_ZT">載入中…</string>
+    <string name="GLIVE_EMBED_NET_ERROR_EN">Cannot connect to server. No network found. Please try again later.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_FR">Impossible de se connecter au serveur. Aucun réseau trouvé. Veuillez réessayer plus tard.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_DE">Verbindung zum Server konnte nicht hergestellt werden. Kein Netzwerk gefunden. Versuche es bitte später noch einmal.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_IT">Impossibile connettersi al server. Rete non trovata. Si prega di riprovare più tardi.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_SP">No se puede conectar con el servidor. No se ha encontrado ninguna red disponible. Por favor, inténtalo más tarde.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_JP">サーバーに接続できません。ネットワークが見つかりません。のちほどもう一度お試しください。</string>
+    <string name="GLIVE_EMBED_NET_ERROR_KR">서버에 연결할 수 없습니다. 네트워크를 찾을 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_CN">無法連接伺服器。找不到網路。請稍後重試一次。</string>
+    <string name="GLIVE_EMBED_NET_ERROR_BR">Não há conexão disponível. Certifique-se de que seu aparelho está conectado à internet.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_RU">Невозможно соединиться с сервером. Сеть не найдена. Пожалуйста, попробуйте позже.</string>
+    <string name="GLIVE_EMBED_NET_ERROR_ZT">無法連接伺服器。找不到網路。請稍後重試一次。</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_EN">Do you really want to exit?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_FR">Quitter ?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_DE">Spiel wirklich beenden?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_IT">Vuoi davvero uscire?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_SP">¿Seguro que quieres salir?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_JP">終了します。よろしいですか？</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_KR">종료하시겠습니까?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_CN">你确定要退出吗？</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_BR">Deseja realmente sair?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_RU">Выйти?</string>
+    <string name="GLIVE_EMBED_EXIT_CONFIRM_ZT">你确定要退出吗？</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_EN">Do you really want to go back to the game?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_FR">Revenir au jeu ?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_DE">Wirklich zum Spiel zurückkehren?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_IT">Vuoi davvero tornare al gioco?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_SP">¿Seguro que quieres volver al juego?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_JP">ゲームに戻りますか？</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_KR">게임으로 돌아가시겠습니까?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_CN">你确定要返回游戏中吗？</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_BR">Deseja realmente voltar ao jogo?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_RU">Вернуться в игру?</string>
+    <string name="GLIVE_EMBED_B2G_CONFIRM_ZT">你确定要返回游戏中吗？</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_EN">"The selected game is no longer installed. 
+Would you like to download it again?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_FR">"Le jeu sélectionné n'est plus installé. 
+Le télécharger à nouveau ?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_DE">"Das ausgewählte Spiel ist nicht mehr installiert.
+Möchtest du es erneut herunterladen?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_IT">"Il gioco selezionato non è più installato.
+Vuoi scaricarlo di nuovo?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_SP">"El juego seleccionado ya no está instalado.
+¿Quieres volver a descargarlo?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_JP">"当該のゲームはすでに削除されています。
+再度ダウンロードしますか？"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_KR">"선택한 게임이 더 이상 설치되어 있지 않습니다. 
+다시 다운로드하시겠습니까?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_CN">"所选择的游戏已卸载。
+你是否要重新下载？"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_BR">"O jogo selecionado não está mais instalado. 
+Deseja baixá-lo novamente?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_RU">"Выбранной игры нет на устройстве. 
+Хотите скачать ее еще раз?"</string>
+    <string name="GLIVE_EMBED_INSTALL_GAME_ZT">"所选择的游戏已卸载。
+你是否要重新下载？"</string>
+    <string name="GLIVE_EMBED_PROCESSING_EN">Processing…</string>
+    <string name="GLIVE_EMBED_PROCESSING_FR">Traitement...</string>
+    <string name="GLIVE_EMBED_PROCESSING_DE">Prozess wird ausgeführt...</string>
+    <string name="GLIVE_EMBED_PROCESSING_IT">Elaborazione in corso…</string>
+    <string name="GLIVE_EMBED_PROCESSING_SP">Procesando...</string>
+    <string name="GLIVE_EMBED_PROCESSING_JP">処理中…</string>
+    <string name="GLIVE_EMBED_PROCESSING_KR">처리하는 중...</string>
+    <string name="GLIVE_EMBED_PROCESSING_CN">处理中……</string>
+    <string name="GLIVE_EMBED_PROCESSING_BR">Processando...</string>
+    <string name="GLIVE_EMBED_PROCESSING_RU">Обработка...</string>
+    <string name="GLIVE_EMBED_PROCESSING_ZT">处理中……</string>
+    <string name="GLIVE_EMBED_RETRY_EN">Retry</string>
+    <string name="GLIVE_EMBED_RETRY_FR">Réessayer</string>
+    <string name="GLIVE_EMBED_RETRY_DE">Erneut versuchen</string>
+    <string name="GLIVE_EMBED_RETRY_IT">Riprova</string>
+    <string name="GLIVE_EMBED_RETRY_SP">Reintentar</string>
+    <string name="GLIVE_EMBED_RETRY_JP">リトライ</string>
+    <string name="GLIVE_EMBED_RETRY_KR">재시도</string>
+    <string name="GLIVE_EMBED_RETRY_CN">重试</string>
+    <string name="GLIVE_EMBED_RETRY_BR">Tentar novamente</string>
+    <string name="GLIVE_EMBED_RETRY_RU">Еще раз</string>
+    <string name="GLIVE_EMBED_RETRY_ZT">重试</string>
+    <string name="GLIVE_EMBED_EXIT_EN">Exit</string>
+    <string name="GLIVE_EMBED_EXIT_FR">Quitter</string>
+    <string name="GLIVE_EMBED_EXIT_DE">Beenden</string>
+    <string name="GLIVE_EMBED_EXIT_IT">Esci</string>
+    <string name="GLIVE_EMBED_EXIT_SP">Salir</string>
+    <string name="GLIVE_EMBED_EXIT_JP">終了</string>
+    <string name="GLIVE_EMBED_EXIT_KR">종료</string>
+    <string name="GLIVE_EMBED_EXIT_CN">退出</string>
+    <string name="GLIVE_EMBED_EXIT_BR">Sair</string>
+    <string name="GLIVE_EMBED_EXIT_RU">Выход</string>
+    <string name="GLIVE_EMBED_EXIT_ZT">退出</string>
+    <string name="GLIVE_EMBED_DONE_EN">Done</string>
+    <string name="GLIVE_EMBED_DONE_FR">Terminé</string>
+    <string name="GLIVE_EMBED_DONE_DE">Fertig</string>
+    <string name="GLIVE_EMBED_DONE_IT">Fatto</string>
+    <string name="GLIVE_EMBED_DONE_SP">Hecho</string>
+    <string name="GLIVE_EMBED_DONE_JP">完了</string>
+    <string name="GLIVE_EMBED_DONE_KR">완료</string>
+    <string name="GLIVE_EMBED_DONE_CN">完成</string>
+    <string name="GLIVE_EMBED_DONE_BR">Enviar</string>
+    <string name="GLIVE_EMBED_DONE_RU">Готово</string>
+    <string name="GLIVE_EMBED_DONE_ZT">完成</string>
+    <string name="billing_not_supported_title">Unable to make purchases</string>
+    <string name="billing_not_supported_message">"The Google Play Store billing service is not available at this time. You can continue to use this app, but you won't be able to make any purchases."</string>
+    <string name="cannot_connect_title">Unable to connect to Google Play Store</string>
+    <string name="cannot_connect_message">"This app cannot connect to Google Play Store. Your version of Google Play Store may be outdated. You can continue to use this app, but you won't be able to make any purchases."</string>
+    <string name="waitting_confirm">"We are waiting for Google to validate your purchase. Once the purchase is complete, we'll update your item list."</string>
+    <string name="pending_transaction">You have a pending transaction.</string>
+    <string name="purchase_success">Purchase successful.</string>
+    <string name="purchase_unsuccess">Purchase unsuccessful.</string>
+    <string name="iab_retry">Retry</string>
+    <string name="iab_cancel">Cancel</string>
+    <string name="iab_ok">OK</string>
+    <string name="CHECKING_LICENSE">Checking license...</string>
+    <string name="UNLICENSED_DIALOG_TITLE">Check License</string>
+    <string name="UNLICENSED_DIALOG_BODY">Invalid license</string>
+    <string name="BUY_BUTTON">Buy game</string>
+    <string name="QUIT_BUTTON">Exit</string>
+    <string name="RETRY">Retry</string>
+    <string name="NETWORK_ERROR_TITLE">Attention</string>
+    <string name="NETWORK_ERROR_BODY">A network error has occurred. Would you like to try again?</string>
+    <string name="IAB20_SK_OK">Ok</string>
+    <string name="IAB20_SK_BACK">Back</string>
+    <string name="IAB20_SK_NEXT">Next</string>
+    <string name="IAB_TRANSACTION_FAILED">Transaction failed</string>
+    <string name="IAB_SKB_OK">OK</string>
+    <string name="IAB_A">OlI1MEX2NDc</string>
+    <string name="IAB_B">SUFC</string>
+    <string name="IAB_C">Lw==</string>
+    <string name="IAB_D">YnBuZA==</string>
+    <string name="IAB_E">dG1sdA==</string>
+    <string name="IAB_F">cnN0bQ==</string>
+    <string name="IAB_G">Y2gwcjJk</string>
+    <string name="IAB_H">ZGNocnJnbg==</string>
+    <string name="IAB_I">bnR0MWQ=</string>
+    <string name="IAB_J">TjN0bQ==</string>
+    <string name="IAB_K">czAwdDM=</string>
+    <string name="IAB_L">d3Q3NQ==</string>
+    <string name="IAB_M">b2Rpdw==</string>
+    <string name="IAB_N">Z3Jwc3Q1</string>
+    <string name="IAB_O">ODI1NTY2NDc=</string>
+    <string name="IAB_P">NjM0MTY2ODM=</string>
+    <string name="IAB_Q">NDM0MTExMzM=</string>
+    <string name="IAB_R">ZmFsc2U=</string>
+    <string name="IAB_S">dHJ1ZQ==</string>
+    <string name="IAB_T">NTY5bjFE</string>
+    <string name="IAB_U">TjVUODhJNw==</string>
+    <string name="IAB_V">bm90aWZpY2F0aW9uX2lk</string>
+    <string name="IAB_W">Y29tLmFuZHJvaWQudmVuZGluZy5iaWxsaW5nLklOX0FQUF9OT1RJRlk=</string>
+    <string name="IAB_X">Y29tLmFuZHJvaWQudmVuZGluZy5iaWxsaW5nLlJFU1BPTlNFX0NPREU=</string>
+    <string name="IAB_Y">cmVzcG9uc2VfY29kZQ==</string>
+    <string name="IAB_Z">MklBQjU=</string>
+    <string name="IAB_AA">MS8z</string>
+    <string name="IAB_AB">MmJwbmRi</string>
+    <string name="IAB_AC">M3RtbHRh</string>
+    <string name="IAB_AD">NHJzdG1k</string>
+    <string name="IAB_AE">NmNoMHIyZGE=</string>
+    <string name="IAB_AF">OGRjaHJyZ24y</string>
+    <string name="IAB_AG">MG50dDFkMg==</string>
+    <string name="IAB_AH">OXMwMHQzMA==</string>
+    <string name="IAB_AI">N04zdG0z</string>
+    <string name="IAB_AJ">MWdycHN0NTA=</string>
+    <string name="IAB_AK">NGZhbHNlLw==</string>
+    <string name="IAB_AL">N3RydWUt</string>
+    <string name="IAB_AM">YW9kaXc3</string>
+    <string name="IAB_AN">MTU2OW4xRDk=</string>
+    <string name="IAB_AO">cnBlbmQ=</string>
+    <string name="IAB_AP">cmxpc3Q=</string>
+    <string name="IAB_AQ">cml0ZW0=</string>
+    <string name="IAB_AR">cmNoYXJpZA==</string>
+    <string name="IAB_AS">cmNoYXJyZWdpb24=</string>
+    <string name="IAB_AT">cnN0YXRl</string>
+    <string name="IAB_AU" />
+    <string name="IGB_LOADING_EN">Loading...</string>
+    <string name="IGB_LOADING_FR">Chargement...</string>
+    <string name="IGB_LOADING_DE">Lädt...</string>
+    <string name="IGB_LOADING_IT">Caricamento in corso...</string>
+    <string name="IGB_LOADING_SP">Cargando...</string>
+    <string name="IGB_LOADING_JP">読み込んでいます...</string>
+    <string name="IGB_LOADING_KR">불러오는 중...</string>
+    <string name="IGB_LOADING_CN">载入中……</string>
+    <string name="IGB_LOADING_BR">Carregando...</string>
+    <string name="IGB_LOADING_RU">Загрузка...</string>
+    <string name="IGB_LOADING_TR">Yüklüyor...</string>
+    <string name="IGB_NET_ERROR_EN">Cannot connect to server. No network found. Please try again later.</string>
+    <string name="IGB_NET_ERROR_FR">Impossible de se connecter au serveur. Aucun réseau trouvé. Veuillez réessayer plus tard.</string>
+    <string name="IGB_NET_ERROR_DE">Verbindung zum Server konnte nicht hergestellt werden. Kein Netzwerk gefunden. Versuche es bitte später noch einmal.</string>
+    <string name="IGB_NET_ERROR_IT">Impossibile connettersi al server. Rete non trovata. Si prega di riprovare più tardi.</string>
+    <string name="IGB_NET_ERROR_SP">No se puede conectar con el servidor. No se ha encontrado ninguna red disponible. Por favor, inténtalo más tarde.</string>
+    <string name="IGB_NET_ERROR_JP">サーバーに接続できません。ネットワークが見つかりません。のちほどもう一度お試しください。</string>
+    <string name="IGB_NET_ERROR_KR">서버에 연결할 수 없습니다. 네트워크를 찾을 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="IGB_NET_ERROR_CN">無法連接伺服器。找不到網路。請稍後重試一次。</string>
+    <string name="IGB_NET_ERROR_BR">Não há conexão disponível. Certifique-se de que seu aparelho está conectado à internet.</string>
+    <string name="IGB_NET_ERROR_RU">Невозможно соединиться с сервером. Сеть не найдена. Пожалуйста, попробуйте позже.</string>
+    <string name="IGB_NET_ERROR_TR">Sunucuya bağlanamıyor. Ağ bulunamadı. Lütfen sonra tekrar dene.</string>
+    <string name="IGB_OK_EN">OK</string>
+    <string name="IGB_OK_FR">OK</string>
+    <string name="IGB_OK_DE">OK</string>
+    <string name="IGB_OK_IT">OK</string>
+    <string name="IGB_OK_SP">Acep.</string>
+    <string name="IGB_OK_JP">OK</string>
+    <string name="IGB_OK_KR">OK</string>
+    <string name="IGB_OK_CN">OK</string>
+    <string name="IGB_OK_BR">OK</string>
+    <string name="IGB_OK_RU">OK</string>
+    <string name="IGB_OK_TR">Tamam</string>
+    <string name="IGP_LOADING_EN">Loading...</string>
+    <string name="IGP_LOADING_FR">Chargement...</string>
+    <string name="IGP_LOADING_DE">Lädt...</string>
+    <string name="IGP_LOADING_IT">Caricamento in corso...</string>
+    <string name="IGP_LOADING_SP">Cargando...</string>
+    <string name="IGP_LOADING_JP">読み込んでいます...</string>
+    <string name="IGP_LOADING_KR">불러오는 중...</string>
+    <string name="IGP_LOADING_CN">载入中……</string>
+    <string name="IGP_LOADING_BR">Carregando...</string>
+    <string name="IGP_LOADING_RU">Загрузка...</string>
+    <string name="IGP_LOADING_TR">Yüklüyor...</string>
+    <string name="IGP_LOADING_AR">جاري التحميل...</string>
+    <string name="IGP_LOADING_TH">กำลังโหลด...</string>
+    <string name="IGP_LOADING_ID">Memuat...</string>
+    <string name="IGP_LOADING_VI">Đang tải...</string>
+    <string name="IGP_LOADING_ZT">載入中...</string>
+    <string name="IGP_NET_ERROR_EN">No Internet connection available. Please make sure your device is connected to the Internet.</string>
+    <string name="IGP_NET_ERROR_FR">Aucune connexion Internet disponible. Veuillez vous assurer que votre appareil est connecté à Internet</string>
+    <string name="IGP_NET_ERROR_DE">Keine Internetverbindung verfügbar. Versichere dich bitte, dass dein Gerät mit dem Internet verbunden ist.</string>
+    <string name="IGP_NET_ERROR_IT">Connessione internet non disponibile. Assicurati che il tuo dispositivo sia connesso a internet.</string>
+    <string name="IGP_NET_ERROR_SP">No hay ninguna conexión a internet disponible. Por favor, asegúrate de que tu dispositivo esté conectado a internet.</string>
+    <string name="IGP_NET_ERROR_JP">"インターネット接続を利用できません
+デバイスがインターネットに接続されているかご確認ください"</string>
+    <string name="IGP_NET_ERROR_KR">인터넷에 연결되어 있지 않습니다. 장치가 인터넷에 연결되어 있는지 확인하세요.</string>
+    <string name="IGP_NET_ERROR_CN">无网络连接。请确认您的设备已经连入网络。</string>
+    <string name="IGP_NET_ERROR_BR">Não há conexão disponível. Certifique-se de que seu aparelho está conectado à internet.</string>
+    <string name="IGP_NET_ERROR_RU">Невозможно соединиться с сервером. Сеть не найдена. Пожалуйста, попробуйте позже.</string>
+    <string name="IGP_NET_ERROR_TR">İnternet bağlantısı yok. Lütfen cihazının internete bağlı olduğundan emin ol.</string>
+    <string name="IGP_NET_ERROR_AR">لا يوجد اتصال بالإنترنت. يُرجى التحقق من أن جهازك متصل بالإنترنت.</string>
+    <string name="IGP_NET_ERROR_TH">ไม่พบ|การเชื่อมต่อ|อินเทอร์เน็ต |กรุณา|ตรวจสอบ|ว่า|เครื่อง|ของคุณ|ได้|เชื่อมต่อ|กับ|อินเทอร์เน็ต</string>
+    <string name="IGP_NET_ERROR_ID">Koneksi Internet saat ini tidak tersedia. Pastikan perangkatmu sudah terhubung dengan Internet.</string>
+    <string name="IGP_NET_ERROR_VI">Không có kết nối Internet. Xin đảm bảo thiết bị của bạn đã kết nối Internet.</string>
+    <string name="IGP_NET_ERROR_ZT">無可用網路連接，請確定您的設備已聯網。</string>
+    <string name="IGP_OK_EN">OK</string>
+    <string name="IGP_OK_FR">OK</string>
+    <string name="IGP_OK_DE">OK</string>
+    <string name="IGP_OK_IT">OK</string>
+    <string name="IGP_OK_SP">Acep.</string>
+    <string name="IGP_OK_JP">OK</string>
+    <string name="IGP_OK_KR">OK</string>
+    <string name="IGP_OK_CN">OK</string>
+    <string name="IGP_OK_BR">OK</string>
+    <string name="IGP_OK_RU">OK</string>
+    <string name="IGP_OK_TR">OK</string>
+    <string name="IGP_OK_AR">موافق</string>
+    <string name="IGP_OK_TH">ตกลง</string>
+    <string name="IGP_OK_ID">OK</string>
+    <string name="IGP_OK_VI">OK</string>
+    <string name="IGP_OK_ZT">OK</string>
+    <string name="PARENT_INFO_01_EN">PARENT INFO</string>
+    <string name="PARENT_INFO_02_EN">"Thanks for stopping by, parents! 
+You can open up bonus content for even more fun by purchasing Blue and Gold Credits. 
+If that's not cool with you, you can control this kind of transaction for your kids simply by adjusting your device settings. Just like that, you have total control over what can or can't be bought in the game. 
+ 
+Passwords are a great way to make sure nobody but you can make in-app purchases on Google Play. 
+Here are some quick steps to do this: 
+Go to the Google Play Store app >> Touch the Play Store icon >> Settings >> User Controls -- Select \"Require password for purchases.\" 
+Naturally, it's a good idea to keep your password a secret, even from your kids. 
+Please review your device's user manual or contact your device manufacturer for additional information."</string>
+    <string name="PI_ACCEPT_EN">ACCEPT</string>
+    <string name="PARENT_INFO_01_BR">INFORMAÇÃO AOS PAIS</string>
+    <string name="PARENT_INFO_02_BR">"Obrigado pela atenção, pais! 
+É possível desbloquear conteúdo adicional para aumentar a diversão comprando créditos em Azul e Dourado. 
+Caso você não concorde com isso, é possível restringir o acesso a esse tipo de transação para os seus filhos. Basta ajustar as configurações do seu aparelho. Dessa forma, você pode controlar o que pode ou não ser comprado no jogo. 
+ 
+Senhas são uma excelente maneira de evitar que alguém faça compras em seu nome na Google Play. 
+Aqui estão os passos para ativar esta função: 
+Acesse a Google Play >> Aperte o botão do Menu >> Configurações >> Controles de usuário - Selecione \"Usar PIN para compras\" ou \"Senha\" (você deverá digitar sua senha) 
+Naturalmente, é uma boa ideia não compartilhar esta senha nem mesmo com seus filhos. 
+Favor verificar o manual do seu aparelho ou entrar em contato com o fabricante para obter maiores informações."</string>
+    <string name="PI_ACCEPT_BR">ACEITAR</string>
+    <string name="PARENT_INFO_01_CN">家長資訊</string>
+    <string name="PARENT_INFO_02_CN">"家長們，感謝您的來訪！ 
+您可以透過購買藍色額度和金色額度來啟用更多有趣的內容。 
+如果您認為這並不妥當，還可以為您的孩子管理此類交易，只需簡單調整您的裝置設定即可。就是如此簡單，您可以完全掌控遊戲中能購買和不能購買的內容。 
+
+密碼可以有效確保您是唯一可以在Google Play進行應用程式內購買的人。 
+以下為一些快速執行步驟： 
+前往Google Play商店應用程式 >> 按「Play商店」圖示 >> 「設定」>>「使用者控制項」─ 選擇「需要密碼才能購物」 
+請確保密碼的保密性，不要讓孩子知道密碼。 
+欲獲取額外資訊，請查看裝置的使用說明或聯絡該裝置的製造商。"</string>
+    <string name="PI_ACCEPT_CN">接受</string>
+    <string name="PARENT_INFO_01_DE">ELTERN-INFO</string>
+    <string name="PARENT_INFO_02_DE">"Danke fürs Vorbeischauen, liebe Eltern! 
+Sie können Bonusinhalte für noch mehr Spaß aktivieren, indem Sie Blaue und Goldene Credits kaufen. 
+Sie können allerdings diese Art von Transaktionen für Ihre Kinder einschränken, indem Sie die Geräteeinstellungen entsprechend anpassen. Damit haben Sie die vollständige Kontrolle darüber, was im Spiel gekauft werden kann. 
+ 
+Durch die Verwendung eines Passworts können Sie sicherstellen, dass niemand außer Ihnen In-App-Käufe bei Google Play tätigen kann. 
+Befolgen Sie dazu diese Schritte: 
+Rufen Sie die Google Play Store-App auf. Berühren Sie das Play Store-Symbol und wählen Sie Einstellungen >> Nutzersteuerung. Wählen Sie \"Passwort für Käufe erforderlich\". 
+Es ist sinnvoll, Ihr Passwort auch vor Ihren Kindern geheim zu halten. 
+Mehr Informationen sind im Benutzerhandbuch Ihres Geräts zu finden oder direkt beim Hersteller erhältlich."</string>
+    <string name="PI_ACCEPT_DE">AKZEPTIEREN</string>
+    <string name="PARENT_INFO_01_FR">INFORMATIONS PARENTALES</string>
+    <string name="PARENT_INFO_02_FR">"Chers parents, merci de votre visite ! 
+Vous pouvez accéder à du contenu supplémentaire en achetant des Crédits Bleus et Or. 
+Si cela ne vous convient pas, vous pouvez contrôler ce type de transaction pour vos enfants en procédant à quelques réglages sur votre appareil. Ainsi, vous aurez un contrôle total sur ce qui peut être acheté ou non dans le jeu. 
+ 
+Les mots de passe sont un bon moyen de s'assurer que personne d'autre que vous ne peut effectuer d'achats intégrés sur Google Play. 
+Pour ce faire, procédez comme suit : 
+Allez sur l'application Google Play Store >> Touchez l'icône Play Store >> Paramètres >> Commandes utilisateur -- Sélectionnez \"Mot de passe requis pour les achats.\" 
+Bien entendu, il est conseillé de ne pas divulguer ce mot de passe, même à vos enfants. 
+Pour plus d'informations, consultez le mode d'emploi de votre appareil ou contactez le fabricant."</string>
+    <string name="PI_ACCEPT_FR">ACCEPTER</string>
+    <string name="PARENT_INFO_01_IT">INFORMAZIONI PER I GENITORI</string>
+    <string name="PARENT_INFO_02_IT">"Cari genitori, grazie per l'attenzione! 
+Per divertirsi ancora di più, è possibile accedere a contenuti bonus acquistando Crediti Blu e Dorati. 
+Se volete evitare che ciò accada, potete controllare questo tipo di transazioni modificando le impostazioni del dispositivo. In questo modo, avrete il controllo totale su cosa possa o non possa essere comprato all'interno del gioco. 
+ 
+La password è un ottimo modo per assicurarsi che nessuno tranne voi possa fare acquisti In-app su Google Play. 
+Ecco come procedere: 
+- Aprite l'applicazione Play Store di Google >> Toccate l'icona Play Store >> Impostazioni >> Controlli utente - Selezionate \"Richiedi password per gli acquisti\". 
+Ovviamente, è meglio non comunicare la password a nessuno, nemmeno ai propri figli. 
+Consultate il manuale del dispositivo o contattate il produttore del dispositivo per ulteriori informazioni."</string>
+    <string name="PI_ACCEPT_IT">ACCETTA</string>
+    <string name="PARENT_INFO_01_JP">保護者の方へ</string>
+    <string name="PARENT_INFO_02_JP">"ブルークレジットやゴールドクレジットを購入することで様々なコンテンツをご利用いただけます。 
+お子様がゲーム内で課金をすることを制限したい場合は、ご利用のデバイスの設定を変更してください。デバイスの設定を変更して制限を設けることでアプリ内課金の管理を行うことができます。 
+
+パスワードを利用することでGoogle Playにおけるアプリ内課金をお客様本人のご利用のみに制限することができます。方法は以下をご参照ください。 
+
+- Google Playストアアプリ >> Playストア >> 設定 >> ユーザーコントロール >> 「購入時にパスワードが必要」を選択 
+パスワードはお子様の目の届かないところに保管してください。 
+
+詳細につきましてはご利用のデバイスの取扱説明書をご確認ください。またはデバイス製造元にお問い合わせください。"</string>
+    <string name="PI_ACCEPT_JP">同意する</string>
+    <string name="PARENT_INFO_01_KR">보호자를 위한 정보</string>
+    <string name="PARENT_INFO_02_KR">"안녕하세요. 이 게임을 선택해 주셔서 감사합니다! 
+원한다면 청색과 금색 크레딧을 구매하고 더 흥미 진진한 게임을 즐기면서 더 많은 동전을 살 수 있습니다. 
+이러한 구매를 원치 않으시면 기기의 설정을 조정하여 아이들의 구매 활동을 방지할 수 있습니다. 
+ 
+비밀번호를 설정하여 Google Play에서 귀하 외의 다른 사람의 앱 내부결제를 방지하세요. 
+아래 단계와 같이 설정할 수 있습니다. 
+- Google Play 스토어 앱으로 이동 >> Play 스토어 아이콘 터치 >> 환경설정(Settings) >> 사용자 컨트롤(User Controls)로 이동하고 “구매 시 비밀번호 입력(Require password for purchases)\" 선택 
+당연히 비밀번호는 타인에게 노출되어서는 안 되며, 아이들이라 할지라도 예외는 아닙니다. 
+자세한 정보는 해당 장치의 사용 설명서를 확인하거나 장치 제조업체에 문의하시기 바랍니다."</string>
+    <string name="PI_ACCEPT_KR">수락</string>
+    <string name="PARENT_INFO_01_RU">ДЛЯ РОДИТЕЛЕЙ</string>
+    <string name="PARENT_INFO_02_RU">"Спасибо, что зашли к нам, уважаемые родители! 
+Чтобы сделать игру более интересной, игрок может приобрести дополнительные предметы и возможности прямо в игре для получения синих и золотых кредитов. 
+Если для вас это неприемлемо, вы можете установить контроль за покупками ребенка, изменив настройки устройства. Таким образом, ребенок будет совершать любые игровые покупки исключительно с вашего ведома и разрешения. 
+ 
+Пароли дают гарантию, что никто, кроме вас, не имеет право осуществлять внутриигровые покупки в Google Play. 
+Измените настройки на своем устройстве: 
+Зайдите в Google Play Store >> Нажмите на значок Play Store >> Настройки >> Управление - Выберите Использовать пароль при покупке. 
+Разумеется, пароль не стоит сообщать никому, даже детям. 
+Изучите инструкцию к устройству или обратитесь к производителю для получения дополнительной информации."</string>
+    <string name="PI_ACCEPT_RU">ПРИНЯТЬ</string>
+    <string name="PARENT_INFO_01_SP">INFORMACIÓN PARA LOS PADRES</string>
+    <string name="PARENT_INFO_02_SP">"A todos los padres, ¡gracias por su atención! 
+Existe la opción de desbloquear contenidos adicionales para una mayor diversión comprando créditos azules y de oro. 
+Si no están de acuerdo, pueden configurar este tipo de transacciones para el uso de sus hijos en los ajustes del dispositivo. De esta manera, tendrán un control total sobre lo que se puede y no se puede comprar en el juego. 
+
+Las contraseñas son una buena manera de asegurarse de que nadie salvo ustedes puede realizar compras dentro de la aplicación en Google Play. 
+Sigan estos pasos: 
+- Accedan a la aplicación Google Play Store >> Toquen el icono de Play Store >> Ajustes >> Controles de usuario - Seleccionen \"Solicitar contraseña para compras\". 
+Sería una buena idea mantener en secreto la contraseña, incluso para sus hijos. 
+Para más información comprueben el manual de usuario de su dispositivo o pónganse en contacto con el fabricante."</string>
+    <string name="PI_ACCEPT_SP">ACEPTAR</string>
+    <string name="PARENT_INFO_01_TR">EBEVEYN BİLGİLENDİRME</string>
+    <string name="PARENT_INFO_02_TR">"Ebeveynler, uğradığınız için teşekkürler! Mavi ve Altın Kredi satın alınıp bonus içerikler açılarak oyun daha da eğlenceli hale getirilebilir. Bunu istemezseniz, cihaz seçeneklerini ayarlayarak bu tür işlemleri çocuklarınız için kontrol edebilirsiniz. Böylece oyunda ne satın alınıp ne satın alınamayacağını tamamen siz belirlersiniz. 
+
+Şifre kullanımı, Google Play'de sizin dışınızda kimsenin uygulama içi satın alım yapamamasını sağlamanın iyi bir yoludur. 
+Bunu çabucak şöyle yaparsınız: 
+Google Play Store uygulamasına gidin >> Play Store simgesine dokunun >> Ayarlar >> Kullanıcı Kontrolleri - \"Satın alımlar için şifre kullan\" seçeneğini seçin. 
+Doğal olarak şifrenizi çocuklarınız dahil herkesten gizlemeniz iyi bir fikirdir. 
+Lütfen ek bilgi için cihazınızın kullanma kılavuzunu kullanın veya cihaz üreticisiyle temasa geçin."</string>
+    <string name="PI_ACCEPT_TR">KABUL ET</string>
+    <string name="app_name">Modern Combat 4</string>
+    <string name="game_api_app_id">41177891319</string>
+    <string name="game_api_server_client_id">41177891319-catnsqcu4qthjr5gmt8g1krs7nus0k15.apps.googleusercontent.com</string>
+    <string name="game_api_achievement_athletic_training">CgkI94OTs5kBEAIQAQ</string>
+    <string name="game_api_achievement_aim_training">CgkI94OTs5kBEAIQAg</string>
+    <string name="game_api_achievement_teamwork">CgkI94OTs5kBEAIQAw</string>
+    <string name="game_api_achievement_like_tank">CgkI94OTs5kBEAIQBA</string>
+    <string name="game_api_achievement_multitasking">CgkI94OTs5kBEAIQBQ</string>
+    <string name="game_api_achievement_white_death">CgkI94OTs5kBEAIQBg</string>
+    <string name="game_api_achievement_that_was_luck">CgkI94OTs5kBEAIQBw</string>
+    <string name="game_api_achievement_splash_damage">CgkI94OTs5kBEAIQCA</string>
+    <string name="game_api_achievement_allmighty">CgkI94OTs5kBEAIQCQ</string>
+    <string name="game_api_achievement_universal_migrator">CgkI94OTs5kBEAIQCg</string>
+    <string name="game_api_achievement_first_ice">CgkI94OTs5kBEAIQCw</string>
+    <string name="game_api_achievement_world_tour">CgkI94OTs5kBEAIQDA</string>
+    <string name="game_api_achievement_lucky_streak">CgkI94OTs5kBEAIQDQ</string>
+    <string name="game_api_achievement_MVP">CgkI94OTs5kBEAIQDg</string>
+    <string name="game_api_achievement_precious">CgkI94OTs5kBEAIQDw</string>
+    <string name="game_api_achievement_greedy">CgkI94OTs5kBEAIQEA</string>
+    <string name="game_api_achievement_hips">CgkI94OTs5kBEAIQEQ</string>
+    <string name="game_api_achievement_conqueror">CgkI94OTs5kBEAIQEg</string>
+    <string name="game_api_achievement_bodyguard">CgkI94OTs5kBEAIQEw</string>
+    <string name="game_api_achievement_survivor">CgkI94OTs5kBEAIQFA</string>
+    <string name="game_api_achievement_chicken">CgkI94OTs5kBEAIQFQ</string>
+    <string name="game_api_achievement_ricochet">CgkI94OTs5kBEAIQFg</string>
+    <string name="game_api_achievement_furiously_fast">CgkI94OTs5kBEAIQFw</string>
+    <string name="game_api_achievement_death_from_above">CgkI94OTs5kBEAIQGA</string>
+    <string name="game_api_achievement_commando">CgkI94OTs5kBEAIQGQ</string>
+    <string name="game_api_achievement_bulls_eye">CgkI94OTs5kBEAIQGg</string>
+    <string name="game_api_achievement_eagle_eye">CgkI94OTs5kBEAIQGw</string>
+    <string name="game_api_achievement_dragon_eye">CgkI94OTs5kBEAIQHA</string>
+    <string name="game_api_achievement_thrifty">CgkI94OTs5kBEAIQHQ</string>
+    <string name="game_api_achievement_pacifist">CgkI94OTs5kBEAIQHg</string>
+    <string name="game_api_achievement_elusive">CgkI94OTs5kBEAIQHw</string>
+    <string name="game_api_achievement_incoming">CgkI94OTs5kBEAIQIA</string>
+    <string name="game_api_achievement_shopping_time">CgkI94OTs5kBEAIQIQ</string>
+    <string name="game_api_achievement_beach_run">CgkI94OTs5kBEAIQIg</string>
+    <string name="game_api_achievement_page_flippin">CgkI94OTs5kBEAIQIw</string>
+    <string name="game_api_achievement_run_anderson_run">CgkI94OTs5kBEAIQJA</string>
+    <string name="game_api_achievement_running_business">CgkI94OTs5kBEAIQJQ</string>
+    <string name="game_api_achievement_paradise_run">CgkI94OTs5kBEAIQJg</string>
+    <string name="game_api_achievement_rooftop_runner">CgkI94OTs5kBEAIQJw</string>
+    <string name="game_api_achievement_catch_train">CgkI94OTs5kBEAIQKA</string>
+    <string name="game_api_achievement_blitzkrieg">CgkI94OTs5kBEAIQKQ</string>
+    <string name="game_api_achievement_marathon_training">CgkI94OTs5kBEAIQKg</string>
+    <string name="game_api_achievement_penguin_rush">CgkI94OTs5kBEAIQKw</string>
+    <string name="game_api_achievement_arms_race">CgkI94OTs5kBEAIQLA</string>
+    <string name="game_api_achievement_need_vacation">CgkI94OTs5kBEAIQLQ</string>
+    <string name="game_api_achievement_extremely_new">CgkI94OTs5kBEAIQLg</string>
+    <string name="game_api_achievement_live_hard">CgkI94OTs5kBEAIQLw</string>
+    <string name="game_api_achievement_die_extreme">CgkI94OTs5kBEAIQMA</string>
+    <string name="game_api_achievement_modern_combat_elite">CgkI94OTs5kBEAIQMQ</string>
+    <string name="game_api_leaderboard_credit">CgkI94OTs5kBEAIQMg</string>
+    <string name="game_api_leaderboard_kill">CgkI94OTs5kBEAIQMw</string>
+    <string name="common_google_play_services_install_title">Get Google Play services</string>
+    <string name="common_google_play_services_install_text_phone">"This app won't run without Google Play services, which are missing from your phone."</string>
+    <string name="common_google_play_services_install_text_tablet">"This app won't run without Google Play services, which are missing from your tablet."</string>
+    <string name="common_google_play_services_install_button">Get Google Play services</string>
+    <string name="common_google_play_services_enable_title">Enable Google Play services</string>
+    <string name="common_google_play_services_enable_text">"This app won't work unless you enable Google Play services."</string>
+    <string name="common_google_play_services_enable_button">Enable Google Play services</string>
+    <string name="common_google_play_services_update_title">Update Google Play services</string>
+    <string name="common_google_play_services_update_text">"This app won't run unless you update Google Play services."</string>
+    <string name="common_google_play_services_unknown_issue">Unknown issue with Google Play services.</string>
+    <string name="common_google_play_services_unsupported_title">Google Play services</string>
+    <string name="common_google_play_services_unsupported_text">Google Play services, which some of your applications rely on, is not supported by your device. Please contact the manufacturer for assistance.</string>
+    <string name="common_google_play_services_update_button">Update</string>
+    <string name="common_signin_button_text">Sign in</string>
+    <string name="common_signin_button_text_long">Sign in with Google</string>
+    <string name="auth_client_using_bad_version_title">An application attempted to use a bad version of Google Play Services.</string>
+    <string name="auth_client_needs_enabling_title">An application requires Google Play Services to be enabled.</string>
+    <string name="auth_client_needs_installation_title">An application requires installation of Google Play Services.</string>
+    <string name="auth_client_needs_update_title">An application requires an update for Google Play Services.</string>
+    <string name="icon_label">MC4</string>
+    <string name="facebook_app_id">11361974077</string>
+    <string name="xperiaplayoptimized_content">true</string>
+    <string name="eula_info_1">Some game items may be purchased with real money. You can control in-app purchases from the settings menu of the Play Store app. To play this game, you must read and accept the following:</string>
+    <string name="eula_info_3">You must be 13 years old or older (16 or older in the EU) to access the game.</string>
+    <string name="gl_privacy_policy">GAMELOFT PRIVACY POLICY</string>
+    <string name="terms_of_use">Terms of Use</string>
+    <string name="license_agreement">END-USER LICENSE AGREEMENT</string>
+    <string name="accept">Accept</string>
+    <string name="CAN_GO_BACK">You cannot go back at this stage.</string>
+    <string name="UTILS_SKB_NEXT">Next</string>
+    <string name="UTILS_SKB_OPEN_SETTINGS">Settings</string>
+    <string name="UTILS_SKB_OK">OK</string>
+    <string name="UTILS_SKB_RETRY">Retry</string>
+    <string name="UTILS_SKB_CANCEL">Cancel</string>
+    <string name="NATIVE_MESSAGE_TITLE">Please read!</string>
+    <string name="NATIVE_MESSAGE_TEXT">"Google's new GamerID system requires you to relink your BIA3 account with your Google account.
+
+You'll need to link your account with your Gamer ID or Facebook to continue your progress inside of a new BIA3 install.
+
+If you've lost your local save file, please contact our Customer Care to recover your account."</string>
+    <string name="NATIVE_MESSAGE_BUTTON_LEFT">"DON'T SHOW AGAIN"</string>
+    <string name="NATIVE_MESSAGE_BUTTON_RIGHT">CONTINUE</string>
+</resources>

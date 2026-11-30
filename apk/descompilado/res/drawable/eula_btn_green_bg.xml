@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="#00000000" />
+        </shape>
+    </item>
+    <item android:left="3.0dip" android:top="3.0dip" android:right="3.0dip" android:bottom="3.0dip">
+        <shape>
+            <corners android:radius="2.0dip" />
+            <gradient android:startColor="#ff69fc44" android:endColor="#ff115111" android:angle="-90.0" />
+        </shape>
+    </item>
+    <item android:left="4.0dip" android:top="4.0dip" android:right="4.0dip" android:bottom="4.0dip">
+        <shape>
+            <corners android:radius="2.0dip" />
+            <solid android:color="#ff249616" />
+        </shape> "
+\"
+\\\"c
+\\\"\\u0009\"\u0009" </item>
+    <item android:left="4.0dip" android:top="4.0dip" android:right="4.0dip" android:bottom="4.0dip">
+        <shape>
+            <corners android:radius="2.0dip" />
+            <gradient android:startColor="#ff40e31c" android:endColor="#00000000" android:angle="-90.0" android:centerColor="#a040e31c" />
+        </shape>
+    </item>
+    <item android:left="4.0dip" android:top="4.0dip" android:right="4.0dip" android:bottom="4.0dip">
+        <shape>
+            <corners android:radius="2.0dip" />
+            <gradient android:startColor="#ff1b6c16" android:endColor="#00000000" android:angle="90.0" android:centerColor="#0f1b6c16" />
+        </shape>
+    </item>
+</layer-list>

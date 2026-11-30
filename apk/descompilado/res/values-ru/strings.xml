@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PERMISSION_STORAGE_INITIAL_TITLE">Требуется разрешение</string>
+    <string name="PERMISSION_STORAGE_INITIAL_TEXT">Для игры необходимо разрешение на доступ к памяти. Вы не сможете играть, если приложение не получит доступ к данным устройства.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_TITLE">Ошибка доступа</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE">Предоставьте приложению доступ к контактам, чтобы получить от игры наилучшие впечатления с помощью сервисов Google Play Games.</string>
+    <string name="PERMISSION_CONTACT_DISABLED_MESSAGE_DENY_ALL">Невозможно использовать сервисы Play Games, так как у приложения нет разрешения на доступ к контактам. Пожалуйста, измените настройки устройства.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE">Для игры необходимо разрешение на доступ к памяти.</string>
+    <string name="PERMISSION_STORAGE_DISABLED_MESSAGE_DENY_ALL">Для игры необходимо разрешение на доступ к памяти устройства. Для этого перейдите в настройки приложений.</string>
+    <string name="NOTIFY_MESSAGE_OK">Ваша игра загружена.</string>
+    <string name="NOTIFY_MESSAGE_FAIL">Не удалось завершить загрузку.</string>
+    <string name="YES">Да</string>
+    <string name="NO">Нет</string>
+    <string name="OK">OK</string>
+    <string name="RETRY_WIFI">Повторить</string>
+    <string name="CARRIER">Оператор</string>
+    <string name="CANCEL">Отмена</string>
+    <string name="EXIT">Выход</string>
+    <string name="DOWNLOADING">Загрузка {SIZE} МБ / {TOTAL_SIZE} МБ...</string>
+    <string name="EXTRACTING">Идет установка</string>
+    <string name="VERIFYING">Проверка данных...</string>
+    <string name="NO_ENOUGH_SPACE_AVAILABLE">На вашей карте памяти недостаточно места для установки игры. Необходимо освободить {SIZE} МБ (попробуйте удалить ненужные видео и изображения)</string>
+    <string name="NO_EXTERNAL_STORAGE_FOUND">Для загрузки дополнительных игровых файлов необходима карта памяти со свободным объемом памяти как минимум {SIZE} МБ.</string>
+    <string name="MEEP_NO_SD">Для запуска игры требуется SD-карта, на которой есть как минимум {SIZE} МВ свободного места.</string>
+    <string name="DOWNLOAD_FILES_QUESTION">Для запуска игры требуется загрузить дополнительные игровые данные ({SIZE} МБ). Начать загрузку прямо сейчас?</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION">Мы рекомендуем перейти на соединение через Wi-Fi. В противном случае ваш оператор может потребовать оплату за загрузку данных.</string>
+    <string name="DOWNLOAD_FILES_NO_WIFI_QUESTION_3G_ORANGE_IL">Чтобы начать загрузку игры, пожалуйста, выберите тип соединения. Мы рекомендуем использовать соединение через сеть 3G.</string>
+    <string name="WAIT_WHILE_ACTIVATING_WIFI">Пожалуйста, подождите, пока соединение по Wi-Fi подключается.</string>
+    <string name="ERROR_NO_WIFI_DETECTED">"Не найдено соединение Wi-Fi.
+Попробовать повторно подключиться к Wi-Fi или воспользоваться сетью вашего оператора?"</string>
+    <string name="ERROR_NO_WIFI_DETECTED_2">Не найдено соединение Wi-Fi. Приложение будет следить за подключением и запустит загрузку, как только Wi-Fi будет включено. Кроме того, вы можете начать загрузку самостоятельно, нажав на значок игры в меню приложений.</string>
+    <string name="ERROR_NO_WIFI_DETECTED_3G_ORANGE_IL">"Не найдено соединение Wi-Fi.
+Попробовать повторно подключиться к Wi-Fi или воспользоваться сетью 3G?"</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION">Хотите загрузить остаток данных через сеть вашего оператора?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_QUESTION_3G_ORANGE_IL">Хотите загрузить остаток данных через сеть 3G?</string>
+    <string name="DOWNLOAD_FILES_THROUGH_CARRIER_EXTRA">За данное соединений может взиматься оплата согласно вашего тарифного плана.</string>
+    <string name="ERROR_NO_CARRIER_DATA_DETECTED">"Не найдено ни одного подключения.
+Включить Wi-Fi?"</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE">Вы можете начать загрузку самостоятельно по Wi-Fi или через сеть вашего оператора, нажав на значок игры в меню приложений.</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_3G_ORANGE_IL">Вы можете начать загрузку самостоятельно по Wi-Fi или 3G, нажав на значок игры в меню приложений.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE">Пожалуйста, не выключайте ваше устройство во время загрузки.</string>
+    <string name="DOWNLOADING_SIMPLE">Загрузка...</string>
+    <string name="NO_INTERNET_CONNECTION_FOUND">Активируйте интернет-соединение и продолжите.</string>
+    <string name="RETRY_CONNECTION">Еще раз</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_CARRIER_NETWORK">Загрузка идет по сети оператора.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI2">Загрузка идет по Wi-Fi.</string>
+    <string name="DONT_TURN_OFF_YOUR_PHONE_WIFI">Загрузка идет по Wi-Fi.</string>
+    <string name="DOWNLOAD_SUCCESSFULLY">"Игра была успешно загружена.
+Нажмите OK, чтобы запустить ее!"</string>
+    <string name="DOWNLOAD_SUCCESSFULLY_NO_TOUCH">"Игра загружена.
+Выберите ОК, чтобы начать игру!"</string>
+    <string name="DOWNLOAD_FAIL">"Во время загрузки возникла проблема, поэтому загрузка данных не была завершена. Перезапустить загрузку?
+Проблема могла возникнуть в связи с нестабильным сетевым соединением."</string>
+    <string name="DOWNLOAD_FILE_CANCEL_QUESTION">Вы уверены, что хотите отменить загрузку и выйти из игры?</string>
+    <string name="STATE_SEND_REQUEST">Поиск новых версий игры...</string>
+    <string name="STATE_NO_NEW_VERSION">Для данной игры обновлений нет.</string>
+    <string name="STATE_CONFIRM_UPDATE">Установить обновление игры?</string>
+    <string name="STATE_MANDATORY_UPDATE">"Для продолжения требуется обновление. Нажмите ОК, чтобы обновить игру. 
+Если вы откажетесь от обновления, игра будет закрыта, пока вы не обновите ее."</string>
+    <string name="STATE_CONNECT_FAIL">Ошибка соединения. Повторить?</string>
+    <string name="INSTALLING">Установка...</string>
+    <string name="LATER">Позже</string>
+    <string name="ERROR_NO_WIFI_DETECTED_MINIMAL">Для загрузки требуется соединение по Wi-Fi. К сожалению, нам не удалось найти ни одного активного соединения. Настроить Wi-Fi?</string>
+    <string name="DOWNLOAD_ANYTIME_MESSAGE_MINIMAL">Вы можете начать загрузку самостоятельно, нажав на значок игры в меню приложений.</string>
+    <string name="USE_WIFI">Wi-Fi</string>
+    <string name="USE_3G">Сеть оператора</string>
+    <string name="USE_3G_ORANGE_IL">3G</string>
+    <string name="CHECKING_REQUIRED_FILES">Проверка необходимых файлов...</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_GOOGLE_WAY">"Возникли проблемы при определении вашего устройства.
+Наша команда поддержки автоматически получала информацию о вашем телефоне и в данный момент занимается разрешением проблемы.
+Попробуйте запустить игру не ранее, чем 48 часов, в противном случае свяжитесь с командой поддержки:
+support.android@gameloft.com."</string>
+    <string name="MKP_DEVICE_NOT_SUPPORTED_CODE_DOWNLOAD">"Данная игра несовместима с вашим устройством.
+Вы можете потребовать возврата ее стоимости."</string>
+    <string name="HEP_DEVICE_INVALID">Данная игра совместима только с {DEVICE_NAMES}.</string>
+    <string name="JP_DH_SUBSCRIPTION">For Japan only</string>
+    <string name="JP_DH_SUBSCRIPTION_NO_NETWORK">For Japan only</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_TITLE">Загрузка из неизвестных источников запрещена!</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_MESSAGE">Пожалуйста, разрешите загрузку приложений из неизвестных источников в настройках вашего устройства (Настройки > Приложения > Неизвестные источники).</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION1">Просмотр настроек.</string>
+    <string name="UNKNOWN_SOURCES_DIALOG_OPTION2">Отмена.</string>
+    <string name="NO_GP_ACCOUNT_DETECTED">"У вас нет зарегистрированной учетной записи Google Play. 
+Зарегистрируйтесь и повторите попытку."</string>
+    <string name="billing_not_supported_title">Невозможно осуществить покупку</string>
+    <string name="billing_not_supported_message">В данный момент биллинг Google Play Store недоступен. Вы можете и дальше использовать это приложение, но вы не сможете осуществлять покупки.</string>
+    <string name="cannot_connect_title">Невозможно подключиться к Google Play Store</string>
+    <string name="cannot_connect_message">Это приложение не может подключиться к Google Play Store. Ваша версия Google Play Store устарела. Вы можете и дальше использовать это приложение, но вы не сможете осуществлять покупки.</string>
+    <string name="waitting_confirm">Подтверждение покупки, ожидание ответа от Google. Как только покупка будет выполнена, мы обновим список предметов.</string>
+    <string name="pending_transaction">У вас есть незавершенная транзакция.</string>
+    <string name="purchase_success">Покупка выполнена.</string>
+    <string name="purchase_unsuccess">Покупка не выполнена.</string>
+    <string name="iab_retry">Еще раз</string>
+    <string name="iab_cancel">Отмена</string>
+    <string name="iab_ok">ОК</string>
+    <string name="CHECKING_LICENSE">Проверка лицензии...</string>
+    <string name="UNLICENSED_DIALOG_TITLE">Проверка лицензии...</string>
+    <string name="UNLICENSED_DIALOG_BODY">Неверная лицензия</string>
+    <string name="BUY_BUTTON">Купить игру</string>
+    <string name="QUIT_BUTTON">Выход</string>
+    <string name="RETRY">Повтор</string>
+    <string name="NETWORK_ERROR_TITLE">Внимание</string>
+    <string name="NETWORK_ERROR_BODY">Произошла ошибка соединения. Попробовать еще раз?</string>
+    <string name="IAB20_SK_OK">OK</string>
+    <string name="IAB20_SK_BACK">Back</string>
+    <string name="IAB20_SK_NEXT">Далее</string>
+    <string name="IAB_TRANSACTION_FAILED">Ошибка транзакции</string>
+    <string name="IAB_SKB_OK">ОК</string>
+    <string name="eula_info_1">Некоторые предметы в игре можно приобрести за реальные деньги. Вы можете контролировать внутриигровые покупки из меню настроек Play Store. Перед началом игры необходимо прочесть и принять следующие положения:</string>
+    <string name="eula_info_3">Чтобы играть в приложение, вам должно быть не меньше 13 лет (16 лет в ЕС).</string>
+    <string name="gl_privacy_policy">"ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ GAMELOFT "</string>
+    <string name="terms_of_use">Соглашение</string>
+    <string name="license_agreement">"ПОЛЬЗОВАТЕЛЬСКОЕ СОГЛАШЕНИЕ "</string>
+    <string name="accept">Принять</string>
+    <string name="CAN_GO_BACK">Вы не можете вернуться назад на данной стадии.</string>
+    <string name="UTILS_SKB_NEXT">Далее</string>
+    <string name="UTILS_SKB_OPEN_SETTINGS">Настройки</string>
+    <string name="UTILS_SKB_OK">OK</string>
+    <string name="UTILS_SKB_RETRY">Повтор</string>
+    <string name="UTILS_SKB_CANCEL">Отмена</string>
+    <string name="NATIVE_MESSAGE_TITLE">Пожалуйста, прочтите!</string>
+    <string name="NATIVE_MESSAGE_TEXT">"Согласно новым требованиям системы GamerID Google, необходимо повторно связать свой аккаунт BIA3 с учетной записью Google.
+
+Чтобы продолжить играть в новую версию игры BIA3, свяжите свой аккаунт с Gamer ID или Facebook.
+
+Если файл с локальным сохранением утерян, пожалуйста, свяжитесь с Поддержкой пользователей для его восстановления."</string>
+    <string name="NATIVE_MESSAGE_BUTTON_LEFT">БОЛЬШЕ НЕ ПОКАЗЫВАТЬ</string>
+    <string name="NATIVE_MESSAGE_BUTTON_RIGHT">ПРОДОЛЖИТЬ</string>
+</resources>
