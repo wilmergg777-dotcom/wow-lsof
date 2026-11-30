@@ -659,8 +659,16 @@
 
 <div class="cn_wrap">
 
-    <div class="cn_title">📦 Contenedores</div>
-    <div class="cn_subtitle">Abre tus cajas para obtener recompensas aleatorias. ¡Cada apertura es gratis!</div>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-archive"></i></div>
+        <div class="aui_hero_title">
+            <h2>Contenedores</h2>
+            <div class="sub">Abre tus cajas para obtener recompensas aleatorias. &iexcl;Cada apertura es gratis!</div>
+        </div>
+    </div>
+</div>
+
 
     {* ============ v5.0 — BANNER BUFF ACTIVO ============ *}
     {if $activeBuff && $buffSegundosRestantes > 0}

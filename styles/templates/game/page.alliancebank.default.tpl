@@ -557,6 +557,30 @@
                 </div>
             </div>
 
+            {* 🆕 v2.4.14 — Norium en el pozo *}
+            {assign var="pct_norium" value=0}
+            {if $capacity > 0}{assign var="pct_norium" value=($bank.norium/$capacity*100)}{/if}
+            <div class="astrobank_res_card">
+                <h4>Norium</h4>
+                <div class="val">{$bank.norium|number_format:0:',,':'.'}</div>
+                <div class="cap">/ {$capacity_fmt}</div>
+                <div class="astrobank_bar">
+                    <div class="astrobank_bar_fill{if $pct_norium > 90} full{elseif $pct_norium > 70} high{/if}" style="width:{$pct_norium|number_format:0}%"></div>
+                </div>
+            </div>
+
+            {* 🆕 v2.4.14 — Germanio en el pozo *}
+            {assign var="pct_germanium" value=0}
+            {if $capacity > 0}{assign var="pct_germanium" value=($bank.germanium/$capacity*100)}{/if}
+            <div class="astrobank_res_card">
+                <h4>Germanio</h4>
+                <div class="val">{$bank.germanium|number_format:0:',,':'.'}</div>
+                <div class="cap">/ {$capacity_fmt}</div>
+                <div class="astrobank_bar">
+                    <div class="astrobank_bar_fill{if $pct_germanium > 90} full{elseif $pct_germanium > 70} high{/if}" style="width:{$pct_germanium|number_format:0}%"></div>
+                </div>
+            </div>
+
             {* 🆕 v2.0 — Moneda del jugador (NTX-20 o UNTX-20) *}
             {assign var="pct_ntx" value=0}
             {if $capacity > 0}{assign var="pct_ntx" value=($bank_visible/$capacity*100)}{/if}

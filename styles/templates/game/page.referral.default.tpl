@@ -95,7 +95,15 @@
 
 <div class="rf-wrapper">
 
-    <div class="rf-title">&#128279; Programa de Referidos</div>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-users"></i></div>
+        <div class="aui_hero_title">
+            <h2>Programa de Referidos</h2>
+            <div class="sub">Invita jugadores con tu <b>c&oacute;digo</b> y gana comisiones del <b>3%</b> en NTX-20</div>
+        </div>
+    </div>
+</div>
 
     <!-- CÓMO FUNCIONA -->
     <div class="rf-card">

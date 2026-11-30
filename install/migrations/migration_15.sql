@@ -25,7 +25,20 @@
 -- ============================================================
 
 -- -----------------------------------------------------------
--- 0) ¿Qué universos tengo? (solo informativo)
+-- 0a) CONTROL DE BASE DE DATOS (IMPORTANTE — leer el resultado)
+-- -----------------------------------------------------------
+-- Este SQL se debe ejecutar DENTRO de la base de datos del juego
+-- (la que tiene uni1_planets, uni1_users, etc.), NO dentro de
+-- information_schema. Si la comprobacion de abajo dice ERROR,
+-- pulsa en el panel izquierdo de phpMyAdmin la base de datos del
+-- juego y ejecuta este archivo de nuevo. No se modifica nada.
+-- -----------------------------------------------------------
+SELECT DATABASE() AS base_de_datos_actual;
+SET @hay_uni1 := (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='uni1_planets');
+SELECT IF(@hay_uni1 > 0, CONCAT('OK: la base de datos actual (', DATABASE(), ') es del juego. Continua.'), CONCAT('*** ERROR: la base de datos actual (', IFNULL(DATABASE(), 'ninguna'), ') NO es la del juego (no contiene uni1_planets). DETENTE AQUI: pulsa en el panel izquierdo de phpMyAdmin la base de datos del juego (ej. xnova_db) y vuelve a ejecutar este archivo completo. No se ha modificado nada. ***')) AS comprobacion_base_de_datos;
+
+-- -----------------------------------------------------------
+-- 0b) ¿Qué universos tengo? (solo informativo)
 -- -----------------------------------------------------------
 SELECT DISTINCT REPLACE(TABLE_NAME, '_planets', '') AS universos_de_tu_bd
 FROM information_schema.TABLES

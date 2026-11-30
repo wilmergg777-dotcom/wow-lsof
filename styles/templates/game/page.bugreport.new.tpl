@@ -231,11 +231,15 @@
         <div class="astrobug_msg_error">{$msgError}</div>
     {/if}
 
-    <div class="astrobug_header">
-        <div class="astrobug_step">Paso 1 de 2</div>
-        <div class="astrobug_title">🐛 NUEVO REPORTE DE BUG</div>
-        <div class="astrobug_subtitle">¿Dónde encontraste el bug? Seleccioná el área:</div>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-bug"></i></div>
+        <div class="aui_hero_title">
+            <h2>NUEVO REPORTE DE BUG</h2>
+            <div class="sub">Paso 1 de 2 &mdash; &iquest;D&oacute;nde encontraste el bug? Seleccion&aacute; el &aacute;rea</div>
+        </div>
     </div>
+</div>
 
     <div class="astrobug_cat_grid">
         {foreach $categorias as $cat}

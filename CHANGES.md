@@ -1,3 +1,81 @@
+### AstroIO Beta v2.4.13 — 28.11.2026
+
+**Versión actual de AstroIO**
+- **🌌 Ítems de Galaxia en 3D — 🚧 EN DESARROLLO**
+  Implementación inicial del sistema de ítems de galaxia con renderizado 3D.
+  <br>• Actualmente en fase de pruebas internas.
+  <br>• Visible para testing, sujeto a cambios de diseño y rendimiento.
+  <br>• No afecta al sistema de galaxia 2D existente.
+
+- **⛏️ Corrección: Producción de Minas Nuevas (Norium / Germanium)**
+  Se corrige el cálculo de producción por hora de la Mina de Norio (7) y la Mina de Germanio (17).
+  <br>• Se corrige el consumo de energía de ambas minas.
+  <br>• Se corrige la producción por hora mostrada en la página de Recursos.
+  <br>• Se asegura que los valores aparezcan correctamente en el overview y en la economía del juego.
+
+- **🔢 Corrección: Sistema de Base Floats con Recursos Nuevos**
+  Se corrige el manejo de números flotantes en las operaciones con Norium (932) y Germanio (933) para evitar pérdidas de precisión en producción, almacenamiento y comercio.
+
+- **📊 Corrección: Reportes de Batalla y Espionaje**
+  Se corrigen los reportes para incluir correctamente Norium y Germanio en el botín y en los informes de espionaje.
+  <br>• Los reportes de batalla muestran el botín de los nuevos recursos.
+  <br>• Los reportes de espionaje muestran las cantidades de Norium y Germanio del objetivo.
+
+- **🎭 Nuevo Sistema de Talentos y Razas — 🚧 EN DESARROLLO**
+  Se implementa el sistema de talentos vinculado a razas.
+  <br>• Árbol de talentos por raza con bonos únicos.
+  <br>• Interfaz renovada del sistema de talentado de alianza.
+  <br>• Compatible con el sistema de razas y facciones existente (v2.1).
+
+- **📦 Ampliación del Pool de Recompensas de Contenedores**
+  Los contenedores ahora pueden entregar Norium y Germanio al abrirse.
+  <br>• Añadidos al pool de recompensas con peso bajo (menos frecuentes que metal/cristal).
+  <br>• Configurables desde el panel admin.
+  <br>• El drop de contenedores en expediciones no cambia.
+
+- **🎟️ Ampliación de Recompensas del Pase de Batalla**
+  El Pase de Batalla ahora puede entregar Norium, Germanio, las 10 naves nuevas (228–237) y las 7 defensas nuevas (416–422).
+  <br>• La validación de requisitos existente se mantiene intacta: si el jugador no cumple los requisitos de una nave o defensa, no se le entrega.
+  <br>• En caso de no cumplir requisitos, [ELEGIR: se entrega compensación en recursos / queda como recompensa pendiente].
+
+- **🏦 Banco de Alianza — Norium y Germanio (verificación)**
+  Se verifica y completa la integración de Norium y Germanio en el banco de alianza.
+  <br>• Depósito y retiro funcional para ambos recursos.
+  <br>• Límite diario global del líder aplicado también a los nuevos recursos.
+  <br>• Historial de transacciones actualizado.
+
+- **🖥️ Corrección Visual: Columna de Porcentaje en Recursos**
+  Se ensancha la columna del porcentaje en la tabla de recursos para evitar que el texto quede cortado.
+  <br>• Ajuste solo CSS, sin cambios en datos ni lógica.
+
+- **🪨 Nuevo Evento: Asteroide Gigante Automático**
+  Aparece un debris field especial automáticamente cada 16 días.
+  <br>• Dura 7 días en el mapa (configurable).
+  <br>• Solo reciclaje; bonus del +50% y drop raro al 25%.
+  <br>• Desactivable con `$config->evt1_enabled`.
+
+- **⚔️ Nuevo Evento: Sistema PVE — Asteroide con Flota NPC**
+  Aparece en galaxias PVE designadas cada 3 días (configurable).
+  <br>• 3 asteroides simultáneos, duración 48h.
+  <br>• Requiere destruir flota NPC y luego reciclar.
+  <br>• Bonus del +100% y drop garantizado.
+  <br>• Desactivable con `$config->evt2_enabled`.
+  
+### AstroIO v2.4.8 — 26.11.2026
+- **🎄 Minijuego de Navidad con los recursos nuevos**
+  El minijuego "Memoria Navideña" ahora tiene 10 parejas de cartas.
+  <br>• Nuevas cartas de Norio (barril) y Germanio (diamante) con estilo navideño.
+  <br>• Nuevos premios: Norio y Germanio proporcionales a la producción del planeta (como metal y cristal).
+  <br>• Si el universo no tiene la expansión, el premio se sustituye por Metal/Cristal.
+  <br>• Contador de parejas actualizado a /10.
+
+- **🚀 Transporte de Norio/Germanio arreglado**
+  La pantalla de envío de flota (paso 2) ahora muestra las casillas de Norio y Germanio.
+  <br>• Botón MAX y contador de espacio restante incluyen los recursos nuevos.
+  <br>• La flota lleva los recursos nuevos y llegan al planeta destino (requiere migration_17.sql).
+  <br>• Se descuentan del planeta origen al enviar.
+  <br>• Se añade la migración migration_18.sql (VERSION 2.4.13).
+
 ### AstroIO Beta v2.4.1 — 24.11.2026
 
 **Versión actual de AstroIO**

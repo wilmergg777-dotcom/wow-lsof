@@ -63,7 +63,7 @@ class MissionCaseAttack extends MissionFunctions implements Mission
 {
     function __construct($Fleet)
     {
-        $this->_fleet	= $Fleet;
+        $this->_fleet   = $Fleet;
     }
 
     private function safeTournement($playerId, $tourneyEvent, $addUnits)
@@ -122,32 +122,35 @@ class MissionCaseAttack extends MissionFunctions implements Mission
     }
 
     function TargetEvent()
-    {	
+    {   
         global $resource, $reslist;
 
-        $db				= Database::get();
-        $config			= Config::get($this->_fleet['fleet_universe']);
+        $db                             = Database::get();
+        $config                 = Config::get($this->_fleet['fleet_universe']);
 
-        $fleetAttack	= array();
-        $fleetDefend	= array();
+        $fleetAttack    = array();
+        $fleetDefend    = array();
         
-        $userAttack		= array();
-        $userDefend		= array();
+        $userAttack             = array();
+        $userDefend             = array();
 
-        $incomingFleets	= array();
+        $incomingFleets = array();
 
-        $stealResource	= array(
-            901	=> 0,
-            902	=> 0,
-            903	=> 0,
+        $stealResource  = array(
+            901 => 0,
+            902 => 0,
+            903 => 0,
+            // ASTROIO v2.4.12 — Recursos nuevos en el saqueo
+            932 => 0,
+            933 => 0,
         );
         
-        $debris			= array();
-        $planetDebris	= array();
+        $debris                 = array();
+        $planetDebris   = array();
         
-        $debrisResource	= array(901, 902);
+        $debrisResource = array(901, 902);
         
-        $messageHTML	= <<<HTML
+        $messageHTML    = <<<HTML
 <div class="raportMessage">
     <table>
         <tr>
@@ -157,7 +160,7 @@ class MissionCaseAttack extends MissionFunctions implements Mission
             <td>%s</td><td><span class="%s">%s: %s</span>&nbsp;<span class="%s">%s: %s</span></td>
         </tr>
         <tr>
-            <td>%s</td><td><span>%s:&nbsp;<span class="reportSteal element901">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportSteal element902">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportSteal element903">%s</span></span></td>
+            <td>%s</td><td><span>%s:&nbsp;<span class="reportSteal element901">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportSteal element902">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportSteal element903">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportSteal element932">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportSteal element933">%s</span></span></td>
         </tr>
         <tr>
             <td>%s</td><td><span>%s:&nbsp;<span class="reportDebris element901">%s</span>&nbsp;</span><span>%s:&nbsp;<span class="reportDebris element902">%s</span></span></td>
@@ -166,18 +169,18 @@ class MissionCaseAttack extends MissionFunctions implements Mission
 </div>
 HTML;
         //Minize HTML
-        $messageHTML	= str_replace(array("\n", "\t", "\r"), "", $messageHTML);
+        $messageHTML    = str_replace(array("\n", "\t", "\r"), "", $messageHTML);
 
-        $sql			= "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
-        $targetPlanet 	= $db->selectSingle($sql, array(
-            ':planetId'	=> $this->_fleet['fleet_end_id']
+        $sql                    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
+        $targetPlanet   = $db->selectSingle($sql, array(
+            ':planetId' => $this->_fleet['fleet_end_id']
         ));
 
-        $sql			= "SELECT * FROM %%USERS%% WHERE id = :userId;";
-        $targetUser		= $db->selectSingle($sql, array(
-            ':userId'	=> $targetPlanet['id_owner']
+        $sql                    = "SELECT * FROM %%USERS%% WHERE id = :userId;";
+        $targetUser             = $db->selectSingle($sql, array(
+            ':userId'   => $targetPlanet['id_owner']
         ));
-        $targetUser['factor']	= getFactors($targetUser, 'basic', $this->_fleet['fleet_start_time']);
+        $targetUser['factor']   = getFactors($targetUser, 'basic', $this->_fleet['fleet_start_time']);
 
         // ============================================
         // ASTROIO v1.4 — FIX ALIANZA (Red de seguridad)
@@ -275,21 +278,21 @@ HTML;
         }
         // ============================================
 
-        $planetUpdater	= new ResourceUpdate();
+        $planetUpdater  = new ResourceUpdate();
         
-        list($targetUser, $targetPlanet)	= $planetUpdater->CalcResource($targetUser, $targetPlanet, true, $this->_fleet['fleet_start_time']);
+        list($targetUser, $targetPlanet)        = $planetUpdater->CalcResource($targetUser, $targetPlanet, true, $this->_fleet['fleet_start_time']);
         
         if($this->_fleet['fleet_group'] != 0)
         {
-            $sql	= "DELETE FROM %%AKS%% WHERE id = :acsId;";
+            $sql        = "DELETE FROM %%AKS%% WHERE id = :acsId;";
             $db->delete($sql, array(
-                ':acsId'	=> $this->_fleet['fleet_group'],
+                ':acsId'        => $this->_fleet['fleet_group'],
             ));
 
-            $sql	= "SELECT * FROM %%FLEETS%% WHERE fleet_group = :acsId;";
+            $sql        = "SELECT * FROM %%FLEETS%% WHERE fleet_group = :acsId;";
 
             $incomingFleetsResult = $db->select($sql, array(
-                ':acsId'	=> $this->_fleet['fleet_group'],
+                ':acsId'        => $this->_fleet['fleet_group'],
             ));
         
             foreach($incomingFleetsResult as $incomingFleetRow)
@@ -306,21 +309,21 @@ HTML;
         
         foreach($incomingFleets as $fleetID => $fleetDetail)
         {
-            $sql	= "SELECT * FROM %%USERS%% WHERE id = :userId;";
-            $fleetAttack[$fleetID]['player']	= $db->selectSingle($sql, array(
-                ':userId'	=> $fleetDetail['fleet_owner']
+            $sql        = "SELECT * FROM %%USERS%% WHERE id = :userId;";
+            $fleetAttack[$fleetID]['player']    = $db->selectSingle($sql, array(
+                ':userId'       => $fleetDetail['fleet_owner']
             ));
 
-            $fleetAttack[$fleetID]['player']['factor']	= getFactors($fleetAttack[$fleetID]['player'], 'attack', $this->_fleet['fleet_start_time']);
+            $fleetAttack[$fleetID]['player']['factor']  = getFactors($fleetAttack[$fleetID]['player'], 'attack', $this->_fleet['fleet_start_time']);
             
             // ASTROIO v1.7 — Aplicar clima al atacante
             $fleetAttack[$fleetID]['player']['factor']['Attack'] *= $factorAtaque;
             $fleetAttack[$fleetID]['player']['factor']['Defensive'] *= $factorDefensa;
 
-            $fleetAttack[$fleetID]['fleetDetail']		= $fleetDetail;
-            $fleetAttack[$fleetID]['unit']				= FleetFunctions::unserialize($fleetDetail['fleet_array']);
+            $fleetAttack[$fleetID]['fleetDetail']               = $fleetDetail;
+            $fleetAttack[$fleetID]['unit']                              = FleetFunctions::unserialize($fleetDetail['fleet_array']);
             
-            $userAttack[$fleetAttack[$fleetID]['player']['id']]	= $fleetAttack[$fleetID]['player']['username'];
+            $userAttack[$fleetAttack[$fleetID]['player']['id']] = $fleetAttack[$fleetID]['player']['username'];
 
             // ============================================================
             // ASTROIO v1.6 — LÓGICA DE REPRESALIA (El Débil ataca al Fuerte)
@@ -353,56 +356,56 @@ HTML;
             // ============================================================
         }
 
-        $sql	= "SELECT * FROM %%FLEETS%%
-        WHERE fleet_mission		= :mission
-        AND fleet_end_id		= :fleetEndId
-        AND fleet_start_time 	<= :timeStamp
-        AND fleet_end_stay 		>= :timeStamp;";
+        $sql    = "SELECT * FROM %%FLEETS%%
+        WHERE fleet_mission             = :mission
+        AND fleet_end_id                = :fleetEndId
+        AND fleet_start_time    <= :timeStamp
+        AND fleet_end_stay              >= :timeStamp;";
 
         $targetFleetsResult = $db->select($sql, array(
-            ':mission'		=> 5,
-            ':fleetEndId'	=> $this->_fleet['fleet_end_id'],
-            ':timeStamp'	=> TIMESTAMP
+            ':mission'          => 5,
+            ':fleetEndId'       => $this->_fleet['fleet_end_id'],
+            ':timeStamp'        => TIMESTAMP
         ));
 
         foreach($targetFleetsResult as $fleetDetail)
         {
-            $fleetID	= $fleetDetail['fleet_id'];
+            $fleetID    = $fleetDetail['fleet_id'];
 
-            $sql	= "SELECT * FROM %%USERS%% WHERE id = :userId;";
-            $fleetDefend[$fleetID]['player']			= $db->selectSingle($sql, array(
-                ':userId'	=> $fleetDetail['fleet_owner']
+            $sql        = "SELECT * FROM %%USERS%% WHERE id = :userId;";
+            $fleetDefend[$fleetID]['player']                    = $db->selectSingle($sql, array(
+                ':userId'       => $fleetDetail['fleet_owner']
             ));
 
-            $fleetDefend[$fleetID]['player']['factor']	= getFactors($fleetDefend[$fleetID]['player'], 'attack', $this->_fleet['fleet_start_time']);
+            $fleetDefend[$fleetID]['player']['factor']  = getFactors($fleetDefend[$fleetID]['player'], 'attack', $this->_fleet['fleet_start_time']);
             
             // ASTROIO v1.7 — Aplicar clima al defensor (flotas estacionadas)
             $fleetDefend[$fleetID]['player']['factor']['Attack'] *= $factorAtaque;
             $fleetDefend[$fleetID]['player']['factor']['Defensive'] *= $factorDefensa;
 
-            $fleetDefend[$fleetID]['fleetDetail']		= $fleetDetail;
-            $fleetDefend[$fleetID]['unit']				= FleetFunctions::unserialize($fleetDetail['fleet_array']);
+            $fleetDefend[$fleetID]['fleetDetail']               = $fleetDetail;
+            $fleetDefend[$fleetID]['unit']                              = FleetFunctions::unserialize($fleetDetail['fleet_array']);
             
-            $userDefend[$fleetDefend[$fleetID]['player']['id']]	= $fleetDefend[$fleetID]['player']['username'];
+            $userDefend[$fleetDefend[$fleetID]['player']['id']] = $fleetDefend[$fleetID]['player']['username'];
         }
             
         unset($targetFleetsResult);
         
-        $fleetDefend[0]['player']			= $targetUser;
-        $fleetDefend[0]['player']['factor']	= getFactors($fleetDefend[0]['player'], 'attack', $this->_fleet['fleet_start_time']);
+        $fleetDefend[0]['player']                       = $targetUser;
+        $fleetDefend[0]['player']['factor']     = getFactors($fleetDefend[0]['player'], 'attack', $this->_fleet['fleet_start_time']);
         
         // ASTROIO v1.7 — Aplicar clima al defensor (planeta)
         $fleetDefend[0]['player']['factor']['Attack'] *= $factorAtaque;
         $fleetDefend[0]['player']['factor']['Defensive'] *= $factorDefensa;
 
-        $fleetDefend[0]['fleetDetail']		= array(
-            'fleet_start_galaxy'	=> $targetPlanet['galaxy'], 
-            'fleet_start_system'	=> $targetPlanet['system'], 
-            'fleet_start_planet'	=> $targetPlanet['planet'], 
-            'fleet_start_type'		=> $targetPlanet['planet_type'], 
+        $fleetDefend[0]['fleetDetail']          = array(
+            'fleet_start_galaxy'        => $targetPlanet['galaxy'], 
+            'fleet_start_system'        => $targetPlanet['system'], 
+            'fleet_start_planet'        => $targetPlanet['planet'], 
+            'fleet_start_type'          => $targetPlanet['planet_type'], 
         );
         
-        $fleetDefend[0]['unit']				= array();
+        $fleetDefend[0]['unit']                         = array();
         
         foreach(array_merge($reslist['fleet'], $reslist['defense']) as $elementID)
         {
@@ -411,7 +414,7 @@ HTML;
             $fleetDefend[0]['unit'][$elementID] = $targetPlanet[$resource[$elementID]];
         }
             
-        $userDefend[$fleetDefend[0]['player']['id']]	= $fleetDefend[0]['player']['username'];
+        $userDefend[$fleetDefend[0]['player']['id']]    = $fleetDefend[0]['player']['username'];
         
         // ✅ v3.8 — Snapshot de unidades ANTES del combate. Si algún clima
         // tiene factor_bajas < 1.00 (bonus), la división de supervivientes
@@ -427,10 +430,10 @@ HTML;
 
         require_once 'includes/classes/missions/functions/calculateAttack.php';
 
-        $fleetIntoDebris	= $config->Fleet_Cdr;
-        $defIntoDebris		= $config->Defs_Cdr;
+        $fleetIntoDebris        = $config->Fleet_Cdr;
+        $defIntoDebris          = $config->Defs_Cdr;
         
-        $combatResult 		= calculateAttack($fleetAttack, $fleetDefend, $fleetIntoDebris, $defIntoDebris);
+        $combatResult           = calculateAttack($fleetAttack, $fleetDefend, $fleetIntoDebris, $defIntoDebris);
 
         // ============================================
         // ASTROIO v1.7 — Aplicar factor de Bajas
@@ -473,9 +476,9 @@ HTML;
             $fleetArray = '';
             $totalCount = 0;
             
-            $fleetDetail['unit']	= array_filter($fleetDetail['unit']);
+            $fleetDetail['unit']        = array_filter($fleetDetail['unit']);
             foreach ($fleetDetail['unit'] as $elementID => $amount)
-            {				
+            {                           
                 $fleetArray .= $elementID.','.floatToString($amount).';';
                 $totalCount += $amount;
             }
@@ -488,20 +491,20 @@ HTML;
                 }
                 else
                 {
-                    $sql	= 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
+                    $sql        = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
                     FROM %%FLEETS%%
                     INNER JOIN %%FLEETS_EVENT%% ON fleetID = fleet_id
                     WHERE fleet_id = :fleetId;';
 
                     $db->delete($sql, array(
-                        ':fleetId'	=> $fleetID
+                        ':fleetId'      => $fleetID
                     ));
                 }
                 
-                $sql	= 'UPDATE %%LOG_FLEETS%% SET fleet_state = :fleetState WHERE fleet_id = :fleetId;';
+                $sql    = 'UPDATE %%LOG_FLEETS%% SET fleet_state = :fleetState WHERE fleet_id = :fleetId;';
                 $db->update($sql, array(
-                    ':fleetId'		=> $fleetID,
-                    ':fleetState'	=> FLEET_HOLD,
+                    ':fleetId'          => $fleetID,
+                    ':fleetState'       => FLEET_HOLD,
                 ));
 
                 unset($fleetAttack[$fleetID]);
@@ -509,17 +512,17 @@ HTML;
             elseif($totalCount > 0)
             {
                 $sql = "UPDATE %%FLEETS%% fleet, %%LOG_FLEETS%% log SET
-                fleet.fleet_array	= :fleetData,
-                fleet.fleet_amount	= :fleetCount,
-                log.fleet_array		= :fleetData,
-                log.fleet_amount	= :fleetCount
+                fleet.fleet_array       = :fleetData,
+                fleet.fleet_amount      = :fleetCount,
+                log.fleet_array         = :fleetData,
+                log.fleet_amount        = :fleetCount
                 WHERE fleet.fleet_id = :fleetId AND log.fleet_id = :fleetId;";
 
                 $db->update($sql, array(
-                    ':fleetData'	=> substr($fleetArray, 0, -1),
-                    ':fleetCount'	=> $totalCount,
-                    ':fleetId'		=> $fleetID
-              	));
+                    ':fleetData'        => substr($fleetArray, 0, -1),
+                    ':fleetCount'       => $totalCount,
+                    ':fleetId'          => $fleetID
+                ));
             }
             else
             {
@@ -534,29 +537,29 @@ HTML;
                 $fleetArray = '';
                 $totalCount = 0;
                 
-                $fleetDetail['unit']	= array_filter($fleetDetail['unit']);
+                $fleetDetail['unit']    = array_filter($fleetDetail['unit']);
                 
                 foreach ($fleetDetail['unit'] as $elementID => $amount)
-                {				
+                {                               
                     $fleetArray .= $elementID.','.floatToString($amount).';';
                     $totalCount += $amount;
                 }
                 
                 if($totalCount == 0)
                 {
-                    $sql	= 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
+                    $sql        = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
                     FROM %%FLEETS%%
                     INNER JOIN %%FLEETS_EVENT%% ON fleetID = fleet_id
                     WHERE fleet_id = :fleetId;';
 
                     $db->delete($sql, array(
-                        ':fleetId'	=> $fleetID
+                        ':fleetId'      => $fleetID
                     ));
 
-                    $sql	= 'UPDATE %%LOG_FLEETS%% SET fleet_state = :fleetState WHERE fleet_id = :fleetId;';
+                    $sql        = 'UPDATE %%LOG_FLEETS%% SET fleet_state = :fleetState WHERE fleet_id = :fleetId;';
                     $db->update($sql, array(
-                        ':fleetId'		=> $fleetID,
-                        ':fleetState'	=> FLEET_HOLD,
+                        ':fleetId'              => $fleetID,
+                        ':fleetState'   => FLEET_HOLD,
                     ));
 
                     unset($fleetAttack[$fleetID]);
@@ -564,16 +567,16 @@ HTML;
                 elseif($totalCount > 0)
                 {
                     $sql = "UPDATE %%FLEETS%% fleet, %%LOG_FLEETS%% log SET
-                    fleet.fleet_array	= :fleetData,
-                    fleet.fleet_amount	= :fleetCount,
-                    log.fleet_array		= :fleetData,
-                    log.fleet_amount	= :fleetCount
+                    fleet.fleet_array   = :fleetData,
+                    fleet.fleet_amount  = :fleetCount,
+                    log.fleet_array             = :fleetData,
+                    log.fleet_amount    = :fleetCount
                     WHERE fleet.fleet_id = :fleetId AND log.fleet_id = :fleetId;";
 
                     $db->update($sql, array(
-       					':fleetData'	=> substr($fleetArray, 0, -1),
-                        ':fleetCount'	=> $totalCount,
-                        ':fleetId'		=> $fleetID
+                                        ':fleetData'    => substr($fleetArray, 0, -1),
+                        ':fleetCount'   => $totalCount,
+                        ':fleetId'              => $fleetID
                     ));
                 }
                 else
@@ -583,13 +586,13 @@ HTML;
             }
             else
             {
-                $params	= array(':planetId' => $this->_fleet['fleet_end_id']);
+                $params = array(':planetId' => $this->_fleet['fleet_end_id']);
 
                 $fleetArray = array();
                 foreach ($fleetDetail['unit'] as $elementID => $amount)
-                {				
+                {                               
                     $fleetArray[] = '`'.$resource[$elementID].'` = :'.$resource[$elementID];
-                    $params[':'.$resource[$elementID]]	= $amount;
+                    $params[':'.$resource[$elementID]]  = $amount;
                 }
                 
                 if(!empty($fleetArray))
@@ -610,6 +613,9 @@ HTML;
                 $stealResource[901] = (int)floor($stealResource[901] * $factorBotin);
                 $stealResource[902] = (int)floor($stealResource[902] * $factorBotin);
                 $stealResource[903] = (int)floor($stealResource[903] * $factorBotin);
+                // ASTROIO v2.4.12 — El factor de botín también a los recursos nuevos
+                $stealResource[932] = (int)floor($stealResource[932] * $factorBotin);
+                $stealResource[933] = (int)floor($stealResource[933] * $factorBotin);
             }
         }
 
@@ -617,55 +623,60 @@ HTML;
         $this->_fleet['fleet_resource_crystal']   = $stealResource[902];
         $this->_fleet['fleet_resource_deuterium'] = $stealResource[903];
 
+        // ASTROIO v2.4.12 — Sincronizar en memoria el botín de norio/germanio
+        // (la BD ya la actualizó calculateSteal si la migración 17 está aplicada)
+        $this->_fleet['fleet_resource_norium']    = $stealResource[932];
+        $this->_fleet['fleet_resource_germanium'] = $stealResource[933];
+
         if($this->_fleet['fleet_end_type'] == 3)
         {
-            $sql							= "SELECT der_metal, der_crystal FROM %%PLANETS%% WHERE id_luna = :moonId;";
-            $targetDebris					= $db->selectSingle($sql, array(
-                ':moonId'	=> $this->_fleet['fleet_end_id']
+            $sql                                                        = "SELECT der_metal, der_crystal FROM %%PLANETS%% WHERE id_luna = :moonId;";
+            $targetDebris                                       = $db->selectSingle($sql, array(
+                ':moonId'       => $this->_fleet['fleet_end_id']
             ));
-            $targetPlanet['der_metal']		= $targetDebris['der_metal'];
-            $targetPlanet['der_crystal']	= $targetDebris['der_crystal'];
+            $targetPlanet['der_metal']          = $targetDebris['der_metal'];
+            $targetPlanet['der_crystal']        = $targetDebris['der_crystal'];
         }
         
         foreach($debrisResource as $elementID)
         {
-            $debris[$elementID]			= $combatResult['debris']['attacker'][$elementID] + $combatResult['debris']['defender'][$elementID];
-            $planetDebris[$elementID]	= $targetPlanet['der_'.$resource[$elementID]] + $debris[$elementID];
+            $debris[$elementID]                 = $combatResult['debris']['attacker'][$elementID] + $combatResult['debris']['defender'][$elementID];
+            $planetDebris[$elementID]   = $targetPlanet['der_'.$resource[$elementID]] + $debris[$elementID];
         }
         
-        $debrisTotal		= array_sum($debris);
+        $debrisTotal            = array_sum($debris);
         
-        $moonFactor			= $config->moon_factor;
-        $maxMoonChance		= $config->moon_chance;
+        $moonFactor                     = $config->moon_factor;
+        $maxMoonChance          = $config->moon_chance;
         
         if($targetPlanet['id_luna'] == 0 && $targetPlanet['planet_type'] == 1)
         {
-            $chanceCreateMoon	= round($debrisTotal / 100000 * $moonFactor);
-            $chanceCreateMoon	= min($chanceCreateMoon, $maxMoonChance);
+            $chanceCreateMoon   = round($debrisTotal / 100000 * $moonFactor);
+            $chanceCreateMoon   = min($chanceCreateMoon, $maxMoonChance);
         }
         else
         {
-            $chanceCreateMoon	= 0;
+            $chanceCreateMoon   = 0;
         }
 
-        $reportInfo	= array(
-            'thisFleet'				=> $this->_fleet,
-            'debris'				=> $debris,
-            'stealResource'			=> $stealResource,
-            'moonChance'			=> $chanceCreateMoon,
-            'moonDestroy'			=> false,
-            'moonName'				=> NULL,
-            'moonDestroyChance'		=> NULL,
-            'moonDestroySuccess'	=> NULL,
-            'fleetDestroyChance'	=> NULL,
-            'fleetDestroySuccess'	=> NULL,
+        $reportInfo     = array(
+            'thisFleet'                         => $this->_fleet,
+            'debris'                            => $debris,
+            'stealResource'                     => $stealResource,
+            'moonChance'                        => $chanceCreateMoon,
+            'moonDestroy'                       => false,
+            'moonName'                          => NULL,
+            'moonDestroyChance'         => NULL,
+            'moonDestroySuccess'        => NULL,
+            'fleetDestroyChance'        => NULL,
+            'fleetDestroySuccess'       => NULL,
         );
         
-        $randChance	= mt_rand(1, 100);
+        $randChance     = mt_rand(1, 100);
         if ($randChance <= $chanceCreateMoon)
         {
-            $LNG					= $this->getLanguage($targetUser['lang']);
-            $reportInfo['moonName']	= $LNG['type_planet_3'];
+            $LNG                                        = $this->getLanguage($targetUser['lang']);
+            $reportInfo['moonName']     = $LNG['type_planet_3'];
             
             PlayerUtil::createMoon(
                 $this->_fleet['fleet_universe'],
@@ -684,31 +695,31 @@ HTML;
             {
                 foreach($debrisResource as $elementID)
                 {
-                    $planetDebris[$elementID]	= 0;
+                    $planetDebris[$elementID]   = 0;
                 }
             }
         }
         
         require_once 'includes/classes/missions/functions/GenerateReport.php';
-        $reportData	= GenerateReport($combatResult, $reportInfo);
+        $reportData     = GenerateReport($combatResult, $reportInfo);
         
         switch($combatResult['won'])
         {
             case "a":
-                $attackStatus	= 'wons';
-                $defendStatus	= 'loos';
-                $class			= array('raportWin', 'raportLose');
+                $attackStatus   = 'wons';
+                $defendStatus   = 'loos';
+                $class                  = array('raportWin', 'raportLose');
                 break;
             case "r":
-                $attackStatus	= 'loos';
-                $defendStatus	= 'wons';
-                $class			= array('raportLose', 'raportWin');
+                $attackStatus   = 'loos';
+                $defendStatus   = 'wons';
+                $class                  = array('raportLose', 'raportWin');
                 break;
             case "w":
             default:
-                $attackStatus	= 'draws';
-                $defendStatus	= 'draws';
-                $class			= array('raportDraw', 'raportDraw');
+                $attackStatus   = 'draws';
+                $defendStatus   = 'draws';
+                $class                  = array('raportDraw', 'raportDraw');
                 break;
         }
 
@@ -724,26 +735,26 @@ HTML;
             }
         }
         
-        $reportID	= md5(uniqid('', true).TIMESTAMP);
+        $reportID       = md5(uniqid('', true).TIMESTAMP);
         
         // ASTROIO v1.8 — Se añade clima_id y buff_id al reporte
-        $sql	= 'INSERT INTO %%RW%% SET
-        rid 		= :reportId,
-        raport 		= :reportData,
-        time 		= :time,
-        attacker	= :attackers,
-        defender	= :defenders,
-        clima_id	= :climaId,
-        buff_id		= :buffId;';
+        $sql    = 'INSERT INTO %%RW%% SET
+        rid             = :reportId,
+        raport          = :reportData,
+        time            = :time,
+        attacker        = :attackers,
+        defender        = :defenders,
+        clima_id        = :climaId,
+        buff_id         = :buffId;';
 
         $db->insert($sql, array(
-            ':reportId'		=> $reportID,
-            ':reportData'	=> serialize($reportData),
-            ':time'			=> $this->_fleet['fleet_start_time'],
-            ':attackers'	=> implode(',', array_keys($userAttack)),
-            ':defenders'	=> implode(',', array_keys($userDefend)),
-            ':climaId'		=> $climaId,
-            ':buffId'		=> $buffId
+            ':reportId'         => $reportID,
+            ':reportData'       => serialize($reportData),
+            ':time'                     => $this->_fleet['fleet_start_time'],
+            ':attackers'        => implode(',', array_keys($userAttack)),
+            ':defenders'        => implode(',', array_keys($userDefend)),
+            ':climaId'          => $climaId,
+            ':buffId'           => $buffId
         ));
 
         $i = 0;
@@ -752,9 +763,9 @@ HTML;
         {
             foreach($data as $userID => $userName)
             {
-                $LNG		= $this->getLanguage(NULL, $userID);
+                $LNG            = $this->getLanguage(NULL, $userID);
                 
-                $message	= sprintf($messageHTML,
+                $message        = sprintf($messageHTML,
                     $reportID,
                     $class[$i],
                     $LNG['sys_mess_attack_report'],
@@ -779,6 +790,11 @@ HTML;
                     pretty_number($stealResource[902]),
                     $LNG['tech'][903],
                     pretty_number($stealResource[903]),
+                    // ASTROIO v2.4.12 — Norio y Germanio en el botín del mensaje
+                    $LNG['tech'][932],
+                    pretty_number($stealResource[932]),
+                    $LNG['tech'][933],
+                    pretty_number($stealResource[933]),
                     $LNG['sys_debris'],
                     $LNG['tech'][901],
                     pretty_number($debris[901]), 
@@ -789,17 +805,17 @@ HTML;
                 PlayerUtil::sendMessage($userID, 0, $LNG['sys_mess_tower'], 3, $LNG['sys_mess_attack_report'],
                     $message, $this->_fleet['fleet_start_time'], NULL, 1, $this->_fleet['fleet_universe']);
 
-                $sql	= "INSERT INTO %%TOPKB_USERS%% SET
-                rid			= :reportId,
-                role		= :userRole,
-                username	= :username,
-                uid			= :userId;";
+                $sql    = "INSERT INTO %%TOPKB_USERS%% SET
+                rid                     = :reportId,
+                role            = :userRole,
+                username        = :username,
+                uid                     = :userId;";
 
                 $db->insert($sql, array(
-                    ':reportId'	=> $reportID,
-                    ':userRole'	=> $i + 1,
-                    ':username'	=> $userName,
-                    ':userId'	=> $userID
+                    ':reportId' => $reportID,
+                    ':userRole' => $i + 1,
+                    ':username' => $userName,
+                    ':userId'   => $userID
                 ));
 
                 if ($i == 0) {
@@ -826,89 +842,119 @@ HTML;
         
         if($this->_fleet['fleet_end_type'] == 3)
         {
-            $debrisType	= 'id_luna';
+            $debrisType = 'id_luna';
         }
         else
         {
-            $debrisType	= 'id';
+            $debrisType = 'id';
         }
         
         $sql = 'UPDATE %%PLANETS%% SET
-        der_metal	= :metal,
-        der_crystal	= :crystal
+        der_metal       = :metal,
+        der_crystal     = :crystal
         WHERE '.$debrisType.' = :planetId;';
 
         $db->update($sql, array(
-            ':metal'	=> $planetDebris[901],
-            ':crystal'	=> $planetDebris[902],
-            ':planetId'	=> $this->_fleet['fleet_end_id']
+            ':metal'    => $planetDebris[901],
+            ':crystal'  => $planetDebris[902],
+            ':planetId' => $this->_fleet['fleet_end_id']
         ));
 
         $sql = 'UPDATE %%PLANETS%% SET
-        metal		= metal - :metal,
-        crystal		= crystal - :crystal,
-        deuterium	= deuterium - :deuterium
+        metal           = metal - :metal,
+        crystal         = crystal - :crystal,
+        deuterium       = deuterium - :deuterium
         WHERE id = :planetId;';
 
         $db->update($sql, array(
-            ':metal'		=> $stealResource[901],
-            ':crystal'		=> $stealResource[902],
-            ':deuterium'	=> $stealResource[903],
-            ':planetId'		=> $this->_fleet['fleet_end_id']
+            ':metal'            => $stealResource[901],
+            ':crystal'          => $stealResource[902],
+            ':deuterium'        => $stealResource[903],
+            ':planetId'         => $this->_fleet['fleet_end_id']
         ));
 
         $sql = 'INSERT INTO %%TOPKB%% SET
-        units 		= :units,
-        rid			= :reportId,
-        time		= :time,
-        universe	= :universe,
-        result		= :result;';
+        units           = :units,
+        rid                     = :reportId,
+        time            = :time,
+        universe        = :universe,
+        result          = :result;';
 
         $db->insert($sql, array(
-            ':units'	=> $combatResult['unitLost']['attacker'] + $combatResult['unitLost']['defender'],
-            ':reportId'	=> $reportID,
-            ':time'		=> $this->_fleet['fleet_start_time'],
-            ':universe'	=> $this->_fleet['fleet_universe'],
-            ':result'	=> $combatResult['won']
+            ':units'    => $combatResult['unitLost']['attacker'] + $combatResult['unitLost']['defender'],
+            ':reportId' => $reportID,
+            ':time'             => $this->_fleet['fleet_start_time'],
+            ':universe' => $this->_fleet['fleet_universe'],
+            ':result'   => $combatResult['won']
         ));
 
         $sql = 'UPDATE %%USERS%% SET
         `'.$attackStatus.'` = `'.$attackStatus.'` + 1,
-        kbmetal		= kbmetal + :debrisMetal,
-        kbcrystal	= kbcrystal + :debrisCrystal,
-        lostunits	= lostunits + :lostUnits,
-        desunits	= desunits + :destroyedUnits
+        kbmetal         = kbmetal + :debrisMetal,
+        kbcrystal       = kbcrystal + :debrisCrystal,
+        lostunits       = lostunits + :lostUnits,
+        desunits        = desunits + :destroyedUnits
         WHERE id IN ('.implode(',', array_keys($userAttack)).');';
 
         $db->update($sql, array(
-            ':debrisMetal'		=> $debris[901],
-            ':debrisCrystal'	=> $debris[902],
-            ':lostUnits'		=> $combatResult['unitLost']['attacker'],
-            ':destroyedUnits'	=> $combatResult['unitLost']['defender']
-      	));
+            ':debrisMetal'              => $debris[901],
+            ':debrisCrystal'    => $debris[902],
+            ':lostUnits'                => $combatResult['unitLost']['attacker'],
+            ':destroyedUnits'   => $combatResult['unitLost']['defender']
+        ));
 
         $sql = 'UPDATE %%USERS%% SET
         `'.$defendStatus.'` = `'.$defendStatus.'` + 1,
-        kbmetal		= kbmetal + :debrisMetal,
-        kbcrystal	= kbcrystal + :debrisCrystal,
-        lostunits	= lostunits + :lostUnits,
-        desunits	= desunits + :destroyedUnits
+        kbmetal         = kbmetal + :debrisMetal,
+        kbcrystal       = kbcrystal + :debrisCrystal,
+        lostunits       = lostunits + :lostUnits,
+        desunits        = desunits + :destroyedUnits
         WHERE id IN ('.implode(',', array_keys($userDefend)).');';
 
         $db->update($sql, array(
-            ':debrisMetal'		=> $debris[901],
-            ':debrisCrystal'	=> $debris[902],
-            ':lostUnits'		=> $combatResult['unitLost']['defender'],
-            ':destroyedUnits'	=> $combatResult['unitLost']['attacker']
+            ':debrisMetal'              => $debris[901],
+            ':debrisCrystal'    => $debris[902],
+            ':lostUnits'                => $combatResult['unitLost']['defender'],
+            ':destroyedUnits'   => $combatResult['unitLost']['attacker']
         ));
 
-        $destroyedUnits	= (int)$combatResult['unitLost']['defender'];
+        $destroyedUnits = (int)$combatResult['unitLost']['defender'];
 
         if ($destroyedUnits > 0) {
             foreach (array_keys($userAttack) as $attackerId) {
                 $this->safeUpdateEventProgress($attackerId, 'destroy_units', $destroyedUnits);
             }
         }
+
+        // ============================================
+        // ASTROIO v2.4.15 — EVENTO 2: Asteroide PVE
+        // Si el objetivo era el planeta fantasma de un asteroide PVE:
+        //   - Atacante gana  → npc_defeated = 1 (reciclable, icono verde)
+        //   - Atacante pierde → programar regeneración del NPC (X horas)
+        // Todo blindado con try/catch: si falla, el ataque sigue igual.
+        // NO toca la lógica PvP existente.
+        // ============================================
+        if (class_exists('AsteroidPveHelper') || file_exists(ROOT_PATH.'includes/classes/AsteroidPveHelper.class.php')) {
+            if (!class_exists('AsteroidPveHelper')) {
+                require_once ROOT_PATH.'includes/classes/AsteroidPveHelper.class.php';
+            }
+            try {
+                AsteroidPveHelper::onAttackResolved((int) $this->_fleet['fleet_end_id'], $combatResult['won']);
+            } catch (Throwable $e) {
+                $logDir = (defined('ROOT_PATH') ? ROOT_PATH : '') . 'cache/';
+                if (!is_dir($logDir)) {
+                    @mkdir($logDir, 0755, true);
+                }
+                @file_put_contents(
+                    $logDir . 'asteroid_pve.log',
+                    '[' . date('Y-m-d H:i:s') . '] [MissionCaseAttack] onAttackResolved ERROR: ' . $e->getMessage() . PHP_EOL,
+                    FILE_APPEND
+                );
+            }
+        }
+        // ============================================
+        // FIN ASTROIO v2.4.15
+        // ============================================
 
         $this->setState(FLEET_RETURN);
         $this->SaveFleet();
@@ -921,14 +967,14 @@ HTML;
     
     function ReturnEvent()
     {
-        $LNG		= $this->getLanguage(NULL, $this->_fleet['fleet_owner']);
+        $LNG            = $this->getLanguage(NULL, $this->_fleet['fleet_owner']);
 
-        $sql		= 'SELECT name FROM %%PLANETS%% WHERE id = :planetId;';
-        $planetName	= Database::get()->selectSingle($sql, array(
-            ':planetId'	=> $this->_fleet['fleet_start_id'],
+        $sql            = 'SELECT name FROM %%PLANETS%% WHERE id = :planetId;';
+        $planetName     = Database::get()->selectSingle($sql, array(
+            ':planetId' => $this->_fleet['fleet_start_id'],
         ), 'name');
 
-        $Message	= sprintf(
+        $Message        = sprintf(
             $LNG['sys_fleet_won'],
             $planetName,
             GetTargetAddressLink($this->_fleet, ''),

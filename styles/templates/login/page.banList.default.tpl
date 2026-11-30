@@ -277,18 +277,18 @@
 		{* ============ PAGINACIÓN ============ *}
 		{if $banCount}
 		<div class="astrobans_pagination">
-			{if $page != 1}
-				<a href="index.php?page=banList&amp;side={$page - 1}">◀ Prev</a>
+			{if $page|intval != 1}
+				<a href="index.php?page=banList&amp;side={$page|intval - 1}">◀ Prev</a>
 			{/if}
-			{for $site=1 to $maxPage}
-				{if $site == $page}
+			{for $site=1 to $maxPage|intval}
+				{if $site == $page|intval}
 					<a href="#" onclick="false;" style="background:#222c3c;border-color:#ff5e00;color:#fff;box-shadow:0 0 10px rgba(255,94,0,0.4);">{$site}</a>
 				{else}
 					<a href="index.php?page=banList&amp;side={$site}">{$site}</a>
 				{/if}
 			{/for}
-			{if $page != $maxPage}
-				<a href="index.php?page=banList&amp;side={$page + 1}">Next ▶</a>
+			{if $page|intval != $maxPage|intval}
+				<a href="index.php?page=banList&amp;side={$page|intval + 1}">Next ▶</a>
 			{/if}
 		</div>
 		{/if}

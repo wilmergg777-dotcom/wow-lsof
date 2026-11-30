@@ -242,7 +242,8 @@ class AllianceBankHelper
 
         if (empty($row)) {
             $now = time();
-            $db->query("INSERT INTO `".$p."alliance_bank` (`alliance_id`, `metal`, `crystal`, `deuterium`, `darkmatter`, `ntx20`, `untx20`, `level`, `daily_limit`, `tesorero_id`, `created_at`, `updated_at`) VALUES ('".$allianceId."', 0, 0, 0, 0, 0, 0, 0, 0, 0, '".$now."', '".$now."');");
+            // FIX v2.5: incluir norium y germanium (nuevos recursos v2.6)
+            $db->query("INSERT INTO `".$p."alliance_bank` (`alliance_id`, `metal`, `crystal`, `deuterium`, `darkmatter`, `ntx20`, `untx20`, `norium`, `germanium`, `level`, `daily_limit`, `tesorero_id`, `created_at`, `updated_at`) VALUES ('".$allianceId."', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '".$now."', '".$now."');");
             $row = $db->selectSingle("SELECT * FROM `".$p."alliance_bank` WHERE `alliance_id` = '".$allianceId."' LIMIT 1;");
         }
 
@@ -312,39 +313,55 @@ class AllianceBankHelper
             return ['ok' => false, 'msg' => 'Capacidad excedida. Puedes depositar maximo '.number_format(max(0, $restante)).' de '.$monedaLbl.'.'];
         }
 
-        // NTX-20 (o su variante UNTX-20) y MO se leen desde users
+        // FIX v2.5: deposito ATOMICO con UPDATE condicional.
+        // Paso 1: descontar del origen (users o planeta) de forma condicional.
+        // Paso 2: acreditar en la boveda SOLO si no excede capacidad.
+        // Si el paso 2 falla, se devuelve lo descontado (no se pierde nada).
         if ($recurso === 'ntx20' || $recurso === 'darkmatter') {
-            $userRow = $db->selectSingle("SELECT `".$physCol."` AS `total` FROM `".$p."users` WHERE `id` = '".$userId."' LIMIT 1;");
-            $disponible = empty($userRow) ? 0 : (int)$userRow['total'];
-
-            if ($disponible < $cantidad) {
+            $db->query("UPDATE `".$p."users` SET `".$physCol."` = `".$physCol."` - '".$cantidad."' WHERE `id` = '".$userId."' AND `".$physCol."` >= '".$cantidad."' LIMIT 1;");
+            if ((int)$db->rowCount() !== 1) {
                 return ['ok' => false, 'msg' => 'No tienes suficiente '.$monedaLbl.'.'];
             }
 
-            $db->query("UPDATE `".$p."users` SET `".$physCol."` = `".$physCol."` - '".$cantidad."' WHERE `id` = '".$userId."' LIMIT 1;");
-
             // Sincronizar globals
             if (isset($GLOBALS['USER']['id']) && (int)$GLOBALS['USER']['id'] === $userId) {
-                $GLOBALS['USER'][$physCol] = $disponible - $cantidad;
+                $GLOBALS['USER'][$physCol] = (int)$GLOBALS['USER'][$physCol] - $cantidad;
             }
         } else {
-            // Recursos del planeta (metal, crystal, deuterium) — sin dual riel
-            $planetId   = isset($planet['id']) ? (int)$planet['id'] : 0;
-            $disponible = isset($planet[$recurso]) ? (int)$planet[$recurso] : 0;
+            // Recursos del planeta (metal, crystal, deuterium, norium, germanium) — sin dual riel
+            $planetId = isset($planet['id']) ? (int)$planet['id'] : 0;
+            if ($planetId <= 0) {
+                return ['ok' => false, 'msg' => 'Planeta invalido.'];
+            }
 
-            if ($planetId <= 0 || $disponible < $cantidad) {
+            $db->query("UPDATE `".$p."planets` SET `".$recurso."` = `".$recurso."` - '".$cantidad."' WHERE `id` = '".$planetId."' AND `id_owner` = '".$userId."' AND `".$recurso."` >= '".$cantidad."' LIMIT 1;");
+            if ((int)$db->rowCount() !== 1) {
                 return ['ok' => false, 'msg' => 'No tienes suficiente '.$monedaLbl.' en el planeta.'];
             }
 
-            $db->query("UPDATE `".$p."planets` SET `".$recurso."` = `".$recurso."` - '".$cantidad."' WHERE `id` = '".$planetId."' AND `id_owner` = '".$userId."' LIMIT 1;");
-
             if (isset($GLOBALS['PLANET']['id']) && (int)$GLOBALS['PLANET']['id'] === $planetId) {
-                $GLOBALS['PLANET'][$recurso] = $disponible - $cantidad;
+                $GLOBALS['PLANET'][$recurso] = (int)$GLOBALS['PLANET'][$recurso] - $cantidad;
             }
         }
 
-        // Actualizar boveda en la columna fisica
-        $db->query("UPDATE `".$p."alliance_bank` SET `".$physCol."` = `".$physCol."` + '".$cantidad."', `updated_at` = '".time()."' WHERE `alliance_id` = '".$allianceId."' LIMIT 1;");
+        // Paso 2: acreditar en la boveda (con guarda de capacidad en el SQL)
+        $db->query("UPDATE `".$p."alliance_bank` SET `".$physCol."` = `".$physCol."` + '".$cantidad."', `updated_at` = '".time()."' WHERE `alliance_id` = '".$allianceId."' AND `".$physCol."` + '".$cantidad."' <= '".(int)$capacidad."' LIMIT 1;");
+        if ((int)$db->rowCount() !== 1) {
+            // La boveda no acepto el deposito: devolver el recurso al origen
+            if ($recurso === 'ntx20' || $recurso === 'darkmatter') {
+                $db->query("UPDATE `".$p."users` SET `".$physCol."` = `".$physCol."` + '".$cantidad."' WHERE `id` = '".$userId."' LIMIT 1;");
+                if (isset($GLOBALS['USER']['id']) && (int)$GLOBALS['USER']['id'] === $userId) {
+                    $GLOBALS['USER'][$physCol] = (int)$GLOBALS['USER'][$physCol] + $cantidad;
+                }
+            } else {
+                $planetId = isset($planet['id']) ? (int)$planet['id'] : 0;
+                $db->query("UPDATE `".$p."planets` SET `".$recurso."` = `".$recurso."` + '".$cantidad."' WHERE `id` = '".$planetId."' AND `id_owner` = '".$userId."' LIMIT 1;");
+                if (isset($GLOBALS['PLANET']['id']) && (int)$GLOBALS['PLANET']['id'] === $planetId) {
+                    $GLOBALS['PLANET'][$recurso] = (int)$GLOBALS['PLANET'][$recurso] + $cantidad;
+                }
+            }
+            return ['ok' => false, 'msg' => 'Capacidad excedida. Puedes depositar maximo '.number_format(max(0, (int)$capacidad - $bankSaldo)).' de '.$monedaLbl.'.'];
+        }
 
         // Log
         self::log($allianceId, $userId, 'deposit', $recurso, $cantidad, $nuevoSaldo);
@@ -396,6 +413,13 @@ class AllianceBankHelper
             return ['ok' => false, 'msg' => 'La boveda no tiene suficientes '.$monedaLbl.' en tu moneda.'];
         }
 
+        // FIX v2.5: validar el planeta destino ANTES de tocar la boveda.
+        // Antes el retiro descontaba del banco y si el planeta era invalido
+        // se perdia el recurso. Ahora el planeta se valida primero.
+        if ($recurso !== 'ntx20' && $recurso !== 'darkmatter' && $planetId <= 0) {
+            return ['ok' => false, 'msg' => 'Debes elegir un planeta destino.'];
+        }
+
         // Limite diario (global, no por moneda)
         if ((int)$bank['daily_limit'] > 0) {
             $usadoHoy = self::getDailyUsed($userId);
@@ -405,8 +429,11 @@ class AllianceBankHelper
             }
         }
 
-        // Descontar de la boveda
-        $db->query("UPDATE `".$p."alliance_bank` SET `".$physCol."` = `".$physCol."` - '".$cantidad."', `updated_at` = '".time()."' WHERE `alliance_id` = '".$allianceId."' LIMIT 1;");
+        // Descontar de la boveda (UPDATE condicional: solo si hay saldo)
+        $db->query("UPDATE `".$p."alliance_bank` SET `".$physCol."` = `".$physCol."` - '".$cantidad."', `updated_at` = '".time()."' WHERE `alliance_id` = '".$allianceId."' AND `".$physCol."` >= '".$cantidad."' LIMIT 1;");
+        if ((int)$db->rowCount() !== 1) {
+            return ['ok' => false, 'msg' => 'La boveda no tiene suficientes '.$monedaLbl.' en tu moneda.'];
+        }
 
         // Acreditar al destino
         if ($recurso === 'ntx20' || $recurso === 'darkmatter') {
@@ -416,11 +443,13 @@ class AllianceBankHelper
                 $GLOBALS['USER'][$physCol] = (int)$GLOBALS['USER'][$physCol] + $cantidad;
             }
         } else {
-            // Recursos del planeta
-            if ($planetId <= 0) {
-                return ['ok' => false, 'msg' => 'Debes elegir un planeta destino.'];
-            }
+            // Recursos del planeta (ya validado arriba)
             $db->query("UPDATE `".$p."planets` SET `".$recurso."` = `".$recurso."` + '".$cantidad."' WHERE `id` = '".$planetId."' AND `id_owner` = '".$userId."' LIMIT 1;");
+            if ((int)$db->rowCount() !== 1) {
+                // Planeta invalido entre validacion y credito: devolver a la boveda
+                $db->query("UPDATE `".$p."alliance_bank` SET `".$physCol."` = `".$physCol."` + '".$cantidad."' WHERE `alliance_id` = '".$allianceId."' LIMIT 1;");
+                return ['ok' => false, 'msg' => 'Planeta destino invalido. No se retiro nada.'];
+            }
             if (isset($GLOBALS['PLANET']['id']) && (int)$GLOBALS['PLANET']['id'] === $planetId) {
                 $GLOBALS['PLANET'][$recurso] = (int)$GLOBALS['PLANET'][$recurso] + $cantidad;
             }

@@ -471,7 +471,15 @@
 </style>
 
 <div class="astropvp_wrap">
-    <h1 class="astropvp_title">⚔️ SISTEMA PvP — AstroIO</h1>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-crosshairs"></i></div>
+        <div class="aui_hero_title">
+            <h2>SISTEMA PvP</h2>
+            <div class="sub">Participa en arenas y torneos para ganar {$moneda} y escalar en el ranking</div>
+        </div>
+    </div>
+</div>
 
     {* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
     <div class="astropvp_balance_box">

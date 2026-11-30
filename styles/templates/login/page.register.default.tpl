@@ -205,7 +205,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     text-shadow: 0 0 10px rgba(0, 224, 255, 0.7);
 }
 
-/* ═══ Captcha ═══ */
+/* ═══ Captcha (Cloudflare Turnstile) ═══ */
 .astroreg_captcha_row {
     margin-bottom: 16px;
     padding: 12px;
@@ -221,8 +221,10 @@ select option { background:#0f172a; color:#cbd5e1 }
     text-transform: uppercase;
     font-weight: 600;
 }
-.astroreg_captcha_row .g-recaptcha {
+.astroreg_captcha_row .cf-turnstile {
     margin-top: 6px;
+    display: flex;
+    justify-content: center;
 }
 
 /* ═══ Botón submit ═══ */
@@ -346,15 +348,17 @@ select option { background:#0f172a; color:#cbd5e1 }
                                 <small>{$LNG.registerReferralCodeDesc|default:"Si tenés un código de referido, ingresalo (8 caracteres). Si no, dejalo vacío."}</small>
                             </span>
                         </div>
-                        {if $recaptchaEnable}
-                            <div class="rowForm astroreg_captcha_row" id="captchaRow">
-                                <div>
-                                    <label>{$LNG.registerCaptcha}</label>
-                                    <!--<span class="inputDesc">{$LNG.registerCaptchaDesc}</span>-->
-                                    <div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>
-                                </div>
+                        
+                        {* Cloudflare Turnstile: widget de seguridad en el registro *}
+                        {if $capaktiv == 1}
+                        <div class="rowForm astroreg_captcha_row" id="captchaRow">
+                            <div>
+                                <label>{$LNG.registerCaptcha}</label>
+                                <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es"></div>
                             </div>
+                        </div>
                         {/if}
+
                         <div class="form-group checkbox astroreg_checkbox">
                             <input type="checkbox" name="rules" id="rules" value="1"> {$registerRulesDesc}
                             {if !empty($error.rules)}<span class="error errorRules astroreg_error"></span>{/if}
@@ -371,8 +375,5 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 {/block}
 {block name="script" append}
-{if $recaptchaEnable}
-<script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>
-{/if}
 <script type="text/javascript" src="scripts/login/register.js"></script>
 {/block}

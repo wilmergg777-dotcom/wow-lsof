@@ -367,7 +367,7 @@
            onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,224,255,.45)';"
            onmouseout="this.style.transform='none';this.style.boxShadow='0 6px 18px rgba(0,140,220,.35)';">
             <span style="font-size:15px;"> &#127806;</span> Arbol de Talentos de tu Raza
-            <span style="font-size:9px; opacity:.85; font-weight:600;">(11 puntos · estilo WoW · se reinician desde 0 al cambiar de raza)</span>
+            <span style="font-size:9px; opacity:.85; font-weight:600;"></span>
         </a>
     </div>
     {/if}

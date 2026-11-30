@@ -15,12 +15,10 @@
  * @link https://github.com/jkroepke/2Moons
  *
  * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
- *   - ELIMINADO el bloque nativo de referidos:
- *       ref_active, ref_bonus, ref_minpoints, ref_max_referals
- *   - ELIMINADOS los 9 assigns de idioma se_ref_* (ConfigBodyUni.tpl ya no los usa)
- *   - ELIMINADOS los 4 assigns de variables ref_* (ConfigBodyUni.tpl ya no los usa)
- *   - El sistema de referidos ahora es SOLO por código (ReferralHelper v5.0)
- *   - El registro y la vinculación se gestionan por código (index.php?page=register)
+ *   - ELIMINADO el bloque nativo de referidos.
+ * ✅ FIX v5.8 (PANEL ADMIN RECAPTCHA):
+ *   - Agregado el guardado de capaktiv, cappublic y capprivate.
+ *   - Ahora el panel de admin SÍ guarda los cambios del reCAPTCHA.
  */
 
 if (!allowedTo(str_replace(array(dirname(__FILE__), '\\', '/', '.php'), '', __FILE__))) throw new Exception("Permission error!");
@@ -92,7 +90,6 @@ function ShowConfigUniPage()
 			'darkmatter_start'		=> $config->darkmatter_start,
 			'debris_moon'			=> $config->debris_moon,
 			'deuterium_cost_galaxy'	=> $config->deuterium_cost_galaxy,
-			// ✅ v5.5: ELIMINADOS ref_active, ref_bonus, ref_minpoints, ref_max_referals
 			'silo_factor'			=> $config->silo_factor,
 			'max_dm_missions'		=> $config->max_dm_missions,
 			'alliance_create_min_points' => $config->alliance_create_min_points,
@@ -107,7 +104,11 @@ function ShowConfigUniPage()
 		$reg_closed 			= isset($_POST['reg_closed']) && $_POST['reg_closed'] == 'on' ? 1 : 0;
 		$user_valid				= isset($_POST['user_valid']) && $_POST['user_valid'] == 'on' ? 1 : 0;
 		$debris_moon			= isset($_POST['debris_moon']) && $_POST['debris_moon'] == 'on' ? 1 : 0;
-		// ✅ v5.5: ELIMINADO $ref_active (nativo)
+		
+		// ✅ FIX v5.8: Leer reCAPTCHA del formulario
+		$capaktiv   			= isset($_POST['capaktiv']) && $_POST['capaktiv'] == 'on' ? 1 : 0;
+		$cappublic  			= HTTP::_GP('cappublic', '', true);
+		$capprivate 			= HTTP::_GP('capprivate', '', true);
 		
 		$OverviewNewsText		= $_POST['NewsText'];
 		$close_reason			= HTTP::_GP('close_reason', '', true);
@@ -156,7 +157,6 @@ function ShowConfigUniPage()
 		$darkmatter_start		= HTTP::_GP('darkmatter_start', 0);
 		$deuterium_cost_galaxy	= HTTP::_GP('deuterium_cost_galaxy', 0);
 		$max_fleet_per_build	= max(0, round(HTTP::_GP('max_fleet_per_build', 0.0)));
-		// ✅ v5.5: ELIMINADOS ref_bonus, ref_minpoints, ref_max_referals
 		$silo_factor			= HTTP::_GP('silo_factor', 0);
 		$max_dm_missions		= HTTP::_GP('max_dm_missions', 1);
 		$alliance_create_min_points = HTTP::_GP('alliance_create_min_points', 0);
@@ -216,13 +216,15 @@ function ShowConfigUniPage()
 			'darkmatter_start'		=> $darkmatter_start,
 			'debris_moon'			=> $debris_moon,
 			'deuterium_cost_galaxy'	=> $deuterium_cost_galaxy,
-			// ✅ v5.5: ELIMINADOS ref_active, ref_bonus, ref_minpoints, ref_max_referals
 			'silo_factor'			=> $silo_factor,
 			'max_dm_missions'		=> $max_dm_missions,
 			'alliance_create_min_points' => $alliance_create_min_points,
-			'max_fleet_per_build'	=> $max_fleet_per_build
+			'max_fleet_per_build'	=> $max_fleet_per_build,
+			// ✅ FIX v5.8: Guardar reCAPTCHA en la Base de Datos
+			'capaktiv'     			=> $capaktiv,
+			'cappublic'    			=> $cappublic,
+			'capprivate'   			=> $capprivate
         );
-
 
 		foreach($config_after as $key => $value)
 		{
@@ -374,11 +376,6 @@ function ShowConfigUniPage()
 		'se_buildlist'					=> $LNG['se_buildlist'],
 		'Deuterium'						=> $LNG['tech'][903],
 		'Darkmatter'					=> $LNG['tech'][921],
-		// ✅ v5.5: ELIMINADOS los 9 assigns se_ref_* (idioma)
-		//           se_ref, se_ref_active, se_ref_active_info,
-		//           se_ref_max_referals, se_ref_max_referals_info,
-		//           se_ref_bonus, se_ref_bonus_info,
-		//           se_ref_minpoints, se_ref_minpoints_info
 		'se_silo_factor'				=> $LNG['se_silo_factor'],
 		'se_silo_factor_info'			=> $LNG['se_silo_factor_info'],
 		'se_max_dm_missions'			=> $LNG['se_max_dm_missions'],
@@ -456,8 +453,6 @@ function ShowConfigUniPage()
 		'darkmatter_start'				=> $config->darkmatter_start,
 		'debris_moon'					=> $config->debris_moon,
 		'deuterium_cost_galaxy'			=> $config->deuterium_cost_galaxy,
-		// ✅ v5.5: ELIMINADOS los 4 assigns ref_* (valores)
-		//           ref_active, ref_bonus, ref_minpoints, ref_max_referals
 		'silo_factor'					=> $config->silo_factor,
 		'max_dm_missions'				=> $config->max_dm_missions,
 		'alliance_create_min_points' 	=> $config->alliance_create_min_points

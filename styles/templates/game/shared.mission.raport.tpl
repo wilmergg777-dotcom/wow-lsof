@@ -433,6 +433,8 @@
 .astrorap_stat_value .m { color: #4a9eff; }
 .astrorap_stat_value .c { color: #4aff88; }
 .astrorap_stat_value .d { color: #a078ff; }
+.astrorap_stat_value .n { color: #ffb347; }
+.astrorap_stat_value .g { color: #7dd3fc; }
 .astrorap_stat_value .red { color: #ff6b7a; }
 
 /* ═══════════ CAJA DE LUNA (MÍSTICA) ═══════════ */
@@ -745,7 +747,7 @@
             <div class="astrorap_stat_value">
                 {if !empty($Raport.debris)}
                     {foreach $Raport.debris as $elementID => $amount}
-                        <span class="{if $elementID == 901}m{elseif $elementID == 902}c{elseif $elementID == 903}d{/if}">
+                        <span class="{if $elementID == 901}m{elseif $elementID == 902}c{elseif $elementID == 903}d{elseif $elementID == 932}n{elseif $elementID == 933}g{/if}">
                             {$amount|number}
                         </span>
                         <span style="font-size:10px; color:#7a8aa0;">{$LNG.tech.$elementID}</span>
@@ -764,7 +766,7 @@
             <div class="astrorap_stat_value">
                 {if !empty($Raport.loot)}
                     {foreach $Raport.loot as $elementID => $amount}
-                        <span class="{if $elementID == 901}m{elseif $elementID == 902}c{elseif $elementID == 903}d{/if}">
+                        <span class="{if $elementID == 901}m{elseif $elementID == 902}c{elseif $elementID == 903}d{elseif $elementID == 932}n{elseif $elementID == 933}g{/if}">
                             {$amount|number}
                         </span>
                         <span style="font-size:10px; color:#7a8aa0;">{$LNG.tech.$elementID}</span>
@@ -773,7 +775,7 @@
                 {elseif !empty($Raport.steal)}
                     {* Algunos motores usan steal en vez de loot *}
                     {foreach $Raport.steal as $elementID => $amount}
-                        <span class="{if $elementID == 901}m{elseif $elementID == 902}c{elseif $elementID == 903}d{/if}">
+                        <span class="{if $elementID == 901}m{elseif $elementID == 902}c{elseif $elementID == 903}d{elseif $elementID == 932}n{elseif $elementID == 933}g{/if}">
                             {$amount|number}
                         </span>
                         <span style="font-size:10px; color:#7a8aa0;">{$LNG.tech.$elementID}</span>

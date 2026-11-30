@@ -309,7 +309,15 @@
 
 <div class="astroftbl_wrap">
 	<div class="astroftbl_panel">
-		<span class="astroftbl_section_title">🛰 {$LNG.lm_fleet} — RADAR TÁCTICO</span>
+		<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-anchor"></i></div>
+        <div class="aui_hero_title">
+            <h2>{$LNG.lm_fleet} &mdash; RADAR T&Aacute;CTICO</h2>
+            <div class="sub">Flotas en vuelo, expediciones y movimientos en curso</div>
+        </div>
+    </div>
+</div>
 
 		<div class="astroftbl_counters">
 			<div class="astroftbl_counter">🚀 {$LNG.fl_fleets} <b>{$activeFleetSlots} / {$maxFleetSlots}</b></div>

@@ -28,6 +28,13 @@
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/jquery.fancybox.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/validationEngine.jquery.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="{$dpath}ingame.css?v={$REV}">
+	<!-- ═══════════════════════════════════════════
+	     AstroIO v2.4.3 — Estilo unificado (look Banco de Alianza)
+	     + Font Awesome (iconos de todo el sistema unificado)
+	     Debe ir DESPUES de ingame.css para ganar el orden de cascada
+	     ═══════════════════════════════════════════ -->
+	<link rel="stylesheet" type="text/css" href="./styles/resource/css/fontawesome-free-5.0.6/fontawesome-free-5.0.6/web-fonts-with-css/css/fontawesome-all.min.css?v={$REV}">
+	<link rel="stylesheet" type="text/css" href="./styles/resource/css/ingame/astroio-ui.css?v={$REV}">
 	<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
 
 	<!-- ═══════════════════════════════════════════════

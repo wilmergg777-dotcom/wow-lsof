@@ -32,6 +32,7 @@
                         <th>{$LNG.st_player}</th>
                         <th style="width:70px;">Enviar</th>
                         <th>{$LNG.st_alliance}</th>
+                        <th style="width:64px;">País</th>
                         <th style="width:110px;">{$LNG.st_points}</th>
                 </tr>
         </thead>
@@ -48,13 +49,14 @@
                                 <img src="{$RangeInfo.avatar}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,224,255,.45);vertical-align:middle;margin-right:6px">
                                 <a href="#" onclick="return Dialog.Playercard({$RangeInfo.id}, '{$RangeInfo.name}');" class="rel_{$RangeInfo.relation|default:'default'}">{$RangeInfo.name}</a>
 
-                                {* ✅ v6.0/v2.4.2 — Bandera del país (users.country, ISO 3166-1 alpha-2).
-                                   Elige el país en el registro o en Ajustes; sin país no se muestra nada.
-                                   v2.4.2: banderas locales del tema (sin depender de flagcdn). *}
-                                {if !empty($RangeInfo.country)}
-                                        <img src="styles/theme/gow/images/flags/{$RangeInfo.country|lower}.png" alt="{$RangeInfo.country}"
-                                                 title="{$RangeInfo.country}" class="astrostat_flag"
-                                                 style="width:20px;height:13px;vertical-align:middle;margin-left:4px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15);">
+                                {* ✅ v2.4.11 — Foto de la raza que el jugador tiene elegida en este momento.
+                                   Sale justo después del nombre, con el MISMO TAMAÑO que el avatar del
+                                   usuario (22px, redonda). Si el jugador aún no eligió raza, no se muestra.
+                                   race_img es una ruta relativa al tema (ej. razas/raza_predators.jpg). *}
+                                {if !empty($RangeInfo.race_img)}
+                                        <img src="{$dpath}{$RangeInfo.race_img}" alt="{$RangeInfo.race_name|default:'Raza'}"
+                                                 title="{$RangeInfo.race_name|default:'Raza'}" class="astrostat_racefoto"
+                                                 style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,224,255,.45);vertical-align:middle;margin-left:4px;">
                                 {/if}
 
                                 {* 🔥 NUEVO: Añadir (F) si es Fuerte y (D) si es Débil *}
@@ -86,6 +88,22 @@
                                         </a>
                                 {else}
                                         <span style="color:#7a8ba0; font-style:italic; font-size:10px;">Sin alianza</span>
+                                {/if}
+                        </td>
+
+                        {* ✅ v2.4.11 — Bandera del país (users.country), en su propia columna
+                           entre Alianza y Puntos. Los archivos son MAYÚSCULAS (ES.png) y el
+                           país llega ya normalizado en mayúsculas desde el PHP, así que la
+                           ruta coincide en Linux. Si el archivo faltara, onerror la oculta
+                           para que nunca se vea una imagen rota. *}
+                        <td>
+                                {if !empty($RangeInfo.country)}
+                                        <img src="styles/theme/gow/images/flags/{$RangeInfo.country}.png" alt="{$RangeInfo.country}"
+                                                 title="{$RangeInfo.country}" class="astrostat_flag"
+                                                 style="width:20px;height:13px;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15);"
+                                                 onerror="this.style.display='none'">
+                                {else}
+                                        <span style="color:#7a8ba0; font-size:10px;">—</span>
                                 {/if}
                         </td>
 

@@ -4,24 +4,24 @@
   <div class="astrovip_panel">
 
     <!-- ═══════════ HEADER ═══════════ -->
-    <div class="astrovip_header">
-      <h1 class="astrovip_title">⭐ VIP Prime ⭐</h1>
-      <p class="astrovip_subtitle">Recibe comisiones mensuales del pool de transacciones del jugador.</p>
-
-      {if $vipMessage}
-        <div class="astrovip_msg astrovip_msg_{$vipMsgType}">{$vipMessage}</div>
-      {/if}
-
-      {if $isVip}
-        <div class="astrovip_status">
-          🟢 VIP activo — <b>{$vipDaysLeft} días restantes</b> — Plan: <b>{$vipData.vip_type|capitalize}</b>
+    <!-- ═══════════ HEADER (v2.4.3 — estilo unificado Banco) ═══════════ -->
+<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-gem"></i></div>
+        <div class="aui_hero_title">
+            <h2>VIP Prime</h2>
+            <div class="sub">Recibe comisiones mensuales del pool de transacciones del jugador</div>
+            <div class="aui_chips"><span class="aui_chip gold"><i class="fas fa-money-bill-alt"></i> Saldo: <b>{$vipSaldo|number_format} {$vipMoneda}</b></span>
+        {if $isVip}
+        <span class="aui_chip green"><i class="fas fa-star"></i> VIP activo &mdash; <b>{$vipDaysLeft} d&iacute;as restantes</b> &mdash; {$vipData.vip_type|capitalize}</span>
+        {/if}</div>
         </div>
-      {/if}
-
-      <div class="astrovip_ntx_balance">
-        💲 Tu saldo: <b>{$vipSaldo|number_format} {$vipMoneda}</b>
-      </div>
     </div>
+</div>
+
+    {if $vipMessage}
+      <div class="astrovip_msg astrovip_msg_{$vipMsgType}">{$vipMessage}</div>
+    {/if}
 
     <!-- ═══════════ BENEFICIOS ═══════════ -->
     <div class="astrovip_section">

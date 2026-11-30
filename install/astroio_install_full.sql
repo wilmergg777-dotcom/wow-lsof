@@ -2294,6 +2294,24 @@ INSERT INTO `%PREFIX%factions` (`faction_id`, `faction_name`, `faction_desc`, `f
 (5, 'Exploradores', 'Viajeros incansables. MÃ¡s expediciones y mejores botines.', 'EXPL', '#66ff99', 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1.00, 15.00),
 (6, 'Comerciantes', 'LogÃ­stica perfecta. Mercantes baratos y menos combustible.', 'COME', '#ffcc00', 0.00, 0.00, 0.00, 0.00, 0.00, -15.00, 0.00, 0.00, 0.00, 0.00, -10.00, 0.00, 0.00);
 
+-- ============================================================
+-- 13b) TALENTOS DE RAZA (AstroIO v2.6 — estilo WoW)
+--      6 talentos por raza (3 filas: 3/2/1), 11 puntos por jugador,
+--      max 3 por talento. Al cambiar de raza se borra todo.
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `%PREFIX%user_race_talents` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `race_id` int(11) NOT NULL DEFAULT 0,
+  `talent_key` varchar(40) NOT NULL,
+  `points` tinyint(3) NOT NULL DEFAULT 0,
+  `updated_at` int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_talent` (`user_id`, `talent_key`),
+  KEY `idx_user` (`user_id`),
+  KEY `idx_race` (`race_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 -- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 -- 14) DISCORD OAUTH + AUTH EXTERNA
 -- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -2455,6 +2473,9 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%alliance_bank` (
   `deuterium` bigint(20) NOT NULL DEFAULT 0,
   `darkmatter` bigint(20) NOT NULL DEFAULT 0,
   `ntx20` bigint(20) NOT NULL DEFAULT 0,
+  `untx20` bigint(20) NOT NULL DEFAULT 0,
+  `norium` bigint(20) NOT NULL DEFAULT 0,
+  `germanium` bigint(20) NOT NULL DEFAULT 0,
   `level` tinyint(3) NOT NULL DEFAULT 0,
   `daily_limit` bigint(20) NOT NULL DEFAULT 0,
   `tesorero_id` int(11) NOT NULL DEFAULT 0,
@@ -2495,7 +2516,7 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%alliance_bank_log` (
   `alliance_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL DEFAULT 0,
   `accion` enum('deposit','withdraw','upgrade','bonus_set','bonus_change','tesorero_change','dissolve','admin') NOT NULL,
-  `recurso` enum('metal','crystal','deuterium','darkmatter','ntx20','none') NOT NULL DEFAULT 'none',
+  `recurso` enum('metal','crystal','deuterium','darkmatter','ntx20','untx20','norium','germanium','none') NOT NULL DEFAULT 'none',
   `cantidad` bigint(20) NOT NULL DEFAULT 0,
   `balance_after` bigint(20) NOT NULL DEFAULT 0,
   `motivo` varchar(255) NOT NULL DEFAULT '',

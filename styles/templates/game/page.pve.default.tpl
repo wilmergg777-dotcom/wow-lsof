@@ -701,7 +701,15 @@
 
 <div class="astropve_wrap">
 
-    <h1 class="astropve_title">⚔️ SISTEMA PvE — AstroIO</h1>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-bolt"></i></div>
+        <div class="aui_hero_title">
+            <h2>SISTEMA PvE</h2>
+            <div class="sub">Crisis de Fin de Mes &middot; Imperio Ca&iacute;do &middot; Torneo del Devorador</div>
+        </div>
+    </div>
+</div>
 
     {* ═══════════════════════════════════════════════════════════
      * v5.0 — BADGE DE SALDO (moneda del jugador)

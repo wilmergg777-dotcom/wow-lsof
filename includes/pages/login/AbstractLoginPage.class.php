@@ -16,6 +16,10 @@
  *
  * ✅ AstroIO v5.7 (LECTURA DINÁMICA DE VERSIÓN):
  *    - Lee la versión desde CHANGES.md y la envía al footer.
+ * ✅ AstroIO v5.8 (FIX PHP 8.2):
+ *    - Protegido acceso a $config->capaktiv y demás claves con ?? 
+ *    - Asignadas variables 'capaktiv' y 'cappublic' al template para evitar
+ *      "Undefined array key" en plantillas que las referencian directamente.
  */
 
 abstract class AbstractLoginPage
@@ -110,27 +114,35 @@ abstract class AbstractLoginPage
 			}
 		}
 
+		// ✅ FIX v5.8 — PHP 8.2: blindar acceso a claves de $config con ??
+		$capaktiv  = $config->capaktiv  ?? 0;
+		$cappublic = $config->cappublic ?? '';
+		$version   = $config->VERSION   ?? '';
+
         $this->tplObj->assign_vars(array(
 			// ✅ FIX v5.6 — variable que faltaba y rompía el template en PHP 8.2
 			'page'					=> $page,
 			// ✅ NUEVO v5.7 — Versión dinámica para el footer
 			'gameVersion'           => $gameVersion,
-			'recaptchaEnable'		=> $config->capaktiv,
-			'recaptchaPublicKey'	=> $config->cappublic,
-			'gameName' 				=> $config->game_name,
-			'facebookEnable'		=> $config->fb_on,
-			'fb_key' 				=> $config->fb_apikey,
-			'discordEnable'			=> $config->discord_on,
-			'discord_apikey'		=> $config->discord_apikey,
-			'mailEnable'			=> $config->mail_active,
-			'reg_close'				=> $config->reg_closed,
+			'recaptchaEnable'		=> $capaktiv,
+			'recaptchaPublicKey'	=> $cappublic,
+			// ✅ FIX v5.8 — claves directas por si la plantilla las usa sin prefijo
+			'capaktiv'				=> $capaktiv,
+			'cappublic'				=> $cappublic,
+			'gameName' 				=> $config->game_name     ?? '',
+			'facebookEnable'		=> $config->fb_on         ?? 0,
+			'fb_key' 				=> $config->fb_apikey     ?? '',
+			'discordEnable'			=> $config->discord_on    ?? 0,
+			'discord_apikey'		=> $config->discord_apikey ?? '',
+			'mailEnable'			=> $config->mail_active   ?? 0,
+			'reg_close'				=> $config->reg_closed    ?? 0,
 			// ✅ v5.5: ELIMINADO 'referralEnable' => $config->ref_active
-			'analyticsEnable'		=> $config->ga_active,
-			'analyticsUID'			=> $config->ga_key,
+			'analyticsEnable'		=> $config->ga_active     ?? 0,
+			'analyticsUID'			=> $config->ga_key        ?? '',
 			'lang'					=> $LNG->getLanguage(),
 			'UNI'					=> Universe::current(),
-			'VERSION'				=> $config->VERSION,
-			'REV'					=> substr($config->VERSION, -4),
+			'VERSION'				=> $version,
+			'REV'					=> substr($version, -4),
 			'languages'				=> Language::getAllowedLangs(false),
 		));
 	}

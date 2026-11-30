@@ -464,8 +464,16 @@
 
 <div class="ev_wrap">
 
-    <div class="ev_title">🎯 Eventos en Curso</div>
-    <div class="ev_subtitle">Completa eventos para ganar recompensas. Los eventos se reinician automáticamente.</div>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-star"></i></div>
+        <div class="aui_hero_title">
+            <h2>Eventos en Curso</h2>
+            <div class="sub">Completa eventos para ganar recompensas. Los eventos se reinician autom&aacute;ticamente</div>
+        </div>
+    </div>
+</div>
+
 
     {* ============ MENSAJE ============ *}
     {if $message}

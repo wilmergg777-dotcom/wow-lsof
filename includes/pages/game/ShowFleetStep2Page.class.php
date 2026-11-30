@@ -215,6 +215,7 @@ class ShowFleetStep2Page extends AbstractGamePage
 			'clima_objetivo'				=> $climaObjetivo, // ASTROIO v1.1
 			'clima_previsto'				=> $climaPrevisto, // ASTROIO v1.1
 			'buff_activo'					=> $buffActivo,    // ASTROIO v1.2
+			'new_res_enabled'				=> (class_exists('FleetFunctions') && FleetFunctions::hasNewResCols()), // ASTROIO v2.4.13 — norium/germanium en transporte
 		));
 		
 		$this->display('page.fleetStep2.default.tpl');

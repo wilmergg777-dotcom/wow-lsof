@@ -5,7 +5,7 @@
  * Helper principal
  *
  * @package AstroIO
- * @version 1.1
+ * @version 1.2 (v2.4.13 — cartas de norio/germanio)
  */
 
 class MinijuegoNavidadHelper
@@ -28,7 +28,10 @@ class MinijuegoNavidadHelper
         5 => 'defensa',
         6 => 'mo',
         7 => 'cofres',
-        8 => 'especial'
+        8 => 'especial',
+        // ASTROIO v2.4.13 — recursos nuevos en el minijuego
+        9 => 'norio',
+        10 => 'germanium'
     ];
 
     private static function db() { return Database::get(); }
@@ -258,7 +261,7 @@ class MinijuegoNavidadHelper
 
         if (!is_array($parejasEncontradas)) $parejasEncontradas = [];
         $parejasEncontradas = array_unique(array_map('intval', $parejasEncontradas));
-        $parejasEncontradas = array_filter($parejasEncontradas, function($id) { return $id >= 1 && $id <= 8; });
+        $parejasEncontradas = array_filter($parejasEncontradas, function($id) { return $id >= 1 && $id <= 10; });
 
         $puntosPorPareja = (int) self::getConfig('navidad_points_per_pair', 100);
         $score = count($parejasEncontradas) * $puntosPorPareja;
@@ -359,6 +362,33 @@ class MinijuegoNavidadHelper
                     $GLOBALS['PLANET']['deuterium'] += 1000;
                 }
                 return ['tipo' => 'especial', 'cantidad' => 1000, 'texto' => '1.000 Metal + 1.000 Cristal + 1.000 Deuterio'];
+
+            // ============================================
+            // ASTROIO v2.4.13 — Recursos nuevos (norio / germanio)
+            // Premios iguales que metal/cristal: proporcionales a la
+            // produccion por hora del planeta. Si la expansion no esta
+            // instalada en el universo, se entrega un sustituto (como se
+            // hace con la nave/defensa no desbloqueadas).
+            // ============================================
+            case 9: // Norio
+                if (!isset($targetPlanet['norium'])) {
+                    $db->query("UPDATE `".$p."planets` SET metal = metal + 10000 WHERE id = ".(int)$targetPlanet['id']);
+                    return ['tipo' => 'metal', 'cantidad' => 10000, 'texto' => '10.000 Metal (Norio no disponible)'];
+                }
+                $cantidad = max(100, (int)($targetPlanet['norium_perhour'] ?? 500));
+                $db->query("UPDATE `".$p."planets` SET norium = norium + ".$cantidad." WHERE id = ".(int)$targetPlanet['id']);
+                if (isset($GLOBALS['PLANET']) && $GLOBALS['PLANET']['id'] == $targetPlanet['id'] && isset($GLOBALS['PLANET']['norium'])) $GLOBALS['PLANET']['norium'] += $cantidad;
+                return ['tipo' => 'norio', 'cantidad' => $cantidad, 'texto' => number_format($cantidad).' Norio'];
+
+            case 10: // Germanio
+                if (!isset($targetPlanet['germanium'])) {
+                    $db->query("UPDATE `".$p."planets` SET crystal = crystal + 10000 WHERE id = ".(int)$targetPlanet['id']);
+                    return ['tipo' => 'crystal', 'cantidad' => 10000, 'texto' => '10.000 Cristal (Germanio no disponible)'];
+                }
+                $cantidad = max(50, (int)($targetPlanet['germanium_perhour'] ?? 250));
+                $db->query("UPDATE `".$p."planets` SET germanium = germanium + ".$cantidad." WHERE id = ".(int)$targetPlanet['id']);
+                if (isset($GLOBALS['PLANET']) && $GLOBALS['PLANET']['id'] == $targetPlanet['id'] && isset($GLOBALS['PLANET']['germanium'])) $GLOBALS['PLANET']['germanium'] += $cantidad;
+                return ['tipo' => 'germanium', 'cantidad' => $cantidad, 'texto' => number_format($cantidad).' Germanio'];
 
             default: return null;
         }

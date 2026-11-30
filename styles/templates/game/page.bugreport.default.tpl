@@ -335,11 +335,20 @@
         <div class="astrobug_msg error">{$msgError}</div>
     {/if}
 
-    <div class="astrobug_header">
-        <div class="astrobug_title">🐛 MIS REPORTES DE BUG</div>
-        <div class="astrobug_subtitle">Historial de bugs que has reportado</div>
-        <a href="game.php?page=bugreport&mode=new" class="astrobug_btn_new">+ Crear Nuevo Reporte</a>
+    {* ===== HEADER (v2.4.3 — estilo unificado Banco) ===== *}
+<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-bug"></i></div>
+        <div class="aui_hero_title">
+            <h2>REPORTES DE BUG</h2>
+            <div class="sub">Historial de bugs reportados por la comunidad</div>
+        </div>
     </div>
+</div>
+
+<div class="aui_nav">
+    <a href="game.php?page=bugreport&mode=new" class="war"><i class="fas fa-plus-circle"></i> Crear Nuevo Reporte</a>
+</div>
 
     {if $reportes}
         <div class="astrobug_list">

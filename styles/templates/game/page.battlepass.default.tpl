@@ -686,18 +686,18 @@ button.astrobp_col_reward {
     {/if}
 
     <!-- ═══ CABECERA ═══ -->
-    <div class="astrobp_header">
-        <div class="astrobp_title">⚔️ PASE DE BATALLA ⚔️</div>
-        <div class="astrobp_subtitle">Subí de nivel completando eventos y ganá recompensas exclusivas</div>
-
-        <div class="astrobp_badges">
-            <div class="astrobp_badge">📅 {$seasonName}</div>
-            <div class="astrobp_badge">⏳ Reinicio en: {$tiempoRestante}</div>
-            <div class="astrobp_badge{if $vipActivo} vip{/if}">
-                👑 {if $vipActivo}VIP Activo{else}Sin VIP{/if}
-            </div>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-trophy"></i></div>
+        <div class="aui_hero_title">
+            <h2>PASE DE BATALLA</h2>
+            <div class="sub">Sub&iacute; de nivel completando eventos y gan&aacute; recompensas exclusivas</div>
+            <div class="aui_chips"><span class="aui_chip "><i class="fas fa-calendar-alt"></i> {$seasonName}</span>
+            <span class="aui_chip "><i class="fas fa-hourglass-half"></i> Reinicio en: <b>{$tiempoRestante}</b></span>
+            <span class="aui_chip {if $vipActivo}gold{else}red{/if}"><i class="fas fa-gem"></i> {if $vipActivo}VIP Activo{else}Sin VIP{/if}</span></div>
         </div>
     </div>
+</div>
 
     <!-- ═══ PROGRESO ═══ -->
     <div class="astrobp_progress_box">

@@ -48,6 +48,10 @@ class ShowAllianceBankPage extends AbstractGamePage
             case 'removeTesorero':   $this->doRemoveTesorero($allianceId); return;
             case 'setDailyLimit':    $this->doSetDailyLimit($allianceId);  return;
             case 'upgrade':          $this->doUpgrade($allianceId);        return;
+            // FIX v2.5: los bonus por hitos existian en el Helper pero
+            // no tenian UI ni rutas. Ahora el lider puede asignarlos/cambiarlos.
+            case 'doSetBonus':       $this->doSetBonus($allianceId);       return;
+            case 'doChangeBonus':    $this->doChangeBonus($allianceId);    return;
         }
 
         $this->renderMain($allianceId);
@@ -125,6 +129,31 @@ class ShowAllianceBankPage extends AbstractGamePage
         $members = $this->getAllianceMembers($allianceId);
         $history = AllianceBankHelper::getHistory($allianceId, 100);
         $planets = $this->getUserPlanets($userId);
+
+        // ============================================
+        // FIX v2.5 — BONUS POR HITOS (datos para la UI)
+        // ============================================
+        $bonusRows   = AllianceBankHelper::getBonuses($allianceId);   // hito => row
+        $bonusHitos  = AllianceBankHelper::BONUS_HITOS;               // hito => nivel requerido
+        $bonusValues = AllianceBankHelper::BONUS_VALUES;              // tipo => valor por hito
+
+        $hitosData = [];
+        foreach ($bonusHitos as $hito => $nivelReq) {
+            $asignado = isset($bonusRows[$hito]) ? $bonusRows[$hito] : null;
+            $hitosData[] = [
+                'hito'            => $hito,
+                'nivel_req'       => $nivelReq,
+                'desbloqueado'    => ((int)$bank['level'] >= $nivelReq),
+                'asignado'        => !empty($asignado),
+                'tipo'            => !empty($asignado) ? $asignado['tipo'] : null,
+                'tipo_label'      => !empty($asignado) ? AllianceBankHelper::nameOfBonus($asignado['tipo']) : null,
+                'valor'           => (!empty($asignado) && isset($bonusValues[$asignado['tipo']])) ? $bonusValues[$asignado['tipo']] : 0,
+                'veces_cambiado'  => !empty($asignado) ? (int)$asignado['veces_cambiado'] : 0,
+            ];
+        }
+
+        // Bonuses activos totales (resumen)
+        $activeBonuses = AllianceBankHelper::getActiveBonuses($allianceId);
 
         // ============================================
         // 🆕 v2.0 — HISTORIAL PROCESADO (recurso_label dinámico)
@@ -211,6 +240,19 @@ class ShowAllianceBankPage extends AbstractGamePage
             'members'             => $members,
             'history'             => $history,
             'planets'             => $planets,
+
+            // FIX v2.5 — Bonus por hitos
+            'hitos'               => $hitosData,
+            'bonus_types'         => AllianceBankHelper::BONUS_TYPES,
+            'bonus_type_labels'   => [
+                'production' => AllianceBankHelper::nameOfBonus('production'),
+                'attack'     => AllianceBankHelper::nameOfBonus('attack'),
+                'defense'    => AllianceBankHelper::nameOfBonus('defense'),
+                'speed'      => AllianceBankHelper::nameOfBonus('speed'),
+            ],
+            'bonus_values'        => $bonusValues,
+            'bonus_change_cost'   => AllianceBankHelper::BONUS_CHANGE_COST,
+            'active_bonuses'      => $activeBonuses,
 
             // Planeta actual
             'current_planet'      => [
@@ -327,6 +369,44 @@ class ShowAllianceBankPage extends AbstractGamePage
         $source = HTTP::_GP('source', 'bank');
 
         $res = AllianceBankHelper::upgrade($allianceId, (int)$USER['id'], $source);
+
+        $this->redirectWithMsg($res);
+    }
+
+    /* ============================================================
+     * FIX v2.5 — ACCIONES DE BONUS POR HITOS
+     * ============================================================ */
+
+    private function doSetBonus($allianceId)
+    {
+        global $USER;
+
+        if (!AllianceBankHelper::isLeader((int)$USER['id'], $allianceId)) {
+            $this->redirectWithMsg(['ok' => false, 'msg' => 'Solo el lider puede asignar bonus.']);
+            return;
+        }
+
+        $hito = (int)HTTP::_GP('hito', 0);
+        $tipo = HTTP::_GP('tipo', '');
+
+        $res = AllianceBankHelper::setBonus($allianceId, $hito, $tipo, (int)$USER['id']);
+
+        $this->redirectWithMsg($res);
+    }
+
+    private function doChangeBonus($allianceId)
+    {
+        global $USER;
+
+        if (!AllianceBankHelper::isLeader((int)$USER['id'], $allianceId)) {
+            $this->redirectWithMsg(['ok' => false, 'msg' => 'Solo el lider puede cambiar bonus.']);
+            return;
+        }
+
+        $hito = (int)HTTP::_GP('hito', 0);
+        $tipo = HTTP::_GP('tipo', '');
+
+        $res = AllianceBankHelper::changeBonus($allianceId, $hito, $tipo, (int)$USER['id']);
 
         $this->redirectWithMsg($res);
     }

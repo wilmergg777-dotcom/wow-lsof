@@ -53,7 +53,9 @@ class ShowFleetAjaxPage extends AbstractGamePage
                         $this->sendData(620, $LNG['fa_vacation_mode_current']);
                 }
 
-                if (empty($planetID)) {
+                // ASTROIO v2.4.15: la misión 6 puede llegar SIN planetID
+                // (espionaje de posiciones sin colonizar, con coordenadas).
+                if (empty($planetID) && (int)$targetMission !== 6) {
                         $this->sendData(601, $LNG['fa_planet_not_exist']);
                 }
 
@@ -64,6 +66,9 @@ class ShowFleetAjaxPage extends AbstractGamePage
                 $fleetArray = array();
 
                 $db = Database::get();
+
+                // ASTROIO v2.4.15 — bandera: espionaje de posición SIN colonizar
+                $isEmptySpy = false;
 
                 switch($targetMission)
                 {
@@ -80,6 +85,45 @@ class ShowFleetAjaxPage extends AbstractGamePage
 
                                 $fleetArray = array(210 => $ships);
                                 $this->returnData['ships'][210] = $PLANET[$resource[210]] - $ships;
+
+                                // ============================================
+                                // ASTROIO v2.4.15 — ESPIONAJE DE POSICIONES VACÍAS
+                                // Si no hay planetID pero llegan coordenadas válidas,
+                                // se permite espionar la posición sin colonizar.
+                                // ============================================
+                                if (empty($planetID)) {
+                                        $spyGalaxy  = min(max(HTTP::_GP('galaxy', 0), 1), Config::get()->max_galaxy);
+                                        $spySystem  = min(max(HTTP::_GP('system', 0), 1), Config::get()->max_system);
+                                        $spyPlanet  = min(max(HTTP::_GP('planet', 0), 1), Config::get()->max_planets);
+
+                                        if (empty($spyGalaxy) || empty($spySystem) || empty($spyPlanet)) {
+                                                $this->sendData(601, $LNG['fa_planet_not_exist']);
+                                        }
+
+                                        // No se puede espionear la propia posición
+                                        if ($spyGalaxy == $PLANET['galaxy'] && $spySystem == $PLANET['system'] && $spyPlanet == $PLANET['planet']) {
+                                                $this->sendData(618, $LNG['fa_not_spy_yourself']);
+                                        }
+
+                                        // La posición debe estar realmente libre
+                                        $posOccupied = $db->selectSingle(
+                                                "SELECT id FROM %%PLANETS%% WHERE galaxy = :g AND system = :s AND planet = :p AND planet_type = 1 AND destruyed = 0 LIMIT 1",
+                                                array(':g' => $spyGalaxy, ':s' => $spySystem, ':p' => $spyPlanet)
+                                        );
+                                        if (!empty($posOccupied)) {
+                                                $this->sendData(601, $LNG['fa_planet_not_exist']);
+                                        }
+
+                                        $targetData = array(
+                                                'id_owner'   => 0,
+                                                'galaxy'     => $spyGalaxy,
+                                                'system'     => $spySystem,
+                                                'planet'     => $spyPlanet,
+                                                'planet_type'=> 1,
+                                        );
+                                        $planetID   = 0;
+                                        $isEmptySpy = true;
+                                }
                                 break;
                         // ══════════════════════════════════════════════
                         // ASTROIO v3.2 — RECICLAJE AUTOMÁTICO
@@ -127,12 +171,32 @@ class ShowFleetAjaxPage extends AbstractGamePage
 
                                 $asteroid = AsteroidHelper::getAsteroidAt($astGalaxy, $astSystem, $astPlanet);
 
-                                if(empty($asteroid) || !empty($asteroid['recycled'])) {
+                                // ============================================
+                                // ASTROIO v2.4.15 — EVENTO 1: Asteroide Gigante
+                                // También se puede enviar misión 32 al gigante.
+                                // ============================================
+                                $giant = null;
+                                if (!class_exists('AsteroidGiantHelper')) {
+                                        require_once ROOT_PATH.'includes/classes/AsteroidGiantHelper.class.php';
+                                }
+                                if (class_exists('AsteroidGiantHelper')) {
+                                        $giant = AsteroidGiantHelper::getGiantAt($astGalaxy, $astSystem, $astPlanet);
+                                }
+
+                                if((empty($asteroid) || !empty($asteroid['recycled'])) && empty($giant)) {
                                         $this->sendData(640, isset($LNG['fa_no_asteroid']) ? $LNG['fa_no_asteroid'] : $LNG['fa_planet_not_exist']);
                                 }
 
                                 // Contenedor ocupa 1 unidad de carga; recursos ocupan su cantidad.
-                                $astLoad    = ($asteroid['type'] === 'container') ? 1 : (float)$asteroid['amount'];
+                                // El asteroide GIGANTE transporta metal+cristal+deuterio.
+                                $astLoad    = 0;
+                                if (!empty($giant)) {
+                                        $astLoad    = (float) $giant['metal'] + (float) $giant['crystal'] + (float) $giant['deuterium'];
+                                } elseif ($asteroid['type'] === 'container') {
+                                        $astLoad    = 1;
+                                } else {
+                                        $astLoad    = (float)$asteroid['amount'];
+                                }
                                 $fleetArray = $this->buildRecyclerFleet($astLoad);
 
                                 if($fleetArray === false) {
@@ -165,6 +229,11 @@ class ShowFleetAjaxPage extends AbstractGamePage
                         // ASTROIO v3.2: el asteroide no tiene registro de planeta.
                         // $targetData ya está preparado en el case 32.
                 }
+                elseif ($isEmptySpy)
+                {
+                        // ASTROIO v2.4.15: espionaje de posición vacía.
+                        // $targetData ya está preparado en el case 6.
+                }
                 else
                 {
                 $sql = "SELECT planet.id_owner as id_owner,
@@ -187,7 +256,7 @@ class ShowFleetAjaxPage extends AbstractGamePage
                 }
                 }
 
-                if($targetMission == 6)
+                if($targetMission == 6 && !$isEmptySpy)
                 {
                         if(Config::get()->adm_attack == 1 && $targetData['authattack'] > $USER['authlevel']) {
                                 $this->sendData(619, $LNG['fa_action_not_allowed']);

@@ -17,10 +17,12 @@
  * ✅ FIX AstroIO v2.5:
  *   - El bloqueo por servidor cerrado AHORA respeta a los administradores.
  *   - Primero valida credenciales, luego comprueba authlevel.
- *   - Si el servidor está cerrado:
- *       * AUTH_USR (jugador normal, authlevel = 0) → bloquea con mensaje del admin
- *       * authlevel > 0 (admin/mod/operador) → permite el login
- *         para que puedan entrar al panel admin y desactivar el cierre.
+ *
+ * ✅ FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
+ *   - Eliminada la constante de clave secreta del código.
+ *   - Ahora lee la clave secreta ($config->capprivate) y el estado ($config->capaktiv)
+ *     directamente desde el Panel de Administración.
+ *   - Si está desactivado en el panel, el login funciona normal sin pedir captcha.
  */
 
 class ShowLoginPage extends AbstractLoginPage
@@ -32,6 +34,57 @@ class ShowLoginPage extends AbstractLoginPage
 		parent::__construct();
 	}
 	
+	/**
+	 * Valida un token de Cloudflare Turnstile contra la API oficial.
+	 *
+	 * @param string      $token     Valor de cf-turnstile-response enviado por el widget.
+	 * @param string      $secret    Secret Key de Cloudflare (leída del panel).
+	 * @param string|null $remoteIp  IP del cliente (opcional pero recomendado).
+	 * @return bool                  true si Cloudflare confirma que el token es válido.
+	 */
+	private function validateTurnstile($token, $secret, $remoteIp = null)
+	{
+		if (empty($token) || empty($secret)) {
+			return false;
+		}
+
+		$postData = array(
+			'secret'   => $secret,
+			'response' => $token,
+		);
+
+		if (!empty($remoteIp)) {
+			$postData['remoteip'] = $remoteIp;
+		}
+
+		$ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+		curl_setopt_array($ch, array(
+			CURLOPT_POST           => true,
+			CURLOPT_POSTFIELDS     => http_build_query($postData),
+			CURLOPT_RETURNTRANSFER => true,
+			CURLOPT_TIMEOUT        => 10,
+			CURLOPT_SSL_VERIFYPEER => true,
+		));
+
+		$response = curl_exec($ch);
+		$curlErr  = curl_error($ch);
+		curl_close($ch);
+
+		if ($response === false) {
+			// No se pudo contactar con Cloudflare: por seguridad, rechazamos.
+			error_log('[AstroIO][Turnstile] cURL error: ' . $curlErr);
+			return false;
+		}
+
+		$result = json_decode($response, true);
+		if (!is_array($result) || empty($result['success'])) {
+			error_log('[AstroIO][Turnstile] Fallo de validación: ' . $response);
+			return false;
+		}
+
+		return true;
+	}
+
 	function show() 
 	{
 		if (empty($_POST)) {
@@ -41,6 +94,20 @@ class ShowLoginPage extends AbstractLoginPage
 		global $LNG;
 
 		$db = Database::get();
+		
+		// ✅ Cargamos la configuración del juego para leer el estado del panel de admin
+		$config = Config::get();
+
+		// ✅ FIX v3.0: Validar Turnstile SOLO SI está activado en el Panel de Administración.
+		if ($config->capaktiv == 1) {
+			$turnstileToken = HTTP::_GP('cf-turnstile-response', '');
+			$remoteIp       = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : null;
+
+			if (!$this->validateTurnstile($turnstileToken, $config->capprivate, $remoteIp)) {
+				// Redirige con código de error (1 es el de login incorrecto).
+				HTTP::redirectTo('index.php?code=1');
+			}
+		}
 
 		$username = HTTP::_GP('username', '', UTF8_SUPPORT);
 		$password = HTTP::_GP('password', '', true);
@@ -75,7 +142,6 @@ class ShowLoginPage extends AbstractLoginPage
 
 		// ✅ FIX v2.5: Si el servidor está cerrado y el usuario NO es admin → bloquear.
 		// Los admins (authlevel > 0) pueden entrar para desactivar el cierre.
-		$config = Config::get();
 		if($config->game_disable == 1 && $loginData['authlevel'] == AUTH_USR) {
 			$message = $LNG['sys_closed_game'];
 			if(!empty($config->close_reason)) {

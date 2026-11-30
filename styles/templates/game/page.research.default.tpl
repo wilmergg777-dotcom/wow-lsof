@@ -2,736 +2,404 @@
 {block name="content"}
 
 {* ============================================================
-   ASTROIO RESEARCH v3.2 — Estilo Xnova moderno (glassmorphism)
-   Prefijo CSS: .astrorc_    (aislado, no rompe otros módulos)
-   FIX v3.2:
-     - Números acortados con shortly_number() → "14.4Q"
-     - Tooltip con número completo al hover
-     - Grid de costos ajustado para que quepan 3 recursos
+   ASTROIO RESEARCH v5.9 — SHELL ESTILO BANCO (hero + tabs + cola)
+   NOTA: las TARJETAS NEXUS de cada investigación NO se tocan
+   (petición del propietario: el diseño de tarjeta se queda igual).
    ============================================================ *}
 
 <style>
-/* ====== Variables globales ====== */
+/* ====== Variables Nexus Legacy ====== */
 :root {
-    --bg-dark:       rgba(11, 16, 30, 0.55);
-    --bg-card:       rgba(15, 23, 42, 0.75);
-    --bg-card-solid: rgba(15, 23, 42, 0.85);
-    --bg-inner:      rgba(0, 0, 0, 0.35);
-    --border-color:  #1e293b;
-    --text-main:     #cbd5e1;
-    --text-muted:    #94a3b8;
-    --text-title:    #ffffff;
-    --accent-blue:   #3b82f6;
-    --accent-cyan:   #00e0ff;
-    --accent-purple: #8b5cf6;
-    --accent-gold:   #fbbf24;
-    --accent-green:  #4aff88;
-    --accent-red:    #ef4444;
+    --nexus-bg:      #0d1117;
+    --nexus-card:    #161b22;
+    --nexus-border:  #30363d;
+    --nexus-text:    #c9d1d9;
+    --nexus-muted:   #8b949e;
+    --nexus-title:   #ffffff;
+    --nexus-blue:    #1f6feb;
+    --nexus-blue-h:  #388bfd;
+    --nexus-red:     #f85149;
+    --nexus-orange:  #d29922;
 }
 
-/* ====== Wrapper ====== */
-.astrorc_wrap {
+.astrobd_panel_header { display: none; }
+
+/* ====== Contenedor principal ====== */
+.nexus-wrap {
     width: 100%;
     padding: 15px;
     box-sizing: border-box;
+    background-color: transparent;
 }
 
-/* ====== Aviso laboratorio en construcción ====== */
-.astrorc_warn {
-    background: rgba(255, 68, 136, 0.12);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 68, 136, 0.5);
-    border-left: 4px solid #ff4488;
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin: 0 auto 15px auto;
-    color: #ff6b8a;
-    font-weight: 700;
-    font-size: 12px;
-    text-align: center;
-    letter-spacing: 0.3px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 68, 136, 0.15);
-}
-
-/* ====== Cabecera del panel ====== */
-.astrorc_panel_header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 15px;
-    background: var(--bg-card);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    margin-bottom: 15px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-.astrorc_panel_title {
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 16px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-}
-.astrorc_panel_title::before {
-    content: "🧪";
-    font-size: 20px;
-    filter: drop-shadow(0 0 8px rgba(170, 68, 255, 0.7));
-}
-
-/* Botón Planetario dentro del panel */
-.astrorc_planetario_btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    background: linear-gradient(135deg, rgba(119, 0, 204, 0.9), rgba(170, 68, 255, 0.9));
-    border: 1px solid rgba(170, 68, 255, 0.5);
-    border-radius: 8px;
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.4px;
-    text-decoration: none;
-    text-transform: uppercase;
-    box-shadow: 0 2px 10px rgba(119, 0, 204, 0.5);
-    transition: 0.25s ease;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-    white-space: nowrap;
-}
-.astrorc_planetario_btn:hover {
-    background: linear-gradient(135deg, rgba(170, 68, 255, 0.95), rgba(204, 102, 255, 0.95));
-    box-shadow: 0 0 18px rgba(170, 68, 255, 0.75), 0 2px 10px rgba(119, 0, 204, 0.55);
-    transform: translateY(-1px);
-    color: #ffffff;
-}
-.astrorc_planetario_btn .astrorc_planetario_icon {
-    font-size: 14px;
-    line-height: 1;
-}
-
-/* ====== Cola de producción ====== */
-.astrorc_queue {
-    background: var(--bg-card);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    padding: 12px 15px;
-    margin: 0 auto 15px auto;
-    color: var(--text-main);
-}
-.astrorc_queue table { width: 100%; border-collapse: collapse; font-size: 11px; }
-.astrorc_queue tr { background: rgba(0, 0, 0, 0.25); border-bottom: 1px solid rgba(170, 68, 255, 0.1); }
-.astrorc_queue tr:hover { background: rgba(170, 68, 255, 0.08); }
-.astrorc_queue td { padding: 6px 8px; color: var(--text-main); vertical-align: middle; }
-.astrorc_queue .astrorc_q_name { color: #aa44ff; font-weight: 700; font-size: 12px; }
-.astrorc_queue .timer { color: #66ff99 !important; font-weight: 700; font-family: 'Courier New', monospace; font-size: 11px; }
-
-/* Título de sección de la cola */
-.astrorc_section_title {
-    color: #aa44ff;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(170, 68, 255, 0.25);
-    padding-bottom: 6px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Barra de progreso */
+/* ====== Shell de página (usa astroio-ui.css — estilo Banco v2.4.3) ====== */
+.nexus-wrap .aui_tab { text-decoration: none; }
 #progressbar {
-    background: rgba(0, 0, 0, 0.5) !important;
-    border: 1px solid rgba(170, 68, 255, 0.35) !important;
-    border-radius: 6px !important;
-    height: 10px !important;
-    overflow: hidden !important;
+    background: rgba(0, 0, 0, 0.55) !important;
+    height: 8px !important;
+    border-radius: 5px !important;
     margin-top: 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
 }
-#progressbar > div, #progressbar .progressbar-inner {
-    background: linear-gradient(90deg, #7700cc, #aa44ff) !important;
-    box-shadow: 0 0 10px rgba(170, 68, 255, 0.7) !important;
-    height: 100% !important;
+#progressbar > div {
+    background: linear-gradient(90deg, #0088cc, #00e0ff) !important;
+    border-radius: 5px !important;
+    box-shadow: 0 0 10px rgba(0, 224, 255, 0.55);
 }
-#time { color: #aa44ff !important; font-weight: 700 !important; font-family: 'Courier New', monospace !important; font-size: 11px; }
+#time { color: #00e0ff !important; font-weight: bold; }
+.aui_btn_sm { padding: 5px 12px; font-size: 10px; border-radius: 8px; }
 
-/* Botón cancelar cola */
-.build_submit.onlist {
-    background: linear-gradient(135deg, rgba(170, 0, 68, 0.9), rgba(204, 34, 102, 0.9)) !important;
-    border: 1px solid #ff4488 !important;
-    color: #ffffff !important;
-    border-radius: 6px !important;
-    font-weight: 700 !important;
-    font-size: 10px !important;
-    padding: 4px 10px !important;
-    cursor: pointer !important;
-    transition: 0.25s ease !important;
-    font-family: inherit !important;
-}
-.build_submit.onlist:hover {
-    background: linear-gradient(135deg, rgba(204, 34, 102, 0.95), rgba(255, 68, 136, 0.95)) !important;
-    box-shadow: 0 0 12px rgba(255, 68, 136, 0.7) !important;
-}
 
-/* ====== Panel grid ====== */
-.astrorc_panel {
-    background: transparent;
-    padding: 0;
-    color: var(--text-main);
-    max-width: 1400px;
-    margin: 0 auto;
-}
 
-/* ====== Grid de tarjetas — 3 columnas ====== */
-.astrorc_grid {
+/* ====== Grid de Tarjetas ====== */
+.nexus-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 15px;
     width: 100%;
 }
-@media (max-width: 1200px) { .astrorc_grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 720px)  { .astrorc_grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
 
-/* ====== Tarjeta individual (estilo Xnova moderno) ====== */
-.astrorc_card {
-    position: relative;
-    background: var(--bg-card);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+/* ====== Tarjeta Individual ====== */
+.nexus-card {
+    background: var(--nexus-card);
+    border: 1px solid var(--nexus-border);
+    border-radius: 8px;
     overflow: hidden;
-    transition: 0.3s ease;
     display: flex;
     flex-direction: column;
+    transition: border-color 0.2s;
 }
-.astrorc_card:hover {
-    border-color: rgba(170, 68, 255, 0.7);
-    box-shadow: 0 8px 30px rgba(170, 68, 255, 0.3), 0 4px 20px rgba(0, 0, 0, 0.5);
-    transform: translateY(-4px);
-}
+.nexus-card:hover { border-color: var(--nexus-blue); }
 
-/* ====== Imagen grande (estilo Xnova) ====== */
-.astrorc_card_img {
-    position: relative;
-    width: 100%;
+.nexus-card-img {
     height: 180px;
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
-    background-color: #0a1018;
+    background-color: #010409;
+    position: relative;
+    border-bottom: 1px solid var(--nexus-border);
     cursor: pointer;
-    overflow: hidden;
-}
-.astrorc_card_img::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top,
-        rgba(10, 16, 24, 0.95) 0%,
-        rgba(10, 16, 24, 0.75) 35%,
-        rgba(10, 16, 24, 0.15) 70%,
-        transparent 100%);
-    pointer-events: none;
 }
 
-/* Badge de nivel arriba a la derecha */
-.astrorc_card_lvl_badge {
+.nexus-level {
     position: absolute;
     top: 10px;
     right: 10px;
-    background: rgba(0, 0, 0, 0.75);
-    border: 1px solid rgba(170, 68, 255, 0.6);
-    border-radius: 6px;
-    padding: 3px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #cc88ff;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    z-index: 2;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    box-shadow: 0 0 12px rgba(170, 68, 255, 0.4);
-}
-
-/* Overlay inferior con nombre */
-.astrorc_card_overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    z-index: 2;
-    pointer-events: none;
-}
-.astrorc_card_title {
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 16px;
-    text-decoration: none;
-    line-height: 1.2;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 1), 0 0 20px rgba(0, 0, 0, 0.8);
-    letter-spacing: 0.3px;
-    pointer-events: auto;
-    transition: 0.2s ease;
-}
-.astrorc_card_title:hover {
-    color: #cc88ff;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 1), 0 0 15px rgba(170, 68, 255, 0.9);
-}
-.astrorc_card_lvl {
-    color: #cbd5e1;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 1);
+    color: var(--nexus-title);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 6px;
+    border-radius: 4px;
 }
 
-/* ====== Cuerpo ====== */
-.astrorc_card_body {
-    padding: 12px 15px;
+.nexus-content {
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
     flex-grow: 1;
+    gap: 8px;
 }
 
-/* Fila de tiempo */
-.astrorc_time_row {
+.nexus-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--nexus-title);
+    margin: 0;
+    cursor: pointer;
+}
+.nexus-card-title:hover { text-decoration: underline; }
+
+.nexus-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    width: fit-content;
+    border: 1px solid;
+}
+.tag-basic { background: rgba(31, 111, 235, 0.1); color: var(--nexus-blue); border-color: rgba(31, 111, 235, 0.3); }
+.tag-propulsion { background: rgba(0, 224, 255, 0.1); color: #00e0ff; border-color: rgba(0, 224, 255, 0.3); }
+.tag-combat { background: rgba(248, 81, 73, 0.1); color: var(--nexus-red); border-color: rgba(248, 81, 73, 0.3); }
+.tag-advanced { background: rgba(163, 113, 247, 0.1); color: #a371f7; border-color: rgba(163, 113, 247, 0.3); }
+
+.nexus-desc {
+    font-size: 12px;
+    color: var(--nexus-muted);
+    line-height: 1.4;
+    margin: 0;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.nexus-costs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+.nexus-cost-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--nexus-text);
+    font-family: monospace;
+}
+.nexus-cost-item.no { color: var(--nexus-red); }
+
+.nexus-time {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    color: var(--text-muted);
-    padding: 4px 0;
-    gap: 10px;
-}
-.astrorc_time_row .astrorc_val {
-    color: #cc88ff;
-    font-family: 'Courier New', monospace;
-    font-weight: 700;
     font-size: 12px;
-    text-shadow: 0 0 8px rgba(170, 68, 255, 0.4);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 65%;
-    text-align: right;
+    color: var(--nexus-muted);
+    margin-top: 5px;
 }
 
-/* ====== Fila de costos — GRID DE 3 COLUMNAS AJUSTADO ====== */
-.astrorc_costs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 8px;
-    padding: 6px 8px;
-}
-.astrorc_cost {
+/* ====== Botones ====== */
+.nexus-actions {
     display: flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 11px;
-    color: #66ff99;
-    font-weight: 700;
-    justify-content: flex-start;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    cursor: help;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
 }
-.astrorc_cost.no { color: #ff4488; }
-.astrorc_cost .astrorc_cost_icon {
-    font-size: 12px;
-    line-height: 1;
-    display: inline-block;
-    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.3));
-    flex-shrink: 0;
-}
-.astrorc_cost .astrorc_cost_value {
-    font-family: 'Courier New', monospace;
-    font-size: 11px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
-    flex: 1;
-}
-
-/* ====== Footer con botón ====== */
-.astrorc_card_footer {
-    padding: 0 15px 15px 15px;
-}
-.astrorc_form { margin: 0; }
-
-.astrorc_btn {
+.nexus-btn-upgrade {
     display: block;
     width: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    border: 1px solid rgba(170, 68, 255, 0.5);
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 11px;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
+    padding: 8px;
+    background: var(--nexus-blue);
     color: #ffffff;
-    background: linear-gradient(135deg, rgba(119, 0, 204, 0.9), rgba(170, 68, 255, 0.9));
-    box-shadow: 0 2px 10px rgba(119, 0, 204, 0.4);
-    transition: 0.25s ease;
-    font-family: inherit;
-    letter-spacing: 0.5px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-    text-transform: uppercase;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
 }
-.astrorc_btn:hover {
-    background: linear-gradient(135deg, rgba(170, 68, 255, 0.95), rgba(204, 102, 255, 0.95));
-    box-shadow: 0 0 18px rgba(170, 68, 255, 0.75), 0 2px 10px rgba(119, 0, 204, 0.5);
-    transform: translateY(-2px);
-}
-.astrorc_btn.disabled {
-    background: rgba(255, 68, 136, 0.1);
-    border: 1px solid rgba(255, 68, 136, 0.4);
-    color: #ff4488;
-    cursor: not-allowed;
-    box-shadow: none;
-}
-.astrorc_btn.disabled:hover { transform: none; box-shadow: none; }
+.nexus-btn-upgrade:hover { background: var(--nexus-blue-h); }
+.nexus-btn-upgrade.disabled { background: var(--nexus-border); color: var(--nexus-muted); cursor: not-allowed; }
 
-/* ====== Responsive ====== */
-@media (max-width: 1200px) {
-    .astrorc_card_img { height: 160px; }
+.nexus-btn-demolish {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    background: #21262d;
+    color: var(--nexus-red);
+    text-align: center;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background 0.2s;
 }
-@media (max-width: 720px) {
-    /* --- Estilos generales de la vista móvil --- */
-    .astrorc_wrap { padding: 8px !important; }
-    .astrorc_panel { padding: 8px 0 !important; }
-    .astrorc_panel_header { padding: 8px 10px !important; margin-bottom: 10px !important; }
-    .astrorc_panel_title { font-size: 13px !important; }
-    .astrorc_planetario_btn { padding: 5px 10px !important; font-size: 10px !important; }
-    .astrorc_warn { padding: 8px 10px !important; font-size: 10px !important; }
-    
-    /* --- Tarjetas de investigación --- */
-    .astrorc_card_img { height: 100px !important; }
-    .astrorc_card_lvl_badge { top: 6px !important; right: 6px !important; padding: 2px 7px !important; font-size: 9px !important; }
-    .astrorc_card_overlay { padding: 8px 10px !important; gap: 2px !important; }
-    .astrorc_card_title { font-size: 12px !important; }
-    .astrorc_card_lvl { font-size: 9px !important; }
-    .astrorc_card_body { padding: 8px !important; gap: 5px !important; }
-    .astrorc_time_row { font-size: 9px !important; padding: 2px 0 !important; }
-    .astrorc_time_row .astrorc_val { font-size: 10px !important; max-width: 70% !important; }
-    .astrorc_costs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 3px !important; padding: 5px 6px !important; }
-    .astrorc_cost { font-size: 9px !important; gap: 2px !important; }
-    .astrorc_cost .astrorc_cost_icon { font-size: 10px !important; }
-    .astrorc_cost .astrorc_cost_value { font-size: 9px !important; }
-    .astrorc_card_footer { padding: 0 8px 8px 8px !important; }
-    .astrorc_btn { font-size: 9px !important; padding: 7px 6px !important; letter-spacing: 0.2px !important; }
+.nexus-btn-demolish:hover { background: #30363d; }
+.nexus-btn-demolish.disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* ====== COLA DE INVESTIGACIÓN MÓVIL (SÚPER COMPACTA) ====== */
-    .astrorc_queue { 
-        padding: 6px !important; 
-        margin-bottom: 10px !important; 
+/* ====== MÓVIL: 2 COLUMNAS EXACTAS ====== */
+@media (max-width: 768px) {
+    .nexus-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
     }
-    .astrorc_section_title { 
-        font-size: 10px !important; 
-        padding-bottom: 2px !important; 
-        margin-bottom: 6px !important; 
-    }
-    
-    /* Transformar tabla en tarjetas */
-    .astrorc_queue table { 
-        display: block !important; 
-        width: 100% !important; 
-        border-spacing: 0 4px !important; 
-    }
-    .astrorc_queue tbody { 
-        display: block !important; 
-        width: 100% !important; 
-    }
-    .astrorc_queue tr {
-        display: block !important;
-        background: rgba(0, 0, 0, 0.3) !important;
-        border: 1px solid rgba(170, 68, 255, 0.2) !important;
-        border-radius: 6px !important;
-        padding: 6px 8px !important;
-    }
-    .astrorc_queue td {
-        display: block !important;
-        width: 100% !important;
-        padding: 0 !important;
-        border: none !important;
-        margin: 0 !important;
-    }
-    
-    /* Nombre de la tecnología y barra */
-    .astrorc_queue .astrorc_q_name { 
-        font-size: 11px !important; 
-        margin-bottom: 4px !important; 
-        color: #cc88ff !important; 
-    }
-    .astrorc_queue #progressbar { 
-        height: 3px !important; 
-        margin: 4px 0 !important; 
-        border: 1px solid rgba(170, 68, 255, 0.35) !important;
-    }
-    
-    /* Fila inferior (Tiempo + Botón) */
-    .astrorc_queue td:last-child {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        margin-top: 4px !important;
-        padding-top: 4px !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
-    }
-    
-    .astrorc_queue td:last-child br { 
-        display: none !important; 
-    }
-    
-    /* Tiempo en vivo */
-    .astrorc_queue #time { 
-        font-size: 11px !important; 
-        line-height: 1 !important;
-        margin: 0 !important;
-        color: #cc88ff !important; 
-    }
-    
-    /* Botón de Cancelar de la cola (Aplanado) */
-    .astrorc_queue td:last-child form { 
-        margin: 0 !important; 
-        padding: 0 !important; 
-        display: flex !important;
-    }
-    .astrorc_queue td:last-child .build_submit.onlist { 
-        padding: 2px 8px !important; 
-        font-size: 9px !important; 
-        line-height: 1.2 !important;
-        height: auto !important;
-        min-height: 0 !important;
-        border-radius: 4px !important;
-        background: transparent !important;
-        border: 1px solid rgba(255, 68, 136, 0.6) !important;
-        color: #ff4488 !important;
-        box-shadow: none !important;
-    }
-    
-    /* Fecha final */
-    .astrorc_queue .timer {
-        width: 100% !important;
-        text-align: right !important;
-        font-size: 8px !important;
-        color: #64748b !important;
-        margin: 2px 0 0 0 !important;
-        line-height: 1 !important;
-        display: block !important;
-    }
-	    /* ==========================================
-       QUITAR ESTILO DE BOTÓN AL NOMBRE DE LA INVESTIGACIÓN
-       ========================================== */
-    .astrorc_queue .astrorc_q_name form {
-        display: inline !important;
-    }
-    .astrorc_queue .astrorc_q_name button.build_submit.onlist {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        color: #cc88ff !important; /* Mismo color que el resto del nombre */
-        padding: 0 !important;
-        margin: 0 !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        line-height: 1.2 !important;
-        text-align: left !important;
-        display: inline !important;
-        width: auto !important;
-        height: auto !important;
-        min-height: 0 !important;
-        cursor: pointer !important;
-    }
-    
-    /* Efecto sutil al pasar el dedo o el mouse */
-    .astrorc_queue .astrorc_q_name button.build_submit.onlist:active,
-    .astrorc_queue .astrorc_q_name button.build_submit.onlist:hover {
-        text-decoration: underline;
-        color: #ffffff !important;
-        background: transparent !important;
-    }
+    .nexus-card-img { height: 120px; }
+    .nexus-content { padding: 8px; }
+    .nexus-card-title { font-size: 13px; }
+    .nexus-desc { display: none; }
+    .nexus-costs { gap: 4px; }
+    .nexus-cost-item { font-size: 10px; }
+
+    .nexus-wrap .aui_table td { font-size: 11px; padding: 4px; }
 }
-
 </style>
 
-<div class="astrorc_wrap">
+<div class="nexus-wrap">
 
-	{* ============ Aviso: laboratorio en construcción ============ *}
-	{if $IsLabinBuild}
-	<div class="astrorc_warn">⚠ {$LNG.bd_building_lab}</div>
-	{/if}
+    {* ================== CABECERA SUPERIOR (estilo Banco v2.4.3) ================== *}
+    <div class="aui_hero">
+        <div class="aui_hero_row">
+            <div class="aui_hero_icon"><i class="fas fa-flask"></i></div>
+            <div class="aui_hero_title">
+                <h2>Investigaciones</h2>
+                <div class="sub">Desbloquea nuevas tecnologías para tu imperio</div>
+                <div class="aui_chips">
+                    <span class="aui_chip"><i class="fas fa-hourglass-half"></i> En cola: <b>{count($Queue)}</b></span>
+                </div>
+            </div>
+            <a href="game.php?page=planet" class="aui_btn aui_btn_ghost"><i class="fas fa-globe"></i> Planetario</a>
+        </div>
+    </div>
 
-	{* ================== COLA DE INVESTIGACIÓN ================== *}
-	{if !empty($Queue)}
-	<div class="astrorc_queue">
-		<span class="astrorc_section_title">🧪 {$LNG.sys_techlist}</span>
-		<table>
-			{foreach $Queue as $List}
-			{$ID = $List.element}
-			{if isset($ResearchList[$List.element])}
-			{$CQueue = $ResearchList[$List.element]}
-			{/if}
-			<tr>
-				<td style="width:70%;" class="astrorc_q_name">
-					{$List@iteration}. 
-					{if isset($CQueue) && $CQueue.maxLevel != $CQueue.level && !$IsFullQueue && $CQueue.buyable}
-					<form action="game.php?page=research" method="post" class="build_form" style="display:inline;">
-						<input type="hidden" name="cmd" value="insert">
-						<input type="hidden" name="tech" value="{$ID}">
-						<button type="submit" class="build_submit onlist">{$LNG.tech.{$ID}} {$List.level}{if !empty($List.planet)} @ {$List.planet}{/if}</button>
-					</form>
-					{else}
-					{$LNG.tech.{$ID}} {$List.level}{if !empty($List.planet)} @ {$List.planet}{/if}
-					{/if}
-					{if $List@first}
-					<div id="progressbar" data-time="{$List.resttime}"></div>
-					{/if}
-				</td>
-				<td>
-					{if $List@first}
-					<div id="time" data-time="{$List.time}"></div>
-					<form action="game.php?page=research" method="post" class="build_form" style="display:inline;">
-						<input type="hidden" name="cmd" value="cancel">
-						<button type="submit" class="build_submit onlist">{$LNG.bd_cancel}</button>
-					</form>
-					{else}
-					<form action="game.php?page=research" method="post" class="build_form" style="display:inline;">
-						<input type="hidden" name="cmd" value="remove">
-						<input type="hidden" name="listid" value="{$List@iteration}">
-						<button type="submit" class="build_submit onlist">{$LNG.bd_cancel}</button>
-					</form>
-					{/if}
-					<br><span class="timer" data-time="{$List.endtime}">{$List.display}</span>
-				</td>
-			</tr>
-			{/foreach}
-		</table>
-	</div>
-	{/if}
+    {* ================== BARRA DE FILTROS (estilo Banco v2.4.3) ================== *}
+    <div class="aui_tabs">
+        <div class="aui_tab active" data-filter="basic"><i class="fas fa-bolt"></i> Básica</div>
+        <div class="aui_tab" data-filter="propulsion"><i class="fas fa-rocket"></i> Propulsión</div>
+        <div class="aui_tab" data-filter="combat"><i class="fas fa-fighter-jet"></i> Combate</div>
+        <div class="aui_tab" data-filter="advanced"><i class="fas fa-space-shuttle"></i> Avanzada</div>
+    </div>
 
-	{* ================== PANEL CON GRID ================== *}
-	<div class="astrorc_panel">
+    {* ================== COLA DE INVESTIGACIÓN ================== *}
+    {if !empty($Queue)}
+    <div class="aui_box" style="margin-bottom:20px;">
+        <div class="aui_title"><i class="fas fa-hourglass-half"></i> Cola de Investigación</div>
+        <table class="aui_table" style="margin-top:6px;">
+            {foreach $Queue as $List}
+            {$ID = $List.element}
+            <tr>
+                <td style="width:70%;">
+                    <b>{$List@iteration}. {$LNG.tech.{$ID}} {$List.level}</b>
+                    {if $List@first}
+                    <div id="progressbar" data-time="{$List.resttime}"></div>
+                    {/if}
+                </td>
+                <td style="text-align:right;">
+                    {if $List@first}
+                    <span id="time" data-time="{$List.time}"></span>
+                    <form action="game.php?page=research" method="post" style="display:inline; margin-left:10px;">
+                        <input type="hidden" name="cmd" value="cancel">
+                        <button type="submit" class="aui_btn aui_btn_danger aui_btn_sm">{$LNG.bd_cancel}</button>
+                    </form>
+                    {else}
+                    <form action="game.php?page=research" method="post" style="display:inline;">
+                        <input type="hidden" name="cmd" value="remove">
+                        <input type="hidden" name="listid" value="{$List@iteration}">
+                        <button type="submit" class="aui_btn aui_btn_danger aui_btn_sm">{$LNG.bd_cancel}</button>
+                    </form>
+                    {/if}
+                </td>
+            </tr>
+            {/foreach}
+        </table>
+    </div>
+    {/if}
 
-		{* ---- Cabecera con título + botón Planetario ---- *}
-		<div class="astrorc_panel_header">
-			<span class="astrorc_panel_title">Investigaciones</span>
-			<a href="game.php?page=planet" class="astrorc_planetario_btn" title="Abrir Planetario">
-				<span class="astrorc_planetario_icon">🪐</span>
-				<span>Planetario</span>
-			</a>
-		</div>
+    {* Aviso: laboratorio en construcción *}
+    {if $IsLabinBuild}
+    <div class="aui_msg_err" style="margin-bottom:20px;"><i class="fas fa-exclamation-triangle"></i> {$LNG.bd_building_lab}</div>
+    {/if}
 
-		<div class="astrorc_grid">
-		{foreach $ResearchList as $ID => $Element}
-			<div class="astrorc_card">
+    {* ================== GRID DE TARJETAS ================== *}
+    <div class="nexus-grid" id="research-grid">
+        {foreach $ResearchList as $ID => $Element}
+        
+        {* === LÓGICA DE CATEGORIZACIÓN === *}
+        {assign var="cat" value="basic"}
+        {assign var="tagClass" value="tag-basic"}
+        {assign var="tagText" value="BÁSICA"}
 
-				{* ---- Imagen grande + título superpuesto ---- *}
-				<div class="astrorc_card_img"
-				     style="background-image:url('{$dpath}gebaeude/{$ID}.gif');"
-				     onclick="return Dialog.info({$ID})">
+        {* 1. PROPULSIÓN *}
+        {if $ID == 115 || $ID == 117 || $ID == 118}
+            {assign var="cat" value="propulsion"}
+            {assign var="tagClass" value="tag-propulsion"}
+            {assign var="tagText" value="PROPULSIÓN"}
 
-					{* Badge de nivel arriba a la derecha *}
-					{if $Element.level > 0}
-					<span class="astrorc_card_lvl_badge">Nv {$Element.level}</span>
-					{/if}
+        {* 2. COMBATE *}
+        {elseif $ID == 109 || $ID == 110 || $ID == 111}
+            {assign var="cat" value="combat"}
+            {assign var="tagClass" value="tag-combat"}
+            {assign var="tagText" value="COMBATE"}
 
-					<div class="astrorc_card_overlay">
-						<a class="astrorc_card_title tooltip"
-						   data-tooltip-content="<div style='max-width:220px;'>{$LNG.shortDescription.{$ID}|replace:'&quot;':'&#39;'}<br><br>{$LNG.bd_remaining}<br>{foreach $Element.costOverflow as $ResType => $ResCount}{$LNG.tech.{$ResType}}: <b>{$ResCount|number}</b><br>{/foreach}</div>"
-						   href="#" onclick="return Dialog.info({$ID})">
-							{$LNG.tech.{$ID}}
-						</a>
-						<span class="astrorc_card_lvl">
-							{if $Element.level > 0}
-								{$LNG.bd_lvl} {$Element.level}{if $Element.maxLevel != 255}/{$Element.maxLevel}{/if}
-							{else}
-								{$LNG.ov_free}
-							{/if}
-						</span>
-					</div>
-				</div>
+        {* 3. AVANZADA *}
+        {elseif $ID == 106 || $ID == 108 || $ID == 124 || $ID == 199 || $ID == 123 || $ID == 125}
+            {assign var="cat" value="advanced"}
+            {assign var="tagClass" value="tag-advanced"}
+            {assign var="tagText" value="AVANZADA"}
+        {/if}
 
-				{* ---- Cuerpo: tiempo + costos ---- *}
-				<div class="astrorc_card_body">
+        <div class="nexus-card" data-category="{$cat}" style="display: none;">
+            <div class="nexus-card-img" style="background-image:url('{$dpath}gebaeude/{$ID}.gif');" onclick="return Dialog.info({$ID})">
+                {if $Element.level > 0}
+                <div class="nexus-level">Lv. {$Element.level}{if $Element.maxLevel != 255} &rarr; {$Element.maxLevel}{/if}</div>
+                {else}
+                <div class="nexus-level">Lv. 0 &rarr; 1</div>
+                {/if}
+            </div>
 
-					{* Fila de tiempo — cálculo manual sin modificador |time roto *}
-					<div class="astrorc_time_row">
-						<span>{$LNG.fgf_time}</span>
-						<span class="astrorc_val" title="{$Element.elementTime} segundos">
-							{assign var="totalSecs" value=$Element.elementTime}
-							{math equation="floor(s/86400)" s=$totalSecs assign="tDays"}
-							{math equation="floor((s%86400)/3600)" s=$totalSecs assign="tHours"}
-							{math equation="floor((s%3600)/60)" s=$totalSecs assign="tMinutes"}
-							{math equation="floor(s%60)" s=$totalSecs assign="tSecs"}
-							{if $tDays > 0}{$tDays}d {/if}{$tHours|string_format:"%02d"}h {$tMinutes|string_format:"%02d"}m {$tSecs|string_format:"%02d"}s
-						</span>
-					</div>
+            <div class="nexus-content">
+                <h3 class="nexus-card-title" onclick="return Dialog.info({$ID})">{$LNG.tech.{$ID}}</h3>
+                <span class="nexus-tag {$tagClass}">{$tagText}</span>
+                
+                <p class="nexus-desc">{$LNG.shortDescription.{$ID}|replace:'&quot;':''}</p>
 
-					{* Fila de costos — números ACORTADOS + tooltip con número completo *}
-					<div class="astrorc_costs">
-						{foreach $Element.costResources as $RessID => $RessAmount}
-						{assign var="fullAmount" value=$RessAmount|number}
-						<div class="astrorc_cost {if $Element.costOverflow[$RessID] == 0}ok{else}no{/if}"
-						     title="{$LNG.tech.{$RessID}}: {$fullAmount}">
-							<span class="astrorc_cost_icon">{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 922}💰{else}▪️{/if}</span>
-							<span class="astrorc_cost_value">{shortly_number($RessAmount)}</span>
-						</div>
-						{/foreach}
-					</div>
+                <div class="nexus-costs">
+                    {foreach $Element.costResources as $RessID => $RessAmount}
+                    <div class="nexus-cost-item {if $Element.costOverflow[$RessID] > 0}no{/if}" title="{$LNG.tech.{$RessID}}">
+                        <span>{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 922}💰{else}🧱{/if}</span>
+                        <span>{shortly_number($RessAmount)}</span>
+                    </div>
+                    {/foreach}
+                </div>
 
-				</div>
+                <div class="nexus-time">
+                    <span>⏱ {$LNG.fgf_time}:</span>
+                    <span>
+                        {assign var="totalSecs" value=$Element.elementTime}
+                        {math equation="floor(s/86400)" s=$totalSecs assign="tDays"}
+                        {math equation="floor((s%86400)/3600)" s=$totalSecs assign="tHours"}
+                        {math equation="floor((s%3600)/60)" s=$totalSecs assign="tMinutes"}
+                        {math equation="floor(s%60)" s=$totalSecs assign="tSecs"}
+                        {if $tDays > 0}{$tDays}d {/if}{$tHours|string_format:"%02d"}h {$tMinutes|string_format:"%02d"}m {$tSecs|string_format:"%02d"}s
+                    </span>
+                </div>
 
-				{* ---- Footer: botón principal ---- *}
-				<div class="astrorc_card_footer">
-					{if $Element.maxLevel == $Element.levelToBuild}
-						<span class="astrorc_btn disabled">{$LNG.bd_maxlevel}</span>
-					{elseif $IsLabinBuild || $IsFullQueue || !$Element.buyable}
-						<span class="astrorc_btn disabled">
-							{if $Element.level == 0}{$LNG.bd_tech}{else}{$LNG.bd_tech_next_level} {$Element.levelToBuild + 1}{/if}
-						</span>
-					{else}
-						<form action="game.php?page=research" method="post" class="astrorc_form">
-							<input type="hidden" name="cmd" value="insert">
-							<input type="hidden" name="tech" value="{$ID}">
-							<button type="submit" class="astrorc_btn">
-								{if $Element.level == 0}{$LNG.bd_tech}{else}{$LNG.bd_tech_next_level} {$Element.levelToBuild + 1}{/if}
-							</button>
-						</form>
-					{/if}
-				</div>
-
-			</div>
-		{/foreach}
-		</div>
-
-	</div>
-
+                <div class="nexus-actions">
+                    {if $Element.maxLevel == $Element.levelToBuild}
+                        <button class="nexus-btn-upgrade disabled">Max Level</button>
+                    {elseif $IsLabinBuild || $IsFullQueue || !$Element.buyable}
+                        <button class="nexus-btn-upgrade disabled">Working...</button>
+                    {else}
+                        <form action="game.php?page=research" method="post" style="margin:0;">
+                            <input type="hidden" name="cmd" value="insert">
+                            <input type="hidden" name="tech" value="{$ID}">
+                            <button type="submit" class="nexus-btn-upgrade">
+                                &uarr; {if $Element.level == 0}Investigar{else}Mejorar a Nv. {$Element.levelToBuild + 1}{/if}
+                            </button>
+                        </form>
+                    {/if}
+                </div>
+            </div>
+        </div>
+        {/foreach}
+    </div>
 </div>
+
+{* ================== JAVASCRIPT DE FILTRADO ================== *}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterBtns = document.querySelectorAll('.aui_tab');
+    const cards = document.querySelectorAll('.nexus-card');
+
+    function filterCards(filter) {
+        cards.forEach(card => {
+            if (card.getAttribute('data-category') === filter) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const filter = this.getAttribute('data-filter');
+            filterCards(filter);
+        });
+    });
+
+    filterCards('basic');
+});
+</script>
 
 {/block}
 

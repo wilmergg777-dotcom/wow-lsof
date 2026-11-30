@@ -277,13 +277,15 @@
 
         <div class="rt_panel">
 
-            <div class="rt_header">
-                <div class="rt_img_box">&#128176;</div>
-                <div class="rt_header_text">
-                    <div class="rt_header_title">Comerciante de Recursos</div>
-                    <div class="rt_header_sub">Intercambio con tasas fijas &middot; Planeta: {$planet_name|escape:'html'}</div>
-                </div>
-            </div>
+            <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-handshake"></i></div>
+        <div class="aui_hero_title">
+            <h2>Comerciante de Recursos</h2>
+            <div class="sub">Intercambio con tasas fijas &middot; Planeta: <b>{$planet_name|escape:'html'}</b></div>
+        </div>
+    </div>
+</div>
 
             {if $mensaje}
                 <div class="rt_msg {$mensaje_tipo}">{$mensaje|escape:'html'}</div>

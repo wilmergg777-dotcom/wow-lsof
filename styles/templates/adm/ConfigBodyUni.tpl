@@ -266,7 +266,27 @@ select option { background:#0f172a; color:#cbd5e1 }
 	<td>{$se_alliance_create_min_points}</td>
 	<td><input name="alliance_create_min_points" maxlength="20" size="25" value="{$alliance_create_min_points}" type="text"></td>
 	<td>&nbsp;</td>
+</tr>
+
+{* === ✅ BLOQUE DE RECAPTCHA AÑADIDO === *}
+<tr>
+	<th colspan="2">{$se_recaptcha_head}</th><th>&nbsp;</th>
 </tr><tr>
+	<td>{$se_recaptcha_active}</td>
+	<td><input name="capaktiv"{if $capaktiv} checked="checked"{/if} type="checkbox"></td>
+	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$se_recaptcha_desc}"></td>
+</tr><tr>
+	<td>{$se_recaptcha_public}</td>
+	<td><input name="cappublic" maxlength="255" size="60" value="{$cappublic}" type="text"></td>
+	<td>&nbsp;</td>
+</tr><tr>
+	<td>{$se_recaptcha_private}</td>
+	<td><input name="capprivate" maxlength="255" size="60" value="{$capprivate}" type="text"></td>
+	<td>&nbsp;</td>
+</tr>
+{* === FIN DEL BLOQUE DE RECAPTCHA === *}
+
+<tr>
 	<th colspan="2">{$se_trader_head}</th><th>&nbsp;</th>
 </tr><tr>
     <td>{$se_trader_ships}</td>

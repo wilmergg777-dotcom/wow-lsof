@@ -97,6 +97,8 @@ function setResource(id, val) {
 }
 
 function maxResource(id) {
+	// ASTROIO v2.4.13 — si el input no existe en esta pagina, no hace nada
+	if (!document.getElementsByName(id)[0]) return;
 	var thisresource = getRessource(id);
 	var thisresourcechosen = parseInt(document.getElementsByName(id)[0].value);
 	if (isNaN(thisresourcechosen)) {
@@ -114,6 +116,21 @@ function maxResource(id) {
 	var metalToTransport = parseInt(document.getElementsByName("metal")[0].value);
 	var crystalToTransport = parseInt(document.getElementsByName("crystal")[0].value);
 	var deuteriumToTransport = parseInt(document.getElementsByName("deuterium")[0].value);
+	// ASTROIO v2.4.13 — norium/germanium (opcionales)
+	var noriumToTransport = 0;
+	var germaniumToTransport = 0;
+	if (document.getElementsByName("norium")[0]) {
+		noriumToTransport = parseInt(document.getElementsByName("norium")[0].value);
+		if (isNaN(noriumToTransport)) {
+			noriumToTransport = 0;
+		}
+	}
+	if (document.getElementsByName("germanium")[0]) {
+		germaniumToTransport = parseInt(document.getElementsByName("germanium")[0].value);
+		if (isNaN(germaniumToTransport)) {
+			germaniumToTransport = 0;
+		}
+	}
 	if (isNaN(metalToTransport)) {
 		metalToTransport = 0;
 	}
@@ -123,7 +140,7 @@ function maxResource(id) {
 	if (isNaN(deuteriumToTransport)) {
 		deuteriumToTransport = 0;
 	}
-	var freeCapacity = Math.max(storCap - metalToTransport - crystalToTransport - deuteriumToTransport, 0);
+	var freeCapacity = Math.max(storCap - metalToTransport - crystalToTransport - deuteriumToTransport - noriumToTransport - germaniumToTransport, 0);
 	document.getElementsByName(id)[0].value = Math.min(freeCapacity + thisresourcechosen, thisresource);
 	calculateTransportCapacity();
 }
@@ -133,13 +150,21 @@ function maxResources() {
 	maxResource('metal');
 	maxResource('crystal');
 	maxResource('deuterium');
+	// ASTROIO v2.4.13 — norium/germanium (solo si el formulario los tiene)
+	if (document.getElementsByName("norium")[0]) maxResource('norium');
+	if (document.getElementsByName("germanium")[0]) maxResource('germanium');
 }
 
 function calculateTransportCapacity() {
 	var metal = Math.abs(document.getElementsByName("metal")[0].value);
 	var crystal = Math.abs(document.getElementsByName("crystal")[0].value);
 	var deuterium = Math.abs(document.getElementsByName("deuterium")[0].value);
-	transportCapacity = data.fleetroom - data.consumption - metal - crystal - deuterium;
+	// ASTROIO v2.4.13 — norium/germanium (opcionales)
+	var norium = 0;
+	var germanium = 0;
+	if (document.getElementsByName("norium")[0]) norium = Math.abs(document.getElementsByName("norium")[0].value) || 0;
+	if (document.getElementsByName("germanium")[0]) germanium = Math.abs(document.getElementsByName("germanium")[0].value) || 0;
+	transportCapacity = data.fleetroom - data.consumption - metal - crystal - deuterium - norium - germanium;
 	if (transportCapacity < 0) {
 		document.getElementById("remainingresources").innerHTML = "<font color=red>" + NumberGetHumanReadable(transportCapacity) + "</font>";
 	} else {

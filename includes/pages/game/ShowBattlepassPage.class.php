@@ -338,8 +338,9 @@ class ShowBattlepassPage extends AbstractGamePage
 
             case 'recurso':
                 $recurso = $recompensa['recurso'];
-                $iconos  = ['metal' => '⛏️', 'crystal' => '💎', 'deuterium' => '🧪'];
-                $nombres = ['metal' => 'Metal', 'crystal' => 'Cristal', 'deuterium' => 'Deuterio'];
+                // 🆕 v2.4.14 — iconos/nombres de Norio y Germanio
+                $iconos  = ['metal' => '⛏️', 'crystal' => '💎', 'deuterium' => '🧪', 'norium' => '🛢️', 'germanium' => '🔷'];
+                $nombres = ['metal' => 'Metal', 'crystal' => 'Cristal', 'deuterium' => 'Deuterio', 'norium' => 'Norium', 'germanium' => 'Germanio'];
                 $icono   = $iconos[$recurso]  ?? '📦';
                 $nombre  = $nombres[$recurso] ?? ucfirst($recurso);
                 $cant    = (int)$recompensa['cantidad'];

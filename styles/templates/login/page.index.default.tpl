@@ -1,15 +1,11 @@
 {block name="title" prepend}{$LNG.siteTitleIndex}{/block}
 {block name="content"}
 {* ============================================================
-   ASTROIO v9.6 — DESTRUCCIÓN DEL RECUADRO BLANCO CENTRAL
-   - Cajas grandes y separadas a los lados.
-   - Eliminado el fondo blanco del contenedor central.
+   ASTROIO v10.0 — LOGIN COSMOS (Glassmorphism)
    ============================================================ *}
 {literal}
 <style>
-/* =================================================================
-   1. DESTRUCCIÓN TOTAL DE FONDOS BLANCOS EN EL CENTRO
-   ================================================================= */
+/* 1. DESTRUCCIÓN DE FONDOS BLANCOS */
 body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astrolay_box_inner, .box-out-content-center, .box-inner-content-center {
     background: transparent !important;
     background-color: transparent !important;
@@ -18,7 +14,7 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
     background-image: none !important;
 }
 
-/* 2. Barra de estado (Tus datos) */
+/* 2. BARRA DE ESTADO */
 .uxn_statusbar {
     background: rgba(10, 15, 25, 0.85) !important;
     backdrop-filter: blur(10px);
@@ -52,11 +48,11 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
 .uxn_age b { font-size: 20px; color: #fff; line-height: 1; }
 .uxn_age small { font-size: 9px; color: #9a9a9a; letter-spacing: 1.5px; font-weight: 700; }
 
-/* 3. CONTENEDOR CLAVE: Separación a los extremos */
+/* 3. CONTENEDOR DE LAS 2 CAJAS */
 .uxn_flex_container {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: stretch; /* Para que midan lo mismo */
     flex-wrap: nowrap;
     width: 100%;
     max-width: 1350px;
@@ -65,12 +61,14 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
     box-sizing: border-box;
 }
 
-/* 4. Estilos de las cajas (Grandes y con fondo oscuro) */
+/* 4. CAJAS GLASSMORPHISM */
 .uxn_flex_container .box-border {
-    background: rgba(10, 15, 25, 0.9) !important;
+    background: rgba(10, 15, 25, 0.85) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     border: 1px solid #ff5e00 !important;
     border-radius: 12px !important;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9) !important;
     padding: 35px 40px !important;
     width: 100%;
     max-width: 400px;
@@ -79,7 +77,6 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
     justify-content: center;
 }
 
-/* Ajustes de texto y botones */
 .uxn_flex_container p {
     font-size: 15px !important;
     line-height: 1.6 !important;
@@ -88,43 +85,117 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
     text-align: center;
 }
 
-.uxn_flex_container .btn {
-    font-size: 15px !important;
-    padding: 14px !important;
-    border-radius: 6px !important;
-    background: #222c3c !important;
-    border: 1px solid #444 !important;
-    transition: 0.3s ease !important;
-}
-.uxn_flex_container .btn:hover {
-    background: #2e3a4e !important;
-    border-color: #ff5e00 !important;
-}
-
-.uxn_flex_container .form-control, .uxn_flex_container .form-select {
-    font-size: 15px !important;
-    padding: 14px 16px !important;
-    border-radius: 6px !important;
-    background: #fff !important;
-    color: #333 !important;
-}
-
 .uxn_flex_container h1 {
     font-size: 22px !important;
     margin-bottom: 25px !important;
     text-align: center;
     color: #fff !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.alert-astrio { background: rgba(83, 6, 6, 0.65); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px; padding: 10px; font-size: 13px; margin: 0 0 15px; }
-.uxn_uni_label { color: #f2f2f2; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; text-align: left; font-weight: 700; }
+/* 5. INPUTS OSCUROS (Fuerza Bruta para que no se vean blancos) */
+.uxn_flex_container #login input[type="text"],
+.uxn_flex_container #login input[type="password"],
+.uxn_flex_container #login select {
+    font-size: 15px !important;
+    padding: 14px 16px !important;
+    border-radius: 8px !important;
+    background-color: rgba(0, 0, 0, 0.6) !important; /* Fondo negro transparente */
+    color: #ffffff !important; /* Texto blanco */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    transition: 0.3s ease !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 15px !important;
+}
 
-/* En móviles, se apilan en el centro */
+.uxn_flex_container #login input[type="text"]:focus,
+.uxn_flex_container #login input[type="password"]:focus,
+.uxn_flex_container #login select:focus {
+    border-color: #00e0ff !important;
+    box-shadow: 0 0 12px rgba(0, 224, 255, 0.5) !important;
+    outline: none !important;
+    background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+.uxn_flex_container #login input::placeholder {
+    color: #64748b !important;
+}
+
+.uxn_flex_container #login select option {
+    background: #0f1624 !important;
+    color: #ffffff !important;
+}
+
+/* 6. BOTONES */
+.uxn_flex_container .btn {
+    font-size: 15px !important;
+    padding: 14px !important;
+    border-radius: 8px !important;
+    background: #222c3c !important;
+    border: 1px solid #444 !important;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: 0.3s ease !important;
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.uxn_flex_container .btn:hover {
+    background: #2e3a4e !important;
+    border-color: #ff5e00 !important;
+    box-shadow: 0 0 15px rgba(255, 94, 0, 0.4) !important;
+    transform: translateY(-2px);
+}
+
+/* Botón de Iniciar Sesión (Cyan) */
+.uxn_flex_container #loginButton {
+    background: rgba(0, 224, 255, 0.15) !important;
+    border-color: #00e0ff !important;
+    color: #00e0ff !important;
+}
+.uxn_flex_container #loginButton:hover {
+    background: rgba(0, 224, 255, 0.3) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(0, 224, 255, 0.5) !important;
+    border-color: #00e0ff !important;
+}
+
+/* Etiquetas y Errores */
+.uxn_uni_label { 
+    color: #94a3b8 !important; 
+    font-size: 12px; 
+    letter-spacing: 1px; 
+    text-transform: uppercase; 
+    margin-bottom: 8px; 
+    display: block; 
+    text-align: left; 
+    font-weight: 600; 
+}
+.alert-astrio { 
+    background: rgba(239, 68, 68, 0.2); 
+    border: 1px solid #ef4444; 
+    color: #fff; 
+    border-radius: 8px; 
+    padding: 10px; 
+    font-size: 13px; 
+    margin: 0 0 15px; 
+    text-align: center;
+}
+
+/* Móviles */
 @media (max-width: 1000px) {
     .uxn_flex_container {
         flex-direction: column;
         justify-content: center;
         gap: 30px;
+        margin-top: 20px;
     }
     .uxn_flex_container .box-border {
         max-width: 100%;
@@ -133,18 +204,12 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
 </style>
 
 <script>
-// 5. FRANCOTIRADOR JAVASCRIPT: Elimina cualquier recuadro blanco residual
+// 7. SCRIPT FRANCOTIRADOR (Elimina cualquier blanco que se escape)
 document.addEventListener("DOMContentLoaded", function() {
-    // Buscamos todos los elementos que puedan tener fondo blanco
-    var elements = document.querySelectorAll('div, section, table, td');
-    
+    var elements = document.querySelectorAll('div, section, table, td, input');
     elements.forEach(function(el) {
-        // Obtenemos el color de fondo computado
         var bgColor = window.getComputedStyle(el).backgroundColor;
-        
-        // Si el fondo es blanco o un gris muy claro (rgb(255,255,255) o similar)
         if (bgColor === 'rgb(255, 255, 255)' || bgColor === 'rgba(255, 255, 255, 1)' || bgColor === 'rgb(240, 240, 240)') {
-            // Lo destruimos
             el.style.setProperty('background', 'transparent', 'important');
             el.style.setProperty('background-color', 'transparent', 'important');
             el.style.setProperty('border', 'none', 'important');
@@ -201,8 +266,8 @@ document.addEventListener("DOMContentLoaded", function() {
             <p>AstroIO es un juego de estrategia espacial en tiempo real donde cada decisión cuenta. Construye tu imperio, gestiona recursos, investiga tecnologías, forja alianzas y conquista la galaxia. Aquí la estrategia lo es todo. Solo necesitas un navegador para jugar.</p>
         {/if}
         
-        <a class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white my-2 fs-6" style="margin-bottom: 15px;" href="index.php?page=register">{$LNG.buttonRegister}</a>
-        <a class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white my-2 fs-6" href="index.php?page=screens">{$LNG.buttonScreenshot|default:'Imágenes del juego'}</a>
+        <a class="btn" style="margin-bottom: 15px;" href="index.php?page=register">{$LNG.buttonRegister}</a>
+        <a class="btn" href="index.php?page=screens">{$LNG.buttonScreenshot|default:'Imágenes del juego'}</a>
     </div>
 
     <!-- TARJETA DERECHA: Iniciar Sesión -->
@@ -218,7 +283,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 {if $isMultiUniverse}
                 <label class="uxn_uni_label" for="universe">Selecciona tu universo</label>
-                <select class="form-select my-2 w-100 changeAction" name="uni" id="universe" style="margin-bottom: 15px;">
+                <select class="form-select w-100 changeAction" name="uni" id="universe">
                     {if !empty($universeSelect)}
                         {foreach $universeSelect as $uniID => $uniName}
                             <option value="{$uniID}" {if isset($UNI) && $uniID == $UNI}selected{/if}>{$uniName}</option>
@@ -229,20 +294,25 @@ document.addEventListener("DOMContentLoaded", function() {
                 </select>
                 {/if}
 
-                <input class="form-control fs-6 my-2 w-100" style="margin-bottom: 15px;" id="username" type="text" name="username" placeholder="{$LNG.loginUsername}">
-                <input class="form-control fs-6 my-2 w-100" style="margin-bottom: 25px;" id="password" type="password" name="password" placeholder="{$LNG.loginPassword}">
+                <input class="form-control w-100" id="username" type="text" name="username" placeholder="{$LNG.loginUsername}">
+                <input class="form-control w-100" id="password" type="password" name="password" placeholder="{$LNG.loginPassword}">
 
-                <button id="loginButton" class="hover-bg-color-grey btn bg-dark text-white w-100 my-2 fs-6" type="submit">{$LNG.loginButton}</button>
+                <!-- Cloudflare Turnstile: widget de seguridad en el login -->
+                {if $capaktiv == 1}
+                <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es" style="margin: 5px 0 15px; display: flex; justify-content: center;"></div>
+                {/if}
+
+                <button id="loginButton" class="btn" type="submit">{$LNG.loginButton}</button>
 
             </div>
         </form>
 
         {if $mailEnable}
-            <a class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white my-2 fs-6" style="margin-top: 15px;" href="index.php?page=lostPassword">{$LNG.buttonLostPassword}</a>
+            <a class="btn" style="margin-top: 15px; font-size: 13px !important; background: transparent !important; border: none !important; box-shadow: none !important; color: #94a3b8 !important;" href="index.php?page=lostPassword">{$LNG.buttonLostPassword}</a>
         {/if}
 
         {if $discordEnable}
-            <a href="index.php?page=ExternalAuth&method=discord" class="hover-bg-color-grey btn btn-block w-100 bg-dark text-white my-2 fs-6" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top: 15px;">
+            <a href="index.php?page=ExternalAuth&method=discord" class="btn" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top: 15px; background: rgba(88, 101, 242, 0.2) !important; border-color: #5865F2 !important; color: #fff !important;">
                 <img src="styles/theme/gow/ultimate/img/social/discord-mark-white.svg" width="20px" alt=""> Entrar con Discord
             </a>
         {/if}
@@ -253,7 +323,7 @@ document.addEventListener("DOMContentLoaded", function() {
             </a>
         {/if}
 
-        <p class="info" style="text-align:center; margin:15px 0 0; font-size:13px; color:#9a9a9a;">{$loginInfo}</p>
+        <p class="info" style="text-align:center; margin:15px 0 0; font-size:13px; color:#64748b;">{$loginInfo}</p>
     </div>
 
 </div>

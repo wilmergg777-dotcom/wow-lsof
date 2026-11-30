@@ -205,7 +205,7 @@
     border-collapse: collapse;
     font-size: 11px;
     margin-top: 10px;
-	
+        
 }
 .astroft_fleet_table thead tr {
     background: transparent;
@@ -691,7 +691,7 @@
             {/foreach}
         </div>
         {/if}   
-		 
+                 
     {/if}
 
     {* ============================================ *}
@@ -727,45 +727,45 @@
                 <br><br>
 
                 {if $planetas_naves}
-					<div class="astroft_table_wrapper">
-						<table class="astroft_fleet_table">
-							<thead>
-								<tr>
-									<th style="width:40px;">&nbsp;</th>
-									<th>Planeta</th>
-									<th>Coords</th>
-									<th>Naves</th>
-									<th>⚗️ Deuterio</th>
-									<th>⚗️ Consumo</th>
-									<th>Tiempo</th>
-								</tr>
-							</thead>
-							<tbody>
-								{foreach $planetas_naves as $p}
-									<tr class="{if !$p.tiene_suficiente}astroft_insuf{/if}">
-										<td>
-											<input type="checkbox" name="planetas[]" value="{$p.id}" class="astroft_chk_flotas">
-										</td>
-										<td class="astroft_col_left astroft_col_name">{$p.name}</td>
-										<td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
-										<td class="astroft_col_naves">
-											<a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves en {$p.name}</th></tr>{foreach $p.naves_por_id as $shipId => $qty}<tr><td class='transparent'>{$LNG.tech.{$shipId}}:</td><td class='transparent'>{$qty}</td></tr>{/foreach}<tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves}</b></td></tr></table>">{$p.total_naves} ⓘ</a>
-										</td>
-										<td class="astroft_col_deut {if !$p.tiene_suficiente}astroft_insuf{/if}">
-											⚗️{$p.deuterio|number_format:0:',':'.'}
-											{if !$p.tiene_suficiente}
-												<span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio">⚠️</span>
-											{/if}
-										</td>
-										<td class="astroft_col_cons {if !$p.tiene_suficiente}astroft_insuf{/if}">
-											⚗️{$p.consumo|number_format:0:',':'.'}
-										</td>
-										<td class="astroft_col_time">⏱️ {$p.tiempo_str}</td>
-									</tr>
-								{/foreach}
-							</tbody>
-						</table>
-					</div>
+                                        <div class="astroft_table_wrapper">
+                                                <table class="astroft_fleet_table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th style="width:40px;">&nbsp;</th>
+                                                                        <th>Planeta</th>
+                                                                        <th>Coords</th>
+                                                                        <th>Naves</th>
+                                                                        <th>⚗️ Deuterio</th>
+                                                                        <th>⚗️ Consumo</th>
+                                                                        <th>Tiempo</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                {foreach $planetas_naves as $p}
+                                                                        <tr class="{if !$p.tiene_suficiente}astroft_insuf{/if}">
+                                                                                <td>
+                                                                                        <input type="checkbox" name="planetas[]" value="{$p.id}" class="astroft_chk_flotas">
+                                                                                </td>
+                                                                                <td class="astroft_col_left astroft_col_name">{$p.name}</td>
+                                                                                <td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
+                                                                                <td class="astroft_col_naves">
+                                                                                        <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves en {$p.name}</th></tr>{foreach $p.naves_por_id as $shipId => $qty}<tr><td class='transparent'>{$LNG.tech.{$shipId}}:</td><td class='transparent'>{$qty}</td></tr>{/foreach}<tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves}</b></td></tr></table>">{$p.total_naves} ⓘ</a>
+                                                                                </td>
+                                                                                <td class="astroft_col_deut {if !$p.tiene_suficiente}astroft_insuf{/if}">
+                                                                                        ⚗️{$p.deuterio|number_format:0:',':'.'}
+                                                                                        {if !$p.tiene_suficiente}
+                                                                                                <span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio">⚠️</span>
+                                                                                        {/if}
+                                                                                </td>
+                                                                                <td class="astroft_col_cons {if !$p.tiene_suficiente}astroft_insuf{/if}">
+                                                                                        ⚗️{$p.consumo|number_format:0:',':'.'}
+                                                                                </td>
+                                                                                <td class="astroft_col_time">⏱️ {$p.tiempo_str}</td>
+                                                                        </tr>
+                                                                {/foreach}
+                                                        </tbody>
+                                                </table>
+                                        </div>
                     <div class="astroft_totales">
                         Total: <b>{$total_planetas_naves}</b> planetas ·
                         <b>{$total_naves_global}</b> naves ·
@@ -815,72 +815,80 @@
                 <br><br>
 
                 {if $planetas_recursos}
-					<div class="astroft_table_wrapper">
-						<table class="astroft_fleet_table">
-							<thead>
-								<tr>
-									<th style="width:40px;">&nbsp;</th>
-									<th>Planeta</th>
-									<th>Coords</th>
-									<th>🔩 Metal</th>
-									<th>💎 Cristal</th>
-									<th>⚗️ Deuterio</th>
-									<th>🚚 Naves</th>
-									<th>⏱️ Tiempo</th>
-									<th>⚗️ Consumo</th>
-								</tr>
-							</thead>
-							<tbody>
-								{foreach $planetas_recursos as $p}
-									{if $p.es_destino}
-										<tr class="astroft_destino">
-											<td>
-												<span class="astroft_destino_label" title="Este es tu planeta actual (destino)">📍</span>
-											</td>
-											<td class="astroft_col_left astroft_col_name">{$p.name}</td>
-											<td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
-											<td class="astroft_col_metal">🔩 {$p.metal|number_format:0:',':'.'}</td>
-											<td class="astroft_col_crystal">💎 {$p.crystal|number_format:0:',':'.'}</td>
-											<td class="astroft_col_deut">⚗️ {$p.deuterium|number_format:0:',':'.'}</td>
-											<td class="astroft_col_naves">
-												<a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} ⓘ</a>
-											</td>
-											<td class="astroft_col_time">—</td>
-											<td class="astroft_col_cons">—</td>
-										</tr>
-									{else}
-										<tr class="{if !$p.tiene_suficiente}astroft_insuf{/if}">
-											<td>
-												<input type="checkbox" name="planetas[]" value="{$p.id}" class="astroft_chk_recursos" data-metal="{$p.carga_metal}" data-crystal="{$p.carga_crystal}" data-deut="{$p.carga_deuterium}" data-naves="{$p.total_naves_carga}" data-consumo="{$p.consumo}">
-											</td>
-											<td class="astroft_col_left astroft_col_name">{$p.name}</td>
-											<td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
-											<td class="astroft_col_metal">🔩 {$p.metal|number_format:0:',':'.'}</td>
-											<td class="astroft_col_crystal">💎 {$p.crystal|number_format:0:',':'.'}</td>
-											<td class="astroft_col_deut {if !$p.tiene_suficiente}astroft_insuf{/if}">
-												⚗️ {$p.deuterium|number_format:0:',':'.'}
-												{if !$p.tiene_suficiente}
-													<span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio">⚠️</span>
-												{/if}
-											</td>
-											<td class="astroft_col_naves">
-												<a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} ⓘ</a>
-											</td>
-											<td class="astroft_col_time">⏱️ {$p.tiempo_str}</td>
-											<td class="astroft_col_cons {if !$p.tiene_suficiente}astroft_insuf{/if}">
-												⚗️{$p.consumo|number_format:0:',':'.'}
-											</td>
-										</tr>
-									{/if}
-								{/foreach}
-							</tbody>
-						</table>
-					</div>
+                                        <div class="astroft_table_wrapper">
+                                                <table class="astroft_fleet_table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th style="width:40px;">&nbsp;</th>
+                                                                        <th>Planeta</th>
+                                                                        <th>Coords</th>
+                                                                        <th>🔩 Metal</th>
+                                                                        <th>💎 Cristal</th>
+                                                                        <th>⚗️ Deuterio</th>
+                                                                        <th>🟠 Norio</th>
+                                                                        <th>⚪ Germanio</th>
+                                                                        <th>🚚 Naves</th>
+                                                                        <th>⏱️ Tiempo</th>
+                                                                        <th>⚗️ Consumo</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                {foreach $planetas_recursos as $p}
+                                                                        {if $p.es_destino}
+                                                                                <tr class="astroft_destino">
+                                                                                        <td>
+                                                                                                <span class="astroft_destino_label" title="Este es tu planeta actual (destino)">📍</span>
+                                                                                        </td>
+                                                                                        <td class="astroft_col_left astroft_col_name">{$p.name}</td>
+                                                                                        <td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
+                                                                                        <td class="astroft_col_metal">🔩 {$p.metal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_crystal">💎 {$p.crystal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_deut">⚗️ {$p.deuterium|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_norium">🟠 {$p.norium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_germanium">⚪ {$p.germanium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_naves">
+                                                                                                <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} ⓘ</a>
+                                                                                        </td>
+                                                                                        <td class="astroft_col_time">—</td>
+                                                                                        <td class="astroft_col_cons">—</td>
+                                                                                </tr>
+                                                                        {else}
+                                                                                <tr class="{if !$p.tiene_suficiente}astroft_insuf{/if}">
+                                                                                        <td>
+                                                                                                <input type="checkbox" name="planetas[]" value="{$p.id}" class="astroft_chk_recursos" data-metal="{$p.carga_metal}" data-crystal="{$p.carga_crystal}" data-deut="{$p.carga_deuterium}" data-norium="{$p.carga_norium|default:0}" data-germanium="{$p.carga_germanium|default:0}" data-naves="{$p.total_naves_carga}" data-consumo="{$p.consumo}">
+                                                                                        </td>
+                                                                                        <td class="astroft_col_left astroft_col_name">{$p.name}</td>
+                                                                                        <td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
+                                                                                        <td class="astroft_col_metal">🔩 {$p.metal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_crystal">💎 {$p.crystal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_deut {if !$p.tiene_suficiente}astroft_insuf{/if}">
+                                                                                                ⚗️ {$p.deuterium|number_format:0:',':'.'}
+                                                                                                {if !$p.tiene_suficiente}
+                                                                                                        <span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio">⚠️</span>
+                                                                                                {/if}
+                                                                                        </td>
+                                                                                        <td class="astroft_col_norium">🟠 {$p.norium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_germanium">⚪ {$p.germanium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_naves">
+                                                                                                <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} ⓘ</a>
+                                                                                        </td>
+                                                                                        <td class="astroft_col_time">⏱️ {$p.tiempo_str}</td>
+                                                                                        <td class="astroft_col_cons {if !$p.tiene_suficiente}astroft_insuf{/if}">
+                                                                                                ⚗️{$p.consumo|number_format:0:',':'.'}
+                                                                                        </td>
+                                                                                </tr>
+                                                                        {/if}
+                                                                {/foreach}
+                                                        </tbody>
+                                                </table>
+                                        </div>
                     <div class="astroft_totales" id="astroft_totales_recursos">
                         Total: <b>{$total_planetas_rec}</b> planetas ·
                         🔩 <span class="astroft_tot_metal">{$total_rec_metal|number_format:0:',':'.'}</span> ·
                         💎 <span class="astroft_tot_crystal">{$total_rec_crystal|number_format:0:',':'.'}</span> ·
                         ⚗️ <span class="astroft_tot_deut">{$total_rec_deut|number_format:0:',':'.'}</span> ·
+                        🟠 <span class="astroft_tot_norium">{$total_rec_norium|default:0|number_format:0:',':'.'}</span> ·
+                        ⚪ <span class="astroft_tot_germanium">{$total_rec_germanium|default:0|number_format:0:',':'.'}</span> ·
                         <b>{$total_rec_naves}</b> naves ·
                         Consumo: <span class="astroft_tot_deut">⚗️ {$total_rec_consumo|number_format:0:',':'.'}</span>
                     </div>
@@ -914,6 +922,10 @@
                         🔩 Metal: <strong>{$distribuir_info.origen.metal|number_format:0:',':'.'}</strong> ·
                         💎 Cristal: <strong>{$distribuir_info.origen.crystal|number_format:0:',':'.'}</strong> ·
                         ⚗️ Deuterio: <strong>{$distribuir_info.origen.deuterium|number_format:0:',':'.'}</strong>
+                    </p>
+                    <p>
+                        🟠 Norio: <strong>{$distribuir_info.origen.norium|default:0|number_format:0:',':'.'}</strong> ·
+                        ⚪ Germanio: <strong>{$distribuir_info.origen.germanium|default:0|number_format:0:',':'.'}</strong>
                     </p>
                     <p><strong>🚚 Naves de carga disponibles:</strong></p>
                     <p>
@@ -959,6 +971,15 @@
                             <label>⚗️ Deuterio:</label>
                             <input type="number" name="deuterium" id="astroft_deuterium" value="0" min="0" oninput="astroftActualizarRecibe()">
                         </div>
+                        {* ASTROIO v2.4.12 — Inputs de los recursos nuevos *}
+                        <div>
+                            <label>🟠 Norio:</label>
+                            <input type="number" name="norium" id="astroft_norium" value="0" min="0" oninput="astroftActualizarRecibe()">
+                        </div>
+                        <div>
+                            <label>⚪ Germanio:</label>
+                            <input type="number" name="germanium" id="astroft_germanium" value="0" min="0" oninput="astroftActualizarRecibe()">
+                        </div>
                         <div style="width: 100%; text-align: center; margin-top: 10px;">
                             <button type="button" class="astroft_btn" onclick="astroftCapacidadCarga()">Capacidad de carga</button>
                         </div>
@@ -968,34 +989,34 @@
                     <button type="button" class="astroft_btn red" onclick="astroftMarcarTodo('dist', false)">Desmarcar Todo</button>
                     <br><br>
 
-					<div class="astroft_table_wrapper">
-						<table class="astroft_fleet_table">
-							<thead>
-								<tr>
-									<th style="width:40px;">&nbsp;</th>
-									<th>Planeta</th>
-									<th>Coords</th>
-									<th>📦 Recibe</th>
-									<th>⏱️ Tiempo</th>
-									<th>⚗️ Consumo</th>
-								</tr>
-							</thead>
-							<tbody>
-								{foreach $distribuir_info.destinos as $d}
-									<tr>
-										<td>
-											<input type="checkbox" name="planetas[]" value="{$d.id}" class="astroft_chk_dist" data-tiempo="{$d.tiempo}" data-consumo="{$d.consumo}" data-distancia="{$d.distancia|default:0}">
-										</td>
-										<td class="astroft_col_left astroft_col_name">{$d.name}</td>
-										<td class="astroft_col_coords">[{$d.galaxy}:{$d.system}:{$d.planet}]</td>
-										<td class="astroft_col_recibe">—</td>
-										<td class="astroft_col_time">⏱️ {$d.tiempo_str}</td>
-										<td class="astroft_col_cons">⚗️{$d.consumo|number_format:0:',':'.'}</td>
-									</tr>
-								{/foreach}
-							</tbody>
-						</table>
-					</div>
+                                        <div class="astroft_table_wrapper">
+                                                <table class="astroft_fleet_table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th style="width:40px;">&nbsp;</th>
+                                                                        <th>Planeta</th>
+                                                                        <th>Coords</th>
+                                                                        <th>📦 Recibe</th>
+                                                                        <th>⏱️ Tiempo</th>
+                                                                        <th>⚗️ Consumo</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                {foreach $distribuir_info.destinos as $d}
+                                                                        <tr>
+                                                                                <td>
+                                                                                        <input type="checkbox" name="planetas[]" value="{$d.id}" class="astroft_chk_dist" data-tiempo="{$d.tiempo}" data-consumo="{$d.consumo}" data-distancia="{$d.distancia|default:0}">
+                                                                                </td>
+                                                                                <td class="astroft_col_left astroft_col_name">{$d.name}</td>
+                                                                                <td class="astroft_col_coords">[{$d.galaxy}:{$d.system}:{$d.planet}]</td>
+                                                                                <td class="astroft_col_recibe">—</td>
+                                                                                <td class="astroft_col_time">⏱️ {$d.tiempo_str}</td>
+                                                                                <td class="astroft_col_cons">⚗️{$d.consumo|number_format:0:',':'.'}</td>
+                                                                        </tr>
+                                                                {/foreach}
+                                                        </tbody>
+                                                </table>
+                                        </div>
                     <div class="astroft_totales" id="astroft_totales_dist">
                         Total: <b>0</b> planetas · 🔩 <span class="astroft_tot_metal">0</span> · 💎 <span class="astroft_tot_crystal">0</span> · ⚗️ <span class="astroft_tot_deut">0</span> · Consumo: <span class="astroft_tot_deut">⚗️ 0</span>
                     </div>
@@ -1069,24 +1090,24 @@
                                 </select>
                             </div>
                             <div>
-								<label>🔢 Cantidad de expediciones:</label>
-								<select name="cantidad" id="astroft_exped_cantidad" class="astroft_select" onchange="astroftRecalcularExped()" style="width: 80px; text-align: center;">
-									{for $i=1 to $multi_exped_info.slots_libres}
-										<option value="{$i}" {if $i == $multi_exped_info.slots_libres}selected{/if}>{$i}</option>
-									{/for}
-								</select>
-								<span style="color:#66ff99; font-size:7.5px; font-weight:bold; margin-left:6px;">(máx: {$multi_exped_info.slots_libres})</span>
-							</div>
+                                                                <label>🔢 Cantidad de expediciones:</label>
+                                                                <select name="cantidad" id="astroft_exped_cantidad" class="astroft_select" onchange="astroftRecalcularExped()" style="width: 80px; text-align: center;">
+                                                                        {for $i=1 to $multi_exped_info.slots_libres}
+                                                                                <option value="{$i}" {if $i == $multi_exped_info.slots_libres}selected{/if}>{$i}</option>
+                                                                        {/for}
+                                                                </select>
+                                                                <span style="color:#66ff99; font-size:7.5px; font-weight:bold; margin-left:6px;">(máx: {$multi_exped_info.slots_libres})</span>
+                                                        </div>
                             <div>
-								<label>⏰ Tiempo de estacionamiento:</label>
-								{html_options name=estacionamiento options=$multi_exped_info.stay_selector selected=$multi_exped_info.stay_selected class="astroft_select"}
-								<span style="color:#8899aa; font-size:10.5px; margin-left:6px;">{$LNG.fl_hours}</span>
-							</div>
+                                                                <label>⏰ Tiempo de estacionamiento:</label>
+                                                                {html_options name=estacionamiento options=$multi_exped_info.stay_selector selected=$multi_exped_info.stay_selected class="astroft_select"}
+                                                                <span style="color:#8899aa; font-size:10.5px; margin-left:6px;">{$LNG.fl_hours}</span>
+                                                        </div>
                         </div>
 
                         <h3 style="color:#00ccff; margin-top:16px;">🚀 NAVES TOTALES A REPARTIR ENTRE EXPEDICIONES</h3>
-						
-						<div class="astroft_table_wrapper">
+                                                
+                                                <div class="astroft_table_wrapper">
                         <table class="astroft_fleet_table">
                             <thead>
                                 <tr>
@@ -1253,14 +1274,14 @@
                                 </tr>
                             </tbody>
                         </table>
-						</div>
+                                                </div>
                         <div class="astroft_exped_totales" id="astroft_exped_totales">
-							⏱️ Tiempo por expedición: <span class="astroft_tot_time" id="astroft_exped_time">—</span><br>
-							🚀 Naves por expedición: <strong id="astroft_exped_naves_dist">—</strong><br>
-							⚗️ Consumo por expedición: <span class="astroft_tot_deut" id="astroft_exped_consumo_por">0</span><br>
-							🔢 Expediciones a enviar: <strong id="astroft_exped_cantidad_show">{$multi_exped_info.slots_libres}</strong><br>
-							⚗️ Consumo total: <span class="astroft_tot_deut" id="astroft_exped_consumo_total">0</span>
-						</div>
+                                                        ⏱️ Tiempo por expedición: <span class="astroft_tot_time" id="astroft_exped_time">—</span><br>
+                                                        🚀 Naves por expedición: <strong id="astroft_exped_naves_dist">—</strong><br>
+                                                        ⚗️ Consumo por expedición: <span class="astroft_tot_deut" id="astroft_exped_consumo_por">0</span><br>
+                                                        🔢 Expediciones a enviar: <strong id="astroft_exped_cantidad_show">{$multi_exped_info.slots_libres}</strong><br>
+                                                        ⚗️ Consumo total: <span class="astroft_tot_deut" id="astroft_exped_consumo_total">0</span>
+                                                </div>
 
                         <div class="astroft_submit_row">
                             <button type="submit" class="astroft_btn">🌌 Enviar Expediciones</button>
@@ -1293,6 +1314,10 @@ var ASTROFT_DIST_SHIPS  = {$distribuir_info.origen.naves_data|json_encode|defaul
 var ASTROFT_PLANET_M    = {$distribuir_info.origen.metal|default:0};
 var ASTROFT_PLANET_C    = {$distribuir_info.origen.crystal|default:0};
 var ASTROFT_PLANET_D    = {$distribuir_info.origen.deuterium|default:0};
+// ASTROIO v2.4.12 — Recursos nuevos y factor ShipStorage para el JS
+var ASTROFT_PLANET_N    = {$distribuir_info.origen.norium|default:0};
+var ASTROFT_PLANET_G    = {$distribuir_info.origen.germanium|default:0};
+var ASTROFT_SHIPSTORAGE = {$distribuir_info.origen.ship_storage_factor|default:1};
 
 // ============================================================
 // MARCAR TODO
@@ -1517,6 +1542,11 @@ function astroftCambiarVelocidad(nuevaVelocidad) {
     if (elM) sessionStorage.setItem('astroft_dist_metal', elM.value);
     if (elC) sessionStorage.setItem('astroft_dist_crystal', elC.value);
     if (elD) sessionStorage.setItem('astroft_dist_deuterium', elD.value);
+    // ASTROIO v2.4.12 — Guardar también los recursos nuevos
+    var elN = document.getElementById('astroft_norium');
+    var elG = document.getElementById('astroft_germanium');
+    if (elN) sessionStorage.setItem('astroft_dist_norium', elN.value);
+    if (elG) sessionStorage.setItem('astroft_dist_germanium', elG.value);
 
     var url = new URL(window.location.href);
     url.searchParams.set('vel', nuevaVelocidad);
@@ -1569,6 +1599,8 @@ function astroftActualizarTotalesRecursos() {
     var metal = 0;
     var crystal = 0;
     var deut = 0;
+    var norium = 0;
+    var germanium = 0;
     var naves = 0;
     var consumo = 0;
 
@@ -1578,6 +1610,9 @@ function astroftActualizarTotalesRecursos() {
             metal   += parseInt(checks[i].getAttribute('data-metal'), 10) || 0;
             crystal += parseInt(checks[i].getAttribute('data-crystal'), 10) || 0;
             deut    += parseInt(checks[i].getAttribute('data-deut'), 10) || 0;
+            // ASTROIO v2.4.12 — Sumar también los recursos nuevos
+            norium    += parseInt(checks[i].getAttribute('data-norium'), 10) || 0;
+            germanium += parseInt(checks[i].getAttribute('data-germanium'), 10) || 0;
             naves   += parseInt(checks[i].getAttribute('data-naves'), 10) || 0;
             consumo += parseInt(checks[i].getAttribute('data-consumo'), 10) || 0;
         }
@@ -1586,6 +1621,8 @@ function astroftActualizarTotalesRecursos() {
     var metalStr   = metal.toLocaleString('es-ES');
     var crystalStr = crystal.toLocaleString('es-ES');
     var deutStr    = deut.toLocaleString('es-ES');
+    var noriumStr    = norium.toLocaleString('es-ES');
+    var germaniumStr = germanium.toLocaleString('es-ES');
     var consumoStr = consumo.toLocaleString('es-ES');
 
     var totalDiv = document.getElementById('astroft_totales_recursos');
@@ -1594,6 +1631,8 @@ function astroftActualizarTotalesRecursos() {
             '🔩 <span class="astroft_tot_metal">' + metalStr + '</span> · ' +
             '💎 <span class="astroft_tot_crystal">' + crystalStr + '</span> · ' +
             '⚗️ <span class="astroft_tot_deut">' + deutStr + '</span> · ' +
+            '🟠 <span class="astroft_tot_norium">' + noriumStr + '</span> · ' +
+            '⚪ <span class="astroft_tot_germanium">' + germaniumStr + '</span> · ' +
             '<b>' + naves + '</b> naves · ' +
             'Consumo: <span class="astroft_tot_deut">⚗️ ' + consumoStr + '</span>';
     }
@@ -1606,6 +1645,14 @@ function astroftGetRequiredShips(capNeeded) {
     var ships = {};
     var caps = { 203: 25000, 217: 25000, 202: 5000 };
     var order = [203, 217, 202]; // Prioridad A
+    
+    // ASTROIO v2.4.12 — Aplicar el bonus ShipStorage a la capacidad de cada nave
+    // (misma cuenta que el servidor)
+    for (var k in caps) {
+        if (caps.hasOwnProperty(k)) {
+            caps[k] = Math.floor(caps[k] * ASTROFT_SHIPSTORAGE);
+        }
+    }
     
     var avail = {
         202: parseInt(document.querySelector('input[name="small_ship_cargo"]') ? 0 : 0), // Usaremos los datos de PHP
@@ -1669,12 +1716,17 @@ function astroftActualizarRecibe() {
     var elM = document.getElementById('astroft_metal');
     var elC = document.getElementById('astroft_crystal');
     var elD = document.getElementById('astroft_deuterium');
+    var elN = document.getElementById('astroft_norium');
+    var elG = document.getElementById('astroft_germanium');
     if (!elM || !elC || !elD) return;
 
     var metal = parseInt(elM.value, 10) || 0;
     var crystal = parseInt(elC.value, 10) || 0;
     var deut = parseInt(elD.value, 10) || 0;
-    var totalRes = metal + crystal + deut;
+    // ASTROIO v2.4.12 — Leer también los recursos nuevos
+    var norium = elN ? (parseInt(elN.value, 10) || 0) : 0;
+    var germanium = elG ? (parseInt(elG.value, 10) || 0) : 0;
+    var totalRes = metal + crystal + deut + norium + germanium;
 
     var checks = document.querySelectorAll('.astroft_chk_dist');
     var numMarcados = 0;
@@ -1710,6 +1762,9 @@ function astroftActualizarRecibe() {
     var mPer = Math.floor(metal / numMarcados), mRest = metal - (mPer * numMarcados);
     var cPer = Math.floor(crystal / numMarcados), cRest = crystal - (cPer * numMarcados);
     var dPer = Math.floor(deut / numMarcados), dRest = deut - (dPer * numMarcados);
+    // ASTROIO v2.4.12 — Reparto de los recursos nuevos por destino
+    var nPer = Math.floor(norium / numMarcados), nRest = norium - (nPer * numMarcados);
+    var gPer = Math.floor(germanium / numMarcados), gRest = germanium - (gPer * numMarcados);
 
     var idx = 0, totalFuel = 0;
 
@@ -1720,7 +1775,9 @@ function astroftActualizarRecibe() {
         var mF = mPer + (idx < mRest ? 1 : 0);
         var cF = cPer + (idx < cRest ? 1 : 0);
         var dF = dPer + (idx < dRest ? 1 : 0);
-        row.querySelector('.astroft_col_recibe').innerHTML = '🔩 ' + mF.toLocaleString() + '<br>💎 ' + cF.toLocaleString() + '<br>⚗️ ' + dF.toLocaleString();
+        var nF = nPer + (idx < nRest ? 1 : 0);
+        var gF = gPer + (idx < gRest ? 1 : 0);
+        row.querySelector('.astroft_col_recibe').innerHTML = '🔩 ' + mF.toLocaleString() + '<br>💎 ' + cF.toLocaleString() + '<br>⚗️ ' + dF.toLocaleString() + '<br>🟠 ' + nF.toLocaleString() + '<br>⚪ ' + gF.toLocaleString();
 
         var distance = parseFloat(checks[i].getAttribute('data-distancia')) || 0;
         var ships = shipsPerDest[idx];
@@ -1751,10 +1808,15 @@ function astroftActualizarTotalesDist() {
     var elM = document.getElementById('astroft_metal');
     var elC = document.getElementById('astroft_crystal');
     var elD = document.getElementById('astroft_deuterium');
+    var elN = document.getElementById('astroft_norium');
+    var elG = document.getElementById('astroft_germanium');
 
     var metal = elM ? (parseInt(elM.value, 10) || 0) : 0;
     var crystal = elC ? (parseInt(elC.value, 10) || 0) : 0;
     var deut = elD ? (parseInt(elD.value, 10) || 0) : 0;
+    // ASTROIO v2.4.12 — Totales con los recursos nuevos
+    var norium = elN ? (parseInt(elN.value, 10) || 0) : 0;
+    var germanium = elG ? (parseInt(elG.value, 10) || 0) : 0;
     var consumo = window._astroftDistFuel || 0;
 
     var totalDiv = document.getElementById('astroft_totales_dist');
@@ -1763,6 +1825,8 @@ function astroftActualizarTotalesDist() {
             '🔩 <span class="astroft_tot_metal">' + metal.toLocaleString() + '</span> · ' +
             '💎 <span class="astroft_tot_crystal">' + crystal.toLocaleString() + '</span> · ' +
             '⚗️ <span class="astroft_tot_deut">' + deut.toLocaleString() + '</span> · ' +
+            '🟠 <span class="astroft_tot_norium">' + norium.toLocaleString() + '</span> · ' +
+            '⚪ <span class="astroft_tot_germanium">' + germanium.toLocaleString() + '</span> · ' +
             'Consumo: <span class="astroft_tot_deut">⚗️ ' + consumo.toLocaleString() + '</span>';
     }
 }
@@ -1771,6 +1835,8 @@ function astroftCapacidadCarga() {
     var elM = document.getElementById('astroft_metal');
     var elC = document.getElementById('astroft_crystal');
     var elD = document.getElementById('astroft_deuterium');
+    var elN = document.getElementById('astroft_norium');
+    var elG = document.getElementById('astroft_germanium');
     
     if (!elM || !elC || !elD) return;
 
@@ -1787,17 +1853,22 @@ function astroftCapacidadCarga() {
     var cap203 = avail203 * (ASTROFT_DIST_SHIPS[203] && ASTROFT_DIST_SHIPS[203].capacity ? ASTROFT_DIST_SHIPS[203].capacity : caps[203]);
     var cap217 = avail217 * (ASTROFT_DIST_SHIPS[217] && ASTROFT_DIST_SHIPS[217].capacity ? ASTROFT_DIST_SHIPS[217].capacity : caps[217]);
 
-    var totalCap = cap202 + cap203 + cap217;
+    // ASTROIO v2.4.12 — Aplicar el bonus ShipStorage (misma cuenta que el servidor)
+    var totalCap = Math.floor((cap202 + cap203 + cap217) * ASTROFT_SHIPSTORAGE);
 
-    // Dividimos la capacidad en 3 partes iguales (1/3 para metal, 1/3 cristal, 1/3 deut)
-    var perM = Math.floor(totalCap / 3);
-    var perC = Math.floor(totalCap / 3);
-    var perD = totalCap - perM - perC;
+    // Dividimos la capacidad en 5 partes iguales (metal, cristal, deut, norio, germanio)
+    var perM = Math.floor(totalCap / 5);
+    var perC = Math.floor(totalCap / 5);
+    var perD = Math.floor(totalCap / 5);
+    var perN = Math.floor(totalCap / 5);
+    var perG = totalCap - perM - perC - perD - perN;
 
     // Asignamos los valores sin superar lo que hay en el planeta
     elM.value = Math.min(ASTROFT_PLANET_M, perM);
     elC.value = Math.min(ASTROFT_PLANET_C, perC);
     elD.value = Math.min(ASTROFT_PLANET_D, perD);
+    if (elN) elN.value = Math.min(ASTROFT_PLANET_N, perN);
+    if (elG) elG.value = Math.min(ASTROFT_PLANET_G, perG);
 
     // Recalculamos el consumo y el reparto
     astroftActualizarRecibe();
@@ -1822,6 +1893,18 @@ document.addEventListener('DOMContentLoaded', function() {
     if (elD) {
         var vD = sessionStorage.getItem('astroft_dist_deuterium');
         if (vD !== null) { elD.value = vD; sessionStorage.removeItem('astroft_dist_deuterium'); }
+    }
+
+    // ASTROIO v2.4.12 — Restaurar también los recursos nuevos
+    var elN = document.getElementById('astroft_norium');
+    var elG = document.getElementById('astroft_germanium');
+    if (elN) {
+        var vN = sessionStorage.getItem('astroft_dist_norium');
+        if (vN !== null) { elN.value = vN; sessionStorage.removeItem('astroft_dist_norium'); }
+    }
+    if (elG) {
+        var vG = sessionStorage.getItem('astroft_dist_germanium');
+        if (vG !== null) { elG.value = vG; sessionStorage.removeItem('astroft_dist_germanium'); }
     }
 
     // Checkboxes

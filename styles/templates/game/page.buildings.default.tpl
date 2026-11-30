@@ -2,30 +2,28 @@
 {block name="content"}
 
 {* ============================================================
-   ASTROIO BUILDINGS v5.1 — CLON EXACTO NEXUS LEGACY
-   FIX: Arreglado el error "Undefined array key PLANET" 
-   en la cabecera.
+   ASTROIO BUILDINGS v5.9 — SHELL ESTILO BANCO (hero + tabs + cola)
+   NOTA: las TARJETAS NEXUS de cada construcción NO se tocan
+   (petición del propietario: el diseño de tarjeta se queda igual).
    ============================================================ *}
 
 <style>
 /* ====== Variables Nexus Legacy ====== */
 :root {
-    --nexus-bg:      #0d1117; /* Fondo general */
-    --nexus-card:    #161b22; /* Fondo tarjeta */
-    --nexus-border:  #30363d; /* Bordes */
-    --nexus-text:    #c9d1d9; /* Texto normal */
-    --nexus-muted:   #8b949e; /* Texto gris */
-    --nexus-title:   #ffffff; /* Títulos */
-    --nexus-blue:    #1f6feb; /* Botón azul */
-    --nexus-blue-h:  #388bfd; /* Botón azul hover */
-    --nexus-red:     #f85149; /* Botón rojo */
-    --nexus-orange:  #d29922; /* Etiqueta resource */
+    --nexus-bg:      #0d1117;
+    --nexus-card:    #161b22;
+    --nexus-border:  #30363d;
+    --nexus-text:    #c9d1d9;
+    --nexus-muted:   #8b949e;
+    --nexus-title:   #ffffff;
+    --nexus-blue:    #1f6feb;
+    --nexus-blue-h:  #388bfd;
+    --nexus-red:     #f85149;
+    --nexus-orange:  #d29922;
 }
 
-/* ====== Ocultar barra antigua si existiera ====== */
 .astrobd_panel_header { display: none; }
 
-/* ====== Contenedor principal ====== */
 .nexus-wrap {
     width: 100%;
     padding: 15px;
@@ -33,70 +31,25 @@
     background-color: transparent;
 }
 
-/* ====== Cabecera estilo Nexus (slots + queue) ====== */
-.nexus-header {
-    background: var(--nexus-card);
-    border: 1px solid var(--nexus-border);
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+/* ====== Shell de página (usa astroio-ui.css — estilo Banco v2.4.3) ====== */
+.nexus-wrap .aui_tab { text-decoration: none; }
+#progressbar {
+    background: rgba(0, 0, 0, 0.55) !important;
+    height: 8px !important;
+    border-radius: 5px !important;
+    margin-top: 6px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
 }
-.nexus-header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+#progressbar > div {
+    background: linear-gradient(90deg, #0088cc, #00e0ff) !important;
+    border-radius: 5px !important;
+    box-shadow: 0 0 10px rgba(0, 224, 255, 0.55);
 }
-.nexus-title {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--nexus-title);
-    margin: 0;
-}
-.nexus-subtitle {
-    font-size: 14px;
-    color: var(--nexus-muted);
-}
-.nexus-stats-bar {
-    display: flex;
-    gap: 20px;
-    font-size: 13px;
-    color: var(--nexus-text);
-    border-top: 1px solid var(--nexus-border);
-    padding-top: 15px;
-}
-.nexus-stat-item { display: flex; align-items: center; gap: 6px; }
-.nexus-stat-item.red { color: var(--nexus-red); font-weight: 600; }
+#time { color: #00e0ff !important; font-weight: bold; }
+.aui_btn_sm { padding: 5px 12px; font-size: 10px; border-radius: 8px; }
 
-/* ====== Barra de Filtros (Visual) ====== */
-.nexus-filters {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-.nexus-filter-btn {
-    background: var(--nexus-card);
-    border: 1px solid var(--nexus-border);
-    border-radius: 6px;
-    padding: 6px 12px;
-    color: var(--nexus-muted);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.nexus-filter-btn.active {
-    background: rgba(31, 111, 235, 0.15);
-    border-color: var(--nexus-blue);
-    color: var(--nexus-blue);
-}
-
-/* ====== Grid de Tarjetas (5 columnas) ====== */
+/* ====== Grid de Tarjetas ====== */
 .nexus-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -114,11 +67,8 @@
     flex-direction: column;
     transition: border-color 0.2s;
 }
-.nexus-card:hover {
-    border-color: var(--nexus-blue);
-}
+.nexus-card:hover { border-color: var(--nexus-blue); }
 
-/* Imagen de la tarjeta */
 .nexus-card-img {
     height: 180px;
     background-size: cover;
@@ -129,7 +79,6 @@
     cursor: pointer;
 }
 
-/* Nivel arriba a la derecha */
 .nexus-level {
     position: absolute;
     top: 10px;
@@ -142,7 +91,6 @@
     border-radius: 4px;
 }
 
-/* Contenido de la tarjeta */
 .nexus-content {
     padding: 12px;
     display: flex;
@@ -151,7 +99,6 @@
     gap: 8px;
 }
 
-/* Título y nivel (texto) */
 .nexus-card-title {
     font-size: 15px;
     font-weight: 600;
@@ -161,7 +108,6 @@
 }
 .nexus-card-title:hover { text-decoration: underline; }
 
-/* Etiqueta (Tag) */
 .nexus-tag {
     display: inline-block;
     font-size: 10px;
@@ -173,11 +119,9 @@
     border: 1px solid;
 }
 .tag-resource { background: rgba(210, 153, 34, 0.1); color: var(--nexus-orange); border-color: rgba(210, 153, 34, 0.3); }
-.tag-energy   { background: rgba(0, 224, 255, 0.1); color: #00e0ff; border-color: rgba(0, 224, 255, 0.3); }
 .tag-utility  { background: rgba(139, 148, 158, 0.1); color: var(--nexus-muted); border-color: rgba(139, 148, 158, 0.3); }
 .tag-military { background: rgba(248, 81, 73, 0.1); color: var(--nexus-red); border-color: rgba(248, 81, 73, 0.3); }
 
-/* Descripción */
 .nexus-desc {
     font-size: 12px;
     color: var(--nexus-muted);
@@ -185,12 +129,11 @@
     margin: 0;
     flex-grow: 1;
     display: -webkit-box;
-    -webkit-line-clamp: 3; /* Corta el texto a 3 líneas */
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-/* Costos */
 .nexus-costs {
     display: flex;
     flex-wrap: wrap;
@@ -207,7 +150,6 @@
 }
 .nexus-cost-item.no { color: var(--nexus-red); }
 
-/* Tiempo */
 .nexus-time {
     display: flex;
     justify-content: space-between;
@@ -216,7 +158,6 @@
     margin-top: 5px;
 }
 
-/* ====== Botones ====== */
 .nexus-actions {
     display: flex;
     flex-direction: column;
@@ -259,29 +200,51 @@
 .nexus-btn-demolish:hover { background: #30363d; }
 .nexus-btn-demolish.disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* ====== Cola de Producción (Queue) ====== */
-.nexus-queue {
-    background: var(--nexus-card);
-    border: 1px solid var(--nexus-border);
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 20px;
-}
-.nexus-queue h4 { margin: 0 0 10px 0; color: var(--nexus-title); font-size: 14px; }
-.nexus-queue table { width: 100%; border-collapse: collapse; }
-.nexus-queue td { padding: 8px; border-bottom: 1px solid var(--nexus-border); color: var(--nexus-text); font-size: 13px; }
-#progressbar { background: var(--nexus-border) !important; height: 6px !important; border-radius: 3px !important; margin-top: 5px !important; }
-#progressbar > div { background: var(--nexus-blue) !important; border-radius: 3px !important; }
 
+/* ====== MÓVIL: 2 COLUMNAS EXACTAS ====== */
+@media (max-width: 768px) {
+    .nexus-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .nexus-card-img { height: 120px; }
+    .nexus-content { padding: 8px; }
+    .nexus-card-title { font-size: 13px; }
+    .nexus-desc { display: none; } /* Ocultar descripción en móvil para ahorrar espacio */
+    .nexus-costs { gap: 4px; }
+    .nexus-cost-item { font-size: 10px; }
+}
 </style>
 
 <div class="nexus-wrap">
 
-    {* ================== COLA DE PRODUCCIÓN ================== *}
+    {* ================== CABECERA SUPERIOR (estilo Banco v2.4.3) ================== *}
+    <div class="aui_hero">
+        <div class="aui_hero_row">
+            <div class="aui_hero_icon"><i class="fas fa-cubes"></i></div>
+            <div class="aui_hero_title">
+                <h2>Edificios</h2>
+                <div class="sub">Construye y mejora las estructuras de tu planeta</div>
+                <div class="aui_chips">
+                    <span class="aui_chip"><i class="fas fa-hourglass-half"></i> En cola: <b>{count($Queue)}</b></span>
+                </div>
+            </div>
+            <a href="game.php?page=planet" class="aui_btn aui_btn_ghost"><i class="fas fa-globe"></i> Planetario</a>
+        </div>
+    </div>
+        
+    {* ================== BARRA DE FILTROS (estilo Banco v2.4.3) ================== *}
+    <div class="aui_tabs">
+        <div class="aui_tab active" data-filter="resource"><i class="fas fa-bolt"></i> Resource</div>
+        <div class="aui_tab" data-filter="utility"><i class="fas fa-wrench"></i> Utility</div>
+        <div class="aui_tab" data-filter="military"><i class="fas fa-fighter-jet"></i> Military</div>
+    </div>
+
+    {* ================== COLA DE PRODUCCIÓN (estilo Banco v2.4.3) ================== *}
     {if !empty($Queue)}
-    <div class="nexus-queue">
-        <h4>⏳ Cola de Construcción</h4>
-        <table>
+    <div class="aui_box" style="margin-bottom:20px;">
+        <div class="aui_title"><i class="fas fa-hourglass-half"></i> Cola de Construcción</div>
+        <table class="aui_table" style="margin-top:6px;">
             {foreach $Queue as $List}
             {$ID = $List.element}
             <tr>
@@ -293,16 +256,16 @@
                 </td>
                 <td style="text-align:right;">
                     {if $List@first}
-                    <span id="time" data-time="{$List.time}" style="color:var(--nexus-blue); font-weight:bold;"></span>
+                    <span id="time" data-time="{$List.time}"></span>
                     <form action="game.php?page=buildings" method="post" style="display:inline; margin-left:10px;">
                         <input type="hidden" name="cmd" value="cancel">
-                        <button type="submit" class="nexus-btn-demolish" style="display:inline-block; width:auto; padding:4px 10px;">{$LNG.bd_cancel}</button>
+                        <button type="submit" class="aui_btn aui_btn_danger aui_btn_sm">{$LNG.bd_cancel}</button>
                     </form>
                     {else}
                     <form action="game.php?page=buildings" method="post" style="display:inline;">
                         <input type="hidden" name="cmd" value="remove">
                         <input type="hidden" name="listid" value="{$List@iteration}">
-                        <button type="submit" class="nexus-btn-demolish" style="display:inline-block; width:auto; padding:4px 10px;">{$LNG.bd_cancel}</button>
+                        <button type="submit" class="aui_btn aui_btn_danger aui_btn_sm">{$LNG.bd_cancel}</button>
                     </form>
                     {/if}
                 </td>
@@ -312,61 +275,35 @@
     </div>
     {/if}
 
-    {* ================== CABECERA SUPERIOR ================== *}
-    <div class="nexus-header">
-        <div class="nexus-header-top">
-            <div>
-                <h2 class="nexus-title">Buildings</h2>
-                <span class="nexus-subtitle">AstroIO Homeworld</span>
-            </div>
-            <a href="game.php?page=planet" class="nexus-filter-btn" style="text-decoration:none;">🪐 Planetario</a>
-        </div>
-        
-        {* FIX: Usando variables que SÍ existen en el template *}
-        <div class="nexus-stats-bar">
-            <div class="nexus-stat-item">
-                <span>⏳ {count($Queue)} en cola</span>
-            </div>
-            {if !$RoomIsOk}
-            <div class="nexus-stat-item red">
-                <span>(FULL - UPGRADE EXISTING BUILDINGS)</span>
-            </div>
-            {/if}
-        </div>
-    </div>
-
-    {* ================== BARRA DE FILTROS (VISUAL) ================== *}
-    <div class="nexus-filters">
-        <div class="nexus-filter-btn active">▦ All</div>
-        <div class="nexus-filter-btn">⛏️ Resource</div>
-        <div class="nexus-filter-btn">⚡ Energy</div>
-        <div class="nexus-filter-btn">🔧 Utility</div>
-        <div class="nexus-filter-btn">⚔️ Military</div>
-        <div class="nexus-filter-btn">🛡️ Defense</div>
-    </div>
-
     {* ================== GRID DE TARJETAS ================== *}
-    <div class="nexus-grid">
+    <div class="nexus-grid" id="building-grid">
         {foreach $BuildInfoList as $ID => $Element}
         
-        {* Lógica para determinar el tag *}
+        {* === LÓGICA DE CATEGORIZACIÓN === *}
+        {assign var="cat" value="utility"} {* Por defecto Utility *}
         {assign var="tagClass" value="tag-utility"}
         {assign var="tagText" value="UTILITY"}
-        {if $ID == 1 || $ID == 2 || $ID == 3}
+
+        {* 1. RESOURCE (Metal 1, Cristal 2, Deuterio 3, Solar 4, Fusión 12, Norio 7, Germanio 17) *}
+        {if $ID == 1 || $ID == 2 || $ID == 3 || $ID == 4 || $ID == 12 || $ID == 7 || $ID == 17}
+            {assign var="cat" value="resource"}
             {assign var="tagClass" value="tag-resource"}
             {assign var="tagText" value="RESOURCE"}
-        {elseif $ID == 4 || $ID == 12}
-            {assign var="tagClass" value="tag-energy"}
-            {assign var="tagText" value="ENERGY"}
-        {elseif $ID == 14 || $ID == 21 || $ID == 15 || $ID == 31}
-            {assign var="tagClass" value="tag-utility"}
-            {assign var="tagText" value="MILITARY"}
-        {elseif $ID == 44}
+
+        {* 2. MILITARY (Hangar 21, Silo 44) *}
+        {elseif $ID == 21 || $ID == 44}
+            {assign var="cat" value="military"}
             {assign var="tagClass" value="tag-military"}
-            {assign var="tagText" value="DEFENSE"}
+            {assign var="tagText" value="MILITARY"}
+
+        {* 3. UTILITY (Robots 14, Almacenes 22,23,24,25,26, Lab 31, Alianza 33, Terraformer 34) *}
+        {elseif $ID == 14 || $ID == 22 || $ID == 23 || $ID == 24 || $ID == 25 || $ID == 26 || $ID == 31 || $ID == 33 || $ID == 34}
+            {assign var="cat" value="utility"}
+            {assign var="tagClass" value="tag-utility"}
+            {assign var="tagText" value="UTILITY"}
         {/if}
 
-        <div class="nexus-card">
+        <div class="nexus-card" data-category="{$cat}" style="display: none;"> {* Oculto por defecto hasta que JS filtre *}
             {* Imagen *}
             <div class="nexus-card-img" style="background-image:url('{$dpath}gebaeude/{$ID}.gif');" onclick="return Dialog.info({$ID})">
                 {if $Element.level > 0}
@@ -395,7 +332,7 @@
                 <div class="nexus-costs">
                     {foreach $Element.costResources as $RessID => $RessAmount}
                     <div class="nexus-cost-item {if $Element.costOverflow[$RessID] > 0}no{/if}" title="{$LNG.tech.{$RessID}}">
-                        <span>{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 922}💰{else}▪️{/if}</span>
+                        <span>{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 922}💰{else}🧱{/if}</span>
                         <span>{shortly_number($RessAmount)}</span>
                     </div>
                     {/foreach}
@@ -416,7 +353,6 @@
 
                 {* Botones de Acción *}
                 <div class="nexus-actions">
-                    {* Botón de Mejorar *}
                     {if $Element.maxLevel == $Element.levelToBuild}
                         <button class="nexus-btn-upgrade disabled">Max Level</button>
                     {elseif ($isBusy.research && ($ID == 6 || $ID == 31)) || ($isBusy.shipyard && ($ID == 15 || $ID == 21))}
@@ -437,7 +373,6 @@
                         </button>
                     {/if}
 
-                    {* Botón de Demoler *}
                     {if $Element.level > 0 && $ID != 43 && ($ID != 44 || $HaveMissiles)}
                         <button class="nexus-btn-demolish" onclick="return Dialog.info({$ID}, true);">
                             &darr; Demolish Lv. {$Element.level}
@@ -449,5 +384,38 @@
         {/foreach}
     </div>
 </div>
+
+{* ================== JAVASCRIPT DE FILTRADO ================== *}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterBtns = document.querySelectorAll('.aui_tab');
+    const cards = document.querySelectorAll('.nexus-card');
+
+    function filterCards(filter) {
+        cards.forEach(card => {
+            if (card.getAttribute('data-category') === filter) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remover clase active de todos
+            filterBtns.forEach(b => b.classList.remove('active'));
+            // Agregar al clickeado
+            this.classList.add('active');
+            // Filtrar
+            const filter = this.getAttribute('data-filter');
+            filterCards(filter);
+        });
+    });
+
+    // Mostrar "Resource" por defecto al cargar
+    filterCards('resource');
+});
+</script>
 
 {/block}

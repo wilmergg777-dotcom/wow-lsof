@@ -1,0 +1,159 @@
+══════════════════════════════════════════════════════════════════
+  ASTROIO · GALAXIA 3D — paquete para tu Xnova (rama Xnovaaaa)
+══════════════════════════════════════════════════════════════════
+
+QUÉ HACE
+--------
+El botón GALAXIA deja de mostrar la tabla vieja: pulsar GALAXIA en
+el menú abre SIEMPRE el VISOR 3D a pantalla completa (sol, 15
+órbitas, planetas con las texturas reales del tema, lunas,
+escombros, asteroides, alertas de flotas entrantes y climas).
+La tabla clásica NO se pierde: se abre con el botón "🖥 CLÁSICO"
+o con  game.php?page=galaxy&vista=clasico  y se mantiene mientras
+navegues DENTRO de ella (flechas <-> y MOSTRAR); en cuanto pulses
+GALAXIA otra vez en el menú, vuelves al visor 3D. También puedes
+volver con "🌐 GALAXIA 3D" o con game.php?page=galaxy&vista=3d
+
+Es la MISMA base de datos y el MISMO juego: solo cambia la vista.
+Ver un sistema ajeno cobra deuterio igual que siempre.
+
+══════════════════════════════════════════════════════════════════
+INSTALACIÓN (2 minutos)
+══════════════════════════════════════════════════════════════════
+1) COPIA las carpetas de este ZIP sobre la raíz de tu juego,
+   manteniendo las rutas (se fusionan con las tuyas):
+
+   includes/classes/Galaxy3dService.class.php      (NUEVO)
+   includes/pages/game/ShowGalaxyPage.class.php    (REEMPLAZA el tuyo)
+   scripts/game/three.min.js                       (NUEVO)
+   scripts/game/OrbitControls.js                   (NUEVO)
+   scripts/game/galaxy3d.js                        (NUEVO)
+   styles/templates/game/page.galaxy.default.tpl   (REEMPLAZA: ahora es el visor 3D)
+   styles/templates/game/page.galaxy.clasico.tpl   (NUEVO: tu tabla original intacta)
+
+2) HAZ BACKUP de tu archivo actual:
+   includes/pages/game/ShowGalaxyPage.class.php
+   styles/templates/game/page.galaxy.default.tpl
+   (son los dos únicos que se reemplazan; tu tabla original está
+    copiada íntegra dentro de page.galaxy.clasico.tpl)
+
+3) Da permisos de lectura y borra la caché de plantillas del juego
+   si la usas (styles/templates/...cache...) y recarga el navegador.
+
+REQUISITOS (ya los tienes en tu rama, no hay que instalar nada):
+   - includes/classes/class.GalaxyRows.php            ✓ ya existe
+   - includes/classes/AsteroidHelper.class.php        ✓ ya existe
+   - includes/classes/ClimaEngine.class.php           ✓ ya existe
+   - scripts/game/galaxy.js (doit/doitAst)            ✓ ya existe
+   - module MODULE_RESEARCH activo                    ✓ como siempre
+
+══════════════════════════════════════════════════════════════════
+CÓMO SE USA (todo funcional, mismos endpoints del juego)
+══════════════════════════════════════════════════════════════════
+ESCENA
+  - Arrastrar: girar cámara · Rueda/pellizco: zoom
+  - Clic en un planeta/luna/asteroide: seleccionar y ver su panel
+  - Teclas ← → : sistema anterior/siguiente · ↑ ↓ : galaxia
+  - Órbita exterior punteada: ESPACIO PROFUNDO (expediciones, pos 16)
+
+PANEL IZQUIERDO
+  - Navegación Galaxia/Sistema con botones e inputs + IR
+  - TABLA DE GALAXIA · posiciones 1-16 (clic en una fila = seleccionar)
+  - Orden por posición o por puntos
+  - PUNTUACIÓN · TOP 10 del universo: clic en un jugador = viajar a
+    su sistema (usa %%STATPOINTS%%, la misma tabla de estadísticas)
+
+PANEL DERECHO (detalle del objetivo)
+  - Espiar            -> doit(6, id)   (fleetAjax, sondas reales)
+  - Atacar / Transportar / Retener / Desplegar -> fleetTable
+    (planettype 1 planeta · 3 luna, target_mission real)
+  - Reciclar          -> doit(8, id) si hay escombros
+  - Reciclar asteroide-> doitAst(g,s,p) (misión 32 automática)
+  - Colonizar         -> fleetTable target_mission=7 en posición libre
+  - Destruir luna     -> fleetTable target_mission=9 (misión 9)
+  - Expedir           -> fleetTable target_mission=15 (Espacio Profundo)
+  - Misiles           -> ?page=galaxy&action=sendMissle... (form real
+    de fleetMissile dentro del visor)
+  - Phalanx           -> OpenPopup ?page=phalanx (si tienes falange)
+  - Mensaje / Amigo / Ficha del jugador -> Dialog.PM/Buddy/Playercard
+  - Estadísticas / Alianza: enlaces reales
+  - Los botones aparecen SOLO si la misión está permitida (misma
+    regla GalaxyRows que la tabla clásica: módulos, novato/fuerte,
+    rango de misiles, settings del usuario...)
+
+ALERTAS ASTROIO EN LA ESCENA
+  - Anillo rojo pulsante + ⚔ : ataque entrante
+  - 👁️ espionaje entrante · 📦 transporte entrante (blink de la tabla)
+  - 🌦️ clima del planeta (con nombre en el detalle)
+  - ☄️ asteroides reciclables · ♻️ escombros · 💀 ruinas · 🏦 depósito
+
+══════════════════════════════════════════════════════════════════
+CÓMO FUNCIONA POR DENTRO (por si quieres tocar algo)
+══════════════════════════════════════════════════════════════════
+- includes/classes/Galaxy3dService.class.php
+    UNA fuente de datos: cargarGalaxia() (GalaxyRows + asteroides +
+    flotas entrantes + climas), buildAstro3d() (paquete JSON del
+    visor), getTop() (TOP 10), getAccion() (misiones por posición).
+- includes/pages/game/ShowGalaxyPage.class.php
+    - elegirVista(): 3D por defecto, recuerda la vista en la sesión
+    - show(): vista 3D (page.galaxy.default.tpl) o clásica
+      (page.galaxy.clasico.tpl) con los MISMOS datos
+    - fetch(): API JSON  game.php?page=galaxy&mode=fetch&galaxy=G&system=S
+      para navegar sin recargar (cobra deuterio como la clásica)
+- scripts/game/galaxy3d.js: el visor (Three.js). Texturas reales con
+  caché y fallback procedural si una imagen falta.
+- FIXES incluidos respecto a la rama xnova3d original:
+    * Galaxy3dService usaba "global $config" (no existe en este juego):
+      ahora usa Config::get() — evita fatal error en PHP 8.
+    * fallback dpath corregido ('styles/theme/gow/').
+    * #ag3d_app con box-sizing:border-box (no desborda en móvil).
+
+══════════════════════════════════════════════════════════════════
+DESINSTALAR
+══════════════════════════════════════════════════════════════════
+1) Reponer tus backups de ShowGalaxyPage.class.php y
+   page.galaxy.default.tpl (la tabla vuelve a ser la de siempre).
+2) Borrar Galaxy3dService.class.php, galaxy3d.js,
+   page.galaxy.clasico.tpl (three.min.js/OrbitControls.js puedes
+   dejarlos, no molestan).
+3) La vista queda guardada en la sesión (ag3d_vista): con el
+   ShowGalaxyPage original simplemente desaparece.
+
+CAPTURAS
+--------
+capturas/galaxia3d_escritorio.png  · vista general del sistema
+capturas/galaxia3d_acciones.png   · panel de acciones de un objetivo
+capturas/galaxia3d_movil.png      · vista en móvil (pestañas)
+
+══════════════════════════════════════════════════════════════════
+NOVEDADES DE ESTA VERSIÓN (v2.2, tras probarla en el juego real)
+══════════════════════════════════════════════════════════════════
+1) LA TABLA DE GALAXIA MANDA
+   - La tabla de PUNTUACIÓN ahora nace OCULTA. El espacio lo ocupa
+     la tabla de galaxia (posiciones 1-16, ya se ve COMPLETA).
+   - Botón nuevo en la barra superior: "📊 PUNTUACIÓN" la muestra y
+     la vuelve a ocultar cuando quieras (en móvil también sirve la
+     pestaña PUNTUACIÓN).
+
+2) LA ESCENA MUESTRA EL SISTEMA ENTERO
+   - Antes al entrar la cámara volaba hasta tu planeta y solo se
+     veía 1. Ahora la cámara se coloca para ver el sol, las órbitas
+     y todos los planetas del sistema.
+   - Tu planeta sigue marcado (fila resaltada + anillo azul); el
+     botón "⌂ MI PLANETA" te acerca a él cuando quieras.
+   - El encuadre se adapta a la forma de la pantalla (panorámica,
+     cuadrada o móvil vertical).
+
+3) MÓVIL
+   - El visor ocupa más alto de pantalla (calc 100vh-70px).
+   - La tabla de galaxia 1-16 sale COMPLETA (menos márgenes, la
+     leyenda pasa al panel de detalle).
+   - El sol y las órbitas se ven en la franja libre sobre la tabla
+     (encuadre desplazado automáticamente).
+   - Etiqueta "🛰 ESPACIO PROFUNDO (16)" ajustada para que no se corte.
+
+CAMBIOS TÉCNICOS: page.galaxy.default.tpl (score-off por defecto,
+botón ag3d_tgl_score, alturas, media móvil) y galaxy3d.js
+(camaraInicial() por aspecto con setViewOffset en vertical,
+seleccionar(pos, volar) para arrancar sin volar, maxDistance 280,
+tgl_score, etiqueta espacio profundo).

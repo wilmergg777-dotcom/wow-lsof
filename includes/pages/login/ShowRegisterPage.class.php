@@ -36,6 +36,11 @@
  *   - El autoload del login NO incluye ReferralHelper.
  *   - Ahora se hace require_once al inicio de send(), antes de usarlo.
  *   - Si el archivo no existe, se muestra error controlado.
+ * ✅ FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
+ *   - Eliminada la constante TURNSTILE_SECRET_KEY.
+ *   - Ahora lee la clave secreta ($config->capprivate) y el estado ($config->capaktiv)
+ *     directamente desde el Panel de Administración.
+ *   - Si está desactivado en el panel, el registro funciona normal sin pedir captcha.
  */
 
 class ShowRegisterPage extends AbstractLoginPage
@@ -93,7 +98,57 @@ class ShowRegisterPage extends AbstractLoginPage
 		parent::__construct();
         $this->setWindow('light');
 	}
-	
+
+	/**
+	 * Valida un token de Cloudflare Turnstile contra la API oficial.
+	 *
+	 * @param string      $token     Valor de cf-turnstile-response enviado por el widget.
+	 * @param string      $secret    Secret Key de Cloudflare (leída del panel).
+	 * @param string|null $remoteIp  IP del cliente (opcional pero recomendado).
+	 * @return bool                  true si Cloudflare confirma que el token es válido.
+	 */
+	private function validateTurnstile($token, $secret, $remoteIp = null)
+	{
+		if (empty($token) || empty($secret)) {
+			return false;
+		}
+
+		$postData = array(
+			'secret'   => $secret,
+			'response' => $token,
+		);
+
+		if (!empty($remoteIp)) {
+			$postData['remoteip'] = $remoteIp;
+		}
+
+		$ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+		curl_setopt_array($ch, array(
+			CURLOPT_POST           => true,
+			CURLOPT_POSTFIELDS     => http_build_query($postData),
+			CURLOPT_RETURNTRANSFER => true,
+			CURLOPT_TIMEOUT        => 10,
+			CURLOPT_SSL_VERIFYPEER => true,
+		));
+
+		$response = curl_exec($ch);
+		$curlErr  = curl_error($ch);
+		curl_close($ch);
+
+		if ($response === false) {
+			error_log('[AstroIO][Turnstile][Register] cURL error: ' . $curlErr);
+			return false;
+		}
+
+		$result = json_decode($response, true);
+		if (!is_array($result) || empty($result['success'])) {
+			error_log('[AstroIO][Turnstile][Register] Fallo de validación: ' . $response);
+			return false;
+		}
+
+		return true;
+	}
+
 	function show()
 	{
 		global $LNG;
@@ -363,16 +418,18 @@ class ShowRegisterPage extends AbstractLoginPage
 			$errors[]	= $LNG['registerErrorMailExist'];
 		}
 		
-		if ($config->capaktiv === '1')
-		{
-            require('includes/libs/reCAPTCHA/autoload.php');
-
-            $recaptcha = new \ReCaptcha\ReCaptcha($config->capprivate);
-            $resp = $recaptcha->verify(HTTP::_GP('g-recaptcha-response', ''), Session::getClientIp());
-            if (!$resp->isSuccess())
-            {
-                $errors[]	= $LNG['registerErrorCaptcha'];
-            }
+		// ═══════════════════════════════════════════════════════════
+		// ✅ v3.0 — CLOUDFLARE TURNSTILE (Configurable desde el Panel Admin)
+		// ------------------------------------------------------------
+		// Solo valida si el administrador activó la casilla en el panel.
+		// Usa la Secret Key guardada en la base de datos ($config->capprivate).
+		// ═══════════════════════════════════════════════════════════
+		if ($config->capaktiv == 1) {
+			$turnstileToken = HTTP::_GP('cf-turnstile-response', '');
+			$remoteIp       = Session::getClientIp();
+			if (!$this->validateTurnstile($turnstileToken, $config->capprivate, $remoteIp)) {
+				$errors[] = $LNG['registerErrorCaptcha'] ?? 'La verificación de seguridad falló. Intentá de nuevo.';
+			}
 		}
 						
 		if (!empty($errors)) {

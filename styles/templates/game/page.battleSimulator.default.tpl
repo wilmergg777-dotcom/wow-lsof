@@ -478,6 +478,15 @@
                     {$LNG.tech.903}:
                     <input type="text" size="10" value="{if isset($battleinput.0.1.903)}{$battleinput.0.1.903}{else}0{/if}" name="battleinput[0][1][903]" class="astrobs_input">
                 </span>
+                {* ASTROIO v2.4.12 — Recursos nuevos (norio / germanio) del defensor *}
+                <span class="astrobs_steal_item">
+                    {$LNG.tech.932}:
+                    <input type="text" size="10" value="{if isset($battleinput.0.1.932)}{$battleinput.0.1.932}{else}0{/if}" name="battleinput[0][1][932]" class="astrobs_input">
+                </span>
+                <span class="astrobs_steal_item">
+                    {$LNG.tech.933}:
+                    <input type="text" size="10" value="{if isset($battleinput.0.1.933)}{$battleinput.0.1.933}{else}0{/if}" name="battleinput[0][1][933]" class="astrobs_input">
+                </span>
             </div>
 
             {* ============ BOTÓN AÑADIR SLOT ============ *}

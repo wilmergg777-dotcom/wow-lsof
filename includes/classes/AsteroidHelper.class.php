@@ -98,6 +98,30 @@ class AsteroidHelper
             );
             if (!empty($astExists)) continue;
 
+            // ============================================
+            // ASTROIO v2.4.15 — No pisar el ASTEROIDE GIGANTE (Evento 1)
+            // ni un asteroide PVE (Evento 2). Blindado: si la migración 19
+            // aún no está aplicada (tablas nuevas sin crear), se omite.
+            // ============================================
+            try {
+                $giantExists = $db->selectSingle(
+                    "SELECT `id` FROM `".$prefix."asteroid_giant_spawn`
+                     WHERE `galaxy` = :g AND `system` = :s AND `planet` = :p LIMIT 1;",
+                    array(':g' => $g, ':s' => $s, ':p' => $p)
+                );
+                if (!empty($giantExists)) continue;
+
+                $pveExists = $db->selectSingle(
+                    "SELECT `id` FROM `".$prefix."asteroid_pve_spawn`
+                     WHERE `galaxy` = :g AND `system` = :s AND `planet` = :p LIMIT 1;",
+                    array(':g' => $g, ':s' => $s, ':p' => $p)
+                );
+                if (!empty($pveExists)) continue;
+            } catch (Throwable $e) {
+                // Tablas de los eventos aún no creadas → continuar sin chequeo
+            }
+            // ============================================
+
             $galaxy = $g;
             $system = $s;
             $planet = $p;

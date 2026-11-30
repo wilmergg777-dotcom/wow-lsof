@@ -255,6 +255,15 @@
 </style>
 
 <div class="astroraffle_wrap">
+<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-ticket-alt"></i></div>
+        <div class="aui_hero_title">
+            <h2>RIFAS</h2>
+            <div class="sub">Participa en los sorteos activos y gana premios incre&iacute;bles</div>
+        </div>
+    </div>
+</div>
 
     {if $msg}
     <div class="astroraffle_msg {$msg_type}">{$msg}</div>

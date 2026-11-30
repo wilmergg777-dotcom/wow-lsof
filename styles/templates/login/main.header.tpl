@@ -43,6 +43,10 @@
 	<script src="scripts/base/jquery.cookie.js"></script>
 	<script src="scripts/base/jquery.fancybox.js?v={$REV}"></script>
 	<script src="scripts/login/main.js"></script>
+
+	<!-- Cloudflare Turnstile: script oficial para cargar el widget -->
+	<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 	<script>{if isset($code)}var loginError = {$code|json};{/if}</script>
 	{block name="script"}{/block}
 

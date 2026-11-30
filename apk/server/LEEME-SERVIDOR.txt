@@ -32,8 +32,8 @@ deja entrar al juego hasta que termine la actualización.
    correcto) y súbelo también a esa carpeta. Debe quedar así:
 
    {
-     "versionCode": 2,
-     "versionName": "1.0.1",
+     "versionCode": 3,
+     "versionName": "2.4.1",
      "url": "https://astroio.duckdns.org/apk/AstroIO.apk",
      "sha256": "<el sha256 que genera el workflow>"
    }
@@ -47,6 +47,99 @@ deja entrar al juego hasta que termine la actualización.
 
 6) Listo. Los jugadores con la app antigua, al abrirla, se
    actualizarán solos y después entrarán al juego.
+
+────────────────────────────────────────────────────────────────
+ LAUNCHERS DE PC (Windows + Linux) — misma mecánica
+────────────────────────────────────────────────────────────────
+
+Los launchers de PC también se auto-actualizan leyendo ESTE MISMO
+archivo version.json. El bloque "launcher" del JSON indica:
+
+   - launcher.versionCode : versión actual del launcher
+   - launcher.windows     : url + sha256 del .exe de Windows
+   - launcher.linux       : url + sha256 del binario de Linux
+
+PUBLICAR UNA VERSIÓN NUEVA DEL LAUNCHER (sin tocar la APK):
+
+1) Edita launcher/main.go → launcherVersionCode (+1).
+2) Ejecuta  bash launcher/build.sh  (o deja que el workflow de
+   GitHub Actions lo compile: compila APK + launchers juntos).
+3) Crea en el servidor la carpeta   /launcher/   (raíz del dominio)
+   y sube ahí los 2 archivos:
+       AstroIO-Launcher-windows.exe
+       AstroIO-Launcher-linux
+4) Actualiza el bloque "launcher" del version.json con las urls y
+   los sha256 nuevos y súbelo a /apk/ como siempre.
+5) Comprueba en el navegador:
+       https://astroio.duckdns.org/launcher/AstroIO-Launcher-linux
+   Debe descargar el archivo (si da 404, revisa la carpeta).
+
+Cuando un jugador abre el launcher, este compara el versionCode
+del bloque "launcher" con el suyo: si el del servidor es mayor,
+se descarga el nuevo, verifica su SHA-256, se reemplaza a sí mismo
+y abre el juego con la versión nueva. La APK, el launcher de
+Windows y el de Linux se actualizan del mismo tirón al cambiar la
+versión, porque todos leen el mismo version.json.
+
+────────────────────────────────────────────────────────────────
+ MAPA EXACTO: DÓNDE VA CADA ARCHIVO EN EL SERVIDOR
+────────────────────────────────────────────────────────────────
+
+Todo va en la RAÍZ del dominio (la misma carpeta donde están
+game.php, index.php, chat_bridge.php, etc.). Con tu dominio:
+
+  /var/www/.../  (raíz del dominio = https://astroio.duckdns.org/)
+   │
+   ├── game.php, index.php, chat_bridge.php, ...   ← el juego
+   │
+   ├── apk/                                        ← CARPETA apk/
+   │    ├── AstroIO.apk      ← la APK compilada y firmada
+   │    └── version.json     ← versión + urls + sha256 (lo genera el workflow)
+   │
+   └── launcher/                                   ← CARPETA launcher/
+        ├── AstroIO-Launcher-windows.exe           ← launcher Windows
+        └── AstroIO-Launcher-linux                 ← launcher Linux
+
+URLS PÚBLICAS QUE DEBEN FUNCIONAR (pruébalas en el navegador):
+
+   https://astroio.duckdns.org/apk/AstroIO.apk
+   https://astroio.duckdns.org/apk/version.json
+   https://astroio.duckdns.org/launcher/AstroIO-Launcher-windows.exe
+   https://astroio.duckdns.org/launcher/AstroIO-Launcher-linux
+
+Si alguna da 404, el archivo está en una carpeta equivocada:
+la APK va DENTRO de la carpeta apk/ y los launchers DENTRO de
+la carpeta launcher/, ambas en la raíz del dominio.
+
+────────────────────────────────────────────────────────────────
+ PÁGINA DE DESCARGAS DENTRO DEL JUEGO (v2.4.4)
+────────────────────────────────────────────────────────────────
+
+Los jugadores ya tienen una página para descargar todo desde el
+juego:  game.php?page=descargas
+
+   - Botón "📥 Descargas" en el menú lateral (pestaña MOP).
+   - Icono de descarga en la barra superior (junto al bicho).
+   - Muestra 3 tarjetas: APK Android, Launcher Windows y
+     Launcher Linux, y resalta la que corresponde al dispositivo
+     del jugador.
+   - Lee apk/version.json del servidor: muestra SIEMPRE la
+     versión y las URLs reales sin tocar código. Si el archivo
+     no existe, usa valores de respaldo.
+
+ARCHIVOS DEL JUEGO QUE AÑADE/CAMBIA (subir por FTP y vaciar
+la caché de Smarty en /cache/ después):
+
+   includes/pages/game/ShowDescargasPage.class.php      (nuevo)
+   styles/templates/game/page.descargas.default.tpl     (nuevo)
+   styles/templates/game/main.navigation.tpl            (cambiado)
+   styles/templates/game/main.navigation_header.tpl     (cambiado)
+   styles/templates/login/page.downloads.default.tpl    (cambiado:
+     la página de descargas del login apuntaba a rutas viejas
+     styles/theme/gow/descarga/... que ya no existen; ahora
+     usa apk/ y launcher/ de la raíz y añade Linux)
+
+NOTA: no necesita SQL ni tablas nuevas.
 
 ────────────────────────────────────────────────────────────────
  NOTAS

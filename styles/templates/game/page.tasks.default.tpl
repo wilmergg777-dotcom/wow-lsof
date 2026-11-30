@@ -407,13 +407,17 @@
 <div class="astrotask_wrap">
     <div class="astrotask_panel">
 
-        <div class="astrotask_header">
-            <h1 class="astrotask_title">⭐ Tareas ⭐</h1>
-            <p class="astrotask_subtitle">Completa las tareas y recibe recompensas exclusivas.</p>
-            <div class="astrotask_ntx_balance">
-                Tu saldo: <b>🌌 {$user_darkmatter} MO</b>
-            </div>
+        {* ===== HEADER (v2.4.3 — estilo unificado Banco) ===== *}
+<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-tasks"></i></div>
+        <div class="aui_hero_title">
+            <h2>TAREAS</h2>
+            <div class="sub">Completa las tareas y recibe recompensas exclusivas</div>
+            <div class="aui_chips"><span class="aui_chip green"><i class="fas fa-moon"></i> Saldo: <b>{$user_darkmatter} MO</b></span></div>
         </div>
+    </div>
+</div>
 
         <div class="astrotask_tabs">
             <a href="game.php?page=tasks" class="astrotask_tab {if $active_tab == 'tasks'}active{/if}">Tareas</a>

@@ -243,7 +243,15 @@
 
 	<div class="astrotk_panel">
 
-		<span class="astrotk_section_title">🎫 {$LNG.ti_header}</span>
+		<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-life-ring"></i></div>
+        <div class="aui_hero_title">
+            <h2>{$LNG.ti_header}</h2>
+            <div class="sub">Centro de soporte: abre y consulta tus tickets</div>
+        </div>
+    </div>
+</div>
 
 		{* ============ BOTÓN NUEVO TICKET ============ *}
 		<div class="astrotk_topbar">

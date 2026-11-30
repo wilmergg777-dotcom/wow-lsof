@@ -308,6 +308,9 @@ CREATE TABLE `uni1_alliance_bank` (
   `deuterium` bigint(20) NOT NULL DEFAULT 0,
   `darkmatter` bigint(20) NOT NULL DEFAULT 0,
   `ntx20` bigint(20) NOT NULL DEFAULT 0,
+  `untx20` bigint(20) NOT NULL DEFAULT 0,
+  `norium` bigint(20) NOT NULL DEFAULT 0,
+  `germanium` bigint(20) NOT NULL DEFAULT 0,
   `level` tinyint(3) NOT NULL DEFAULT 0,
   `daily_limit` bigint(20) NOT NULL DEFAULT 0,
   `tesorero_id` int(11) NOT NULL DEFAULT 0,
@@ -358,7 +361,7 @@ CREATE TABLE `uni1_alliance_bank_log` (
   `alliance_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL DEFAULT 0,
   `accion` enum('deposit','withdraw','upgrade','bonus_set','bonus_change','tesorero_change','dissolve','admin') NOT NULL,
-  `recurso` enum('metal','crystal','deuterium','darkmatter','ntx20','none') NOT NULL DEFAULT 'none',
+  `recurso` enum('metal','crystal','deuterium','darkmatter','ntx20','untx20','norium','germanium','none') NOT NULL DEFAULT 'none',
   `cantidad` bigint(20) NOT NULL DEFAULT 0,
   `balance_after` bigint(20) NOT NULL DEFAULT 0,
   `motivo` varchar(255) NOT NULL DEFAULT '',
@@ -1192,6 +1195,20 @@ CREATE TABLE `uni1_factions` (
   `bonus_expeditions` decimal(6,2) NOT NULL DEFAULT 0.00,
   `bonus_exp_resources` decimal(6,2) NOT NULL DEFAULT 0.00
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Estructura de tabla para la tabla `uni1_user_race_talents`
+-- (AstroIO v2.6 — Talentos de Raza, estilo WoW)
+--
+
+CREATE TABLE `uni1_user_race_talents` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `race_id` int(11) NOT NULL DEFAULT 0,
+  `talent_key` varchar(40) NOT NULL,
+  `points` tinyint(3) NOT NULL DEFAULT 0,
+  `updated_at` int(11) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Volcado de datos para la tabla `uni1_factions`
@@ -6021,6 +6038,16 @@ ALTER TABLE `uni1_events_rotation`
 --
 ALTER TABLE `uni1_factions`
   ADD PRIMARY KEY (`faction_id`);
+
+--
+-- Indices de la tabla `uni1_user_race_talents`
+--
+ALTER TABLE `uni1_user_race_talents`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_user_talent` (`user_id`,`talent_key`),
+  ADD KEY `idx_user` (`user_id`),
+  ADD KEY `idx_race` (`race_id`),
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Indices de la tabla `uni1_fleets`

@@ -337,6 +337,15 @@
 </style>
 
 <div class="astroft_wrap">
+<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-exchange-alt"></i></div>
+        <div class="aui_hero_title">
+            <h2>Comerciante de Flotas</h2>
+            <div class="sub">Vende tus naves al comerciante por recursos al instante</div>
+        </div>
+    </div>
+</div>
 
 	<form action="game.php?page=fleetDealer" method="post">
 		<input type="hidden" name="mode" value="send">

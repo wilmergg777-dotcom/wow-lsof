@@ -325,7 +325,15 @@
 <div class="astroalh_wrap">
 <div class="astroalh_panel">
 
-    <div class="astroalh_title">{$LNG.al_your_ally}</div>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-flag"></i></div>
+        <div class="aui_hero_title">
+            <h2>{$LNG.al_your_ally}</h2>
+            <div class="sub">Tu alianza: miembros, rango, banco y talentos</div>
+        </div>
+    </div>
+</div>
 
     <table class="astroalh_table">
         {if $ally_image}

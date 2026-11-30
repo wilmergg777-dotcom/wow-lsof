@@ -1,0 +1,472 @@
+/* ═════════════════════════════════════════════════════════════════════
+   ASTROIO v2.4.3 — astroio-ui.css
+   Sistema de diseño UNIFICADO (estilo Banco de Alianza v2.5)
+   ─────────────────────────────────────────────────────────────────────
+   Se carga en main.header.tpl DESPUÉS de ingame.css y DESPUÉS de Font
+   Awesome. Contiene:
+     A. Tokens del design system (paleta del Banco)
+     B. Componentes genéricos .aui_* (hero, nav, tabs, msg, box, table,
+        form, botones, chips, barras) — el lenguaje visual del Banco
+     C. Skin base #content para las páginas que no traen el bloque
+        v3.0 inline (scopéado por body#pagina — no afecta a otros mods)
+   Las plantillas insertan su cabecera con .aui_hero (mismo formato que
+   el Banco) y el resto de materiales se unifican aquí.
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════ A. TOKENS (paleta Banco v2.5) ═══════════════ */
+:root {
+  --aui-cyan:        #00e0ff;
+  --aui-cyan-deep:   #00ccff;
+  --aui-cyan-dim:    rgba(0,224,255,.22);
+  --aui-cyan-bd:     rgba(0,224,255,.3);
+  --aui-cyan-soft:   rgba(0,224,255,.07);
+  --aui-gold:        #ffcc44;
+  --aui-green:       #66ff99;
+  --aui-green-deep:  #33dd77;
+  --aui-red:         #ff6666;
+  --aui-red-deep:    #dc3545;
+  --aui-purple:      #cc99ff;
+  --aui-blue:        #66ccff;
+  --aui-orange:      #ff9966;
+  --aui-txt:         #cbd5e1;
+  --aui-txt-dim:     #8aa5bd;
+  --aui-txt-mute:    #64748b;
+  --aui-sub:         #7fb6d9;
+  --aui-bd:          rgba(30,41,59,.9);
+  --aui-bg-hero:     linear-gradient(135deg, rgba(6,20,38,.92) 0%, rgba(9,32,63,.88) 45%, rgba(4,14,28,.95) 100%);
+  --aui-bg-box:      linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88));
+  --aui-bg-card:     linear-gradient(160deg, rgba(15,23,42,.75), rgba(9,14,26,.85));
+  --aui-bg-black:    rgba(0,0,0,.4);
+  --aui-bg-table:    rgba(15,23,42,.5);
+  --aui-th:          linear-gradient(135deg, rgba(0,68,136,.85), rgba(0,119,204,.8));
+  --aui-btn:         linear-gradient(135deg, rgba(0,90,160,.95), rgba(0,140,220,.9));
+  --aui-btn-ok:      linear-gradient(135deg, rgba(17,136,51,.95), rgba(34,204,102,.9));
+  --aui-btn-danger:  linear-gradient(135deg, rgba(153,34,51,.95), rgba(220,53,69,.9));
+  --aui-shadow:      0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  --aui-shadow-box:  0 6px 20px rgba(0,0,0,.35);
+  --aui-glow:        0 0 14px rgba(0,224,255,.3);
+}
+
+/* ═══════════════ B. COMPONENTES .aui_* (lenguaje del Banco) ═══════════════ */
+
+/* --- Envoltorio de página --- */
+.aui_wrap { max-width: 1180px; margin: 0 auto; padding: 4px 6px 24px; }
+
+/* --- HERO (cabecera tipo Banco) --- */
+.aui_hero {
+  position: relative; overflow: hidden;
+  background: var(--aui-bg-hero);
+  border: 1px solid var(--aui-cyan-dim);
+  border-radius: 16px; padding: 20px 22px;
+  box-shadow: var(--aui-shadow);
+  margin-bottom: 16px;
+}
+.aui_hero::before {
+  content: ""; position: absolute; right: -60px; top: -70px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,224,255,.16) 0%, transparent 65%); pointer-events: none;
+}
+.aui_hero_row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: relative; }
+.aui_hero_icon {
+  width: 52px; height: 52px; flex: 0 0 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--aui-cyan);
+  background: linear-gradient(145deg, rgba(0,224,255,.16), rgba(0,224,255,.05));
+  border: 1px solid rgba(0,224,255,.35); box-shadow: 0 0 18px rgba(0,224,255,.25);
+}
+.aui_hero_title { flex: 1; min-width: 220px; }
+.aui_hero_title h2 { margin: 0 0 4px; font-size: 18px; color: #fff; letter-spacing: .5px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.aui_hero_title .sub { font-size: 11px; color: var(--aui-sub); }
+.aui_hero_title .sub b { color: var(--aui-cyan); }
+.aui_hero_title .sub b.gold { color: var(--aui-gold); }
+.aui_hero_title .sub b.green { color: var(--aui-green); }
+.aui_lvl {
+  text-align: center; padding: 8px 14px; border-radius: 12px;
+  background: var(--aui-bg-black); border: 1px solid rgba(0,224,255,.3);
+}
+.aui_lvl .n { font-size: 20px; font-weight: 800; color: #fff; line-height: 1; }
+.aui_lvl .t { font-size: 9px; color: var(--aui-sub); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+/* --- Barra de progreso --- */
+.aui_lvlbar { margin-top: 14px; }
+.aui_lvlbar .lbl { display: flex; justify-content: space-between; font-size: 10px; color: var(--aui-sub); margin-bottom: 5px; }
+.aui_lvlbar .lbl b { color: var(--aui-gold); }
+.aui_lvltrack { height: 9px; border-radius: 6px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.08); overflow: hidden; }
+.aui_lvlfill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #0088cc, #00e0ff); box-shadow: 0 0 10px rgba(0,224,255,.55); transition: width .4s ease; }
+
+/* --- Chips --- */
+.aui_chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.aui_chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+  background: var(--aui-bg-black); border: 1px solid rgba(0,224,255,.25); border-radius: 999px;
+  font-size: 11px; color: var(--aui-txt);
+}
+.aui_chip i { color: var(--aui-cyan); font-size: 12px; }
+.aui_chip b { color: #fff; }
+.aui_chip.gold { border-color: rgba(255,204,68,.4); }
+.aui_chip.gold i, .aui_chip.gold b { color: var(--aui-gold); }
+.aui_chip.green { border-color: rgba(102,255,153,.4); }
+.aui_chip.green i, .aui_chip.green b { color: var(--aui-green); }
+.aui_chip.red { border-color: rgba(255,102,102,.4); }
+.aui_chip.red i, .aui_chip.red b { color: var(--aui-red); }
+.aui_chip.purple { border-color: rgba(204,153,255,.4); }
+.aui_chip.purple i, .aui_chip.purple b { color: var(--aui-purple); }
+
+/* --- Caja genérica --- */
+.aui_box {
+  background: var(--aui-bg-box);
+  border: 1px solid var(--aui-bd); border-radius: 14px; padding: 16px 18px;
+  box-shadow: var(--aui-shadow-box);
+}
+.aui_title {
+  font-size: 13px; font-weight: 800; color: #fff; letter-spacing: .5px; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+.aui_title i { color: var(--aui-cyan); }
+.aui_subtitle { font-size: 10.5px; color: #7d95ab; line-height: 1.5; }
+
+/* --- Tabs --- */
+.aui_tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 12px; }
+.aui_tab {
+  padding: 9px 16px; border-radius: 999px; cursor: pointer; user-select: none;
+  font-size: 11.5px; font-weight: 700; color: var(--aui-txt-dim); letter-spacing: .3px;
+  background: rgba(15,23,42,.6); border: 1px solid var(--aui-bd); transition: all .2s ease;
+  display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+}
+.aui_tab i { font-size: 12px; }
+.aui_tab:hover { color: #fff; border-color: rgba(0,224,255,.45); }
+.aui_tab.active {
+  color: #fff; background: linear-gradient(135deg, rgba(0,90,160,.9), rgba(0,140,220,.85));
+  border-color: rgba(0,224,255,.6); box-shadow: 0 4px 14px rgba(0,140,220,.35);
+}
+
+/* --- Secciones ocultables --- */
+.aui_section { display: none; }
+.aui_section.active { display: block; }
+.aui_section > .aui_box { margin-bottom: 12px; }
+
+/* --- Formularios --- */
+.aui_form { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+.aui_select, .aui_input {
+  background: rgba(0,0,0,.5); color: #fff; border: 1px solid rgba(0,204,255,.35);
+  border-radius: 10px; padding: 10px 12px; font-size: 12px; font-family: inherit;
+  box-sizing: border-box; max-width: 100%; transition: .2s ease; outline: none;
+}
+.aui_select { min-width: 180px; }
+.aui_input { min-width: 110px; }
+.aui_select:focus, .aui_input:focus { border-color: var(--aui-cyan); box-shadow: 0 0 12px rgba(0,224,255,.45); background: rgba(0,0,0,.65); }
+.aui_select option { background: #0b1424; color: #fff; }
+
+/* --- Botones --- */
+.aui_btn {
+  padding: 10px 18px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .6px; color: #fff; text-transform: uppercase;
+  background: var(--aui-btn); border: 1px solid rgba(0,224,255,.45); transition: all .2s ease;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.aui_btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,140,220,.4); color: #fff; }
+.aui_btn:disabled { opacity: .4; cursor: not-allowed; }
+.aui_btn_ok { background: var(--aui-btn-ok); border-color: rgba(102,255,153,.5); }
+.aui_btn_danger { background: var(--aui-btn-danger); border-color: rgba(255,102,102,.5); }
+.aui_btn_ghost { background: rgba(15,23,42,.7); border-color: rgba(0,224,255,.3); color: var(--aui-cyan); }
+.aui_btn_ghost:hover { background: rgba(0,224,255,.12); color: #fff; }
+.aui_btn_max {
+  padding: 10px 12px; border-radius: 10px; cursor: pointer; font-family: inherit;
+  font-size: 10px; font-weight: 800; color: var(--aui-gold); text-transform: uppercase; letter-spacing: .5px;
+  background: rgba(255,204,68,.08); border: 1px dashed rgba(255,204,68,.45); transition: .2s ease;
+}
+.aui_btn_max:hover { background: rgba(255,204,68,.18); }
+
+/* --- Tabla --- */
+.aui_table {
+  width: 100%; border-collapse: collapse; margin-top: 10px;
+  background: var(--aui-bg-table); border: 1px solid #1e293b; border-radius: 10px; overflow: hidden;
+}
+.aui_table th {
+  background: var(--aui-th); border-bottom: 1px solid rgba(0,224,255,.5); color: #fff;
+  padding: 8px 10px; text-align: left; text-transform: uppercase; font-size: 9.5px; letter-spacing: .8px;
+}
+.aui_table td { padding: 7px 10px; border-bottom: 1px solid rgba(30,41,59,.7); color: var(--aui-txt); font-size: 11px; }
+.aui_table tr:hover td { background: rgba(0,224,255,.045); }
+.aui_table .tag { padding: 2px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; display: inline-block; }
+.aui_table .tag.ok, .aui_table .tag.green, .aui_table .tag.deposit { background: rgba(17,68,34,.8); color: var(--aui-green); }
+.aui_table .tag.warn, .aui_table .tag.orange, .aui_table .tag.withdraw { background: rgba(85,34,17,.8); color: var(--aui-orange); }
+.aui_table .tag.info, .aui_table .tag.blue, .aui_table .tag.upgrade { background: rgba(0,51,85,.8); color: var(--aui-blue); }
+.aui_table .tag.purple, .aui_table .tag.admin { background: rgba(51,51,68,.8); color: var(--aui-purple); }
+.aui_table .tag.gold { background: rgba(68,51,17,.8); color: var(--aui-gold); }
+.aui_table .tag.err, .aui_table .tag.red, .aui_table .tag.danger { background: rgba(85,17,17,.8); color: var(--aui-red); }
+
+/* --- Mensajes --- */
+.aui_msg {
+  padding: 11px 15px; border-radius: 11px; font-size: 11.5px; font-weight: 700;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 9px;
+}
+.aui_msg_ok { background: rgba(17,136,51,.16); border: 1px solid rgba(102,255,153,.45); color: #8affb4; }
+.aui_msg_err { background: rgba(153,34,51,.16); border: 1px solid rgba(255,102,102,.45); color: #ffb4b4; }
+.aui_msg_info { background: rgba(0,68,136,.16); border: 1px solid rgba(0,224,255,.4); color: #a8e6ff; }
+.aui_msg_warn { background: rgba(153,102,17,.16); border: 1px solid rgba(255,204,68,.45); color: #ffe2a8; }
+
+/* --- Navegación (pills) --- */
+.aui_nav { display: flex; gap: 9px; margin-bottom: 14px; flex-wrap: wrap; }
+.aui_nav a {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 10px;
+  font-size: 11px; font-weight: 700; color: var(--aui-cyan); text-decoration: none;
+  background: var(--aui-cyan-soft); border: 1px solid var(--aui-cyan-bd); transition: .2s ease;
+}
+.aui_nav a:hover { background: rgba(0,224,255,.15); color: #fff; box-shadow: var(--aui-glow); }
+.aui_nav a.war, .aui_nav a.green { color: var(--aui-green-deep); background: rgba(34,204,102,.08); border-color: rgba(34,204,102,.35); }
+.aui_nav a.war:hover, .aui_nav a.green:hover { background: rgba(34,204,102,.16); color: #fff; }
+
+/* --- Grid de tarjetas de datos (como tarjetas de recursos del Banco) --- */
+.aui_resgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.aui_res {
+  position: relative; background: var(--aui-bg-card);
+  border: 1px solid var(--aui-bd); border-radius: 13px; padding: 12px 13px 11px;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.aui_res:hover { transform: translateY(-3px); border-color: rgba(0,224,255,.4); box-shadow: 0 8px 22px rgba(0,0,0,.4); }
+.aui_res .hd { display: flex; align-items: center; gap: 7px; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--aui-txt-dim); }
+.aui_res .hd i { font-size: 13px; color: var(--aui-cyan); }
+.aui_res .val { font-size: 15px; font-weight: 800; color: #fff; margin: 6px 0 2px; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.aui_res .cap { font-size: 9px; color: var(--aui-txt-mute); margin-bottom: 7px; }
+
+/* --- Barra pequeña (tarjetas) --- */
+.aui_bar { height: 7px; border-radius: 5px; background: rgba(0,0,0,.55); overflow: hidden; border: 1px solid rgba(255,255,255,.06); }
+.aui_bar .fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #0aa, #00e0ff); transition: width .4s ease; }
+.aui_bar .fill.warn { background: linear-gradient(90deg, #cc7700, #ffcc44); }
+.aui_bar .fill.full { background: linear-gradient(90deg, #cc3344, #ff6666); }
+
+/* --- Responsive de componentes --- */
+@media (max-width: 760px) {
+  .aui_hero { padding: 15px 14px; }
+  .aui_hero_title h2 { font-size: 15px; }
+  .aui_form .aui_select, .aui_form .aui_input { min-width: 100%; }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   C. SKIN BASE #content para las páginas de la lista v2.4.3 que NO
+   traen el bloque v3.0 inline (scopéado por body#pagina: no afecta a
+   los mods que NO están en la lista del usuario)
+   ═════════════════════════════════════════════════════════════════════ */
+body#shop #content, body#market #content, body#vip #content, body#ticket #content,
+body#galaxy #content, body#resources #content, body#fleetTable #content,
+body#fleetDealer #content { color:#cbd5e1; }
+body#shop #content h1, body#market #content h1, body#vip #content h1,
+body#ticket #content h1, body#galaxy #content h1, body#resources #content h1,
+body#fleetTable #content h1, body#fleetDealer #content h1,
+body#shop #content h2, body#market #content h2, body#vip #content h2,
+body#ticket #content h2, body#galaxy #content h2, body#resources #content h2,
+body#fleetTable #content h2, body#fleetDealer #content h2,
+body#shop #content h3, body#market #content h3, body#vip #content h3,
+body#ticket #content h3, body#galaxy #content h3, body#resources #content h3,
+body#fleetTable #content h3, body#fleetDealer #content h3,
+body#shop #content h4, body#market #content h4, body#vip #content h4,
+body#ticket #content h4, body#galaxy #content h4, body#resources #content h4,
+body#fleetTable #content h4, body#fleetDealer #content h4 { color:#fff; letter-spacing:.5px; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+body#shop #content a, body#market #content a, body#vip #content a,
+body#ticket #content a, body#galaxy #content a, body#resources #content a,
+body#fleetTable #content a, body#fleetDealer #content a { color:#00e0ff; text-decoration:none; transition:.2s ease; }
+body#shop #content a:hover, body#market #content a:hover, body#vip #content a:hover,
+body#ticket #content a:hover, body#galaxy #content a:hover, body#resources #content a:hover,
+body#fleetTable #content a:hover, body#fleetDealer #content a:hover { color:#fff; text-shadow:0 0 10px rgba(0,224,255,.7); }
+body#shop #content table, body#market #content table, body#vip #content table,
+body#ticket #content table, body#galaxy #content table, body#resources #content table,
+body#fleetTable #content table, body#fleetDealer #content table { background:rgba(15,23,42,.55); border:1px solid #1e293b; border-radius:10px; border-collapse:collapse; overflow:hidden; }
+body#shop #content table th, body#market #content table th, body#vip #content table th,
+body#ticket #content table th, body#galaxy #content table th, body#resources #content table th,
+body#fleetTable #content table th, body#fleetDealer #content table th { background:linear-gradient(135deg,rgba(0,68,136,.85),rgba(0,119,204,.85)); border-bottom:1px solid rgba(0,224,255,.5); color:#fff; padding:6px 9px; text-align:left; text-transform:uppercase; font-size:10px; letter-spacing:.5px; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+body#shop #content table td, body#market #content table td, body#vip #content table td,
+body#ticket #content table td, body#galaxy #content table td, body#resources #content table td,
+body#fleetTable #content table td, body#fleetDealer #content table td { padding:6px 9px; border-bottom:1px solid rgba(30,41,59,.7); color:#cbd5e1; }
+body#shop #content table tr:hover td, body#market #content table tr:hover td, body#vip #content table tr:hover td,
+body#ticket #content table tr:hover td, body#galaxy #content table tr:hover td, body#resources #content table tr:hover td,
+body#fleetTable #content table tr:hover td, body#fleetDealer #content table tr:hover td { background:rgba(0,224,255,.04); }
+body#shop #content input[type=text], body#shop #content input[type=password], body#shop #content input[type=email], body#shop #content input[type=number], body#shop #content input[type=date], body#shop #content select, body#shop #content textarea,
+body#market #content input[type=text], body#market #content input[type=password], body#market #content input[type=email], body#market #content input[type=number], body#market #content input[type=date], body#market #content select, body#market #content textarea,
+body#vip #content input[type=text], body#vip #content input[type=password], body#vip #content input[type=email], body#vip #content input[type=number], body#vip #content input[type=date], body#vip #content select, body#vip #content textarea,
+body#ticket #content input[type=text], body#ticket #content input[type=password], body#ticket #content input[type=email], body#ticket #content input[type=number], body#ticket #content input[type=date], body#ticket #content select, body#ticket #content textarea,
+body#galaxy #content input[type=text], body#galaxy #content input[type=password], body#galaxy #content input[type=email], body#galaxy #content input[type=number], body#galaxy #content input[type=date], body#galaxy #content select, body#galaxy #content textarea,
+body#resources #content input[type=text], body#resources #content input[type=password], body#resources #content input[type=email], body#resources #content input[type=number], body#resources #content input[type=date], body#resources #content select, body#resources #content textarea,
+body#fleetTable #content input[type=text], body#fleetTable #content input[type=password], body#fleetTable #content input[type=email], body#fleetTable #content input[type=number], body#fleetTable #content input[type=date], body#fleetTable #content select, body#fleetTable #content textarea,
+body#fleetDealer #content input[type=text], body#fleetDealer #content input[type=password], body#fleetDealer #content input[type=email], body#fleetDealer #content input[type=number], body#fleetDealer #content input[type=date], body#fleetDealer #content select, body#fleetDealer #content textarea { background:rgba(0,0,0,.5); color:#fff; border:1px solid rgba(0,204,255,.35); border-radius:8px; padding:5px 9px; font-size:12px; font-family:inherit; box-sizing:border-box; max-width:100%; transition:.25s ease; }
+body#shop #content input[type=text]:focus, body#shop #content select:focus, body#shop #content textarea:focus,
+body#market #content input[type=text]:focus, body#market #content select:focus, body#market #content textarea:focus,
+body#vip #content input[type=text]:focus, body#vip #content select:focus, body#vip #content textarea:focus,
+body#ticket #content input[type=text]:focus, body#ticket #content select:focus, body#ticket #content textarea:focus,
+body#galaxy #content input[type=text]:focus, body#galaxy #content select:focus, body#galaxy #content textarea:focus,
+body#resources #content input[type=text]:focus, body#resources #content select:focus, body#resources #content textarea:focus,
+body#fleetTable #content input[type=text]:focus, body#fleetTable #content select:focus, body#fleetTable #content textarea:focus,
+body#fleetDealer #content input[type=text]:focus, body#fleetDealer #content select:focus, body#fleetDealer #content textarea:focus { outline:none; border-color:#00e0ff; box-shadow:0 0 12px rgba(0,224,255,.5); background:rgba(0,0,0,.65); }
+body#shop #content textarea, body#market #content textarea, body#vip #content textarea,
+body#ticket #content textarea, body#galaxy #content textarea, body#resources #content textarea,
+body#fleetTable #content textarea, body#fleetDealer #content textarea { width:100%; resize:vertical; font-family:inherit; }
+body#shop #content button, body#shop #content input[type=submit], body#shop #content input[type=button],
+body#market #content button, body#market #content input[type=submit], body#market #content input[type=button],
+body#vip #content button, body#vip #content input[type=submit], body#vip #content input[type=button],
+body#ticket #content button, body#ticket #content input[type=submit], body#ticket #content input[type=button],
+body#galaxy #content button, body#galaxy #content input[type=submit], body#galaxy #content input[type=button],
+body#resources #content button, body#resources #content input[type=submit], body#resources #content input[type=button],
+body#fleetTable #content button, body#fleetTable #content input[type=submit], body#fleetTable #content input[type=button],
+body#fleetDealer #content button, body#fleetDealer #content input[type=submit], body#fleetDealer #content input[type=button] { background:linear-gradient(180deg,#0066cc,#0099ff); color:#fff; border:1px solid #00e0ff; border-radius:8px; padding:5px 16px; font-size:11.5px; font-weight:600; font-family:inherit; cursor:pointer; transition:.25s ease; text-transform:uppercase; letter-spacing:.5px; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+body#shop #content button:hover, body#shop #content input[type=submit]:hover,
+body#market #content button:hover, body#market #content input[type=submit]:hover,
+body#vip #content button:hover, body#vip #content input[type=submit]:hover,
+body#ticket #content button:hover, body#ticket #content input[type=submit]:hover,
+body#galaxy #content button:hover, body#galaxy #content input[type=submit]:hover,
+body#resources #content button:hover, body#resources #content input[type=submit]:hover,
+body#fleetTable #content button:hover, body#fleetTable #content input[type=submit]:hover,
+body#fleetDealer #content button:hover, body#fleetDealer #content input[type=submit]:hover { box-shadow:0 0 18px rgba(0,224,255,.5); transform:translateY(-2px); }
+body#shop #content select option, body#market #content select option, body#vip #content select option,
+body#ticket #content select option, body#galaxy #content select option, body#resources #content select option,
+body#fleetTable #content select option, body#fleetDealer #content select option { background:#0f172a; color:#cbd5e1; }
+
+/* ═════════════════════════════════════════════════════════════════════
+   D. ARMONIZACIÓN POR MOD (look Banco: cian + glass)
+   Cada bloque scopéado con body#pagina para no tocar otros mods.
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ── D1. REFERIDOS (rf-) — dorado → cian ── */
+body#referral .rf-title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#referral .rf-title i { color:#00e0ff !important; }
+body#referral .rf-card { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#referral .rf-card-title { color:#00e0ff !important; text-shadow:none !important; border-bottom:1px solid rgba(0,224,255,.18); padding-bottom:8px; }
+
+/* ── D2. ADMIN WALLET (wallet-*) — materiales Banco ── */
+body#walletadmin .wallet-admin-wrapper { background:transparent !important; }
+body#walletadmin .wallet-admin-title { color:#fff !important; border-bottom:1px solid rgba(0,224,255,.22) !important; }
+body#walletadmin .wallet-tabs { gap:8px !important; }
+body#walletadmin .wallet-tab { border:1px solid rgba(30,41,59,.9) !important; background:rgba(15,23,42,.6) !important; border-radius:999px !important; }
+body#walletadmin .wallet-tab:hover { color:#fff !important; border-color:rgba(0,224,255,.45) !important; }
+body#walletadmin .wallet-tab.active { background:linear-gradient(135deg, rgba(0,90,160,.9), rgba(0,140,220,.85)) !important; border-color:rgba(0,224,255,.6) !important; box-shadow:0 4px 14px rgba(0,140,220,.35) !important; color:#fff !important; }
+body#walletadmin .wallet-section { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#walletadmin .wallet-section-title { border-bottom:1px solid rgba(0,224,255,.22) !important; }
+body#walletadmin .wallet-stat-card { background:linear-gradient(160deg, rgba(15,23,42,.75), rgba(9,14,26,.85)) !important; border:1px solid rgba(30,41,59,.9) !important; border-radius:13px !important; }
+body#walletadmin .wallet-stat-title { color:#8aa5bd !important; }
+body#walletadmin .wallet-btn { border-radius:10px !important; font-weight:800 !important; letter-spacing:.5px; }
+body#walletadmin .wallet-msg-ok { border-radius:11px !important; }
+body#walletadmin .wallet-msg-error { border-radius:11px !important; }
+body#walletadmin .wallet-bank-alert { border-radius:11px !important; }
+
+/* ── D4. TIENDA NTX (astroshop_) — dorado → cian (oro solo en precios) ── */
+body#shop .astroshop_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; letter-spacing:1px !important; }
+body#shop .astroshop_section_title { color:#00e0ff !important; text-shadow:0 0 8px rgba(0,224,255,.35) !important; }
+body#shop .astroshop_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#shop .astroshop_card { background:linear-gradient(160deg, rgba(15,23,42,.75), rgba(9,14,26,.85)) !important; border:1px solid rgba(30,41,59,.9) !important; border-radius:13px !important; }
+body#shop .astroshop_card.popular { border-color:rgba(251,191,36,.7) !important; }
+
+/* ── D5. MERCADO (astromkt_) — alinear tabs al Banco ── */
+body#market .astromkt_tab { border-radius:999px !important; }
+body#market .astromkt_tab.active { background:linear-gradient(135deg, rgba(0,90,160,.9), rgba(0,140,220,.85)) !important; border-color:rgba(0,224,255,.6) !important; box-shadow:0 4px 14px rgba(0,140,220,.35) !important; }
+body#market .astromkt_panel { width:100% !important; }
+body#market .astromkt_header { background:var(--aui-bg-hero) !important; border:1px solid var(--aui-cyan-dim) !important; border-radius:16px !important; box-shadow:var(--aui-shadow) !important; padding:20px 22px !important; }
+
+/* ── D6. VIP PRIME (astrovip_) — dorado → cian (oro solo en precios) ── */
+body#vip .astrovip_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#vip .astrovip_subtitle { color:#7fb6d9 !important; }
+body#vip .astrovip_section_title { color:#00e0ff !important; text-shadow:0 0 8px rgba(0,224,255,.35) !important; }
+body#vip .astrovip_plan_name { color:#fff !important; }
+body#vip .astrovip_plan_price_main { color:#ffcc44 !important; }
+body#vip .astrovip_wrap { max-width:1180px !important; }
+
+/* ── D7. SOPORTE (astrotk_) — ya cian; alinear materiales ── */
+body#ticket .astrotk_panel, body#ticket .astrotkc_panel, body#ticket .astrotkv_panel {
+  background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important;
+  border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important;
+  box-shadow:0 6px 20px rgba(0,0,0,.35) !important;
+}
+
+/* ── D8. ALIANZA (astroalh_) — púrpura → cian Banco ── */
+body#alliance .astroalh_title { color:#00e0ff !important; border-bottom:1px solid rgba(0,224,255,.25) !important; text-shadow:0 0 8px rgba(0,224,255,.3) !important; }
+body#alliance .astroalh_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#alliance .astroalh_bank_btn { background:linear-gradient(135deg, rgba(0,90,160,.95), rgba(0,140,220,.9)) !important; border-color:rgba(0,224,255,.45) !important; box-shadow:0 4px 14px rgba(0,140,220,.35) !important; color:#fff !important; }
+body#alliance .astroalh_bank_btn:hover { background:linear-gradient(135deg, rgba(0,140,220,.95), rgba(0,224,255,.9)) !important; box-shadow:0 0 18px rgba(0,224,255,.5) !important; }
+
+/* ── D12. COMERCIANTE DE FLOTAS (astroft_) — naranja → cian ── */
+body#fleetDealer .astroft_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#fleetDealer .astroft_title i, body#fleetDealer .astroft_title span.icono { color:#00e0ff !important; }
+body#fleetDealer .astroft_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D13. COMERCIANTE (rt_) — naranja → cian ── */
+body#resourceTrader .rt_header_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#resourceTrader .rt_header_title i { color:#00e0ff !important; }
+body#resourceTrader .rt_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#resourceTrader .rt_msg.success { border-radius:11px !important; }
+body#resourceTrader .rt_msg.error { border-radius:11px !important; }
+
+/* ── D16. CONTENEDORES (cn_) — dorado → cian ── */
+body#containers .cn_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#containers .cn_title i { color:#00e0ff !important; }
+
+/* ── D9. GALAXIA (astrogx_) — ya cian; material del panel ── */
+body#galaxy .astrogx_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D10. RECURSOS (astrores_) — ya cian; material del panel ── */
+body#resources .astrores_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D11. BASE DE LA FLOTA (astroftbl_) — ya cian; material del panel ── */
+body#fleetTable .astroftbl_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D14. RAZA (rp_) — ya cian; material del panel ── */
+body#race .rp_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D15. FACCION (fp_ + ev_) — púrpura → cian ── */
+body#faction .ev_title, body#faction .fp_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#faction .ev_tab_btn { border-radius:999px !important; }
+body#faction .ev_tab_btn:hover { background:rgba(0,224,255,.12) !important; border-color:rgba(0,224,255,.5) !important; }
+body#faction .fp_panel, body#faction .ev_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D17. EVENTOS (ev_) — púrpura → cian ── */
+body#events .ev_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#events .ev_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#events .ev_tab_btn { border-radius:999px !important; }
+body#events .ev_tab_btn:hover { background:rgba(0,224,255,.12) !important; border-color:rgba(0,224,255,.5) !important; }
+
+/* ── D18. TAREAS (astrotask_/astroach_) — ya cian; materiales ── */
+body#tasks .astrotask_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+body#tasks .astroach_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D19. RIFAS (astroraffle_) — ya cian; materiales ── */
+body#raffles .astroraffle_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D20. LOTERIA (astrolot_) — cabecera púrpura → hero Banco ── */
+body#lottery .astrolot_header { background:var(--aui-bg-hero) !important; border:1px solid var(--aui-cyan-dim) !important; border-radius:16px !important; box-shadow:var(--aui-shadow) !important; }
+body#lottery .astrolot_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D21. PVP (astropvp_) — título rojo → blanco (rojo solo semántico) ── */
+body#pvp .astropvp_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#pvp .astropvp_title i { color:#ff6666 !important; }
+body#pvp .astropvp_card { background:linear-gradient(160deg, rgba(15,23,42,.75), rgba(9,14,26,.85)) !important; border:1px solid rgba(30,41,59,.9) !important; border-radius:13px !important; }
+
+/* ── D22. PVE (astropve_) — título púrpura → blanco ── */
+body#pve .astropve_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#pve .astropve_title i { color:#cc99ff !important; }
+
+/* ── D23. REPORTE DE BUG (astrobug_) — naranja → cian ── */
+body#bugreport .astrobug_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#bugreport .astrobug_title i { color:#00e0ff !important; }
+body#bugreport .astrobug_header { background:var(--aui-bg-hero) !important; border:1px solid var(--aui-cyan-dim) !important; border-radius:16px !important; box-shadow:var(--aui-shadow) !important; padding:20px 22px !important; }
+body#bugreport .astrobug_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D3. PASE DE BATALLA (astrobp_) — cabecera a material hero ── */
+body#battlepass .astrobp_header { background:var(--aui-bg-hero) !important; border:1px solid var(--aui-cyan-dim) !important; border-radius:16px !important; box-shadow:var(--aui-shadow) !important; }
+body#battlepass .astrobp_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#battlepass .astrobp_title i { color:#00e0ff !important; }
+body#battlepass .astrobp_panel { background:linear-gradient(170deg, rgba(11,20,36,.8), rgba(7,13,25,.88)) !important; border:1px solid rgba(30,41,59,.95) !important; border-radius:14px !important; box-shadow:0 6px 20px rgba(0,0,0,.35) !important; }
+
+/* ── D-extra: TALENTOS/RAZA ya tienen estilo WoW propio (no se tocan) ── */
+
+/* ── D20b. LOTERIA — título blanco + saldo como chip ── */
+body#lottery .astrolot_title { color:#fff !important; text-shadow:0 1px 3px rgba(0,0,0,.6) !important; }
+body#lottery .astrolot_balance_badge { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; background:rgba(0,0,0,.4); border:1px solid rgba(0,224,255,.25); border-radius:999px; font-size:11px; color:#cbd5e1; }
+body#lottery .astrolot_balance_badge strong { color:#fff; }
+body#lottery .astrolot_balance_box { margin-bottom:12px; }
+
+/* ── D-extra: PVP/PVE — saldo como chip Banco ── */
+body#pvp .astropvp_balance_badge { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; background:rgba(0,0,0,.4); border:1px solid rgba(0,224,255,.25); border-radius:999px; font-size:11px; color:#cbd5e1; }
+body#pvp .astropvp_balance_badge b { color:#fff; }
+body#pve .astropve_balance_badge { display:inline-flex; align-items:center; gap:8px; padding:7px 13px; background:rgba(0,0,0,.4); border:1px solid rgba(0,224,255,.25); border-radius:999px; font-size:11px; color:#cbd5e1; }
+body#pve .astropve_balance_badge .astropve_balance_value { color:#fff; font-weight:800; }
+
+/* ── D-extra: BUG REPORT — botón nuevo (antes naranja) ya es aui_nav ── */
+body#bugreport .astrobug_btn_new { display:none !important; }
+
+/* ── D-extra: HERO dentro de paneles (soporte/galaxia/recursos/flota/alianza) ── */
+#content .aui_hero { margin-bottom:14px; }

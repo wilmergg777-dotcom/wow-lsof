@@ -52,7 +52,7 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
 
 .astro-dl-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     margin-bottom: 40px;
 }
@@ -119,6 +119,17 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
     box-shadow: 0 0 15px rgba(255, 94, 0, 0.4);
 }
 
+/* ASTROIO v2.4.18 — estado NO disponible */
+.astro-dl-btn.nodisp,
+.astro-dl-btn.nodisp:hover {
+    background: rgba(100, 116, 139, 0.15);
+    border: 1px dashed #64748b;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    font-weight: normal;
+}
+
 .astro-dl-qvapay {
     background: rgba(0, 224, 255, 0.05);
     border: 1px solid #00e0ff;
@@ -161,7 +172,7 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
 
 .astro-dl-req-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 40px;
     font-size: 0.9rem;
     color: #94a3b8;
@@ -181,7 +192,7 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
     line-height: 1.6;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .astro-dl-grid, .astro-dl-req-grid {
         grid-template-columns: 1fr;
     }
@@ -199,13 +210,14 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
     </div>
 
     <div class="astro-dl-grid">
-        <!-- Opción PC -->
+        <!-- Opción Windows — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija en /launcher) -->
         <div class="astro-dl-card">
-            <h3>💻 Launcher (PC)</h3>
-            
+            <h3>💻 Launcher Windows (PC)</h3>
+
             <div class="astro-dl-changelog">
-                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v3.14</strong></p>
-                <p>⚙️ Versión: v3.14</p>
+                {* ASTROIO v2.4.19 — versión real leída de apk/version.json (asignada en ShowDownloadsPage) *}
+                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v{$dl_version_launcher}</strong></p>
+                <p>⚙️ Versión: v{$dl_version_launcher}</p>
                 <p>🤖 Sistema: Windows</p>
                 <p>📱 Compatible: W7, W8, W8.1, W10 y W11</p>
                 <p>🛂 Desarrollo: @Holows</p>
@@ -218,16 +230,48 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
                 <p class="astro-dl-warning">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
             </div>
 
-            <a href="styles/theme/gow/descarga/LauncherAstroIO.exe" class="astro-dl-btn" download>Descargar para Windows</a>
+            {* ASTROIO v2.4.20 — ruta fija /launcher + disponibilidad *}
+            {if $dl_ok_win}
+            <a href="launcher/AstroIO-Launcher-windows" class="astro-dl-btn" download>Descargar para Windows</a>
+            {else}
+            <span class="astro-dl-btn nodisp">⛔ No disponible por el momento</span>
+            {/if}
         </div>
-        
-        <!-- Opción Android APK -->
+
+        <!-- Opción Linux — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija en /launcher) -->
+        <div class="astro-dl-card">
+            <h3>🐧 Launcher Linux (PC)</h3>
+
+            <div class="astro-dl-changelog">
+                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v{$dl_version_launcher}</strong></p>
+                <p>⚙️ Versión: v{$dl_version_launcher}</p>
+                <p>🤖 Sistema: Linux</p>
+                <p>📱 Compatible: Distribuciones de 64 bits</p>
+                <p>🛂 Desarrollo: @Holows</p>
+                <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
+                <p>♻️ <strong>Errores corregidos:</strong></p>
+                <ul>
+                    <li>Reanudación de la interfaz.</li>
+                    <li>Correcciones mínimas.</li>
+                </ul>
+                <p class="astro-dl-warning">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+            </div>
+
+            {* ASTROIO v2.4.20 — ruta fija /launcher + disponibilidad *}
+            {if $dl_ok_linux}
+            <a href="launcher/AstroIO-Launcher-linux" class="astro-dl-btn" download>Descargar para Linux</a>
+            {else}
+            <span class="astro-dl-btn nodisp">⛔ No disponible por el momento</span>
+            {/if}
+        </div>
+
+        <!-- Opción Android APK — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija /apk) -->
         <div class="astro-dl-card">
             <h3>📱 APK (Android)</h3>
-            
+
             <div class="astro-dl-changelog">
-                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v3.14</strong></p>
-                <p>⚙️ Versión: v3.14</p>
+                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v{$dl_version_apk}</strong></p>
+                <p>⚙️ Versión: v{$dl_version_apk}</p>
                 <p>🤖 Sistema: Android</p>
                 <p>📱 Compatible: Android 5.0+</p>
                 <p>🛂 Desarrollo: @Holows</p>
@@ -240,7 +284,12 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
                 <p class="astro-dl-warning">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
             </div>
 
-            <a href="styles/theme/gow/descarga/AstroIO.apk" class="astro-dl-btn" download>Descargar APK</a>
+            {* ASTROIO v2.4.20 — ruta fija /apk + disponibilidad *}
+            {if $dl_ok_apk}
+            <a href="apk/AstroIO.apk" class="astro-dl-btn" download>Descargar APK</a>
+            {else}
+            <span class="astro-dl-btn nodisp">⛔ No disponible por el momento</span>
+            {/if}
         </div>
     </div>
 
@@ -263,6 +312,16 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
             <strong>Windows (Launcher)</strong>
             <ul>
                 <li>Windows XP o superior</li>
+                <li>Procesador Intel/AMD de doble núcleo</li>
+                <li>500 MB RAM (1 GB recomendado)</li>
+                <li>Conexión a internet estable</li>
+            </ul>
+        </div>
+
+        <div>
+            <strong>Linux (Launcher)</strong>
+            <ul>
+                <li>Distribución Linux de 64 bits</li>
                 <li>Procesador Intel/AMD de doble núcleo</li>
                 <li>500 MB RAM (1 GB recomendado)</li>
                 <li>Conexión a internet estable</li>

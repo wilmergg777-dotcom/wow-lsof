@@ -20,9 +20,11 @@ ALTER TABLE `%PREFIX%planets`
 
 ALTER TABLE `%PREFIX%planets`
   ADD COLUMN `norium_mine` bigint(20) NOT NULL DEFAULT 0,
-  ADD COLUMN `norium_mine_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '0',
+  -- FIX v2.4.7: DEFAULT '10' (100%) igual que las minas clásicas;
+  -- antes era '0' y las minas nuevas no producían ni consumían energía.
+  ADD COLUMN `norium_mine_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
   ADD COLUMN `germanium_mine` bigint(20) NOT NULL DEFAULT 0,
-  ADD COLUMN `germanium_mine_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '0',
+  ADD COLUMN `germanium_mine_porcent` enum('0','1','2','3','4','5','6','7','8','9','10') NOT NULL DEFAULT '10',
   ADD COLUMN `norium_store` bigint(20) NOT NULL DEFAULT 0,
   ADD COLUMN `germanium_store` bigint(20) NOT NULL DEFAULT 0;
 
@@ -110,11 +112,15 @@ UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_comerciantes.jpg' W
 --               Almacén de Norio (25), Almacén de Germanio (26)
 --    Técnicas : Procesado de Norio (134), Procesado de Germanio (135)
 -- ============================================================
+-- FIX v2.4.7: se añade production911 (consumo de energía, como las minas
+-- clásicas) y la producción de norium sube de 15 a 30/h base (valor
+-- canónico de la v2.4.6). Para universos que YA ejecutaron esta migración
+-- con los valores viejos, migration_13.sql los corrige.
 INSERT INTO `%PREFIX%vars`
-  (elementID, name, class, onPlanetType, onePerPlanet, factor, maxLevel, cost901, cost902, cost903, production903, production932, production933, storage932, storage933)
+  (elementID, name, class, onPlanetType, onePerPlanet, factor, maxLevel, cost901, cost902, cost903, production903, production911, production932, production933, storage932, storage933)
 VALUES
-  (7,  'norium_mine',    0, '1', 0, 1.50, 255, 500, 150, 0,   '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', '(15 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL, NULL),
-  (17, 'germanium_mine', 0, '1', 0, 1.60, 255, 400, 120, 200, '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, '(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL),
+  (7,  'norium_mine',    0, '1', 0, 1.50, 255, 500, 150, 0,   '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', '(30 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL, NULL),
+  (17, 'germanium_mine', 0, '1', 0, 1.60, 255, 400, 120, 200, '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', '-(10 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, '(20 * $BuildLevel * pow((1.1), $BuildLevel)) * (0.1 * $BuildLevelFactor)', NULL, NULL),
   (25, 'norium_store',   0, '1,3', 0, 2.00, 255, 1000, 3000, 0, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $BuildLevel)) * 5000', NULL),
   (26, 'germanium_store',0, '1,3', 0, 2.00, 255, 1000, 3000, 0, NULL, NULL, NULL, NULL, 'floor(2.5 * pow(1.8331954764, $BuildLevel)) * 4000'),
   (134, 'norium_proc_tech',   100, '1,3', 0, 2.00, 255, 1000, 850, 610, NULL, NULL, NULL, NULL, NULL),

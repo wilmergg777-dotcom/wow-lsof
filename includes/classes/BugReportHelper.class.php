@@ -29,7 +29,7 @@ class BugReportHelper
     /* ============================================================
      * CONSTANTES — LÍMITES ANTI-SPAM
      * ============================================================ */
-    const MAX_REPORTES_ACTIVOS = 3;
+    const MAX_REPORTES_ACTIVOS = 10;
     const MAX_REPORTES_POR_DIA = 5;
     const COOLDOWN_SEGUNDOS    = 600; // 10 minutos
     const TITULO_MIN           = 5;

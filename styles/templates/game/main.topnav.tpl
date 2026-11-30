@@ -1,6 +1,6 @@
 <style>
 /* ============================================
-   ASTROIO - TOP BAR DE RECURSOS (v2.5 SEMI-TRANSPARENTE)
+   ASTROIO - TOP BAR DE RECURSOS (v2.6 PC COMPACTO)
    ============================================ */
 /* === Ocultar panel usuario y alertas en escritorio === */
 	#astroio-mobile-profile,
@@ -14,12 +14,12 @@
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     border-bottom: 2px solid #00ccff;
-    padding: 8px 12px;
+    padding: 8px 10px;
     box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 8px; /* Reducido de 14px a 8px para que quepan más */
     font-family: 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -27,19 +27,19 @@
 #header .res-box {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: rgba(0,0,0,0.35);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(0,204,255,0.25);
     border-radius: 8px;
-    padding: 5px 12px;
+    padding: 4px 10px; /* Reducido padding */
     transition: all 0.25s ease;
     flex-shrink: 0;
-    min-width: 200px;
+    min-width: 145px; /* Reducido de 200px a 145px */
     position: relative;
     overflow: hidden;
-    margin-right: 4px;
+    margin-right: 0;
 }
 
 #header .res-box:hover {
@@ -189,16 +189,16 @@
 #header .heder_res_ntx {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(135deg, rgba(0,26,10,0.85), rgba(0,51,24,0.85));
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(0,255,136,0.5);
     border-radius: 10px;
-    padding: 6px 16px;
+    padding: 4px 12px; /* Reducido padding */
     transition: all 0.25s ease;
     flex-shrink: 0;
-    margin-right: 6px;
+    margin-right: 0;
 }
 
 #header .heder_res_ntx:hover {
@@ -208,8 +208,9 @@
 }
 
 #header .heder_res_ntx .ntx-icon {
-    font-size: 18px;
+    font-size: 16px; /* Ajustado para FontAwesome */
     line-height: 1;
+    color: #66ff99;
     filter: drop-shadow(0 0 5px rgba(0,255,136,0.8));
 }
 
@@ -226,16 +227,16 @@
 #header .heder_res_containers {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(135deg, rgba(26,16,0,0.85), rgba(51,31,0,0.85));
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(255,204,0,0.5);
     border-radius: 10px;
-    padding: 6px 16px;
+    padding: 4px 12px; /* Reducido padding */
     transition: all 0.25s ease;
     flex-shrink: 0;
-    margin-right: 6px;
+    margin-right: 0;
 }
 
 #header .heder_res_containers:hover {
@@ -262,16 +263,17 @@
 #header .heder_res_921 {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(135deg, rgba(26,10,46,0.85) 0%, rgba(42,16,80,0.85) 50%, rgba(26,10,46,0.85) 100%);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(170,68,255,0.5);
     border-radius: 10px;
-    padding: 6px 16px;
+    padding: 4px 12px; /* Reducido padding */
     transition: all 0.3s ease;
     flex-shrink: 0;
-    margin-left: auto;
+    /* 👇 CAMBIO 1: Empuja la materia oscura al extremo derecho en PC 👇 */
+    margin-left: auto; 
     position: relative;
     overflow: hidden;
     box-shadow: 0 0 12px rgba(170,68,255,0.2), inset 0 0 20px rgba(170,68,255,0.1);
@@ -352,22 +354,22 @@
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1200px) {
     #header {
-        gap: 10px;
+        gap: 6px;
     }
     #header .res-box {
-        min-width: 170px;
+        min-width: 130px;
     }
 }
 
 @media (max-width: 900px) {
     #header {
-        gap: 8px;
+        gap: 6px;
         padding: 6px 8px;
     }
     #header .res-box {
-        min-width: 140px;
-        padding: 4px 8px;
-        margin-right: 2px;
+        min-width: 120px;
+        padding: 3px 6px;
+        margin-right: 0;
     }
     #header .res-values {
         font-size: 10px;
@@ -379,7 +381,7 @@
         font-size: 15px;
     }
     #header .heder_res_921 {
-        padding: 5px 12px;
+        padding: 3px 10px;
     }
     #header .heder_res_921 .res_current {
         font-size: 11px;
@@ -445,7 +447,8 @@
         min-width: 0 !important;
         width: 100% !important;
         max-width: 100px !important;
-        margin: 0 !important;
+        /* 👇 CAMBIO 2: Anula el margin-left: auto en móvil para que no se descuadre 👇 */
+        margin: 0 !important; 
         padding: 2px 4px !important;
         min-height: 26px !important;
         gap: 4px !important;
@@ -569,11 +572,11 @@
 			{assign var="resTradeParam" value="deuterium"}
 		{elseif $resourceID == 932}  {* 🆕 v2.4.0 — Norium *}
 			{assign var="resClass" value="norium"}
-			{assign var="resIcon" value="🛢️"}
+			{assign var="resIcon" value="💠"}
 			{assign var="resTradeParam" value="norium"}
 		{elseif $resourceID == 933}  {* 🆕 v2.4.0 — Germanium *}
 			{assign var="resClass" value="germanium"}
-			{assign var="resIcon" value="💠"}
+			{assign var="resIcon" value="🧱"}
 			{assign var="resTradeParam" value="germanium"}
 		{elseif $resourceID == 911}
 			{assign var="resClass" value="energy"}
@@ -628,13 +631,15 @@
 	{if isset($metodo_retiro) && $metodo_retiro == 'QVAPAY'}
 		<!-- SISTEMA INTERNACIONAL -->
 		<div class="heder_res_ntx tooltip" data-tooltip-content="UNTX-20<br>Saldo Internacional (QUSD)">
-			<span class="ntx-icon">💲</span>
+			{* 👇 CAMBIO 3: Icono cambiado a FontAwesome igual que la tienda 👇 *}
+			<span class="ntx-icon"><i class="fas fa-money-bill-alt"></i></span>
 			<span class="res_current">{$untx20|default:0}</span>
 		</div>
 	{else}
 		<!-- SISTEMA NACIONAL (Por defecto) -->
 		<div class="heder_res_ntx tooltip" data-tooltip-content="NTX-20<br>Criptomoneda de AstroIO">
-			<span class="ntx-icon">💲</span>
+			{* 👇 CAMBIO 4: Icono cambiado a FontAwesome igual que la tienda 👇 *}
+			<span class="ntx-icon"><i class="fas fa-money-bill-alt"></i></span>
 			<span class="res_current">{$ntx20|default:0}</span>
 		</div>
 	{/if}

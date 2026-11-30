@@ -13,6 +13,11 @@
  * @licence MIT
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
+ *
+ * ✅ FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
+ *   - Restauradas las variables capaktiv, cappublic y capprivate.
+ *   - Ahora el administrador puede activar/desactivar Turnstile y pegar sus claves
+ *     directamente desde el Panel de Administración.
  */
 
 if (!allowedTo(str_replace(array(dirname(__FILE__), '\\', '/', '.php'), '', __FILE__))) throw new Exception("Permission error!");

@@ -626,17 +626,20 @@
 
     <div class="astroshop_panel">
 
-        {* ===== HEADER ===== *}
-        <div class="astroshop_header">
-            <div class="astroshop_title">⭐ TIENDA {$moneda} ⭐</div>
-            <div class="astroshop_sub">Compra cofres, naves, defensas, misiles, recursos y boosters</div>
-            <div class="astroshop_balance">
-                💰 Tu saldo: <strong>{$saldo}</strong> {$moneda}
-                {if $is_vip}
-                    <span class="astroshop_vip_badge">⭐ VIP · -{$vip_discount_pct}%</span>
-                {/if}
-            </div>
+        {* ===== HEADER (v2.4.3 — estilo unificado Banco) ===== *}
+<div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="aui_hero_title">
+            <h2>TIENDA {$moneda}</h2>
+            <div class="sub">Compra cofres, naves, defensas, misiles, recursos y boosters</div>
+            <div class="aui_chips"><span class="aui_chip green"><i class="fas fa-money-bill-alt"></i> Saldo: <b>{$saldo}</b> {$moneda}</span>
+        {if $is_vip}
+        <span class="aui_chip gold"><i class="fas fa-star"></i> VIP · <b>-{$vip_discount_pct}%</b></span>
+        {/if}</div>
         </div>
+    </div>
+</div>
 
         {* ===== MENSAJES ===== *}
         {if $message}

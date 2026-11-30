@@ -48,7 +48,8 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     padding: 15px;
     color: var(--text-main);
-    max-width: 620px;
+    /* FIX v2.4.14 — panel más ancho: 6 columnas de recursos + selector de % */
+    max-width: 940px;
     margin: 0 auto;
 }
 
@@ -132,13 +133,17 @@
     font-size: 10px;
 }
 
-/* Anchos fijos por columna */
-.astrores_table th:nth-child(1), .astrores_table td:nth-child(1) { width: 150px; }
-.astrores_table th:nth-child(2), .astrores_table td:nth-child(2) { width: 80px;  }
-.astrores_table th:nth-child(3), .astrores_table td:nth-child(3) { width: 80px;  }
-.astrores_table th:nth-child(4), .astrores_table td:nth-child(4) { width: 80px;  }
-.astrores_table th:nth-child(5), .astrores_table td:nth-child(5) { width: 80px;  }
-.astrores_table th:nth-child(6), .astrores_table td:nth-child(6) { width: 60px;  }
+/* Anchos fijos por columna
+   FIX v2.4.14: tabla de 8 columnas
+   (nombre + 6 recursos + selector de porcentaje) */
+.astrores_table th:nth-child(1), .astrores_table td:nth-child(1) { width: 170px; }
+.astrores_table th:nth-child(2), .astrores_table td:nth-child(2) { width: 92px;  }
+.astrores_table th:nth-child(3), .astrores_table td:nth-child(3) { width: 92px;  }
+.astrores_table th:nth-child(4), .astrores_table td:nth-child(4) { width: 92px;  }
+.astrores_table th:nth-child(5), .astrores_table td:nth-child(5) { width: 92px;  }
+.astrores_table th:nth-child(6), .astrores_table td:nth-child(6) { width: 92px;  }
+.astrores_table th:nth-child(7), .astrores_table td:nth-child(7) { width: 92px;  }
+.astrores_table th:nth-child(8), .astrores_table td:nth-child(8) { width: 84px;  }
 
 /* ====== Valores con colores ====== */
 .astrores_val_pos { color: #66ff99 !important; font-family: 'Courier New', monospace; font-weight: 700; }
@@ -201,7 +206,7 @@
     outline: none;
     transition: 0.25s ease;
     width: 100%;
-    max-width: 55px;
+    max-width: 70px;
 }
 .astrores_select:hover,
 .astrores_select:focus {
@@ -242,13 +247,14 @@
 }
 
 /* ====== Responsive ====== */
-@media (max-width: 720px) {
+@media (max-width: 980px) {
     .astrores_wrap { padding: 10px; }
     .astrores_panel { padding: 12px; max-width: 100%; }
     .astrores_table { font-size: 10px; table-layout: auto; }
     .astrores_table thead th { padding: 3px 3px; font-size: 9.5px; }
     .astrores_table tbody td { padding: 2px 3px; }
     .astrores_calc_btn { padding: 3px 8px; font-size: 9.5px; }
+    .astrores_select { max-width: 58px; }
 }
 </style>
 
@@ -270,6 +276,9 @@
 						<th>{$LNG.tech.902}</th>
 						<th>{$LNG.tech.903}</th>
 						<th>{$LNG.tech.911}</th>
+						{* 🆕 v2.4.14 — Columnas de Norio y Germanio *}
+						<th>{$LNG.tech.932}</th>
+						<th>{$LNG.tech.933}</th>
 						<th>&nbsp;</th>
 					</tr>
 				</thead>
@@ -282,6 +291,9 @@
 						<td>{$basicProduction.902|number}</td>
 						<td>{$basicProduction.903|number}</td>
 						<td>{$basicProduction.911|number}</td>
+						{* 🆕 v2.4.14 *}
+						<td>{$basicProduction.932|number}</td>
+						<td>{$basicProduction.933|number}</td>
 						<td>&nbsp;</td>
 					</tr>
 
@@ -310,6 +322,17 @@
 						<td>
 							<span class="{if $productionRow.production.911 > 0}astrores_val_pos{elseif $productionRow.production.911 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
 								{$productionRow.production.911|number}
+							</span>
+						</td>
+						{* 🆕 v2.4.14 — Producción de Norio y Germanio de cada mina *}
+						<td>
+							<span class="{if $productionRow.production.932 > 0}astrores_val_pos{elseif $productionRow.production.932 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$productionRow.production.932|number}
+							</span>
+						</td>
+						<td>
+							<span class="{if $productionRow.production.933 > 0}astrores_val_pos{elseif $productionRow.production.933 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$productionRow.production.933|number}
 							</span>
 						</td>
 						<td>
@@ -341,6 +364,17 @@
 								{$bonusProduction.911|number}
 							</span>
 						</td>
+						{* 🆕 v2.4.14 *}
+						<td>
+							<span class="{if $bonusProduction.932 > 0}astrores_val_pos{elseif $bonusProduction.932 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$bonusProduction.932|number}
+							</span>
+						</td>
+						<td>
+							<span class="{if $bonusProduction.933 > 0}astrores_val_pos{elseif $bonusProduction.933 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$bonusProduction.933|number}
+							</span>
+						</td>
 						<td>
 							<input value="{$LNG.rs_calculate}" type="submit" class="astrores_calc_btn">
 						</td>
@@ -353,6 +387,9 @@
 						<td><span>{$storage.902}</span></td>
 						<td><span>{$storage.903}</span></td>
 						<td>-</td>
+						{* 🆕 v2.4.14 — Almacenes de Norio y Germanio *}
+						<td><span>{$storage.932}</span></td>
+						<td><span>{$storage.933}</span></td>
 						<td>&nbsp;</td>
 					</tr>
 
@@ -377,6 +414,17 @@
 						<td>
 							<span class="{if $totalProduction.911 > 0}astrores_val_pos{elseif $totalProduction.911 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
 								{$totalProduction.911|number}
+							</span>
+						</td>
+						{* 🆕 v2.4.14 *}
+						<td>
+							<span class="{if $totalProduction.932 > 0}astrores_val_pos{elseif $totalProduction.932 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$totalProduction.932|number}
+							</span>
+						</td>
+						<td>
+							<span class="{if $totalProduction.933 > 0}astrores_val_pos{elseif $totalProduction.933 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$totalProduction.933|number}
 							</span>
 						</td>
 						<td>&nbsp;</td>
@@ -405,6 +453,17 @@
 								{$dailyProduction.911|number}
 							</span>
 						</td>
+						{* 🆕 v2.4.14 *}
+						<td>
+							<span class="{if $dailyProduction.932 > 0}astrores_val_pos{elseif $dailyProduction.932 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$dailyProduction.932|number}
+							</span>
+						</td>
+						<td>
+							<span class="{if $dailyProduction.933 > 0}astrores_val_pos{elseif $dailyProduction.933 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$dailyProduction.933|number}
+							</span>
+						</td>
 						<td>&nbsp;</td>
 					</tr>
 
@@ -429,6 +488,17 @@
 						<td>
 							<span class="{if $weeklyProduction.911 > 0}astrores_val_pos{elseif $weeklyProduction.911 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
 								{$weeklyProduction.911|number}
+							</span>
+						</td>
+						{* 🆕 v2.4.14 *}
+						<td>
+							<span class="{if $weeklyProduction.932 > 0}astrores_val_pos{elseif $weeklyProduction.932 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$weeklyProduction.932|number}
+							</span>
+						</td>
+						<td>
+							<span class="{if $weeklyProduction.933 > 0}astrores_val_pos{elseif $weeklyProduction.933 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+								{$weeklyProduction.933|number}
 							</span>
 						</td>
 						<td>&nbsp;</td>

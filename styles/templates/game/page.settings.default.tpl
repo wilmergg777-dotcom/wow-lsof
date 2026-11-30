@@ -258,7 +258,9 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
                         <div class="astros_row">
                                 <span class="astros_lbl">&nbsp;</span>
                                 <span class="astros_field wide">
-                                        <img id="astroio_flag_prev" src="styles/theme/gow/images/flags/{$userCountry|lower}.png" alt=""
+                                        {* ✅ v2.4.11 — los archivos son MAYÚSCULAS (ES.png); antes se pedía
+                                           {$userCountry|lower}.png y en Linux no existía → imagen rota. *}
+                                        <img id="astroio_flag_prev" src="styles/theme/gow/images/flags/{$userCountry|upper}.png" alt=""
                                              style="width:40px;height:27px;vertical-align:middle;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2);{if empty($userCountry)}display:none;{/if}">
                                 </span>
                         </div>
@@ -266,7 +268,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
                         function astroioFlagPreview(){
                                 var v = document.getElementById('country').value;
                                 var img = document.getElementById('astroio_flag_prev');
-                                if(v){ img.src = 'styles/theme/gow/images/flags/' + v.toLowerCase() + '.png'; img.style.display = 'inline-block'; }
+                                if(v){ img.src = 'styles/theme/gow/images/flags/' + v.toUpperCase() + '.png'; img.style.display = 'inline-block'; }
                                 else { img.style.display = 'none'; }
                         }
                         </script>

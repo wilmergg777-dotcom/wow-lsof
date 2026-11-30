@@ -19,10 +19,10 @@ class ShowStatisticsPage extends AbstractGamePage
 {
     public static $requireModule = MODULE_STATISTICS;
 
-	function __construct() 
-	{
-		parent::__construct();
-	}
+        function __construct() 
+        {
+                parent::__construct();
+        }
 
     function show()
     {
@@ -42,9 +42,9 @@ class ShowStatisticsPage extends AbstractGamePage
             $USER['total_points'] = 0;
         }
 
-        $who   	= HTTP::_GP('who', 1);
-        $type  	= HTTP::_GP('type', 1);
-        $range 	= HTTP::_GP('range', 1);
+        $who    = HTTP::_GP('who', 1);
+        $type   = HTTP::_GP('type', 1);
+        $range  = HTTP::_GP('range', 1);
 
         switch ($type)
         {
@@ -81,7 +81,7 @@ class ShowStatisticsPage extends AbstractGamePage
         }
 
         $RangeList  = array();
-		$config	= Config::get();
+                $config = Config::get();
 
         switch($who)
         {
@@ -110,63 +110,101 @@ class ShowStatisticsPage extends AbstractGamePage
                     $MaxUsers = 1;
                 }
 
-                $range		= min($range, $MaxUsers);
-                $LastPage 	= max(1, ceil($MaxUsers / 100));
+                $range          = min($range, $MaxUsers);
+                $LastPage       = max(1, ceil($MaxUsers / 100));
 
                 for ($Page = 0; $Page < $LastPage; $Page++)
                 {
-                    $PageValue      				= ($Page * 100) + 1;
-                    $PageRange      				= $PageValue + 99;
-                    $Selector['range'][$PageValue] 	= $PageValue."-".$PageRange;
+                    $PageValue                                  = ($Page * 100) + 1;
+                    $PageRange                                  = $PageValue + 99;
+                    $Selector['range'][$PageValue]      = $PageValue."-".$PageRange;
                 }
 
                 $start = max(floor(($range - 1) / 100) * 100, 0);
 
-				if ($config->stat == 2) {
-					$sql = "SELECT DISTINCT s.*, u.id, u.username, u.avatar, u.ally_id, u.country, a.ally_name FROM %%STATPOINTS%% as s
-					INNER JOIN %%USERS%% as u ON u.id = s.id_owner
-					LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
-					WHERE s.universe = :universe AND s.stat_type = 1 AND u.authlevel < :authLevel
-					  AND u.email NOT LIKE '%@noreply.local'
-					ORDER BY ".$Order." ASC LIMIT :offset, :limit;";
-					$query = $db->select($sql, array(
-						':universe'	=> Universe::current(),
-						':authLevel'=> $config->stat_level,
-						':offset'	=> $start,
-						':limit'	=> 100,
-					));
-				} else {
-					$sql = "SELECT DISTINCT s.*, u.id, u.username, u.avatar, u.ally_id, u.country, a.ally_name FROM %%STATPOINTS%% as s
-					INNER JOIN %%USERS%% as u ON u.id = s.id_owner
-					LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
-					WHERE s.universe = :universe AND s.stat_type = 1
-					  AND u.email NOT LIKE '%@noreply.local'
-					ORDER BY ".$Order." ASC LIMIT :offset, :limit;";
-					$query = $db->select($sql, array(
-						':universe'	=> Universe::current(),
-						':offset'	=> $start,
-						':limit'	=> 100,
-					));
-				}
+                                if ($config->stat == 2) {
+                                        // ✅ v2.4.11 — añadido u.race_id para mostrar la foto de la raza elegida en el ranking
+                                        $sql = "SELECT DISTINCT s.*, u.id, u.username, u.avatar, u.ally_id, u.country, u.race_id, a.ally_name FROM %%STATPOINTS%% as s
+                                        INNER JOIN %%USERS%% as u ON u.id = s.id_owner
+                                        LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
+                                        WHERE s.universe = :universe AND s.stat_type = 1 AND u.authlevel < :authLevel
+                                          AND u.email NOT LIKE '%@noreply.local'
+                                        ORDER BY ".$Order." ASC LIMIT :offset, :limit;";
+                                        $query = $db->select($sql, array(
+                                                ':universe'     => Universe::current(),
+                                                ':authLevel'=> $config->stat_level,
+                                                ':offset'       => $start,
+                                                ':limit'        => 100,
+                                        ));
+                                } else {
+                                        // ✅ v2.4.11 — añadido u.race_id para mostrar la foto de la raza elegida en el ranking
+                                        $sql = "SELECT DISTINCT s.*, u.id, u.username, u.avatar, u.ally_id, u.country, u.race_id, a.ally_name FROM %%STATPOINTS%% as s
+                                        INNER JOIN %%USERS%% as u ON u.id = s.id_owner
+                                        LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
+                                        WHERE s.universe = :universe AND s.stat_type = 1
+                                          AND u.email NOT LIKE '%@noreply.local'
+                                        ORDER BY ".$Order." ASC LIMIT :offset, :limit;";
+                                        $query = $db->select($sql, array(
+                                                ':universe'     => Universe::current(),
+                                                ':offset'       => $start,
+                                                ':limit'        => 100,
+                                        ));
+                                }
 
-				$RangeList	= array();
+                                $RangeList      = array();
 
                 foreach ($query as $StatRow)
                 {
-                    $RangeList[]	= array(
-                        'id'		=> $StatRow['id'],
-                        'name'		=> $StatRow['username'],
+                    $RangeList[]        = array(
+                        'id'            => $StatRow['id'],
+                        'name'          => $StatRow['username'],
                         // ✅ AstroIO — avatar del jugador en el ranking
-                        'avatar'	=> self::astroio_avatarPath(isset($StatRow['avatar']) ? (string)$StatRow['avatar'] : ''),
-                        // ✅ v6.0 — país del jugador para la bandera en el ranking
-                        'country'	=> isset($StatRow['country']) ? (string)$StatRow['country'] : '',
-                        'points'	=> pretty_number($StatRow[$Points]),
-                        'allyid'	=> $StatRow['ally_id'],
-                        'rank'		=> $StatRow[$Rank],
-                        'allyname'	=> $StatRow['ally_name'],
-                        'ranking'	=> $StatRow[$OldRank] - $StatRow[$Rank],
+                        'avatar'        => self::astroio_avatarPath(isset($StatRow['avatar']) ? (string)$StatRow['avatar'] : ''),
+                        // ✅ v6.0/v2.4.11 — país del jugador para la bandera en el ranking.
+                        // IMPORTANTE: los archivos de banderas son MAYÚSCULAS (ES.png, AR.png...)
+                        // y el país se guarda en mayúsculas (strtoupper en registro/ajustes).
+                        // Se normaliza aquí para que la ruta del img SIEMPRE coincida en Linux.
+                        'country'       => isset($StatRow['country']) ? strtoupper(trim((string)$StatRow['country'])) : '',
+                        // ✅ v2.4.11 — raza elegida por el jugador (para la foto de raza del ranking)
+                        'race_id'       => isset($StatRow['race_id']) ? (int)$StatRow['race_id'] : 0,
+                        'points'        => pretty_number($StatRow[$Points]),
+                        'allyid'        => $StatRow['ally_id'],
+                        'rank'          => $StatRow[$Rank],
+                        'allyname'      => $StatRow['ally_name'],
+                        'ranking'       => $StatRow[$OldRank] - $StatRow[$Rank],
                         'total_points' => $StatRow['total_points'], 
                     );
+                }
+
+                // ✅ v2.4.11 — Foto de la raza elegida por cada jugador (tabla races)
+                // Cada fila del ranking lleva race_img (ruta relativa al tema, ej.
+                // 'razas/raza_predators.jpg') y race_name para el tooltip.
+                if (!empty($RangeList)) {
+                    $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
+                    $raceMap = array();
+                    try {
+                        $raceRows = $db->select("SELECT race_id, race_name, race_icon, race_img FROM `".$prefix."races`;");
+                        if (!empty($raceRows)) {
+                            foreach ($raceRows as $r) {
+                                $img = isset($r['race_img']) ? trim((string)$r['race_img']) : '';
+                                if ($img === '' && class_exists('RaceFactionHelper')) {
+                                    $img = RaceFactionHelper::imgForRace($r);
+                                }
+                                $raceMap[(int)$r['race_id']] = array(
+                                    'img'  => $img,
+                                    'name' => isset($r['race_name']) ? (string)$r['race_name'] : '',
+                                );
+                            }
+                        }
+                    } catch (Exception $e) {
+                        $raceMap = array();
+                    }
+
+                    foreach ($RangeList as $key => $row) {
+                        $rid = (int)$row['race_id'];
+                        $RangeList[$key]['race_img']  = ($rid > 0 && isset($raceMap[$rid])) ? $raceMap[$rid]['img'] : '';
+                        $RangeList[$key]['race_name'] = ($rid > 0 && isset($raceMap[$rid])) ? $raceMap[$rid]['name'] : '';
+                    }
                 }
 
                 // VIP Check
@@ -277,12 +315,12 @@ class ShowStatisticsPage extends AbstractGamePage
             break;
             case 2:
                 $sql = "SELECT COUNT(*) as state FROM %%ALLIANCE%% WHERE `ally_universe` = :universe;";
-				$MaxAllys = $db->selectSingle($sql, array(':universe' => Universe::current()), 'state');
-				if ($MaxAllys <= 0) $MaxAllys = 1;
+                                $MaxAllys = $db->selectSingle($sql, array(':universe' => Universe::current()), 'state');
+                                if ($MaxAllys <= 0) $MaxAllys = 1;
 
-				$range = min($range, $MaxAllys);
+                                $range = min($range, $MaxAllys);
                 $LastPage = max(1, ceil($MaxAllys / 100));
-				
+                                
                 for ($Page = 0; $Page < $LastPage; $Page++) {
                     $PageValue = ($Page * 100) + 1;
                     $PageRange = $PageValue + 99;
@@ -295,36 +333,36 @@ class ShowStatisticsPage extends AbstractGamePage
                 INNER JOIN %%ALLIANCE%% as a ON a.id = s.id_owner
                 WHERE universe = :universe AND stat_type = 2
                 ORDER BY '.$Order.' ASC LIMIT :offset, :limit;';
-				$query = $db->select($sql, array(':universe' => Universe::current(), ':offset' => $start, ':limit' => 100));
+                                $query = $db->select($sql, array(':universe' => Universe::current(), ':offset' => $start, ':limit' => 100));
 
-				foreach ($query as $StatRow) {
-                    $RangeList[]	= array(
-                        'id'		=> $StatRow['id'],
-                        'name'		=> $StatRow['ally_name'],
-                        'members'	=> $StatRow['ally_members'],
-                        'rank'		=> $StatRow[$Rank],
-                        'mppoints'	=> pretty_number(floor($StatRow[$Points] / $StatRow['ally_members'])),
-                        'points'	=> pretty_number($StatRow[$Points]),
-                        'ranking'	=> $StatRow[$OldRank] - $StatRow[$Rank],
+                                foreach ($query as $StatRow) {
+                    $RangeList[]        = array(
+                        'id'            => $StatRow['id'],
+                        'name'          => $StatRow['ally_name'],
+                        'members'       => $StatRow['ally_members'],
+                        'rank'          => $StatRow[$Rank],
+                        'mppoints'      => pretty_number(floor($StatRow[$Points] / $StatRow['ally_members'])),
+                        'points'        => pretty_number($StatRow[$Points]),
+                        'ranking'       => $StatRow[$OldRank] - $StatRow[$Rank],
                     );
                 }
             break;
         }
 
-        $Selector['who'] 	= array(1 => $LNG['st_player'], 2 => $LNG['st_alliance']);
-        $Selector['type']	= array(1 => $LNG['st_points'], 2 => $LNG['st_fleets'], 3 => $LNG['st_researh'], 4 => $LNG['st_buildings'], 5 => $LNG['st_defenses']);
+        $Selector['who']        = array(1 => $LNG['st_player'], 2 => $LNG['st_alliance']);
+        $Selector['type']       = array(1 => $LNG['st_points'], 2 => $LNG['st_fleets'], 3 => $LNG['st_researh'], 4 => $LNG['st_buildings'], 5 => $LNG['st_defenses']);
 
-		require_once 'includes/classes/Cronjob.class.php';
+                require_once 'includes/classes/Cronjob.class.php';
 
         $this->assign(array(
-            'Selectors'				=> $Selector,
-            'who'					=> $who,
-            'type'					=> $type,
-            'range'					=> floor(($range - 1) / 100) * 100 + 1,
-            'RangeList'				=> $RangeList,
-            'CUser_ally'			=> $USER['ally_id'],
-            'CUser_id'				=> $USER['id'],
-            'stat_date'				=> _date($LNG['php_tdformat'], Cronjob::getLastExecutionTime('statistic'), $USER['timezone']),
+            'Selectors'                         => $Selector,
+            'who'                                       => $who,
+            'type'                                      => $type,
+            'range'                                     => floor(($range - 1) / 100) * 100 + 1,
+            'RangeList'                         => $RangeList,
+            'CUser_ally'                        => $USER['ally_id'],
+            'CUser_id'                          => $USER['id'],
+            'stat_date'                         => _date($LNG['php_tdformat'], Cronjob::getLastExecutionTime('statistic'), $USER['timezone']),
         ));
 
         $this->display('page.statistics.default.tpl');

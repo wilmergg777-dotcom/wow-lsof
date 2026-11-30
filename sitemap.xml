@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://astroio.duckdns.org/</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=index</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=register</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=news</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=rules</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=battleHall</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=disclamer</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=buglist</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=downloads</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=screens</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php?page=lostPassword</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://astroio.duckdns.org/index.php</loc>
+       <lastmod>2026-11-26T15:24:53+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+</urlset>

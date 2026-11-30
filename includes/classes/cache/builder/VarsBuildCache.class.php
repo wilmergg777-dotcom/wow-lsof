@@ -118,7 +118,9 @@ class VarsBuildCache implements BuildCache
                                 933     => $varsRow['storage933'],
                         );
                         
-                        if(array_filter($ProdGrid[$varsRow['elementID']]['production']))
+                        // 🆕 FIX: Forzar que las minas 7 (Norio) y 17 (Germanio) se consideren productoras
+                        // para que consuman energía y salgan en la lista de producción.
+                        if(array_filter($ProdGrid[$varsRow['elementID']]['production']) || in_array($varsRow['elementID'], array(7, 17)))
                                 $reslist['prod'][]              = $varsRow['elementID'];
                                 
                         if(array_filter($ProdGrid[$varsRow['elementID']]['storage']))

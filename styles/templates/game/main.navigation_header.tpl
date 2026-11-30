@@ -395,10 +395,10 @@
 			<li><a href="game.php?page=questions"><i class="fas fa-book"></i></a></li>
 			<li><a href="game.php?page=settings"><i class="fas fa-wrench"></i></a></li>
 			
-			<!-- ✅ BOTÓN DE DESCARGAS EN EL HEADER -->
+			<!-- ✅ BOTÓN DE DESCARGAS EN EL HEADER (mismo estilo que los demás iconos, como el de mensajes) -->
 			<li>
-				<a href="descargas.php" class="header_download_icon" title="Descargar Cliente (PC / APK)">
-					📥
+				<a href="descargas.php" title="Descargar Cliente (PC / APK)">
+					<i class="fas fa-download"></i>
 				</a>
 			</li>
 			

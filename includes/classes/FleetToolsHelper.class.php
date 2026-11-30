@@ -74,22 +74,22 @@ class FleetToolsHelper
     }
 
     public static function getCargoShips()
-	{
-		global $pricelist;
-		
-		// Usamos $pricelist para obtener la capacidad real de la BD del juego
-		$caps = array(
-			202 => isset($pricelist[202]['capacity']) ? (int)$pricelist[202]['capacity'] : 5000,
-			203 => isset($pricelist[203]['capacity']) ? (int)$pricelist[203]['capacity'] : 25000,
-			217 => isset($pricelist[217]['capacity']) ? (int)$pricelist[217]['capacity'] : 25000, // El 25000 es el fallback real
-		);
+        {
+                global $pricelist;
+                
+                // Usamos $pricelist para obtener la capacidad real de la BD del juego
+                $caps = array(
+                        202 => isset($pricelist[202]['capacity']) ? (int)$pricelist[202]['capacity'] : 5000,
+                        203 => isset($pricelist[203]['capacity']) ? (int)$pricelist[203]['capacity'] : 25000,
+                        217 => isset($pricelist[217]['capacity']) ? (int)$pricelist[217]['capacity'] : 25000, // El 25000 es el fallback real
+                );
 
-		return array(
-			202 => array('column' => 'small_ship_cargo', 'capacity' => $caps[202]),
-			203 => array('column' => 'big_ship_cargo',   'capacity' => $caps[203]),
-			217 => array('column' => 'ev_transporter',   'capacity' => $caps[217]),
-		);
-	}
+                return array(
+                        202 => array('column' => 'small_ship_cargo', 'capacity' => $caps[202]),
+                        203 => array('column' => 'big_ship_cargo',   'capacity' => $caps[203]),
+                        217 => array('column' => 'ev_transporter',   'capacity' => $caps[217]),
+                );
+        }
 
     public static function getShipsByType($planet, $type = 'cargo')
     {
@@ -273,7 +273,14 @@ class FleetToolsHelper
             return array();
         }
 
-        $sql = "SELECT `id`, `name`, `galaxy`, `system`, `planet`, `planet_type`, `metal`, `crystal`, `deuterium`, `small_ship_cargo`, `big_ship_cargo`, `ev_transporter` FROM `".$prefix."planets` WHERE `id_owner` = :uid AND `planet_type` = 1 ORDER BY `galaxy`, `system`, `planet`";
+        // ============================================
+        // ASTROIO v2.4.12 — Recursos nuevos (norio/germanio):
+        // se seleccionan solo si la expansion está instalada en este universo
+        // ============================================
+        $newResReady = class_exists('FleetFunctions') && FleetFunctions::hasNewResCols();
+        $selNewRes   = $newResReady ? ', `norium`, `germanium`' : '';
+
+        $sql = "SELECT `id`, `name`, `galaxy`, `system`, `planet`, `planet_type`, `metal`, `crystal`, `deuterium`".$selNewRes.", `small_ship_cargo`, `big_ship_cargo`, `ev_transporter` FROM `".$prefix."planets` WHERE `id_owner` = :uid AND `planet_type` = 1 ORDER BY `galaxy`, `system`, `planet`";
         $planetas = $db->select($sql, array(':uid' => $userId));
 
         if (empty($planetas)) {
@@ -290,7 +297,12 @@ class FleetToolsHelper
             $metal    = (int)$p['metal'];
             $crystal  = (int)$p['crystal'];
             $deuterium = (int)$p['deuterium'];
-            $totalRecursos = $metal + $crystal + $deuterium;
+
+            // ASTROIO v2.4.12 — Recursos nuevos del planeta (0 si no hay expansión)
+            $norium    = $newResReady && isset($p['norium'])    ? (int)$p['norium']    : 0;
+            $germanium = $newResReady && isset($p['germanium']) ? (int)$p['germanium'] : 0;
+
+            $totalRecursos = $metal + $crystal + $deuterium + $norium + $germanium;
 
             $navesCarga = array();
             $navesPorId = array();
@@ -307,41 +319,72 @@ class FleetToolsHelper
             }
             $totalNavesCarga = array_sum($navesCarga);
 
+            // ============================================
+            // ASTROIO v2.4.12 — CAPACIDAD CON BONUS DE NAVES (fix):
+            // antes se usaba la capacidad base de la BD (sin bonus) y por eso
+            // al reunir/distribuir NO se aplicaban los bonus de las naves.
+            // Ahora usamos la MISMA cuenta que el envío oficial de flota:
+            // capacidad base × Mejoras Logística × Místico almacenamiento_flota
+            // × (1 + ShipStorage).
+            // ============================================
+            if (!empty($navesPorId)) {
+                $capacidadTotal = (int)floor(FleetFunctions::GetFleetRoomTotal($navesPorId, $USER));
+            }
+
             $cargaMetal = 0;
             $cargaCrystal = 0;
             $cargaDeut = 0;
+            $cargaNorium = 0;
+            $cargaGermanium = 0;
 
             if (!$esDestino && $totalRecursos > 0 && $capacidadTotal > 0) {
                 if ($capacidadTotal >= $totalRecursos) {
                     $cargaMetal = $metal;
                     $cargaCrystal = $crystal;
                     $cargaDeut = $deuterium;
+                    $cargaNorium = $norium;
+                    $cargaGermanium = $germanium;
                 } else {
                     $cargaMetal = (int)floor($metal * 0.5);
                     $cargaCrystal = (int)floor($crystal * 0.5);
                     $cargaDeut = (int)floor($deuterium * 0.5);
-                    $cargaTotal = $cargaMetal + $cargaCrystal + $cargaDeut;
+                    $cargaNorium = (int)floor($norium * 0.5);
+                    $cargaGermanium = (int)floor($germanium * 0.5);
+                    $cargaTotal = $cargaMetal + $cargaCrystal + $cargaDeut + $cargaNorium + $cargaGermanium;
 
                     if ($cargaTotal < $capacidadTotal) {
                         $sobra = $capacidadTotal - $cargaTotal;
                         $restoMetal = $metal - $cargaMetal;
                         $restoCrystal = $crystal - $cargaCrystal;
                         $restoDeut = $deuterium - $cargaDeut;
-                        $restoTotal = $restoMetal + $restoCrystal + $restoDeut;
+                        $restoNorium = $norium - $cargaNorium;
+                        $restoGermanium = $germanium - $cargaGermanium;
+                        $restoTotal = $restoMetal + $restoCrystal + $restoDeut + $restoNorium + $restoGermanium;
 
                         if ($restoTotal > 0) {
                             $factor = $sobra / $restoTotal;
                             $cargaMetal += (int)floor($restoMetal * $factor);
                             $cargaCrystal += (int)floor($restoCrystal * $factor);
                             $cargaDeut += (int)floor($restoDeut * $factor);
+                            $cargaNorium += (int)floor($restoNorium * $factor);
+                            $cargaGermanium += (int)floor($restoGermanium * $factor);
                         }
                     } elseif ($cargaTotal > $capacidadTotal) {
                         $factor = $capacidadTotal / $cargaTotal;
                         $cargaMetal = (int)floor($cargaMetal * $factor);
                         $cargaCrystal = (int)floor($cargaCrystal * $factor);
                         $cargaDeut = (int)floor($cargaDeut * $factor);
+                        $cargaNorium = (int)floor($cargaNorium * $factor);
+                        $cargaGermanium = (int)floor($cargaGermanium * $factor);
                     }
                 }
+
+                // Cinturón y tirantes: nunca cargar más de lo que hay
+                $cargaMetal      = min($cargaMetal, $metal);
+                $cargaCrystal    = min($cargaCrystal, $crystal);
+                $cargaDeut       = min($cargaDeut, $deuterium);
+                $cargaNorium     = min($cargaNorium, $norium);
+                $cargaGermanium  = min($cargaGermanium, $germanium);
             }
 
             $tiempoViaje = 0;
@@ -392,6 +435,8 @@ class FleetToolsHelper
                 'metal'              => $metal,
                 'crystal'            => $crystal,
                 'deuterium'          => $deuterium,
+                'norium'             => $norium,
+                'germanium'          => $germanium,
                 'small_ship_cargo'   => isset($navesCarga['small_ship_cargo']) ? $navesCarga['small_ship_cargo'] : 0,
                 'big_ship_cargo'     => isset($navesCarga['big_ship_cargo']) ? $navesCarga['big_ship_cargo'] : 0,
                 'ev_transporter'     => isset($navesCarga['ev_transporter']) ? $navesCarga['ev_transporter'] : 0,
@@ -401,7 +446,9 @@ class FleetToolsHelper
                 'carga_metal'        => $cargaMetal,
                 'carga_crystal'      => $cargaCrystal,
                 'carga_deuterium'    => $cargaDeut,
-                'carga_total'        => $cargaMetal + $cargaCrystal + $cargaDeut,
+                'carga_norium'       => $cargaNorium,
+                'carga_germanium'    => $cargaGermanium,
+                'carga_total'        => $cargaMetal + $cargaCrystal + $cargaDeut + $cargaNorium + $cargaGermanium,
                 'tiempo'             => $tiempoViaje,
                 'tiempo_str'         => $tiempoStr,
                 'consumo'            => $consumo,
@@ -429,7 +476,14 @@ class FleetToolsHelper
             'destinos' => array(),
         );
 
-        $sqlOrigen = "SELECT `id`, `name`, `galaxy`, `system`, `planet`, `metal`, `crystal`, `deuterium`, `small_ship_cargo`, `big_ship_cargo`, `ev_transporter` FROM `".$prefix."planets` WHERE `id` = :pid AND `id_owner` = :uid";
+        // ============================================
+        // ASTROIO v2.4.12 — Recursos nuevos (norio/germanio) del origen:
+        // se seleccionan solo si la expansión está instalada
+        // ============================================
+        $newResReady = class_exists('FleetFunctions') && FleetFunctions::hasNewResCols();
+        $selNewRes   = $newResReady ? ', `norium`, `germanium`' : '';
+
+        $sqlOrigen = "SELECT `id`, `name`, `galaxy`, `system`, `planet`, `metal`, `crystal`, `deuterium`".$selNewRes.", `small_ship_cargo`, `big_ship_cargo`, `ev_transporter` FROM `".$prefix."planets` WHERE `id` = :pid AND `id_owner` = :uid";
         $origen = $db->selectSingle($sqlOrigen, array(':pid' => $origenPlanetId, ':uid' => $userId));
         if (empty($origen)) {
             return $resultado;
@@ -450,6 +504,16 @@ class FleetToolsHelper
             }
         }
 
+        // ============================================
+        // ASTROIO v2.4.12 — CAPACIDAD CON BONUS DE NAVES (fix):
+        // misma cuenta que el envío oficial de flota (Logística + Místico
+        // almacenamiento_flota + ShipStorage). Antes se mostraba la
+        // capacidad base sin bonus en la pestaña Distribuir.
+        // ============================================
+        if (!empty($navesPorId)) {
+            $capacidadTotal = (int)floor(FleetFunctions::GetFleetRoomTotal($navesPorId, $USER));
+        }
+
         $resultado['origen'] = array(
             'id'                => (int)$origen['id'],
             'name'              => $origen['name'],
@@ -459,6 +523,8 @@ class FleetToolsHelper
             'metal'             => (int)$origen['metal'],
             'crystal'           => (int)$origen['crystal'],
             'deuterium'         => (int)$origen['deuterium'],
+            'norium'            => $newResReady && isset($origen['norium'])    ? (int)$origen['norium']    : 0,
+            'germanium'         => $newResReady && isset($origen['germanium']) ? (int)$origen['germanium'] : 0,
             'small_ship_cargo'  => isset($navesCarga['small_ship_cargo']) ? $navesCarga['small_ship_cargo'] : 0,
             'big_ship_cargo'    => isset($navesCarga['big_ship_cargo']) ? $navesCarga['big_ship_cargo'] : 0,
             'ev_transporter'    => isset($navesCarga['ev_transporter']) ? $navesCarga['ev_transporter'] : 0,
@@ -466,7 +532,7 @@ class FleetToolsHelper
             'total_naves'       => array_sum($navesCarga),
             'capacidad_total'   => $capacidadTotal,
         );
-		        // Añadir datos de las naves para que JS pueda calcular el consumo real
+                        // Añadir datos de las naves para que JS pueda calcular el consumo real
         $resultado['origen']['naves_data'] = array();
         $shipInfo = FleetFunctions::GetFleetShipInfo($navesPorId, $USER);
         foreach ($shipInfo as $sid => $data) {
@@ -476,6 +542,14 @@ class FleetToolsHelper
                 'capacity'    => (float)self::getShipCapacity($sid)
             );
         }
+
+        // ASTROIO v2.4.12 — Factor ShipStorage para que el JS calcule la
+        // capacidad con el mismo bonus que el servidor
+        $shipStorageFactor = 1;
+        if (isset($USER['factor']['ShipStorage'])) {
+            $shipStorageFactor = 1 + (float)$USER['factor']['ShipStorage'];
+        }
+        $resultado['origen']['ship_storage_factor'] = $shipStorageFactor;
 
         if (empty($navesPorId) || $capacidadTotal <= 0) {
             return $resultado;
@@ -592,8 +666,8 @@ class FleetToolsHelper
             'distancia'         => 0,
             'game_speed'        => 1,
             'min_fleet_time'    => 1,
-			'stay_selector'     => array(),
-			'stay_selected'     => 1,
+                        'stay_selector'     => array(),
+                        'stay_selected'     => 1,
         );
 
         // Datos del planeta actual
@@ -610,7 +684,7 @@ class FleetToolsHelper
         }
 
         // Slots de expedicion (incluye bonus VIP +1/+2)
-		$maxSlots = (int) FleetFunctions::getExpeditionLimit($USER);
+                $maxSlots = (int) FleetFunctions::getExpeditionLimit($USER);
 
         // Contar slots usados actualmente
                 $sqlUsed = "SELECT COUNT(*) AS total FROM `".$prefix."fleets` WHERE `fleet_owner` = :uid AND `fleet_mission` = 15";
@@ -750,10 +824,10 @@ class FleetToolsHelper
         $resultado['distancia']         = $distancia;
         $resultado['game_speed']        = $gameSpeed;
         $resultado['min_fleet_time']    = $minFleetTime;
-		
-		$resultado['stay_selector'] = FleetFunctions::GetExpeditionStayBlock($USER);
-		$resultado['stay_selected'] = 1;
-				
+                
+                $resultado['stay_selector'] = FleetFunctions::GetExpeditionStayBlock($USER);
+                $resultado['stay_selected'] = 1;
+                                
         return $resultado;
     }
 
@@ -769,7 +843,7 @@ class FleetToolsHelper
     public static function getSlotsExpedicionLibres($userId, $expeditionTech = 0)
     {
         global $USER;
-		$maxSlots = (int) FleetFunctions::getExpeditionLimit($USER);
+                $maxSlots = (int) FleetFunctions::getExpeditionLimit($USER);
         $prefix = self::prefix();
         $db = self::db();
 

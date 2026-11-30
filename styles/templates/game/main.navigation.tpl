@@ -1003,7 +1003,6 @@
         <div class="tab_content mop hidden" id="tabMOP">
                 {if isModuleAvailable($smarty.const.MODULE_RACES)}<a href="game.php?page=race">🧬 Raza</a>{/if}
                 {* v2.4.10 (base v2.6): Árbol de Talentos de Raza (misma puerta que Raza) *}
-                {if isModuleAvailable($smarty.const.MODULE_RACES)}<a href="game.php?page=raceTalent">🌲 Talentos de Raza</a>{/if}
                 {if isModuleAvailable($smarty.const.MODULE_FACTIONS)}<a href="game.php?page=faction">⚜️ Facción</a>{/if}
                 {if isModuleAvailable($smarty.const.MODULE_CONTAINERS)}<a href="game.php?page=containers">📦 Contenedores</a>{/if}
                 {if isModuleAvailable($smarty.const.MODULE_EVENTS)}<a href="game.php?page=events">✨ Eventos</a>{/if}

@@ -129,6 +129,8 @@ class ShowContainersPage extends AbstractGamePage
             'EXP' => '🧭', 'MO' => '💎', 'PRO' => '⛏️', 'SPY' => '🔍',
             'ENE' => '⚡', 'M'  => '⛏️', 'C'  => '💎', 'D'  => '⚗️',
             'DM'  => '💜', 'S'  => '🚀', 'NTX' => '💲',
+            // 🆕 v2.4.14 — Recursos nuevos en contenedores
+            'NOR' => '🛢️', 'GER' => '🔷',
         );
         return isset($map[$icon]) ? $map[$icon] : '🎁';
     }
@@ -299,7 +301,8 @@ class ShowContainersPage extends AbstractGamePage
 
     /**
      * v2.0 — % de producción/hora según el tier del ítem.
-     * Aplica SOLO a metal/crystal/deuterium. NO a MO, naves, defensas, boosters.
+     * Aplica SOLO a metal/crystal/deuterium (🆕 v2.4.14: y norium/germanium).
+     * NO a MO, naves, defensas, boosters.
      *
      * Tiers: common / rare / epic / mythic
      * Retorna [pct_min, pct_max] como enteros.
@@ -326,7 +329,8 @@ class ShowContainersPage extends AbstractGamePage
      */
     private function getHourlyProduction($PLANET, $type)
     {
-        if (!in_array($type, array('metal', 'crystal', 'deuterium'))) return 0;
+        // 🆕 v2.4.14 — norium/germanium también se basan en producción/hora
+        if (!in_array($type, array('metal', 'crystal', 'deuterium', 'norium', 'germanium'))) return 0;
         if (empty($PLANET) || empty($PLANET['id'])) return 0;
 
         $col = $type . '_perhour';
@@ -631,7 +635,8 @@ class ShowContainersPage extends AbstractGamePage
                             $lootType   = $winner['loot_type'];
                             $lootRarity = isset($winner['loot_rarity']) ? $winner['loot_rarity'] : 'common';
 
-                            if (in_array($lootType, array('metal', 'crystal', 'deuterium'))) {
+                            // 🆕 v2.4.14 — norium/germanium: misma mecánica prod/hora
+                            if (in_array($lootType, array('metal', 'crystal', 'deuterium', 'norium', 'germanium'))) {
                                 // Recursos: prod/hora × (tier% / 100) × mult_cofre
                                 // Tope natural: 1 hora de producción en el valor base.
                                 $pctRange = $this->getTierPercentages($lootRarity);
@@ -671,6 +676,19 @@ class ShowContainersPage extends AbstractGamePage
                                     $db->update("UPDATE `".$prefix."planets` SET deuterium = deuterium + :val WHERE id = :pid;",
                                         array(':val' => $value, ':pid' => $PLANET['id']));
                                     $PLANET['deuterium'] += $value;
+                                    break;
+
+                                // 🆕 v2.4.14 — Recursos nuevos: norio y germanio
+                                case 'norium':
+                                    $db->update("UPDATE `".$prefix."planets` SET norium = norium + :val WHERE id = :pid;",
+                                        array(':val' => $value, ':pid' => $PLANET['id']));
+                                    $PLANET['norium'] += $value;
+                                    break;
+
+                                case 'germanium':
+                                    $db->update("UPDATE `".$prefix."planets` SET germanium = germanium + :val WHERE id = :pid;",
+                                        array(':val' => $value, ':pid' => $PLANET['id']));
+                                    $PLANET['germanium'] += $value;
                                     break;
 
                                 case 'darkmatter':

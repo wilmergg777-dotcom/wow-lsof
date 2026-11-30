@@ -269,6 +269,20 @@ class PVEGhostHelper
     }
 
     /**
+     * ✅ ASTROIO v2.4.15 — Fantasma del EVENTO ASTEROIDE PVE
+     * (AsteroidPveHelper). Base de IDs 960000000 para NO chocar con
+     * Boss (900M) ni Bastión (950M). event_type = 'asteroid'.
+     * Cada spawn (fila de uniN_asteroid_pve_spawn) genera SU fantasma.
+     */
+    public static function createGhostForAsteroid(int $spawnId, array $data): array
+    {
+        $base     = 960000000;
+        $uniqueId = $base + ($spawnId * 100);
+
+        return self::createGhostWithCustomId('asteroid', $spawnId, $uniqueId, $data);
+    }
+
+    /**
      * Wrapper de compatibilidad para Empire/Crisis.
      * Calcula el ID como ID_BASE + eventId y delega en createGhostWithCustomId().
      */

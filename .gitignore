@@ -72,15 +72,3 @@ composer.phar
 /includes/backups/*
 !/includes/backups/.gitkeep
 .vscode/settings.json
-
-# Launchers compilados
-launcher/AstroIO-Launcher-linux-v2.4.13
-launcher/AstroIO-Launcher-windows-v2.4.13.exe
-launcher/AstroIO-Setup-Windows-v2.4.13.exe
-
-# APK compiladas (opcional)
-*.apk
-
-# Ejecutables compilados (opcional)
-*.exe
-AstroIO3.4.rar

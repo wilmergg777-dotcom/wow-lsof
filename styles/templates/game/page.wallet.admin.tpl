@@ -535,10 +535,15 @@
 <div class="wallet-admin-wrapper">
 
     {* ─── HEADER ─────────────────────────────────────────── *}
-    <div class="wallet-admin-title">
-        <span>👑 Panel de Administración del Banco</span>
-        <span class="admin-info">Admin: <strong>{$username}</strong></span>
+    <div class="aui_hero">
+    <div class="aui_hero_row">
+        <div class="aui_hero_icon"><i class="fas fa-money-bill-alt"></i></div>
+        <div class="aui_hero_title">
+            <h2>Panel de Administraci&oacute;n del Banco</h2>
+            <div class="sub">Admin: <b>{$username}</b></div>
+        </div>
     </div>
+</div>
 
     {* ─── ALERTA DATOS BANCARIOS ─────────────────────────── *}
     {if !$tiene_datos_banco}

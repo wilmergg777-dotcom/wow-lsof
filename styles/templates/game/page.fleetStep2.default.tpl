@@ -698,6 +698,24 @@
 						<input name="deuterium" id="deuterium" size="10" onchange="calculateTransportCapacity();" type="text" class="astrofs2_input">
 					</div>
 
+					{* Norio (ASTROIO v2.4.13 — recursos nuevos en transporte) *}
+					{if $new_res_enabled}
+					<div class="astrofs2_resource_row">
+						<span class="astrofs2_resource_label">{$LNG.tech.932}</span>
+						<a href="javascript:maxResource('norium');" class="astrofs2_max_btn">{$LNG.fl_max}</a>
+						<input name="norium" id="norium" size="10" onchange="calculateTransportCapacity();" type="text" class="astrofs2_input">
+					</div>
+					{/if}
+
+					{* Germanio (ASTROIO v2.4.13 — recursos nuevos en transporte) *}
+					{if $new_res_enabled}
+					<div class="astrofs2_resource_row">
+						<span class="astrofs2_resource_label">{$LNG.tech.933}</span>
+						<a href="javascript:maxResource('germanium');" class="astrofs2_max_btn">{$LNG.fl_max}</a>
+						<input name="germanium" id="germanium" size="10" onchange="calculateTransportCapacity();" type="text" class="astrofs2_input">
+					</div>
+					{/if}
+
 					{* Recursos restantes *}
 					<div class="astrofs2_info_row">
 						<span>{$LNG.fl_resources_left}</span>

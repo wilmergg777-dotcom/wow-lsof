@@ -304,7 +304,7 @@
                 ⏱️ Tiempo: <span class="astronavidad_control_value" id="navidad_timer">{$navidad_config.duration}</span>s
             </div>
             <div class="astronavidad_control_item">
-                🎯 Parejas: <span class="astronavidad_control_value" id="navidad_pairs">0</span>/8
+                🎯 Parejas: <span class="astronavidad_control_value" id="navidad_pairs">0</span>/10
             </div>
             <button id="navidad_start_btn" class="astronavidad_start_btn" {if !$navidad_stats.can_play}disabled{/if}>▶ Iniciar Juego</button>
         </div>
@@ -327,7 +327,7 @@
     'use strict';
     
     var CONFIG = {$navidad_config_json};
-    var PAIRS = 8;
+    var PAIRS = 10;
     var BASE_PATH = 'styles/theme/gow/minijuego/navidad/';
     var IMAGES = { 
         1: BASE_PATH + 'metal.png', 
@@ -337,7 +337,10 @@
         5: BASE_PATH + 'defensa.png', 
         6: BASE_PATH + 'mo.png', 
         7: BASE_PATH + 'cofres.png', 
-        8: BASE_PATH + 'especial.png' 
+        8: BASE_PATH + 'especial.png',
+        // ASTROIO v2.4.13 — recursos nuevos
+        9: BASE_PATH + 'norio.png', 
+        10: BASE_PATH + 'germanio.png'
     };
     var IMAGE_REVERSO = BASE_PATH + 'reverso.png';
 
@@ -526,7 +529,7 @@
     }
 
     function onEndSuccess(data, won) {
-        var bodyHtml = 'Parejas encontradas: <strong style="color:#00e0ff;">' + data.parejas + '/8</strong>';
+        var bodyHtml = 'Parejas encontradas: <strong style="color:#00e0ff;">' + data.parejas + '/10</strong>';
         var rewardHtml = '';
         if (data.recompensas && data.recompensas.length > 0) {
             rewardHtml = '<div style="margin-top:8px;">';
