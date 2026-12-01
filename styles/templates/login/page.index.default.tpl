@@ -48,6 +48,81 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
 .uxn_age b { font-size: 20px; color: #fff; line-height: 1; }
 .uxn_age small { font-size: 9px; color: #9a9a9a; letter-spacing: 1.5px; font-weight: 700; }
 
+/* 2b. TARJETA DE PRESENTACIÓN DEBAJO DEL PANEL DE ESTADO (v2.4.14) */
+.uxn_intro_strip {
+    background: rgba(10, 15, 25, 0.85) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid #ff5e00 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9) !important;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    padding: 25px 35px !important;
+    text-align: center;
+}
+.uxn_intro_strip p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #e0e0e0 !important;
+    margin: 0 0 18px 0 !important;
+    text-align: center;
+}
+.uxn_intro_btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.uxn_intro_btns .btn {
+    margin: 0;
+    min-width: 230px;
+}
+
+/* 2c. TARJETA ÚLTIMA NOTICIA (v2.4.14) */
+.uxn_noticia_meta {
+    font-size: 11px !important;
+    color: #9a9a9a !important;
+    margin-bottom: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.uxn_noticia_titulo {
+    font-size: 17px !important;
+    font-weight: 700;
+    color: #59d6ff !important;
+    margin-bottom: 12px !important;
+}
+.uxn_noticia_texto {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #e0e0e0 !important;
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 6px;
+    margin-bottom: 10px !important;
+    text-align: left;
+}
+.uxn_noticia_texto img { max-width: 100%; }
+
+/* ✅ FIX v2.4.14 — ESPACIO VACÍO EN LA TARJETA DE ÚLTIMA NOTICIA:
+   Antes el contenido iba centrado verticalmente y, como la noticia es
+   más corta que el formulario de login, quedaba un hueco vacío arriba
+   (la zona marcada en rojo en la captura). Ahora, en pantallas grandes,
+   la tarjeta de noticia aprovecha TODO el alto igual que la tarjeta de
+   Iniciar Sesión: el texto crece para llenar el hueco (con scroll) y
+   el título queda pegado arriba, como en el login. */
+@media (min-width: 1001px) {
+    .uxn_flex_container .box-border .uxn_noticia_texto {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: 420px;
+    }
+    .uxn_flex_container .box-border {
+        justify-content: flex-start;
+    }
+}
+
 /* 3. CONTENEDOR DE LAS 2 CAJAS */
 .uxn_flex_container {
     display: flex;
@@ -255,19 +330,33 @@ document.addEventListener("DOMContentLoaded", function() {
     {/foreach}
 </div>
 
+<!-- ═══ TARJETA DE PRESENTACIÓN (debajo del panel de estado) ═══ -->
+<div class="uxn_intro_strip">
+    {if !empty($descText)}
+        <p>{$descText}</p>
+    {else}
+        <p>AstroIO es un juego de estrategia espacial en tiempo real donde cada decisión cuenta. Construye tu imperio, gestiona recursos, investiga tecnologías, forja alianzas y conquista la galaxia. Aquí la estrategia lo es todo. Solo necesitas un navegador para jugar.</p>
+    {/if}
+    <div class="uxn_intro_btns">
+        <a class="btn" href="index.php?page=register">{$LNG.buttonRegister}</a>
+        <a class="btn" href="index.php?page=screens">{$LNG.buttonScreenshot|default:'Imágenes del juego'}</a>
+    </div>
+</div>
+
 <!-- ═══ CONTENEDOR DE LAS DOS CAJAS ═══ -->
 <div class="uxn_flex_container">
 
-    <!-- TARJETA IZQUIERDA: Descripción y Registro -->
+    <!-- TARJETA IZQUIERDA: Última noticia publicada en el juego (v2.4.14) -->
     <div class="box-border">
-        {if !empty($descText)}
-            <p>{$descText}</p>
+        <h1>Última Noticia</h1>
+        {if !empty($ultimaNoticia)}
+            <p class="uxn_noticia_meta">{$ultimaNoticia.from}</p>
+            <p class="uxn_noticia_titulo">{$ultimaNoticia.title}</p>
+            <div class="uxn_noticia_texto">{$ultimaNoticia.text}</div>
+            <a class="btn" href="index.php?page=news">Ver todas las noticias</a>
         {else}
-            <p>AstroIO es un juego de estrategia espacial en tiempo real donde cada decisión cuenta. Construye tu imperio, gestiona recursos, investiga tecnologías, forja alianzas y conquista la galaxia. Aquí la estrategia lo es todo. Solo necesitas un navegador para jugar.</p>
+            <p>No hay noticias publicadas todavía. En cuanto el equipo publique una noticia, aparecerá aquí.</p>
         {/if}
-        
-        <a class="btn" style="margin-bottom: 15px;" href="index.php?page=register">{$LNG.buttonRegister}</a>
-        <a class="btn" href="index.php?page=screens">{$LNG.buttonScreenshot|default:'Imágenes del juego'}</a>
     </div>
 
     <!-- TARJETA DERECHA: Iniciar Sesión -->
@@ -299,7 +388,48 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 <!-- Cloudflare Turnstile: widget de seguridad en el login -->
                 {if $capaktiv == 1}
-                <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es" style="margin: 5px 0 15px; display: flex; justify-content: center;"></div>
+                <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es" data-retry="auto" data-refresh-expired="auto" data-error-callback="astroTurnstileError" data-expired-callback="astroTurnstileExpired" style="margin: 5px 0 15px; display: flex; justify-content: center;"></div>
+                {literal}
+                <script>
+                // ✅ FIX v2.4.21 — CAPTCHA SILENCIOSO CON AUTO-RECUPERACIÓN:
+                // · Ya NO se muestra NINGÚN mensaje de error en pantalla (el
+                //   aviso naranja con el código de Cloudflare desaparece).
+                // · Si el widget falla o la verificación caduca, se reinicia solo
+                //   y en silencio (reintentos con espera creciente y tope para
+                //   no entrar en bucle).
+                // · Cuando el navegador restaura la página desde su caché (botón
+                //   atrás, volver tras salir del juego), la página se recarga
+                //   sola para que el captcha nazca fresco: desaparecen los
+                //   errores de caché en cadena que bloqueaban el acceso.
+                function astroTurnstileError(errorCode) {
+                    if (window.console) { console.log('[AstroIO][Turnstile] Error del widget: ' + errorCode + ' — reinicio automático en silencio'); }
+                    astroTurnstileReintentar();
+                }
+                function astroTurnstileExpired() {
+                    if (window.console) { console.log('[AstroIO][Turnstile] Verificación caducada — renovando en silencio'); }
+                    astroTurnstileReintentar();
+                }
+                var astroTurnstileIntentos = 0;
+                function astroTurnstileReintentar() {
+                    if (astroTurnstileIntentos >= 3) { return; }
+                    astroTurnstileIntentos++;
+                    setTimeout(function () {
+                        try {
+                            if (window.turnstile) { turnstile.reset(); }
+                        } catch (e) {
+                            if (window.console) { console.log('[AstroIO][Turnstile] El widget aún no está listo para reiniciar'); }
+                        }
+                    }, astroTurnstileIntentos === 1 ? 1500 : (astroTurnstileIntentos === 2 ? 4000 : 8000));
+                }
+                // Si el navegador restaura esta página desde la caché (botón
+                // atrás, volver después de salir del juego), el widget queda en
+                // estado muerto y dispara errores en cadena. Una recarga
+                // automática lo evita por completo.
+                window.addEventListener('pageshow', function (ev) {
+                    if (ev && ev.persisted) { window.location.reload(); }
+                });
+                </script>
+                {/literal}
                 {/if}
 
                 <button id="loginButton" class="btn" type="submit">{$LNG.loginButton}</button>

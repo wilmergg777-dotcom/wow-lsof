@@ -2,10 +2,19 @@
 /**
  * ShowGamesAdminPage.php
  * Panel admin UNIFICADO - Rifas + Loteria
- * AstroIO v2.5
+ * AstroIO v2.6
  * FORMATO FUNCION (NO clase)
  *
- * NOTA: Este archivo es compatible con RaffleHelper v2.5.
+ * v2.6 (2026-12-01) - NORIUM + GERMANIUM:
+ *  - Añadidos 'norium' (Norio) y 'germanium' (Germanio) a los
+ *    desplegables de moneda de pago y de tipo de premio.
+ *  - Toca 3 arrays: $monedas y $tiposPremio en gamesAdminRifasCrear(),
+ *    y $monedas en gamesAdminRifasPremios().
+ *  - El template gamesAdminPage.tpl NO necesita cambios: los <option>
+ *    se generan con {foreach $ga_monedas as $m} y
+ *    {foreach $ga_tipos_premio as $tp}.
+ *
+ * NOTA: Este archivo es compatible con RaffleHelper v3.2.
  * Los premios ya incluyen 'ganador_username' desde getPrizesByRaffle().
  * El template gamesAdminPage.tpl debe mostrar {$premio.ganador_username}.
  */
@@ -97,6 +106,8 @@ function gamesAdminRifas($mode)
         case 'doCrear':     gamesAdminRifasDoCrear();     return;
         case 'finalizadas': gamesAdminRifasFinalizadas(); return;
         case 'ver':         gamesAdminRifasVer();         return;
+        case 'premios':     gamesAdminRifasPremios();     return;  // v2.4.24
+        case 'doPremios':   gamesAdminRifasDoPremios();   return;  // v2.4.24
         case 'forzar':      gamesAdminRifasForzar();      return;
         default:            gamesAdminRifasActivas();     return;
     }
@@ -156,12 +167,15 @@ function gamesAdminRifasCrear()
         exit;
     }
 
+    // ✅ v2.6 — norium y germanium como monedas de pago válidas
     $monedas = [
         ['id' => 'metal',      'nombre' => 'Metal'],
         ['id' => 'crystal',    'nombre' => 'Cristal'],
         ['id' => 'deuterium',  'nombre' => 'Deuterio'],
         ['id' => 'darkmatter', 'nombre' => 'Materia Oscura'],
         ['id' => 'ntx20',      'nombre' => 'NTX-20'],
+        ['id' => 'norium',     'nombre' => 'Norio'],
+        ['id' => 'germanium',  'nombre' => 'Germanio'],
     ];
 
     $duraciones = [
@@ -170,12 +184,15 @@ function gamesAdminRifasCrear()
         ['id' => '15d', 'nombre' => '15 dias'],
     ];
 
+    // ✅ v2.6 — norium y germanium como tipos de premio válidos
     $tiposPremio = [
         ['id' => 'metal',      'nombre' => 'Metal'],
         ['id' => 'crystal',    'nombre' => 'Cristal'],
         ['id' => 'deuterium',  'nombre' => 'Deuterio'],
         ['id' => 'darkmatter', 'nombre' => 'Materia Oscura'],
         ['id' => 'ntx20',      'nombre' => 'NTX-20'],
+        ['id' => 'norium',     'nombre' => 'Norio'],
+        ['id' => 'germanium',  'nombre' => 'Germanio'],
     ];
 
     $template->assign_vars([
@@ -214,7 +231,28 @@ function gamesAdminRifasDoCrear()
         'premios'          => [],
     ];
 
-    if (isset($_POST['premio_tipo']) && is_array($_POST['premio_tipo'])) {
+    // ✅ v2.4.22 - DOS MODOS de premios:
+    //  - "unico":  un regalo específico que reciben TODOS los ganadores
+    //              (según la cantidad de lugares con premio).
+    //  - "varios": lista de regalos, uno por lugar (comportamiento v4.0).
+    $modoPremios = isset($_POST['modo_premios']) ? $_POST['modo_premios'] : 'varios';
+    if ($modoPremios === 'unico') {
+        $regaloTipo = isset($_POST['regalo_unico_tipo']) ? $_POST['regalo_unico_tipo'] : 'ntx20';
+        $regaloCant = isset($_POST['regalo_unico_cantidad']) ? max(1, (int)$_POST['regalo_unico_cantidad']) : 1;
+        $numLugares = isset($_POST['cantidad_lugares']) ? max(1, (int)$_POST['cantidad_lugares']) : 1;
+        if ($numLugares > 20) {
+            $numLugares = 20;
+        }
+        for ($i = 1; $i <= $numLugares; $i++) {
+            $data['premios'][] = [
+                'tipo'     => $regaloTipo,
+                'subtipo'  => null,
+                'cantidad' => $regaloCant,
+                'lugar'    => $i,
+            ];
+        }
+        $data['cantidad_lugares'] = $numLugares;
+    } elseif (isset($_POST['premio_tipo']) && is_array($_POST['premio_tipo'])) {
         foreach ($_POST['premio_tipo'] as $i => $tipo) {
             // ✅ v4.0 — cada premio trae su LUGAR: varios premios con el
             // mismo lugar se los lleva el mismo ganador (0 = auto/secuencial)
@@ -244,6 +282,132 @@ function gamesAdminRifasDoCrear()
         $_SESSION['ga_msg'] = $result['msg'];
         $_SESSION['ga_msg_type'] = 'error';
         header('Location: admin.php?page=gamesadmin&tab=rifas&mode=crear');
+    }
+    exit;
+}
+
+/* ============================================================
+ * v2.4.24 - PREMIOS de una rifa YA CREADA
+ * Permite definir/reemplazar los premios de una rifa activa
+ * desde el panel (sin SQL). Asi cualquier rifa que hubiera
+ * quedado "sin premios" se arregla en 1 minuto y los jugadores
+ * vuelven a ver el bloque PREMIOS completo.
+ * ============================================================ */
+function gamesAdminRifasPremios()
+{
+    global $template;
+
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id <= 0) {
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=activas');
+        exit;
+    }
+
+    $raffle = RaffleHelper::getById($id);
+    if (!$raffle) {
+        $_SESSION['ga_msg'] = 'La rifa no existe';
+        $_SESSION['ga_msg_type'] = 'error';
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=activas');
+        exit;
+    }
+    if ($raffle['estado'] !== 'activo') {
+        $_SESSION['ga_msg'] = 'Solo se pueden cambiar los premios de rifas activas';
+        $_SESSION['ga_msg_type'] = 'error';
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=ver&id=' . $id);
+        exit;
+    }
+
+    // ✅ v2.6 — norium y germanium también en el editor de premios
+    $monedas = [
+        ['id' => 'metal',      'nombre' => 'Metal'],
+        ['id' => 'crystal',    'nombre' => 'Cristal'],
+        ['id' => 'deuterium',  'nombre' => 'Deuterio'],
+        ['id' => 'darkmatter', 'nombre' => 'Materia Oscura'],
+        ['id' => 'ntx20',      'nombre' => 'NTX-20'],
+        ['id' => 'norium',     'nombre' => 'Norio'],
+        ['id' => 'germanium',  'nombre' => 'Germanio'],
+    ];
+
+    // Premios actuales para precargar el formulario (si existen)
+    $premiosActuales = [];
+    if (!empty($raffle['premios']) && is_array($raffle['premios'])) {
+        foreach ($raffle['premios'] as $p) {
+            $premiosActuales[] = [
+                'tipo'     => $p['tipo'],
+                'cantidad' => (int)$p['cantidad'],
+                'lugar'    => ((int)$p['lugar'] > 0) ? (int)$p['lugar'] : (int)$p['orden'],
+            ];
+        }
+    }
+
+    $template->assign_vars([
+        'ga_tab_activa'       => 'rifas',
+        'ga_sub_activa'       => 'premios',
+        'ga_raffle_premios'   => $raffle,
+        'ga_premios_actuales' => $premiosActuales,
+        'ga_hay_premios_act'  => count($premiosActuales) > 0,
+        'ga_monedas_premio'   => $monedas,
+        'ga_msg'              => isset($_SESSION['ga_msg']) ? $_SESSION['ga_msg'] : '',
+        'ga_msg_type'         => isset($_SESSION['ga_msg_type']) ? $_SESSION['ga_msg_type'] : 'info',
+    ]);
+
+    unset($_SESSION['ga_msg']);
+    unset($_SESSION['ga_msg_type']);
+
+    $template->show('gamesAdminPage.tpl');
+}
+
+function gamesAdminRifasDoPremios()
+{
+    global $USER;
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=activas');
+        exit;
+    }
+
+    $raffleId = isset($_POST['id']) ? (int)$_POST['id'] : 0;
+    if ($raffleId <= 0) {
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=activas');
+        exit;
+    }
+
+    // Mismo formato que al crear: lista de premios tipo/cantidad/lugar
+    $premios = [];
+    if (isset($_POST['premio_tipo']) && is_array($_POST['premio_tipo'])) {
+        foreach ($_POST['premio_tipo'] as $i => $tipo) {
+            $cantidad = isset($_POST['premio_cantidad'][$i]) ? (int)$_POST['premio_cantidad'][$i] : 0;
+            $lugar    = isset($_POST['premio_lugar'][$i])    ? (int)$_POST['premio_lugar'][$i]    : 0;
+            if ($cantidad < 1) {
+                continue; // filas vacias se ignoran
+            }
+            $premios[] = [
+                'tipo'     => $tipo,
+                'cantidad' => $cantidad,
+                'lugar'    => $lugar,
+            ];
+        }
+    }
+
+    $adminId = 0;
+    if (isset($USER['id'])) {
+        $adminId = (int)$USER['id'];
+    } elseif (isset($GLOBALS['USER']['id'])) {
+        $adminId = (int)$GLOBALS['USER']['id'];
+    }
+
+    $result = RaffleHelper::setPrizes($raffleId, $adminId, $premios);
+
+    if ($result['ok']) {
+        $_SESSION['ga_msg'] = 'Premios guardados: ' . $result['premios']
+                            . ' premio(s) en ' . $result['lugares'] . ' lugar(es). '
+                            . 'Los jugadores ya pueden verlos en la rifa.';
+        $_SESSION['ga_msg_type'] = 'success';
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=ver&id=' . $raffleId);
+    } else {
+        $_SESSION['ga_msg'] = $result['msg'];
+        $_SESSION['ga_msg_type'] = 'error';
+        header('Location: admin.php?page=gamesadmin&tab=rifas&mode=premios&id=' . $raffleId);
     }
     exit;
 }

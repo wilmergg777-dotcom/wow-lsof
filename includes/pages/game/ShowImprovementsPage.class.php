@@ -85,7 +85,7 @@ class ShowImprovementsPage extends AbstractGamePage {
         $unitId = isset($_GET['unit_id']) ? (int)$_GET['unit_id'] : 204;
         $tab = isset($_GET['tab']) ? $_GET['tab'] : 'equipar';
         $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
-        
+
         $category = ($unitId >= 400) ? 'defense' : 'ship';
         $unitName = isset($this->unitNames[$unitId]) ? $this->unitNames[$unitId] : ('Unidad ' . $unitId);
 
@@ -104,13 +104,16 @@ class ShowImprovementsPage extends AbstractGamePage {
         if (isset($_GET['msg'])) {
             switch ($_GET['msg']) {
                 case 'comprar_ok':
-                    $msgSuccess = '✅ Compra realizada con exito. La mejora ya esta en tu inventario.';
+                    $msgSuccess = '✅ Compra realizada con exito. La mejora ya esta en tu Stock de Mejoras.';
                     break;
                 case 'equipar_ok':
                     $msgSuccess = '✅ Mejora equipada correctamente.';
                     break;
                 case 'desequipar_ok':
-                    $msgSuccess = '✅ Mejora desequipada. Ahora esta en tu inventario (penalizada).';
+                    $msgSuccess = '✅ Mejora desequipada. Ha vuelto a tu Stock de Mejoras conservando su durabilidad: puedes equiparla de nuevo cuando quieras.';
+                    break;
+                case 'desinstalar_ok':
+                    $msgSuccess = '✅ Todas las mejoras equipadas han vuelto a tu Stock de Mejoras (durabilidad conservada).';
                     break;
                 case 'vender_ok':
                     $msgSuccess = '✅ Mejora vendida correctamente.';
@@ -151,6 +154,8 @@ class ShowImprovementsPage extends AbstractGamePage {
             'inventory'          => ImprovementHelper::getInventory($userId),
             'catalog'            => ImprovementHelper::getCatalog($catalogCategory),
             'bonuses'            => ImprovementHelper::getBonuses($userId, $unitId),
+            'unit_info'          => ImprovementHelper::getUnitInfo($unitId),
+            'max_slots'          => ImprovementHelper::MAX_SLOTS,
             'mo'                 => isset($GLOBALS['USER']['darkmatter']) ? $GLOBALS['USER']['darkmatter'] : 0,
             'inv_slots'          => ImprovementHelper::countInventorySlots($userId),
             'compras_hoy'        => $comprasHoy,
@@ -173,7 +178,7 @@ class ShowImprovementsPage extends AbstractGamePage {
         if ($ok) {
             $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=equipar_ok');
         } else {
-            $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=error&text='.urlencode('No se puede equipar: revisa las reglas de progresion escalonada.'));
+            $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=error&text='.urlencode('No se pudo equipar: la mejora debe estar en tu Stock y respetar la progresion escalonada (maximo 1 nivel de diferencia entre ranuras; en una ranura ocupada solo se puede subir de nivel).'));
         }
     }
 
@@ -187,7 +192,21 @@ class ShowImprovementsPage extends AbstractGamePage {
         if ($ok) {
             $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=desequipar_ok');
         } else {
-            $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=error&text='.urlencode('No se pudo quitar la mejora (ya tienes 5 en el inventario).'));
+            $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=error&text='.urlencode('No se pudo quitar la mejora (la ranura ya estaba vacia).'));
+        }
+    }
+
+    // v2.4.26 - Boton DESINSTALAR TODO del Stock de Mejoras
+    public function doUninstallAll() {
+        $userId = (int)$GLOBALS['USER']['id'];
+        $unitId = isset($_POST['unit_id']) ? (int)$_POST['unit_id'] : (isset($_GET['unit_id']) ? (int)$_GET['unit_id'] : 204);
+
+        $quitadas = ImprovementHelper::uninstallAll($userId, $unitId);
+
+        if ($quitadas > 0) {
+            $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=desinstalar_ok');
+        } else {
+            $this->redirectTo('game.php?page=improvements&unit_id='.$unitId.'&msg=error&text='.urlencode('No tienes mejoras equipadas en esta unidad.'));
         }
     }
 
@@ -208,8 +227,10 @@ class ShowImprovementsPage extends AbstractGamePage {
         $userId = (int)$GLOBALS['USER']['id'];
         $itemId = isset($_POST['item_id'])  ? (int)$_POST['item_id']  : 0;
         $qty    = isset($_POST['quantity']) ? (int)$_POST['quantity'] : 1;
+        // v2.4.26: vender directamente desde las ranuras equipadas
+        $preferEq = isset($_POST['prefer_eq']) ? (bool)(int)$_POST['prefer_eq'] : false;
 
-        $result = ImprovementHelper::sell($userId, $itemId, $qty);
+        $result = ImprovementHelper::sell($userId, $itemId, $qty, $preferEq);
 
         if (isset($result['error'])) {
             $this->redirectTo('game.php?page=improvements&tab=vender&msg=error&text='.urlencode($result['error']));

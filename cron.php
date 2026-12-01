@@ -192,21 +192,52 @@ try {
             ':time' => TIMESTAMP
         ));
 
-        // 1. Bloquear las flotas en la tabla de EVENTOS
-        $db->update("UPDATE %%FLEETS_EVENT%% e INNER JOIN %%FLEETS%% f ON e.fleetID = f.fleet_id SET e.`lock` = :token WHERE f.fleet_end_time <= :time", array(
+        // ✅ FIX v2.4.14 (naves huérfanas): AUTO-RECUPERACIÓN DE EVENTOS PERDIDOS.
+        // La flota se envía en 2 pasos (INSERT de la flota + INSERT del evento).
+        // Si el segundo falla (MyISAM no tiene transacciones), la flota existe
+        // pero NO tiene fila en uni1_fleet_event: para el motor no existe, no
+        // llega nunca, no entrega y no vuelve = naves huérfanas. Aquí se recrea
+        // el evento de toda flota vencida que se haya quedado sin evento.
+        // ✅ Database::insert() porque la consulta empieza por INSERT
+        // (Database::update() valida el tipo y rechazaría este INSERT...SELECT).
+        $db->insert("INSERT INTO %%FLEETS_EVENT%% (fleetID, `time`, `lock`)
+SELECT f.fleet_id,
+    CASE
+        WHEN f.fleet_mess = 0 THEN f.fleet_start_time
+        WHEN f.fleet_mess = 1 THEN f.fleet_end_time
+        ELSE f.fleet_end_stay
+    END,
+    NULL
+FROM %%FLEETS%% f
+LEFT JOIN %%FLEETS_EVENT%% e ON e.fleetID = f.fleet_id
+WHERE e.fleetID IS NULL
+AND (CASE
+        WHEN f.fleet_mess = 0 THEN f.fleet_start_time
+        WHEN f.fleet_mess = 1 THEN f.fleet_end_time
+        ELSE f.fleet_end_stay
+    END) <= :timeHeal;", array(
+            ':timeHeal' => TIMESTAMP
+        ));
+
+        // 1. Bloquear las flotas vencidas en la tabla de EVENTOS
+        //    ✅ FIX v2.4.14 (naves huérfanas):
+        //    - Se respeta el candado ADM_LOCK que pone el admin a mano.
+        //    - Un candado ya puesto solo se roba si el evento está vencido
+        //      desde hace más de 600 segundos (candado muerto de un proceso
+        //      que crasheó). Antes se reclamaba TODO cada minuto, incluso
+        //      eventos que otro proceso estaba procesando en ese instante.
+        $db->update("UPDATE %%FLEETS_EVENT%% e INNER JOIN %%FLEETS%% f ON e.fleetID = f.fleet_id SET e.`lock` = :token
+WHERE f.fleet_end_time <= :time
+AND (e.`lock` IS NULL OR (e.`lock` <> 'ADM_LOCK' AND e.`time` <= :stale))", array(
             ':token' => $token,
-            ':time'  => TIMESTAMP
+            ':time'  => TIMESTAMP,
+            ':stale' => TIMESTAMP - 600
         ));
         
         // 2. Ejecutar el motor de flotas
         $fleetHandler = new FlyingFleetHandler();
         $fleetHandler->setToken($token);
         $fleetHandler->run();
-        
-        // 3. Limpiar los candados sobrantes
-        $db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `lock` = :token", array(
-            ':token' => $token
-        ));
     }
 } catch (Throwable $e) {
     @file_put_contents(
@@ -215,6 +246,22 @@ try {
         . ' en ' . $e->getFile() . ':' . $e->getLine() . PHP_EOL,
         FILE_APPEND
     );
+} finally {
+    // 3. ✅ FIX v2.4.14 (naves huérfanas): liberar los candados SIEMPRE.
+    //    Antes la liberación estaba DENTRO del try: si el motor fallaba a
+    //    mitad de pasada, los eventos quedaban con candado muerto para
+    //    siempre y las naves nunca volvían a casa (naves huérfanas).
+    try {
+        $db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `lock` = :token", array(
+            ':token' => $token
+        ));
+    } catch (Throwable $e2) {
+        @file_put_contents(
+            ROOT_PATH . 'cache/astroio_error.log',
+            '['.date('Y-m-d H:i:s').'] ERROR LIBERANDO CANDADOS DE FLOTAS: '.$e2->getMessage() . PHP_EOL,
+            FILE_APPEND
+        );
+    }
 }
 
 // ═══════════════════════════════════════════════════════════════

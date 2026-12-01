@@ -2,9 +2,20 @@
 {block name="content"}
 
 {* ============================================================
-   ASTROIO SHIPYARD v5.9 — SHELL ESTILO BANCO (hero + tabs + cola)
+   ASTROIO SHIPYARD v5.9.1 — SHELL ESTILO BANCO (hero + tabs + cola)
    NOTA: las TARJETAS NEXUS de naves y defensas NO se tocan
    (petición del propietario: el diseño de tarjeta se queda igual).
+   CAMBIOS v5.9.1 (sobre el archivo original del propietario):
+     1. Botones MEJORAS y PLANETARIO en el hero (al lado derecho,
+        como en Edificios), visibles en Hangar y en Defensas.
+     2. Fix del filtro JS: los tabs Hangar/Defensas ya no
+        ocultaban las tarjetas al hacer clic (solo filtran los
+        tabs con data-filter).
+     3. Categorización corregida: civiles son 202, 203, 208, 209,
+        210 y 212. El Bombardero (211), Destructor (213), Estrella
+        de la Muerte (214), Acorazado (215) y Luna Negra (216) pasan
+        a Naves de Combate, que es lo que son.
+   Nada más fue modificado. Estilo NEXUS intacto.
    ============================================================ *}
 
 <style>
@@ -247,8 +258,63 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 }
 .nexus-btn-improve:hover { background: #30363d; color: var(--nexus-title); }
 
+/* ====== v5.9.1: Botones del HERO (Mejoras + Planetario) ====== */
+.nexus-wrap .aui_hero_row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.aui_hero_actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.aui_hbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all .22s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+.aui_hbtn i { font-size: 13px; line-height: 1; }
+.aui_hbtn_planetario {
+    background: rgba(28, 36, 56, .9);
+    border: 1px solid rgba(0, 224, 255, .35);
+    color: #eaf6ff;
+}
+.aui_hbtn_planetario:hover {
+    background: rgba(0, 102, 204, .85);
+    border-color: rgba(0, 224, 255, .7);
+    box-shadow: 0 0 16px rgba(0, 224, 255, .45);
+    color: #ffffff;
+}
+.aui_hbtn_mejoras {
+    background: rgba(120, 53, 15, .55);
+    border: 1px solid rgba(251, 191, 36, .45);
+    color: #fbbf24;
+}
+.aui_hbtn_mejoras:hover {
+    background: rgba(180, 83, 9, .8);
+    border-color: rgba(251, 191, 36, .8);
+    box-shadow: 0 0 16px rgba(251, 191, 36, .4);
+    color: #ffffff;
+}
+
 /* ====== MÓVIL: 2 COLUMNAS EXACTAS ====== */
 @media (max-width: 768px) {
+    .aui_hero_actions { width: 100%; margin-left: 0; justify-content: flex-start; }
+    .aui_hbtn { padding: 6px 12px; font-size: 10px; }
     .nexus-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -276,6 +342,11 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
             <div class="aui_hero_title">
                 <h2>{if $mode == 'defense'}Defensas{else}Hangar{/if}</h2>
                 <div class="sub">{if $mode == 'defense'}Construye las defensas de tu planeta{else}Construye las naves de tu flota{/if}</div>
+            </div>
+            {* ==== v5.9.1: MEJORAS al lado de PLANETARIO (Hangar y Defensas) ==== *}
+            <div class="aui_hero_actions">
+                <a href="game.php?page=improvements" class="aui_hbtn aui_hbtn_mejoras" title="Abrir el sistema de Mejoras"><i class="fas fa-tools"></i> Mejoras</a>
+                <a href="game.php?page=planet" class="aui_hbtn aui_hbtn_planetario" title="Abrir Planetario"><i class="fas fa-globe"></i> Planetario</a>
             </div>
         </div>
     </div>
@@ -327,11 +398,12 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
         <div class="nexus-grid" id="shipyard-grid">
             {foreach $elementList as $ID => $Element}
             
-            {* === LÓGICA DE CATEGORIZACIÓN === *}
-            {assign var="cat" value="combat"} 
-            
-            {* Naves Civiles *}
-            {if $ID == 202 || $ID == 203 || $ID == 208 || $ID == 209 || $ID == 210 || $ID == 211 || $ID == 213 || $ID == 214 || $ID == 215 || $ID == 216}
+            {* === LÓGICA DE CATEGORIZACIÓN (corregida en v5.9.1) === *}
+            {assign var="cat" value="combat"}
+
+            {* Naves Civiles: cargueros, colonizador, reciclador, sonda y satélite solar.
+               (Antes 211/213/214/215/216 quedaban como civiles por error: son de combate) *}
+            {if $ID == 202 || $ID == 203 || $ID == 208 || $ID == 209 || $ID == 210 || $ID == 212}
                 {assign var="cat" value="civil"}
             {/if}
 
@@ -419,7 +491,7 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 {if $mode != 'defense'}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const filterBtns = document.querySelectorAll('.aui_tab');
+    const filterBtns = document.querySelectorAll('.aui_tab[data-filter]');
     const cards = document.querySelectorAll('.nexus-card');
 
     function filterCards(filter) {

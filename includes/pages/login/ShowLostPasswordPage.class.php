@@ -25,216 +25,274 @@
  * ✅ FIX AstroIO v1.1 (Límite de intentos):
  *   - Se modificó la validación en send() para permitir hasta 5 intentos de 
  *     restablecimiento de contraseña en 24 horas.
+ *
+ * ✅ FIX AstroIO v2.4.14 (Cloudflare Turnstile):
+ *   - Esta página seguía validando con el reCAPTCHA viejo de Google usando
+ *     $config->capprivate, pero esa columna ahora guarda la Secret Key de
+ *     Cloudflare Turnstile: con el captcha activado, la recuperación de
+ *     contraseña fallaba SIEMPRE y nadie podía recuperar su acceso.
+ *   - Migrada a Turnstile con el mismo validador que login y registro.
  */
 
 class ShowLostPasswordPage extends AbstractLoginPage
 {
-	public static $requireModule = 0;
+		public static $requireModule = 0;
 
-	function __construct() 
-	{
-		parent::__construct();
-        $this->setWindow('light');
-	}
-	
-	function show() 
-	{
-		$universeSelect	= $this->getUniverseSelector();
-		
-		$this->assign(array(
-			'universeSelect'	=> $universeSelect
-		));
-		
-		$this->display('page.lostPassword.default.tpl');
-	}
-	
-	function newPassword() 
-	{
-		global $LNG;
-		$userID			= HTTP::_GP('u', 0);
-		$validationKey	= HTTP::_GP('k', '');
-
-		$db = Database::get();
-
-		$sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE userID = :userID AND `key` = :validationKey AND `time` > :time AND hasChanged = 0;";
-		$isValid = $db->selectSingle($sql, array(
-			':userID'			=> $userID,
-			':validationKey'	=> $validationKey,
-			':time'				=> (TIMESTAMP - 1800)
-		), 'state');
-
-		if(empty($isValid))
+		function __construct() 
 		{
-			$this->printMessage($LNG['passwordValidInValid'], array(array(
-				'label'	=> $LNG['passwordBack'],
-				'url'	=> 'index.php',
-			)));
-			return;
-		}
-		
-		$newPassword	= uniqid();
-
-		$sql = "SELECT username, email_2 as mail, universe FROM %%USERS%% WHERE id = :userID;";
-		$userData = $db->selectSingle($sql, array(
-			':userID'	=> $userID,
-		));
-
-		// ✅ FIX PHP 8.2: Verificar que $userData sea un array válido
-		if (!is_array($userData) || empty($userData) || !isset($userData['universe']))
-		{
-			$this->printMessage($LNG['passwordValidInValid'], array(array(
-				'label'	=> $LNG['passwordBack'],
-				'url'	=> 'index.php',
-			)));
-			return;
+				parent::__construct();
+		$this->setWindow('light');
 		}
 
-		$config			= Config::get($userData['universe']);
-
-		$MailRAW		= $LNG->getTemplate('email_lost_password_changed');
-		$MailContent	= str_replace(array(
-			'{USERNAME}',
-			'{GAMENAME}',
-			'{GAMEMAIL}',
-			'{PASSWORD}',
-		), array(
-			$userData['username'],
-			$config->game_name.' - '.$config->uni_name,
-			$config->smtp_sendmail,
-			$newPassword,
-		), $MailRAW);
-		
-		$sql = "UPDATE %%USERS%% SET password = :newPassword WHERE id = :userID;";
-		$db->update($sql, array(
-			':userID'		=> $userID,
-			':newPassword'	=> PlayerUtil::cryptPassword($newPassword)
-		));
-
-		require 'includes/classes/Mail.class.php';
-
-		$subject	= sprintf($LNG['passwordChangedMailTitle'], $config->game_name);
-		Mail::send($userData['mail'], $userData['username'], $subject, $MailContent);
-
-		$sql = "UPDATE %%LOSTPASSWORD%% SET hasChanged = 1 WHERE userID = :userID AND `key` = :validationKey;";
-		$db->update($sql, array(
-			':userID'			=> $userID,
-			':validationKey'	=> $validationKey
-		));
-
-		$this->printMessage($LNG['passwordChangedMailSend'], array(array(
-			'label'	=> $LNG['passwordNext'],
-			'url'	=> 'index.php',
-		)));
-	}
-	
-	function send()
-	{
-		global $LNG;
-		$username	= HTTP::_GP('username', '', UTF8_SUPPORT);
-		$mail		= HTTP::_GP('mail', '', true);
-		
-		$errorMessages	= array();
-		
-		if(empty($username))
+		/**
+         * Valida un token de Cloudflare Turnstile contra la API oficial.
+         * (Mismo mecanismo que ShowLoginPage y ShowRegisterPage.)
+         *
+         * @param string      $token     Valor de cf-turnstile-response enviado por el widget.
+         * @param string      $secret    Secret Key de Cloudflare (leída del panel).
+         * @param string|null $remoteIp  IP del cliente (opcional pero recomendado).
+         * @return bool                  true si Cloudflare confirma que el token es válido.
+         */
+		private function validateTurnstile($token, $secret, $remoteIp = null)
 		{
-			$errorMessages[]	= $LNG['passwordUsernameEmpty'];
-		}
-		
-		if(empty($mail))
-		{
-			$errorMessages[]	= $LNG['passwordErrorMailEmpty'];
+				if (empty($token) || empty($secret)) {
+						return false;
+				}
+
+				$postData = array(
+						'secret'   => $secret,
+						'response' => $token,
+				);
+
+				if (!empty($remoteIp)) {
+						$postData['remoteip'] = $remoteIp;
+				}
+
+				$ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+				curl_setopt_array($ch, array(
+						CURLOPT_POST           => true,
+						CURLOPT_POSTFIELDS     => http_build_query($postData),
+						CURLOPT_RETURNTRANSFER => true,
+						CURLOPT_TIMEOUT        => 10,
+						CURLOPT_SSL_VERIFYPEER => true,
+				));
+
+				$response = curl_exec($ch);
+				$curlErr  = curl_error($ch);
+				curl_close($ch);
+
+				if ($response === false) {
+						// No se pudo contactar con Cloudflare: por seguridad, rechazamos.
+						error_log('[AstroIO][Turnstile][LostPassword] cURL error: ' . $curlErr);
+						return false;
+				}
+
+				$result = json_decode($response, true);
+				if (!is_array($result) || empty($result['success'])) {
+						error_log('[AstroIO][Turnstile][LostPassword] Fallo de validación: ' . $response);
+						return false;
+				}
+
+				return true;
 		}
 
-		$config	= Config::get();
-
-		if ($config->capaktiv == 1)
+		function show() 
 		{
-            require('includes/libs/reCAPTCHA/autoload.php');
-
-            $recaptcha = new \ReCaptcha\ReCaptcha($config->capprivate);
-            $resp = $recaptcha->verify(HTTP::_GP('g-recaptcha-response', ''), Session::getClientIp());
-            if (!$resp->isSuccess())
-            {
-                $errorMessages[]	=  $LNG['registerErrorCaptcha'];
-			}
+				$universeSelect = $this->getUniverseSelector();
+				
+				$this->assign(array(
+						'universeSelect'        => $universeSelect
+				));
+				
+				$this->display('page.lostPassword.default.tpl');
 		}
 		
-		if(!empty($errorMessages))
+		function newPassword() 
 		{
-			$message	= implode("<br>\r\n", $errorMessages);
-			$this->printMessage($message, array(array(
-				'label'	=> $LNG['passwordBack'],
-				'url'	=> 'index.php?page=lostPassword',
-			)));
-			return;
+				global $LNG;
+				$userID                 = HTTP::_GP('u', 0);
+				$validationKey  = HTTP::_GP('k', '');
+
+				$db = Database::get();
+
+				$sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE userID = :userID AND `key` = :validationKey AND `time` > :time AND hasChanged = 0;";
+				$isValid = $db->selectSingle($sql, array(
+						':userID'                       => $userID,
+						':validationKey'        => $validationKey,
+						':time'                         => (TIMESTAMP - 1800)
+				), 'state');
+
+				if(empty($isValid))
+				{
+						$this->printMessage($LNG['passwordValidInValid'], array(array(
+								'label' => $LNG['passwordBack'],
+								'url'   => 'index.php',
+						)));
+						return;
+				}
+				
+				$newPassword    = uniqid();
+
+				$sql = "SELECT username, email_2 as mail, universe FROM %%USERS%% WHERE id = :userID;";
+				$userData = $db->selectSingle($sql, array(
+						':userID'       => $userID,
+				));
+
+				// ✅ FIX PHP 8.2: Verificar que $userData sea un array válido
+				if (!is_array($userData) || empty($userData) || !isset($userData['universe']))
+				{
+						$this->printMessage($LNG['passwordValidInValid'], array(array(
+								'label' => $LNG['passwordBack'],
+								'url'   => 'index.php',
+						)));
+						return;
+				}
+
+				$config                 = Config::get($userData['universe']);
+
+				$MailRAW                = $LNG->getTemplate('email_lost_password_changed');
+				$MailContent    = str_replace(array(
+						'{USERNAME}',
+						'{GAMENAME}',
+						'{GAMEMAIL}',
+						'{PASSWORD}',
+				), array(
+						$userData['username'],
+						$config->game_name.' - '.$config->uni_name,
+						$config->smtp_sendmail,
+						$newPassword,
+				), $MailRAW);
+				
+				$sql = "UPDATE %%USERS%% SET password = :newPassword WHERE id = :userID;";
+				$db->update($sql, array(
+						':userID'               => $userID,
+						':newPassword'  => PlayerUtil::cryptPassword($newPassword)
+				));
+
+				require 'includes/classes/Mail.class.php';
+
+				$subject        = sprintf($LNG['passwordChangedMailTitle'], $config->game_name);
+				Mail::send($userData['mail'], $userData['username'], $subject, $MailContent);
+
+				$sql = "UPDATE %%LOSTPASSWORD%% SET hasChanged = 1 WHERE userID = :userID AND `key` = :validationKey;";
+				$db->update($sql, array(
+						':userID'                       => $userID,
+						':validationKey'        => $validationKey
+				));
+
+				$this->printMessage($LNG['passwordChangedMailSend'], array(array(
+						'label' => $LNG['passwordNext'],
+						'url'   => 'index.php',
+				)));
 		}
 		
-		$db = Database::get();
-
-		$sql = "SELECT id FROM %%USERS%% WHERE universe = :universe AND username = :username AND email_2 = :mail;";
-		$userID = $db->selectSingle($sql, array(
-			':universe'	=> Universe::current(),
-			':username'	=> $username,
-			':mail'		=> $mail
-		), 'id');
-
-		// ✅ FIX PHP 8.2: Verificar explícitamente que $userID no sea false/vacío
-		if(empty($userID) || $userID === false)
+		function send()
 		{
-			$this->printMessage($LNG['passwordErrorUnknown'], array(array(
-				'label'	=> $LNG['passwordBack'],
-				'url'	=> 'index.php?page=lostPassword',
-			)));
-			return;
+				global $LNG;
+				$username       = HTTP::_GP('username', '', UTF8_SUPPORT);
+				$mail           = HTTP::_GP('mail', '', true);
+				
+				$errorMessages  = array();
+				
+				if(empty($username))
+				{
+						$errorMessages[]        = $LNG['passwordUsernameEmpty'];
+				}
+				
+				if(empty($mail))
+				{
+						$errorMessages[]        = $LNG['passwordErrorMailEmpty'];
+				}
+
+				$config = Config::get();
+
+				if ($config->capaktiv == 1)
+				{
+						// ✅ v2.4.14 — Cloudflare Turnstile (mismo flujo que login y registro).
+						$turnstileToken = HTTP::_GP('cf-turnstile-response', '');
+						$remoteIp       = Session::getClientIp();
+						if (!$this->validateTurnstile($turnstileToken, $config->capprivate, $remoteIp))
+						{
+								$errorMessages[]        =  $LNG['registerErrorCaptcha'];
+						}
+				}
+				
+				if(!empty($errorMessages))
+				{
+						$message        = implode("<br>\r\n", $errorMessages);
+						$this->printMessage($message, array(array(
+								'label' => $LNG['passwordBack'],
+								'url'   => 'index.php?page=lostPassword',
+						)));
+						return;
+				}
+				
+				$db = Database::get();
+
+				$sql = "SELECT id FROM %%USERS%% WHERE universe = :universe AND username = :username AND email_2 = :mail;";
+				$userID = $db->selectSingle($sql, array(
+						':universe'     => Universe::current(),
+						':username'     => $username,
+						':mail'         => $mail
+				), 'id');
+
+				// ✅ FIX PHP 8.2: Verificar explícitamente que $userID no sea false/vacío
+				if(empty($userID) || $userID === false)
+				{
+						$this->printMessage($LNG['passwordErrorUnknown'], array(array(
+								'label' => $LNG['passwordBack'],
+								'url'   => 'index.php?page=lostPassword',
+						)));
+						return;
+				}
+
+				$sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE userID = :userID AND time > :time AND hasChanged = 0;";
+				$hasChanged = $db->selectSingle($sql, array(
+						':userID'       => $userID,
+						':time'         => (TIMESTAMP - 86400)
+				), 'state');
+
+				// ✅ FIX AstroIO v1.1: Permitir hasta 5 solicitudes en 24 horas
+				if($hasChanged >= 5)
+				{
+						$this->printMessage($LNG['passwordErrorOnePerDay'], array(array(
+								'label' => $LNG['passwordBack'],
+								'url'   => 'index.php?page=lostPassword',
+						)));
+						return;
+				}
+
+				$validationKey  = md5(uniqid());
+												
+				$MailRAW                = $LNG->getTemplate('email_lost_password_validation');
+				
+				$MailContent    = str_replace(array(
+						'{USERNAME}',
+						'{GAMENAME}',
+						'{VALIDURL}',
+				), array(
+						$username,
+						$config->game_name.' - '.$config->uni_name,
+						HTTP_PATH.'index.php?page=lostPassword&mode=newPassword&u='.$userID.'&k='.$validationKey,
+				), $MailRAW);
+				
+				require 'includes/classes/Mail.class.php';
+
+				$subject        = sprintf($LNG['passwordValidMailTitle'], $config->game_name);
+
+				Mail::send($mail, $username, $subject, $MailContent);
+
+				$sql = "INSERT INTO %%LOSTPASSWORD%% SET userID = :userID, `key` = :validationKey, `time` = :timestamp, fromIP = :remoteAddr;";
+				$db->insert($sql, array(
+						':userID'               => $userID,
+						':timestamp'    => TIMESTAMP,
+						':validationKey'=> $validationKey,
+						':remoteAddr'   => Session::getClientIp()
+				));
+
+				$this->printMessage($LNG['passwordValidMailSend'], array(array(
+						'label' => $LNG['passwordNext'],
+						'url'   => 'index.php',
+				)));
 		}
-
-		$sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE userID = :userID AND time > :time AND hasChanged = 0;";
-		$hasChanged = $db->selectSingle($sql, array(
-			':userID'	=> $userID,
-			':time'		=> (TIMESTAMP - 86400)
-		), 'state');
-
-		// ✅ FIX AstroIO v1.1: Permitir hasta 5 solicitudes en 24 horas
-		if($hasChanged >= 5)
-		{
-			$this->printMessage($LNG['passwordErrorOnePerDay'], array(array(
-				'label'	=> $LNG['passwordBack'],
-				'url'	=> 'index.php?page=lostPassword',
-			)));
-			return;
-		}
-
-		$validationKey	= md5(uniqid());
-						
-		$MailRAW		= $LNG->getTemplate('email_lost_password_validation');
-		
-		$MailContent	= str_replace(array(
-			'{USERNAME}',
-			'{GAMENAME}',
-			'{VALIDURL}',
-		), array(
-			$username,
-			$config->game_name.' - '.$config->uni_name,
-			HTTP_PATH.'index.php?page=lostPassword&mode=newPassword&u='.$userID.'&k='.$validationKey,
-		), $MailRAW);
-		
-		require 'includes/classes/Mail.class.php';
-
-		$subject	= sprintf($LNG['passwordValidMailTitle'], $config->game_name);
-
-		Mail::send($mail, $username, $subject, $MailContent);
-
-		$sql = "INSERT INTO %%LOSTPASSWORD%% SET userID = :userID, `key` = :validationKey, `time` = :timestamp, fromIP = :remoteAddr;";
-		$db->insert($sql, array(
-			':userID'		=> $userID,
-			':timestamp'	=> TIMESTAMP,
-			':validationKey'=> $validationKey,
-			':remoteAddr'	=> Session::getClientIp()
-		));
-
-		$this->printMessage($LNG['passwordValidMailSend'], array(array(
-			'label'	=> $LNG['passwordNext'],
-			'url'	=> 'index.php',
-		)));
-	}
 }

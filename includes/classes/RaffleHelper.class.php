@@ -1,7 +1,42 @@
 <?php
 /**
  * RaffleHelper.class.php
- * Sistema de Rifas - AstroIO v3.0 (DUAL RIEL)
+ * Sistema de Rifas - AstroIO v3.3 (DUAL RIEL + AUTOCURA LUGAR + AUTOCURA ENUM + NORIUM + GERMANIUM)
+ *
+ * v3.3 (2026-12-01) - AUTOCURA DE ENUMs (fix "Data truncated for column 'tipo'"):
+ *  - raffle_prizes.tipo, raffles.moneda y raffle_tickets.moneda_pagada
+ *    son columnas ENUM en la BD. Al añadir 'norium' y 'germanium' en
+ *    v3.2, los INSERT fallaban con "Data truncated" porque el ENUM
+ *    no los incluía.
+ *  - Nuevo helper privado ensureEnumHasValues($table, $column, $required)
+ *    que lee el COLUMN_TYPE real desde information_schema, parsea los
+ *    valores actuales con regex, añade los faltantes, y reconstruye el
+ *    ENUM preservando TODOS los valores existentes (incluye 'nave',
+ *    'defensa', 'vip', 'pase', etc.) y el DEFAULT original.
+ *  - 3 wrappers: ensurePrizeTipoEnum(), ensureRaffleMonedaEnum(),
+ *    ensureTicketMonedaEnum().
+ *  - create() y setPrizes() llaman a los 3 wrappers ANTES del primer
+ *    INSERT (en v3.2 solo se autocuraba 'lugar' y era DESPUÉS del
+ *    INSERT del raffle, por eso fallaba al insertar la rifa en germanium).
+ *  - El ALTER se ejecuta con PDO::exec() vía getHandle(), evitando
+ *    los guards "Incorrect Select Query" de la clase Database.
+ *
+ * v3.2 (2026-12-01) - NORIUM + GERMANIUM:
+ *  - Añadidos los recursos 'norium' (Norio) y 'germanium' (Germanio)
+ *    como tipos válidos de premio y de moneda de pago de rifa.
+ *  - Ambos viven en `uni1_planets` (planeta principal), igual que
+ *    metal/crystal/deuterium. Se suman/restan del planeta principal.
+ *  - NO se toca `uni1_users.norium` porque es un pool distinto.
+ *  - Actualizados: getMonedaInfo(), getPremioTexto(), getSaldoJugador(),
+ *    create(), setPrizes(), buyTicket(), deliverPrize().
+ *
+ * v3.1 (fix 2026-11-30) - FIX "Incorrect Select Query" en create()/setPrizes():
+ *  - Reemplazadas las queries "SHOW COLUMNS FROM ... LIKE 'lugar'"
+ *    (que la clase Database de 2Moons rechaza en selectSingle()) por
+ *    SELECT COUNT(*) contra information_schema.COLUMNS.
+ *  - El ALTER TABLE ahora se ejecuta con PDO::exec() via getHandle(),
+ *    sin pasar por los guards de Database.
+ *  - Nuevos helpers privados: tableHasColumn() y ensureLugarColumn().
  *
  * v3.0 (2026-10-30) - DUAL RIEL:
  *  - Detecta el riel del jugador (CUP / QVAPAY).
@@ -20,6 +55,11 @@
  *  - Si un QVAPAY gana, recibe premio × 2 en UNTX-20.
  *    Ej: premio "1000 NTX-20" → QVAPAY recibe 2000 UNTX-20.
  *  - Configurá los premios pensando en esta escala.
+ *
+ * ⚠️ SOBRE NORIUM:
+ *  - `uni1_planets.norium` es el recurso del planeta (producción, minas).
+ *  - `uni1_users.norium` existe pero es un pool distinto NO usado aquí.
+ *    Si tu economía global usa users.norium, avísame para cambiarlo.
  */
 
 if (!defined('MODE')) {
@@ -68,6 +108,189 @@ class RaffleHelper
             NTX20LogHelper::log($userId, $amount, $type, $description, $refId);
         } catch (Exception $e) {
             // silencioso
+        }
+    }
+
+    // ============================================================
+    // v3.1 / v3.3 — HELPERS DE ESQUEMA (fix SHOW COLUMNS + autocura ENUM)
+    // ============================================================
+
+    /**
+     * Comprueba si existe una columna en una tabla usando information_schema
+     * (SELECT, no SHOW) — compatible con los guards "Incorrect Select Query"
+     * de la clase Database de 2Moons.
+     */
+    private static function tableHasColumn($table, $column)
+    {
+        $db = self::db();
+        try {
+            $row = $db->selectSingle(
+                "SELECT COUNT(*) AS c FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE()
+                   AND TABLE_NAME   = :tbl
+                   AND COLUMN_NAME  = :col",
+                [':tbl' => $table, ':col' => $column]
+            );
+            return ($row && isset($row['c']) && (int)$row['c'] > 0);
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Añade la columna `lugar` a raffle_prizes si no existe.
+     * Usa PDO::exec() directamente (evita guards de Database).
+     * Devuelve true si tuvo que alterar la tabla.
+     */
+    private static function ensureLugarColumn($adminId = 0)
+    {
+        $db = self::db();
+        $prefix = self::prefix();
+        $table = $prefix . 'raffle_prizes';
+
+        if (self::tableHasColumn($table, 'lugar')) {
+            return false;
+        }
+
+        try {
+            $db->getHandle()->exec(
+                "ALTER TABLE `" . $table . "`
+                 ADD COLUMN `lugar` int(11) NOT NULL DEFAULT 0 AFTER `orden`"
+            );
+            self::log(0, $adminId, 'schema',
+                      'Columna lugar anadida automaticamente a ' . $table);
+            return true;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /**
+     * v3.3 — Autocura del ENUM raffle_prizes.tipo.
+     * Si la columna es ENUM y no incluye 'norium'/'germanium',
+     * añade los valores que falten preservando los existentes.
+     */
+    private static function ensurePrizeTipoEnum($adminId = 0)
+    {
+        return self::ensureEnumHasValues(
+            self::prefix() . 'raffle_prizes',
+            'tipo',
+            ['norium', 'germanium'],
+            $adminId
+        );
+    }
+
+    /**
+     * v3.3 — Autocura del ENUM raffles.moneda.
+     */
+    private static function ensureRaffleMonedaEnum($adminId = 0)
+    {
+        return self::ensureEnumHasValues(
+            self::prefix() . 'raffles',
+            'moneda',
+            ['norium', 'germanium'],
+            $adminId
+        );
+    }
+
+    /**
+     * v3.3 — Autocura del ENUM raffle_tickets.moneda_pagada.
+     */
+    private static function ensureTicketMonedaEnum($adminId = 0)
+    {
+        return self::ensureEnumHasValues(
+            self::prefix() . 'raffle_tickets',
+            'moneda_pagada',
+            ['untx20', 'norium', 'germanium'],
+            $adminId
+        );
+    }
+
+    /**
+     * v3.3 — Helper genérico: si $table.$column es ENUM y le falta algún
+     * valor de $required, extiende el ENUM conservando:
+     *   - TODOS los valores actuales (parseados del COLUMN_TYPE real).
+     *   - El DEFAULT original.
+     *   - La nulabilidad original (NULL / NOT NULL).
+     * Devuelve true si alteró la tabla. Si la columna NO es ENUM
+     * (es VARCHAR/TEXT/etc.) no hace nada (no hace falta).
+     *
+     * ⚠️ Nota: el parser de valores usa /'([^']*)'/ que asume valores
+     *    ENUM sin comillas escapadas dentro. Para los tipos de recurso
+     *    (metal, norium, germanium...) es seguro. Si en el futuro algún
+     *    valor ENUM contiene una comilla simple, habría que mejorar el
+     *    parser.
+     */
+    private static function ensureEnumHasValues($table, $column, array $required, $adminId = 0)
+    {
+        $db = self::db();
+        try {
+            $row = $db->selectSingle(
+                "SELECT DATA_TYPE    AS dt,
+                        COLUMN_TYPE  AS ct,
+                        COLUMN_DEFAULT AS df,
+                        IS_NULLABLE  AS isnull
+                 FROM information_schema.COLUMNS
+                 WHERE TABLE_SCHEMA = DATABASE()
+                   AND TABLE_NAME   = :tbl
+                   AND COLUMN_NAME  = :col",
+                [':tbl' => $table, ':col' => $column]
+            );
+            if (!$row) return false;
+
+            $dataType = strtolower($row['dt']);
+            if ($dataType !== 'enum') {
+                // Ya es VARCHAR/TEXT: acepta cualquier valor, no toca nada.
+                return false;
+            }
+
+            $colType = $row['ct'];
+            if (!preg_match_all("/'([^']*)'/", $colType, $m)) {
+                return false;
+            }
+            $currentValues = $m[1];
+
+            $needsAlter = false;
+            foreach ($required as $v) {
+                if (!in_array($v, $currentValues, true)) {
+                    $currentValues[] = $v;
+                    $needsAlter = true;
+                }
+            }
+            if (!$needsAlter) return false;
+
+            // Reconstruir el ENUM(...) con TODOS los valores actuales + nuevos
+            $escaped = [];
+            foreach ($currentValues as $v) {
+                $escaped[] = "'" . str_replace("'", "''", $v) . "'";
+            }
+            $newEnum = 'ENUM(' . implode(',', $escaped) . ')';
+
+            // Preservar nulabilidad
+            $isNullable  = (isset($row['isnull']) && strtoupper($row['isnull']) === 'YES');
+            $nullClause  = $isNullable ? 'NULL' : 'NOT NULL';
+
+            // Preservar DEFAULT (si existe y no es NULL literal)
+            $defaultClause = '';
+            if (isset($row['df']) && $row['df'] !== null && strtoupper($row['df']) !== 'NULL') {
+                $defaultClean  = trim($row['df'], "'\"");
+                $defaultClause = " DEFAULT '" . str_replace("'", "''", $defaultClean) . "'";
+            } elseif ($isNullable) {
+                $defaultClause = ' DEFAULT NULL';
+            }
+
+            $db->getHandle()->exec(
+                "ALTER TABLE `" . $table . "` MODIFY COLUMN `" . $column . "` "
+                . $newEnum . " " . $nullClause . $defaultClause
+            );
+
+            self::log(0, $adminId, 'schema',
+                      'ENUM ' . $table . '.' . $column
+                      . ' extendido con: ' . implode(', ', $required));
+
+            return true;
+        } catch (Exception $e) {
+            return false;
         }
     }
 
@@ -175,7 +398,7 @@ class RaffleHelper
     }
 
     // ============================================================
-    // INFO DE MONEDA
+    // INFO DE MONEDA — v3.2 añade norium + germanium
     // ============================================================
 
     /**
@@ -191,6 +414,9 @@ class RaffleHelper
             'deuterium'  => ['nombre' => 'Deuterio',       'icon' => 'D',  'color' => '#66ff99'],
             'darkmatter' => ['nombre' => 'Materia Oscura', 'icon' => 'MO', 'color' => '#aa44ff'],
             'ntx20'      => ['nombre' => 'NTX-20',         'icon' => 'N',  'color' => '#ffaa33'],
+            // ✅ v3.2 — nuevos recursos
+            'norium'     => ['nombre' => 'Norio',          'icon' => 'Nr', 'color' => '#aa66ff'],
+            'germanium'  => ['nombre' => 'Germanio',       'icon' => 'Ge', 'color' => '#ffaa44'],
         ];
 
         if (!isset($map[$moneda])) {
@@ -333,6 +559,37 @@ class RaffleHelper
                 $precioReal = self::getPrecioParaJugador((int)$r['precio_boleto'], $userId);
             }
 
+            // v2.4.22 - premios agrupados por LUGAR + resumen de texto
+            // para que los jugadores vean TODOS los premios sin comprar boleto.
+            $porLugar = [];
+            foreach ($prizes as $p) {
+                $lugar = ((int)$p['lugar'] > 0) ? (int)$p['lugar'] : (int)$p['orden'];
+                $porLugar[$lugar][] = $p;
+            }
+            ksort($porLugar);
+            $premiosPorLugar = [];
+            $resumen = [];
+            foreach ($porLugar as $lugar => $premiosLugar) {
+                $textos = [];
+                foreach ($premiosLugar as $pl) {
+                    $textos[] = $pl['texto'];
+                }
+                // v2.4.23 - $textosJoined se calcula ANTES de usarse
+                // (antes se leia antes de definirse: aviso PHP y valor
+                // nulo/heredado del grupo anterior).
+                $textosJoined = implode(' + ', $textos);
+                $premiosPorLugar[] = [
+                    'lugar'            => $lugar,
+                    'cantidad_premios' => count($premiosLugar),
+                    'textos'           => $textos,
+                    'textos_joined'    => $textosJoined,
+                    'ganador_id'       => isset($premiosLugar[0]['ganador_id']) ? $premiosLugar[0]['ganador_id'] : 0,
+                    'ganador_username' => isset($premiosLugar[0]['ganador_username']) ? $premiosLugar[0]['ganador_username'] : '',
+                    'boleto_ganador'   => isset($premiosLugar[0]['boleto_ganador']) ? $premiosLugar[0]['boleto_ganador'] : 0,
+                ];
+                $resumen[] = 'L' . $lugar . ': ' . $textosJoined;
+            }
+
             $result[] = array_merge($r, [
                 'moneda_nombre'      => $moneda['nombre'],
                 'moneda_icon'        => $moneda['icon'],
@@ -340,6 +597,8 @@ class RaffleHelper
                 'precio_boleto_base' => (int)$r['precio_boleto'],   // base NTX-20
                 'precio_boleto_real' => $precioReal,                // el que paga el jugador
                 'premios'            => $prizes,
+                'premios_por_lugar'  => $premiosPorLugar,   // v2.4.22
+                'premios_resumen'    => implode(' - ', $resumen),  // v2.4.22
                 'premio_principal'   => isset($prizes[0]) ? $prizes[0]['texto'] : 'Sin premio',
                 'pct'                => $pct,
                 'tiempo_restante'    => self::formatTiempo($r['fecha_fin'] - time()),
@@ -373,6 +632,7 @@ class RaffleHelper
     /**
      * Devuelve el texto del premio.
      * Acepta $userId: si es QVAPAY y el tipo es 'ntx20', muestra 'UNTX-20' y cantidad ×2.
+     * v3.2 — Añadidos norium y germanium a los nombres.
      */
     public static function getPremioTexto($prize, $userId = null)
     {
@@ -394,6 +654,9 @@ class RaffleHelper
             'ntx20'      => 'NTX-20',
             'vip'        => 'dias VIP',
             'pase'       => 'niveles de Pase',
+            // ✅ v3.2 — nuevos recursos
+            'norium'     => 'Norio',
+            'germanium'  => 'Germanio',
         ];
 
         // Override del nombre para QVAPAY
@@ -463,9 +726,10 @@ class RaffleHelper
 
     /**
      * Saldo del jugador en una moneda.
-     * - metal, crystal, deuterium -> planeta principal
-     * - darkmatter                 -> uni1_users.darkmatter
-     * - ntx20                      -> uni1_users.{ntx20|untx20} según riel
+     * - metal, crystal, deuterium, norium, germanium -> planeta principal
+     * - darkmatter                                   -> uni1_users.darkmatter
+     * - ntx20                                        -> uni1_users.{ntx20|untx20} según riel
+     * v3.2 — Añadidos norium y germanium como recursos de planeta.
      */
     public static function getSaldoJugador($userId, $moneda)
     {
@@ -490,7 +754,8 @@ class RaffleHelper
             return isset($row['saldo']) ? (int)$row['saldo'] : 0;
         }
 
-        $cols = ['metal', 'crystal', 'deuterium'];
+        // ✅ v3.2 — norium y germanium son recursos de planeta
+        $cols = ['metal', 'crystal', 'deuterium', 'norium', 'germanium'];
         if (!in_array($moneda, $cols)) {
             $moneda = 'metal';
         }
@@ -521,11 +786,18 @@ class RaffleHelper
         if ($data['cantidad_lugares'] < 1 || $data['cantidad_lugares'] > 20) {
             return ['ok' => false, 'msg' => 'Los lugares deben estar entre 1 y 20'];
         }
+        // v2.4.23 - No permitir crear rifas SIN premios: antes se podia
+        // crear una rifa sin filas en raffle_prizes y los jugadores veian
+        // el bloque "Premios" totalmente vacio.
+        if (empty($data['premios']) || !is_array($data['premios'])) {
+            return ['ok' => false, 'msg' => 'Debes definir al menos 1 premio para la rifa'];
+        }
         if (self::countActive() >= 5) {
             return ['ok' => false, 'msg' => 'Ya hay 5 rifas activas (maximo)'];
         }
 
-        $monedasValidas = ['metal', 'crystal', 'deuterium', 'darkmatter', 'ntx20'];
+        // ✅ v3.2 — norium y germanium como monedas válidas
+        $monedasValidas = ['metal', 'crystal', 'deuterium', 'darkmatter', 'ntx20', 'norium', 'germanium'];
         if (!in_array($data['moneda'], $monedasValidas)) {
             return ['ok' => false, 'msg' => 'Moneda invalida'];
         }
@@ -534,6 +806,17 @@ class RaffleHelper
         if (!in_array($data['duracion'], $duraciones)) {
             return ['ok' => false, 'msg' => 'Duracion invalida'];
         }
+
+        // ✅ v3.3 — AUTOCURA DE ENUMs ANTES del primer INSERT.
+        // En v3.2 se autocuraba 'lugar' DESPUÉS del INSERT del raffle,
+        // por eso al crear con moneda='germanium' el INSERT fallaba con
+        // "Data truncated for column 'moneda'" (o 'tipo' al insertar
+        // los premios). Ahora autocuramos los 3 ENUMs ANTES de tocar
+        // ninguna tabla, así el INSERT siempre pasa.
+        self::ensureRaffleMonedaEnum($adminId);
+        self::ensurePrizeTipoEnum($adminId);
+        self::ensureTicketMonedaEnum($adminId);
+        self::ensureLugarColumn($adminId);
 
         $fechaInicio = time();
         $fechaFin = $fechaInicio + self::duracionASegundos($data['duracion']);
@@ -614,10 +897,133 @@ class RaffleHelper
     }
 
     /**
+     * v2.4.24 - Definir/REEMPLAZAR los premios de una rifa YA CREADA.
+     *
+     * Motivo: con la v2.4.22, si la tabla raffle_prizes no tenia la columna
+     * `lugar`, el INSERT de premios fallaba y la rifa quedaba creada SIN
+     * premios (el bloque "PREMIOS (X LUGARES)" se veia vacio para los
+     * jugadores). La v2.4.23 lo evita para rifas NUEVAS, pero las rifas ya
+     * creadas seguian sin premios y sin forma de arreglarlas desde el panel.
+     *
+     * Lo llama el panel admin (tab=rifas mode=doPremios) y:
+     *  - Solo actua sobre rifas en estado 'activo' y sin ganador asignado.
+     *  - Añade la columna `lugar` al vuelo si la tabla es antigua (autocura).
+     *  - v3.3: autocura los ENUMs tipo/moneda/moneda_pagada.
+     *  - Reemplaza TODOS los premios de la rifa por la lista recibida.
+     *  - Sincroniza raffles.cantidad_lugares con los lugares reales.
+     */
+    public static function setPrizes($raffleId, $adminId, $premios)
+    {
+        $db = self::db();
+        $prefix = self::prefix();
+        $raffleId = (int)$raffleId;
+
+        if ($raffleId <= 0) {
+            return ['ok' => false, 'msg' => 'Rifa invalida'];
+        }
+
+        $raffle = $db->selectSingle(
+            "SELECT * FROM `" . $prefix . "raffles` WHERE id = :rid",
+            [':rid' => $raffleId]
+        );
+        if (!$raffle) {
+            return ['ok' => false, 'msg' => 'La rifa no existe'];
+        }
+        if ($raffle['estado'] !== 'activo') {
+            return ['ok' => false, 'msg' => 'La rifa ya esta finalizada: no se pueden cambiar sus premios'];
+        }
+        if (!empty($raffle['ganador_id'])) {
+            return ['ok' => false, 'msg' => 'La rifa ya tiene ganador: no se pueden cambiar sus premios'];
+        }
+
+        if (empty($premios) || !is_array($premios)) {
+            return ['ok' => false, 'msg' => 'Debes definir al menos 1 premio'];
+        }
+        if (count($premios) > 20) {
+            return ['ok' => false, 'msg' => 'Maximo 20 premios por rifa'];
+        }
+
+        // ✅ v3.2 — norium y germanium como tipos de premio válidos
+        $monedasValidas = ['metal', 'crystal', 'deuterium', 'darkmatter', 'ntx20', 'norium', 'germanium'];
+        $limpios = [];
+        foreach ($premios as $p) {
+            $tipo = isset($p['tipo']) ? (string)$p['tipo'] : '';
+            if (!in_array($tipo, $monedasValidas, true)) {
+                return ['ok' => false, 'msg' => 'Tipo de premio invalido: ' . $tipo];
+            }
+            $cantidad = (int)(isset($p['cantidad']) ? $p['cantidad'] : 0);
+            if ($cantidad < 1) {
+                return ['ok' => false, 'msg' => 'La cantidad de cada premio debe ser al menos 1'];
+            }
+            $lugar = (int)(isset($p['lugar']) ? $p['lugar'] : 0);
+            if ($lugar < 0 || $lugar > 20) {
+                $lugar = 0;
+            }
+            $limpios[] = ['tipo' => $tipo, 'cantidad' => $cantidad, 'lugar' => $lugar];
+        }
+        if (count($limpios) === 0) {
+            return ['ok' => false, 'msg' => 'Debes definir al menos 1 premio'];
+        }
+
+        // ✅ v3.3 — AUTOCURA DE ENUMs + columna 'lugar' ANTES del DELETE/INSERT.
+        self::ensureLugarColumn($adminId);
+        self::ensurePrizeTipoEnum($adminId);
+        self::ensureRaffleMonedaEnum($adminId);
+        self::ensureTicketMonedaEnum($adminId);
+
+        // Reemplazar TODOS los premios de la rifa
+        $db->delete(
+            "DELETE FROM `" . $prefix . "raffle_prizes` WHERE raffle_id = :rid",
+            [':rid' => $raffleId]
+        );
+
+        $orden = 1;
+        foreach ($limpios as $p) {
+            $lugar = ($p['lugar'] === 0) ? $orden : $p['lugar'];
+            $db->insert(
+                "INSERT INTO `" . $prefix . "raffle_prizes`"
+                 . " (raffle_id, orden, lugar, tipo, subtipo, cantidad)"
+                 . " VALUES (:rid, :orden, :lugar, :tipo, :subtipo, :cantidad)",
+                [
+                    ':rid'      => $raffleId,
+                    ':orden'    => $orden,
+                    ':lugar'    => $lugar,
+                    ':tipo'     => $p['tipo'],
+                    ':subtipo'  => 0,
+                    ':cantidad' => $p['cantidad'],
+                ]
+            );
+            $orden++;
+        }
+
+        // Sincronizar cantidad_lugares con los lugares REALES definidos
+        $rowLugares = $db->selectSingle(
+            "SELECT COUNT(DISTINCT lugar) AS l FROM `"
+            . $prefix . "raffle_prizes` WHERE raffle_id = :rid",
+            [':rid' => $raffleId]
+        );
+        $lugaresReales = ($rowLugares && !empty($rowLugares['l']))
+            ? max(1, (int)$rowLugares['l']) : 1;
+        if ($lugaresReales !== (int)$raffle['cantidad_lugares']) {
+            $db->update(
+                "UPDATE `" . $prefix . "raffles` SET cantidad_lugares = :l WHERE id = :rid",
+                [':l' => $lugaresReales, ':rid' => $raffleId]
+            );
+        }
+
+        self::log($raffleId, $adminId, 'premios_actualizados',
+                  'Premios definidos/reemplazados: ' . count($limpios) . ' premio(s), '
+                  . $lugaresReales . ' lugar(es)');
+
+        return ['ok' => true, 'premios' => count($limpios), 'lugares' => $lugaresReales];
+    }
+
+    /**
      * Compra un boleto.
      * Si la rifa es en ntx20:
      *  - CUP:    cobra precio × 1 de ntx20
      *  - QVAPAY: cobra precio × 2 de untx20
+     * v3.2 — Añadidos norium y germanium como monedas de planeta.
      */
     public static function buyTicket($raffleId, $userId, $ip = null)
     {
@@ -711,7 +1117,8 @@ class RaffleHelper
                 }
             } else {
                 // ============ MONEDAS EN uni1_planets (planeta principal) ============
-                $cols = ['metal', 'crystal', 'deuterium'];
+                // ✅ v3.2 — norium y germanium incluidos
+                $cols = ['metal', 'crystal', 'deuterium', 'norium', 'germanium'];
                 if (!in_array($moneda, $cols)) throw new Exception('Moneda invalida');
 
                 $planeta = $db->selectSingle(
@@ -849,6 +1256,22 @@ class RaffleHelper
             $lugaresOrdenados = array_keys($porLugar);
             sort($lugaresOrdenados);
 
+            // v2.4.23 - Rifa sin premios definidos: cerrarla sin sorteo en
+            // vez de romper (antes $ganadores[0] fallaba con la lista vacia
+            // y la rifa quedaba finalizada a medias).
+            if (count($lugaresOrdenados) === 0) {
+                $db->update(
+                    "UPDATE `" . $prefix . "raffles` SET
+                     estado = 'finalizado', fecha_sorteo = :fecha
+                     WHERE id = :rid",
+                    [':fecha' => time(), ':rid' => (int)$raffleId]
+                );
+                self::log($raffleId, 0, 'finalizado',
+                          'Cerrada sin sorteo: no tiene premios definidos');
+                $pdo->commit();
+                return ['ok' => false, 'msg' => 'La rifa no tiene premios definidos: se cerro sin sorteo'];
+            }
+
             $semilla = random_int(1, 999999999);
             mt_srand($semilla);
 
@@ -955,6 +1378,7 @@ class RaffleHelper
      *    · CUP:    suma cantidad × 1 en ntx20
      *    · QVAPAY: suma cantidad × 2 en untx20
      * - Resto igual que antes.
+     * v3.2 — norium y germanium se entregan al planeta principal.
      */
     public static function deliverPrize($userId, $prize, $raffleId, $boleto)
     {
@@ -1033,8 +1457,9 @@ class RaffleHelper
         }
         $planetId = (int)$planeta['id'];
 
-        // 3) METAL / CRISTAL / DEUTERIO -> planeta principal
-        if (in_array($tipo, ['metal', 'crystal', 'deuterium'])) {
+        // 3) METAL / CRISTAL / DEUTERIO / NORIO / GERMANIO -> planeta principal
+        // ✅ v3.2 — norium y germanium incluidos
+        if (in_array($tipo, ['metal', 'crystal', 'deuterium', 'norium', 'germanium'])) {
             $col = $tipo;
             $db->update(
                 "UPDATE `" . $prefix . "planets` 
@@ -1182,6 +1607,8 @@ class RaffleHelper
                 'max_boletos'      => $r['max_boletos'],
                 'pct'              => $r['pct'],
                 'premio_texto'     => $r['premio_principal'],
+                'premios_resumen'  => $r['premios_resumen'],   // v2.4.22 - todos los premios
+                'lugares'          => count($r['premios_por_lugar']),  // v2.4.22
                 'precio_boleto'    => $r['precio_boleto_real'],  // 🆕 v3.0 — ya ajustado
                 'moneda_nombre'    => $r['moneda_nombre'],
                 'moneda_icon'      => $r['moneda_icon'],

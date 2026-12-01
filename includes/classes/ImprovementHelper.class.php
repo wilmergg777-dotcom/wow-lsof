@@ -1,12 +1,30 @@
 <?php
 /**
- * AstroIO - ImprovementHelper v1.7
- * Sistema de Mejoras para Naves y Defensas
+ * AstroIO - ImprovementHelper v1.8 (v2.4.26)
+ * Sistema de Mejoras para Naves y Defensas - REDESIGN COMPLETO
  * Archivo: includes/classes/ImprovementHelper.class.php
+ *
+ * Cambios v2.4.26:
+ *  - 10 ranuras de equipacion (antes 4).
+ *  - Desequipar NO penaliza: la mejora vuelve al Stock conservando su
+ *    durabilidad y se puede equipar de nuevo cuando se quiera.
+ *  - Equipar una ranura ocupada ya NO destruye la mejora anterior:
+ *    tambien vuelve al Stock completa.
+ *  - Vender funciona aunque la mejora este equipada (se desequipa sola)
+ *    y el precio de venta es el mismo equipada o desequipada (40%).
+ *  - Boton DESINSTALAR TODO (vuelta de todas las ranuras al Stock).
+ *  - getUnitInfo(): datos de la unidad para el panel estilo nuevo
+ *    (fuego rapido, estructura, ataque, escudo, carga, velocidad, consumo).
  */
 
 class ImprovementHelper
 {
+    /**
+     * v2.4.26 - Numero de ranuras de equipacion por unidad.
+     * Antes eran 4 (tabla users_improvements_eq, columna slot).
+     */
+    const MAX_SLOTS = 10;
+
     private static function prefix(): string
     {
         if (defined('DB_PREFIX')) return DB_PREFIX;
@@ -17,6 +35,33 @@ class ImprovementHelper
     // ============================================
     // UTILIDADES DE ICONOS Y ESPECIFICACIONES
     // ============================================
+
+    /**
+     * v2.4.22 - Imagen de cada mejora (estilo del proyecto).
+     * Cada cadena (chain_id) tiene su imagen SVG en
+     * styles/images/improvements/chain_<id>.svg. Fallback: generic.svg.
+     */
+    public static function imgForChain($chainId): string
+    {
+        $cid = (int)$chainId;
+        $file = 'styles/images/improvements/chain_' . $cid . '.svg';
+        if ($cid > 0 && defined('ROOT_PATH') && is_file(ROOT_PATH . $file)) {
+            return $file;
+        }
+        return 'styles/images/improvements/generic.svg';
+    }
+
+    /**
+     * v2.4.22 - Nivel en numeros romanos (estilo del Stock de Mejoras).
+     */
+    public static function romanLevel($level): string
+    {
+        $map = [1 => 'I', 2 => 'II', 3 => 'III', 4 => 'IV', 5 => 'V',
+                6 => 'VI', 7 => 'VII', 8 => 'VIII', 9 => 'IX', 10 => 'X',
+                11 => 'XI', 12 => 'XII', 13 => 'XIII', 14 => 'XIV', 15 => 'XV'];
+        $lv = (int)$level;
+        return isset($map[$lv]) ? $map[$lv] : (string)$lv;
+    }
 
     public static function getStatIcon($stat): string
     {
@@ -102,12 +147,16 @@ class ImprovementHelper
             } else {
                 $row['icon_display'] = '📦';
             }
+            $row['img'] = self::imgForChain(isset($row['chain_id']) ? $row['chain_id'] : 0);
+            $row['roman'] = self::romanLevel(isset($row['level']) ? $row['level'] : 1);
             $row['spec'] = self::getSpec($row);
 
             // Sobrescribimos el precio con el valor calculado
             if (isset($row['level'])) {
                 $type = isset($row['type']) ? $row['type'] : 'simple';
                 $row['price'] = self::getCalculatedPrice((int)$row['level'], $type);
+                // v2.4.26: precio de venta (40%, igual equipada o desequipada)
+                $row['sell_price'] = floor(((int)$row['price']) * 0.40);
             }
         }
         return $rows;
@@ -283,6 +332,8 @@ class ImprovementHelper
         // Sobrescribimos el precio con el valor calculado
         if ($item) {
             $item['price'] = self::getCalculatedPrice((int)$item['level'], $item['type']);
+            // v2.4.26: precio de venta (40%, igual equipada o desequipada)
+            $item['sell_price'] = floor(((int)$item['price']) * 0.40);
         }
 
         return $item;
@@ -297,7 +348,7 @@ class ImprovementHelper
         global $db;
         $prefix = self::prefix();
         $rows = $db->select(
-            "SELECT i.*, c.chain_name, c.icon, c.level, c.category, c.type, c.price, c.stat1, c.stat2
+            "SELECT i.*, c.chain_id, c.chain_name, c.icon, c.level, c.category, c.type, c.price, c.stat1, c.stat2
              FROM `".$prefix."users_improvements_inv` i
              JOIN `".$prefix."improvements_catalog` c ON i.item_id = c.id
              WHERE i.user_id = :uid
@@ -327,7 +378,7 @@ class ImprovementHelper
         global $db;
         $prefix = self::prefix();
         $rows = $db->select(
-            "SELECT e.*, c.chain_name, c.icon, c.stat1, c.stat2, c.type
+            "SELECT e.*, c.chain_id, c.chain_name, c.icon, c.stat1, c.stat2, c.type
              FROM `".$prefix."users_improvements_eq` e
              JOIN `".$prefix."improvements_catalog` c ON e.item_id = c.id
              WHERE e.user_id = :uid AND e.unit_id = :unit
@@ -336,7 +387,11 @@ class ImprovementHelper
         );
         $rows = self::enrich($rows);
 
-        $eq = [1 => null, 2 => null, 3 => null, 4 => null];
+        // v2.4.26: 10 ranuras (antes 4)
+        $eq = [];
+        for ($s = 1; $s <= self::MAX_SLOTS; $s++) {
+            $eq[$s] = null;
+        }
         foreach ($rows as $row) {
             $eq[(int)$row['slot']] = $row;
         }
@@ -348,23 +403,26 @@ class ImprovementHelper
         $newItem = self::getItem($newItemId);
         if (!$newItem) return false;
 
+        $slot = (int)$slot;
+        // v2.4.26: ranuras 1 a 10
+        if ($slot < 1 || $slot > self::MAX_SLOTS) return false;
+
         $newLevel = (int)$newItem['level'];
         $equipped = self::getEquipped($userId, $unitId);
         $currentInSlot = $equipped[$slot];
 
-        if ($newLevel > 1) {
-            // Regla estricta: Debe actualizar el item existente en ESTA misma ranura
-            if (!$currentInSlot || (int)$currentInSlot['level'] !== $newLevel - 1) {
-                return false;
-            }
-        } else {
-            // Si es nivel 1, la ranura debe estar vacía
-            if ($currentInSlot) {
+        if ($currentInSlot) {
+            // v2.4.26: en una ranura ocupada solo se permite SUBIR de nivel
+            // (la mejora anterior vuelve al Stock completa, no se destruye)
+            if ((int)$currentInSlot['level'] !== $newLevel - 1) {
                 return false;
             }
         }
+        // v2.4.26: en una ranura VACIA se puede equipar cualquier nivel.
+        // Asi una mejora desequipada se puede equipar de nuevo sin perder
+        // su nivel ni su durabilidad.
 
-        // Verificar regla de progresión escalonada (máx 1 nivel de diferencia entre ranuras)
+        // Regla de progresion escalonada (max 1 nivel de diferencia entre ranuras)
         $levels = [];
         foreach ($equipped as $s => $item) {
             if ($item && $s != $slot) { // Excluir el item de esta ranura porque lo vamos a reemplazar
@@ -392,29 +450,27 @@ class ImprovementHelper
         $item = self::getItem($itemId);
         if (!$item) return false;
         $level = (int)$item['level'];
+        $slot  = (int)$slot;
 
-        // 1. Eliminar el item actual en esta ranura (destruye el nivel inferior)
-        $db->delete(
-            "DELETE FROM `".$prefix."users_improvements_eq`
-             WHERE `user_id` = :uid AND `unit_id` = :unit AND `slot` = :slot",
-            [':uid' => (int)$userId, ':unit' => (int)$unitId, ':slot' => (int)$slot]
+        // v2.4.26: la mejora tiene que estar en el Stock para poder equiparla
+        $have = $db->selectSingle(
+            "SELECT `quantity` FROM `".$prefix."users_improvements_inv`
+             WHERE `user_id` = :uid AND `item_id` = :item",
+            [':uid' => (int)$userId, ':item' => (int)$itemId]
         );
+        if (!$have || (int)$have['quantity'] < 1) return false;
 
-        // 2. Insertar el nuevo item equipado
-        $db->insert(
-            "INSERT INTO `".$prefix."users_improvements_eq`
-             (`user_id`, `unit_id`, `slot`, `item_id`, `level`)
-             VALUES (:uid, :unit, :slot, :item, :lvl)",
-            [
-                ':uid'   => (int)$userId,
-                ':unit'  => (int)$unitId,
-                ':slot'  => (int)$slot,
-                ':item'  => (int)$itemId,
-                ':lvl'   => $level
-            ]
-        );
+        $equipped = self::getEquipped($userId, $unitId);
+        $currentInSlot = $equipped[$slot];
 
-        // 3. Descontar del inventario
+        // 1. v2.4.26: si habia una mejora en la ranura vuelve al Stock
+        //    completa (antes se destruia). Sin penalizacion y conservando
+        //    su nivel y su durabilidad.
+        if ($currentInSlot) {
+            self::returnItemToInventory($userId, (int)$currentInSlot['item_id']);
+        }
+
+        // 2. Descontar el nuevo item del inventario
         $db->update(
             "UPDATE `".$prefix."users_improvements_inv` SET `quantity` = `quantity` - 1
              WHERE `user_id` = :uid AND `item_id` = :item",
@@ -427,7 +483,36 @@ class ImprovementHelper
             [':uid' => (int)$userId, ':item' => (int)$itemId]
         );
 
-        self::log($userId, 'equipar', "Equipo item $itemId en unidad $unitId slot $slot");
+        // 3. Guardar la mejora en la ranura
+        if ($currentInSlot) {
+            $db->update(
+                "UPDATE `".$prefix."users_improvements_eq`
+                 SET `item_id` = :item, `level` = :lvl
+                 WHERE `user_id` = :uid AND `unit_id` = :unit AND `slot` = :slot",
+                [
+                    ':uid'  => (int)$userId,
+                    ':unit' => (int)$unitId,
+                    ':slot' => $slot,
+                    ':item' => (int)$itemId,
+                    ':lvl'  => $level
+                ]
+            );
+        } else {
+            $db->insert(
+                "INSERT INTO `".$prefix."users_improvements_eq`
+                 (`user_id`, `unit_id`, `slot`, `item_id`, `level`)
+                 VALUES (:uid, :unit, :slot, :item, :lvl)",
+                [
+                    ':uid'   => (int)$userId,
+                    ':unit'  => (int)$unitId,
+                    ':slot'  => $slot,
+                    ':item'  => (int)$itemId,
+                    ':lvl'   => $level
+                ]
+            );
+        }
+
+        self::log($userId, 'equipar', "Equipo item $itemId en unidad $unitId slot $slot (10 ranuras)");
         return true;
     }
 
@@ -436,51 +521,26 @@ class ImprovementHelper
         global $db;
         $prefix = self::prefix();
 
+        $slot = (int)$slot;
         $equipped = self::getEquipped($userId, $unitId);
         if (!$equipped[$slot]) return false;
 
         $itemId = (int)$equipped[$slot]['item_id'];
 
-        // VALIDACION: Maximo 5 unidades en inventario
-        $checkInv = $db->selectSingle(
-            "SELECT * FROM `".$prefix."users_improvements_inv`
-             WHERE `user_id` = :uid AND `item_id` = :item",
-            [':uid' => (int)$userId, ':item' => $itemId]
-        );
-
-        if ($checkInv && (int)$checkInv['quantity'] >= 5) {
-            return false;
-        }
-
         // Eliminar de equipadas
         $db->delete(
             "DELETE FROM `".$prefix."users_improvements_eq`
              WHERE `user_id` = :uid AND `unit_id` = :unit AND `slot` = :slot",
-            [':uid' => (int)$userId, ':unit' => (int)$unitId, ':slot' => (int)$slot]
+            [':uid' => (int)$userId, ':unit' => (int)$unitId, ':slot' => $slot]
         );
 
-        // Añadir al inventario (marcada como penalizada)
-        if ($checkInv) {
-            $db->update(
-                "UPDATE `".$prefix."users_improvements_inv`
-                 SET `quantity` = `quantity` + 1, `is_penalized` = 1
-                 WHERE `id` = :id",
-                [':id' => (int)$checkInv['id']]
-            );
-        } else {
-            $db->insert(
-                "INSERT INTO `".$prefix."users_improvements_inv`
-                 (`user_id`, `item_id`, `quantity`, `is_penalized`, `fecha_obtencion`)
-                 VALUES (:uid, :item, 1, 1, :time)",
-                [
-                    ':uid'  => (int)$userId,
-                    ':item' => $itemId,
-                    ':time' => time()
-                ]
-            );
-        }
+        // v2.4.26: la mejora vuelve al Stock SIN penalizacion y conservando
+        // su durabilidad (antes se marcaba como penalizada y vendia al 20%).
+        // Sin limite de unidades: una mejora desequipada nunca se pierde y
+        // el jugador la puede equipar de nuevo cuando quiera.
+        self::returnItemToInventory($userId, $itemId);
 
-        self::log($userId, 'desequipar', "Desequipo item $itemId de unidad $unitId slot $slot");
+        self::log($userId, 'desequipar', "Desequipo item $itemId de unidad $unitId slot $slot (durabilidad conservada)");
         return true;
     }
 
@@ -624,7 +684,7 @@ class ImprovementHelper
     // VENDER
     // ============================================
 
-    public static function sell($userId, $itemId, $quantity = 1): array
+    public static function sell($userId, $itemId, $quantity = 1, $preferEquipped = false): array
     {
         global $db;
         $prefix = self::prefix();
@@ -638,27 +698,66 @@ class ImprovementHelper
              WHERE `user_id` = :uid AND `item_id` = :item",
             [':uid' => (int)$userId, ':item' => (int)$itemId]
         );
+        $invQty = ($inv && (int)$inv['quantity'] > 0) ? (int)$inv['quantity'] : 0;
 
-        if (!$inv || (int)$inv['quantity'] < $quantity) {
+        // v2.4.26: para la venta NO importa si la mejora esta desequipada o no:
+        // las unidades equipadas en las ranuras tambien se pueden vender
+        // (se desequipan solas al venderlas).
+        $eqRows = $db->select(
+            "SELECT * FROM `".$prefix."users_improvements_eq`
+             WHERE `user_id` = :uid AND `item_id` = :item ORDER BY `slot` ASC",
+            [':uid' => (int)$userId, ':item' => (int)$itemId]
+        );
+        $eqCount = $eqRows ? count($eqRows) : 0;
+
+        $total = $invQty + $eqCount;
+        if ($total < $quantity) {
             return ['error' => 'No tienes suficientes unidades'];
         }
 
-        $porcentaje = $inv['is_penalized'] ? 0.20 : 0.40;
-        $precioVenta = floor($item['price'] * $porcentaje) * $quantity;
+        // v2.4.26: precio de venta 40% SIEMPRE. Ya no existe la penalizacion
+        // del 20%: da igual si la mejora estuvo equipada o desequipada.
+        $precioVenta = floor($item['price'] * 0.40) * $quantity;
 
-        $db->update(
-            "UPDATE `".$prefix."users_improvements_inv` SET `quantity` = `quantity` - :qty
-             WHERE `id` = :id",
-            [':qty' => $quantity, ':id' => (int)$inv['id']]
-        );
+        // Decidir de donde salen las unidades vendidas
+        if ($preferEquipped) {
+            $fromEq  = min($quantity, $eqCount);
+            $fromInv = $quantity - $fromEq;
+        } else {
+            $fromInv = min($quantity, $invQty);
+            $fromEq  = $quantity - $fromInv;
+        }
 
-        $db->delete(
-            "DELETE FROM `".$prefix."users_improvements_inv`
-             WHERE `id` = :id AND `quantity` <= 0",
-            [':id' => (int)$inv['id']]
-        );
+        // 1) Consumir del Stock
+        if ($fromInv > 0 && $inv) {
+            $db->update(
+                "UPDATE `".$prefix."users_improvements_inv` SET `quantity` = `quantity` - :qty
+                 WHERE `id` = :id",
+                [':qty' => $fromInv, ':id' => (int)$inv['id']]
+            );
 
-        // 🆕 Sumar MO en base de datos y actualizar variable global
+            $db->delete(
+                "DELETE FROM `".$prefix."users_improvements_inv`
+                 WHERE `id` = :id AND `quantity` <= 0",
+                [':id' => (int)$inv['id']]
+            );
+        }
+
+        // 2) Consumir de las ranuras equipadas (se desequipan al vender)
+        if ($fromEq > 0 && $eqRows) {
+            $borradas = 0;
+            foreach ($eqRows as $row) {
+                if ($borradas >= $fromEq) break;
+                $db->delete(
+                    "DELETE FROM `".$prefix."users_improvements_eq` WHERE `id` = :id",
+                    [':id' => (int)$row['id']]
+                );
+                $borradas++;
+            }
+            self::log($userId, 'vender', "Vendio $borradas x item $itemId directamente desde las ranuras");
+        }
+
+        // Sumar MO en base de datos y actualizar variable global
         $db->update(
             "UPDATE `".$prefix."users` SET `darkmatter` = `darkmatter` + :gan WHERE `id` = :uid",
             [':gan' => $precioVenta, ':uid' => (int)$userId]
@@ -747,6 +846,147 @@ class ImprovementHelper
 
         self::log($userId, 'fusionar', "Fusiono 3 x item $itemId en item ".$nextItem['id']);
         return ['success' => true];
+    }
+
+    // ============================================
+    // v2.4.26 - DEVOLVER AL STOCK (sin penalizacion)
+    // ============================================
+
+    /**
+     * Devuelve una mejora al inventario del jugador conservando todo:
+     * sin marcarla como penalizada (is_penalized = 0) y sin limites.
+     * Se usa al desequipar y al reemplazar una mejora por otra mejor.
+     */
+    private static function returnItemToInventory($userId, $itemId): void
+    {
+        global $db;
+        $prefix = self::prefix();
+
+        $check = $db->selectSingle(
+            "SELECT * FROM `".$prefix."users_improvements_inv`
+             WHERE `user_id` = :uid AND `item_id` = :item",
+            [':uid' => (int)$userId, ':item' => (int)$itemId]
+        );
+
+        if ($check) {
+            $db->update(
+                "UPDATE `".$prefix."users_improvements_inv`
+                 SET `quantity` = `quantity` + 1, `is_penalized` = 0
+                 WHERE `id` = :id",
+                [':id' => (int)$check['id']]
+            );
+        } else {
+            $db->insert(
+                "INSERT INTO `".$prefix."users_improvements_inv`
+                 (`user_id`, `item_id`, `quantity`, `is_penalized`, `fecha_obtencion`)
+                 VALUES (:uid, :item, 1, 0, :time)",
+                [
+                    ':uid'  => (int)$userId,
+                    ':item' => (int)$itemId,
+                    ':time' => time()
+                ]
+            );
+        }
+    }
+
+    // ============================================
+    // v2.4.26 - DESINSTALAR TODO
+    // ============================================
+
+    /**
+     * Quita TODAS las mejoras equipadas de la unidad y las devuelve al
+     * Stock conservando su durabilidad. Devuelve cuantas se quitaron.
+     */
+    public static function uninstallAll($userId, $unitId): int
+    {
+        $equipped = self::getEquipped($userId, $unitId);
+        $quitadas = 0;
+
+        for ($s = 1; $s <= self::MAX_SLOTS; $s++) {
+            if (!empty($equipped[$s]) && self::unequip($userId, $unitId, $s)) {
+                $quitadas++;
+            }
+        }
+
+        if ($quitadas > 0) {
+            self::log($userId, 'desinstalar_todo', "Desinstalo $quitadas mejoras de unidad $unitId");
+        }
+
+        return $quitadas;
+    }
+
+    // ============================================
+    // v2.4.26 - DATOS DE LA UNIDAD (panel estilo nuevo)
+    // ============================================
+
+    /**
+     * Datos de la nave/defensa para el panel superior de la pagina de
+     * mejoras: fuego rapido, estructura, ataque, escudo, capacidad,
+     * velocidad y consumo. Usa las variables globales del juego.
+     */
+    public static function getUnitInfo($unitId): array
+    {
+        global $pricelist, $CombatCaps, $reslist;
+
+        $unitId = (int)$unitId;
+
+        $info = [
+            'is_fleet'    => false,
+            'is_defense'  => false,
+            'engine_tech' => 0,
+            'structure'   => 0,
+            'attack'      => 0,
+            'shield'      => 0,
+            'capacity'    => 0,
+            'speed'       => 0,
+            'consumption' => 0,
+            'rf_to'       => [],
+            'rf_from'     => [],
+        ];
+
+        $isFleet   = isset($reslist['fleet']) && in_array($unitId, $reslist['fleet']);
+        $isDefense = isset($reslist['defense']) && in_array($unitId, $reslist['defense']);
+
+        $info['is_fleet']   = $isFleet;
+        $info['is_defense'] = $isDefense;
+
+        if ($isFleet && isset($pricelist[$unitId])) {
+            $info['structure']   = (int)($pricelist[$unitId]['cost'][901] + $pricelist[$unitId]['cost'][902]);
+            $info['attack']      = isset($CombatCaps[$unitId]['attack']) ? (int)$CombatCaps[$unitId]['attack'] : 0;
+            $info['shield']      = isset($CombatCaps[$unitId]['shield']) ? (int)$CombatCaps[$unitId]['shield'] : 0;
+            $info['capacity']    = isset($pricelist[$unitId]['capacity']) ? (int)$pricelist[$unitId]['capacity'] : 0;
+            $info['speed']       = isset($pricelist[$unitId]['speed']) ? (int)$pricelist[$unitId]['speed'] : 0;
+            $info['consumption'] = isset($pricelist[$unitId]['consumption']) ? (int)$pricelist[$unitId]['consumption'] : 0;
+            $info['engine_tech'] = isset($pricelist[$unitId]['tech']) ? (int)$pricelist[$unitId]['tech'] : 0;
+        } elseif ($isDefense && isset($pricelist[$unitId])) {
+            $info['structure']   = (int)($pricelist[$unitId]['cost'][901] + $pricelist[$unitId]['cost'][902]);
+            $info['attack']      = isset($CombatCaps[$unitId]['attack']) ? (int)$CombatCaps[$unitId]['attack'] : 0;
+            $info['shield']      = isset($CombatCaps[$unitId]['shield']) ? (int)$CombatCaps[$unitId]['shield'] : 0;
+        } else {
+            return $info;
+        }
+
+        // Fuego rapido que esta unidad hace contra otras
+        if (isset($CombatCaps[$unitId]['sd']) && is_array($CombatCaps[$unitId]['sd'])) {
+            foreach ($CombatCaps[$unitId]['sd'] as $targetId => $shots) {
+                if ($shots > 0) {
+                    $info['rf_to'][(int)$targetId] = (int)$shots;
+                }
+            }
+        }
+
+        // Fuego rapido que otras unidades hacen contra esta
+        $allUnits = array_merge(
+            isset($reslist['fleet']) ? $reslist['fleet'] : [],
+            isset($reslist['defense']) ? $reslist['defense'] : []
+        );
+        foreach ($allUnits as $other) {
+            if (isset($CombatCaps[$other]['sd'][$unitId]) && $CombatCaps[$other]['sd'][$unitId] > 0) {
+                $info['rf_from'][(int)$other] = (int)$CombatCaps[$other]['sd'][$unitId];
+            }
+        }
+
+        return $info;
     }
 
     // ============================================

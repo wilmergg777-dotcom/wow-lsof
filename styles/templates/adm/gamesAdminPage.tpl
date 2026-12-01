@@ -296,7 +296,7 @@
 /* Premios - Filas dinamicas */
 .astrogames_premio_row {
     display: grid;
-    grid-template-columns: 80px 1fr 120px 40px;
+    grid-template-columns: 80px 1fr 110px 70px 40px;
     gap: 8px;
     align-items: center;
     padding: 8px;
@@ -488,7 +488,7 @@
         <table class="astrogames_table">
             <thead>
                 <tr>
-                    <th>ID</th><th>Titulo</th><th>Boletos</th><th>Precio</th><th>Termina</th><th>Acciones</th>
+                    <th>ID</th><th>Titulo</th><th>Premios</th><th>Boletos</th><th>Precio</th><th>Termina</th><th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -496,11 +496,19 @@
                 <tr>
                     <td>#{$r.id}</td>
                     <td>{$r.titulo}</td>
+                    <td>
+                        {if $r.premios|@count > 0}
+                        <span class="astrogames_badge activo">{$r.premios|@count} premio{if $r.premios|@count > 1}s{/if}</span>
+                        {else}
+                        <span class="astrogames_badge" style="background:rgba(239,68,68,0.2);color:#ff8888;border:1px solid rgba(239,68,68,0.5);">&#9873; SIN PREMIOS</span>
+                        {/if}
+                    </td>
                     <td>{$r.boletos_vendidos} / {$r.max_boletos}</td>
                     <td>{$r.precio_boleto} {$r.moneda_nombre}</td>
                     <td>{$r.tiempo_restante}</td>
                     <td>
                         <a href="admin.php?page=gamesadmin&tab=rifas&mode=ver&id={$r.id}" class="astrogames_btn">Ver</a>
+                        <a href="admin.php?page=gamesadmin&tab=rifas&mode=premios&id={$r.id}" class="astrogames_btn {if $r.premios|@count == 0}gold{/if}" title="Definir o cambiar los premios de esta rifa">Premios</a>
                         <a href="admin.php?page=gamesadmin&tab=rifas&mode=forzar&id={$r.id}" class="astrogames_btn gold" onclick="return confirm('Forzar sorteo ahora?');">Sortear</a>
                     </td>
                 </tr>
@@ -602,6 +610,41 @@
             </div>
 
             <div class="astrogames_form_group">
+                <label>Modo de premios</label>
+                <div class="astrogames_radio_group" id="astrogames_modo_premios">
+                    <label>
+                        <input type="radio" name="modo_premios" value="varios" checked>
+                        Varios regalos (premio por lugar)
+                    </label>
+                    <label>
+                        <input type="radio" name="modo_premios" value="unico">
+                        Un regalo específico para todos los ganadores
+                    </label>
+                </div>
+                <small style="color:#8899aa;font-size:10px;display:block;margin-top:6px;">
+                    🎁 <b>Varios regalos:</b> defines una lista de regalos y cada LUGAR recibe el suyo
+                    (1º → regalo 1, 2º → regalo 2...). Se sortea un boleto ganador por lugar.<br>
+                    🏆 <b>Un regalo específico:</b> defines UN solo regalo y TODOS los ganadores
+                    (los lugares que marque "Cantidad de lugares") reciben el mismo regalo.
+                </small>
+            </div>
+
+            <div class="astrogames_form_group" id="astrogames_regalo_unico_box" style="display:none;">
+                <label>Regalo único para cada ganador</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <select name="regalo_unico_tipo" style="flex:0 0 auto;">
+                        {foreach $ga_tipos_premio as $tp}
+                        <option value="{$tp.id}">{$tp.nombre}</option>
+                        {/foreach}
+                    </select>
+                    <input type="number" name="regalo_unico_cantidad" min="1" value="100" placeholder="Cantidad" style="flex:0 0 140px;">
+                </div>
+                <small style="color:#8899aa;font-size:10px;display:block;margin-top:6px;">
+                    Cada uno de los "Cantidad de lugares" ganadores recibirá ESTE regalo completo.
+                </small>
+            </div>
+
+            <div class="astrogames_form_group">
                 <label>Premios (con su lugar)</label>
                 <div id="astrogames_premios_wrap">
                     <div class="astrogames_premio_row">
@@ -620,8 +663,9 @@
                     <button type="button" class="astrogames_btn green" id="astrogames_add_premio">+ Agregar Premio</button>
                 </div>
                 <small style="color:#8899aa;font-size:10px;display:block;margin-top:8px;">
-                    ✅ v4.0 — Cada premio lleva su número de LUGAR. Puedes poner VARIOS premios con el MISMO lugar:
-                    todos se los lleva el mismo ganador de ese lugar. Se sortea un boleto ganador por lugar.
+                    ✅ v4.0 — Modo "Varios regalos": cada premio lleva su número de LUGAR. Puedes poner VARIOS
+                    premios con el MISMO lugar: todos se los lleva el mismo ganador de ese lugar.
+                    Los jugadores ven estos premios ANTES de comprar el boleto.
                 </small>
             </div>
 
@@ -709,6 +753,35 @@
 
         actualizarOrdenes();
     })();
+
+    /* ============================================================
+     * ASTROIO v2.4.22 - Alternar modo de premios (varios / unico)
+     * ============================================================ */
+    (function() {
+        var radios = document.querySelectorAll('input[name="modo_premios"]');
+        var boxUnico = document.getElementById('astrogames_regalo_unico_box');
+        var wrapEl = document.getElementById('astrogames_premios_wrap');
+        var grupoPremios = wrapEl ? wrapEl.parentNode : null;
+        if (!radios.length || !boxUnico) return;
+
+        function aplicarModo() {
+            var modo = 'varios';
+            for (var i = 0; i < radios.length; i++) {
+                if (radios[i].checked) { modo = radios[i].value; break; }
+            }
+            if (modo === 'unico') {
+                boxUnico.style.display = '';
+                if (grupoPremios) grupoPremios.style.display = 'none';
+            } else {
+                boxUnico.style.display = 'none';
+                if (grupoPremios) grupoPremios.style.display = '';
+            }
+        }
+        for (var j = 0; j < radios.length; j++) {
+            radios[j].addEventListener('change', aplicarModo);
+        }
+        aplicarModo();
+    })();
     </script>
     {/if}
 
@@ -741,6 +814,8 @@
                     <td>{if $p.ganador_username}<b style="color:#66ff99;">{$p.ganador_username}</b>{elseif $p.ganador_id}User #{$p.ganador_id}{else}-{/if}</td>
                     <td>{if $p.boleto_ganador}#{$p.boleto_ganador}{else}-{/if}</td>
                 </tr>
+                {foreachelse}
+                <tr><td colspan="4" style="text-align:center;color:#ff8888;padding:10px;">&#9873; Esta rifa no tiene premios definidos. Usa el bot&oacute;n &quot;Gestionar Premios&quot; para a&ntilde;adirlos: los jugadores ven el bloque PREMIOS vacio hasta que los definas.</td></tr>
                 {/foreach}
             </tbody>
         </table>
@@ -771,11 +846,151 @@
         <a href="admin.php?page=gamesadmin&tab=rifas&mode=activas" class="astrogames_btn">Volver</a>
         {if $ga_raffle.estado == 'activo'}
         <a href="admin.php?page=gamesadmin&tab=rifas&mode=forzar&id={$ga_raffle.id}" class="astrogames_btn gold" onclick="return confirm('Forzar sorteo ahora?');">Forzar Sorteo</a>
+        <a href="admin.php?page=gamesadmin&tab=rifas&mode=premios&id={$ga_raffle.id}" class="astrogames_btn">Gestionar Premios</a>
         {/if}
     </div>
     {/if}
 
+    {* Rifas - Premios de una rifa ya creada (v2.4.24) *}
+    {if $ga_sub_activa == 'premios' && isset($ga_raffle_premios)}
+    <div class="astrogames_panel">
+        <div class="astrogames_title">Premios de la Rifa #{$ga_raffle_premios.id} &mdash; {$ga_raffle_premios.titulo}</div>
+
+        {if !$ga_hay_premios_act}
+        <div style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.5);color:#ff8888;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:11.5px;text-align:left;line-height:1.6;">
+            &#9873; <b>Esta rifa NO tiene premios definidos.</b><br>
+            Por eso los jugadores ven el bloque &quot;PREMIOS (X LUGARES)&quot; vacio.
+            Define los premios en la lista de abajo y pulsa GUARDAR PREMIOS:
+            apareceran al instante en la pagina de la rifa para todos los jugadores.
+        </div>
+        {/if}
+
+        <table class="astrogames_table">
+            <tr><th style="width:200px;">Moneda de la rifa</th><td>{$ga_raffle_premios.moneda_nombre}</td></tr>
+            <tr><th>Boletos</th><td>{$ga_raffle_premios.boletos_vendidos} / {$ga_raffle_premios.max_boletos}</td></tr>
+            <tr><th>Lugares actuales</th><td>{$ga_raffle_premios.cantidad_lugares}</td></tr>
+            <tr><th>Estado</th><td><span class="astrogames_badge {$ga_raffle_premios.estado}">{$ga_raffle_premios.estado}</span></td></tr>
+        </table>
+
+        <form method="POST" action="admin.php?page=gamesadmin&tab=rifas&mode=doPremios" style="margin-top:12px;">
+            <input type="hidden" name="id" value="{$ga_raffle_premios.id}">
+
+            <div class="astrogames_form_group">
+                <label>Lista de premios (cada premio con su lugar)</label>
+                <div id="astrogames_premios_wrap2">
+                    {if $ga_hay_premios_act}
+                    {foreach $ga_premios_actuales as $pa}
+                    <div class="astrogames_premio_row">
+                        <span class="astrogames_premio_orden">PREMIO {$pa@iteration}</span>
+                        <select name="premio_tipo[]">
+                            {foreach $ga_monedas_premio as $mp}
+                            <option value="{$mp.id}" {if $mp.id == $pa.tipo}selected{/if}>{$mp.nombre}</option>
+                            {/foreach}
+                        </select>
+                        <input type="number" name="premio_cantidad[]" min="1" value="{$pa.cantidad}" title="Cantidad">
+                        <input type="number" name="premio_lugar[]" min="1" max="20" value="{$pa.lugar}" title="Lugar: varios premios con el mismo lugar se los lleva el mismo ganador">
+                        <button type="button" class="astrogames_premio_del" title="Eliminar">X</button>
+                    </div>
+                    {/foreach}
+                    {else}
+                    <div class="astrogames_premio_row">
+                        <span class="astrogames_premio_orden">PREMIO 1</span>
+                        <select name="premio_tipo[]">
+                            {foreach $ga_monedas_premio as $mp}
+                            <option value="{$mp.id}">{$mp.nombre}</option>
+                            {/foreach}
+                        </select>
+                        <input type="number" name="premio_cantidad[]" min="1" value="100" title="Cantidad">
+                        <input type="number" name="premio_lugar[]" min="1" max="20" value="1" title="Lugar">
+                        <button type="button" class="astrogames_premio_del" title="Eliminar">X</button>
+                    </div>
+                    {/if}
+                </div>
+                <div style="text-align:center;margin-top:10px;">
+                    <button type="button" class="astrogames_btn green" id="astrogames_add_premio2">+ Agregar Premio</button>
+                </div>
+                <small style="color:#8899aa;font-size:10px;display:block;margin-top:8px;line-height:1.6;">
+                    Cada premio lleva su numero de LUGAR. Varios premios con el MISMO lugar se los lleva
+                    el mismo ganador. Ejemplo: 4 premios en lugares 1,2,3,4 = 4 lugares ganadores.
+                    Al guardar, los premios se ven al instante en la pagina de la rifa (sin comprar boleto).
+                </small>
+            </div>
+
+            <div style="text-align:center; margin-top:14px;">
+                <button type="submit" class="astrogames_btn gold">GUARDAR PREMIOS</button>
+                <a href="admin.php?page=gamesadmin&tab=rifas&mode=ver&id={$ga_raffle_premios.id}" class="astrogames_btn">Cancelar</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+    /* ============================================================
+     * ASTROIO v2.4.24 - Premios de rifa existente: filas dinamicas
+     * ============================================================ */
+    (function() {
+        var wrap = document.getElementById('astrogames_premios_wrap2');
+        var btnAdd = document.getElementById('astrogames_add_premio2');
+        if (!wrap || !btnAdd) return;
+
+        var tiposOptions = '';
+        {foreach $ga_monedas_premio as $mp}
+        tiposOptions += '<option value="{$mp.id}">{$mp.nombre}</option>';
+        {/foreach}
+
+        function actualizarOrdenes() {
+            var rows = wrap.querySelectorAll('.astrogames_premio_row');
+            for (var i = 0; i < rows.length; i++) {
+                var span = rows[i].querySelector('.astrogames_premio_orden');
+                if (span) span.textContent = 'PREMIO ' + (i + 1);
+                var lug = rows[i].querySelector('input[name="premio_lugar[]"]');
+                if (lug && (parseInt(lug.value, 10) < 1 || isNaN(parseInt(lug.value, 10)))) lug.value = i + 1;
+            }
+        }
+
+        function bindDelete(btn) {
+            btn.addEventListener('click', function() {
+                var rows = wrap.querySelectorAll('.astrogames_premio_row');
+                if (rows.length <= 1) {
+                    alert('Debe haber al menos 1 premio');
+                    return;
+                }
+                btn.parentNode.parentNode.removeChild(btn.parentNode);
+                actualizarOrdenes();
+            });
+        }
+
+        var botonesDel = wrap.querySelectorAll('.astrogames_premio_del');
+        for (var i = 0; i < botonesDel.length; i++) {
+            bindDelete(botonesDel[i]);
+        }
+
+        btnAdd.addEventListener('click', function() {
+            var rows = wrap.querySelectorAll('.astrogames_premio_row');
+            if (rows.length >= 20) {
+                alert('Maximo 20 premios');
+                return;
+            }
+            var html = '<div class="astrogames_premio_row">';
+            html += '<span class="astrogames_premio_orden">PREMIO ' + (rows.length + 1) + '</span>';
+            html += '<select name="premio_tipo[]">' + tiposOptions + '</select>';
+            html += '<input type="number" name="premio_cantidad[]" min="1" value="100" placeholder="Cantidad">';
+            html += '<input type="number" name="premio_lugar[]" min="1" max="20" value="' + (rows.length + 1) + '" placeholder="Lugar">';
+            html += '<button type="button" class="astrogames_premio_del" title="Eliminar">X</button>';
+            html += '</div>';
+            var temp = document.createElement('div');
+            temp.innerHTML = html;
+            var newRow = temp.firstChild;
+            wrap.appendChild(newRow);
+            bindDelete(newRow.querySelector('.astrogames_premio_del'));
+            actualizarOrdenes();
+        });
+
+        actualizarOrdenes();
+    })();
+    </script>
     {/if}
+
+{/if}
 
     {* ==================== LOTERIA ==================== *}
     {if $ga_tab_activa == 'loteria'}

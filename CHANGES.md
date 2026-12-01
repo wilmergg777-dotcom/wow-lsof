@@ -1,3 +1,146 @@
+### AstroIO v2.4.26 — 01.12.2026 — Rediseño completo de Mejoras: 10 ranuras, Stock nuevo y venta libre
+
+- **🧩 10 ranuras de equipación (antes 4)**
+  <br>• Cada nave y defensa ahora tiene 10 ranuras (Slots) para equipar mejoras.
+  <br>• Las bonificaciones se aplican igual en combate y flotas: cualquier mejora de las 10 ranuras cuenta.
+- **🖼️ Interfaz nueva (estilo Slots / Stock de Mejoras)**
+  <br>• Panel superior con la imagen de la unidad, fuego rápido contra/de otras unidades y estadísticas
+  (Puntos de Estructura, Poder de ataque, Integridad del Escudo, Capacidad de carga, Velocidad base,
+  Consumo de combustible) con el nombre del propulsor, como en la foto de referencia.
+  <br>• Fila de 10 Slots con insignia de nivel en romanos; clic en ranura vacía para instalar, clic en
+  ranura ocupada para gestionar la mejora.
+  <br>• Sección "Stock de Mejoras" con cuadrícula de 30 espacios y botón DESINSTALAR TODO (vuelve todas
+  las mejoras al Stock conservando la durabilidad).
+  <br>• Botones COMPRAR y VENDER siempre visibles en la barra del Stock; popups con las acciones de cada mejora.
+- **🧤 Desequipar conserva la durabilidad y permite re-equipar**
+  <br>• Al desequipar, la mejora vuelve al Stock SIN penalización (antes quedaba "penalizada" y vendía al 20%).
+  <br>• La mejora desequipada conserva su nivel y se puede equipar de nuevo en cualquier momento.
+  <br>• Al reemplazar una mejora por una superior en la misma ranura, la anterior YA NO se destruye: vuelve al Stock.
+- **💰 Vender libre (Comprar y Vender)**
+  <br>• El precio de venta es el 40% del precio de compra SIEMPRE: da igual si la mejora está equipada o desequipada.
+  <br>• Se puede vender una mejora directamente estando equipada: se desequipa sola de la ranura (botón preferente en el popup
+  y sección "Equipadas" en la pestaña Vender).
+  <br>• La pestaña Comprar y la pestaña Vender se rediseñan con el mismo estilo nuevo.
+
+### AstroIO v2.4.22 — 30.11.2026 — Rifas con premios visibles y Mejoras con imágenes
+
+- **🎰 Sistema de Rifas: premios visibles SIN comprar el boleto**
+  <br>• La lista de rifas (jugador) ahora muestra TODOS los premios por lugar (L1, L2, L3...)
+  con la insignia "N lugares con premio". Antes solo se veía el primer premio.
+  <br>• El widget de resumen (Resumen/Overview) muestra el mismo detalle completo.
+  <br>• El detalle de cada rifa y el sorteo por lugares ya existentes se mantienen.
+- **🎰 Admin: DOS modos de premios al crear una rifa**
+  <br>• **Varios regalos (premio por lugar):** lista de regalos; cada lugar recibe el suyo
+  (1º → regalo 1, 2º → regalo 2...). Permite varios premios con el mismo lugar.
+  <br>• **Un regalo específico:** un único regalo que reciben TODOS los ganadores,
+  según la "cantidad de lugares con premio" (1 a 20).
+  <br>• El nº de lugares ganadores se sincroniza automáticamente con los premios definidos.
+- **🔧 Sistema de Mejoras: imagen para cada mejora (estilo del proyecto)**
+  <br>• 38 imágenes SVG nuevas (37 cadenas + genérica) en `styles/images/improvements/`.
+  <br>• Insignia de nivel en números romanos (I-XV) sobre cada imagen, en ranuras,
+  Stock de Mejoras, tienda y venta — estilo "ficha de componente".
+  <br>• El inventario ahora se titula "Stock de Mejoras" y los chips R1-R4 instalan la mejora.
+- **🔧 Acceso a Mejoras desde Hangar y Defensa**
+  <br>• Nueva cabecera en Hangar y Defensa con botón **Mejoras** al lado del botón **Planetario**.
+  <br>• Cada nave/defensa conserva su botón MEJORA para abrir sus mejoras directas.
+
+---
+
+### AstroIO Beta v2.4.14 — 30.11.2026 — FIX Naves Huérfanas, FAQ y Insignia VIP
+
+- **🚢 Corrección crítica: transportes que no entregaban la carga (naves huérfanas, 2ª fase)**
+  El síntoma que reportaban los jugadores: las naves de transporte llegaban al planeta
+  destino, se enviaban los mensajes de "flota ha llegado" (a veces repetidos), pero los
+  recursos seguían como estaban: no se descargaban y las naves no regresaban nunca.
+  Causa confirmada y probada: el mensaje de llegada se enviaba ANTES de descargar la
+  carga, así que cualquier fallo en la descarga dejaba la flota atascada con los
+  mensajes ya mandados (y el cron viejo relanzaba la llegada cada minuto: bucle de
+  mensajes). Se reconstruyó `MissionCaseTransport::TargetEvent()`:
+  <br>• Reclamo EXCLUSIVO de la entrega: solo el primer proceso que pasa
+    `fleet_mess` de 0 a 1 descarga la carga — elimina dobles entregas y mensajes
+    repetidos si web y cron procesan la flota a la vez.
+  <br>• La carga se descarga PRIMERO; los mensajes de llegada se envían AL FINAL con
+    las cantidades reales. Si la descarga falla, no hay mensaje falso y el
+    auto-rescate devuelve la flota a casa con la carga a bordo (nada se pierde).
+  <br>• `StoreGoodsToPlanet()`: columnas calificadas (`p.metal`, `u.darkmatter`,
+    `p.norium`, `p.germanium`) para blindar el UPDATE multi-tabla.
+  <br>• `class.FlyingFleetHandler.php`: CORREGIDO parse error fatal en las SQL del
+    auto-rescate (faltaban las comillas de cierre) y el rescate ahora pone
+    `fleet_mess = 1` (regreso real por ReturnEvent, antes quedaba como ataque).
+  <br>• `includes/FleetHandler.php`: el `require` del motor ahora está dentro del
+    try/catch (un archivo roto no tumba la página ni deja candados puestos).
+  <br>• `cron.php`: auto-recuperación de EVENTOS PERDIDOS — si una flota vencida no
+    tiene fila en `uni1_fleet_event` (se perdió al enviar), el evento se recrea
+    solo y la flota se procesa en el siguiente tick.
+  <br>• Nuevo `SQL-v2.4.14-REPARAR-NAVESHUERFANAS.sql` para sanear de una vez las
+    flotas ya atascadas en el VPS (libera candados muertos y recrea eventos
+    perdidos en uni1–uni5; respeta ADM_LOCK).
+  <br>• Prueba de confirmación incluida (`sim_fleet_transport.py`): el escenario con
+    el código viejo reproduce el bug exacto (mensajes repetidos, 0 entregas,
+    flota atascada) y con el fix nuevo la flota entrega en destino, o vuelve a
+    casa con la carga si algo falla.
+
+- **📚 FAQ (Preguntas Frecuentes) completamente actualizada**
+  La guía para jugadores nuevos estaba desactualizada respecto a todo lo añadido
+  al proyecto. Ahora:
+  <br>• Nuevo **Paso 4: guía de construcción paso a paso (1-40)** con el orden
+    recomendado completo (solar, minas, deuterio, robots, laboratorio, hangar y
+    las 2 primeras investigaciones), con las notas de energía de cada paso y
+    consejos para completarla.
+  <br>• 15 secciones avanzadas nuevas: Norium y Germanium, Mercado y Mercado
+    Cruzado (con comisiones), Banco/Contenedores/Banco de Alianza, Comerciante
+    de Recursos, Razas-Facciones-Árbol de Talentos, VIP Prime, Tienda NTX-20 y
+    Pase de Batalla, Cueva Pirata/Mini Torneos/Lotería/Rifas, PvE (Imperio
+    Caído, Torneo del Devorador, Crisis, Bastión Asediado), Asteroides, Clima y
+    Boost de fin de semana, Guerra WAR y Arena PvP, Tareas/Referidos/Eventos,
+    Mejoras de naves y defensas, y Galaxia 3D/APKs/Descargas.
+
+- **🌟 Estadísticas: insignia VIP dorada en lugar de la estrella**
+  En la tabla de puntuación, los jugadores con VIP activo ya no se marcan con la
+  estrellita de texto (⭐): ahora llevan la **insignia VIP dorada** oficial
+  (escudo con corona y alas azules, `styles/theme/gow/img/vip_badge.png`), con
+  brillo animado, tooltip "Jugador VIP" y tamaño adaptado también al móvil.
+
+- **🚑 Corrección crítica: naves huérfanas (flotas que nunca volvían a casa)**
+  Las flotas quedaban volando para siempre con sus naves atrapadas cuando el motor
+  de flotas fallaba a mitad de pasada. Causa: los candados de la tabla
+  `uni1_fleet_event` quedaban "muertos" (puestos por un proceso que crasheó) y
+  ninguna condición de reclamo podía tomarlos de nuevo.
+  <br>• `cron.php`: la liberación de candados ahora está en un bloque `finally`
+    y se ejecuta SIEMPRE, aunque el motor falle.
+  <br>• `includes/FleetHandler.php`: ídem para la ruta web; además ahora se
+    recuperan solos los candados muertos (evento vencido hace más de 600 s) y se
+    respeta el candado `ADM_LOCK` que pone el administrador a mano.
+  <br>• `class.FlyingFleetHandler.php`: blindaje por flota — el error de UNA flota
+    ya no congela todo el lote; se registra en `cache/asteroid_error.log` y si la
+    misma flota falla 3 veces recibe AUTO-RESCATE (regreso forzado a casa, mismo
+    mecanismo que el botón "Desbloquear" del admin), con contador en
+    `cache/fleet_rescue.json`.
+  <br>• Las flotas atascadas actuales se recuperan solas con el fix + el SQL de
+    reparación incluido (ver el punto de transportes más arriba).
+
+- **🔐 Cloudflare Turnstile: página de Recuperar Contraseña migrada**
+  La página "Recuperar contraseña" seguía validando con el reCAPTCHA viejo de
+  Google usando la clave de Cloudflare: con el captcha activado la recuperación
+  fallaba SIEMPRE.
+  <br>• Migrada al mismo Turnstile que login y registro (widget + siteverify).
+  <br>• Revisión general: login, registro y panel admin están correctos.
+
+- **🖥️ Login: presentación bajo el panel de estado + última noticia**
+  La tarjeta de presentación (descripción + botones de registro e imágenes)
+  ahora sale directamente debajo del panel de estado del servidor, y su lugar
+  lo ocupa una tarjeta con la ÚLTIMA NOTICIA publicada en el juego (título,
+  fecha/autor, texto y botón para ver todas las noticias).
+  <br>• Si no hay noticias publicadas muestra un mensaje elegante.
+
+- **🧬 Raza y Facción: la página de cuentas nuevas ahora es idéntica al estilo del juego**
+  La página `game.php?page=racefaction` (que se ve al crear una cuenta nueva)
+  usaba un CSS propio incompleto: imágenes gigantes sin marco y tarjetas de
+  facciones sin bonos (usaba campos que no existen en la tabla de facciones).
+  <br>• Reconstruida con el mismo estilo exacto de las páginas de Raza y de
+    Facción del juego (tarjetas glass, bonos correctos, estado actual).
+  <br>• La primera elección sigue siendo gratuita; el flujo de confirmación no cambia.
+
 ### AstroIO Beta v2.4.13 — 28.11.2026
 
 **Versión actual de AstroIO**
@@ -171,7 +314,7 @@
   
   • Agradecemos vuestra paciencia y apoyo mientras seguimos trabajando para ofrecer una experiencia cada vez más completa y divertida dentro de AstroIO.
 
-	
+        
 ### AstroIO Beta v2.3.4 — 17.11.2026
 - **🏆 Expansión del Sistema de Logros (Oficiales) — ✅ DISPONIBLE**
   Se ha ampliado el Sistema de Logros actual para incluir una nueva categoría basada en el progreso de los Oficiales. Ahora los jugadores recibirán recompensas adicionales de Materia Oscura al mejorar sus oficiales, igual que ocurría con edificios e investigaciones.
@@ -663,7 +806,7 @@ planetario entre ataque y defensa:
 
 ---
 
-### _v2.0.1	Danter14 14.08.2018_
+### _v2.0.1     Danter14 14.08.2018_
 [Modules] :
 - none
 
@@ -682,7 +825,7 @@ planetario entre ataque y defensa:
 [Panel administration] :
 - none
 
-### _v2.0.0	Danter14 17.02.2018_
+### _v2.0.0     Danter14 17.02.2018_
 [Modules] :
 - Percentage with bar and text for real-time resources
 - Number of players connect

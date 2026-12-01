@@ -1,7 +1,10 @@
 {extends file="layout.full.tpl"}
 
 {block name="content"}
-{* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.racefaction.default.tpl === *}
+{* === ASTROIO v2.4.14 — Reconstruida con el MISMO estilo que page.race y page.faction.
+   La versión anterior tenía un CSS propio (.ra_) incompleto: sin tamaño para las
+   imágenes (salían gigantes) y con bonos que no existen en la tabla de facciones.
+   Fuente del estilo: page.race.default.tpl + page.faction.default.tpl. === *}
 {literal}
 <style>
 /* === ASTROIO v3.0 === */
@@ -25,13 +28,13 @@
 </style>
 {/literal}
 
-{* AstroIO - MOP Raza y Facción v3.0 *}
+{* AstroIO - MOP Raza y Facción v2.4.14 *}
 
 <style>
 /* ═══════════════════════════════════════════════════════════
-   RAZA + FACCIÓN — AstroIO v3.0
+   RAZAS — AstroIO v3.0
    Glassmorphism + Acento Cyan
-   Prefijo: .ra_
+   Prefijo: .rp_
    ═══════════════════════════════════════════════════════════ */
 
 :root {
@@ -51,26 +54,58 @@
     --accent-red:    #ef4444;
 }
 
-.ra_wrap {
-    max-width: 1100px;
+.rp_wrap {
+    max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
     color: var(--text-main);
     font-family: 'Segoe UI', Tahoma, sans-serif;
 }
-.ra_title {
+.rp_title {
     font-size: 26px;
     color: var(--accent-cyan);
     text-shadow: 0 0 12px rgba(0, 224, 255, 0.6);
     margin-bottom: 6px;
     letter-spacing: 1px;
 }
-.ra_subtitle {
+.rp_subtitle {
     font-size: 13px;
     color: var(--text-muted);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
-.ra_msg {
+.rp_status {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, rgba(10, 31, 46, 0.75), rgba(18, 48, 69, 0.75));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(0, 224, 255, 0.3);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+.rp_status .badge {
+    background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: 1px solid var(--accent-cyan);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.rp_status .value-dm {
+    color: var(--accent-purple);
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+.rp_msg {
     padding: 14px 18px;
     border-radius: 10px;
     margin-bottom: 20px;
@@ -79,41 +114,16 @@
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
 }
-.ra_msg.success {
-    background: rgba(74, 255, 136, 0.12);
-    border-color: var(--accent-green);
-    color: var(--accent-green);
-}
-.ra_msg.error {
-    background: rgba(239, 68, 68, 0.12);
-    border-color: var(--accent-red);
-    color: var(--accent-red);
-}
-.ra_msg.info {
-    background: rgba(0, 224, 255, 0.10);
-    border-color: var(--accent-cyan);
-    color: var(--accent-cyan);
-}
-.ra_section {
-    margin-bottom: 34px;
-}
-.ra_section h2 {
-    font-size: 18px;
-    color: var(--accent-cyan);
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(0, 224, 255, 0.25);
-    letter-spacing: 1px;
-    text-shadow: 0 0 8px rgba(0, 224, 255, 0.3);
-}
-.ra_grid {
+.rp_msg.success { background: rgba(74, 255, 136, 0.12); border-color: var(--accent-green); color: var(--accent-green); }
+.rp_msg.error   { background: rgba(239, 68, 68, 0.12); border-color: var(--accent-red); color: var(--accent-red); }
+.rp_msg.info    { background: rgba(0, 224, 255, 0.10); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+.rp_grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 16px;
 }
-.ra_img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
-.ra_mc_icon { overflow: hidden; }
-.ra_card {
+.rp_card {
     background: var(--bg-card);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
@@ -123,115 +133,139 @@
     transition: all 0.25s ease;
     cursor: pointer;
     position: relative;
+    overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
-.ra_card:hover {
+.rp_card:hover {
     border-color: var(--accent-cyan);
     box-shadow: 0 0 24px rgba(0, 224, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4);
     transform: translateY(-3px);
 }
-.ra_card.selected {
+.rp_card.selected {
     border-color: var(--accent-cyan);
     box-shadow: 0 0 22px rgba(0, 224, 255, 0.5);
     background: linear-gradient(135deg, rgba(18, 36, 58, 0.85), rgba(26, 48, 80, 0.85));
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
 }
-.ra_card_header {
+.rp_card.current {
+    border-color: var(--accent-green);
+    box-shadow: 0 0 22px rgba(74, 255, 136, 0.5);
+    background: linear-gradient(135deg, rgba(15, 36, 48, 0.85), rgba(20, 64, 47, 0.85));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.rp_card_header {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 224, 255, 0.15);
 }
-.ra_icon {
-    font-size: 32px;
-    line-height: 1;
-}
-.ra_name {
-    font-size: 17px;
+.rp_icon {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(0, 224, 255, 0.15);
+    border: 1px solid rgba(0, 224, 255, 0.3);
     color: var(--accent-cyan);
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    text-shadow: 0 0 8px rgba(0, 224, 255, 0.35);
+    min-width: 60px;
+    text-align: center;
+    text-shadow: 0 0 8px rgba(0, 224, 255, 0.4);
 }
-.ra_desc {
+/* v2.4.10 - Foto de la raza (columna race_img, migration_10).
+   Si race_img esta vacio, la plantilla muestra el icono de texto. */
+.rp_icon img {
+    display: block;
+    width: 100%;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 2px 0;
+}
+.rp_name {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.rp_desc {
     font-size: 12px;
     color: var(--text-muted);
     line-height: 1.5;
     margin-bottom: 12px;
-    min-height: 48px;
+    min-height: 32px;
 }
-.ra_bonuses {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+.rp_bonuses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 14px;
 }
-.ra_bonus {
+.rp_bonus {
     font-size: 11px;
-    padding: 3px 8px;
+    padding: 5px 8px;
     border-radius: 6px;
-    background: rgba(0, 224, 255, 0.10);
-    border: 1px solid rgba(0, 224, 255, 0.25);
-    color: var(--text-main);
+    background: rgba(74, 255, 136, 0.08);
+    border: 1px solid rgba(74, 255, 136, 0.25);
+    color: #a8e8c0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
 }
-.ra_bonus.positive { color: var(--accent-green); border-color: rgba(74, 255, 136, 0.4); }
-.ra_bonus.negative { color: var(--accent-red); border-color: rgba(239, 68, 68, 0.4); }
-.ra_select_btn {
-    margin-top: 14px;
+.rp_bonus .bval {
+    color: var(--accent-green);
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    margin-left: auto;
+}
+.rp_select_btn {
     width: 100%;
     padding: 10px;
     background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
     color: #fff;
     border: 1px solid var(--accent-cyan);
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     cursor: pointer;
     transition: all 0.25s ease;
     text-transform: uppercase;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     font-family: inherit;
 }
-.ra_select_btn:hover {
+.rp_select_btn:hover {
     background: linear-gradient(135deg, #0099ff 0%, #00ccff 100%);
     box-shadow: 0 0 20px rgba(0, 224, 255, 0.5);
     transform: translateY(-2px);
 }
-.ra_select_btn:active {
+.rp_select_btn:active {
     transform: translateY(0);
 }
-.ra_mychoice {
-    background: linear-gradient(135deg, rgba(10, 31, 46, 0.75), rgba(18, 48, 69, 0.75));
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 2px solid var(--accent-cyan);
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 0 30px rgba(0, 224, 255, 0.3);
-    margin-bottom: 30px;
-    display: flex;
-    gap: 22px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.ra_mychoice .ra_mc_icon {
-    font-size: 56px;
-    filter: drop-shadow(0 0 12px rgba(0, 224, 255, 0.6));
-}
-.ra_mychoice .ra_mc_info h3 {
-    color: var(--accent-cyan);
-    font-size: 20px;
-    margin: 0 0 4px 0;
-    text-shadow: 0 0 10px rgba(0, 224, 255, 0.4);
-}
-.ra_mychoice .ra_mc_info span {
+.rp_select_btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: rgba(30, 41, 59, 0.85);
+    border-color: var(--border-color);
     color: var(--text-muted);
-    font-size: 13px;
-    display: block;
-    margin-bottom: 4px;
+    transform: none;
+    box-shadow: none;
 }
-.ra_footer {
+.rp_select_btn.current_btn {
+    background: linear-gradient(135deg, #228833 0%, #4aff88 100%);
+    border-color: var(--accent-green);
+    cursor: default;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.rp_footer {
     text-align: center;
     margin-top: 30px;
     padding: 20px;
@@ -242,12 +276,19 @@
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
-.ra_footer .ra_hint {
+.rp_footer .rp_hint {
     font-size: 13px;
     color: var(--text-muted);
     margin-bottom: 12px;
 }
-.ra_footer .ra_confirm {
+.rp_footer .rp_cost {
+    font-size: 14px;
+    color: var(--accent-purple);
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+.rp_footer .rp_confirm {
     padding: 14px 40px;
     background: linear-gradient(135deg, #7700cc 0%, #8b5cf6 100%);
     color: #fff;
@@ -262,194 +303,197 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     font-family: inherit;
 }
-.ra_footer .ra_confirm:hover:not(:disabled) {
+.rp_footer .rp_confirm:hover:not(:disabled) {
     background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
     box-shadow: 0 0 26px rgba(139, 92, 246, 0.6);
     transform: translateY(-2px);
 }
-.ra_footer .ra_confirm:disabled {
+.rp_footer .rp_confirm:disabled {
     opacity: 0.4;
     cursor: not-allowed;
     background: rgba(30, 41, 59, 0.85);
     border-color: var(--border-color);
 }
-@media (max-width: 700px) {
-    .ra_wrap { padding: 8px !important; }
-    .ra_title { font-size: 20px !important; }
-    .ra_subtitle { font-size: 11px !important; margin-bottom: 15px !important; }
+@media (max-width: 900px) {
+    .rp_wrap { padding: 8px !important; }
+    .rp_title { font-size: 20px !important; }
+    .rp_subtitle { font-size: 11px !important; margin-bottom: 15px !important; }
+    .rp_status { padding: 8px 12px !important; font-size: 11px !important; gap: 8px !important; }
 
     /* 🆕 FORZAR 1x2 (2 COLUMNAS) */
-    .ra_grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-    .ra_card { padding: 8px !important; }
-    .ra_card_header { flex-direction: column !important; text-align: center !important; gap: 4px !important; }
-    .ra_icon { font-size: 24px !important; }
-    .ra_name { font-size: 13px !important; }
-    .ra_desc { font-size: 9px !important; line-height: 1.3 !important; min-height: 40px !important; margin-bottom: 8px !important; }
+    .rp_grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+    .rp_card { padding: 8px !important; }
+    .rp_card_header { flex-direction: column !important; text-align: center !important; gap: 4px !important; padding-bottom: 6px !important; margin-bottom: 6px !important; }
+    .rp_icon { min-width: 100% !important; font-size: 11px !important; padding: 4px !important; }
+    .rp_name { font-size: 13px !important; }
 
-    /* Los bonuses en formato columna dentro de la tarjeta */
-    .ra_bonuses { flex-direction: column !important; gap: 3px !important; }
-    .ra_bonus { font-size: 8px !important; padding: 2px 4px !important; }
+    .rp_desc { font-size: 9px !important; line-height: 1.3 !important; min-height: 45px !important; margin-bottom: 8px !important; }
 
-    .ra_select_btn { font-size: 9px !important; padding: 6px !important; margin-top: 8px !important; }
-    .ra_footer { padding: 12px !important; margin-top: 15px !important; }
-    .ra_footer .ra_hint { font-size: 11px !important; }
-    .ra_footer .ra_confirm { font-size: 12px !important; padding: 10px 20px !important; width: 100% !important; }
-    
-    /* La tarjeta de "Mi Elección" se apila bien */
-    .ra_mychoice { padding: 12px !important; gap: 12px !important; flex-direction: column !important; text-align: center !important; }
-    .ra_mychoice .ra_mc_icon { font-size: 36px !important; }
-    .ra_mychoice .ra_mc_info h3 { font-size: 16px !important; }
-    .ra_mychoice .ra_mc_info span { font-size: 11px !important; }
+    /* Los bonuses internos a 1 columna */
+    .rp_bonuses { grid-template-columns: 1fr !important; gap: 3px !important; }
+    .rp_bonus { font-size: 8px !important; padding: 3px 5px !important; }
+    .rp_bonus .bval { font-size: 8px !important; }
+
+    .rp_select_btn { font-size: 9px !important; padding: 6px !important; letter-spacing: 0px !important; }
+    .rp_footer { padding: 12px !important; margin-top: 15px !important; }
+    .rp_footer .rp_hint { font-size: 11px !important; }
+    .rp_footer .rp_cost { font-size: 11px !important; }
+    .rp_footer .rp_confirm { font-size: 12px !important; padding: 10px 20px !important; width: 100% !important; }
 }
 </style>
 
-<div class="ra_wrap">
+/* v2.4.14 — Encabezados de sección (Razas / Facciones) */
+.rp_section {
+    margin: 26px 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 224, 255, 0.25);
+}
+.rp_section h2 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--accent-cyan);
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 224, 255, 0.4);
+}
 
-    <div class="ra_title">🛸 {$ra_pageTitle}</div>
-    <div class="ra_subtitle">Elige tu raza y facción. Esta decisión es permanente.</div>
+
+<div class="rp_wrap">
+
+    <div class="rp_title">🛸 {$ra_pageTitle}</div>
+    <div class="rp_subtitle">Elige tu raza y facción. Esta decisión es permanente.</div>
+
+    {* ============ ESTADO ============ *}
+    <div class="rp_status">
+        <span class="badge">ESTADO</span>
+        {if $hasChosen && $myRace && $myFaction}
+            <span>Raza actual: <strong style="color:var(--accent-cyan);">{$myRace.race_name}</strong></span>
+            <span>·</span>
+            <span>Facción actual: <strong style="color:{$myFaction.faction_color};">{$myFaction.faction_name}</strong></span>
+        {else}
+            <span style="color:var(--accent-green);">✅ Aún no has elegido. ¡Esta primera vez es gratis!</span>
+        {/if}
+    </div>
 
     {if $message}
-        <div class="ra_msg {$msgType}">{$message}</div>
-    {/if}
-
-    {* ============ MI ELECCIÓN ============ *}
-    {if $hasChosen && $myRace && $myFaction}
-        <div class="ra_mychoice">
-            <div class="ra_mc_icon">
-                {if $myRace.race_img}<img src="{$dpath}{$myRace.race_img}" alt="{$myRace.race_name}" class="ra_img">{else}{$myRace.race_icon}{/if}
-            </div>
-            <div class="ra_mc_info">
-                <h3>
-                    {if $myFaction.faction_img}<img src="{$dpath}{$myFaction.faction_img}" alt="{$myFaction.faction_name}" class="ra_img" style="width:34px;height:34px;display:inline-block;vertical-align:middle;">{/if}
-                    {$myRace.race_name} · {$myFaction.faction_name}
-                </h3>
-                <span>{$myRace.race_desc}</span>
-                <span>{$myFaction.faction_desc}</span>
-            </div>
-        </div>
+        <div class="rp_msg {$msgType}">{$message}</div>
     {/if}
 
     {* ============ FORMULARIO ============ *}
-    {if !$hasChosen}
-    <form method="post" action="game.php?page=racefaction" id="ra_form">
+    <form method="post" action="game.php?page=racefaction" id="rp_form">
         <input type="hidden" name="action" value="select">
-        <input type="hidden" name="race_id" id="ra_race_input" value="0">
-        <input type="hidden" name="faction_id" id="ra_faction_input" value="0">
+        <input type="hidden" name="race_id" id="rp_race_input" value="0">
+        <input type="hidden" name="faction_id" id="rp_faction_input" value="0">
 
         {* --- RAZAS --- *}
-        <div class="ra_section">
+        <div class="rp_section">
             <h2>🧬 Razas disponibles</h2>
-            <div class="ra_grid">
-                {foreach $races as $race}
-                <div class="ra_card" data-type="race" data-id="{$race.race_id}">
-                    <div class="ra_card_header">
-                        <div class="ra_icon">
-                            {if $race.race_img}<img src="{$dpath}{$race.race_img}" alt="{$race.race_name}" class="ra_img">{else}{$race.race_icon}{/if}
-                        </div>
-                        <div class="ra_name">{$race.race_name}</div>
-                    </div>
-                    <div class="ra_desc">{$race.race_desc}</div>
-                    <div class="ra_bonuses">
-                        {if $race.bonus_metal != 0}
-                            <span class="ra_bonus {if $race.bonus_metal > 0}positive{else}negative{/if}">⛏️ Metal {$race.bonus_metal}%</span>
-                        {/if}
-                        {if $race.bonus_crystal != 0}
-                            <span class="ra_bonus {if $race.bonus_crystal > 0}positive{else}negative{/if}">💎 Cristal {$race.bonus_crystal}%</span>
-                        {/if}
-                        {if $race.bonus_deuterium != 0}
-                            <span class="ra_bonus {if $race.bonus_deuterium > 0}positive{else}negative{/if}">⚗️ Deuterio {$race.bonus_deuterium}%</span>
-                        {/if}
-                        {if $race.bonus_energy != 0}
-                            <span class="ra_bonus {if $race.bonus_energy > 0}positive{else}negative{/if}">⚡ Energía {$race.bonus_energy}%</span>
-                        {/if}
-                        {if $race.bonus_attack != 0}
-                            <span class="ra_bonus {if $race.bonus_attack > 0}positive{else}negative{/if}">⚔️ Ataque {$race.bonus_attack}%</span>
-                        {/if}
-                        {if $race.bonus_shield != 0}
-                            <span class="ra_bonus {if $race.bonus_shield > 0}positive{else}negative{/if}">🛡️ Escudo {$race.bonus_shield}%</span>
-                        {/if}
-                        {if $race.bonus_speed != 0}
-                            <span class="ra_bonus {if $race.bonus_speed > 0}positive{else}negative{/if}">🚀 Velocidad {$race.bonus_speed}%</span>
-                        {/if}
-                        {if isset($race.bonus_research) && $race.bonus_research != 0}
-                            <span class="ra_bonus {if $race.bonus_research > 0}positive{else}negative{/if}">🔬 Investigación {$race.bonus_research}%</span>
-                        {/if}
-                    </div>
-                    <button type="button" class="ra_select_btn">Seleccionar</button>
+        </div>
+        <div class="rp_grid">
+            {foreach $races as $race}
+            <div class="rp_card{if $hasChosen && $myRace && $myRace.race_id == $race.race_id} current{/if}" data-type="race" data-id="{$race.race_id}">
+                <div class="rp_card_header">
+                    <div class="rp_icon">{if $race.race_img}<img src="{$dpath}{$race.race_img}" alt="{$race.race_name}">{else}{$race.race_icon}{/if}</div>
+                    <div class="rp_name" style="color:{$race.race_color};">{$race.race_name}</div>
                 </div>
-                {/foreach}
+                <div class="rp_desc">{$race.race_desc}</div>
+
+                <div class="rp_bonuses">
+                    {if $race.bonus_attack != 0}<div class="rp_bonus">⚔️ Ataque<span class="bval">+{$race.bonus_attack}%</span></div>{/if}
+                    {if $race.bonus_defense != 0}<div class="rp_bonus">🛡️ Defensa<span class="bval">+{$race.bonus_defense}%</span></div>{/if}
+                    {if $race.bonus_shield != 0}<div class="rp_bonus">🔰 Escudo<span class="bval">+{$race.bonus_shield}%</span></div>{/if}
+                    {if $race.bonus_resources != 0}<div class="rp_bonus">⛏️ Recursos<span class="bval">+{$race.bonus_resources}%</span></div>{/if}
+                    {if $race.bonus_energy != 0}<div class="rp_bonus">⚡ Energía<span class="bval">+{$race.bonus_energy}%</span></div>{/if}
+                    {if $race.bonus_storage != 0}<div class="rp_bonus">📦 Almacén<span class="bval">+{$race.bonus_storage}%</span></div>{/if}
+                    {if $race.bonus_fleet_storage != 0}<div class="rp_bonus">🚀 Alm. flota<span class="bval">+{$race.bonus_fleet_storage}%</span></div>{/if}
+                    {if $race.bonus_fleet_capacity != 0}<div class="rp_bonus">📊 Cap. carga<span class="bval">+{$race.bonus_fleet_capacity}%</span></div>{/if}
+                    {if $race.bonus_fleet_slots != 0}<div class="rp_bonus">🎯 Slots flota<span class="bval">+{$race.bonus_fleet_slots}</span></div>{/if}
+                    {if $race.bonus_speed != 0}<div class="rp_bonus">💨 Velocidad<span class="bval">+{$race.bonus_speed}%</span></div>{/if}
+                    {if $race.bonus_fuel != 0}<div class="rp_bonus">⛽ Combustible<span class="bval">{$race.bonus_fuel}%</span></div>{/if}
+                    {if $race.bonus_expeditions != 0}<div class="rp_bonus">🧭 Expediciones<span class="bval">+{$race.bonus_expeditions}</span></div>{/if}
+                    {if $race.bonus_exp_resources != 0}<div class="rp_bonus">💎 Rec. exp.<span class="bval">+{$race.bonus_exp_resources}%</span></div>{/if}
+                    {if $race.bonus_exp_darkmatter != 0}<div class="rp_bonus">💜 MO exp.<span class="bval">+{$race.bonus_exp_darkmatter}%</span></div>{/if}
+                    {if $race.bonus_spy != 0}<div class="rp_bonus">🔍 Espionaje<span class="bval">+{$race.bonus_spy}%</span></div>{/if}
+                    {if $race.bonus_jumpgate != 0}<div class="rp_bonus">⚡ Salto cuánt.<span class="bval">{$race.bonus_jumpgate}%</span></div>{/if}
+                    {if $race.bonus_debris != 0}<div class="rp_bonus">♻️ Escombros<span class="bval">+{$race.bonus_debris}%</span></div>{/if}
+                    {if $race.bonus_trade_ratio != 0}<div class="rp_bonus">💱 Comercio<span class="bval">+{$race.bonus_trade_ratio}%</span></div>{/if}
+                </div>
+
+                {if !$hasChosen}
+                    <button type="button" class="rp_select_btn">Seleccionar</button>
+                {elseif $hasChosen && $myRace && $myRace.race_id == $race.race_id}
+                    <button type="button" class="rp_select_btn current_btn" disabled>✔ Elección actual</button>
+                {/if}
             </div>
+            {/foreach}
         </div>
 
         {* --- FACCIONES --- *}
-        <div class="ra_section">
+        <div class="rp_section">
             <h2>⚔️ Facciones disponibles</h2>
-            <div class="ra_grid">
-                {foreach $factions as $faction}
-                <div class="ra_card" data-type="faction" data-id="{$faction.faction_id}">
-                    <div class="ra_card_header">
-                        <div class="ra_icon">
-                            {if $faction.faction_img}<img src="{$dpath}{$faction.faction_img}" alt="{$faction.faction_name}" class="ra_img">{else}{$faction.faction_icon}{/if}
-                        </div>
-                        <div class="ra_name" style="color:{$faction.faction_color};">{$faction.faction_name}</div>
-                    </div>
-                    <div class="ra_desc">{$faction.faction_desc}</div>
-                    <div class="ra_bonuses">
-                        {if $faction.bonus_metal != 0}
-                            <span class="ra_bonus {if $faction.bonus_metal > 0}positive{else}negative{/if}">⛏️ Metal {$faction.bonus_metal}%</span>
-                        {/if}
-                        {if $faction.bonus_crystal != 0}
-                            <span class="ra_bonus {if $faction.bonus_crystal > 0}positive{else}negative{/if}">💎 Cristal {$faction.bonus_crystal}%</span>
-                        {/if}
-                        {if $faction.bonus_deuterium != 0}
-                            <span class="ra_bonus {if $faction.bonus_deuterium > 0}positive{else}negative{/if}">⚗️ Deuterio {$faction.bonus_deuterium}%</span>
-                        {/if}
-                        {if $faction.bonus_energy != 0}
-                            <span class="ra_bonus {if $faction.bonus_energy > 0}positive{else}negative{/if}">⚡ Energía {$faction.bonus_energy}%</span>
-                        {/if}
-                        {if $faction.bonus_attack != 0}
-                            <span class="ra_bonus {if $faction.bonus_attack > 0}positive{else}negative{/if}">⚔️ Ataque {$faction.bonus_attack}%</span>
-                        {/if}
-                        {if $faction.bonus_shield != 0}
-                            <span class="ra_bonus {if $faction.bonus_shield > 0}positive{else}negative{/if}">🛡️ Escudo {$faction.bonus_shield}%</span>
-                        {/if}
-                        {if $faction.bonus_speed != 0}
-                            <span class="ra_bonus {if $faction.bonus_speed > 0}positive{else}negative{/if}">🚀 Velocidad {$faction.bonus_speed}%</span>
-                        {/if}
-                        {if isset($faction.bonus_research) && $faction.bonus_research != 0}
-                            <span class="ra_bonus {if $faction.bonus_research > 0}positive{else}negative{/if}">🔬 Investigación {$faction.bonus_research}%</span>
-                        {/if}
-                    </div>
-                    <button type="button" class="ra_select_btn">Seleccionar</button>
+        </div>
+        <div class="rp_grid">
+            {foreach $factions as $faction}
+            <div class="rp_card{if $hasChosen && $myFaction && $myFaction.faction_id == $faction.faction_id} current{/if}" data-type="faction" data-id="{$faction.faction_id}">
+                <div class="rp_card_header">
+                    <div class="rp_icon">{if $faction.faction_img}<img src="{$dpath}{$faction.faction_img}" alt="{$faction.faction_name}">{else}{$faction.faction_icon}{/if}</div>
+                    <div class="rp_name" style="color:{$faction.faction_color};">{$faction.faction_name}</div>
                 </div>
-                {/foreach}
+                <div class="rp_desc">{$faction.faction_desc}</div>
+
+                <div class="rp_bonuses">
+                        {if $faction.bonus_ship_time != 0}<div class="rp_bonus">🚀 T. naves<span class="bval">{$faction.bonus_ship_time}%</span></div>{/if}
+                    {if $faction.bonus_build_time != 0}<div class="rp_bonus">🏗️ T. construcción<span class="bval">{$faction.bonus_build_time}%</span></div>{/if}
+                    {if $faction.bonus_defense_time != 0}<div class="rp_bonus">🛡️ T. defensas<span class="bval">{$faction.bonus_defense_time}%</span></div>{/if}
+                    {if $faction.bonus_research_time != 0}<div class="rp_bonus">🔬 T. investigación<span class="bval">{$faction.bonus_research_time}%</span></div>{/if}
+                    {if $faction.bonus_flight_time != 0}<div class="rp_bonus">💨 T. de vuelo<span class="bval">{$faction.bonus_flight_time}%</span></div>{/if}
+                    {if $faction.bonus_fuel != 0}<div class="rp_bonus">⛽ Combustible<span class="bval">{$faction.bonus_fuel}%</span></div>{/if}
+                    {if $faction.bonus_resources != 0}<div class="rp_bonus">⛏️ Producción<span class="bval">+{$faction.bonus_resources}%</span></div>{/if}
+                    {if $faction.bonus_defense_cost != 0}<div class="rp_bonus">💰 Coste defensas<span class="bval">{$faction.bonus_defense_cost}%</span></div>{/if}
+                    {if $faction.bonus_research_cost != 0}<div class="rp_bonus">💎 Coste investigación<span class="bval">{$faction.bonus_research_cost}%</span></div>{/if}
+                    {if $faction.bonus_ship_cost != 0}<div class="rp_bonus">⚙️ Coste naves<span class="bval">{$faction.bonus_ship_cost}%</span></div>{/if}
+                    {if $faction.bonus_trader_cost != 0}<div class="rp_bonus">⚖️ Coste mercantes<span class="bval">{$faction.bonus_trader_cost}%</span></div>{/if}
+                    {if $faction.bonus_expeditions != 0}<div class="rp_bonus">🧭 Expediciones<span class="bval">+{$faction.bonus_expeditions}</span></div>{/if}
+                    {if $faction.bonus_exp_resources != 0}<div class="rp_bonus">💎 Rec. expedición<span class="bval">+{$faction.bonus_exp_resources}%</span></div>{/if}
+                </div>
+
+                {if !$hasChosen}
+                    <button type="button" class="rp_select_btn">Seleccionar</button>
+                {elseif $hasChosen && $myFaction && $myFaction.faction_id == $faction.faction_id}
+                    <button type="button" class="rp_select_btn current_btn" disabled>✔ Elección actual</button>
+                {/if}
             </div>
+            {/foreach}
         </div>
 
-        <div class="ra_footer">
-            <div class="ra_hint" id="ra_hint">⚠️ Debes elegir una raza y una facción antes de confirmar.</div>
-            <button type="submit" class="ra_confirm" id="ra_submit" disabled>Confirmar elección</button>
+        {if !$hasChosen}
+        <div class="rp_footer">
+            <div class="rp_hint" id="rp_hint">⚠️ Debes elegir una raza y una facción antes de confirmar.</div>
+            <button type="submit" class="rp_confirm" id="rp_submit" disabled>Confirmar elección</button>
         </div>
+        {else}
+        <div class="rp_footer">
+            <div class="rp_hint">Ya has elegido tu raza y facción. Esta decisión es permanente.</div>
+        </div>
+        {/if}
     </form>
-    {/if}
 
 </div>
 
 <script>
 (function(){
-    var raceInput    = document.getElementById('ra_race_input');
-    var factionInput = document.getElementById('ra_faction_input');
-    var submitBtn    = document.getElementById('ra_submit');
-    var hint         = document.getElementById('ra_hint');
+    var raceInput    = document.getElementById('rp_race_input');
+    var factionInput = document.getElementById('rp_faction_input');
+    var submitBtn    = document.getElementById('rp_submit');
+    var hint         = document.getElementById('rp_hint');
 
-    if (!raceInput) return;
+    if (!raceInput || !factionInput) return;
 
-    document.querySelectorAll('.ra_card').forEach(function(card){
+    document.querySelectorAll('.rp_card[data-type]').forEach(function(card){
         card.addEventListener('click', function(){
             var type = card.dataset.type;
             var id   = card.dataset.id;
 
-            document.querySelectorAll('.ra_card[data-type="'+type+'"]').forEach(function(c){
+            document.querySelectorAll('.rp_card[data-type="'+type+'"]').forEach(function(c){
                 c.classList.remove('selected');
             });
             card.classList.add('selected');

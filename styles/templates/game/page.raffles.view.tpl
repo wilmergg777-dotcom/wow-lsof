@@ -435,6 +435,7 @@
         <div class="astroraffle_title">Premios ({$raffle.cantidad_lugares} lugares)</div>
 
         <div class="astroraffle_prizes_list">
+            {if $raffle_premios_por_lugar|@count > 0}
             {foreach $raffle_premios_por_lugar as $grupo}
             <div class="astroraffle_prize_item {if $grupo.lugar == 1}first{/if} {if $grupo.ganador_id}winner{/if}">
                 <div class="astroraffle_prize_lugar">LUGAR {$grupo.lugar}{if $grupo.cantidad_premios > 1} ({$grupo.cantidad_premios} premios){/if}</div>
@@ -449,6 +450,14 @@
                 {/if}
             </div>
             {/foreach}
+            {else}
+            <div class="astroraffle_alert warn">
+                Esta rifa todavia no tiene premios definidos. Los premios
+                apareceran aqui en cuanto el administrador los defina en el
+                panel: Admin &rarr; Juegos &rarr; Rifas &rarr; boton PREMIOS
+                (no hace falta crear la rifa de nuevo).
+            </div>
+            {/if}
         </div>
     </div>
 

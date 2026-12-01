@@ -230,7 +230,8 @@ select option { background:#0f172a; color:#cbd5e1 }
                             <div class="formRow astrolost_captcha_row" id="captchaRow">
                                 <div>
                                     <label>{$LNG.registerCaptcha}<p class="captchaButtons"></p></label>
-                                    <div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey}"></div>
+                                    <!-- Cloudflare Turnstile: widget de seguridad (migrado desde reCAPTCHA) -->
+                                    <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es"></div>
                                 </div>
                                 <div class="clear"></div>
                             </div>
@@ -246,9 +247,4 @@ select option { background:#0f172a; color:#cbd5e1 }
     </div>
 </div>
 
-{/block}
-{block name="script" append}
-{if $recaptchaEnable}
-<script type="text/javascript" src="https://www.google.com/recaptcha/api.js?hl={$lang}"></script>
-{/if}
 {/block}

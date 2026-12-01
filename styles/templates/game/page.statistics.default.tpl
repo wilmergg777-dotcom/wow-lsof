@@ -333,6 +333,16 @@
     vertical-align: middle;
     line-height: 1;
 }
+/* v2.4.14 — Insignia VIP dorada (vip_badge.png) en la tabla de estadísticas */
+.astrostat_vip_badge {
+    width: 24px;
+    height: auto;
+    vertical-align: middle;
+    margin-left: 3px;
+    cursor: help;
+    filter: drop-shadow(0 0 5px rgba(255, 204, 0, 0.75));
+    animation: astrostat_vip_glow 1.6s ease-in-out infinite alternate;
+}
 @keyframes astrostat_vip_glow {
     from { text-shadow: 0 0 4px rgba(255, 204, 0, 0.6); filter: brightness(0.95); }
     to   { text-shadow: 0 0 12px rgba(255, 204, 0, 1); filter: brightness(1.15); }
@@ -475,6 +485,7 @@
     .astrostat_results table { font-size: 10px; }
     .astrostat_results table tbody td { padding: 3px 4px; }
     .astrostat_vip_star { font-size: 12px; }
+    .astrostat_vip_badge { width: 20px; }
     .astrostat_pm_btn { font-size: 14px; }
     .astrostat_legend { gap: 8px; font-size: 9.5px; }
 

@@ -137,19 +137,24 @@ class MissionFunctions
                 $newResParams   = array();
                 if (class_exists('FleetFunctions') && FleetFunctions::hasNewResCols()) {
                         $newResSql      = ',
-                `norium`         = `norium` + :norium,
-                `germanium`      = `germanium` + :germanium';
+                p.`norium`              = p.`norium` + :norium,
+                p.`germanium`   = p.`germanium` + :germanium';
                         $newResParams   = array(
                                 ':norium'               => isset($this->_fleet['fleet_resource_norium'])    ? $this->_fleet['fleet_resource_norium']    : 0,
                                 ':germanium'    => isset($this->_fleet['fleet_resource_germanium']) ? $this->_fleet['fleet_resource_germanium'] : 0,
                         );
                 }
 
+                // ✅ FIX v2.4.14: columnas calificadas con su alias (p. / u.).
+                // En un UPDATE multi-tabla, las columnas sin calificar son una
+                // fuente clásica de error SQL si alguna migración añade una
+                // columna con el mismo nombre en la otra tabla; y si el UPDATE
+                // falla, el transporte queda con la carga a bordo para siempre.
                 $sql  = 'UPDATE %%PLANETS%% as p, %%USERS%% as u SET
-                `metal`                 = `metal` + :metal,
-                `crystal`               = `crystal` + :crystal,
-                `deuterium`     = `deuterium` + :deuterium,
-                `darkmatter`    = `darkmatter` + :darkmatter
+                p.`metal`               = p.`metal` + :metal,
+                p.`crystal`             = p.`crystal` + :crystal,
+                p.`deuterium`   = p.`deuterium` + :deuterium,
+                u.`darkmatter`  = u.`darkmatter` + :darkmatter
                 '.$newResSql.'
                 WHERE p.`id` = :planetId AND u.id = p.id_owner;';
 

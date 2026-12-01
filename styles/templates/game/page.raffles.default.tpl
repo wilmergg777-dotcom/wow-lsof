@@ -20,6 +20,48 @@
 #content select option { background:#0f172a; color:#cbd5e1 }
 #content .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
 @media (max-width:760px) { #content { padding:6px; overflow-x:auto } #content table { font-size:11px } #content table th, #content table td { padding:5px 7px } }
+.astroraffle_prizes_box {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+.astroraffle_prize_line {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 4px;
+}
+.astroraffle_prize_line:last-of-type { margin-bottom: 0; }
+.astroraffle_prize_lugar {
+    flex: 0 0 auto;
+    background: linear-gradient(180deg, #0066cc, #0099ff);
+    border: 1px solid #00e0ff;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    box-shadow: 0 0 6px rgba(0,224,255,.4);
+    line-height: 1.4;
+}
+.astroraffle_prize_txt {
+    color: #fbbf24;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+.astroraffle_places_badge {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.3);
+    color: #94a3b8;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
 </style>
 {/literal}
 
@@ -255,15 +297,6 @@
 </style>
 
 <div class="astroraffle_wrap">
-<div class="aui_hero">
-    <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-ticket-alt"></i></div>
-        <div class="aui_hero_title">
-            <h2>RIFAS</h2>
-            <div class="sub">Participa en los sorteos activos y gana premios incre&iacute;bles</div>
-        </div>
-    </div>
-</div>
 
     {if $msg}
     <div class="astroraffle_msg {$msg_type}">{$msg}</div>
@@ -287,7 +320,20 @@
                     </span>
                 </div>
 
-                <div class="astroraffle_prize">{$r.premio_principal}</div>
+                {* v2.4.22 - TODOS los premios visibles SIN comprar boleto *}
+                <div class="astroraffle_prizes_box">
+                    {if isset($r.premios_por_lugar) && $r.premios_por_lugar|@count > 0}
+                        {foreach $r.premios_por_lugar as $grupo}
+                        <div class="astroraffle_prize_line">
+                            <span class="astroraffle_prize_lugar">L{$grupo.lugar}</span>
+                            <span class="astroraffle_prize_txt">{$grupo.textos_joined|default:''}</span>
+                        </div>
+                        {/foreach}
+                        <div class="astroraffle_places_badge">🎁 {$r.premios_por_lugar|@count} lugar{if $r.premios_por_lugar|@count > 1}es{/if} con premio</div>
+                    {else}
+                        <div class="astroraffle_prize">Premio por anunciar</div>
+                    {/if}
+                </div>
 
                 <div class="astroraffle_bar_wrap">
                     <div class="astroraffle_bar" style="width: {$r.pct}%"></div>
@@ -328,8 +374,8 @@
                     <b>{$r.boletos_vendidos}</b>
                 </div>
                 <div class="astroraffle_row">
-                    <span>Premio:</span>
-                    <b>{$r.premio_principal}</b>
+                    <span>Premios:</span>
+                    <b>{$r.premios_resumen|default:$r.premio_principal}</b>
                 </div>
                 {if isset($r.premios.0.ganador_username) && $r.premios.0.ganador_username}
                 <div class="astroraffle_winner">

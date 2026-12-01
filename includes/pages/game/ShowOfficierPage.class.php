@@ -47,10 +47,32 @@
  *    se descuenta de `untx20`.
  *  - show(): envia $moneda, $ntx_actual, y ajusta los precios al doble
  *    para el template.
+ *
+ * AstroIO v4.2 (FIX NIVEL MAXIMO):
+ *  - Nuevo metodo getOfficierMaxLevel() que permite sobreescribir el tope
+ *    de nivel de oficiales concretos sin tocar $pricelist.
+ *  - El Defensor (rpg_defenseur) sube su tope de nivel 2 a nivel 3.
+ *  - Para subir el tope de otros oficiales basta con agregar su columna
+ *    al array OFFICIER_MAX_OVERRIDES, ejemplo:
+ *        'rpg_commandant' => 3,
+ *        'rpg_general'    => 3,
  */
 
 class ShowOfficierPage extends AbstractGamePage
 {
+	/**
+	 * 🆕 v4.2 — Overrides de nivel maximo por COLUMNA de la tabla uni1_users.
+	 * El valor indica el tope real que puede alcanzar ese oficial en el juego.
+	 * Si la columna no aparece aqui, se usa el 'max' que traiga $pricelist.
+	 *
+	 * Para agregar mas oficiales, solo sumar lineas, por ejemplo:
+	 *     'rpg_commandant' => 3,
+	 *     'rpg_general'    => 5,
+	 */
+	const OFFICIER_MAX_OVERRIDES = array(
+		'rpg_defenseur' => 3,
+	);
+
 	public static $requireModule = 0;
 
 	function __construct() 
@@ -75,6 +97,29 @@ class ShowOfficierPage extends AbstractGamePage
 		} catch (Exception $e) {
 			return 'CUP';
 		}
+	}
+
+	/**
+	 * 🆕 v4.2 — Devuelve el nivel maximo real de un oficial.
+	 * - Toma el 'max' que traiga $pricelist como base.
+	 * - Aplica OFFICIER_MAX_OVERRIDES si la columna del oficial está listada.
+	 * - Devuelve el mayor de los dos para que nunca quede por debajo del override.
+	 *
+	 * @param int    $Element   ID del oficial (ej: 610 para Defensor).
+	 * @param array  $resource  Mapa ID => nombre_columna_BD.
+	 * @param array  $pricelist Precios/costes de todos los elementos.
+	 * @return int
+	 */
+	private function getOfficierMaxLevel($Element, $resource, $pricelist)
+	{
+		$default = isset($pricelist[$Element]['max']) ? (int)$pricelist[$Element]['max'] : 0;
+		$column  = isset($resource[$Element]) ? $resource[$Element] : '';
+
+		if ($column !== '' && isset(self::OFFICIER_MAX_OVERRIDES[$column])) {
+			return max($default, (int)self::OFFICIER_MAX_OVERRIDES[$column]);
+		}
+
+		return $default;
 	}
 
 	public function UpdateExtra($Element)
@@ -137,10 +182,13 @@ class ShowOfficierPage extends AbstractGamePage
 		global $USER, $PLANET, $resource, $pricelist;
 		
 		$costResources		= BuildFunctions::getElementPrice($USER, $PLANET, $Element);
+
+		// 🆕 v4.2 — Usar el tope real (con overrides)
+		$maxLevel = $this->getOfficierMaxLevel($Element, $resource, $pricelist);
 			
 		if (!BuildFunctions::isTechnologieAccessible($USER, $PLANET, $Element) 
 			|| !BuildFunctions::isElementBuyable($USER, $PLANET, $Element, $costResources) 
-			|| $pricelist[$Element]['max'] <= $USER[$resource[$Element]]) {
+			|| $maxLevel <= $USER[$resource[$Element]]) {
 			return;
 		}
 
@@ -328,8 +376,9 @@ class ShowOfficierPage extends AbstractGamePage
 						$firstBonus = reset($elementBonus);
 						$bonusValue = abs($firstBonus[0] * 100);
 					}
-					
-					$maxLevel = $pricelist[$Element]['max'];
+
+					// 🆕 v4.2 — Usar el tope real (con overrides) tambien en el texto
+					$maxLevel = $this->getOfficierMaxLevel($Element, $resource, $pricelist);
 					
 					$numPlaceholders = substr_count($shortDesc, '%s') + substr_count($shortDesc, '%d');
 					
@@ -344,7 +393,8 @@ class ShowOfficierPage extends AbstractGamePage
 				
 				$officierList[$Element]	= array(
 					'level'				=> $USER[$resource[$Element]],
-					'maxLevel'			=> $pricelist[$Element]['max'],
+					// 🆕 v4.2 — Usar el tope real (con overrides)
+					'maxLevel'			=> $this->getOfficierMaxLevel($Element, $resource, $pricelist),
 					'costResources'		=> $costResources,
 					'buyable'			=> $buyable,
 					'costOverflow'		=> $costOverflow,

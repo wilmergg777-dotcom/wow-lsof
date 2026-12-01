@@ -68,7 +68,7 @@
                                 {* FIN NUEVO *}
 
                                 {if isset($RangeInfo.is_vip) && $RangeInfo.is_vip}
-                                        <span class="astrostat_vip_star tooltip" data-tooltip-content="<span style='color:#ffcc00;font-weight:bold;'>⭐ Jugador VIP</span><br><span style='color:#c8d6e5;font-size:11px;'>Suscripción activa</span>">⭐</span>
+                                        <img src="{$dpath}img/vip_badge.png" alt="Jugador VIP" class="astrostat_vip_badge tooltip" data-tooltip-content="<span style='color:#ffcc00;font-weight:bold;'>👑 Jugador VIP</span><br><span style='color:#c8d6e5;font-size:11px;'>Suscripción activa</span>" style="width:24px;height:auto;vertical-align:middle;margin-left:3px;">
                                 {/if}
                         </td>
 

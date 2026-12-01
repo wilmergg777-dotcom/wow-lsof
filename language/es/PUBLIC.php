@@ -155,6 +155,7 @@ $LNG['login_error_1']				= 'Incorrecto Usuario/Contraseña!';
 $LNG['login_error_2']				= 'Alguien se ha conectado desde otro PC en su cuenta, o su dirección IP es diferente!';
 $LNG['login_error_3']				= 'Tu sesión ha expirado!';
 $LNG['login_error_4']				= 'Se ha producido un error en la autorización externa, inténtalo de nuevo!';
+$LNG['login_error_5']					= 'La verificación de seguridad de Cloudflare (captcha) falló o no terminó de cargar. Tu contraseña está bien: espera a que el captcha muestre la marca de verificación e inténtalo de nuevo.';
 
 //Rules
 $LNG['rulesHeader']					= 'Reglas';

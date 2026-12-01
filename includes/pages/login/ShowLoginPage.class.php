@@ -57,10 +57,13 @@ class ShowLoginPage extends AbstractLoginPage
 			$postData['remoteip'] = $remoteIp;
 		}
 
+		$postBody = http_build_query($postData);
+
+		// Transporte 1: cURL (preferido)
 		$ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
 		curl_setopt_array($ch, array(
 			CURLOPT_POST           => true,
-			CURLOPT_POSTFIELDS     => http_build_query($postData),
+			CURLOPT_POSTFIELDS     => $postBody,
 			CURLOPT_RETURNTRANSFER => true,
 			CURLOPT_TIMEOUT        => 10,
 			CURLOPT_SSL_VERIFYPEER => true,
@@ -71,9 +74,27 @@ class ShowLoginPage extends AbstractLoginPage
 		curl_close($ch);
 
 		if ($response === false) {
-			// No se pudo contactar con Cloudflare: por seguridad, rechazamos.
-			error_log('[AstroIO][Turnstile] cURL error: ' . $curlErr);
-			return false;
+			// ✅ FIX v2.4.14: si el VPS no puede contactar con Cloudflare por
+			// cURL (certificados CA anticuados, red bloqueada...), probamos
+			// con file_get_contents antes de rendirnos. Sigue validando por
+			// HTTPS y rechazando si no hay respuesta (no hay bypass).
+			error_log('[AstroIO][Turnstile][Login] cURL error: ' . $curlErr . ' — probando fallback file_get_contents');
+			$context  = stream_context_create(array(
+				'http' => array(
+					'method'  => 'POST',
+					'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+					'content' => $postBody,
+					'timeout' => 10,
+				),
+				'ssl'  => array(
+					'verify_peer' => true,
+				),
+			));
+			$response = @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $context);
+			if ($response === false) {
+				error_log('[AstroIO][Turnstile][Login] Fallback file_get_contents falló: Cloudflare inalcanzable desde el VPS');
+				return false;
+			}
 		}
 
 		$result = json_decode($response, true);
@@ -101,11 +122,13 @@ class ShowLoginPage extends AbstractLoginPage
 		// ✅ FIX v3.0: Validar Turnstile SOLO SI está activado en el Panel de Administración.
 		if ($config->capaktiv == 1) {
 			$turnstileToken = HTTP::_GP('cf-turnstile-response', '');
-			$remoteIp       = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : null;
+			$remoteIp       = Session::getClientIp();
 
 			if (!$this->validateTurnstile($turnstileToken, $config->capprivate, $remoteIp)) {
-				// Redirige con código de error (1 es el de login incorrecto).
-				HTTP::redirectTo('index.php?code=1');
+				// ✅ FIX v2.4.14: fallo del captcha → código 5 (mensaje propio).
+				// Antes redirigía con code=1 y el jugador veía 'Usuario/
+				// Contraseña incorrectos' aunque su contraseña fuera buena.
+				HTTP::redirectTo('index.php?code=5');
 			}
 		}
 
