@@ -243,32 +243,56 @@ tr.vacia td { color: #475569; font-style: italic; }
     font-family: inherit;
 }
 
-/* ====== móvil ====== */
+/* ====== móvil (v2.4.20: anti-zoom de texto --fz + vista 3D amplia) ====== */
 @media (max-width: 900px) {
-    /* v2.4.17: mas altura (antes 120px) para que no quede informacion cortada */
-    #ag3d_app { height: calc(100vh - 70px); min-height: 500px; }
-    /* v2.4.17: botones compactos, la barra superior no se come la pantalla */
-    #ag3d_top { padding: 4px 8px; gap: 6px; }
-    #ag3d_marca { font-size: 12px; letter-spacing: 1px; }
+    /* text-size-adjust: evita el "font boosting" del WebView dentro del HUD.
+       El zoom de texto heredado del sistema (textZoom) se compensa con
+       var(--fz): galaxy3d.js lo mide al cargar (1 limpio; ~0.66 con 1.5×). */
+    #ag3d_app, #ag3d_app button, #ag3d_app input, #ag3d_app table {
+        text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+    #ag3d_app { height: calc(100vh - 70px); height: calc(100dvh - 70px); min-height: 500px; }
+    /* barra superior finísima */
+    #ag3d_top { padding: 2px 5px; gap: 3px; }
+    #ag3d_marca { font-size: calc(10px * var(--fz, 1)); letter-spacing: .5px; }
     #ag3d_marca .sub { display: none; }
-    .ag3d_chip { font-size: 10px; padding: 3px 7px; }
-    .ag3d_btn { font-size: 10px; padding: 3px 8px; border-radius: 6px; letter-spacing: .3px; }
-    .ag3d_mini { padding: 3px 6px; font-size: 10px; }
-    .ag3d_ir { padding: 3px 10px; font-size: 10px; }
-    .btn-accion { padding: 5px 3px; font-size: 10.5px; }
-    .ag3d_nav input { width: 40px; padding: 3px 2px; font-size: 11px; }
-    /* paneles con mas espacio visible */
-    #ag3d_pos { top: auto; bottom: 6px; left: 6px; right: 6px; width: auto; max-height: 52%; }
-    #ag3d_det { top: auto; bottom: 6px; left: 6px; right: 6px; width: auto; max-height: 62%; display: none; }
-    #ag3d_toasts { top: 76px; }
+    .ag3d_chip { font-size: calc(8px * var(--fz, 1)); padding: 1px 5px; }
+    .ag3d_btn { font-size: calc(8.5px * var(--fz, 1)); line-height: 1.2; padding: 2px 6px; border-radius: 5px; letter-spacing: 0; }
+    /* navegación G/S en UNA sola línea, botones mini */
+    .ag3d_mini { font-size: calc(9px * var(--fz, 1)); line-height: 1.2; padding: 2px 5px; }
+    .ag3d_nav { flex-wrap: nowrap; gap: 3px; margin-bottom: 5px; }
+    .ag3d_nav input { flex: 1; min-width: 0; width: auto; padding: 2px 1px; font-size: calc(10px * var(--fz, 1)); }
+    .ag3d_nav .sep { width: 3px; }
+    .ag3d_ir { font-size: calc(9px * var(--fz, 1)); line-height: 1.2; padding: 2px 9px; }
+    /* panel de posiciones ALTO: caben las 16 posiciones sin scroll */
+    #ag3d_pos { top: auto; bottom: 5px; left: 5px; right: 5px; width: auto; max-height: 68%; padding: 8px; }
+    #ag3d_det { top: auto; bottom: 5px; left: 5px; right: 5px; width: auto; max-height: 62%; display: none; }
+    #ag3d_toasts { top: 56px; }
+    /* la leyenda de colores se quita en móvil (robaba 3 filas) */
+    .ag3d_leyenda { display: none; }
+    /* títulos y pestañas compactos */
+    .ag3d_pt-titulo { font-size: calc(10px * var(--fz, 1)); margin-bottom: 5px; padding-bottom: 4px; }
+    .ag3d_sub { font-size: calc(9px * var(--fz, 1)); margin: 4px 0; }
+    .ag3d_tabsmv { display: flex; margin-bottom: 5px; }
+    .ag3d_tabsmv .ag3d_mini { padding: 4px 4px; }
+    /* tabla compacta: fila fina para ver 1-16 de una vez */
+    table.ag3d_table { font-size: calc(9.5px * var(--fz, 1)); min-width: 0; }
+    table.ag3d_table th { padding: 2px 4px; font-size: calc(8.5px * var(--fz, 1)); }
+    table.ag3d_table td { padding: 1px 3px; }
+    .thumb { width: 12px; height: 12px; margin: 0 3px 1px 0; }
+    .ico { font-size: calc(8px * var(--fz, 1)); }
+    .tu-chip { font-size: calc(7px * var(--fz, 1)); padding: 0 4px; }
+    .tag-ally { font-size: calc(8px * var(--fz, 1)); }
+    /* detalle */
+    .btn-accion { padding: 4px 3px; font-size: calc(10px * var(--fz, 1)); }
+    .kv { font-size: calc(11px * var(--fz, 1)); }
+    .det-img { width: 44px; height: 44px; }
+    .ag3d_back { display: block; margin-bottom: 6px; padding: 4px; font-size: calc(10px * var(--fz, 1)); }
 
     .ag3d_cnts { display: none; }
     .ag3d_toggle { display: inline-block; }
     #ag3d_app.det-open #ag3d_det { display: block; }
     #ag3d_app.det-open #ag3d_pos { display: none; }
     #ag3d_app.pos-off #ag3d_pos { display: none; }
-    .ag3d_back { display: block; }
-    .ag3d_tabsmv { display: flex; }
     #ag3d_app.score-mv #ag3d_bloque_gal { display: none; }
     #ag3d_app:not(.score-mv) #ag3d_bloque_score { display: none; }
     #ag3d_app.score-mv #ag3d_bloque_score { flex: 1 1 auto; margin-top: 0; }
@@ -426,6 +450,6 @@ tr.vacia td { color: #475569; font-style: italic; }
 
 {* v2.4.17 — FIX CRÍTICO: el visor no arrancaba porque este <script> faltaba.
    Sube ?v= cada vez que cambies galaxy3d.js para forzar la descarga nueva. *}
-<script type="text/javascript" src="scripts/game/galaxy3d.js?v=xn3d25"></script>
+<script type="text/javascript" src="scripts/game/galaxy3d.js?v=xn3d28"></script>
 
 {/block}

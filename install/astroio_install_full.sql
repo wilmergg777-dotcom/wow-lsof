@@ -210,6 +210,7 @@ CREATE TABLE `%PREFIX%config` (
   `capaktiv` tinyint(1) NOT NULL DEFAULT '0',
   `cappublic` varchar(42) NOT NULL DEFAULT '',
   `capprivate` varchar(42) NOT NULL DEFAULT '',
+  `captipo` varchar(12) NOT NULL DEFAULT 'turnstile',
   `min_build_time` tinyint(2) NOT NULL DEFAULT '1',
   `mail_active` tinyint(1) NOT NULL DEFAULT '0',
   `mail_use` tinyint(1) NOT NULL DEFAULT '0',

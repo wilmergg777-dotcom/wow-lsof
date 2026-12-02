@@ -139,6 +139,7 @@ $LNG['login_error_1']				= 'Błąd nazwy użytkownika lub hasła!';
 $LNG['login_error_2']				= 'Ktoś zalogował się na twoje konto z innego komputera!';
 $LNG['login_error_3']				= 'Sesja wygasła!';
 $LNG['login_error_4']				= 'Wystąpił błąd, spróbuj potem!';
+$LNG['login_error_5']				= 'Nieprawidłowy kod captcha! Spróbuj ponownie lub kliknij Odśwież.';
 
 //Rules
 $LNG['rulesHeader']					= 'Regulamin';

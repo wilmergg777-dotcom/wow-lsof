@@ -251,6 +251,56 @@
         var radioOrb = function (p) { return 8 + (p - 1) * 1.65; };
         var grupoSistema = null, objetivoSprites = [], rayTargets = [];
 
+        /* v2.4.18 — ENCUADRE ADAPTATIVO (fix móvil): en pantallas estrechas
+           (retrato) la cámara fija solo veía 3-4 órbitas y cielo negro, porque
+           el sistema mide ~62 unidades de diámetro y el ancho visible ~24.
+           Ahora, si el aspecto es vertical, la cámara se aleja lo justo para
+           que el sistema COMPLETO entre por el ancho, con vista tipo mapa y
+           el disco levantado por encima del panel inferior. En PC se conserva
+           el encuadre de siempre (0,26,46) sin ningún cambio. */
+        var R_SISTEMA = radioOrb(MAX_P) + 6;
+        /* v2.4.20 — recorte vertical: con el panel de posiciones abierto (68% del
+           alto) solo queda una franja visible arriba; setViewOffset desplaza la
+           proyección para que el sistema se vea DENTRO de esa franja, sin tocar
+           el target de OrbitControls (el giro sigue siendo natural).
+           v2.4.20: recorte algo menor (0.26) para que el disco salga más grande
+           (v2.4.19 lo había achicado demasiado según el usuario). */
+        function vistaRecorte() {
+                if (!window.matchMedia || !matchMedia('(max-width: 900px)').matches) return;
+                var w = cont.clientWidth, h = Math.max(cont.clientHeight, 1);
+                var app = document.getElementById('ag3d_app');
+                var oculto = app && app.classList.contains('pos-off');
+                camara.setViewOffset(w, h, 0, Math.round(h * (oculto ? 0.10 : 0.26)), w, h);
+        }
+        function encuadre() {
+                var w = cont.clientWidth, h = Math.max(cont.clientHeight, 1);
+                camara.aspect = w / h;
+                camara.updateProjectionMatrix();
+                renderer.setSize(w, h);
+                if (w && w / h < 0.95) { // móvil / retrato
+                        var vF = camara.fov * Math.PI / 180;
+                        var hF = 2 * Math.atan(Math.tan(vF / 2) * (w / h));
+                        var dist = Math.min((R_SISTEMA * 1.02) / Math.tan(hF / 2), 150); // v2.4.20: disco más grande
+                        controles.maxDistance = Math.max(170, Math.round(dist * 1.25));
+                        controles.target.set(0, 0, R_SISTEMA * 0.06); // leve, el recorte hace el resto
+                        camara.position.set(0, dist * 0.70, dist * 0.72); // polar ~46°, vista mapa
+                        vistaRecorte();
+                } else { // PC: exactamente el encuadre original
+                        controles.maxDistance = 170;
+                        controles.target.set(0, 0, 0);
+                        camara.position.set(0, 26, 46);
+                        camara.clearViewOffset();
+                }
+        }
+        encuadre();
+
+        /* v2.4.20 — helpers móviles: detección en vivo y distancia de foco.
+           En móvil el acercamiento a un planeta es más abierto (20) que en
+           PC (16); v2.4.20 lo acerca de 24 a 20 porque el usuario notó los
+           planetas demasiado pequeños en la vista de detalle. */
+        function esMovil() { return window.matchMedia && matchMedia('(max-width: 900px)').matches; }
+        function distFoco() { return esMovil() ? 20 : 16; }
+
         // órbitas 1..MAX_P + anillo de espacio profundo (pos MAX_P+1, expediciones)
         for (var po = 1; po <= MAX_P; po++) {
                 var ptsO = [];
@@ -509,6 +559,10 @@
                         var pSel = new THREE.Vector3();
                         estado.sel._grupo.getWorldPosition(pSel);
                         pSel.y = 0.4;
+                        if (esMovil()) { // v2.4.19: leve, el recorte de vista hace el grueso
+                                var dirM = camara.position.clone().sub(pSel); dirM.y = 0;
+                                if (dirM.lengthSq() > 0.001) pSel.add(dirM.normalize().multiplyScalar(R_SISTEMA * 0.06));
+                        }
                         controles.target.lerp(pSel, 1 - Math.exp(-3.2 * dt));
                 }
                 if (estado.focus) {
@@ -533,7 +587,7 @@
         }
 
         /* ---------- selección ---------- */
-        function seleccionar(pos) {
+        function seleccionar(pos, sinCamara) {
                 var f = null;
                 for (var i = 0; i < estado.filas.length; i++) if (estado.filas[i].pos === pos) f = estado.filas[i];
                 if (!f) return;
@@ -550,12 +604,19 @@
                         redibujarEtiqueta(selLabel, txt, f.t === 'd' ? '#b06cff' : colorDe(f));
                         selLabel.position.set(0, (f._radio || 0.5) + 1.7, 0);
                         selLabel.visible = true;
-                        estado.focus = { pos: f._grupo.position.clone().setY(0.4), dist: 16 };
-                        estado.seguir = reloj.elapsedTime + 2.8;
+                        if (!sinCamara) { // v2.4.18: se puede seleccionar sin mover la cámara
+                                var pF = f._grupo.position.clone().setY(0.4);
+                                if (esMovil()) { // v2.4.19: leve, el recorte de vista hace el grueso
+                                        var dirF = camara.position.clone().sub(pF); dirF.y = 0;
+                                        if (dirF.lengthSq() > 0.001) pF.add(dirF.normalize().multiplyScalar(R_SISTEMA * 0.06));
+                                }
+                                estado.focus = { pos: pF, dist: distFoco() };
+                                estado.seguir = reloj.elapsedTime + 2.8;
+                        }
                 }
                 pintarTabla();
                 pintarDetalle();
-                if (window.matchMedia && matchMedia('(max-width: 900px)').matches) appEl.classList.add('det-open');
+                if (esMovil()) { appEl.classList.add('det-open'); vistaRecorte(); }
         }
 
         /* ---------- picking ---------- */
@@ -857,8 +918,7 @@
 
         /* ================= NAVEGACIÓN POR LA API (fetch JSON) ================= */
         function resetCamara() {
-                camara.position.set(0, 26, 46);
-                controles.target.set(0, 0, 0);
+                encuadre(); // v2.4.18: encuadre adaptativo (móvil y PC)
                 estado.focus = null;
         }
         function irA(g, s, selPos) {
@@ -921,6 +981,28 @@
         }
 
         var appEl = $('ag3d_app');
+
+        /* v2.4.20 — compensación del zoom de texto del WebView: las APK heredan
+           la escala de fuente del sistema (textZoom ~1.5×) y el HUD sale con
+           botones enormes y una tabla que no cabe. El CSS no puede frenarlo
+           (text-size-adjust no afecta a textZoom), así que se MIDE con una
+           sonda (8 'M' monoespaciadas de 10px ≈ 48px sin zoom; ~72px con 1.5×)
+           y se aplica un factor --fz que reducen todos los tamaños móviles
+           vía calc(). En un entorno limpio el factor es 1 y no cambia nada. */
+        (function () {
+                if (!window.matchMedia || !matchMedia('(max-width: 900px)').matches) return;
+                var s = document.createElement('span');
+                s.textContent = 'MMMMMMMM';
+                s.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:10px monospace;';
+                document.body.appendChild(s);
+                var w = s.getBoundingClientRect().width;
+                s.remove();
+                if (w > 1) {
+                        var f = 48 / w; // 1 sin zoom; ~0.66 con textZoom 1.5×
+                        appEl.style.setProperty('--fz', String(Math.max(0.55, Math.min(f, 1))));
+                }
+        })();
+
         $('ag3d_gm').addEventListener('click', function () { pasoGalaxia(-1); });
         $('ag3d_gp').addEventListener('click', function () { pasoGalaxia(1); });
         $('ag3d_sm').addEventListener('click', function () { pasoSistema(-1); });
@@ -952,9 +1034,9 @@
                 appEl.classList.add('score-mv');
                 this.classList.add('activo'); $('ag3d_tab_gal').classList.remove('activo');
         });
-        $('ag3d_tgl_pos').addEventListener('click', function () { appEl.classList.toggle('pos-off'); });
-        $('ag3d_tgl_det').addEventListener('click', function () { appEl.classList.toggle('det-open'); });
-        $('ag3d_back').addEventListener('click', function () { appEl.classList.remove('det-open'); });
+        $('ag3d_tgl_pos').addEventListener('click', function () { appEl.classList.toggle('pos-off'); vistaRecorte(); });
+        $('ag3d_tgl_det').addEventListener('click', function () { appEl.classList.toggle('det-open'); vistaRecorte(); });
+        $('ag3d_back').addEventListener('click', function () { appEl.classList.remove('det-open'); vistaRecorte(); });
 
         window.addEventListener('keydown', function (e) {
                 var tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -966,10 +1048,7 @@
         });
 
         window.addEventListener('resize', function () {
-                var w = cont.clientWidth, h = Math.max(cont.clientHeight, 1);
-                camara.aspect = w / h;
-                camara.updateProjectionMatrix();
-                renderer.setSize(w, h);
+                encuadre(); // v2.4.18: recalcula aspecto + encuadre (PC y móvil)
         });
 
         /* ================= ARRANQUE ================= */
@@ -980,9 +1059,9 @@
         (function () {
                 var posPropia = HOME.p;
                 for (var i = 0; i < estado.filas.length; i++) if (estado.filas[i].own) posPropia = estado.filas[i].pos;
-                seleccionar(posPropia);
+                seleccionar(posPropia, esMovil()); // v2.4.18: en móvil, vista amplia al cargar (sin vuelo)
         })();
-        if (window.matchMedia && matchMedia('(max-width: 900px)').matches) appEl.classList.remove('det-open');
+        if (esMovil()) appEl.classList.remove('det-open');
 
         }
 

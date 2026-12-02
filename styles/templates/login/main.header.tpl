@@ -44,10 +44,24 @@
 	<script src="scripts/base/jquery.fancybox.js?v={$REV}"></script>
 	<script src="scripts/login/main.js"></script>
 
-	<!-- Cloudflare Turnstile: script oficial para cargar el widget -->
+	<!-- ✅ v2.4.14 — CAPTCHA configurable: el widget de Turnstile solo se carga si el tipo elegido NO es imagen propia -->
+	{if $capaktiv == 1 && $captipo != 'imagen'}
 	<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+	{/if}
 
 	<script>{if isset($code)}var loginError = {$code|json};{/if}</script>
+
+	<!-- ✅ v2.4.28 — función de refresco del CAPTCHA de imagen (compartida por login, registro y recuperación).
+	     El código vive en la SESIÓN del juego: con pedir captcha.php?t=timestamp basta (anti-caché),
+	     captcha.php genera un código NUEVO y lo guarda en la sesión. Ya no hay token en la URL. -->
+	<script>{literal}
+	function astroCaptchaRefresh() {
+		var img = document.getElementById('astroCaptchaImg');
+		if (img) { img.src = 'captcha.php?t=' + (new Date()).getTime(); }
+		var inp = document.getElementById('astroCaptchaCode');
+		if (inp) { inp.value = ''; }
+	}
+	{/literal}</script>
 	{block name="script"}{/block}
 
 	<style>

@@ -105,16 +105,20 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
 }
 .uxn_noticia_texto img { max-width: 100%; }
 
-/* ✅ FIX v2.4.14 — ESPACIO VACÍO EN LA TARJETA DE ÚLTIMA NOTICIA:
-   Antes el contenido iba centrado verticalmente y, como la noticia es
-   más corta que el formulario de login, quedaba un hueco vacío arriba
-   (la zona marcada en rojo en la captura). Ahora, en pantallas grandes,
-   la tarjeta de noticia aprovecha TODO el alto igual que la tarjeta de
-   Iniciar Sesión: el texto crece para llenar el hueco (con scroll) y
-   el título queda pegado arriba, como en el login. */
+/* ✅ FIX v2.4.31 — LA TARJETA DE ÚLTIMA NOTICIA YA NO SE ESTIRA SIEMPRE:
+   antes el contenedor forzaba align-items:stretch y la tarjeta de noticia
+   crecía hasta igualar la tarjeta de Iniciar Sesión aunque la noticia fue-
+   ra corta, quedando un hueco enorme entre el texto y "Ver todas las
+   noticias". Ahora, en pantallas grandes, cada tarjeta mide lo que pide
+   su contenido: la de noticia SOLO se estira cuando el mensaje es largo
+   (el texto crece hasta 420px y de ahí en adelante hace scroll).
+   El align-items:flex-start va en un bloque DESPUÉS de la regla base del
+   contenedor (más abajo): si se declara antes, la regla base posterior lo
+   pisa y no aplica. El stretch base se conserva para el modo columna de
+   móvil (<1001px), donde las tarjetas deben ocupar el ancho completo. */
 @media (min-width: 1001px) {
     .uxn_flex_container .box-border .uxn_noticia_texto {
-        flex: 1 1 auto;
+        flex: 0 0 auto;
         min-height: 0;
         max-height: 420px;
     }
@@ -127,13 +131,23 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
 .uxn_flex_container {
     display: flex;
     justify-content: space-between;
-    align-items: stretch; /* Para que midan lo mismo */
+    align-items: stretch; /* Solo importa en móvil (columna, tarjetas a ancho completo); en PC el FIX v2.4.31 de abajo lo cambia a flex-start */
     flex-wrap: nowrap;
     width: 100%;
     max-width: 1350px;
     margin: 0 auto;
     padding: 0 20px;
     box-sizing: border-box;
+}
+
+/* ✅ FIX v2.4.31 (parte 2) — va DESPUÉS de la regla base a propósito para
+   ganarle: en PC cada tarjeta del login mide lo que pide su contenido, así
+   la tarjeta de ÚLTIMA NOTICIA no se estira hasta igualar a la de Iniciar
+   Sesión cuando la noticia es corta. */
+@media (min-width: 1001px) {
+    .uxn_flex_container {
+        align-items: flex-start;
+    }
 }
 
 /* 4. CAJAS GLASSMORPHISM */
@@ -386,8 +400,19 @@ document.addEventListener("DOMContentLoaded", function() {
                 <input class="form-control w-100" id="username" type="text" name="username" placeholder="{$LNG.loginUsername}">
                 <input class="form-control w-100" id="password" type="password" name="password" placeholder="{$LNG.loginPassword}">
 
+                <!-- ✅ CAPTCHA v2.4.28: imagen propia (por sesión) o Cloudflare Turnstile, según el panel admin.
+                     ✅ v2.4.30: flex-wrap en la fila — en pantallas angostas (APK) el botón Refrescar baja
+                     DEBAJO de la imagen en vez de cortarse a la derecha; en PC la fila completa cabe y no
+                     cambia nada (padding del botón algo menor para asegurar que siga en una sola línea). -->
+                {if $capaktiv == 1 && $captipo == 'imagen'}
+                <label class="uxn_uni_label" for="astroCaptchaCode">Código de seguridad</label>
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:5px 0 12px;">
+                    <img id="astroCaptchaImg" src="captcha.php?t={$smarty.now}" alt="Código de seguridad" width="180" height="56" style="flex:0 0 auto; border-radius:8px; border:1px solid rgba(255,255,255,0.25); background:#0d1526; cursor:pointer;" title="Haz clic para ver otro código" onclick="astroCaptchaRefresh();">
+                    <button type="button" class="btn" onclick="astroCaptchaRefresh();" style="width:auto; padding:10px 12px; margin:0; white-space:nowrap;">Refrescar</button>
+                </div>
+                <input class="form-control w-100" id="astroCaptchaCode" type="text" name="captcha_code" maxlength="8" autocomplete="off" style="text-transform:uppercase;" placeholder="Escribe el código de la imagen">
+                {elseif $capaktiv == 1}
                 <!-- Cloudflare Turnstile: widget de seguridad en el login -->
-                {if $capaktiv == 1}
                 <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es" data-retry="auto" data-refresh-expired="auto" data-error-callback="astroTurnstileError" data-expired-callback="astroTurnstileExpired" style="margin: 5px 0 15px; display: flex; justify-content: center;"></div>
                 {literal}
                 <script>

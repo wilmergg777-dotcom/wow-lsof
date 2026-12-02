@@ -226,15 +226,30 @@ select option { background:#0f172a; color:#cbd5e1 }
                             <label for="mail">{$LNG.passwordMail}</label>
                             <input type="email" class="form-control" name="mail" id="mail" placeholder="{$LNG.passwordMail}">
                         </div>
-                        {if $recaptchaEnable}
+                        {if $capaktiv == 1}
+                            {if $captipo == 'imagen'}
+                            <div class="formRow astrolost_captcha_row" id="captchaRow">
+                                <div>
+                                    <label>{$LNG.registerCaptcha}</label>
+                                    {* ✅ v2.4.30 — flex-wrap: en pantallas angostas el botón de refresco baja
+                                       DEBAJO de la imagen en vez de cortarse a la derecha. *}
+                                    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                                        <img id="astroCaptchaImg" src="captcha.php?t={$smarty.now}" alt="CAPTCHA" width="180" height="56" style="flex: 0 0 auto; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: #0d1526; cursor: pointer;" title="Haz clic para ver otro código" onclick="astroCaptchaRefresh()">
+                                        <button type="button" onclick="astroCaptchaRefresh()" title="Generar otro código" style="padding: 8px 12px; cursor: pointer; border-radius: 6px; background: #222c3c; color: #fff; border: 1px solid #444; font-size: 16px; white-space: nowrap;">&#8635;</button>
+                                    </div>
+                                    <input type="text" name="captcha_code" id="astroCaptchaCode" placeholder="Escribe el código de la imagen" autocomplete="off" maxlength="8" style="margin-top: 8px; text-transform: uppercase;">
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            {else}
                             <div class="formRow astrolost_captcha_row" id="captchaRow">
                                 <div>
                                     <label>{$LNG.registerCaptcha}<p class="captchaButtons"></p></label>
-                                    <!-- Cloudflare Turnstile: widget de seguridad (migrado desde reCAPTCHA) -->
                                     <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es"></div>
                                 </div>
                                 <div class="clear"></div>
                             </div>
+                            {/if}
                         {/if}
                         <div class="astrolost_actions">
                             <button type="submit" class="btn btn-danger astrolost_btn_submit">{$LNG.passwordSubmit}</button>
@@ -247,4 +262,8 @@ select option { background:#0f172a; color:#cbd5e1 }
     </div>
 </div>
 
+{/block}
+{block name="script" append}
+{* ✅ v2.4.14 — ya no se usa el viejo Google reCAPTCHA: el script de Turnstile
+   lo carga main.header.tpl y la función de refresco del captcha también va ahí *}
 {/block}

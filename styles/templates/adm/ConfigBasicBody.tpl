@@ -75,6 +75,10 @@ select option { background:#0f172a; color:#cbd5e1 }
     <td><input name="capaktiv"{if $capaktiv} checked="checked"{/if}  type="checkbox"></td>
 	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Marca esta casilla para activar la protección antibots de Cloudflare Turnstile."></td>
 </tr><tr>
+	<td>Tipo de CAPTCHA</td>
+	<td>{html_options name=captipo options=$Selector.captipo selected=$captipo}</td>
+	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Elige qué sistema antibots usar: Cloudflare Turnstile (servicio externo) o Imagen propia (generada por el propio juego, sin servicios externos)."></td>
+</tr><tr>
 	<td>Site Key (Clave del sitio)</td>
 	<td><input name="cappublic" maxlength="100" size="60" value="{$cappublic}" type="text"></td>
 	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Pega aquí la Site Key que te dio Cloudflare."></td>

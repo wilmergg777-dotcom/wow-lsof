@@ -46,6 +46,7 @@ function ShowConfigBasicPage()
 			'capaktiv'				=> $config->capaktiv,
 			'cappublic'				=> $config->cappublic,
 			'capprivate'			=> $config->capprivate,
+			'captipo'				=> (isset($config->captipo) ? $config->captipo : 'turnstile'),
 			'del_oldstuff'			=> $config->del_oldstuff,
 			'del_user_manually'		=> $config->del_user_manually,
 			'del_user_automatic'	=> $config->del_user_automatic,
@@ -72,6 +73,11 @@ function ShowConfigBasicPage()
 		$game_name				= HTTP::_GP('game_name', '', true);
 		$capprivate				= HTTP::_GP('capprivate', '');
 		$cappublic				= HTTP::_GP('cappublic', '');
+		// ✅ v2.4.14 — tipo de CAPTCHA: Turnstile o imagen propia del juego
+		$captipo			= HTTP::_GP('captipo', 'turnstile');
+		if (!in_array($captipo, array('turnstile', 'imagen'), true)) {
+			$captipo = 'turnstile';
+		}
 		$ga_key					= HTTP::_GP('ga_key', '', true);
 		$mail_use				= HTTP::_GP('mail_use', 0);
 		$smail_path				= HTTP::_GP('smail_path', '');
@@ -109,6 +115,7 @@ function ShowConfigBasicPage()
 			'capaktiv'				=> $capaktiv,
 			'cappublic'				=> $cappublic,
 			'capprivate'			=> $capprivate,
+			'captipo'				=> $captipo,
 			'del_oldstuff'			=> $del_oldstuff,
 			'del_user_manually'		=> $del_user_manually,
 			'del_user_automatic'	=> $del_user_automatic,
@@ -126,6 +133,10 @@ function ShowConfigBasicPage()
 
 		foreach($config_after as $key => $value)
 		{
+			// ✅ v2.4.14 — si la columna captipo aún no existe (SQL sin aplicar), no tocarla
+			if ($key === 'captipo' && !isset($config->captipo)) {
+				continue;
+			}
 			$config->$key	= $value;
 		}
 		$config->save();
@@ -161,6 +172,7 @@ function ShowConfigBasicPage()
 		'capprivate' 					=> $config->capprivate,
 		'cappublic' 	   				=> $config->cappublic,
 		'capaktiv'      	           	=> $config->capaktiv,
+		'captipo'			=> (isset($config->captipo) ? $config->captipo : 'turnstile'),
         'ga_active'               		=> $config->ga_active,
 		'ga_key'           				=> $config->ga_key,
 		'timezone'           			=> $config->timezone,
@@ -173,6 +185,8 @@ function ShowConfigBasicPage()
 		'Selector'						=> array(
 		    'timezone' => $TimeZones,
             'mail' => $LNG['se_mail_sel'],
+            // ✅ v2.4.14 — opciones del tipo de CAPTCHA
+            'captipo' => array('turnstile' => 'Cloudflare Turnstile', 'imagen' => 'Imagen propia (del juego)'),
             'encry' => array('' => $LNG['se_smtp_ssl_1'], 'ssl' => $LNG['se_smtp_ssl_2'], 'tls' => $LNG['se_smtp_ssl_3']),
             'message_delete_behavior' => array(0 => $LNG['se_message_delete_behavior_0'], 1 => $LNG['se_message_delete_behavior_1']),
         ),

@@ -159,3 +159,15 @@ body {
        
       }
 }
+
+/* ═══ v2.4.29 — Captcha de imagen: en pantallas angostas el botón
+   "Refrescar" baja DEBAJO de la imagen (la fila flexo inline de la
+   plantilla no tenía flex-wrap y el botón se cortaba a la derecha).
+   En PC no cambia nada: mientras imagen y botón quepan juntos, siguen
+   en la misma fila. Respaldo por si el fix JS de scripts/login/main.js
+   no se ejecuta; el fix principal vive allí. ═══ */
+@media (max-width: 999px) {
+    div:has(> #astroCaptchaImg) {
+        flex-wrap: wrap;
+    }
+}

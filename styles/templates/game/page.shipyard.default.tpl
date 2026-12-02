@@ -2,7 +2,7 @@
 {block name="content"}
 
 {* ============================================================
-   ASTROIO SHIPYARD v5.9.1 — SHELL ESTILO BANCO (hero + tabs + cola)
+   ASTROIO SHIPYARD v5.9.2 — SHELL ESTILO BANCO (hero + tabs + cola)
    NOTA: las TARJETAS NEXUS de naves y defensas NO se tocan
    (petición del propietario: el diseño de tarjeta se queda igual).
    CAMBIOS v5.9.1 (sobre el archivo original del propietario):
@@ -15,7 +15,15 @@
         210 y 212. El Bombardero (211), Destructor (213), Estrella
         de la Muerte (214), Acorazado (215) y Luna Negra (216) pasan
         a Naves de Combate, que es lo que son.
-   Nada más fue modificado. Estilo NEXUS intacto.
+   CAMBIOS v5.9.2 (organización definitiva de las naves):
+     4. Naves Civiles (9): Carga pequeña (202), Carga grande (203),
+        Colonizador (208), Reciclador (209), Satélite solar (212),
+        Transporte Espacial (217), Mega-Reciclador (219),
+        Recolector MO (220) y Súper Carguero (227).
+     5. Naves de Combate (27): todas las demás, incluida la Sonda
+        de espionaje (210), que sale de Civiles, el Avatar (218)
+        y el Taladrador (234).
+   Nada más fue modificado en v5.9.2. Estilo NEXUS intacto.
    ============================================================ *}
 
 <style>
@@ -381,7 +389,7 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
         <form action="game.php?page=shipyard&amp;mode={$mode}" method="post">
             <input type="hidden" name="action" value="delete">
             <div style="font-size:11px; color:var(--nexus-orange); margin-bottom:8px;">{$LNG.bd_cancel_warning}</div>
-            
+
             <select name="auftr[]" id="auftr" size="10" multiple>
                 <option>&nbsp;</option>
             </select>
@@ -397,13 +405,16 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
         {* ================== GRID DE TARJETAS ================== *}
         <div class="nexus-grid" id="shipyard-grid">
             {foreach $elementList as $ID => $Element}
-            
-            {* === LÓGICA DE CATEGORIZACIÓN (corregida en v5.9.1) === *}
+
+            {* === LÓGICA DE CATEGORIZACIÓN (v5.9.2 — definitiva) === *}
             {assign var="cat" value="combat"}
 
-            {* Naves Civiles: cargueros, colonizador, reciclador, sonda y satélite solar.
-               (Antes 211/213/214/215/216 quedaban como civiles por error: son de combate) *}
-            {if $ID == 202 || $ID == 203 || $ID == 208 || $ID == 209 || $ID == 210 || $ID == 212}
+            {* Naves Civiles (9): Carga pequeña (202), Carga grande (203), Colonizador
+               (208), Reciclador (209), Satélite solar (212), Transporte Espacial (217),
+               Mega-Reciclador (219), Recolector MO (220) y Súper Carguero (227).
+               La Sonda de espionaje (210) es de COMBATE (decisión del propietario).
+               Todo lo demás cae por defecto en Naves de Combate. *}
+            {if $ID == 202 || $ID == 203 || $ID == 208 || $ID == 209 || $ID == 212 || $ID == 217 || $ID == 219 || $ID == 220 || $ID == 227}
                 {assign var="cat" value="civil"}
             {/if}
 
@@ -412,7 +423,7 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
             {/if}
 
             <div class="nexus-card" data-category="{$cat}" style="{if $mode != 'defense' && $cat != 'civil'}display: none;{/if}">
-                
+
                 {* Imagen *}
                 <div class="nexus-card-img" style="background-image:url('{$dpath}gebaeude/{$ID}.gif');" onclick="return Dialog.info({$ID})">
                     {if $Element.available != 0}
@@ -422,12 +433,12 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 
                 {* Contenido *}
                 <div class="nexus-content">
-                    <h3 class="nexus-card-title tooltip" 
+                    <h3 class="nexus-card-title tooltip"
                         data-tooltip-content="<div style='max-width:220px;'>{$LNG.shortDescription.{$ID}|replace:'&quot;':'&#39;'}<br><br>{$LNG.bd_remaining}<br>{foreach $Element.costOverflow as $ResType => $ResCount}{$LNG.tech.{$ResType}}: <b>{$ResCount|number}</b><br>{/foreach}</div>"
                         onclick="return Dialog.info({$ID})">
                         {$LNG.tech.{$ID}}
                     </h3>
-                    
+
                     <p class="nexus-desc">{$LNG.shortDescription.{$ID}|replace:'&quot;':''}</p>
 
                     {* Costos CON ICONOS ACTUALIZADOS *}
@@ -472,7 +483,7 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
                         {else}
                             <button class="nexus-btn-upgrade disabled">{$LNG.bd_build_ships}</button>
                         {/if}
-                        
+
                         {* Botón de mejoras *}
                         <a href="game.php?page=improvements&amp;unit_id={$ID}" class="nexus-btn-improve">
                             🔧 {$LNG.improvements_btn|default:'MEJORA'}
@@ -531,7 +542,7 @@ bd_available    = '{$LNG.bd_available}';
 <script src="scripts/base/bcmath.js"></script>
 <script src="scripts/game/shipyard.js"></script>
 <script type="text/javascript">
-$(function() {
+ $(function() {
     ShipyardInit();
 });
 </script>

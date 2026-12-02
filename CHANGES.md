@@ -1,5 +1,41 @@
-### AstroIO v2.4.26 — 01.12.2026 — Rediseño completo de Mejoras: 10 ranuras, Stock nuevo y venta libre
+### AstroIO Beta v2.4.28 — 02.12.2026
 
+**Versión actual de AstroIO**
+
+- **🖼️ FIX: Captcha de imagen propio REHECHO por SESIÓN (ya se puede entrar)**
+  El captcha de la v2.4.27 validaba contra un token cifrado en la URL y el
+  modo LOGIN del juego nunca inicia la sesión PHP: el login fallaba aunque
+  el código fuese correcto y además mostraba "Incorrecto Usuario/Contraseña!".
+  <br>• El código ahora vive en la SESIÓN del juego (jamás en el HTML ni en la URL), un solo uso, caduca en 10 minutos.
+  <br>• Login, registro y recuperación inician la sesión con Session::init() antes de validar (causa raíz del bug).
+  <br>• captcha.php genera la imagen y guarda el código con anti-caché: sale bien DESDE LA PRIMERA carga.
+  <br>• Clic en la imagen o botón Refrescar → código nuevo.
+  
+### AstroIO Beta v2.4.27 — 02.12.2026
+- **🛠️ FIX: Multi-Expediciones vuelve a funcionar con VIP activo**
+Se corrige el bloqueo del sistema de Herramientas de Flota → Multi-Expediciones.
+• La página hacía su propia consulta VIP sin filtrar `vip_active = 1` ni ordenar por `vip_end`:
+  leía la fila más antigua de `users_vip` y bloqueaba a jugadores con VIP comprado y activo.
+• Ahora se usa `VIPHelper::isVIP()`, la misma consulta correcta que usa el resto del juego.
+• Con VIP activo → el módulo se abre y permite enviar expediciones; sin VIP → sigue bloqueado.
+• Se carga `VIPHelper.class.php` en FleetTools, por lo que los slots de expedición
+  vuelven a incluir el bonus VIP (+1 Semanal/Quincenal, +2 Mensual).
+- **🔒 NUEVO: CAPTCHA de imagen propio del juego (sin servicios externos)**
+Nuevo sistema antibots generado por el propio servidor, alternativa a Cloudflare Turnstile.
+• Se elige en Panel Admin → Configuración básica, junto al bloque de Turnstile:
+  "Tipo de CAPTCHA: Cloudflare Turnstile / Imagen propia (del juego)".
+• El Turnstile queda intacto y por defecto se mantiene el comportamiento actual.
+• La imagen se genera con GD de PHP (5 caracteres, distorsión, líneas y ruido).
+• El código viaja cifrado y firmado (HMAC) en un token con caducidad de 10 minutos;
+  nunca se muestra en el HTML y no depende de sesiones ni de tablas nuevas.
+• Aplicado a LOGIN, REGISTRO y RECUPERAR CONTRASEÑA, con botón para refrescar el código.
+• Recuperar contraseña dejaba de funcionar con Turnstile activo (usaba el viejo
+  Google reCAPTCHA): ahora los tres formularios usan el mismo sistema unificado.
+- **📋 Requisito mínimo en el servidor**
+• Extensión GD de PHP activa (estándar en la mayoría de hostings) solo si se
+  elige "Imagen propia". El Turnstile no necesita nada nuevo.
+  
+### AstroIO v2.4.26 — 01.12.2026 — Rediseño completo de Mejoras: 10 ranuras, Stock nuevo y venta libre
 - **🧩 10 ranuras de equipación (antes 4)**
   <br>• Cada nave y defensa ahora tiene 10 ranuras (Slots) para equipar mejoras.
   <br>• Las bonificaciones se aplican igual en combate y flotas: cualquier mejora de las 10 ranuras cuenta.
@@ -23,7 +59,6 @@
   <br>• La pestaña Comprar y la pestaña Vender se rediseñan con el mismo estilo nuevo.
 
 ### AstroIO v2.4.22 — 30.11.2026 — Rifas con premios visibles y Mejoras con imágenes
-
 - **🎰 Sistema de Rifas: premios visibles SIN comprar el boleto**
   <br>• La lista de rifas (jugador) ahora muestra TODOS los premios por lugar (L1, L2, L3...)
   con la insignia "N lugares con premio". Antes solo se veía el primer premio.
@@ -47,7 +82,6 @@
 ---
 
 ### AstroIO Beta v2.4.14 — 30.11.2026 — FIX Naves Huérfanas, FAQ y Insignia VIP
-
 - **🚢 Corrección crítica: transportes que no entregaban la carga (naves huérfanas, 2ª fase)**
   El síntoma que reportaban los jugadores: las naves de transporte llegaban al planeta
   destino, se enviaban los mensajes de "flota ha llegado" (a veces repetidos), pero los
@@ -142,8 +176,6 @@
   <br>• La primera elección sigue siendo gratuita; el flujo de confirmación no cambia.
 
 ### AstroIO Beta v2.4.13 — 28.11.2026
-
-**Versión actual de AstroIO**
 - **🌌 Ítems de Galaxia en 3D — 🚧 EN DESARROLLO**
   Implementación inicial del sistema de ítems de galaxia con renderizado 3D.
   <br>• Actualmente en fase de pruebas internas.

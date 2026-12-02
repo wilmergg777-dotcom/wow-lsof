@@ -26,7 +26,7 @@ class Config
 										   'stat_settings', 'stat_update_time', 'stat_last_db_update', 'stats_fly_lock',
 										   'cron_lock', 'ts_modon', 'ts_server', 'ts_tcpport', 'ts_udpport', 'ts_timeout',
 										   'ts_version', 'ts_cron_last', 'ts_cron_interval', 'ts_login', 'ts_password',
-										   'capaktiv', 'cappublic', 'capprivate', 'mail_active', 'mail_use', 'smtp_host',
+										   'capaktiv', 'cappublic', 'capprivate', 'captipo', 'mail_active', 'mail_use', 'smtp_host',
 										   'smtp_port', 'smtp_user', 'smtp_pass', 'smtp_ssl', 'smtp_sendmail',
 										   'smail_path', 'fb_on', 'fb_apikey', 'fb_skey', 'ga_active', 'ga_key',
 										   'chat_closed', 'chat_allowchan', 'chat_allowmes', 'chat_allowdelmes',

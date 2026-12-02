@@ -349,14 +349,30 @@ select option { background:#0f172a; color:#cbd5e1 }
                             </span>
                         </div>
                         
-                        {* Cloudflare Turnstile: widget de seguridad en el registro *}
+                        {* ✅ v2.4.28 — CAPTCHA configurable: imagen propia (por sesión) O Cloudflare Turnstile.
+                            ✅ v2.4.30 — flex-wrap en la fila: en pantallas angostas el botón de refresco
+                            baja DEBAJO de la imagen en vez de cortarse a la derecha; si la fila cabe,
+                            imagen y botón siguen en la misma línea. *}
                         {if $capaktiv == 1}
+                        {if $captipo == 'imagen'}
+                        <div class="rowForm astroreg_captcha_row" id="captchaRow">
+                            <div>
+                                <label>{$LNG.registerCaptcha}</label>
+                                <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                                    <img id="astroCaptchaImg" src="captcha.php?t={$smarty.now}" alt="CAPTCHA" width="180" height="56" style="flex: 0 0 auto; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: #0d1526; cursor: pointer;" title="Haz clic para ver otro código" onclick="astroCaptchaRefresh()">
+                                    <button type="button" onclick="astroCaptchaRefresh()" title="Generar otro código" style="padding: 8px 12px; cursor: pointer; border-radius: 6px; background: #222c3c; color: #fff; border: 1px solid #444; font-size: 16px; white-space: nowrap;">&#8635;</button>
+                                </div>
+                                <input type="text" name="captcha_code" id="astroCaptchaCode" placeholder="Escribe el código de la imagen" autocomplete="off" maxlength="8" style="margin-top: 8px; text-transform: uppercase;">
+                            </div>
+                        </div>
+                        {else}
                         <div class="rowForm astroreg_captcha_row" id="captchaRow">
                             <div>
                                 <label>{$LNG.registerCaptcha}</label>
                                 <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es"></div>
                             </div>
                         </div>
+                        {/if}
                         {/if}
 
                         <div class="form-group checkbox astroreg_checkbox">
