@@ -245,6 +245,11 @@ class Galaxy3dService
                         'member'        => $LNG['gl_short_member'],
                 );
 
+                // 🆕 v2.4.16 — Helper de posiciones vacías
+                if (!class_exists('EmptyPlanetHelper')) {
+                        require_once('includes/classes/EmptyPlanetHelper.class.php');
+                }
+
                 $astro3dRows = array();
                 for ($p3 = 1; $p3 <= $maxPlanets3d; $p3++) {
                         $ckp3 = $galaxy . ':' . $system . ':' . $p3 . ':1';
@@ -350,8 +355,16 @@ class Galaxy3dService
                                 // Posición vacía (colonizable misión 7 · espiable misión 6
                                 // con coordenadas: el reporte muestra campos, diámetro y
                                 // temperatura — ASTROIO v2.4.15/2.4.17)
+                                //
+                                // 🆕 v2.4.16 — imagen del planeta potencial (determinística,
+                                // la MISMA que saldrá en el reporte de espionaje) para que la
+                                // posición vacía muestre el planeta en el visor 3D y en la
+                                // tabla HUD. Sin datos del jugador (todo vacío).
+                                $__vacio = EmptyPlanetHelper::preview($config->uni, $galaxy, $system, $p3);
                                 $astro3dRows[] = array(
                                         't' => 'e', 'pos' => $p3,
+                                        'img'   => $__vacio['image'],  // 🆕 v2.4.16
+                                        'dia'   => $__vacio['diameter'], // 🆕 v2.4.16 (decorativo)
                                         'ast'   => isset($asteroids[$p3]) ? 1 : 0,
                                         'giant' => isset($giantGalaxy[$p3]) ? array( // ASTROIO v2.4.17
                                                 'metal'     => (int)$giantGalaxy[$p3]['metal'],

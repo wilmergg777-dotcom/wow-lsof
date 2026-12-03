@@ -141,6 +141,33 @@ html, body {
     -webkit-backdrop-filter: blur(6px);
 }
 
+/* ====== ASTROIO v2.4.15 - Banner ASTEROIDE GIGANTE (azul/dorado) ====== */
+.xb_banner.xb_ast {
+    background: linear-gradient(135deg, rgba(10, 26, 64, 0.92), rgba(20, 60, 140, 0.92));
+    border: 1px solid rgba(100, 180, 255, 0.75);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 24px rgba(80, 160, 255, 0.45);
+    animation: ag-pulse 2.2s ease-in-out infinite;
+}
+@keyframes ag-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 24px rgba(80, 160, 255, 0.45); }
+    50%      { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 42px rgba(120, 190, 255, 0.8); }
+}
+.xb_banner.xb_ast .xb_icon {
+    filter: drop-shadow(0 0 12px rgba(255, 215, 64, 0.95));
+}
+.xb_banner.xb_ast .ag_link {
+    color: #ffd23f;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 210, 63, 0.7);
+}
+.xb_banner.xb_ast .ag_link:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
 .xb_banner[data-phase="countdown"] {
     background: linear-gradient(135deg, rgba(0, 68, 136, 0.88), rgba(0, 119, 204, 0.88));
     border: 1px solid rgba(0, 224, 255, 0.6);
@@ -1184,7 +1211,7 @@ html, body {
         </div>
         <span><i class="fas fa-users"></i> {$LNG.ov_admins_online} : {foreach $AdminsOnline as $ID => $Name}{if !$Name@first}&nbsp;&bull;&nbsp;{/if}<a href="#" onclick="return Dialog.PM({$ID})">{$Name}</a>{foreachelse}{$LNG.ov_no_admins_online}{/foreach}</span>
         <div class="ticket">
-            <a href="game.php?page=ticket"><i class="fas fa-ticket-alt"></i> {$LNG.ov_ticket}</a>
+            <a href="game.php?page=soporte&tab=tickets"><i class="fas fa-ticket-alt"></i> {$LNG.ov_ticket}</a>
         </div>
     </div>
 
@@ -1213,6 +1240,30 @@ html, body {
             </span>
         </div>
         <button type="button" class="xb_close" onclick="xbDismiss(); return false;" title="Cerrar">✖</button>
+    </div>
+    {/if}
+
+    {* ═══════════════════════════════════════════════════════════
+     * 🆕 ASTROIO v2.4.15 - BANNER ASTEROIDE GIGANTE (Evento 1)
+     * Cuándo empieza (cuenta atrás) y cuándo se acaba (expira).
+     * ═══════════════════════════════════════════════════════════ *}
+    {if isset($asteroid_giant_banner) && $asteroid_giant_banner.show == 1}
+    <div class="xb_banner xb_ast"
+         id="ag_banner"
+         data-phase="{$asteroid_giant_banner.phase}"
+         data-seconds="{$asteroid_giant_banner.seconds_left}">
+        <div class="xb_content">
+            <span class="xb_icon">⭐</span>
+            <span class="xb_text">
+                {if $asteroid_giant_banner.phase == 'active'}
+                    ⭐ <b>ASTEROIDE GIGANTE</b> disponible en [{$asteroid_giant_banner.coords}] &mdash; Se acaba en: <span id="ag_timer">--</span>
+                    &nbsp;<a class="ag_link" href="game.php?page=galaxy&amp;galaxy={$asteroid_giant_banner.galaxy}&amp;system={$asteroid_giant_banner.system}">Ir a reciclarlo →</a>
+                {else}
+                    ⭐ <b>Asteroide Gigante</b> aparecerá en: <span id="ag_timer">--</span>
+                {/if}
+            </span>
+        </div>
+        <button type="button" class="xb_close" onclick="agDismiss(); return false;" title="Cerrar">✖</button>
     </div>
     {/if}
 
@@ -1761,8 +1812,7 @@ html, body {
                     {foreach $raffles_widget as $r}
                     <a href="game.php?page=raffles&mode=view&id={$r.id}" class="ov_raf_card">
                         <div class="ov_raf_header"><span class="ov_raf_icon">🎰</span><span class="ov_raf_name">{$r.titulo}</span></div>
-                        <div class="ov_raf_prize">🏆 {$r.premios_resumen|default:$r.premio_texto}</div>
-                        <div class="ov_raf_places">🎁 {$r.lugares|default:1} lugar{if $r.lugares > 1}es{/if} con premio</div>
+                        <div class="ov_raf_prize">🏆 {$r.premio_texto}</div>
                         <div class="ov_raf_progress_bar"><div class="ov_raf_progress_fill" style="width:{$r.pct}%;"></div></div>
                         <div class="ov_raf_footer">
                             <span class="ov_raf_time" data-fin="{$r.fecha_fin}">{$r.tiempo_restante}</span>
@@ -1886,102 +1936,102 @@ html, body {
  * Cuenta atrás en vivo para Rifas + Lotería
  * ============================================================ */
 (function() {
-	function actualizarContadores() {
-		var ahora = Math.floor(Date.now() / 1000);
-		document.querySelectorAll('.ov_raf_time[data-fin]').forEach(function(el) {
-			var fin = parseInt(el.getAttribute('data-fin'), 10);
-			var restante = fin - ahora;
-			if (restante <= 0) { el.textContent = 'SORTEANDO...'; el.className = 'ov_raf_time danger'; return; }
-			var d = Math.floor(restante / 86400), h = Math.floor((restante % 86400) / 3600), m = Math.floor((restante % 3600) / 60), s = restante % 60;
-			var texto = d > 0 ? d + 'd ' + h + 'h ' + m + 'm' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's' : (m > 0 ? m + 'm ' + s + 's' : s + 's'));
-			el.textContent = texto;
-			el.className = restante < 21600 ? 'ov_raf_time danger' : (restante < 86400 ? 'ov_raf_time warn' : 'ov_raf_time');
-		});
-		document.querySelectorAll('.ov_lot_time[data-fin]').forEach(function(el) {
-			var fin = parseInt(el.getAttribute('data-fin'), 10);
-			var restante = fin - ahora;
-			if (restante <= 0) { el.textContent = 'SORTEANDO...'; el.className = 'ov_lot_time danger'; return; }
-			var d = Math.floor(restante / 86400), h = Math.floor((restante % 86400) / 3600), m = Math.floor((restante % 3600) / 60), s = restante % 60;
-			var texto = d > 0 ? d + 'd ' + h + 'h ' + m + 'm' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's' : (m > 0 ? m + 'm ' + s + 's' : s + 's'));
-			el.textContent = texto;
-			el.className = restante < 21600 ? 'ov_lot_time danger' : (restante < 86400 ? 'ov_lot_time warn' : 'ov_lot_time');
-		});
-	}
-	actualizarContadores();
-	setInterval(actualizarContadores, 1000);
+        function actualizarContadores() {
+                var ahora = Math.floor(Date.now() / 1000);
+                document.querySelectorAll('.ov_raf_time[data-fin]').forEach(function(el) {
+                        var fin = parseInt(el.getAttribute('data-fin'), 10);
+                        var restante = fin - ahora;
+                        if (restante <= 0) { el.textContent = 'SORTEANDO...'; el.className = 'ov_raf_time danger'; return; }
+                        var d = Math.floor(restante / 86400), h = Math.floor((restante % 86400) / 3600), m = Math.floor((restante % 3600) / 60), s = restante % 60;
+                        var texto = d > 0 ? d + 'd ' + h + 'h ' + m + 'm' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's' : (m > 0 ? m + 'm ' + s + 's' : s + 's'));
+                        el.textContent = texto;
+                        el.className = restante < 21600 ? 'ov_raf_time danger' : (restante < 86400 ? 'ov_raf_time warn' : 'ov_raf_time');
+                });
+                document.querySelectorAll('.ov_lot_time[data-fin]').forEach(function(el) {
+                        var fin = parseInt(el.getAttribute('data-fin'), 10);
+                        var restante = fin - ahora;
+                        if (restante <= 0) { el.textContent = 'SORTEANDO...'; el.className = 'ov_lot_time danger'; return; }
+                        var d = Math.floor(restante / 86400), h = Math.floor((restante % 86400) / 3600), m = Math.floor((restante % 3600) / 60), s = restante % 60;
+                        var texto = d > 0 ? d + 'd ' + h + 'h ' + m + 'm' : (h > 0 ? h + 'h ' + m + 'm ' + s + 's' : (m > 0 ? m + 'm ' + s + 's' : s + 's'));
+                        el.textContent = texto;
+                        el.className = restante < 21600 ? 'ov_lot_time danger' : (restante < 86400 ? 'ov_lot_time warn' : 'ov_lot_time');
+                });
+        }
+        actualizarContadores();
+        setInterval(actualizarContadores, 1000);
 })();
 
 /* PvE */
 (function() {
-	var crisis = document.getElementById('ov_pve_crisis_card');
-	var empire = document.getElementById('ov_pve_empire_card');
-	var boss   = document.getElementById('ov_pve_boss_card');
-	if (!crisis && !empire && !boss) return;
-	function fmt(sec) {
-		if (sec <= 0) return '0s';
-		var d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-		if (d > 0) return d + 'd ' + h + 'h ' + m + 'm'; if (h > 0) return h + 'h ' + m + 'm ' + s + 's'; if (m > 0) return m + 'm ' + s + 's'; return s + 's';
-	}
-	function updateCrisis() {
-		if (!crisis) return;
-		var active = parseInt(crisis.getAttribute('data-active') || '0', 10), time = parseInt(crisis.getAttribute('data-time') || '0', 10), end = parseInt(crisis.getAttribute('data-end') || '0', 10);
-		var status = crisis.querySelector('[data-role="status"]'), tEl = crisis.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
-		if (active === 1) {
-			crisis.classList.add('state-active'); status.textContent = '🔴 ACTIVA';
-			if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'En curso'; tEl.className = 'ov_pve_time danger'; } return;
-		}
-		crisis.classList.remove('state-active');
-		if (time > now) { var diff = time - now; if (diff < 3600) { status.textContent = '⚡ Inminente'; tEl.className = 'ov_pve_time danger'; } else if (diff < 86400) { status.textContent = '⏰ Próxima'; tEl.className = 'ov_pve_time warn'; } else { status.textContent = '✅ Programada'; tEl.className = 'ov_pve_time'; } tEl.textContent = 'Empieza en ' + fmt(diff); } else { status.textContent = '— Sin programar'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
-	}
-	function updateBoss() {
-		if (!boss) return;
-		var active = parseInt(boss.getAttribute('data-active') || '0', 10), status = (boss.getAttribute('data-status') || '').trim(), time = parseInt(boss.getAttribute('data-time') || '0', 10), end = parseInt(boss.getAttribute('data-end') || '0', 10), ghosts = parseInt(boss.getAttribute('data-ghosts') || '0', 10);
-		var statusE = boss.querySelector('[data-role="status"]'), tEl = boss.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
-		if (active === 1) { boss.classList.add('state-active'); statusE.textContent = ghosts > 0 ? ('🔴 EN CURSO · ' + ghosts + ' jefe' + (ghosts === 1 ? '' : 's')) : '🔴 EN CURSO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
-		boss.classList.remove('state-active');
-		if (status === 'registration') { if (time > now) { var diffReg = time - now; statusE.textContent = '📝 Inscripción abierta'; tEl.textContent = 'Cierra en ' + fmt(diffReg); tEl.className = diffReg < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { statusE.textContent = '📝 Cerrando…'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
-		if (status === 'scheduled') { if (time > now) { var diffSch = time - now; statusE.textContent = diffSch < 3600 ? '⚡ Inminente' : '✅ Programado'; tEl.textContent = 'Comienza en ' + fmt(diffSch); tEl.className = diffSch < 3600 ? 'ov_pve_time danger' : 'ov_pve_time'; } else { statusE.textContent = '✅ Programado'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
-		if (time > now) { var diffFut = time - now; statusE.textContent = '✅ Próximo evento'; tEl.textContent = 'Comienza en ' + fmt(diffFut); tEl.className = 'ov_pve_time'; } else { statusE.textContent = '— Sin torneo'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
-	}
-	function updateEmpire() {
-		if (!empire) return;
-		var active = parseInt(empire.getAttribute('data-active') || '0', 10), time = parseInt(empire.getAttribute('data-time') || '0', 10), end = parseInt(empire.getAttribute('data-end') || '0', 10), count = parseInt(empire.getAttribute('data-count') || '0', 10);
-		var status = empire.querySelector('[data-role="status"]'), tEl = empire.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
-		if (active === 1) { empire.classList.add('state-active'); status.textContent = count > 0 ? ('🏛️ ' + count + ' imperio' + (count === 1 ? '' : 's') + ' activo' + (count === 1 ? '' : 's')) : '🏛️ ACTIVO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
-		empire.classList.remove('state-active');
-		if (time > now) { var diff = time - now; status.textContent = '⏰ Programado'; tEl.textContent = 'Empieza en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { status.textContent = '— Sin imperios'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
-	}
-	function tickPvE() { updateCrisis(); updateBoss(); updateEmpire(); }
-	tickPvE(); setInterval(tickPvE, 1000);
+        var crisis = document.getElementById('ov_pve_crisis_card');
+        var empire = document.getElementById('ov_pve_empire_card');
+        var boss   = document.getElementById('ov_pve_boss_card');
+        if (!crisis && !empire && !boss) return;
+        function fmt(sec) {
+                if (sec <= 0) return '0s';
+                var d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+                if (d > 0) return d + 'd ' + h + 'h ' + m + 'm'; if (h > 0) return h + 'h ' + m + 'm ' + s + 's'; if (m > 0) return m + 'm ' + s + 's'; return s + 's';
+        }
+        function updateCrisis() {
+                if (!crisis) return;
+                var active = parseInt(crisis.getAttribute('data-active') || '0', 10), time = parseInt(crisis.getAttribute('data-time') || '0', 10), end = parseInt(crisis.getAttribute('data-end') || '0', 10);
+                var status = crisis.querySelector('[data-role="status"]'), tEl = crisis.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
+                if (active === 1) {
+                        crisis.classList.add('state-active'); status.textContent = '🔴 ACTIVA';
+                        if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'En curso'; tEl.className = 'ov_pve_time danger'; } return;
+                }
+                crisis.classList.remove('state-active');
+                if (time > now) { var diff = time - now; if (diff < 3600) { status.textContent = '⚡ Inminente'; tEl.className = 'ov_pve_time danger'; } else if (diff < 86400) { status.textContent = '⏰ Próxima'; tEl.className = 'ov_pve_time warn'; } else { status.textContent = '✅ Programada'; tEl.className = 'ov_pve_time'; } tEl.textContent = 'Empieza en ' + fmt(diff); } else { status.textContent = '— Sin programar'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
+        }
+        function updateBoss() {
+                if (!boss) return;
+                var active = parseInt(boss.getAttribute('data-active') || '0', 10), status = (boss.getAttribute('data-status') || '').trim(), time = parseInt(boss.getAttribute('data-time') || '0', 10), end = parseInt(boss.getAttribute('data-end') || '0', 10), ghosts = parseInt(boss.getAttribute('data-ghosts') || '0', 10);
+                var statusE = boss.querySelector('[data-role="status"]'), tEl = boss.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
+                if (active === 1) { boss.classList.add('state-active'); statusE.textContent = ghosts > 0 ? ('🔴 EN CURSO · ' + ghosts + ' jefe' + (ghosts === 1 ? '' : 's')) : '🔴 EN CURSO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
+                boss.classList.remove('state-active');
+                if (status === 'registration') { if (time > now) { var diffReg = time - now; statusE.textContent = '📝 Inscripción abierta'; tEl.textContent = 'Cierra en ' + fmt(diffReg); tEl.className = diffReg < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { statusE.textContent = '📝 Cerrando…'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
+                if (status === 'scheduled') { if (time > now) { var diffSch = time - now; statusE.textContent = diffSch < 3600 ? '⚡ Inminente' : '✅ Programado'; tEl.textContent = 'Comienza en ' + fmt(diffSch); tEl.className = diffSch < 3600 ? 'ov_pve_time danger' : 'ov_pve_time'; } else { statusE.textContent = '✅ Programado'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
+                if (time > now) { var diffFut = time - now; statusE.textContent = '✅ Próximo evento'; tEl.textContent = 'Comienza en ' + fmt(diffFut); tEl.className = 'ov_pve_time'; } else { statusE.textContent = '— Sin torneo'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
+        }
+        function updateEmpire() {
+                if (!empire) return;
+                var active = parseInt(empire.getAttribute('data-active') || '0', 10), time = parseInt(empire.getAttribute('data-time') || '0', 10), end = parseInt(empire.getAttribute('data-end') || '0', 10), count = parseInt(empire.getAttribute('data-count') || '0', 10);
+                var status = empire.querySelector('[data-role="status"]'), tEl = empire.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
+                if (active === 1) { empire.classList.add('state-active'); status.textContent = count > 0 ? ('🏛️ ' + count + ' imperio' + (count === 1 ? '' : 's') + ' activo' + (count === 1 ? '' : 's')) : '🏛️ ACTIVO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
+                empire.classList.remove('state-active');
+                if (time > now) { var diff = time - now; status.textContent = '⏰ Programado'; tEl.textContent = 'Empieza en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { status.textContent = '— Sin imperios'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
+        }
+        function tickPvE() { updateCrisis(); updateBoss(); updateEmpire(); }
+        tickPvE(); setInterval(tickPvE, 1000);
 })();
 
 /* PvP */
 (function() {
-	var myArena = document.getElementById('ov_pvp_myarena_card');
-	var tournament = document.getElementById('ov_pvp_tournament_card');
-	if (!myArena && !tournament) return;
-	function fmt(sec) { if (sec <= 0) return '0s'; var d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; if (d > 0) return d + 'd ' + h + 'h ' + m + 'm'; if (h > 0) return h + 'h ' + m + 'm ' + s + 's'; if (m > 0) return m + 'm ' + s + 's'; return s + 's'; }
-	function updateMyArena() {
-		if (!myArena) return;
-		var status = (myArena.getAttribute('data-status') || '').trim(), end = parseInt(myArena.getAttribute('data-end') || '0', 10), tEl = myArena.querySelector('[data-role="time"]');
-		if (!tEl) return;
-		if (!myArena._startedAt) { myArena._startedAt = Math.floor(Date.now() / 1000); myArena._initialLeft = end; }
-		var elapsed = Math.floor(Date.now() / 1000) - myArena._startedAt, remaining = Math.max(0, myArena._initialLeft - elapsed);
-		if (remaining <= 0) { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pvp_time warn'; return; }
-		tEl.textContent = fmt(remaining);
-		if (status === 'active' || status === 'extra_time') { tEl.className = remaining < 3600 ? 'ov_pvp_time danger' : 'ov_pvp_time'; } else if (status === 'waiting') { tEl.className = remaining < 3600 ? 'ov_pvp_time warn' : 'ov_pvp_time'; } else { tEl.className = 'ov_pvp_time off'; }
-	}
-	function updateTournament() {
-		if (!tournament) return;
-		var status = (tournament.getAttribute('data-status') || '').trim(), time = parseInt(tournament.getAttribute('data-time') || '0', 10), tEl = tournament.querySelector('[data-role="time"]');
-		if (!tEl) return;
-		var now = Math.floor(Date.now() / 1000);
-		if (status === 'registration') { if (time > now) { var diff = time - now; tEl.textContent = 'Cierra en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pvp_time danger' : 'ov_pvp_time warn'; } else { tEl.textContent = 'Cerrando…'; tEl.className = 'ov_pvp_time warn'; } return; }
-		if (status === 'running') { tEl.textContent = 'En curso ⚔️'; tEl.className = 'ov_pvp_time danger'; return; }
-		tEl.textContent = '--'; tEl.className = 'ov_pvp_time off';
-	}
-	function tickPvP() { updateMyArena(); updateTournament(); }
-	tickPvP(); setInterval(tickPvP, 1000);
+        var myArena = document.getElementById('ov_pvp_myarena_card');
+        var tournament = document.getElementById('ov_pvp_tournament_card');
+        if (!myArena && !tournament) return;
+        function fmt(sec) { if (sec <= 0) return '0s'; var d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; if (d > 0) return d + 'd ' + h + 'h ' + m + 'm'; if (h > 0) return h + 'h ' + m + 'm ' + s + 's'; if (m > 0) return m + 'm ' + s + 's'; return s + 's'; }
+        function updateMyArena() {
+                if (!myArena) return;
+                var status = (myArena.getAttribute('data-status') || '').trim(), end = parseInt(myArena.getAttribute('data-end') || '0', 10), tEl = myArena.querySelector('[data-role="time"]');
+                if (!tEl) return;
+                if (!myArena._startedAt) { myArena._startedAt = Math.floor(Date.now() / 1000); myArena._initialLeft = end; }
+                var elapsed = Math.floor(Date.now() / 1000) - myArena._startedAt, remaining = Math.max(0, myArena._initialLeft - elapsed);
+                if (remaining <= 0) { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pvp_time warn'; return; }
+                tEl.textContent = fmt(remaining);
+                if (status === 'active' || status === 'extra_time') { tEl.className = remaining < 3600 ? 'ov_pvp_time danger' : 'ov_pvp_time'; } else if (status === 'waiting') { tEl.className = remaining < 3600 ? 'ov_pvp_time warn' : 'ov_pvp_time'; } else { tEl.className = 'ov_pvp_time off'; }
+        }
+        function updateTournament() {
+                if (!tournament) return;
+                var status = (tournament.getAttribute('data-status') || '').trim(), time = parseInt(tournament.getAttribute('data-time') || '0', 10), tEl = tournament.querySelector('[data-role="time"]');
+                if (!tEl) return;
+                var now = Math.floor(Date.now() / 1000);
+                if (status === 'registration') { if (time > now) { var diff = time - now; tEl.textContent = 'Cierra en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pvp_time danger' : 'ov_pvp_time warn'; } else { tEl.textContent = 'Cerrando…'; tEl.className = 'ov_pvp_time warn'; } return; }
+                if (status === 'running') { tEl.textContent = 'En curso ⚔️'; tEl.className = 'ov_pvp_time danger'; return; }
+                tEl.textContent = '--'; tEl.className = 'ov_pvp_time off';
+        }
+        function tickPvP() { updateMyArena(); updateTournament(); }
+        tickPvP(); setInterval(tickPvP, 1000);
 })();
 
 /* ============================================================
@@ -2044,6 +2094,77 @@ function xbDismiss() {
     try {
         var until = Math.floor(Date.now() / 1000) + 21600;
         localStorage.setItem('xb_dismissed_until', until);
+    } catch (e) { }
+
+    banner.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    banner.style.opacity    = '0';
+    banner.style.transform  = 'translateY(-10px)';
+
+    setTimeout(function() {
+        banner.style.display = 'none';
+    }, 300);
+}
+
+/* ============================================================
+ * ⭐ ASTROIO v2.4.15 - BANNER ASTEROIDE GIGANTE
+ * ============================================================ */
+(function() {
+    var banner = document.getElementById('ag_banner');
+    if (!banner) return;
+
+    try {
+        var dismissedUntil = localStorage.getItem('ag_dismissed_until');
+        if (dismissedUntil) {
+            var until = parseInt(dismissedUntil, 10);
+            if (until > Math.floor(Date.now() / 1000)) {
+                banner.style.display = 'none';
+                return;
+            }
+        }
+    } catch (e) { }
+
+    var timerEl   = document.getElementById('ag_timer');
+    var seconds   = parseInt(banner.getAttribute('data-seconds') || '0', 10);
+    var endAt     = Math.floor(Date.now() / 1000) + seconds;
+    var reloading = false;
+
+    function fmtAg(sec) {
+        if (sec < 0) sec = 0;
+        var d = Math.floor(sec / 86400);
+        var h = Math.floor((sec % 86400) / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s = sec % 60;
+        var parts = [];
+        if (d > 0) parts.push(d + 'd');
+        if (d > 0 || h > 0) parts.push((h < 10 ? '0' : '') + h + 'h');
+        parts.push((m < 10 ? '0' : '') + m + 'm');
+        parts.push((s < 10 ? '0' : '') + s + 's');
+        return parts.join(' ');
+    }
+
+    function tickAg() {
+        var left = endAt - Math.floor(Date.now() / 1000);
+        if (timerEl) timerEl.textContent = fmtAg(left);
+
+        if (left <= 0 && !reloading) {
+            reloading = true;
+            setTimeout(function() {
+                try { location.reload(); } catch (e) {}
+            }, 1500);
+        }
+    }
+
+    tickAg();
+    setInterval(tickAg, 1000);
+})();
+
+function agDismiss() {
+    var banner = document.getElementById('ag_banner');
+    if (!banner) return;
+
+    try {
+        var until = Math.floor(Date.now() / 1000) + 21600;
+        localStorage.setItem('ag_dismissed_until', until);
     } catch (e) { }
 
     banner.style.transition = 'opacity 0.3s ease, transform 0.3s ease';

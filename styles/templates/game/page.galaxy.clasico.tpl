@@ -867,7 +867,17 @@
                                 <td>
                                         <a href="?page=fleetTable&amp;galaxy={$galaxy}&amp;system={$system}&amp;planet={$planet}&amp;planettype=1&amp;target_mission=7">{$planet}</a>
                                 </td>
-                                <td></td>
+                                <td>
+                                        {* 🆕 v2.4.16 — Imagen del planeta potencial en posiciones SIN
+                                           colonizar. Solo la imagen: los datos reales (campos, diámetro,
+                                           temperatura) se revelan en el reporte de espionaje
+                                           (oficial Cartógrafo). Clic en la imagen = sondear. *}
+                                        {if isset($emptyPlanets[$planet])}
+                                        <a class="tooltip_sticky" data-tooltip-content="🚀 <b>Posición libre</b> [{$galaxy}:{$system}:{$planet}]<br><i>Clic para sondear: campos, diámetro y temperatura.</i>" onclick="doitEmpty(6,{$galaxy},{$system},{$planet});">
+                                                <img src="{$dpath}planeten/small/s_{$emptyPlanets[$planet].image}.jpg" height="24" width="24" style="cursor:pointer;" alt="Planeta libre">
+                                        </a>
+                                        {/if}
+                                </td>
                                 <td></td>
                                 <td></td>
                                 <td style="white-space: nowrap;">
@@ -886,10 +896,17 @@
                                 <td></td>
                                 <td></td>
                                 <td>
-                                        {* ASTROIO v2.4.15 — Espiar posición sin colonizar (reporte con campos, diámetro y temperatura) *}
+                                        {* ASTROIO v2.4.15 / v2.4.16 — Espiar posición sin colonizar
+                                           (requiere el oficial Cartógrafo nivel 1) *}
+                                        {if $canSpyEmpty}
                                         <a class="astrogx_clickable" data-tooltip-content="👁 <b>Espiar posición</b><br><i>Campos, diámetro y temperatura</i>" onclick="doitEmpty(6,{$galaxy},{$system},{$planet});">
-                                                <i class="far fa-eye-slash" title="Espiar posición sin colonizar"></i>
+                                                <i class="far fa-eye" title="Sondear posición libre"></i>
                                         </a>
+                                        {else}
+                                        <span class="tooltip_sticky" data-tooltip-content="🔒 <b>Requiere el oficial Cartógrafo</b><br>Contrátalo en Oficiales: pide Tecnología de espionaje nivel 10 y el oficial Espía nivel 1.">
+                                                <i class="far fa-eye-slash" title="Requiere oficial Cartógrafo"></i>
+                                        </span>
+                                        {/if}
                                 </td>
                         {elseif $GalaxyRows[$planet] === false}
                                 <td>

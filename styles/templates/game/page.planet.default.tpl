@@ -19,6 +19,11 @@
      - Precios vienen YA multiplicados desde el controlador
      - Cero hardcodeos de "NTX-20" / "UNTX-20" / "CUP" / "USD"
      - Secciones MO intactas (Campos, Diámetro, Teletransportar)
+   FIX v4.1 (2026-12-03) — v2.4.15:
+     - Panel de RECURSOS del planeta visible (Metal, Cristal,
+       Deuterio, Energía, Materia Oscura, Norio y Germanio).
+     - ABANDONAR ahora pide la CONTRASEÑA de la cuenta
+       (el controlador la valida antes de borrar el planeta).
    ============================================================ *}
 
 <style>
@@ -389,6 +394,39 @@
             </span>
         </div>
 
+        {* 🆕 v4.1 (v2.4.15) — Recursos del planeta visibles *}
+        <div class="astropl_section">📦 Recursos del planeta</div>
+        <div class="astropl_block">
+            <div class="astropl_row">
+                <div class="astropl_label">Metal</div>
+                <div class="astropl_value good">{$planet_metal|number_format}</div>
+            </div>
+            <div class="astropl_row">
+                <div class="astropl_label">Cristal</div>
+                <div class="astropl_value good">{$planet_crystal|number_format}</div>
+            </div>
+            <div class="astropl_row">
+                <div class="astropl_label">Deuterio</div>
+                <div class="astropl_value good">{$planet_deuterium|number_format}</div>
+            </div>
+            <div class="astropl_row">
+                <div class="astropl_label">Energía</div>
+                <div class="astropl_value">{$planet_energy_used|number_format} / {$planet_energy|number_format}</div>
+            </div>
+            <div class="astropl_row">
+                <div class="astropl_label">Materia Oscura</div>
+                <div class="astropl_value">{$user_mo|number_format}</div>
+            </div>
+            <div class="astropl_row">
+                <div class="astropl_label">Norio</div>
+                <div class="astropl_value">💠 {$planet_norium|number_format}</div>
+            </div>
+            <div class="astropl_row">
+                <div class="astropl_label">Germanio</div>
+                <div class="astropl_value">🧱 {$planet_germanium|number_format}</div>
+            </div>
+        </div>
+
         {if $message}
             <div class="astropl_msg ok">✓ {$message}</div>
         {/if}
@@ -556,6 +594,7 @@
                 </div>
                 <form method="post" action="game.php?page=planet" onsubmit="return confirm('¿Estás SEGURO de que quieres abandonar este planeta? Esta acción NO se puede deshacer.');" style="margin:0;">
                     <input type="hidden" name="mode" value="abandon">
+                    <input type="password" name="password" placeholder="Contraseña de tu cuenta" class="astropl_input wide" style="text-align:left;" autocomplete="off" required>
                     <button type="submit" class="astropl_btn danger">Abandonar</button>
                 </form>
             </div>

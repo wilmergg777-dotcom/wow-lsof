@@ -479,6 +479,21 @@
                                 ast2.userData = { tipo: 'asteroide', pos: f.pos };
                                 grupoOrb.add(ast2);
                                 rayTargets.push(ast2);
+                        } else if (f.t === 'e' && f.img) { // v2.4.16: planeta potencial (sin colonizar)
+                                var diaV = f.dia || 8000;
+                                var radioV = 0.45 + (Math.min(diaV, 16800) / 16800) * 0.75;
+                                var mallaV = new THREE.Mesh(
+                                        new THREE.SphereGeometry(radioV, 18, 14),
+                                        new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0.05 })
+                                );
+                                mallaV.userData = { tipo: 'planeta', pos: f.pos };
+                                grupoOrb.add(mallaV);
+                                rayTargets.push(mallaV);
+                                f._malla = mallaV; f._radio = radioV;
+                                texturaReal(DPATH + 'planeten/' + f.img + '.jpg', mallaV, true);
+                                var etqV = etiqueta('🚀', '#4aff88', 0.7);
+                                etqV.position.y = radioV + 1.2;
+                                grupoOrb.add(etqV);
                         }
                 }
                 escena.add(grupoSistema);
@@ -656,7 +671,10 @@
                 }
                 if (f.t === 'e') {
                         return '<tr class="' + cls + '" data-pos="' + f.pos + '" title="Posición libre — clic para ver acciones">' +
-                                '<td class="pos">' + f.pos + '</td><td>' + (f.ast ? '☄️ <span style="color:#b08050">Asteroides</span>' : '🚀 <span style="color:#4aff88">Libre · colonizable</span>') +
+                                '<td class="pos">' + f.pos + '</td><td>' +
+                                // v2.4.16: imagen del planeta potencial (determinística)
+                                (f.img ? '<img class="thumb" src="' + DPATH + 'planeten/small/s_' + f.img + '.jpg" alt="" onerror="this.style.display=\'none\'"> ' : '') +
+                                (f.ast ? '☄️ <span style="color:#b08050">Asteroides</span>' : '🚀 <span style="color:#4aff88">Libre · colonizable</span>') +
                                 (f.giant ? ' <span class="ico" title="Asteroide GIGANTE (reciclable)" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">⭐</span>' : '') +
                                 (f.pve ? pveIco(f) : '') +
                                 // v2.4.17: reciclar y espiar DIRECTO desde la tabla (sin abrir el detalle)
@@ -796,6 +814,7 @@
                 // imagen REAL del juego en el detalle (planeta o asteroide)
                 var detImg = '';
                 if (f.t === 'p' && f.img) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_' + f.img + '.jpg" alt="" onerror="this.remove()">';
+                else if (f.t === 'e' && f.img) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_' + f.img + '.jpg" alt="" onerror="this.remove()">'; // v2.4.16
                 else if ((f.t === 'r' || f.t === 'e') && f.ast) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_asteroid.jpg" alt="" onerror="this.remove()">';
                 var html = '<div class="ag3d_pt-titulo">OBJETIVO <span class="mono">' + coords + '</span>' + detImg + '</div>';
                 if (f.t === 'd') {

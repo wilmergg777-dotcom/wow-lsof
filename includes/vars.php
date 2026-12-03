@@ -17,9 +17,30 @@
 
 // VARS DB -> SCRIPT WRAPPER
 
-$cache	= Cache::get();
+$cache  = Cache::get();
 $cache->add('vars', 'VarsBuildCache');
-extract($cache->getData('vars'));
+
+/* ═══════════════════════════════════════════════════════════════════
+   ✅ AstroIO v2.4.30 — AUTO-REFRESCO de la caché de VARS
+   Antes: la caché (cache/cache.vars.php) sólo se regeneraba si BORRASTE
+   el archivo a mano. Si ejecutabas un SQL que añadía un oficial/edificio
+   (ej. Cartógrafo 620 en la v2.4.16) y el archivo seguía ahí, el juego
+   NO veía el nuevo elemento en Tecnología ni en Oficiales.
+   Ahora: en cada carga se compara una FIRMA ligera de las tablas vars
+   (conteo, ID máximo, suma de niveles/costes y requisitos). Si cambió,
+   la caché se regenera SOLA. Ya no hace falta borrar cache/ a mano.
+   ═══════════════════════════════════════════════════════════════════ */
+require_once 'includes/classes/cache/builder/VarsBuildCache.class.php';
+$varsAstroSig     = VarsBuildCache::dbSignature();
+$varsAstroCache   = $cache->getData('vars', false); // intenta leer SIN reconstruir
+if (empty($varsAstroCache) || !isset($varsAstroCache['astrosig']) || $varsAstroCache['astrosig'] !== $varsAstroSig) {
+    // La tabla vars cambió (o la caché es de otra versión/universo) → regenera.
+    $cache->flush('vars');
+    $varsAstroCache = $cache->getData('vars');
+}
+unset($varsAstroCache['astrosig']);
+extract($varsAstroCache);
+unset($varsAstroCache, $varsAstroSig);
 
 $resource[901] = 'metal';
 $resource[902] = 'crystal';

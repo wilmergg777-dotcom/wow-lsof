@@ -178,6 +178,27 @@ class VarsBuildCache implements BuildCache
                         'resource'              => $resource,
                         'pricelist'             => $pricelist,
                         'requeriments'  => $requeriments,
+                        // ✅ AstroIO v2.4.30 — firma de la BD guardada DENTRO de la caché
+                        'astrosig'      => self::dbSignature(),
                 );
+        }
+        
+        /* ═════════════════════════════════════════════════════════════
+           ✅ AstroIO v2.4.30 — FIRMA ligera de las tablas de VARS
+           2 consultas minúsculas (tabla vars ~100 filas): si cambia
+           cualquier elemento, nivel o requisito, la firma cambia y el
+           juego regenera la caché automáticamente (includes/vars.php).
+           ═════════════════════════════════════════════════════════════ */
+        static public function dbSignature()
+        {
+                $db     = Database::get();
+                
+                $row    = $db->nativeQuery('SELECT COUNT(*) AS cnt, COALESCE(MAX(elementID),0) AS mx, COALESCE(SUM(maxLevel),0) AS ml, COALESCE(SUM(cost921),0) AS mo FROM %%VARS%%;');
+                $row    = $row[0];
+                
+                $req    = $db->nativeQuery('SELECT COUNT(*) AS rc, COALESCE(SUM(requireLevel),0) AS rl FROM %%VARS_REQUIRE%%;');
+                $req    = $req[0];
+                
+                return $row['cnt'].':'.$row['mx'].':'.$row['ml'].':'.$row['mo'].':'.$req['rc'].':'.$req['rl'];
         }
 }

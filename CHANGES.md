@@ -1,7 +1,59 @@
-### AstroIO Beta v2.4.28 — 02.12.2026
+### AstroIO v2.4.30 — 03.12.2026
 
 **Versión actual de AstroIO**
+- **🔧 FIX CRÍTICO "Undefined array key msgSuccess"**: al abrir "Abrir un ticket" (mode=ticketCrear) o "Reportar bug" (mode=bugNuevo) la página lanzaba warnings de PHP 8.2 porque la plantilla usaba variables que esos modos no recibían. Ahora TODOS los modos del centro de soporte (hub, ticketCrear, ticketVer, bugNuevo, sugerNueva, sugerVer) comparten una base común que asigna msgSuccess, msgError, los contadores de las 3 pestañas y los límites. Probado en PHP 8.2 con Smarty real: 23 renders del módulo completo con 0 warnings y 0 notices.
+- **🔒 FIX de seguridad en respuestas de ticket**: ticketResponder comprobaba el ticket con `=== null` pero la base devuelve `false` cuando el ticket no existe o no es tuyo, por lo que la comprobación no saltaba y un jugador podía colar una respuesta (y resetear el estado) en un ticket ajeno. Corregido: ahora sí se bloquea. Los tickets siguen siendo 100% privados (creador + admin).
+- **📊 LÍMITES nuevos por jugador (pedidos por el usuario)**:
+  <br>• Tickets abiertos a la vez: **5** (antes 3). El 6º se bloquea con mensaje claro.
+  <br>• Reportes de bug activos: **10** (sin cambio, verificado: el 11º se bloquea).
+  <br>• Sugerencias activas: **10** (antes 5). La 11ª se bloquea con mensaje claro.
+  <br>• Los hints de los formularios ahora leen los límites desde el código (si mañana cambias una constante, el texto se actualiza solo).
+- **💬 Texto coherente con la aprobación**: el aviso al enviar una sugerencia ahora dice "Cuando el equipo la apruebe será visible para todos" (antes decía que la comunidad ya podía votarla, lo cual era incorrecto desde el flujo de revisión de la v2.5.1).
+- **⚙️ Optimización**: el hub y todos los modos traen los nombres de los autores de bugs en UNA consulta (antes una consulta por reporte).
 
+### AstroIO v2.4.29 — 03.12.2026
+- **✏️ FIX: Vuelve a poder renombrar planetas**
+  • La plantilla del Overview rediseñada había perdido el acceso al menú clásico
+    de Xnova (popup `page.overview.actions.tpl`) donde están los formularios de
+    renombrar y eliminar planeta. Sin ese acceso, ninguna de las dos funciones
+    se podía usar.
+  • El Overview muestra ahora una tarjeta "Renombrar / Eliminar planeta" con los
+    recuadros VISIBLES: campo de texto para el nuevo nombre y campo de contraseña
+    para confirmar el borrado.
+  • Los formularios usan los endpoints clásicos intactos del controlador
+    (`mode=rename` con validación de nombre y `mode=delete` con contraseña).
+  • Se restaura además el enlace al popup clásico de acciones
+    (`game.php?page=overview&mode=actions`).
+- **❌ FIX: Eliminar / Abandonar planeta con confirmación por contraseña**
+  • Overview: "Eliminar planeta" pide la contraseña de la cuenta y la valida el
+    servidor (`PlayerUtil::cryptPassword`) antes de marcar el planeta como
+    destruido (24 h). La lógica clásica se mantiene: no se puede eliminar el
+    planeta principal ni un planeta con flotas en vuelo.
+  • Planetario: "Abandonar Planeta" también exige ahora la contraseña de la
+    cuenta (antes se borraba sin confirmación real de contraseña).
+- **📦 Planetario: panel de recursos visible**
+  • Se añade "Recursos del planeta" al Planetario: Metal, Cristal, Deuterio,
+    Energía, Materia Oscura, Norio y Germanio.
+- **🌌 Galaxia: los planetas SIN colonizar ahora muestran su imagen**
+  • Las posiciones libres muestran la IMAGEN del planeta potencial (determinista
+    por coordenada, con los mismos tipos de imagen del juego) en la tabla clásica,
+    en el visor 3D (tabla HUD) y hasta como planeta real en la escena 3D.
+  • El resto de columnas queda vacío (Nombre/Actividad, Luna, Escombros, Jugador,
+    Alianza): no se revela ningún dato.
+  • Clic en la imagen = sondear la posición (envía sondas de espionaje).
+- **👁️ Sondeo de posiciones libres con informe de espionaje**
+  • El informe muestra DIÁMETRO, CAMPOS y TEMPERATURA del planeta potencial
+    (datos deterministas por coordenada: todos los jugadores ven lo mismo).
+  • Sirve para decidir ANTES de colonizar y evitar colonizar planetas con pocos
+    campos para luego eliminarlos.
+- **🎖 Oficial NUEVO: Cartógrafo (620)**
+  • Requisitos: Tecnología de espionaje nivel 10 + oficial Espía (610) nivel 1.
+  • Coste: 1.000 MO · nivel máximo 1 · bono +35% poder de espionaje.
+  • SOLO con el Cartógrafo contratado se puede sondear posiciones sin colonizar
+    (controlado en el servidor; sin él, el botón muestra un candado).
+  • Incluye imagen nueva (styles/theme/gow/gebaeude/620.jpg) y textos en español.
+  
+### AstroIO Beta v2.4.28 — 02.12.2026
 - **🖼️ FIX: Captcha de imagen propio REHECHO por SESIÓN (ya se puede entrar)**
   El captcha de la v2.4.27 validaba contra un token cifrado en la URL y el
   modo LOGIN del juego nunca inicia la sesión PHP: el login fallaba aunque
@@ -10,6 +62,24 @@
   <br>• Login, registro y recuperación inician la sesión con Session::init() antes de validar (causa raíz del bug).
   <br>• captcha.php genera la imagen y guarda el código con anti-caché: sale bien DESDE LA PRIMERA carga.
   <br>• Clic en la imagen o botón Refrescar → código nuevo.
+- **🌌 Galaxia: los planetas SIN colonizar ahora muestran su imagen**
+  • Las posiciones libres muestran la IMAGEN del planeta potencial (determinista
+    por coordenada, con los mismos tipos de imagen del juego) en la tabla clásica,
+    en el visor 3D (tabla HUD) y hasta como planeta real en la escena 3D.
+  • El resto de columnas queda vacío (Nombre/Actividad, Luna, Escombros, Jugador,
+    Alianza): no se revela ningún dato.
+  • Clic en la imagen = sondear la posición (envía sondas de espionaje).
+- **👁️ Sondeo de posiciones libres con informe de espionaje**
+  • El informe muestra DIÁMETRO, CAMPOS y TEMPERATURA del planeta potencial
+    (datos deterministas por coordenada: todos los jugadores ven lo mismo).
+  • Sirve para decidir ANTES de colonizar y evitar colonizar planetas con pocos
+    campos para luego eliminarlos.
+- **🎖 Oficial NUEVO: Cartógrafo (620)**
+  • Requisitos: Tecnología de espionaje nivel 10 + oficial Espía (610) nivel 1.
+  • Coste: 1.000 MO · nivel máximo 1 · bono +35% poder de espionaje.
+  • SOLO con el Cartógrafo contratado se puede sondear posiciones sin colonizar
+    (controlado en el servidor; sin él, el botón muestra un candado).
+  • Incluye imagen nueva (styles/theme/gow/gebaeude/620.jpg) y textos en español.
   
 ### AstroIO Beta v2.4.27 — 02.12.2026
 - **🛠️ FIX: Multi-Expediciones vuelve a funcionar con VIP activo**

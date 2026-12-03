@@ -114,6 +114,14 @@ class ShowFleetAjaxPage extends AbstractGamePage
                                                 $this->sendData(601, $LNG['fa_planet_not_exist']);
                                         }
 
+                                        // 🆕 v2.4.16 — Sondear posiciones SIN colonizar SOLO con
+                                        // el oficial Cartógrafo (620) contratado (nivel 1+).
+                                        // El oficial exige: Tecnología de espionaje 10 + Espía (610) 1.
+                                        $colCartografo = isset($resource[620]) ? $resource[620] : '';
+                                        if ($colCartografo === '' || (int)($USER[$colCartografo] ?? 0) < 1) {
+                                                $this->sendData(621, isset($LNG['fa_spyempty_no_officer']) ? $LNG['fa_spyempty_no_officer'] : 'Necesitas el oficial Cartógrafo para espiar posiciones sin colonizar.');
+                                        }
+
                                         $targetData = array(
                                                 'id_owner'   => 0,
                                                 'galaxy'     => $spyGalaxy,

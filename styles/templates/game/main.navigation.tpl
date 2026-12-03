@@ -993,7 +993,7 @@
                 {if isModuleAvailable($smarty.const.MODULE_RESSOURCE_LIST)}<a href="game.php?page=resources">💎 {$LNG.lm_resources}</a>{/if}
                 {if isModuleAvailable($smarty.const.MODULE_GALAXY)}<a href="game.php?page=galaxy">🧭 {$LNG.lm_galaxy}</a>{/if}
                 {if isModuleAvailable($smarty.const.MODULE_ALLIANCE)}<a href="game.php?page=alliance">🏰 {$LNG.lm_alliance}</a>{/if}
-                {if isModuleAvailable($smarty.const.MODULE_SUPPORT)}<a href="game.php?page=ticket">🛠️ {$LNG.lm_support}</a>{/if}
+                {if isModuleAvailable($smarty.const.MODULE_SUPPORT)}<a href="game.php?page=soporte">🛠️ Centro de Soporte</a>{/if}
                 <a href="index.php?page=rules" target="rules">📜 {$LNG.lm_rules}</a>
                 {if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a href="game.php?page=battleSimulator">💥 {$LNG.lm_battlesim}</a>{/if}
                 {if isModuleAvailable($smarty.const.MODULE_NOTICE)}<a href="javascript:OpenPopup('?page=notes', 'notes', 720, 300);">📝 {$LNG.lm_notes}</a>{/if}
@@ -1096,7 +1096,7 @@
                 {/if}
 
                 {if isModuleAvailable($smarty.const.MODULE_WAR)}<a href="game.php?page=war" class="war_mop_btn">🔥 Guerra WAR</a>{/if}
-                {if isModuleAvailable($smarty.const.MODULE_BUGREPORT)}<a href="game.php?page=bugreport&mode=new" class="bugreport_mop_btn">🐛 Reportar Bug</a>{/if}
+                {if isModuleAvailable($smarty.const.MODULE_BUGREPORT)}<a href="game.php?page=soporte&tab=bugs&mode=bugNuevo" class="bugreport_mop_btn">🐛 Reportar Bug</a>{/if}
 
                 <div class="clear"></div>
         </div>

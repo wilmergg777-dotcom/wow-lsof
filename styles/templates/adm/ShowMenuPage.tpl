@@ -243,7 +243,7 @@ body#menu {
                 {if allowedTo('ShowEventsAdminPage')}<li><a href="?page=events" target="Hauptframe">🎉 Eventos</a></li>{/if}
                 {if allowedTo('ShowMarketAdminPage')}<li><a href="?page=market" target="Hauptframe">🛒 Mercado</a></li>{/if}
                 {if allowedTo('ShowGamesAdminPage')}<li><a href="?page=gamesadmin" target="Hauptframe">🎰 Sorteos y Rifas</a></li>{/if}
-                <li><a href="?page=bugreportadmin" target="Hauptframe">🐛 Reportes de Bug</a></li>
+                {if allowedTo('ShowSupportPage')}<li><a href="?page=support" target="Hauptframe">🛠️ Centro de Soporte{if $soportePendientes != 0} ({$soportePendientes}){/if}</a></li>{/if}
                 <li><a href="?page=improvementsadmin" target="Hauptframe">🏆 Temporadas de Mejoras</a></li>
                 <li><a href="?page=pveadmin" target="Hauptframe">⚔️ Sistema PvE</a></li>
                 {* ASTROIO v2.4.18 — acceso a los Eventos de Asteroide desde la zona PvE *}
@@ -257,7 +257,6 @@ body#menu {
                 <li><a href="?page=cloneuniverse" target="Hauptframe">🌌 Clonar Universo</a></li>
                 <li><a href="javascript:void(0);"><span style="color:lime">{$LNG.mu_observation}</span></a></li>
                 {if allowedTo('ShowSearchPage')}<li><a href="?page=search&amp;search=online&amp;minimize=on" target="Hauptframe">{$LNG.mu_connected}</a></li>{/if}
-                {if allowedTo('ShowSupportPage')}<li><a href="?page=support" target="Hauptframe">{$LNG.mu_support}{if $supportticks != 0} ({$supportticks}){/if}</a></li>{/if}
                 {if allowedTo('ShowActivePage')}<li><a href="?page=active" target="Hauptframe">{$LNG.mu_vaild_users}</a></li>{/if}
                 {if allowedTo('ShowSearchPage')}<li><a href="?page=search&amp;search=p_connect&amp;minimize=on" target="Hauptframe">{$LNG.mu_active_planets}</a></li>{/if}
                 {if allowedTo('ShowFlyingFleetPage')}<li><a href="?page=fleets" target="Hauptframe">{$LNG.mu_flying_fleets}</a></li>{/if}

@@ -5,13 +5,20 @@
  *
  * URL: game.php?page=bugreport
  *
+ * v2.4.30 — CENTRO DE SOPORTE UNIFICADO:
+ *   Todas las vistas de esta página redirigen al hub game.php?page=soporte
+ *   (pestaña 🐛 Bugs). Se mantiene SOLO ver() y cancelar() porque el hub
+ *   enlaza el detalle completo ahí (game.php?page=bugreport&mode=ver&id=X).
+ *   Los datos NO se duplican: usa la misma tabla uni1_bug_reports vía
+ *   BugReportHelper.
+ *
  * Modos:
- *   - show()             → Lista PÚBLICA de reportes (todos los jugadores)
- *   - new()              → Formulario paso 1: elegir categoría
- *   - newForm()          → Formulario paso 2: título + descripción
- *   - doNew()            → POST: crear reporte
- *   - ver()              → Ver detalle de un reporte (público)
- *   - cancelar()         → POST: cancelar un reporte propio
+ *   - show()             → REDIRIGE al hub (lista de bugs)
+ *   - new()              → REDIRIGE al hub (formulario)
+ *   - newForm()          → REDIRIGE al hub (formulario)
+ *   - doNew()            → POST compatibilidad: crea vía helper y vuelve al hub
+ *   - ver()              → Ver detalle de un reporte (público) — SIGUE VIVO
+ *   - cancelar()         → POST: cancelar un reporte propio — SIGUE VIVO
  *
  * Cambios v1.1:
  *   - show() ahora muestra TODOS los reportes (aceptados + solucionados)
@@ -31,10 +38,15 @@ class ShowBugreportPage extends AbstractGamePage
     }
 
     /* ============================================================
-     * LISTA PÚBLICA DE REPORTES
-     * Muestra TODOS los reportes (aceptados + solucionados) de TODOS los jugadores
+     * v2.4.30 — LISTA PÚBLICA: ahora vive en el Centro de Soporte
      * ============================================================ */
     public function show()
+    {
+        $this->bpRedirect('game.php?page=soporte&tab=bugs');
+    }
+
+    /* ---------- Métodos originales v1.1 (puente) ---------- */
+    private function showOriginal()
     {
         global $USER;
 
@@ -69,9 +81,15 @@ class ShowBugreportPage extends AbstractGamePage
     }
 
     /* ============================================================
-     * PASO 1 — ELEGIR CATEGORÍA
+     * v2.4.30 — PASO 1: ahora vive en el Centro de Soporte
      * ============================================================ */
     public function new()
+    {
+        $this->bpRedirect('game.php?page=soporte&mode=bugNuevo');
+    }
+
+    /* ---------- Método original v1.1 (puente) ---------- */
+    private function newOriginal()
     {
         global $USER;
 
@@ -86,9 +104,15 @@ class ShowBugreportPage extends AbstractGamePage
     }
 
     /* ============================================================
-     * PASO 2 — FORMULARIO CON CATEGORÍA YA ELEGIDA
+     * v2.4.30 — PASO 2: ahora vive en el Centro de Soporte
      * ============================================================ */
     public function newForm()
+    {
+        $this->bpRedirect('game.php?page=soporte&mode=bugNuevo');
+    }
+
+    /* ---------- Método original v1.1 (puente) ---------- */
+    private function newFormOriginal()
     {
         global $USER;
 
@@ -118,7 +142,9 @@ class ShowBugreportPage extends AbstractGamePage
     }
 
     /* ============================================================
-     * POST — CREAR REPORTE
+     * v2.4.30 — POST CREAR REPORTE (compatibilidad):
+     * procesa igual que siempre vía BugReportHelper (mismos límites
+     * anti-spam) pero devuelve al jugador al Centro de Soporte.
      * ============================================================ */
     public function doNew()
     {
@@ -130,18 +156,19 @@ class ShowBugreportPage extends AbstractGamePage
         $descripcion= isset($_POST['descripcion']) ? trim($_POST['descripcion']) : '';
 
         if ($categoria === '' || $titulo === '' || $descripcion === '') {
-            $_SESSION['bugreport_error'] = '❌ Completá todos los campos obligatorios.';
-            $this->bpRedirect('game.php?page=bugreport&mode=newForm&cat='.urlencode($categoria));
+            $_SESSION['soporte_error'] = '❌ Completá todos los campos obligatorios.';
+            $this->bpRedirect('game.php?page=soporte&mode=bugNuevo');
             return;
         }
 
         $result = BugReportHelper::crearReporte($userId, $categoria, $titulo, $descripcion);
 
         if ($result['success']) {
-            $this->bpRedirect('game.php?page=bugreport&msg=enviado');
+            $_SESSION['soporte_success'] = '✅ Reporte enviado. Será revisado por un admin.';
+            $this->bpRedirect('game.php?page=soporte&tab=bugs');
         } else {
-            $_SESSION['bugreport_error'] = $result['message'];
-            $this->bpRedirect('game.php?page=bugreport&mode=newForm&cat='.urlencode($categoria));
+            $_SESSION['soporte_error'] = $result['message'];
+            $this->bpRedirect('game.php?page=soporte&mode=bugNuevo');
         }
     }
 
@@ -158,26 +185,27 @@ class ShowBugreportPage extends AbstractGamePage
         $reportId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
         if ($reportId <= 0) {
-            $this->bpRedirect('game.php?page=bugreport');
+            /* v2.4.30 — Unificación */
+            $this->bpRedirect('game.php?page=soporte&tab=bugs');
             return;
         }
 
         $reporte = BugReportHelper::getReporteById($reportId);
 
         if (!$reporte) {
-            $this->bpRedirect('game.php?page=bugreport&msg=error_permiso');
+            $this->bpRedirect('game.php?page=soporte&tab=bugs&msg=error_permiso');
             return;
         }
 
         // Si está pendiente, nadie lo puede ver (excepto el admin en su panel)
         if ($reporte['estado'] === 'pendiente') {
-            $this->bpRedirect('game.php?page=bugreport&msg=error_pendiente');
+            $this->bpRedirect('game.php?page=soporte&tab=bugs&msg=error_pendiente');
             return;
         }
 
         // Si está cancelado o borrado, nadie lo puede ver
         if (in_array($reporte['estado'], ['cancelado', 'borrado'])) {
-            $this->bpRedirect('game.php?page=bugreport&msg=error_cancelado');
+            $this->bpRedirect('game.php?page=soporte&tab=bugs&msg=error_cancelado');
             return;
         }
 

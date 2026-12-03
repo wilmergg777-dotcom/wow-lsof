@@ -1,6 +1,10 @@
 {block name="title" prepend}{$LNG.lm_overview}{/block}
 {block name="content"}
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.overview.actions.tpl === *}
+{* === ✅ FIX v2.4.29: el CSS "móvil" del tema ocultaba .left (display:none !important) DENTRO del
+     iframe de este popup, porque el iframe mide 460px y activa el @media(max-width:768px).
+     Los campos tenian class="left" y por eso NO SE VIAN (Nombre Nuevo / Contraseña).
+     Se quita class="left" de ambos campos y se fuerza su visibilidad. === *}
 {literal}
 <style>
 /* === ASTROIO v3.0 === */
@@ -20,23 +24,30 @@
 #content input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 #content select option { background:#0f172a; color:#cbd5e1 }
 #content .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
+/* ✅ FIX v2.4.29: campos SIEMPRE visibles y a ancho completo dentro del popup */
+#tabs input[type=text], #tabs input[type=password] { display:inline-block !important; visibility:visible !important; opacity:1 !important; width:100%; max-width:100%; height:34px; margin:8px 0 6px; box-sizing:border-box }
+#tabs label { color:#cbd5e1; font-size:12px }
+#tabs ul { list-style:none; margin:0 0 12px; padding:0; border-bottom:1px solid #1e293b; overflow:hidden }
+#tabs ul li { display:inline-block; float:none; margin:0 4px 0 0; padding:0 }
+#tabs ul li a { display:inline-block; padding:6px 16px; border-radius:8px 8px 0 0; background:rgba(0,0,0,.45); border:1px solid #1e293b; border-bottom:none; color:#00e0ff; font-size:12px; text-decoration:none; outline:none }
+#tabs ul li.ui-tabs-active a, #tabs ul li.ui-state-active a { background:rgba(0,204,255,.18); color:#fff; border-color:rgba(0,224,255,.6) }
 @media (max-width:760px) { #content { padding:6px; overflow-x:auto } #content table { font-size:11px } #content table th, #content table td { padding:5px 7px } }
 </style>
 {/literal}
 
 <div id="tabs">
-	<ul>
-		<li><a href="#tabs-1">{$LNG.ov_planet_rename}</a></li>
-		<li><a href="#tabs-2">{$LNG.ov_delete_planet}</a></li>
-	</ul>
-	<div id="tabs-1">
-		<label for="name">{$LNG.ov_rename_label}: </label><input class="left" type="text" name="name" id="name" size="25" maxlength="20" autocomplete="off"><br><br>
-		<center><input type="button" onclick="checkrename()" value="{$LNG.ov_planet_rename}"></center>
-	</div>
-	<div id="tabs-2"><h3 style="margin:0">{$LNG.ov_security_request}</h3>{$ov_security_confirm}<br>
-		<label for="password">{$LNG.ov_password}: </label><input class="left" type="password" name="password" id="password" size="25" maxlength="20" autocomplete="off"><br><br>
-		<center><input class="center" type="button" onclick="checkcancel()" value="{$LNG.ov_delete_planet}" autocomplete="off"></center>
-	</div>
+        <ul>
+                <li><a href="#tabs-1">{$LNG.ov_planet_rename}</a></li>
+                <li><a href="#tabs-2">{$LNG.ov_delete_planet}</a></li>
+        </ul>
+        <div id="tabs-1">
+                <label for="name">{$LNG.ov_rename_label}: </label><input type="text" name="name" id="name" size="25" maxlength="20" autocomplete="off"><br><br>
+                <center><input type="button" onclick="checkrename()" value="{$LNG.ov_planet_rename}"></center>
+        </div>
+        <div id="tabs-2"><h3 style="margin:0">{$LNG.ov_security_request}</h3>{$ov_security_confirm}<br>
+                <label for="password">{$LNG.ov_password}: </label><input type="password" name="password" id="password" size="25" maxlength="20" autocomplete="off"><br><br>
+                <center><input class="center" type="button" onclick="checkcancel()" value="{$LNG.ov_delete_planet}" autocomplete="off"></center>
+        </div>
 </div>
 {/block}
 {block name="script" append}

@@ -1,10 +1,10 @@
 /** Edit Color here **/
 
 .ui-widget-header {
-	background-color: #D20000;
+        background-color: #D20000;
 }
 .res_name {
-	color: #D20000;
+        color: #D20000;
 }
 
 body {
@@ -17,55 +17,55 @@ body {
 }
 
 body,input,select,button,textarea,a,td,th,tr,table,a:visited{
-	color:#DDD;
+        color:#DDD;
 }
 
 body.mceContentBody,input,button,select,option,textarea, .ui-widget-content{
-	background: #0D1014;
+        background: #0D1014;
 }
 
 input[type="radio"] {
-	background:transparent;
-	border:0 none;
+        background:transparent;
+        border:0 none;
 }
 
 #menu li:first-child, #menu li:last-child{
-	background-color:transparent;
+        background-color:transparent;
 }
 
 a:hover {
-	color: #9e9e9e;
-	text-decoration:none
+        color: #9e9e9e;
+        text-decoration:none
 }
 
 table,td,th {
-	font-weight:400
+        font-weight:400
 }
 
 table table,img {
-	border:0
+        border:0
 }
 
 input, select, textarea, #userpic, input, button{
-	border:1px solid #1C1F23;
+        border:1px solid #1C1F23;
 }
 
 .tip {
-	border:1px solid #000;
+        border:1px solid #000;
 }
 
 .tip {
-	text-align:center;
-	background: #0D1014;
-	background: rgba(13, 16, 20, 0.95);
+        text-align:center;
+        background: #0D1014;
+        background: rgba(13, 16, 20, 0.95);
 }
 
 button {
-	text-align:center;
+        text-align:center;
 }
 
 input[type=text], input[type=password], input[type=int], input[type=number], select, textarea {
-	background-color: rgb(33, 36, 40);
+        background-color: rgb(33, 36, 40);
     color: #bcbcbc;
     border: 0 none;
     border-radius: 3px;
@@ -75,82 +75,82 @@ input[type=text], input[type=password], input[type=int], input[type=number], sel
 }
 
 th, .ui-widget-header {
-	color:#FFF;
-	font-weight:700;
-	text-align:left
+        color:#FFF;
+        font-weight:700;
+        text-align:left
 }
 
 th a:hover, .ui-widget-header a:hover, #menu a:hover  {
-	color:#FFF;
+        color:#FFF;
 }
 
 th a:hover, .ui-widget-header a:hover {
-	text-decoration:underline;
+        text-decoration:underline;
 }
 
 select {
-	border:1px solid #212121
+        border:1px solid #212121
 }
 
 .clear {
-	clear: both;
+        clear: both;
 }
 
 /* Main navigation */
 #main_header {
-	background: rgba(0, 0, 0, 0.8);
-	text-align: center;
+        background: rgba(0, 0, 0, 0.8);
+        text-align: center;
 }
 
 .main_list_left {
-	float: left;
+        float: left;
 }
 
 .main_list_left ul {
-	list-style: none;
-	display: inline-flex;
+        list-style: none;
+        display: inline-flex;
     padding: 0 0 0 5px;
 }
 
 .main_list_right {
-	float: right;
+        float: right;
 }
 
 .main_list_right ul {
-	list-style: none;
-	display: inline-flex;
+        list-style: none;
+        display: inline-flex;
     padding: 0 5px 0 0;
 }
 
 .main_list_left li a, .main_list_right li a {
-	font-size: 8px;
-	padding: 5px;
+        font-size: 8px;
+        padding: 5px;
 }
 
 #planetSelectorWrapper {
-	width:145px;
+        width:145px;
 }
 
 #planetSelector {
-	margin: 4px 0px;
-	width:145px;
+        margin: 4px 0px;
+        width:145px;
 }
 
 /* Resources */
 #resourceWrapper{
-	height:90px;
-	text-align:center;
-	margin:0;
+        height:90px;
+        text-align:center;
+        margin:0;
 }
 
 #resourceTable{
-	height:80px;
-	width: 100%;
+        height:80px;
+        width: 100%;
 }
 
 #resourceTable td{
-	margin:0 5px;
-	min-width:130px;
+        margin:0 5px;
+        min-width:130px;
 }
 
 #resourceTable img {
@@ -163,140 +163,140 @@ select {
 /*Global Messgae */
 
 .admin {
-	color:red;
+        color:red;
 }
 .mod {
-	color:yellow;
+        color:yellow;
 }
 .ops {
-	color:skyblue;
+        color:skyblue;
 }
 
 .messages_body .admin {
-	font-weight:700;
-	color:red;
+        font-weight:700;
+        color:red;
 }
 .messages_body .mod {
-	font-weight:700;
-	color:yellow;
+        font-weight:700;
+        color:yellow;
 }
 .messages_body .ops {
-	font-weight:700;
-	color:skyblue;
+        font-weight:700;
+        color:skyblue;
 }
 
 .res_max {
-	color:#0F0
+        color:#0F0
 }
 
 .res_name {
-	color:red;
-	font-weight:700
+        color:red;
+        font-weight:700
 }
 
 .galaxy-alliance-member {
-	color:#99FF66;
+        color:#99FF66;
 }
 
 .galaxy-alliance-friend {
-	color:#99FFFF;
+        color:#99FFFF;
 }
 
 .galaxy-alliance-enemy {
-	color:#FF0000;
+        color:#FF0000;
 }
 
 .galaxy-short-noob,
 .galaxy-username-noob{
-	color:#a0ffa0
+        color:#a0ffa0
 }
 
 .galaxy-short-strong,
 .galaxy-username-strong {
-	color:#ffa0a0
+        color:#ffa0a0
 }
 
 .galaxy-short-vacation,
 .galaxy-username-vacation {
-	color:#659ec7
+        color:#659ec7
 }
 
 .galaxy-short-inactive,
 .galaxy-username-inactive {
-	color:#ccc
+        color:#ccc
 }
 
 .galaxy-short-longinactive,
 .galaxy-username-longinactive {
-	color:#999
+        color:#999
 }
 
 .galaxy-short-banned {
-	text-decoration:line-through
+        text-decoration:line-through
 }
 
 .ownattack {
-	color:#6c3
+        color:#6c3
 }
 
 .owncolony {
-	color:#c1c1c1
+        color:#c1c1c1
 }
 
 .owndeploy {
-	color:#666
+        color:#666
 }
 
 .owndestroy {
-	color:#ff9
+        color:#ff9
 }
 
 .ownfederation {
-	color:#c66
+        color:#c66
 }
 
 .ownharvest {
-	color:#ceff68
+        color:#ceff68
 }
 
 .ownhold {
-	color:#80a0c0
+        color:#80a0c0
 }
 
 .destroy {
-	color:#d4a017
+        color:#d4a017
 }
 
 .hold {
-	color:#39c
+        color:#39c
 }
 
 .warning {
-	color:#FF8040
+        color:#FF8040
 }
 
 .notice {
-	color:#FF0
+        color:#FF0
 }
 
 .return {
-	color:#444
+        color:#444
 }
 
 .allymember,.colony,.deploy,.harvest,.transport,.success {
-	color:lime
+        color:lime
 }
 
 .owntransport {
-	color:#a0ffa0
+        color:#a0ffa0
 }
 
 .ownespionage,.ownmissile {
-	color:#fc6
+        color:#fc6
 }
 
 .espionage,.missile {
-	color:#f60
+        color:#f60
 }
 
 .build_submit {
@@ -311,15 +311,15 @@ select {
 /** HEADER **/
 
 #header {
-	background: #0D1014;
-	background: rgba(6, 5, 5, 0.8);
-	border: 1px solid #524d4d;
-	border-top: none;
-	border-radius: 0 0 10px 10px;
+        background: #0D1014;
+        background: rgba(6, 5, 5, 0.8);
+        border: 1px solid #524d4d;
+        border-top: none;
+        border-radius: 0 0 10px 10px;
 }
 
 #resourcesdiv{
-	text-align:center;
+        text-align:center;
 }
 
 /** MAIN NAVIGATION HEADER **/
@@ -359,7 +359,7 @@ select {
 }
 
 .bar-percentage {
-  	float: left;
+        float: left;
     background: rgba(0,0,0,0.13);
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
@@ -369,12 +369,12 @@ select {
 }
 
 .bar-percentage img {
-  	width: 42px;
+        width: 42px;
     height: 16px;
 }
 
 .bar-container {
-  	float: left;
+        float: left;
     -webkit-border-radius: 10px;
     -moz-border-radius: 10px;
     border-radius: 0 10px 10px 0;
@@ -385,7 +385,7 @@ select {
 }
 
 .bar-text {
-	margin: 2px 0 0 5px;
+        margin: 2px 0 0 5px;
     color: #eeeeee;
     position: absolute;
     font-size: 10px;
@@ -393,24 +393,24 @@ select {
 }
 
 .bar-change {
-	float: left;
+        float: left;
     margin-left: 5px;
     font-size: 15px;
     font-weight: bold;
 }
 
 .bar {
-	float: left;
-	height: 100%;
-	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
-	filter: alpha(opacity=100);
-	-moz-opacity: 1;
-	-khtml-opacity: 1;
-	opacity: 1;
+        float: left;
+        height: 100%;
+        -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+        filter: alpha(opacity=100);
+        -moz-opacity: 1;
+        -khtml-opacity: 1;
+        opacity: 1;
 }
 
 .heder_res_921 {
-	margin: 10px 10px 0 0;
+        margin: 10px 10px 0 0;
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
     border-radius: 4px;
@@ -442,33 +442,33 @@ select {
 /** MENU **/
 
 #menu a {
-	background: #0D1014;
-	background: rgba(13, 16, 20, 0.95);
+        background: #0D1014;
+        background: rgba(13, 16, 20, 0.95);
 }
 
 #menu a:hover {
-	background: #212428;
+        background: #212428;
 }
 
 .menu-head a {
-	height:78px;
-	background:none !important;
-	padding:0 !important;
-	text-indent: -1000em;
+        height:78px;
+        background:none !important;
+        padding:0 !important;
+        text-indent: -1000em;
 }
 
 /* PLANETMENU */
 
 #planet_menu_link{
-	font-weight:700;
+        font-weight:700;
 }
 
 #planet_menu_header{
-	text-align:right;
+        text-align:right;
 }
 
 #planet_menu_content li {
-	text-align:center;
+        text-align:center;
 }
 
 /* CONTENT */
@@ -479,17 +479,17 @@ select {
 }
 
 .tip th{
-	text-align:center
+        text-align:center
 }
 
 .top {
-	vertical-align:top
+        vertical-align:top
 }
 
 .transparent,#header td, .tip td, .tip th, .raportMessage td {
-	background: transparent;
-	border:none;
-	filter: none !important;
+        background: transparent;
+        border:none;
+        filter: none !important;
 }
 
 /* Pegar el contenido justo debajo del botón */
@@ -502,146 +502,146 @@ select {
 }
 
 .mes_unread td {
-	font-weight:700;
+        font-weight:700;
 }
 
 a {
-	text-decoration:none
+        text-decoration:none
 }
 
 th a,.res_current{
-	/*color:#FFF*/
+        /*color:#FFF*/
 }
 
 .res_current_max,.attack,.federation,.error {
-	color:red
+        color:red
 }
 
 #fleetstatustable td{
-	background: transparent;
-	background-image: none;
-	border: 0 none
+        background: transparent;
+        background-image: none;
+        border: 0 none
 }
 
 .raportWin {
-	color:lime;
+        color:lime;
 }
 
 .raportLose {
-	color:red;
+        color:red;
 }
 
 .ui-progressbar-value {
-	background-image: url(img/processbar.gif);
-	background-position:top left;
-	border-color:#000;
+        background-image: url(img/processbar.gif);
+        background-position:top left;
+        border-color:#000;
 }
 
 .spyRaportContainerHead {
-	background: #212428;
-	color: white;
-	font-weight: 700;
-	text-align: left;
-	margin: 3px 0;
-	padding: 3px;
+        background: #212428;
+        color: white;
+        font-weight: 700;
+        text-align: left;
+        margin: 3px 0;
+        padding: 3px;
 }
 
 .spyRaportContainerRow {
-	border-top:1px solid #DDD;
+        border-top:1px solid #DDD;
 }
 .spyRaportContainerHead + .spyRaportContainerRow {
-	border-top:0 none;
+        border-top:0 none;
 }
 
 .ui-autocomplete, .ui-state-hover, .ui-state-default, .ui-tabs-nav, .ui-tabs, .ui-progressbar, .ui-progressbar-value {
-	-webkit-border-radius:0;
-	-khtml-border-radius:0;
-	border-radius:0;
+        -webkit-border-radius:0;
+        -khtml-border-radius:0;
+        border-radius:0;
 }
 
 .ui-state-default{
-	border:1px solid #000 !important;
-	background: #0D1014 !important;
+        border:1px solid #000 !important;
+        background: #0D1014 !important;
 }
 .ui-state-default > a{
-	cursor:pointer !important;
+        cursor:pointer !important;
 }
 
 .ui-state-hover, .ui-progressbar{
-	border:1px solid #000 !important;
-	background: #212428 !important;
+        border:1px solid #000 !important;
+        background: #212428 !important;
 }
 
 .ui-tabs-nav {
-	padding: 0;
+        padding: 0;
 }
 
 .ui-tabs {
-	border:1px solid #000;
-	background:transaprent;
+        border:1px solid #000;
+        background:transaprent;
 }
 
 /** CSS PERSO **/
 .title {
-	text-align: center;
-	margin: -5px -5px 5px -5px;
-	background: #28292a;
-	padding: 5px;
+        text-align: center;
+        margin: -5px -5px 5px -5px;
+        background: #28292a;
+        padding: 5px;
 }
 
 .title div.onligne, .title div.ticket {
-	display: inline-block;
+        display: inline-block;
 }
 
 .title div.onligne {
-	float: left;
+        float: left;
 }
 
 .title div.ticket {
-	float: right;
+        float: right;
 }
 
 #contentPlanet {
-	overflow: hidden;
-	width: 705px;
-	height: 220px;
-	position: relative;
-	border: 1px solid #000;
-	-moz-border-radius: 4px;
-	-webkit-border-radius: 4px;
-	border-radius: 4px;
-	margin-bottom: 10px;
-	background-size: cover;
+        overflow: hidden;
+        width: 705px;
+        height: 220px;
+        position: relative;
+        border: 1px solid #000;
+        -moz-border-radius: 4px;
+        -webkit-border-radius: 4px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        background-size: cover;
 }
 
 #namePlanet {
-	background: rgba(0, 0, 0, 0.7);
-	width: 230px;
-	padding: 5px;
-	border-radius: 0 0 5px 0;
+        background: rgba(0, 0, 0, 0.7);
+        width: 230px;
+        padding: 5px;
+        border-radius: 0 0 5px 0;
 }
 
 #lunePlanet {
-	background: rgba(0, 0, 0, 0.7);
-	padding: 5px;
-	border-radius: 0 0 5px 0;
-	position: absolute;
-	right: 0;
-	top: 0;
-	color: coral;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 5px;
+        border-radius: 0 0 5px 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        color: coral;
 }
 
 #listDetailPlanet {
-	background: rgba(0, 0, 0, 0.7);
-	padding: 5px;
-	border-radius: 0 0 5px 0;
-	position: absolute;
-	right: 0;
-	bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 5px;
+        border-radius: 0 0 5px 0;
+        position: absolute;
+        right: 0;
+        bottom: 0;
 }
 
 #listDetailPlanet table {
-	width: 100%;
+        width: 100%;
 }
 
 #listDetailPlanet td.desc {
@@ -653,36 +653,36 @@ th a,.res_current{
 }
 
 #listDetailPlanet td {
-	   padding: 2px 5px;
+           padding: 2px 5px;
 }
 
 #listDetailPlanet td.desc {
-	   color: #6f9fc8;
+           color: #6f9fc8;
 }
 
 .listBat, .listRech, .listFleet {
-	background: rgba(0, 0, 0, 0.7);
-	padding: 5px;
-	border-radius: 0 0 5px 5px;
-	width: 30.33%;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 5px;
+        border-radius: 0 0 5px 5px;
+        width: 30.33%;
     float: left;
     margin: -5px 0 0 10px;
     text-align: center;
 }
 
 .listBat .timer, .listRech .timer, .listFleet .timer {
-	color: lime;
-	font-weight: bold;
+        color: lime;
+        font-weight: bold;
 }
 
 .listBat .level, .listRech .level, .listFleet .level {
-	color: orange;
-	font-weight: bold;
+        color: orange;
+        font-weight: bold;
 }
 
 /** Page pour les constructions **/
 .main_construct {
-	display: flex;
+        display: flex;
     flex-flow: column wrap;
     align-items: flex-start;
     justify-content: space-around;
@@ -691,23 +691,23 @@ th a,.res_current{
 }
 
 .block_construct {
-	width: 95%;
+        width: 95%;
     margin: 10px 0 0 10px;
 }
 
 .block_construct_desc {
-	margin: 0 0 0 -5px;
-	padding: 5px;
-	background: rgba(0,0,0,0.7);
+        margin: 0 0 0 -5px;
+        padding: 5px;
+        background: rgba(0,0,0,0.7);
 }
 
 .block_construct_desc_list {
-	min-height: 155px;
-	margin-top: 5px;
+        min-height: 155px;
+        margin-top: 5px;
 }
 
 .construct_button {
-	max-width: 100%;
+        max-width: 100%;
     width: 99%;
     background: #16501cbf;
     padding: 5px;
@@ -723,23 +723,23 @@ th a,.res_current{
 
 /** CSS pour les fancybox **/
 #fancybox-content {
-	border: 1px solid rgba(13, 16, 20, 0.95);
-	-moz-border-radius: 3px;
+        border: 1px solid rgba(13, 16, 20, 0.95);
+        -moz-border-radius: 3px;
     -webkit-border-radius: 3px;
     border-radius: 3px;
     border-width: 2px !important;
 }
 
 body.popup {
-	background: rgba(13, 16, 20, 0.95);
-	margin: 0;
-	padding: 0;
-	min-width: 100%;
-	min-height: 100%;
+        background: rgba(13, 16, 20, 0.95);
+        margin: 0;
+        padding: 0;
+        min-width: 100%;
+        min-height: 100%;
 }
 
 .ppopup#content {
-	margin: 17px 0 0;
+        margin: 17px 0 0;
     padding: 0;
 }
 
@@ -747,7 +747,7 @@ body.popup {
 }
 
 .title_popup {
-	text-align: center;
+        text-align: center;
     margin: -20px 0 0 0;
     background: #28292a;
     padding: 5px;
@@ -755,8 +755,8 @@ body.popup {
 }
 
 .content_popup {
-	background: rgba(0,0,0,0.7);
-	border-top: 1px solid rgba(120, 125, 132, 0.95);
+        background: rgba(0,0,0,0.7);
+        border-top: 1px solid rgba(120, 125, 132, 0.95);
 }
 
 /* ============================================================== */
@@ -765,44 +765,44 @@ body.popup {
 
 /* Contenedor principal del menú (dentro de body#menu) */
 body#menu {
-	background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
-	margin: 0 !important;
-	padding: 0 !important;
-	min-height: 100vh !important;
+        background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 100vh !important;
 }
 
 /* ===== ADMIN: altura completa SOLO dentro de body#menu ===== */
 body#menu #leftmenu {
-	background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
-	padding: 0 !important;
-	margin: 0 !important;
-	min-height: 100vh !important;
-	box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5) !important;
+        background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 100vh !important;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5) !important;
 }
 
 /* ===== JUEGO: el menú lateral NO tiene altura forzada ===== */
 /* (evita el espacio vacío debajo de la alianza) */
 #leftmenu {
-	height: fit-content;
-	min-height: 0;
-	max-height: none;
+        height: fit-content;
+        min-height: 0;
+        max-height: none;
 }
 
 /* Lista UL del menú */
 #leftmenu ul#menu {
-	list-style: none !important;
-	margin: 0 !important;
-	padding: 8px !important;
-	background: transparent !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 8px !important;
+        background: transparent !important;
 }
 
 /* Items LI */
 #leftmenu ul#menu li {
-	margin: 3px 0 !important;
-	padding: 0 !important;
-	background: transparent !important;
-	border: none !important;
-	list-style: none !important;
+        margin: 3px 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        list-style: none !important;
 }
 
 /* ============================================================ */
@@ -810,116 +810,116 @@ body#menu #leftmenu {
 /* Se detectan porque el href es "javascript:void(0);"          */
 /* ============================================================ */
 #leftmenu ul#menu li > a[href="javascript:void(0);"] {
-	display: block !important;
-	background: linear-gradient(135deg, #004488, #0077cc) !important;
-	border-radius: 8px !important;
-	padding: 8px 12px !important;
-	margin: 12px 0 5px 0 !important;
-	border-left: 4px solid #00e0ff !important;
-	text-align: center !important;
-	font-weight: 700 !important;
-	font-size: 11px !important;
-	text-transform: uppercase !important;
-	letter-spacing: 1.5px !important;
-	text-decoration: none !important;
-	color: #ffffff !important;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
-	transition: all 0.25s ease !important;
+        display: block !important;
+        background: linear-gradient(135deg, #004488, #0077cc) !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
+        margin: 12px 0 5px 0 !important;
+        border-left: 4px solid #00e0ff !important;
+        text-align: center !important;
+        font-weight: 700 !important;
+        font-size: 11px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1.5px !important;
+        text-decoration: none !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+        transition: all 0.25s ease !important;
 }
 
 #leftmenu ul#menu li > a[href="javascript:void(0);"] span {
-	color: #ffffff !important;
-	font-weight: 700 !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
 }
 
 #leftmenu ul#menu li > a[href="javascript:void(0);"]:hover {
-	background: linear-gradient(135deg, #0066cc, #0099ff) !important;
-	box-shadow: 0 0 20px rgba(0, 204, 255, 0.5) !important;
-	border-left-color: #00e0ff !important;
+        background: linear-gradient(135deg, #0066cc, #0099ff) !important;
+        box-shadow: 0 0 20px rgba(0, 204, 255, 0.5) !important;
+        border-left-color: #00e0ff !important;
 }
 
 /* ============================================================ */
 /* ENLACES NORMALES (Información, Configuración, etc.)          */
 /* ============================================================ */
 #leftmenu ul#menu li > a:not([href="javascript:void(0);"]) {
-	display: block !important;
-	background: linear-gradient(135deg, #0a1a2a, #0f243d) !important;
-	color: #66ccff !important;
-	border: 1px solid rgba(0, 200, 255, 0.25) !important;
-	border-radius: 6px !important;
-	padding: 7px 12px !important;
-	font-size: 11px !important;
-	font-weight: 600 !important;
-	text-decoration: none !important;
-	text-align: center !important;
-	letter-spacing: 0.3px !important;
-	transition: all 0.25s ease !important;
-	position: relative !important;
-	overflow: hidden !important;
+        display: block !important;
+        background: linear-gradient(135deg, #0a1a2a, #0f243d) !important;
+        color: #66ccff !important;
+        border: 1px solid rgba(0, 200, 255, 0.25) !important;
+        border-radius: 6px !important;
+        padding: 7px 12px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        text-align: center !important;
+        letter-spacing: 0.3px !important;
+        transition: all 0.25s ease !important;
+        position: relative !important;
+        overflow: hidden !important;
 }
 
 /* Línea cyan lateral animada */
 #leftmenu ul#menu li > a:not([href="javascript:void(0);"])::before {
-	content: '' !important;
-	position: absolute !important;
-	left: 0 !important;
-	top: 0 !important;
-	height: 100% !important;
-	width: 3px !important;
-	background: #00ccff !important;
-	transform: scaleY(0) !important;
-	transition: transform 0.25s ease !important;
+        content: '' !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        height: 100% !important;
+        width: 3px !important;
+        background: #00ccff !important;
+        transform: scaleY(0) !important;
+        transition: transform 0.25s ease !important;
 }
 
 /* Hover de enlaces normales */
 #leftmenu ul#menu li > a:not([href="javascript:void(0);"]):hover {
-	background: linear-gradient(135deg, #0066cc, #0099ff) !important;
-	color: #ffffff !important;
-	border-color: #00ccff !important;
-	box-shadow: 0 4px 14px rgba(0, 150, 255, 0.5) !important;
-	transform: translateX(3px) !important;
+        background: linear-gradient(135deg, #0066cc, #0099ff) !important;
+        color: #ffffff !important;
+        border-color: #00ccff !important;
+        box-shadow: 0 4px 14px rgba(0, 150, 255, 0.5) !important;
+        transform: translateX(3px) !important;
 }
 
 #leftmenu ul#menu li > a:not([href="javascript:void(0);"]):hover::before {
-	transform: scaleY(1) !important;
+        transform: scaleY(1) !important;
 }
 
 /* ============================================================ */
 /* ELEMENTOS DECORATIVOS (imagen top y foot)                    */
 /* ============================================================ */
 #leftmenu ul#menu li[style*="menu-top"] {
-	background-color: rgba(0, 0, 0, 0.3) !important;
-	border-radius: 8px !important;
-	margin-bottom: 10px !important;
-	background-image: url('./styles/theme/gow/img/menu-top.png') !important;
-	background-size: contain !important;
-	background-repeat: no-repeat !important;
-	background-position: center !important;
+        background-color: rgba(0, 0, 0, 0.3) !important;
+        border-radius: 8px !important;
+        margin-bottom: 10px !important;
+        background-image: url('./styles/theme/gow/img/menu-top.png') !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
 }
 
 #leftmenu ul#menu li[style*="menu-foot"] {
-	background-color: rgba(0, 0, 0, 0.3) !important;
-	border-radius: 8px !important;
-	margin-top: 10px !important;
-	background-image: url('./styles/theme/gow/img/menu-foot.png') !important;
-	background-size: contain !important;
-	background-repeat: no-repeat !important;
-	background-position: center !important;
+        background-color: rgba(0, 0, 0, 0.3) !important;
+        border-radius: 8px !important;
+        margin-top: 10px !important;
+        background-image: url('./styles/theme/gow/img/menu-foot.png') !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
 }
 
 /* Scrollbar personalizada */
 #leftmenu::-webkit-scrollbar {
-	width: 8px;
+        width: 8px;
 }
 #leftmenu::-webkit-scrollbar-track {
-	background: rgba(0, 0, 0, 0.3);
+        background: rgba(0, 0, 0, 0.3);
 }
 #leftmenu::-webkit-scrollbar-thumb {
-	background: linear-gradient(180deg, #0066cc, #00ccff);
-	border-radius: 4px;
+        background: linear-gradient(180deg, #0066cc, #00ccff);
+        border-radius: 4px;
 }
 #leftmenu::-webkit-scrollbar-thumb:hover {
-	background: linear-gradient(180deg, #00ccff, #00e0ff);
+        background: linear-gradient(180deg, #00ccff, #00e0ff);
 }
 
 /* ============================================================== */
@@ -937,64 +937,64 @@ body#menu #leftmenu {
 
 /* 1. Planeta oscuro (usuario inactivo) */
 .astrogx_table tbody tr.darkened td {
-	opacity: 0.35;
-	filter: grayscale(85%);
-	transition: all 0.3s ease;
+        opacity: 0.35;
+        filter: grayscale(85%);
+        transition: all 0.3s ease;
 }
 .astrogx_table tbody tr.darkened:hover td {
-	opacity: 0.75;
-	filter: grayscale(30%);
+        opacity: 0.75;
+        filter: grayscale(30%);
 }
 
 /* 2. Parpadeo ROJO (Ataque / Misiles) */
 .astrogx_table tbody tr.blink_red {
-	animation: astrogx_parpadeoRojo 1s infinite;
-	border-top: 1px solid #ff0000 !important;
-	border-bottom: 1px solid #ff0000 !important;
+        animation: astrogx_parpadeoRojo 1s infinite;
+        border-top: 1px solid #ff0000 !important;
+        border-bottom: 1px solid #ff0000 !important;
 }
 @keyframes astrogx_parpadeoRojo {
-	0%   { background-color: rgba(255, 0, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.8); }
-	50%  { background-color: rgba(255, 0, 0, 0.00); box-shadow: none; }
-	100% { background-color: rgba(255, 0, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.8); }
+        0%   { background-color: rgba(255, 0, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.8); }
+        50%  { background-color: rgba(255, 0, 0, 0.00); box-shadow: none; }
+        100% { background-color: rgba(255, 0, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.8); }
 }
 .astrogx_table tbody tr.blink_red td {
-	color: #ffffff !important;
-	font-weight: 700;
-	text-shadow: 0 0 5px #ff0000;
+        color: #ffffff !important;
+        font-weight: 700;
+        text-shadow: 0 0 5px #ff0000;
 }
 
 /* 3. Parpadeo AMARILLO (Espionaje) */
 .astrogx_table tbody tr.blink_yellow {
-	animation: astrogx_parpadeoAmarillo 1s infinite;
-	border-top: 1px solid #ffcc00 !important;
-	border-bottom: 1px solid #ffcc00 !important;
+        animation: astrogx_parpadeoAmarillo 1s infinite;
+        border-top: 1px solid #ffcc00 !important;
+        border-bottom: 1px solid #ffcc00 !important;
 }
 @keyframes astrogx_parpadeoAmarillo {
-	0%   { background-color: rgba(255, 204, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.8); }
-	50%  { background-color: rgba(255, 204, 0, 0.00); box-shadow: none; }
-	100% { background-color: rgba(255, 204, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.8); }
+        0%   { background-color: rgba(255, 204, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.8); }
+        50%  { background-color: rgba(255, 204, 0, 0.00); box-shadow: none; }
+        100% { background-color: rgba(255, 204, 0, 0.55); box-shadow: inset 0 0 15px rgba(255, 204, 0, 0.8); }
 }
 .astrogx_table tbody tr.blink_yellow td {
-	color: #ffffff !important;
-	font-weight: 700;
-	text-shadow: 0 0 5px #ffcc00;
+        color: #ffffff !important;
+        font-weight: 700;
+        text-shadow: 0 0 5px #ffcc00;
 }
 
 /* 4. Parpadeo AZUL (Transporte / Despliegue) */
 .astrogx_table tbody tr.blink_blue {
-	animation: astrogx_parpadeoAzul 1s infinite;
-	border-top: 1px solid #0088ff !important;
-	border-bottom: 1px solid #0088ff !important;
+        animation: astrogx_parpadeoAzul 1s infinite;
+        border-top: 1px solid #0088ff !important;
+        border-bottom: 1px solid #0088ff !important;
 }
 @keyframes astrogx_parpadeoAzul {
-	0%   { background-color: rgba(0, 136, 255, 0.55); box-shadow: inset 0 0 15px rgba(0, 136, 255, 0.8); }
-	50%  { background-color: rgba(0, 136, 255, 0.00); box-shadow: none; }
-	100% { background-color: rgba(0, 136, 255, 0.55); box-shadow: inset 0 0 15px rgba(0, 136, 255, 0.8); }
+        0%   { background-color: rgba(0, 136, 255, 0.55); box-shadow: inset 0 0 15px rgba(0, 136, 255, 0.8); }
+        50%  { background-color: rgba(0, 136, 255, 0.00); box-shadow: none; }
+        100% { background-color: rgba(0, 136, 255, 0.55); box-shadow: inset 0 0 15px rgba(0, 136, 255, 0.8); }
 }
 .astrogx_table tbody tr.blink_blue td {
-	color: #ffffff !important;
-	font-weight: 700;
-	text-shadow: 0 0 5px #0088ff;
+        color: #ffffff !important;
+        font-weight: 700;
+        text-shadow: 0 0 5px #0088ff;
 }
 
 /* ============================================================== */
@@ -1007,113 +1007,118 @@ body#menu #leftmenu {
 
 @media screen and (max-width: 768px) {
 
-	/* 🔧 FIX #1: quitar min-width de 1000px */
-	body {
-		min-width: 100% !important;
-		width: 100% !important;
-		overflow-x: hidden !important;
-		padding-bottom: 90px !important; /* espacio para el FAB */
-		font-size: 13px !important;
-	}
+        /* 🔧 FIX #1: quitar min-width de 1000px */
+        body {
+                min-width: 100% !important;
+                width: 100% !important;
+                overflow-x: hidden !important;
+                padding-bottom: 90px !important; /* espacio para el FAB */
+                font-size: 13px !important;
+        }
 
-	/* 🔧 FIX #7: ocultar sidebar solo en juego, no en admin */
-	#leftmenu:not(body#menu #leftmenu),
-	.sidebar, .left_menu, #left, .left {
-		display: none !important;
-	}
+        /* 🔧 FIX #7: ocultar sidebar solo en juego, no en admin */
+        /* ✅ FIX v2.4.29: se QUITA ".left" de esta lista. Los popups del juego se
+           abren en iframes de 400–650px, dentro de los cuales se activa este CSS
+           "móvil", y todo elemento con class="left" (campos Renombrar/Abandonar
+           planeta, formularios de preguntas, historial PvP...) quedaba invisible.
+           El menú real se oculta con #leftmenu / #left, no hace falta .left aquí. */
+        #leftmenu:not(body#menu #leftmenu),
+        .sidebar, .left_menu, #left {
+                display: none !important;
+        }
 
-	/* Contenido principal ocupa todo */
-	#content, .content, #page, .page, #wrapper, .wrapper, #container, .container {
-		width: 100% !important;
-		margin-left: 0 !important;
-		padding: 5px !important;
-		float: none !important;
-		box-sizing: border-box !important;
-	}
+        /* Contenido principal ocupa todo */
+        #content, .content, #page, .page, #wrapper, .wrapper, #container, .container {
+                width: 100% !important;
+                margin-left: 0 !important;
+                padding: 5px !important;
+                float: none !important;
+                box-sizing: border-box !important;
+        }
 
-	#resourceWrapper { height: auto !important; padding: 5px 0 !important; }
-	#resourceTable { height: auto !important; }
-	#resourceTable td {
-		min-width: 0 !important;
-		display: block !important;
-		width: 100% !important;
-		margin: 3px 0 !important;
-	}
-	.bar-main-container { width: 48% !important; margin: 5px 1% !important; float: left !important; }
+        #resourceWrapper { height: auto !important; padding: 5px 0 !important; }
+        #resourceTable { height: auto !important; }
+        #resourceTable td {
+                min-width: 0 !important;
+                display: block !important;
+                width: 100% !important;
+                margin: 3px 0 !important;
+        }
+        .bar-main-container { width: 48% !important; margin: 5px 1% !important; float: left !important; }
 
-	.main_construct {
-		width: 100% !important;
-		float: none !important;
-		display: flex !important;
-		flex-flow: column nowrap !important;
-		align-items: stretch !important;
-	}
-	.block_construct { width: 100% !important; margin: 10px 0 !important; }
+        .main_construct {
+                width: 100% !important;
+                float: none !important;
+                display: flex !important;
+                flex-flow: column nowrap !important;
+                align-items: stretch !important;
+        }
+        .block_construct { width: 100% !important; margin: 10px 0 !important; }
 
-	#contentPlanet { width: 100% !important; height: auto !important; min-height: 180px !important; }
-	#namePlanet { width: auto !important; max-width: 80% !important; }
+        #contentPlanet { width: 100% !important; height: auto !important; min-height: 180px !important; }
+        #namePlanet { width: auto !important; max-width: 80% !important; }
 
-	.listBat, .listRech, .listFleet {
-		width: 100% !important;
-		float: none !important;
-		margin: 5px 0 !important;
-		box-sizing: border-box !important;
-	}
+        .listBat, .listRech, .listFleet {
+                width: 100% !important;
+                float: none !important;
+                margin: 5px 0 !important;
+                box-sizing: border-box !important;
+        }
 
-	table {
-		width: 100% !important;
-		display: block !important;
-		overflow-x: auto !important;
-		-webkit-overflow-scrolling: touch !important;
-	}
+        table {
+                width: 100% !important;
+                display: block !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+        }
 
-	#main_header { padding: 5px !important; }
-	
-	input[type="submit"], input[type="button"], button {
-		padding: 10px 14px !important;
-		font-size: 13px !important;
-		min-height: 40px !important;
-	}
+        #main_header { padding: 5px !important; }
+        
+        input[type="submit"], input[type="button"], button {
+                padding: 10px 14px !important;
+                font-size: 13px !important;
+                min-height: 40px !important;
+        }
 
-	.title { margin: -5px -5px 5px -5px !important; padding: 8px 5px !important; }
-	#fancybox-content { width: 95% !important; }
-	body.popup { min-width: 100% !important; }
+        .title { margin: -5px -5px 5px -5px !important; padding: 8px 5px !important; }
+        #fancybox-content { width: 95% !important; }
+        body.popup { min-width: 100% !important; }
 
-		/* ─── Menú lateral: inline, debajo del botón gota ─── */
-	#leftmenu {
-		display: none !important;
-		position: static !important;
-		width: 100% !important;
-		max-width: 100% !important;
-		max-height: none !important;
-		overflow: visible !important;
-		margin: -8px 0 0 0 !important;
-		padding: 0 !important;
-		border-radius: 0 !important;
-		background: rgba(11, 16, 30, 0.92) !important;
-		backdrop-filter: blur(10px) !important;
-		-webkit-backdrop-filter: blur(10px) !important;
-		box-shadow: none !important;
-	}
-	body.astroio-menu-open #leftmenu {
-		display: block !important;
-	}
+                /* ─── Menú lateral: inline, debajo del botón gota ─── */
+        #leftmenu {
+                display: none !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: -8px 0 0 0 !important;
+                padding: 0 !important;
+                border-radius: 0 !important;
+                background: rgba(11, 16, 30, 0.92) !important;
+                backdrop-filter: blur(10px) !important;
+                -webkit-backdrop-filter: blur(10px) !important;
+                box-shadow: none !important;
+        }
+        body.astroio-menu-open #leftmenu {
+                display: block !important;
+        }
 
-	/* ─── ASTROIO MOBILE FIX v3.3: paneles con ancho fijo ───
-	   Las páginas nuevas (alianza, wallet, war, lotería, PvE, cueva,
-	   bugreport…) definen contenedores .astro*_panel / _wrap con
-	   width de 600–900px. En móvil van al 100% del ancho disponible. */
-	[class*="astro"] {
-		max-width: 100% !important;
-		box-sizing: border-box !important;
-	}
-	[class*="astro"] img {
-		max-width: 100% !important;
-		height: auto !important;
-	}
+        /* ─── ASTROIO MOBILE FIX v3.3: paneles con ancho fijo ───
+           Las páginas nuevas (alianza, wallet, war, lotería, PvE, cueva,
+           bugreport…) definen contenedores .astro*_panel / _wrap con
+           width de 600–900px. En móvil van al 100% del ancho disponible. */
+        [class*="astro"] {
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+        }
+        [class*="astro"] img {
+                max-width: 100% !important;
+                height: auto !important;
+        }
 
 }
 /* Oculto en escritorio */
 #astroio-mobile-toggle {
-	display: none;
+        display: none;
 }

@@ -223,6 +223,7 @@
 617 => "Comerciante",
 618 => "Navegante",
 619 => "Supervisor",
+620 => "Cart&oacute;grafo",
 
 700 => 'Funciones Premium',
 701 => 'Optimizaci&oacute;n de armas',
@@ -375,6 +376,7 @@
     617 => 'El Comerciante conoce todos los secretos del mercado gal&aacute;ctico. Reduce las comisiones y mejora los precios de venta.',
     618 => 'El Navegante es un experto en exploraci&oacute;n espacial. Mejora los hallazgos en expediciones y aumenta la probabilidad de encontrar cofres.',
     619 => 'El Supervisor dirige los astilleros imperiales. Desbloquea nuevas naves de &eacute;lite y acelera su producci&oacute;n.',
+    620 => 'El Cart&oacute;grafo mapea los mundos v&iacute;rgenes. Con &eacute;l contratado puedes sondear desde la Galaxia las posiciones SIN colonizar y conocer sus campos, di&aacute;metro y temperatura antes de colonizar.',
 
 701 => 'El bono es s&oacute;lo temporal.',
 702 => 'El bono es s&oacute;lo temporal.',
@@ -519,6 +521,7 @@
     617 => 'El Comerciante domina todas las rutas comerciales de la galaxia. Gracias a sus contactos, sus flotas obtienen combustible a mejor precio y viajan con el m&iacute;nimo gasto posible.<br><br><span style="color:red">-5% Combustible de Flota por nivel. Nivel Máximo 5</span>',
     618 => 'El Navegante es un experto en exploraci&oacute;n espacial. Mejora los hallazgos en expediciones y aumenta la probabilidad de encontrar cofres.<br><br><span style="color:red">+10% Hallazgos de Expedición, +1% Drop de Cofres. Nivel Máximo 5</span>',
     619 => 'El Supervisor dirige los astilleros imperiales. Desbloquea nuevas naves de &eacute;lite y acelera su producci&oacute;n.<br><br><span style="color:red">Desbloquea Naves de Élite. -10% Tiempo de Construcción de Naves de Élite por nivel. Nivel Máximo 5</span>',
+    620 => 'El Cart&oacute;grafo mapea los mundos v&iacute;rgenes. Con &eacute;l contratado puedes sondear desde la Galaxia las posiciones SIN colonizar y conocer sus campos, di&aacute;metro y temperatura antes de colonizar.<br><br><span style="color:red">Permite sondear desde la Galaxia las posiciones sin colonizar. Nivel Máximo 1</span>',
 
     701 => 'El bono es s&oacute;lo temporal.',
     702 => 'El bono es s&oacute;lo temporal.',

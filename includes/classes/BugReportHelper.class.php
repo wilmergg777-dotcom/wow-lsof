@@ -317,7 +317,7 @@ class BugReportHelper
         $text = "El jugador ".$username." ha creado un nuevo reporte.\n\n".
                 "Categoria: ".$catNombre."\n".
                 "Titulo: ".$titulo."\n\n".
-                "Ver reporte: game.php?page=bugreportadmin&mode=ver&id=".$reportId;
+                "Aprobar o cancelar: admin.php?page=support&tab=bugs";
 
         $now = self::now();
 

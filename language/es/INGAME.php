@@ -1044,6 +1044,7 @@ $LNG['fa_vacation_mode']                                        = 'El jugador se
 $LNG['fa_week_player']                                          = 'el jugador es demasiado débil.';
 $LNG['fa_strong_player']                                        = 'el jugador es demasiado fuerte.';
 $LNG['fa_not_spy_yourself']                                     = 'Error, no puedes espiarte a ti mismo -.-';
+$LNG['fa_spyempty_no_officer']                          = 'Sondeo bloqueado: necesitas el oficial Cartógrafo (nivel 1). Contrátalo en Oficiales: pide Tecnología de espionaje 10 y oficial Espía nivel 1.'; // 🆕 v2.4.16
 $LNG['fa_not_attack_yourself']                          = 'Error, no puedes atacarte a ti mismo -.-';
 $LNG['fa_action_not_allowed']                           = 'Error, acción no permitida.';
 $LNG['fa_vacation_mode_current']                        = 'Error, te encuentras en modo vacaciones.';

@@ -323,7 +323,7 @@
     {/if}
 
     <div class="astrobug_actions">
-        <a href="game.php?page=bugreport" class="astrobug_btn_gris">← Volver a Mis Reportes</a>
+        <a href="game.php?page=soporte&tab=bugs" class="astrobug_btn_gris">← Volver al Centro de Soporte</a>
     </div>
 
 </div>

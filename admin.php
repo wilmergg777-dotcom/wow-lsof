@@ -220,8 +220,12 @@ switch($page)
                 ShowGamesAdmin();
         break;
         case 'bugreportadmin':
-                include_once('includes/pages/adm/ShowBugReportAdminPage.php');
-                ShowBugReportAdmin();
+                /* v2.5.1 — panel unificado: los botones viejos redirigen al Centro de Soporte */
+                HTTP::redirectTo('admin.php?page=support&tab=bugs');
+        break;
+        case 'sugerenciaadmin':
+                /* v2.5.1 — panel unificado: los botones viejos redirigen al Centro de Soporte */
+                HTTP::redirectTo('admin.php?page=support&tab=sugerencias');
         break;
         case 'improvementsadmin':
                 include_once('includes/pages/adm/ShowImprovementsAdminPage.php');

@@ -18,6 +18,13 @@
  *    NUNCA multiplique y NUNCA muestre la moneda del otro riel.
  *  - Mensajes de éxito con la moneda dinámica.
  *  - Eliminada la variable legacy $user_ntx20 (hardcodeaba NTX-20).
+ *
+ * AstroIO v2.4.15 (2026-12-03) — FIX RENOMBRAR / ABANDONAR:
+ *  - case 'abandon': ahora exige la CONTRASEÑA de la cuenta
+ *    (PlayerUtil::cryptPassword) antes de borrar el planeta.
+ *  - Se pasan los recursos del planeta a la plantilla para que
+ *    queden visibles (metal, cristal, deuterio, energia, Norio,
+ *    Germanio, Materia Oscura).
  */
 
 if (!defined('MODE')) {
@@ -109,6 +116,11 @@ class ShowPlanetPage extends AbstractGamePage
                         exit;
 
                     case 'abandon':
+                        // 🆕 v2.4.15 — Confirmación por contraseña de la cuenta
+                        $password = HTTP::_GP('password', '', true);
+                        if ($password === '' || PlayerUtil::cryptPassword($password) != $USER['password']) {
+                            throw new Exception('Contraseña incorrecta. El planeta NO fue eliminado.');
+                        }
                         PlanetHelper::abandon($userId, $planetId);
                         HTTP::redirectTo('game.php?page=overview');
                         exit;
@@ -194,6 +206,15 @@ class ShowPlanetPage extends AbstractGamePage
 
             // Recursos del jugador (MO — sin cambios)
             'user_mo'          => (int) $USER['darkmatter'],
+
+            // 🆕 v2.4.15 — Recursos del planeta (panel visible en el Planetario)
+            'planet_metal'       => (float) ($planet['metal'] ?? 0),
+            'planet_crystal'     => (float) ($planet['crystal'] ?? 0),
+            'planet_deuterium'   => (float) ($planet['deuterium'] ?? 0),
+            'planet_norium'      => (float) ($planet['norium'] ?? 0),
+            'planet_germanium'   => (float) ($planet['germanium'] ?? 0),
+            'planet_energy_used' => (float) ($planet['energy_used'] ?? 0),
+            'planet_energy'      => (float) ($planet['energy'] ?? 0),
 
             // Droides
             'droid_builder'    => (int) $planet['droids_builder'],

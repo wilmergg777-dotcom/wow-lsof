@@ -17,12 +17,28 @@
 
 function ShowMenuPage()
 {
-	global $USER;
-	$template	= new template();
-	
-	$template->assign_vars(array(	
-		'supportticks'	=> $GLOBALS['DATABASE']->getFirstCell("SELECT COUNT(*) FROM ".TICKETS." WHERE universe = ".Universe::getEmulated()." AND status = 0;"),
-	));
-	
-	$template->show('ShowMenuPage.tpl');
+        global $USER, $LNG;
+        $template       = new template();
+
+        /* v2.5.1 — Contador del botón único "🛠️ Centro de Soporte":
+           tickets abiertos + bugs pendientes + sugerencias en revisión.
+           Si las tablas de bugs/sugerencias aún no existen (SQL sin ejecutar),
+           no rompe el menú: cuenta solo los tickets. */
+        $soportePendientes = (int)$GLOBALS['DATABASE']->getFirstCell("SELECT COUNT(*) FROM ".TICKETS." WHERE universe = ".Universe::getEmulated()." AND status = 0;");
+
+        try {
+                $prefix         = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
+                $bugsPend       = (int)$GLOBALS['DATABASE']->getFirstCell("SELECT COUNT(*) FROM ".$prefix."bug_reports WHERE estado = 'pendiente' AND eliminada = 0;");
+                $sugerPend      = (int)$GLOBALS['DATABASE']->getFirstCell("SELECT COUNT(*) FROM ".$prefix."sugerencias WHERE estado = 'pendiente' AND eliminada = 0;");
+                $soportePendientes += $bugsPend + $sugerPend;
+        } catch (Exception $e) {
+                /* Tablas de bugs/sugerencias aún no creadas: se ignora */
+        }
+
+        $template->assign_vars(array(
+                'supportticks'          => $GLOBALS['DATABASE']->getFirstCell("SELECT COUNT(*) FROM ".TICKETS." WHERE universe = ".Universe::getEmulated()." AND status = 0;"),
+                'soportePendientes'     => $soportePendientes,
+        ));
+
+        $template->show('ShowMenuPage.tpl');
 }

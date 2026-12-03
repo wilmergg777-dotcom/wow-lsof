@@ -153,6 +153,27 @@ class ShowGalaxyPage extends AbstractGamePage
                 // (misma fuente de datos que la API api/index.php)
                 // ============================================
                 $datos = Galaxy3dService::cargarGalaxia($galaxy, $system);
+
+                // ============================================
+                // 🆕 v2.4.16 — PLANETAS SIN COLONIZAR: imagen previa del
+                // planeta potencial (determinística, igual a la del reporte)
+                // + permiso de sondeo con el oficial Cartógrafo (620).
+                // Los datos reales (campos, diámetro, temperatura) SOLO se
+                // revelan en el reporte de espionaje.
+                // ============================================
+                require_once('includes/classes/EmptyPlanetHelper.class.php');
+                $emptyPlanets   = array();
+                $occupiedPos    = array();
+                foreach ($datos['result'] as $posKey => $rowVal) {
+                        $occupiedPos[(int)$posKey] = true;
+                }
+                for ($pE = 1; $pE <= (int)$config->max_planets; $pE++) {
+                        if (isset($occupiedPos[$pE])) continue;
+                        $emptyPlanets[$pE] = EmptyPlanetHelper::preview($config->uni, $galaxy, $system, $pE);
+                }
+                $colCartografo  = isset($resource[620]) ? $resource[620] : '';
+                $canSpyEmpty    = ($colCartografo !== '' && (int)($USER[$colCartografo] ?? 0) >= 1
+                                        && (int)($USER[$resource[106]] ?? 0) >= 10);
                 // ============================================
 
                 $this->tplObj->loadscript('galaxy.js');
@@ -191,6 +212,8 @@ class ShowGalaxyPage extends AbstractGamePage
                                 'planet_type'                           => $PLANET['planet_type'],
                     'max_planets'               => $config->max_planets,
                                 'missileSelector'                       => $missileSelector,
+                                'emptyPlanets'          => $emptyPlanets, // 🆕 v2.4.16
+                                'canSpyEmpty'           => $canSpyEmpty,  // 🆕 v2.4.16
                                 'ShortStatus'                           => array(
                                         'vacation'                                      => $LNG['gl_short_vacation'],
                                         'banned'                                        => $LNG['gl_short_ban'],
@@ -244,6 +267,8 @@ class ShowGalaxyPage extends AbstractGamePage
                         'current_planet'                        => $PLANET['planet'],
                         'planet_type'                           => $PLANET['planet_type'],
             'max_planets'               => $config->max_planets,
+                                'emptyPlanets'          => $emptyPlanets, // 🆕 v2.4.16
+                                'canSpyEmpty'           => $canSpyEmpty,  // 🆕 v2.4.16
                         'missileSelector'                       => $missileSelector,
                 ));
 
