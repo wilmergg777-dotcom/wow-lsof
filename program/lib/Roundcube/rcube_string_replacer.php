@@ -224,13 +224,10 @@ class rcube_string_replacer
         $str = preg_replace_callback($this->link_pattern, [$this, 'link_callback'], $str);
         $str = preg_replace_callback($this->mailto_pattern, [$this, 'mailto_callback'], $str);
 
-        // resolve link references
-        $str = preg_replace_callback($this->linkref_index,
-            [$this, 'linkref_addindex'], $str, -1, $count, \PREG_OFFSET_CAPTURE
-        );
-        $str = preg_replace_callback($this->linkref_pattern,
-            [$this, 'linkref_callback'], $str, -1, $count, \PREG_OFFSET_CAPTURE
-        );
+        // resolve link references (emulate PREG_OFFSET_CAPTURE, the $flags
+        // parameter of preg_replace_callback() requires PHP 7.4)
+        $str = $this->replace_with_offsets($this->linkref_index, [$this, 'linkref_addindex'], $str);
+        $str = $this->replace_with_offsets($this->linkref_pattern, [$this, 'linkref_callback'], $str);
 
         return $str;
     }
@@ -245,6 +242,34 @@ class rcube_string_replacer
     public function resolve($str)
     {
         return preg_replace_callback($this->pattern, [$this, 'replace_callback'], $str);
+    }
+
+    /**
+     * preg_replace_callback() with PREG_OFFSET_CAPTURE emulation, compatible
+     * with PHP 7.1 (the $flags function parameter requires PHP 7.4)
+     *
+     * @param string|array $pattern  Regex pattern
+     * @param callable     $callback Callback receiving offset-aware matches
+     * @param string       $subject  Text
+     *
+     * @return string Text with the replacements applied
+     */
+    protected function replace_with_offsets($pattern, $callback, $subject)
+    {
+        if (!preg_match_all($pattern, $subject, $matches, \PREG_OFFSET_CAPTURE | \PREG_SET_ORDER)) {
+            return $subject;
+        }
+
+        // replace in reverse order so the stored offsets stay valid
+        foreach (array_reverse($matches) as $match) {
+            $replacement = call_user_func($callback, $match);
+
+            if ($replacement !== $match[0][0]) {
+                $subject = substr_replace($subject, $replacement, $match[0][1], strlen($match[0][0]));
+            }
+        }
+
+        return $subject;
     }
 
     /**

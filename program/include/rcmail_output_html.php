@@ -138,7 +138,7 @@ class rcmail_output_html extends rcmail_output
                     @licend  The above is the entire license notice
                     for the JavaScript code in this page.
             */
-            EOF;
+EOF;
         // add common javascripts
         $this->add_script($lic, 'head_top');
         $this->add_script('var ' . self::JS_OBJECT_NAME . ' = new rcube_webmail();', 'head_top');

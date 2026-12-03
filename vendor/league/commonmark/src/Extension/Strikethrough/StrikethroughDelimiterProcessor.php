@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the league/commonmark package.
  *
@@ -14,10 +12,10 @@ declare(strict_types=1);
 namespace League\CommonMark\Extension\Strikethrough;
 
 use League\CommonMark\Delimiter\DelimiterInterface;
-use League\CommonMark\Delimiter\Processor\CacheableDelimiterProcessorInterface;
-use League\CommonMark\Node\Inline\AbstractStringContainer;
+use League\CommonMark\Delimiter\Processor\DelimiterProcessorInterface;
+use League\CommonMark\Inline\Element\AbstractStringContainer;
 
-final class StrikethroughDelimiterProcessor implements CacheableDelimiterProcessorInterface
+final class StrikethroughDelimiterProcessor implements DelimiterProcessorInterface
 {
     public function getOpeningCharacter(): string
     {
@@ -31,26 +29,19 @@ final class StrikethroughDelimiterProcessor implements CacheableDelimiterProcess
 
     public function getMinLength(): int
     {
-        return 1;
+        return 2;
     }
 
     public function getDelimiterUse(DelimiterInterface $opener, DelimiterInterface $closer): int
     {
-        if ($opener->getLength() > 2 && $closer->getLength() > 2) {
-            return 0;
-        }
+        $min = \min($opener->getLength(), $closer->getLength());
 
-        if ($opener->getLength() !== $closer->getLength()) {
-            return 0;
-        }
-
-        // $opener and $closer are the same length so we just return one of them
-        return $opener->getLength();
+        return $min >= 2 ? $min : 0;
     }
 
-    public function process(AbstractStringContainer $opener, AbstractStringContainer $closer, int $delimiterUse): void
+    public function process(AbstractStringContainer $opener, AbstractStringContainer $closer, int $delimiterUse)
     {
-        $strikethrough = new Strikethrough(\str_repeat('~', $delimiterUse));
+        $strikethrough = new Strikethrough();
 
         $tmp = $opener->next();
         while ($tmp !== null && $tmp !== $closer) {
@@ -60,14 +51,5 @@ final class StrikethroughDelimiterProcessor implements CacheableDelimiterProcess
         }
 
         $opener->insertAfter($strikethrough);
-    }
-
-    public function getCacheKey(DelimiterInterface $closer): string
-    {
-        // getDelimiterUse() returns 0 for every possible opener once the closer exceeds 2
-        // characters, so all longer closers behave identically and can share a bucket.
-        // Clamping keeps the key space bounded, which is what makes the delimiter stack's
-        // lower-bound cache amortize.
-        return '~' . \min($closer->getLength(), 3);
     }
 }

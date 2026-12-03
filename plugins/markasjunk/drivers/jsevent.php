@@ -71,7 +71,7 @@ class markasjunk_jsevent
 
                 return props;
             });
-            EOL;
+EOL;
 
         $rcmail->output->add_script($script, 'docready');
     }

@@ -731,11 +731,13 @@ class password extends rcube_plugin
                 $prefix = '{BLF-CRYPT}';
                 break;
             case 'hash-argon2i':
-                $crypted = password_hash($password, \PASSWORD_ARGON2I, $options);
+                // PASSWORD_ARGON2I requires PHP >= 7.2
+                $crypted = \defined('PASSWORD_ARGON2I') ? password_hash($password, \constant('PASSWORD_ARGON2I'), $options) : null;
                 $prefix = '{ARGON2I}';
                 break;
             case 'hash-argon2id':
-                $crypted = password_hash($password, \PASSWORD_ARGON2ID, $options);
+                // PASSWORD_ARGON2ID requires PHP >= 7.3
+                $crypted = \defined('PASSWORD_ARGON2ID') ? password_hash($password, \constant('PASSWORD_ARGON2ID'), $options) : null;
                 $prefix = '{ARGON2ID}';
                 break;
             case 'clear':

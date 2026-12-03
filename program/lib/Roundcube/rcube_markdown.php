@@ -19,6 +19,7 @@
 use League\CommonMark\Environment\Environment;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
+use League\CommonMark\GithubFlavoredMarkdownConverter;
 use League\CommonMark\MarkdownConverter;
 
 /**
@@ -28,7 +29,15 @@ class rcube_markdown
 {
     public static function to_html(string $markdown): string
     {
-        return self::converter()->convert($markdown);
+        $converter = self::converter();
+
+        if (method_exists($converter, 'convertToHtml')) {
+            // CommonMark 1.x
+            return (string) $converter->convertToHtml($markdown);
+        }
+
+        // CommonMark 2.x: convert() returns a RenderedContent object
+        return (string) $converter->convert($markdown);
     }
 
     protected static function converter()
@@ -38,14 +47,19 @@ class rcube_markdown
             'html_input' => 'strip',
             'allow_unsafe_links' => false,
         ];
-        $environment = new Environment($config);
-        $environment->addExtension(new CommonMarkCoreExtension());
-        // GFM bundles some commonly used syntax extensions as well as protects against some raw HTML elements that can
-        // breaks things easily.
-        $environment->addExtension(new GithubFlavoredMarkdownExtension());
 
-        $converter = new MarkdownConverter($environment);
-        $converter = new MarkdownConverter($environment);
-        return $converter;
+        if (class_exists('League\CommonMark\Environment\Environment')) {
+            // CommonMark 2.x (the Environment class moved to a sub-namespace in 2.0)
+            $environment = new Environment($config);
+            $environment->addExtension(new CommonMarkCoreExtension());
+            // GFM bundles some commonly used syntax extensions as well as protects against some raw HTML elements that can
+            // breaks things easily.
+            $environment->addExtension(new GithubFlavoredMarkdownExtension());
+
+            return new MarkdownConverter($environment);
+        }
+
+        // CommonMark 1.x: GithubFlavoredMarkdownConverter already bundles the GFM environment
+        return new GithubFlavoredMarkdownConverter($config);
     }
 }

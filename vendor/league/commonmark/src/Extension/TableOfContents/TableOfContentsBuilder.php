@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /*
  * This file is part of the league/commonmark package.
  *
@@ -13,39 +11,59 @@ declare(strict_types=1);
 
 namespace League\CommonMark\Extension\TableOfContents;
 
+use League\CommonMark\Block\Element\Document;
+use League\CommonMark\Block\Element\Heading;
 use League\CommonMark\Event\DocumentParsedEvent;
-use League\CommonMark\Event\DocumentPreRenderEvent;
-use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
-use League\CommonMark\Extension\CommonMark\Node\Block\ListItem;
+use League\CommonMark\Exception\InvalidOptionException;
 use League\CommonMark\Extension\HeadingPermalink\HeadingPermalink;
 use League\CommonMark\Extension\TableOfContents\Node\TableOfContents;
 use League\CommonMark\Extension\TableOfContents\Node\TableOfContentsPlaceholder;
-use League\CommonMark\Extension\TableOfContents\Node\TableOfContentsReference;
-use League\CommonMark\Node\Block\Document;
-use League\CommonMark\Node\NodeIterator;
-use League\Config\ConfigurationAwareInterface;
-use League\Config\ConfigurationInterface;
-use League\Config\Exception\InvalidConfigurationException;
+use League\CommonMark\Util\ConfigurationAwareInterface;
+use League\CommonMark\Util\ConfigurationInterface;
 
 final class TableOfContentsBuilder implements ConfigurationAwareInterface
 {
-    public const POSITION_TOP             = 'top';
-    public const POSITION_BEFORE_HEADINGS = 'before-headings';
-    public const POSITION_PLACEHOLDER     = 'placeholder';
+    /**
+     * @deprecated Use TableOfContentsGenerator::STYLE_BULLET instead
+     */
+    public const STYLE_BULLET = TableOfContentsGenerator::STYLE_BULLET;
 
-    /** @psalm-readonly-allow-private-mutation */
-    private ConfigurationInterface $config;
+    /**
+     * @deprecated Use TableOfContentsGenerator::STYLE_ORDERED instead
+     */
+    public const STYLE_ORDERED = TableOfContentsGenerator::STYLE_ORDERED;
+
+    /**
+     * @deprecated Use TableOfContentsGenerator::NORMALIZE_DISABLED instead
+     */
+    public const NORMALIZE_DISABLED = TableOfContentsGenerator::NORMALIZE_DISABLED;
+
+    /**
+     * @deprecated Use TableOfContentsGenerator::NORMALIZE_RELATIVE instead
+     */
+    public const NORMALIZE_RELATIVE = TableOfContentsGenerator::NORMALIZE_RELATIVE;
+
+    /**
+     * @deprecated Use TableOfContentsGenerator::NORMALIZE_FLAT instead
+     */
+    public const NORMALIZE_FLAT = TableOfContentsGenerator::NORMALIZE_FLAT;
+
+    public const POSITION_TOP = 'top';
+    public const POSITION_BEFORE_HEADINGS = 'before-headings';
+    public const POSITION_PLACEHOLDER = 'placeholder';
+
+    /** @var ConfigurationInterface */
+    private $config;
 
     public function onDocumentParsed(DocumentParsedEvent $event): void
     {
         $document = $event->getDocument();
 
         $generator = new TableOfContentsGenerator(
-            (string) $this->config->get('table_of_contents/style'),
-            (string) $this->config->get('table_of_contents/normalize'),
-            (int) $this->config->get('table_of_contents/min_heading_level'),
-            (int) $this->config->get('table_of_contents/max_heading_level'),
-            (string) $this->config->get('heading_permalink/fragment_prefix'),
+            $this->config->get('table_of_contents/style', TableOfContentsGenerator::STYLE_BULLET),
+            $this->config->get('table_of_contents/normalize', TableOfContentsGenerator::NORMALIZE_RELATIVE),
+            (int) $this->config->get('table_of_contents/min_heading_level', 1),
+            (int) $this->config->get('table_of_contents/max_heading_level', 6)
         );
 
         $toc = $generator->generate($document);
@@ -55,13 +73,13 @@ final class TableOfContentsBuilder implements ConfigurationAwareInterface
         }
 
         // Add custom CSS class(es), if defined
-        $class = $this->config->get('table_of_contents/html_class');
-        if ($class !== null) {
-            $toc->data->append('attributes/class', $class);
+        $class = $this->config->get('table_of_contents/html_class', 'table-of-contents');
+        if (!empty($class)) {
+            $toc->data['attributes']['class'] = $class;
         }
 
         // Add the TOC to the Document
-        $position = $this->config->get('table_of_contents/position');
+        $position = $this->config->get('table_of_contents/position', self::POSITION_TOP);
         if ($position === self::POSITION_TOP) {
             $document->prependChild($toc);
         } elseif ($position === self::POSITION_BEFORE_HEADINGS) {
@@ -69,91 +87,41 @@ final class TableOfContentsBuilder implements ConfigurationAwareInterface
         } elseif ($position === self::POSITION_PLACEHOLDER) {
             $this->replacePlaceholders($document, $toc);
         } else {
-            throw InvalidConfigurationException::forConfigOption('table_of_contents/position', $position);
+            throw new InvalidOptionException(\sprintf('Invalid config option "%s" for "table_of_contents/position"', $position));
         }
     }
 
     private function insertBeforeFirstLinkedHeading(Document $document, TableOfContents $toc): void
     {
-        foreach ($document->iterator(NodeIterator::FLAG_BLOCKS_ONLY) as $node) {
-            if (! $node instanceof Heading) {
-                continue;
-            }
+        $walker = $document->walker();
+        while ($event = $walker->next()) {
+            if ($event->isEntering() && ($node = $event->getNode()) instanceof HeadingPermalink && ($parent = $node->parent()) instanceof Heading) {
+                $parent->insertBefore($toc);
 
-            foreach ($node->children() as $child) {
-                if ($child instanceof HeadingPermalink) {
-                    $node->insertBefore($toc);
-
-                    return;
-                }
+                return;
             }
         }
     }
 
     private function replacePlaceholders(Document $document, TableOfContents $toc): void
     {
-        $maxEntries = $this->config->get('table_of_contents/max_placeholder_entries');
-        \assert(\is_int($maxEntries) || $maxEntries === null);
-        $perCopy  = $maxEntries === null ? 0 : self::countEntries($toc);
-        $cache    = new TableOfContentsRenderCache();
-        $entries  = 0;
-        $anchored = false;
-
-        foreach ($document->iterator(NodeIterator::FLAG_BLOCKS_ONLY) as $node) {
-            // Add the block once we find a placeholder
-            if (! $node instanceof TableOfContentsPlaceholder) {
+        $walker = $document->walker();
+        while ($event = $walker->next()) {
+            // Add the block once we find a placeholder (and we're about to leave it)
+            if (!$event->getNode() instanceof TableOfContentsPlaceholder) {
                 continue;
             }
 
-            // Leave any remaining placeholders as-is once the entry budget is spent
-            if ($maxEntries !== null && $entries + $perCopy > $maxEntries) {
+            if ($event->isEntering()) {
                 continue;
             }
 
-            // The first placeholder receives the table of contents itself, so that it remains
-            // part of the document; the rest share the single result of rendering it
-            if ($anchored) {
-                $node->replaceWith(new TableOfContentsReference($toc, $cache));
-            } else {
-                $node->replaceWith($toc);
-                $anchored = true;
-            }
-
-            $entries += $perCopy;
+            $event->getNode()->replaceWith(clone $toc);
         }
     }
 
-    public function onDocumentPreRender(DocumentPreRenderEvent $event): void
+    public function setConfiguration(ConfigurationInterface $config)
     {
-        // The shared references are an HTML rendering optimization; other formats
-        // (like XML) walk the node tree directly and expect complete copies
-        if ($event->getFormat() === 'html') {
-            return;
-        }
-
-        foreach ($event->getDocument()->iterator(NodeIterator::FLAG_BLOCKS_ONLY) as $node) {
-            if (! $node instanceof TableOfContentsReference) {
-                continue;
-            }
-
-            $node->replaceWith(clone $node->getTableOfContents());
-        }
-    }
-
-    private static function countEntries(TableOfContents $toc): int
-    {
-        $count = 0;
-        foreach ($toc->iterator(NodeIterator::FLAG_BLOCKS_ONLY) as $node) {
-            if ($node instanceof ListItem) {
-                $count++;
-            }
-        }
-
-        return $count;
-    }
-
-    public function setConfiguration(ConfigurationInterface $configuration): void
-    {
-        $this->config = $configuration;
+        $this->config = $config;
     }
 }

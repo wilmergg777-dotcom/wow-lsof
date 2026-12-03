@@ -14,76 +14,62 @@ declare(strict_types=1);
 
 namespace League\CommonMark\Extension\Footnote\Event;
 
+use League\CommonMark\Block\Element\Document;
 use League\CommonMark\Event\DocumentParsedEvent;
 use League\CommonMark\Extension\Footnote\Node\Footnote;
 use League\CommonMark\Extension\Footnote\Node\FootnoteBackref;
 use League\CommonMark\Extension\Footnote\Node\FootnoteContainer;
-use League\CommonMark\Node\Block\Document;
-use League\CommonMark\Node\NodeIterator;
 use League\CommonMark\Reference\Reference;
-use League\Config\ConfigurationAwareInterface;
-use League\Config\ConfigurationInterface;
+use League\CommonMark\Util\ConfigurationAwareInterface;
+use League\CommonMark\Util\ConfigurationInterface;
 
 final class GatherFootnotesListener implements ConfigurationAwareInterface
 {
-    private ConfigurationInterface $config;
+    /** @var ConfigurationInterface */
+    private $config;
 
     public function onDocumentParsed(DocumentParsedEvent $event): void
     {
-        $document    = $event->getDocument();
-        $footnotes   = [];
-        $definitions = [];
-        $discarded   = [];
+        $document = $event->getDocument();
+        $walker = $document->walker();
 
-        /** @var array<string, Reference[]> $backrefs */
-        $backrefs = $document->data->get('footnote/backrefs', []);
-
-        /*
-         * A label may be defined more than once. Only the first definition is used, matching how
-         * duplicate link reference definitions are resolved; the rest are discarded below.
-         *
-         * Keeping just one definition per label is also what bounds the work done here: every
-         * definition sharing a label claims that label's entire backref list, so N duplicate
-         * definitions of a label referenced M times would otherwise produce M * N backrefs - a
-         * denial of service vector, since both are attacker-controlled.
-         *
-         * Nodes are collected rather than detached here because detaching mid-iteration would
-         * truncate the walk.
-         */
-        foreach ($document->iterator(NodeIterator::FLAG_BLOCKS_ONLY) as $node) {
-            if (! $node instanceof Footnote) {
+        $footnotes = [];
+        while ($event = $walker->next()) {
+            if (!$event->isEntering()) {
                 continue;
             }
 
-            $label = $node->getReference()->getLabel();
-            if (isset($definitions[$label])) {
-                $discarded[] = $node;
-
+            $node = $event->getNode();
+            if (!$node instanceof Footnote) {
                 continue;
             }
 
-            $definitions[$label] = $node;
-        }
-
-        foreach ($definitions as $node) {
             // Look for existing reference with footnote label
-            $ref = $document->getReferenceMap()->get($node->getReference()->getLabel());
+            $ref = $document->getReferenceMap()->getReference($node->getReference()->getLabel());
             if ($ref !== null) {
                 // Use numeric title to get footnotes order
-                $footnotes[(int) $ref->getTitle()] = $node;
+                $footnotes[\intval($ref->getTitle())] = $node;
             } else {
                 // Footnote call is missing, append footnote at the end
-                $footnotes[\PHP_INT_MAX] = $node;
+                $footnotes[INF] = $node;
             }
 
-            $key = '#' . $this->config->get('footnote/footnote_id_prefix') . $node->getReference()->getDestination();
-            if (isset($backrefs[$key])) {
-                $this->createBackrefs($node, $backrefs[$key]);
+            /*
+             * Look for all footnote refs pointing to this footnote
+             * and create each footnote backrefs.
+             */
+            $backrefs = $document->getData(
+                '#' . $this->config->get('footnote/footnote_id_prefix', 'fn:') . $node->getReference()->getDestination(),
+                []
+            );
+            /** @var Reference $backref */
+            foreach ($backrefs as $backref) {
+                $node->addBackref(new FootnoteBackref(new Reference(
+                    $backref->getLabel(),
+                    '#' . $this->config->get('footnote/ref_id_prefix', 'fnref:') . $backref->getLabel(),
+                    $backref->getTitle()
+                )));
             }
-        }
-
-        foreach ($discarded as $duplicate) {
-            $duplicate->detach();
         }
 
         // Only add a footnote container if there are any
@@ -107,32 +93,8 @@ final class GatherFootnotesListener implements ConfigurationAwareInterface
         return $footnoteContainer;
     }
 
-    /**
-     * Look for all footnote refs pointing to this footnote and create each footnote backrefs.
-     *
-     * @param Footnote    $node     The target footnote
-     * @param Reference[] $backrefs References to create backrefs for
-     */
-    private function createBackrefs(Footnote $node, array $backrefs): void
+    public function setConfiguration(ConfigurationInterface $config): void
     {
-        // Backrefs should be added to the child paragraph
-        $target = $node->lastChild();
-        if ($target === null) {
-            // This should never happen, but you never know
-            $target = $node;
-        }
-
-        foreach ($backrefs as $backref) {
-            $target->appendChild(new FootnoteBackref(new Reference(
-                $backref->getLabel(),
-                '#' . $this->config->get('footnote/ref_id_prefix') . $backref->getLabel(),
-                $backref->getTitle()
-            )));
-        }
-    }
-
-    public function setConfiguration(ConfigurationInterface $configuration): void
-    {
-        $this->config = $configuration;
+        $this->config = $config;
     }
 }

@@ -470,8 +470,8 @@ class rcube
         if ($sess_path) {
             ini_set('session.cookie_path', $sess_path);
         }
-        // set session samesite attribute
-        if ($sess_samesite) {
+        // set session samesite attribute (the ini directive exists since PHP 7.3)
+        if ($sess_samesite && \PHP_VERSION_ID >= 70300) {
             ini_set('session.cookie_samesite', $sess_samesite);
         }
         // set session garbage collecting time according to session_lifetime

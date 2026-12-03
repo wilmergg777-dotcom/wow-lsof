@@ -22,8 +22,8 @@ use GuzzleHttp\Cookie\FileCookieJar;
 */
 
 // @phpstan-ignore-next-line
-if (\PHP_VERSION_ID < 80100) {
-    exit('Unsupported PHP version. Required PHP >= 8.1.');
+if (\PHP_VERSION_ID < 70100) {
+    exit('Unsupported PHP version. Required PHP >= 7.1.');
 }
 
 // application constants
