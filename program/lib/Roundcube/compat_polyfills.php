@@ -35,6 +35,55 @@ namespace {
             return $key === null ? null : $array[$key];
         }
     }
+
+    // PHP 8.0 string helpers (definitions from symfony/polyfill-php80, MIT license)
+    if (!function_exists('str_contains')) {
+        function str_contains(?string $haystack, ?string $needle)
+        {
+            return '' === $needle || false !== strpos($haystack, $needle);
+        }
+    }
+
+    if (!function_exists('str_starts_with')) {
+        function str_starts_with(?string $haystack, ?string $needle)
+        {
+            return 0 === strncmp($haystack, $needle, \strlen($needle));
+        }
+    }
+
+    if (!function_exists('str_ends_with')) {
+        function str_ends_with(?string $haystack, ?string $needle)
+        {
+            if ('' === $needle || $needle === $haystack) {
+                return true;
+            }
+
+            if ('' === $haystack) {
+                return false;
+            }
+
+            $needleLength = \strlen($needle);
+
+            return $needleLength <= \strlen($haystack) && 0 === substr_compare($haystack, $needle, -$needleLength);
+        }
+    }
+
+    if (!function_exists('preg_last_error_msg')) {
+        function preg_last_error_msg()
+        {
+            switch (preg_last_error()) {
+                case \PREG_NO_ERROR: return 'No error';
+                case \PREG_INTERNAL_ERROR: return 'Internal error';
+                case \PREG_BACKTRACK_LIMIT_ERROR: return 'Backtrack limit exhausted';
+                case \PREG_RECURSION_LIMIT_ERROR: return 'Recursion limit exhausted';
+                case \PREG_BAD_UTF8_ERROR: return 'Malformed UTF-8 data';
+                case \PREG_BAD_UTF8_OFFSET_ERROR: return 'Offset doesn\'t correspond to the begin of a valid UTF-8 code point';
+                case \PREG_JIT_STACKLIMIT_ERROR: return 'PCRE JIT stack limit exhausted';
+            }
+
+            return 'Unknown error';
+        }
+    }
 }
 
 namespace Pdo {

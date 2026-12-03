@@ -58,6 +58,10 @@ const ALLOWED_PATHS = [
 
 define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
 
+// PHP 7.x compatibility: this script runs outside the composer autoload,
+// load the polyfills for the PHP 8 str_* helpers used below. No-op on PHP 8.
+require_once INSTALL_PATH . 'program/lib/Roundcube/compat_polyfills.php';
+
 $path = !empty($_SERVER['PATH_INFO'])
     ? $_SERVER['PATH_INFO']
     : explode('static.php/', $_SERVER['REQUEST_URI'] ?? '')[1] ?? '';

@@ -44,6 +44,11 @@ class rcube_spoofchecker
         }
 
         // Spoofchecker is part of ext-intl (requires ICU >= 4.2)
+        // Without ext-intl we skip the check instead of logging an error on every message
+        if (!class_exists('Spoofchecker')) {
+            return self::$results[$domain] = false;
+        }
+
         try {
             $checker = new \Spoofchecker();
 

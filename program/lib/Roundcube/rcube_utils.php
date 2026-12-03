@@ -2074,7 +2074,9 @@ class rcube_utils
         $collator = collator_create('') ?: collator_create('en_US');
 
         if ($collator) {
-            uksort($array, static fn ($a, $b) => $collator->compare($a, $b));
+            uksort($array, static function ($a, $b) use ($collator) {
+                return $collator->compare($a, $b);
+            });
         }
     }
 }

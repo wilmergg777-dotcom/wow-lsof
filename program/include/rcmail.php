@@ -335,7 +335,7 @@ class rcmail extends rcube
      *
      * @return rcube_addressbook|null Address book object
      */
-    public function get_address_book(int|string $id, bool $writeable = false, bool $fallback = true): ?rcube_addressbook
+    public function get_address_book($id, bool $writeable = false, bool $fallback = true): ?rcube_addressbook
     {
         $contacts = null;
         $ldap_config = (array) $this->config->get('ldap_public');
