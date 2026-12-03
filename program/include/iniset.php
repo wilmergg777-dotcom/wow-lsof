@@ -129,7 +129,7 @@ function rcmail_error_handler()
 function rcmail_fatal_error()
 {
     if (\PHP_SAPI === 'cli') {
-        echo "Fatal error: Please check the Roundcube error log and/or server error logs for more information.\n";
+        echo "Fatal error: Please check the Azcuba Primero de Enero error log and/or server error logs for more information.\n";
     } elseif (rcube_utils::request_header('X-Roundcube-Request')) {
         // Ajax request from UI
         header('Content-Type: application/json; charset=UTF-8');

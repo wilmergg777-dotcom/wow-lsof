@@ -107,7 +107,7 @@ if ($RCI->configured && empty($_REQUEST['_step'])) {
 <!DOCTYPE html>
 <html xml:lang="en" lang="en">
 <head>
-<title>Roundcube Webmail Installer</title>
+<title>Instalador de Azcuba Primero de Enero</title>
 <meta name="Robots" content="noindex,nofollow" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="stylesheet" type="text/css" href="static.php/installer/styles.css" />
@@ -119,7 +119,7 @@ if ($RCI->configured && empty($_REQUEST['_step'])) {
 
 <div id="banner">
   <div class="banner-bg"></div>
-  <div class="banner-logo"><a href="https://roundcube.net"><img src="static.php/installer/images/roundcube_logo.png" width="210" height="55" border="0" alt="Roundcube - open source webmail software" /></a></div>
+  <div class="banner-logo"><img src="static.php/installer/images/azcuba_logo.png" width="208" height="52" border="0" alt="Azcuba Primero de Enero" /></div>
 </div>
 
 <div id="topnav">
@@ -148,7 +148,7 @@ if ($RCI->configured && !$RCI->getprop('enable_installer') && empty($_SESSION['a
 
 ?>
 
-<h1>Roundcube Webmail Installer</h1>
+<h1>Instalador de Azcuba Primero de Enero</h1>
 
 <ol id="progress">
 <?php

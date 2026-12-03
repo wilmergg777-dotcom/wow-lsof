@@ -26,7 +26,7 @@ if (!empty($_POST['submit'])) {
 
     if ($RCI->save_configfile($_SESSION['config'])) {
         echo '<p class="notice">The config file was saved successfully into'
-           . ' <tt>' . RCMAIL_CONFIG_DIR . '</tt> directory of your Roundcube installation.';
+           . ' <tt>' . RCMAIL_CONFIG_DIR . '</tt> directory of your Azcuba Primero de Enero installation.';
 
         if ($RCI->legacy_config) {
             echo '<br/><br/>Afterwards, please <b>remove</b> the old configuration files'
@@ -46,7 +46,7 @@ if (!empty($_POST['submit'])) {
         }
 
         echo '<p class="notice">Copy or download the following configuration and save it';
-        echo ' as <tt><b>config.inc.php</b></tt> within the <tt>' . RCUBE_CONFIG_DIR . '</tt> directory of your Roundcube installation.<br/>';
+        echo ' as <tt><b>config.inc.php</b></tt> within the <tt>' . RCUBE_CONFIG_DIR . '</tt> directory of your Azcuba Primero de Enero installation.<br/>';
         echo ' Make sure that there are no characters before the <tt>&lt;?php</tt> bracket when saving the file.';
         echo '&nbsp;<input type="button" onclick="location.href=\'?_getconfig=1\'" value="Download" />';
         echo $save_button;
@@ -98,7 +98,7 @@ $input_support = new html_inputfield(['name' => '_support_url', 'size' => 50, 'i
 echo $input_support->show($RCI->getprop('support_url'));
 
 ?>
-<div>Provide a URL where a user can get support for this Roundcube installation.<br/>PLEASE DO NOT LINK TO THE ROUNDCUBE.NET WEBSITE HERE!</div>
+<div>Provide a URL where a user can get support for this Azcuba Primero de Enero installation.<br/>PLEASE DO NOT LINK TO THE ROUNDCUBE.NET WEBSITE HERE!</div>
 <p class="hint">Enter an absolute URL (including http://) to a support page/form or a mailto: link.</p>
 </dd>
 
@@ -361,12 +361,12 @@ $check_autocreate = new html_checkbox(['name' => '_auto_create_user', 'id' => 'c
 echo $check_autocreate->show(intval($RCI->getprop('auto_create_user')), ['value' => 1]);
 
 ?>
-<label for="cfgautocreate">Automatically create a new Roundcube user when log-in the first time</label><br />
+<label for="cfgautocreate">Automatically create a new user when log-in the first time</label><br />
 
 <p class="hint">A user is authenticated by the IMAP server but it requires a local record to store settings
 and contacts. With this option enabled a new user record will automatically be created once the IMAP login succeeds.</p>
 
-<p class="hint">If this option is disabled, the login only succeeds if there's a matching user-record in the local Roundcube database
+<p class="hint">If this option is disabled, the login only succeeds if there's a matching user-record in the local Azcuba Primero de Enero database
 what means that you have to create those records manually or disable this option after the first login.</p>
 </dd>
 
@@ -604,7 +604,7 @@ echo $select_mdnreq->show(intval($RCI->getprop('mdn_requests')));
 <?php
 
 $select_param_folding = new html_select(['name' => '_mime_param_folding', 'id' => 'cfgmimeparamfolding']);
-$select_param_folding->add('Full RFC 2231 (Roundcube, Thunderbird)', '0');
+$select_param_folding->add('Full RFC 2231 (Azcuba Primero de Enero, Thunderbird)', '0');
 $select_param_folding->add('RFC 2047/2231 (MS Outlook, OE)', '1');
 $select_param_folding->add('Full RFC 2047 (deprecated)', '2');
 

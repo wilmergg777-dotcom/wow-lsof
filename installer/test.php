@@ -99,7 +99,7 @@ if ($RCI->configured && ($messages = $RCI->check_config())) {
 ?>
 
 <h3>Check if directories are writable</h3>
-<p>Roundcube may need to write/save files into these directories</p>
+<p>Azcuba Primero de Enero may need to write/save files into these directories</p>
 <?php
 
 $dirs = [!empty($RCI->config['temp_dir']) ? $RCI->config['temp_dir'] : 'temp'];
@@ -231,7 +231,7 @@ if ($errors = $RCI->check_mime_detection()) {
         echo '<p class="hint">Try setting the <tt>mime_magic</tt> config option to <tt>null</tt>.</p>';
     } else {
         echo '<p class="hint">Check the <a href="https://www.php.net/manual/en/function.finfo-open.php">Fileinfo functions</a> of your PHP installation.<br/>';
-        echo 'The path to the magic.mime file can be set using the <tt>mime_magic</tt> config option in Roundcube.</p>';
+        echo 'The path to the magic.mime file can be set using the <tt>mime_magic</tt> config option in Azcuba Primero de Enero.</p>';
     }
 } else {
     $RCI->pass('Fileinfo/mime_content_type configuration');
@@ -314,10 +314,10 @@ if (isset($_POST['sendmail'])) {
         $headers = [
             'From' => $from,
             'To' => $to,
-            'Subject' => 'Test message from Roundcube',
+            'Subject' => 'Test message from Azcuba Primero de Enero',
         ];
 
-        $body = 'This is a test to confirm that Roundcube can send email.';
+        $body = 'This is a test to confirm that Azcuba Primero de Enero can send email.';
 
         // send mail using configured SMTP server
         $CONFIG = $RCI->config;

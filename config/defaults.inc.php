@@ -765,10 +765,10 @@ $config['max_disclosed_recipients'] = 5;
 $config['max_group_members'] = 0;
 
 // Name your service. This is displayed on the login screen and in the window title
-$config['product_name'] = 'Roundcube Webmail';
+$config['product_name'] = 'Azcuba Primero de Enero';
 
 // Add this user-agent to message headers when sending. Default: not set.
-$config['useragent'] = null;
+$config['useragent'] = 'Azcuba Primero de Enero/' . RCMAIL_VERSION;
 
 // try to load host-specific configuration
 // see https://github.com/roundcube/roundcubemail/wiki/Configuration:-Multi-Domain-Setup
