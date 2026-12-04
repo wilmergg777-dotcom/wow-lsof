@@ -60,6 +60,81 @@ escritos los pasos para volver atrás en el resumen final. Si Xnova ya sirve
 PHP con mod_php o php-fpm, el vhost de MC4 reutiliza el mismo sistema
 (no cambia el MPM de Apache ni instala módulos que puedan romperlo).
 
+## Servir la web en una SUBCARPETA (p. ej. `astroio.duckdns.org/MC4/`)
+
+Si en lugar de un vhost propio copias la web dentro del vhost de Xnova
+(`/var/www/html/MC4/`) y la abres en `https://astroio.duckdns.org/MC4/`,
+**Apache responde 403 Forbidden**. Por qué:
+
+1. Ese dominio sirve con `DocumentRoot /var/www/html`, así que `/MC4/`
+   equivale a `/var/www/html/MC4/`.
+2. En la raíz de esa carpeta **no hay ningún `index.html` ni `index.php`**:
+   solo las carpetas (`agente`, `includes`, `public`, `sql`) y dos `.md`.
+   El archivo de entrada real es `/var/www/html/MC4/public/index.php`.
+3. Sin archivo de índice y con el listado de directorios desactivado,
+   Apache responde 403.
+
+Hay dos soluciones. La **1 es la más rápida** (solo subir dos archivos, sin
+SSH). La **2 es la más robusta** (toca la configuración de Apache).
+
+### Solución 1 — Router `.htaccess` + shim `index.php` (sin SSH)
+
+El repo ya trae ambos archivos en `web-publica/`:
+
+- **`web-publica/.htaccess`** — router: enruta `/MC4/` y todo lo que vaya
+  detrás hacia `public/` sin cambiar la URL del navegador, y bloquea el
+  acceso por HTTP a `includes/` (ahí viven las claves de la BD), `sql/`,
+  `agente/` y los `.md`.
+- **`web-publica/index.php`** — plan B si Apache ignora el `.htaccess`
+  (`AllowOverride None`): al ser el único archivo de índice de la raíz, evita
+  el 403 redirigiendo a `public/index.php`.
+
+Pasos: copia esos DOS archivos a `/var/www/html/MC4/` (FileZilla) y comprueba
+que `https://astroio.duckdns.org/MC4/` ya abre la portada. Si sigue el 403 o
+ves un 500, es que el vhost no permite `.htaccess` → usa la solución 2.
+
+Requisitos: `mod_rewrite` activo (`a2enmod rewrite`) y `AllowOverride All`
+para `/var/www/html/MC4`. Los enlaces de la web son relativos, así que con
+el router activo TODO funciona en la subcarpeta (portada, `login.php`,
+`assets/`, `api/`…) como si fuera la raíz.
+
+### Solución 2 — Alias de Apache (robusta, con SSH)
+
+Con un `Alias`, Apache sirve `/MC4/` directamente desde `public/` y el 403
+desaparece sea cual sea la política de `.htaccess`. El repo trae el script
+**`instalar-alias-subcarpeta.sh`**: localiza el vhost de astroio, añade el
+Alias dentro del bloque `<VirtualHost>`, conecta el handler de PHP si hace
+falta, prueba la config y recarga con rollback. Sin variables, como root:
+
+```bash
+sudo bash instalar-alias-subcarpeta.sh
+```
+
+Lo que añade equivale a esto (por si prefieres editarlo a mano en
+`/etc/apache2/sites-enabled/<tu-vhost-de-astroio>.conf`, dentro del
+`<VirtualHost>` que tiene `DocumentRoot /var/www/html`):
+
+```apache
+Alias /MC4/ /var/www/html/MC4/public/
+
+<Directory /var/www/html/MC4/public>
+    Options -Indexes
+    AllowOverride All
+    Require all granted
+    # Solo si PHP se sirve por php-fpm (replica el socket del vhost de Xnova):
+    # <FilesMatch \.php$>
+    #     SetHandler "proxy:unix:/run/php/php8.2-fpm.sock|fcgi://localhost"
+    # </FilesMatch>
+</Directory>
+```
+
+Después: `apache2ctl configtest && systemctl reload apache2`.
+
+> La API para la APK espera estar en la raíz (`/api/login.php`). Con el
+> vhost propio de Camino A ocurre tal cual. En subcarpeta, la API queda en
+> `/MC4/api/login.php`; si algún cliente (APK vieja, agente) apunta a la
+> raíz, cámbialo a la ruta con `/MC4/` o usa el Camino A.
+
 ## Camino B — Manual (phpMyAdmin)
 
 ### 1. Crear la base de datos

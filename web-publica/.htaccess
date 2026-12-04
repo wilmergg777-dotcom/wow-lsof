@@ -1,0 +1,40 @@
+# MC4 · Web pública — ROUTER para servir la web en una SUBCARPETA
+# (p. ej. la web copiada en /var/www/html/MC4 y abierta en
+#  https://astroio.duckdns.org/MC4/)
+#
+# Problema que resuelve: sin este archivo, /MC4/ no tiene ningún
+# index.html/index.php en la raíz (todo está dentro de public/), así que
+# Apache responde 403 Forbidden.
+#
+# Este archivo enruta TODO hacia public/ sin cambiar la URL visible del
+# navegador: /MC4/ → public/index.php, /MC4/assets/… → public/assets/…,
+# /MC4/api/… → public/api/…. Como la web usa enlaces relativos, todo
+# sigue funcionando igual que en un vhost propio.
+#
+# Requiere mod_rewrite (a2enmod rewrite) y que el vhost permita
+# AllowOverride All en esta carpeta. Si el hosting no lo permite, usa el
+# shim index.php de esta carpeta (redirección) o el Alias de Apache
+# (ver INSTALL.md → "Servir la web en una SUBCARPETA").
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ── 1. Carpetas y ficheros INTERNOS: nunca se sirven por HTTP ──────────
+    # includes/ contiene config.php con las claves de la BD,
+    # sql/ el esquema de la base de datos y agente/ el agente del VPS.
+    RewriteRule ^(includes|sql|agente)(/|$) - [F,L]
+    RewriteRule ^[^/]+\.md$ - [F,L]
+
+    # ── 2. Lo que ya apunta a public/ se sirve tal cual ────────────────────
+    RewriteRule ^public$ public/ [R=301,L]
+    RewriteRule ^public/ - [L]
+
+    # ── 3. Todo lo demás entra por el front controller en public/ ──────────
+    # /MC4/            → public/            (mod_dir sirve public/index.php)
+    # /MC4/login.php   → public/login.php
+    # /MC4/assets/…    → public/assets/…
+    # /MC4/api/…       → public/api/…
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
