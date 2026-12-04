@@ -5,8 +5,25 @@ El **B (manual)** es el mismo resultado paso a paso, útil si quieres hacerlo
 todo desde phpMyAdmin y FileZilla.
 
 VPS de referencia: `82.29.53.143` (Debian + Apache + MySQL + phpMyAdmin).
-La web queda en el **puerto 80**; el panel de administración de siempre sigue
-funcionando en el **puerto 5000** (y en `http://82.29.53.143/panel/`).
+
+## Mapa de servicios del VPS (todo convive, nada se toca)
+
+| Servicio | Dónde vive | Estado |
+| --- | --- | --- |
+| **Xnova** (+ la tienda dentro de su carpeta html) | `astroio.duckdns.org` | ya estaba — sin cambios |
+| **royalbet** (Node tras Apache) | `royalbet.duckdns.org` | ya estaba — sin cambios |
+| **Web pública MC4 + API** (PHP, BD `mc4_web`) | `mc4.duckdns.org` **y** la IP `82.29.53.143` | lo que instala este INSTALL |
+| Panel de administración MC4 | puerto `5000` (y `/panel/` en el vhost de MC4) | ya estaba |
+| Red del juego (n2n supernodo) | UDP `7654`, comunidad `mc4-9b1a7e38` | ya estaba |
+| APK del juego (descarga) | `astroio.duckdns.org/de/MC4.apk` | ya estaba (también sale en el vhost de MC4) |
+
+La instalación es **ADITIVA**: crea el vhost de MC4 con
+`ServerName mc4.duckdns.org` + `ServerAlias 82.29.53.143` y **no desactiva
+ningún sitio** (antes se hacía `a2dissite 000-default`, ya no). Apache elige
+el vhost por el nombre de host (Host:) de cada petición, así que cada dominio
+sigue entrando donde estaba. La IP directa pasa a responder la web de MC4
+(por eso la APK v0.2 funciona sin cambiar nada); si algo más usara la IP,
+lánzalo con `MC4_SIN_IP=1`.
 
 ---
 
@@ -15,16 +32,33 @@ funcionando en el **puerto 5000** (y en `http://82.29.53.143/panel/`).
 1. Sube al VPS el ZIP `web-publica-mc4.zip` (o la carpeta del repo) con
    FileZilla/SCP, por ejemplo a `/root/`.
 2. Descomprímelo: `unzip web-publica-mc4.zip`
-3. Ejecuta el instalador:
+3. (Recomendado) En tu panel de **DuckDNS** añade el subdominio
+   `mc4` (quedaría `mc4.duckdns.org`) apuntando a `82.29.53.143`.
+   Mientras no lo crees, la web ya funciona entrando por la IP.
+4. Ejecuta el instalador:
    ```bash
    sudo bash instalar-web-publica.sh
    ```
-4. Abre `http://82.29.53.143/` → crea tu cuenta en **CREAR CUENTA**.
-5. Guarda el archivo `/root/mc4-web-instalacion.txt` que genera el instalador:
+   Variables opcionales (mismo comando, solo si quieres cambiar algo):
+   ```bash
+   # dominio distinto para la web de MC4:
+   sudo MC4_DOMINIO=juego.duckdns.org bash instalar-web-publica.sh
+   # NO reclamar la IP directa (dejar la IP como estaba):
+   sudo MC4_SIN_IP=1 bash instalar-web-publica.sh
+   # separar TAMBIÉN la tienda a su propio dominio:
+   sudo TIENDA_DOMINIO=tienda.duckdns.org bash instalar-web-publica.sh
+   # si la carpeta de la tienda no la detecta sola:
+   sudo TIENDA_DOMINIO=tienda.duckdns.org TIENDA_RUTA=/var/www/html/tienda bash instalar-web-publica.sh
+   ```
+5. Abre `http://mc4.duckdns.org/` (o `http://82.29.53.143/`) → crea tu cuenta
+   en **CREAR CUENTA**.
+6. Guarda el archivo `/root/mc4-web-instalacion.txt` que genera el instalador:
    ahí están la contraseña de MySQL y la clave de servidor.
 
 El instalador crea copias de seguridad en `/root/mc4-backup-<fecha>/` y deja
-escritos los pasos para volver atrás en el resumen final.
+escritos los pasos para volver atrás en el resumen final. Si Xnova ya sirve
+PHP con mod_php o php-fpm, el vhost de MC4 reutiliza el mismo sistema
+(no cambia el MPM de Apache ni instala módulos que puedan romperlo).
 
 ## Camino B — Manual (phpMyAdmin)
 
@@ -46,14 +80,24 @@ escritos los pasos para volver atrás en el resumen final.
    - `clave_servidor` → inventa una clave larga (o `openssl rand -hex 24` por SSH).
 3. Permisos: `chown -R www-data:www-data /var/www/mc4-publica`
 
-### 3. Apache (puerto 80)
+### 3. Apache (vhost aditivo, puerto 80)
 
 Crea `/etc/apache2/sites-available/mc4-publica.conf`:
 
 ```apache
 <VirtualHost *:80>
-    ServerName 82.29.53.143
+    ServerName mc4.duckdns.org
+    ServerAlias 82.29.53.143
     DocumentRoot /var/www/mc4-publica/public
+
+    # La APK sigue descargándose desde el vhost de astroio (Xnova);
+    # así también queda a mano en el dominio/IP de MC4:
+    # Alias /de/ /var/www/html/de/
+
+    # Si Xnova sirve PHP con php-fpm, replica aquí su bloque:
+    # <FilesMatch \.php$>
+    #     SetHandler "proxy:unix:/run/php/php8.2-fpm.sock|fcgi://localhost"
+    # </FilesMatch>
 
     # Panel de administración (Node) también en /panel/
     ProxyPreserveHost Off
@@ -75,26 +119,58 @@ Después:
 
 ```bash
 a2enmod proxy proxy_http rewrite
-a2dissite 000-default
 a2ensite mc4-publica
 apache2ctl configtest        # debe decir "Syntax OK"
 systemctl reload apache2
 ```
 
-> ⚠️ **Importante:** `a2dissite 000-default` hace que el puerto 80 deje de
-> servir el sitio por defecto (hasta hoy el proxy al panel). El panel NO se
-> pierde: sigue en `http://82.29.53.143:5000/` y ahora también en `/panel/`.
-> Si tu vhost de `astroio.duckdns.org` sirve la APK con `ServerName`, no se toca.
+> ✅ **No se desactiva nada.** Xnova (`astroio.duckdns.org`), royalbet
+> (`royalbet.duckdns.org`) y la tienda siguen con sus vhost de siempre.
+> Apache reparte por el encabezado `Host:` de cada petición. La IP directa
+> (`82.29.53.143`) pasa a responder la web de MC4 — es lo que usa la APK
+> para `api/login.php`. Si no quieres eso, quita la línea `ServerAlias`.
+
+### 3b. Separar la tienda a su propio dominio (opcional)
+
+Si la tienda vive dentro de la carpeta de Xnova (p. ej. `/var/www/html/tienda`)
+y quieres darle su propio dominio, crea el subdominio en DuckDNS
+(`tienda.duckdns.org` → `82.29.53.143`) y añade
+`/etc/apache2/sites-available/mc4-tienda.conf`:
+
+```apache
+<VirtualHost *:80>
+    ServerName tienda.duckdns.org
+    DocumentRoot /var/www/html/tienda
+
+    <Directory /var/www/html/tienda>
+        Options -Indexes
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+
+```bash
+a2ensite mc4-tienda && apache2ctl configtest && systemctl reload apache2
+```
+
+> ⚠️ Si la tienda usa **rutas absolutas** (`/tienda/...` para su CSS o sus
+> imágenes), servida como raíz se quedaría sin estilos: en ese caso déjala
+> como está (`astroio.duckdns.org/tienda/`) o ajusta sus rutas.
 
 ### 4. Probar
 
 | Prueba | URL | Resultado esperado |
 | --- | --- | --- |
-| Web | `http://82.29.53.143/` | Portada con estado del servidor |
+| Web (dominio) | `http://mc4.duckdns.org/` | Portada con estado del servidor |
+| Web (IP) | `http://82.29.53.143/` | La misma portada |
 | API health | `http://82.29.53.143/api/health.php` | `{"status":"ok","db":"conectada",...}` |
 | Registro | `http://82.29.53.143/registro.php` | Crear cuenta de jugador |
 | Partidas | `http://82.29.53.143/partidas.php` | Lista en vivo (vacía al principio) |
-| Panel | `http://82.29.53.143:5000/` | Panel de siempre, intacto |
+| Panel | `http://82.29.53.143/panel/` o `:5000` | Panel de siempre, intacto |
+| Xnova | `http://astroio.duckdns.org/` | Igual que siempre (sin cambios) |
+| royalbet | `http://royalbet.duckdns.org/` | Igual que siempre (sin cambios) |
+| APK | `http://astroio.duckdns.org/de/MC4.apk` | Descarga de la APK (sin cambios) |
 
 ### 5. Agente de jugadores conectados (opcional pero recomendado)
 
@@ -115,6 +191,7 @@ journalctl -u mc4-agente -n 20      # para ver cómo va
 | --- | --- | --- | --- |
 | `/api/health.php` | GET | todos | Estado de la web y de la BD |
 | `/api/login.php` | POST | **la APK** | Entra con usuario+contraseña de la web; devuelve `token` |
+| `/api/token.php` | POST | **la APK** | Revalida la sesión guardada (auto-entrada) y la amplía 7 días; `accion=cerrar` la borra |
 | `/api/partidas.php` | GET | web y APK | Partidas en curso + jugadores conectados (JSON) |
 | `/api/registro.php` | POST | (desactivado) | Crear cuenta desde el juego (por plan: solo desde la web) |
 | `/api/ping.php` | POST | agente (X-Server-Key) | Reporta jugadores conectados y salas |

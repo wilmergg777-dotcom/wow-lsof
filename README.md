@@ -9,7 +9,7 @@
 
 | Pieza | Estado | Detalle |
 | --- | --- | --- |
-| Servidor (VPS) | ✅ EN LÍNEA | `82.29.53.143` · supernodo n2n UDP 7654 · web/panel 5000 · HTTP 80 |
+| Servidor (VPS) | ✅ EN LÍNEA | `82.29.53.143` · supernodo n2n UDP 7654 · panel 5000 · Apache en el 80 (ver mapa de servicios) |
 | Supernodo n2n | ✅ | `mc4-supernode.service`, comunidad `mc4-9b1a7e38` (v3) |
 | Panel de administración | ✅ | `mc4-web.service` (puerto 5000), salas, logs, administradores |
 | APK original | ✅ DISPONIBLE | `https://astroio.duckdns.org/de/MC4.apk` (1,29 GB, 64 bits, port comunitario) |
@@ -20,6 +20,24 @@
 | **APK de primera prueba** | ✅ **NUEVO** | reconstruida y firmada (ver [`apk/README.md`](apk/README.md)) — lista para instalar en un móvil |
 | Partidas reportadas en vivo | 🔜 Fase 2b | `/api/reportar.php` ya está listo; falta integrarlo con el juego |
 | Reducir APK (campaña) | 🔜 Fase 3 | los mapas van dentro de los paquetes `.sobfs`/ZET de Gameloft mezclados con el multijugador; análisis avanzado en [`apk/README.md`](apk/README.md) |
+
+## Mapa de servicios del VPS (todo convive)
+
+Todos los dominios apuntan a la misma IP; Apache reparte por el `Host:` de
+cada petición. La instalación de la web de MC4 es **aditiva**: no desactiva
+ningún sitio.
+
+| Servicio | Dominio / puerto | Notas |
+| --- | --- | --- |
+| **Xnova** + tienda (PHP) | `astroio.duckdns.org` | vhost que ya existía; la APK se descarga en `/de/MC4.apk` |
+| **royalbet** (Node tras Apache) | `royalbet.duckdns.org` | vhost que ya existía |
+| **Web pública MC4 + API** | `mc4.duckdns.org` *(crear en DuckDNS)* **+ IP directa** | vhost nuevo (`mc4-publica.conf`); la APK entra por la IP (`/api/login.php`) |
+| Panel de administración | puerto `5000` · `/panel/` | `mc4-web.service`, sin cambios |
+| Red del juego (n2n) | UDP `7654` | comunidad `mc4-9b1a7e38`, sin cambios |
+
+Para separar también la **tienda** a su propio dominio:
+`sudo TIENDA_DOMINIO=tienda.duckdns.org bash instalar-web-publica.sh`
+(detalles en [`web-publica/INSTALL.md`](web-publica/INSTALL.md)).
 
 ## Estructura de la rama
 
