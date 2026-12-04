@@ -9,9 +9,10 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-attachment_reminder/
 */
 
-$messages['missingattachment'] = "Pêvek kêm e?";
-$messages['forgotattachment'] = "Te jibîr kir da ku pelekê pê ve bikî?";
-$messages['reminderoption'] = "Pêvekên jibîrkirî bi bîr bixîne";
-$messages['keywords'] = "pêvek,pel,pê ve bike,pêvekirî,pê ve dike,girtî,CV,peyama bergê";
+$messages['forgotattachment'] = "Te ji bîr kir da pelekê pêve bikî?";
+$messages['reminderoption'] = "Pêvekên jibîrkirî bi bîr bixe";
+$messages['keywords'] = "pêvek, pel, pêve bike, pêvekirî, pêve dike, rapêçandî, CV, tîpa bergê";

@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -24,11 +24,11 @@ class rcmail_action_contacts_index extends rcmail_action
     ];
 
     protected static $SEARCH_MODS_DEFAULT = [
-        'name' => 1,
+        'name'      => 1,
         'firstname' => 1,
-        'surname' => 1,
-        'email' => 1,
-        '*' => 1,
+        'surname'   => 1,
+        'email'     => 1,
+        '*'         => 1,
     ];
 
     /**
@@ -36,207 +36,205 @@ class rcmail_action_contacts_index extends rcmail_action
      */
     public static $CONTACT_COLTYPES = [
         'name' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 50,
-            'limit' => 1,
-            'label' => 'name',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'name',
+            'category'  => 'main'
         ],
         'firstname' => [
-            'size' => 19,
+            'size'      => 19,
             'maxlength' => 50,
-            'limit' => 1,
-            'label' => 'firstname',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'firstname',
+            'category'  => 'main'
         ],
         'surname' => [
-            'size' => 19,
+            'size'      => 19,
             'maxlength' => 50,
-            'limit' => 1,
-            'label' => 'surname',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'surname',
+            'category'  => 'main'
         ],
         'email' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 254,
-            'label' => 'email',
-            'subtypes' => ['home', 'work', 'other'],
-            'category' => 'main',
+            'label'     => 'email',
+            'subtypes'  => ['home', 'work', 'other'],
+            'category'  => 'main'
         ],
         'middlename' => [
-            'size' => 19,
+            'size'      => 19,
             'maxlength' => 50,
-            'limit' => 1,
-            'label' => 'middlename',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'middlename',
+            'category'  => 'main'
         ],
         'prefix' => [
-            'size' => 8,
+            'size'      => 8,
             'maxlength' => 20,
-            'limit' => 1,
-            'label' => 'nameprefix',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'nameprefix',
+            'category'  => 'main'
         ],
         'suffix' => [
-            'size' => 8,
+            'size'      => 8,
             'maxlength' => 20,
-            'limit' => 1,
-            'label' => 'namesuffix',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'namesuffix',
+            'category'  => 'main'
         ],
         'nickname' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 50,
-            'limit' => 1,
-            'label' => 'nickname',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'nickname',
+            'category'  => 'main'
         ],
         'jobtitle' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'limit' => 1,
-            'label' => 'jobtitle',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'jobtitle',
+            'category'  => 'main'
         ],
         'organization' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'limit' => 1,
-            'label' => 'organization',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'organization',
+            'category'  => 'main'
         ],
         'department' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'limit' => 1,
-            'label' => 'department',
-            'category' => 'main',
+            'limit'     => 1,
+            'label'     => 'department',
+            'category'  => 'main'
         ],
         'gender' => [
-            'type' => 'select',
-            'limit' => 1,
-            'label' => 'gender',
+            'type'     => 'select',
+            'limit'    => 1,
+            'label'    => 'gender',
             'category' => 'personal',
-            'options' => [
-                'male' => 'male',
-                'female' => 'female',
-                'non-binary' => 'nonbinary',
-                'other' => 'othergender',
+            'options'  => [
+                'male'   => 'male',
+                'female' => 'female'
             ],
         ],
         'maidenname' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 50,
-            'limit' => 1,
-            'label' => 'maidenname',
-            'category' => 'personal',
+            'limit'     => 1,
+            'label'     => 'maidenname',
+            'category'  => 'personal'
         ],
         'phone' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 20,
-            'label' => 'phone',
-            'category' => 'main',
-            'subtypes' => ['home', 'home2', 'work', 'work2', 'mobile', 'main', 'homefax', 'workfax', 'car',
+            'label'     => 'phone',
+            'category'  => 'main',
+            'subtypes'  => ['home', 'home2', 'work', 'work2', 'mobile', 'main', 'homefax', 'workfax', 'car',
                 'pager', 'video', 'assistant', 'other'],
         ],
         'address' => [
-            'type' => 'composite',
-            'label' => 'address',
+            'type'     => 'composite',
+            'label'    => 'address',
             'subtypes' => ['home', 'work', 'other'],
             'category' => 'main',
-            'childs' => [
+            'childs'   => [
                 'street' => [
-                    'label' => 'street',
-                    'size' => 40,
+                    'label'     => 'street',
+                    'size'      => 40,
                     'maxlength' => 50,
                 ],
                 'locality' => [
-                    'label' => 'locality',
-                    'size' => 28,
+                    'label'     => 'locality',
+                    'size'      => 28,
                     'maxlength' => 50,
                 ],
                 'zipcode' => [
-                    'label' => 'zipcode',
-                    'size' => 8,
+                    'label'     => 'zipcode',
+                    'size'      => 8,
                     'maxlength' => 15,
                 ],
                 'region' => [
-                    'label' => 'region',
-                    'size' => 12,
+                    'label'     => 'region',
+                    'size'      => 12,
                     'maxlength' => 50,
                 ],
                 'country' => [
-                    'label' => 'country',
-                    'size' => 40,
+                    'label'     => 'country',
+                    'size'      => 40,
                     'maxlength' => 50,
                 ],
             ],
         ],
         'birthday' => [
-            'type' => 'date',
-            'size' => 12,
+            'type'      => 'date',
+            'size'      => 12,
             'maxlength' => 16,
-            'label' => 'birthday',
-            'limit' => 1,
+            'label'     => 'birthday',
+            'limit'     => 1,
             'render_func' => 'rcmail_action_contacts_index::format_date_col',
-            'category' => 'personal',
+            'category'    => 'personal'
         ],
         'anniversary' => [
-            'type' => 'date',
-            'size' => 12,
+            'type'      => 'date',
+            'size'      => 12,
             'maxlength' => 16,
-            'label' => 'anniversary',
-            'limit' => 1,
+            'label'     => 'anniversary',
+            'limit'     => 1,
             'render_func' => 'rcmail_action_contacts_index::format_date_col',
-            'category' => 'personal',
+            'category'    => 'personal'
         ],
         'website' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'label' => 'website',
-            'subtypes' => ['homepage', 'work', 'blog', 'profile', 'other'],
-            'category' => 'main',
+            'label'     => 'website',
+            'subtypes'  => ['homepage', 'work', 'blog', 'profile', 'other'],
+            'category'  => 'main'
         ],
         'im' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'label' => 'instantmessenger',
-            'subtypes' => ['aim', 'icq', 'msn', 'yahoo', 'jabber', 'skype'],
-            'category' => 'main',
+            'label'     => 'instantmessenger',
+            'subtypes'  => ['aim', 'icq', 'msn', 'yahoo', 'jabber', 'skype', 'other'],
+            'category'  => 'main'
         ],
         'notes' => [
-            'type' => 'textarea',
-            'size' => 40,
-            'rows' => 15,
+            'type'      => 'textarea',
+            'size'      => 40,
+            'rows'      => 15,
             'maxlength' => 500,
-            'label' => 'notes',
-            'limit' => 1,
+            'label'     => 'notes',
+            'limit'     => 1
         ],
         'photo' => [
-            'type' => 'image',
-            'limit' => 1,
-            'category' => 'main',
+            'type'     => 'image',
+            'limit'    => 1,
+            'category' => 'main'
         ],
         'assistant' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'limit' => 1,
-            'label' => 'assistant',
-            'category' => 'personal',
+            'limit'     => 1,
+            'label'     => 'assistant',
+            'category'  => 'personal'
         ],
         'manager' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'limit' => 1,
-            'label' => 'manager',
-            'category' => 'personal',
+            'limit'     => 1,
+            'label'     => 'manager',
+            'category'  => 'personal'
         ],
         'spouse' => [
-            'size' => 40,
+            'size'      => 40,
             'maxlength' => 128,
-            'limit' => 1,
-            'label' => 'spouse',
-            'category' => 'personal',
+            'limit'     => 1,
+            'label'     => 'spouse',
+            'category'  => 'personal'
         ],
     ];
 
@@ -249,7 +247,6 @@ class rcmail_action_contacts_index extends rcmail_action
      *
      * @param array $args Arguments from the previous step(s)
      */
-    #[\Override]
     public function run($args = [])
     {
         $rcmail = rcmail::get_instance();
@@ -284,7 +281,7 @@ class rcmail_action_contacts_index extends rcmail_action
 
             // count all/writeable sources
             $writeable = 0;
-            $count = 0;
+            $count     = 0;
 
             foreach ($js_list as $sid => $s) {
                 $count++;
@@ -306,16 +303,16 @@ class rcmail_action_contacts_index extends rcmail_action
 
             $rcmail->output->set_pagetitle($rcmail->gettext('contacts'));
 
-            $_SESSION['addressbooks_count'] = $count;
+            $_SESSION['addressbooks_count']           = $count;
             $_SESSION['addressbooks_count_writeable'] = $writeable;
 
             // select address book
-            $source = rcube_utils::get_input_string('_source', rcube_utils::INPUT_GPC);
+            $source = rcube_utils::get_input_value('_source', rcube_utils::INPUT_GPC);
 
             // use first directory by default
             if (!strlen($source) || !isset($js_list[$source])) {
                 $source = $rcmail->config->get('default_addressbook');
-                if (!is_string($source) || !strlen($source) || !isset($js_list[$source])) {
+                if (!strlen($source) || !isset($js_list[$source])) {
                     $source = strval(key($js_list));
                 }
             }
@@ -326,7 +323,7 @@ class rcmail_action_contacts_index extends rcmail_action
         // remove undo information...
         if (!empty($_SESSION['contact_undo'])) {
             // ...after timeout
-            $undo = $_SESSION['contact_undo'];
+            $undo      = $_SESSION['contact_undo'];
             $undo_time = $rcmail->config->get('undo_timeout', 0);
             if ($undo['ts'] < time() - $undo_time) {
                 $rcmail->session->remove('contact_undo');
@@ -335,33 +332,29 @@ class rcmail_action_contacts_index extends rcmail_action
 
         // register UI objects
         $rcmail->output->add_handlers([
-            'directorylist' => [$this, 'directory_list'],
-            'savedsearchlist' => [$this, 'savedsearch_list'],
-            'addresslist' => [$this, 'contacts_list'],
-            'addresslisttitle' => [$this, 'contacts_list_title'],
-            'recordscountdisplay' => [$this, 'rowcount_display'],
-            'searchform' => [$rcmail->output, 'search_form'],
+                'directorylist'       => [$this, 'directory_list'],
+                'savedsearchlist'     => [$this, 'savedsearch_list'],
+                'addresslist'         => [$this, 'contacts_list'],
+                'addresslisttitle'    => [$this, 'contacts_list_title'],
+                'recordscountdisplay' => [$this, 'rowcount_display'],
+                'searchform'          => [$rcmail->output, 'search_form']
         ]);
 
-        // Disable qr-code if imagick, iconv or BaconQrCode is not installed
-        if (!$rcmail->output->ajax_call && rcmail_action_contacts_qrcode::check_support()) {
-            $rcmail->output->set_env('qrcode', true);
+        // Disable qr-code if php-gd or Endroid's QrCode is not installed
+        if (!$rcmail->output->ajax_call) {
+            $rcmail->output->set_env('qrcode', function_exists('imagecreate') && class_exists('Endroid\QrCode\QrCode'));
             $rcmail->output->add_label('qrcode');
         }
     }
 
-    /**
-     * Instantiate a contacts object according to the given source
-     *
-     * @return rcube_addressbook|null Contacts handler
-     */
+    // instantiate a contacts object according to the given source
     public static function contact_source($source = null, $init_env = false, $writable = false)
     {
-        if ($source === null || !strlen((string) $source)) {
-            $source = rcube_utils::get_input_string('_source', rcube_utils::INPUT_GPC);
+        if (!strlen($source)) {
+            $source = rcube_utils::get_input_value('_source', rcube_utils::INPUT_GPC);
         }
 
-        $rcmail = rcmail::get_instance();
+        $rcmail    = rcmail::get_instance();
         $page_size = $rcmail->config->get('addressbook_pagesize', $rcmail->config->get('pagesize', 50));
 
         // Get object
@@ -375,12 +368,13 @@ class rcmail_action_contacts_index extends rcmail_action
 
         // set list properties and session vars
         if (!empty($_GET['_page'])) {
-            $contacts->set_page($_SESSION['page'] = intval($_GET['_page']));
-        } else {
-            $contacts->set_page($_SESSION['page'] ?? 1);
+            $contacts->set_page(($_SESSION['page'] = intval($_GET['_page'])));
+        }
+        else {
+            $contacts->set_page(isset($_SESSION['page']) ? $_SESSION['page'] : 1);
         }
 
-        if ($group = rcube_utils::get_input_string('_gid', rcube_utils::INPUT_GP)) {
+        if ($group = rcube_utils::get_input_value('_gid', rcube_utils::INPUT_GP)) {
             $contacts->set_group($group);
         }
 
@@ -393,7 +387,6 @@ class rcmail_action_contacts_index extends rcmail_action
         $rcmail->output->set_env('group', $group);
 
         // reduce/extend $CONTACT_COLTYPES with specification from the current $CONTACT object
-        // @phpstan-ignore-next-line
         if (is_array($contacts->coltypes)) {
             // remove cols not listed by the backend class
             $contact_cols = isset($contacts->coltypes[0]) ? array_flip($contacts->coltypes) : $contacts->coltypes;
@@ -410,7 +403,8 @@ class rcmail_action_contacts_index extends rcmail_action
 
                     if (isset(self::$CONTACT_COLTYPES[$col])) {
                         self::$CONTACT_COLTYPES[$col] = array_merge(self::$CONTACT_COLTYPES[$col], $colprop);
-                    } else {
+                    }
+                    else {
                         self::$CONTACT_COLTYPES[$col] = $colprop;
                     }
                 }
@@ -433,27 +427,28 @@ class rcmail_action_contacts_index extends rcmail_action
                 $name = $rcmail->gettext('personaladrbook');
             }
 
-            $rcmail->output->set_env('sourcename', html_entity_decode($name, \ENT_COMPAT, 'UTF-8'));
+            $rcmail->output->set_env('sourcename', html_entity_decode($name, ENT_COMPAT, 'UTF-8'));
         }
     }
 
     public static function directory_list($attrib)
     {
+
         if (empty($attrib['id'])) {
             $attrib['id'] = 'rcmdirectorylist';
         }
 
         $rcmail = rcmail::get_instance();
-        $out = '';
+        $out    = '';
         $jsdata = [];
 
         $line_templ = html::tag('li',
             ['id' => 'rcmli%s', 'class' => '%s', 'noclose' => true],
             html::a(
                 [
-                    'href' => '%s',
-                    'rel' => '%s',
-                    'onclick' => 'return ' . rcmail_output::JS_OBJECT_NAME . ".command('list','%s',this)",
+                    'href'    => '%s',
+                    'rel'     => '%s',
+                    'onclick' => "return ".rcmail_output::JS_OBJECT_NAME.".command('list','%s',this)"
                 ],
                 '%s'
             )
@@ -463,7 +458,7 @@ class rcmail_action_contacts_index extends rcmail_action
         reset($sources);
 
         // currently selected source
-        $current = rcube_utils::get_input_string('_source', rcube_utils::INPUT_GPC);
+        $current = rcube_utils::get_input_value('_source', rcube_utils::INPUT_GPC);
 
         foreach ($sources as $j => $source) {
             $id = strval(strlen($source['id']) ? $source['id'] : $j);
@@ -481,7 +476,7 @@ class rcmail_action_contacts_index extends rcmail_action
                 $class_name .= ' ' . $source['class_name'];
             }
 
-            $name = !empty($source['name']) ? $source['name'] : $id;
+            $name = $source['name'] ?: $id;
             $out .= sprintf($line_templ,
                 rcube_utils::html_identifier($id, true),
                 $class_name,
@@ -501,7 +496,7 @@ class rcmail_action_contacts_index extends rcmail_action
         }
 
         $rcmail->output->set_env('contactgroups', $jsdata);
-        $rcmail->output->set_env('collapsed_abooks', (string) $rcmail->config->get('collapsed_abooks', ''));
+        $rcmail->output->set_env('collapsed_abooks', (string) $rcmail->config->get('collapsed_abooks',''));
         $rcmail->output->add_gui_object('folderlist', $attrib['id']);
         $rcmail->output->include_script('treelist.js');
 
@@ -521,13 +516,13 @@ class rcmail_action_contacts_index extends rcmail_action
         }
 
         $rcmail = rcmail::get_instance();
-        $out = '';
+        $out    = '';
         $line_templ = html::tag('li',
             ['id' => 'rcmli%s', 'class' => '%s'],
             html::a([
-                    'href' => '#',
-                    'rel' => 'S%s',
-                    'onclick' => 'return ' . rcmail_output::JS_OBJECT_NAME . ".command('listsearch', '%s', this)",
+                    'href'    => '#',
+                    'rel'     => 'S%s',
+                    'onclick' => "return ".rcmail_output::JS_OBJECT_NAME.".command('listsearch', '%s', this)"
                 ],
                 '%s'
             )
@@ -536,7 +531,7 @@ class rcmail_action_contacts_index extends rcmail_action
         // Saved searches
         $sources = $rcmail->user->list_searches(rcube_user::SEARCH_ADDRESSBOOK);
         foreach ($sources as $source) {
-            $id = $source['id'];
+            $id    = $source['id'];
             $js_id = rcube::JQ($id);
 
             // set class name(s)
@@ -547,7 +542,7 @@ class rcmail_action_contacts_index extends rcmail_action
 
             $out .= sprintf($line_templ,
                 rcube_utils::html_identifier('S' . $id, true),
-                implode(' ', $classes),
+                join(' ', $classes),
                 $id,
                 $js_id,
                 rcube::Q($source['name'] ?: $id)
@@ -571,14 +566,14 @@ class rcmail_action_contacts_index extends rcmail_action
                 html::a([
                         'href' => '#',
                         'rel' => '%s:%s',
-                        'onclick' => 'return ' . rcmail_output::JS_OBJECT_NAME . ".command('listgroup',{'source':'%s','id':'%s'},this)",
+                        'onclick' => "return ".rcmail_output::JS_OBJECT_NAME.".command('listgroup',{'source':'%s','id':'%s'},this)"
                     ],
                     '%s'
                 )
             );
 
             // append collapse/expand toggle and open a new <ul>
-            $is_collapsed = str_contains($rcmail->config->get('collapsed_abooks', ''), '&' . rawurlencode($args['source']) . '&');
+            $is_collapsed = strpos($rcmail->config->get('collapsed_abooks',''), '&'.rawurlencode($args['source']).'&') !== false;
             $args['out'] .= html::div('treetoggle ' . ($is_collapsed ? 'collapsed' : 'expanded'), '&nbsp;');
 
             foreach ($groups as $group) {
@@ -593,9 +588,9 @@ class rcmail_action_contacts_index extends rcmail_action
 
                 $args['jsdata']['G' . $args['source'] . $group['ID']] = [
                     'source' => $args['source'],
-                    'id' => $group['ID'],
-                    'name' => $group['name'],
-                    'type' => 'group',
+                    'id'     => $group['ID'],
+                    'name'   => $group['name'],
+                    'type'   => 'group'
                 ];
             }
         }
@@ -645,18 +640,18 @@ class rcmail_action_contacts_index extends rcmail_action
         // define list of cols to be displayed
         $a_show_cols = ['name', 'action'];
 
-        foreach ($result as $row) {
-            $emails = rcube_addressbook::get_col_values('email', $row, true);
-            $row['CID'] = $row['ID'];
-            $row['email'] = array_first($emails);
-            $source_id = $rcmail->output->get_env('source');
+        while ($row = $result->next()) {
+            $emails       = rcube_addressbook::get_col_values('email', $row, true);
+            $row['CID']   = $row['ID'];
+            $row['email'] = reset($emails);
+            $source_id  = $rcmail->output->get_env('source');
             $a_row_cols = [];
-            $type = !empty($row['_type']) ? $row['_type'] : 'person';
-            $classes = [$type];
+            $type       = !empty($row['_type']) ? $row['_type'] : 'person';
+            $classes    = [$type];
 
             // build contact ID with source ID
             if (isset($row['sourceid'])) {
-                $row['ID'] = $row['ID'] . '-' . $row['sourceid'];
+                $row['ID'] = $row['ID'].'-'.$row['sourceid'];
                 $source_id = $row['sourceid'];
             }
 
@@ -667,28 +662,30 @@ class rcmail_action_contacts_index extends rcmail_action
                     case 'name':
                         $val = rcube::Q(rcube_addressbook::compose_list_name($row));
                         break;
+
                     case 'action':
                         if ($type == 'group') {
                             $val = html::a([
-                                    'href' => '#list',
-                                    'rel' => $row['ID'],
-                                    'title' => $rcmail->gettext('listgroup'),
+                                    'href'    => '#list',
+                                    'rel'     => $row['ID'],
+                                    'title'   => $rcmail->gettext('listgroup'),
                                     'onclick' => sprintf(
                                         "return %s.command('pushgroup',{'source':'%s','id':'%s'},this,event)",
                                         rcmail_output::JS_OBJECT_NAME,
                                         $source_id,
                                         $row['CID']
                                     ),
-                                    'class' => 'pushgroup',
+                                    'class'   => 'pushgroup',
                                     'data-action-link' => true,
                                 ],
                                 '&raquo;'
                             );
-                        } else {
+                        }
+                        else {
                             $val = null;
                         }
-
                         break;
+
                     default:
                         $val = rcube::Q($row[$col]);
                         break;
@@ -703,8 +700,8 @@ class rcmail_action_contacts_index extends rcmail_action
                 $classes[] = 'readonly';
             }
 
-            $rcmail->output->command($prefix . 'add_contact_row', $row['ID'], $a_row_cols, implode(' ', $classes),
-                array_intersect_key($row, ['ID' => 1, 'readonly' => 1, '_type' => 1, 'email' => 1, 'name' => 1])
+            $rcmail->output->command($prefix . 'add_contact_row', $row['ID'], $a_row_cols, join(' ', $classes),
+                array_intersect_key($row, ['ID' => 1,'readonly' => 1, '_type' => 1, 'email' => 1,'name' => 1])
             );
         }
     }
@@ -716,7 +713,7 @@ class rcmail_action_contacts_index extends rcmail_action
         unset($attrib['name']);
 
         $rcmail->output->add_gui_object('addresslist_title', $attrib['id']);
-        $rcmail->output->add_label('contacts', 'uponelevel');
+        $rcmail->output->add_label('contacts','uponelevel');
 
         return html::tag($attrib['tag'], $attrib, $rcmail->gettext($attrib['label']), html::$common_attrib);
     }
@@ -754,19 +751,19 @@ class rcmail_action_contacts_index extends rcmail_action
         $page_size = $rcmail->config->get('addressbook_pagesize', $rcmail->config->get('pagesize', 50));
 
         return $rcmail->gettext([
-            'name' => !empty($_SESSION['contactcountdisplay']) ? $_SESSION['contactcountdisplay'] : 'contactsfromto',
-            'vars' => [
-                'from' => $result->first + 1,
-                'to' => min($result->count, $result->first + $page_size),
-                'count' => $result->count,
-            ],
+                'name'  => !empty($_SESSION['contactcountdisplay']) ? $_SESSION['contactcountdisplay'] : 'contactsfromto',
+                'vars'  => [
+                    'from'  => $result->first + 1,
+                    'to'    => min($result->count, $result->first + $page_size),
+                    'count' => $result->count
+                ]
         ]);
     }
 
     public static function get_type_label($type)
     {
         $rcmail = rcmail::get_instance();
-        $label = 'type' . $type;
+        $label  = 'type' . $type;
 
         if ($rcmail->text_exists($label, '*', $domain)) {
             return $rcmail->gettext($label, $domain);
@@ -789,54 +786,53 @@ class rcmail_action_contacts_index extends rcmail_action
 
         // group fields
         $head_fields = [
-            'source' => ['source'],
-            'names' => ['prefix', 'firstname', 'middlename', 'surname', 'suffix'],
-            'displayname' => ['name'],
-            'nickname' => ['nickname'],
+            'source'       => ['source'],
+            'names'        => ['prefix','firstname','middlename','surname','suffix'],
+            'displayname'  => ['name'],
+            'nickname'     => ['nickname'],
             'organization' => ['organization'],
-            'department' => ['department'],
-            'jobtitle' => ['jobtitle'],
+            'department'   => ['department'],
+            'jobtitle'     => ['jobtitle'],
         ];
 
         // Allow plugins to modify contact form content
         $plugin = $rcmail->plugins->exec_hook('contact_form', [
-            'form' => $form,
-            'record' => $record,
-            'head_fields' => $head_fields,
+                'form'        => $form,
+                'record'      => $record,
+                'head_fields' => $head_fields
         ]);
 
-        $form = $plugin['form'];
-        $record = $plugin['record'];
+        $form        = $plugin['form'];
+        $record      = $plugin['record'];
         $head_fields = $plugin['head_fields'];
-        $edit_mode = $rcmail->action != 'show' && $rcmail->action != 'print';
-        $compact = self::get_bool_attr($attrib, 'compact-form');
-        $use_labels = self::get_bool_attr($attrib, 'use-labels');
+        $edit_mode   = $rcmail->action != 'show' && $rcmail->action != 'print';
+        $compact     = self::get_bool_attr($attrib, 'compact-form');
+        $use_labels  = self::get_bool_attr($attrib, 'use-labels');
         $with_source = self::get_bool_attr($attrib, 'with-source');
-        $out = '';
+        $out         = '';
 
         if (!empty($attrib['deleteicon'])) {
             $del_button = html::img([
-                'src' => $rcmail->output->asset_url($attrib['deleteicon'], true),
-                'alt' => $rcmail->gettext('delete'),
+                    'src' => $rcmail->output->get_skin_file($attrib['deleteicon']),
+                    'alt' => $rcmail->gettext('delete')
             ]);
-        } else {
+        }
+        else {
             $del_button = html::span('inner', $rcmail->gettext('delete'));
         }
 
         unset($attrib['deleteicon']);
 
         // get default coltypes
-        $coltypes = self::$CONTACT_COLTYPES;
+        $coltypes       = self::$CONTACT_COLTYPES;
         $coltype_labels = [];
-        $business_mode = $rcmail->config->get('contact_form_mode') === 'business';
+        $business_mode  = $rcmail->config->get('contact_form_mode') === 'business';
 
         foreach ($coltypes as $col => $prop) {
             if (!empty($prop['subtypes'])) {
                 // re-order subtypes, so 'work' is before 'home'
                 if ($business_mode) {
-                    $work_opts = array_filter($prop['subtypes'], static function ($var) {
-                        return str_contains($var, 'work');
-                    });
+                    $work_opts = array_filter($prop['subtypes'], function($var) { return strpos($var, 'work') !== false; });
                     if (!empty($work_opts)) {
                         $coltypes[$col]['subtypes'] = $prop['subtypes'] = array_merge(
                             $work_opts,
@@ -845,11 +841,11 @@ class rcmail_action_contacts_index extends rcmail_action
                     }
                 }
 
-                $subtype_names = array_map('rcmail_action_contacts_index::get_type_label', $prop['subtypes']);
+                $subtype_names  = array_map('rcmail_action_contacts_index::get_type_label', $prop['subtypes']);
                 $select_subtype = new html_select([
-                    'name' => "_subtype_{$col}[]",
-                    'class' => 'contactselectsubtype custom-select',
-                    'title' => $prop['label'] . ' ' . $rcmail->gettext('type'),
+                        'name'  => "_subtype_{$col}[]",
+                        'class' => 'contactselectsubtype custom-select',
+                        'title' => $prop['label'] . ' ' . $rcmail->gettext('type')
                 ]);
                 $select_subtype->add($subtype_names, $prop['subtypes']);
 
@@ -870,13 +866,12 @@ class rcmail_action_contacts_index extends rcmail_action
             }
 
             $select_add = new html_select([
-                'class' => 'addfieldmenu custom-select',
-                'rel' => $section,
-                'data-compact' => $compact ? 'true' : null,
+                    'class'        => 'addfieldmenu custom-select',
+                    'rel'          => $section,
+                    'data-compact' => $compact ? "true" : null
             ]);
-
+            $select_add->_count = 0;
             $select_add->add($rcmail->gettext('addfield'), '');
-            $select_add_count = 0;
 
             // render head section with name fields (not a regular list of rows)
             if ($section == 'head') {
@@ -889,8 +884,8 @@ class rcmail_action_contacts_index extends rcmail_action
                 }
 
                 foreach ($head_fields as $blockname => $colnames) {
-                    $fields = '';
-                    $block_attr = ['class' => $blockname . (count($colnames) == 1 ? ' row' : '')];
+                    $fields     = '';
+                    $block_attr = ['class' => $blockname  . (count($colnames) == 1 ? ' row' : '')];
 
                     foreach ($colnames as $col) {
                         if ($col == 'source') {
@@ -900,14 +895,16 @@ class rcmail_action_contacts_index extends rcmail_action
 
                             if (!$edit_mode) {
                                 $record['source'] = $rcmail->gettext('addressbook') . ': ' . $source;
-                            } elseif ($rcmail->action == 'add') {
+                            }
+                            else if ($rcmail->action == 'add') {
                                 $record['source'] = $source;
-                            } else {
+                            }
+                            else {
                                 continue;
                             }
                         }
                         // skip cols unknown to the backend
-                        elseif (empty($coltypes[$col])) {
+                        else if (empty($coltypes[$col])) {
                             continue;
                         }
 
@@ -918,14 +915,15 @@ class rcmail_action_contacts_index extends rcmail_action
 
                         // only string values are expected here
                         if (isset($record[$col]) && is_array($record[$col])) {
-                            $record[$col] = implode(' ', $record[$col]);
+                            $record[$col] = join(' ', $record[$col]);
                         }
 
                         if (!$edit_mode) {
                             if (!empty($record[$col])) {
                                 $fields .= html::span('namefield ' . $col, rcube::Q($record[$col])) . ' ';
                             }
-                        } else {
+                        }
+                        else {
                             $visible = true;
                             $colprop = [];
 
@@ -942,15 +940,16 @@ class rcmail_action_contacts_index extends rcmail_action
                             }
 
                             if (empty($record[$col]) && empty($colprop['visible'])) {
-                                $visible = false;
+                                $visible          = false;
                                 $colprop['style'] = $use_labels ? null : 'display:none';
                                 $select_add->add($colprop['label'], $col);
                             }
 
                             if ($col == 'source') {
                                 $input = self::source_selector(['id' => $colprop['id']]);
-                            } else {
-                                $val = $record[$col] ?? null;
+                            }
+                            else {
+                                $val   = isset($record[$col]) ? $record[$col] : null;
                                 $input = rcube_output::get_edit_field($col, $val, $colprop);
                             }
 
@@ -958,11 +957,13 @@ class rcmail_action_contacts_index extends rcmail_action
                                 $_content = html::label($colprop['id'], rcube::Q($colprop['label'])) . html::div(null, $input);
                                 if (count($colnames) > 1) {
                                     $fields .= html::div(['class' => 'row', 'style' => $visible ? null : 'display:none'], $_content);
-                                } else {
+                                }
+                                else {
                                     $fields .= $_content;
                                     $block_attr['style'] = $visible ? null : 'display:none';
                                 }
-                            } else {
+                            }
+                            else {
                                 $fields .= $input;
                             }
                         }
@@ -978,7 +979,7 @@ class rcmail_action_contacts_index extends rcmail_action
                 }
 
                 $legend = !empty($fieldset['name']) ? html::tag('legend', null, rcube::Q($fieldset['name'])) : '';
-                $out .= html::tag('fieldset', $attrib, $legend . $content, html::$common_attrib) . "\n";
+                $out   .= html::tag('fieldset', $attrib, $legend . $content, html::$common_attrib) ."\n";
                 continue;
             }
 
@@ -987,11 +988,12 @@ class rcmail_action_contacts_index extends rcmail_action
                 foreach ($fieldset['content'] as $col => $colprop) {
                     // remove subtype part of col name
                     $tokens = explode(':', $col);
-                    $field = $tokens[0];
+                    $field  = $tokens[0];
 
                     if (empty($tokens[1])) {
                         $subtype = $business_mode ? 'work' : 'home';
-                    } else {
+                    }
+                    else {
                         $subtype = $tokens[1];
                     }
 
@@ -1009,49 +1011,52 @@ class rcmail_action_contacts_index extends rcmail_action
                         $colprop['type'] = 'text';
                     }
 
-                    $label = $colprop['label'] ?? $rcmail->gettext($col);
+                    $label = isset($colprop['label']) ? $colprop['label'] : $rcmail->gettext($col);
 
                     // prepare subtype selector in edit mode
                     if ($edit_mode && isset($colprop['subtypes']) && is_array($colprop['subtypes'])) {
-                        $subtype_names = array_map('rcmail_action_contacts_index::get_type_label', $colprop['subtypes']);
+                        $subtype_names  = array_map('rcmail_action_contacts_index::get_type_label', $colprop['subtypes']);
                         $select_subtype = new html_select([
-                            'name' => "_subtype_{$col}[]",
-                            'class' => 'contactselectsubtype custom-select',
-                            'title' => $colprop['label'] . ' ' . $rcmail->gettext('type'),
+                                'name'  => "_subtype_{$col}[]",
+                                'class' => 'contactselectsubtype custom-select',
+                                'title' => $colprop['label'] . ' ' . $rcmail->gettext('type')
                         ]);
                         $select_subtype->add($subtype_names, $colprop['subtypes']);
-                    } else {
+                    }
+                    else {
                         $select_subtype = null;
                     }
 
                     $rows = '';
 
-                    [$values, $subtypes] = self::contact_field_values($record, "{$field}:{$subtype}", $colprop);
+                    list($values, $subtypes) = self::contact_field_values($record, "$field:$subtype", $colprop);
 
                     foreach ($values as $i => $val) {
                         if (!empty($subtypes[$i])) {
                             $subtype = $subtypes[$i];
                         }
 
-                        $fc = intval($coltypes[$field]['count'] ?? 0);
+                        $fc            = isset($coltypes[$field]['count']) ? intval($coltypes[$field]['count']) : 0;
                         $colprop['id'] = 'ff_' . $col . $fc;
-                        $row_class = 'row';
+                        $row_class     = 'row';
 
                         // render composite field
                         if ($colprop['type'] == 'composite') {
                             $row_class .= ' composite';
-                            $composite = [];
-                            $template = $rcmail->config->get($col . '_template', '{' . implode('} {', array_keys($colprop['childs'])) . '}');
+                            $composite  = [];
+                            $template   = $rcmail->config->get($col . '_template', '{'.join('} {', array_keys($colprop['childs'])).'}');
                             $j = 0;
 
                             foreach ($colprop['childs'] as $childcol => $cp) {
                                 if (!empty($val) && is_array($val)) {
                                     if (!empty($val[$childcol])) {
                                         $childvalue = $val[$childcol];
-                                    } else {
-                                        $childvalue = $val[$j] ?? null;
                                     }
-                                } else {
+                                    else {
+                                        $childvalue =  isset($val[$j]) ? $val[$j] : null;
+                                    }
+                                }
+                                else {
                                     $childvalue = '';
                                 }
 
@@ -1060,12 +1065,14 @@ class rcmail_action_contacts_index extends rcmail_action
                                         $cp['array'] = true;
                                     }
 
-                                    $cp_type = $cp['type'] ?? null;
-                                    $composite['{' . $childcol . '}'] = rcube_output::get_edit_field($childcol, $childvalue, $cp, $cp_type) . ' ';
-                                } else {
+                                    $cp_type = isset($cp['type']) ? $cp['type'] : null;
+                                    $composite['{'.$childcol.'}'] = rcube_output::get_edit_field($childcol, $childvalue, $cp, $cp_type) . ' ';
+                                }
+                                else {
                                     if (!empty($cp['render_func'])) {
                                         $childval = call_user_func($cp['render_func'], $childvalue, $childcol);
-                                    } else {
+                                    }
+                                    else {
                                         $childval = rcube::Q($childvalue);
                                     }
 
@@ -1079,7 +1086,8 @@ class rcmail_action_contacts_index extends rcmail_action
 
                             if (isset($coltypes[$field]['count'])) {
                                 $coltypes[$field]['count']++;
-                            } else {
+                            }
+                            else {
                                 $coltypes[$field]['count'] = 1;
                             }
 
@@ -1088,7 +1096,8 @@ class rcmail_action_contacts_index extends rcmail_action
                             if ($compact) {
                                 $val = html::div('content', str_replace('<br/>', '', $val));
                             }
-                        } elseif ($edit_mode) {
+                        }
+                        else if ($edit_mode) {
                             // call callback to render/format value
                             if (!empty($colprop['render_func'])) {
                                 $val = call_user_func($colprop['render_func'], $val, $col);
@@ -1112,14 +1121,18 @@ class rcmail_action_contacts_index extends rcmail_action
 
                             if (empty($coltypes[$field]['count'])) {
                                 $coltypes[$field]['count'] = 1;
-                            } else {
+                            }
+                            else {
                                 $coltypes[$field]['count']++;
                             }
-                        } elseif (!empty($colprop['render_func'])) {
+                        }
+                        else if (!empty($colprop['render_func'])) {
                             $val = call_user_func($colprop['render_func'], $val, $col);
-                        } elseif (isset($colprop['options']) && isset($colprop['options'][$val])) {
+                        }
+                        else if (isset($colprop['options']) && isset($colprop['options'][$val])) {
                             $val = $colprop['options'][$val];
-                        } else {
+                        }
+                        else {
                             $val = rcube::Q($val);
                         }
 
@@ -1129,10 +1142,10 @@ class rcmail_action_contacts_index extends rcmail_action
                         }
 
                         $_del_btn = html::a([
-                                'href' => '#del',
+                                'href'  => '#del',
                                 'class' => 'contactfieldbutton deletebutton',
                                 'title' => $rcmail->gettext('delete'),
-                                'rel' => $col,
+                                'rel'   => $col
                             ],
                             $del_button
                         );
@@ -1151,18 +1164,21 @@ class rcmail_action_contacts_index extends rcmail_action
                                 if (!$compact) {
                                     $_label = html::div('contactfieldlabel label', $_label);
                                 }
-                            } elseif ($select_subtype) {
+                            }
+                            else if ($select_subtype) {
                                 $_label = $select_subtype->show($subtype);
                                 if (!$compact) {
                                     $_label = html::div('contactfieldlabel label', $_label);
                                 }
-                            } else {
+                            }
+                            else {
                                 $_label = html::label(['class' => 'contactfieldlabel label', 'for' => $colprop['id']], rcube::Q($label));
                             }
 
                             if (!$compact) {
                                 $val = html::div('contactfieldcontent ' . $colprop['type'], $val);
-                            } else {
+                            }
+                            else {
                                 $val .= $_del_btn;
                             }
 
@@ -1177,16 +1193,16 @@ class rcmail_action_contacts_index extends rcmail_action
                     // add option to the add-field menu
                     if (empty($colprop['limit']) || empty($coltypes[$field]['count']) || $coltypes[$field]['count'] < $colprop['limit']) {
                         $select_add->add($colprop['label'], $col);
-                        $select_add_count++;
+                        $select_add->_count++;
                     }
 
                     // wrap rows in fieldgroup container
                     if ($rows) {
-                        $c_class = 'contactfieldgroup '
+                        $c_class    = 'contactfieldgroup '
                             . (!empty($colprop['subtypes']) ? 'contactfieldgroupmulti ' : '')
                             . 'contactcontroller' . $col;
                         $with_label = !empty($colprop['subtypes']) && $rcmail->action != 'print';
-                        $content .= html::tag(
+                        $content   .= html::tag(
                             'fieldset',
                             ['class' => $c_class],
                             ($with_label ? html::tag('legend', null, rcube::Q($colprop['label'])) : ' ') . $rows
@@ -1194,17 +1210,18 @@ class rcmail_action_contacts_index extends rcmail_action
                     }
                 }
 
-                if (!$content && (!$edit_mode || !$select_add_count)) {
+                if (!$content && (!$edit_mode || !$select_add->_count)) {
                     continue;
                 }
 
                 // also render add-field selector
                 if ($edit_mode) {
-                    $content .= html::p('addfield', $select_add->show(null, ['style' => $select_add_count ? null : 'display:none']));
+                    $content .= html::p('addfield', $select_add->show(null, ['style' => $select_add->_count ? null : 'display:none']));
                 }
 
                 $content = html::div(['id' => 'contactsection' . $section], $content);
-            } else {
+            }
+            else {
                 $content = $fieldset['content'];
             }
 
@@ -1226,14 +1243,15 @@ class rcmail_action_contacts_index extends rcmail_action
 
     public static function contact_field_values($record, $field_name, $colprop)
     {
-        [$field, $subtype] = explode(':', $field_name);
+        list($field, $subtype) = explode(':', $field_name);
 
         $subtypes = [];
-        $values = [];
+        $values   = [];
 
         if (!empty($colprop['value'])) {
             $values = (array) $colprop['value'];
-        } elseif (!empty($colprop['subtypes'])) {
+        }
+        else if (!empty($colprop['subtypes'])) {
             // iterate over possible subtypes and collect values with their subtype
             $c_values = rcube_addressbook::get_col_values($field, $record);
 
@@ -1242,7 +1260,7 @@ class rcmail_action_contacts_index extends rcmail_action
                     foreach ((array) $c_values[$st] as $value) {
                         $i = count($values);
                         $subtypes[$i] = $st;
-                        $values[$i] = $value;
+                        $values[$i]   = $value;
                     }
 
                     $c_values[$st] = null;
@@ -1254,12 +1272,14 @@ class rcmail_action_contacts_index extends rcmail_action
                 foreach ((array) $vals as $value) {
                     $i = count($values);
                     $subtypes[$i] = $st;
-                    $values[$i] = $value;
+                    $values[$i]   = $value;
                 }
             }
-        } elseif (isset($record[$field_name])) {
+        }
+        else if (isset($record[$field_name])) {
             $values = $record[$field_name];
-        } elseif (isset($record[$field])) {
+        }
+        else if (isset($record[$field])) {
             $values = $record[$field];
         }
 
@@ -1280,7 +1300,8 @@ class rcmail_action_contacts_index extends rcmail_action
     {
         if ($result = self::$CONTACTS->get_result()) {
             $record = $result->first();
-        } else {
+        }
+        else {
             $record = ['photo' => null, '_type' => 'contact'];
         }
 
@@ -1289,21 +1310,23 @@ class rcmail_action_contacts_index extends rcmail_action
         if (!empty($record['_type']) && $record['_type'] == 'group' && !empty($attrib['placeholdergroup'])) {
             $photo_img = $rcmail->output->abs_url($attrib['placeholdergroup'], true);
             $photo_img = $rcmail->output->asset_url($photo_img);
-        } elseif (!empty($attrib['placeholder'])) {
+        }
+        elseif (!empty($attrib['placeholder'])) {
             $photo_img = $rcmail->output->abs_url($attrib['placeholder'], true);
             $photo_img = $rcmail->output->asset_url($photo_img);
-        } else {
+        }
+        else {
             $photo_img = 'data:image/gif;base64,' . rcmail_output::BLANK_GIF;
         }
+
 
         $rcmail->output->set_env('photo_placeholder', $photo_img);
 
         unset($attrib['placeholder']);
 
         $plugin = $rcmail->plugins->exec_hook('contact_photo', [
-            'record' => $record,
-            'data' => $record['photo'] ?? null,
-            'attrib' => $attrib,
+                'record' => $record,
+                'data'   => isset($record['photo']) ? $record['photo'] : null
         ]);
 
         // check if we have photo data from contact form
@@ -1311,7 +1334,8 @@ class rcmail_action_contacts_index extends rcmail_action
             if (!empty(self::$contact['photo'])) {
                 if (self::$contact['photo'] == '-del-') {
                     $record['photo'] = '';
-                } elseif (preg_match('/^[a-z0-9]+$/i', self::$contact['photo']) && $rcmail->get_uploaded_file(self::$contact['photo'])) {
+                }
+                else if (!empty($_SESSION['contacts']['files'][self::$contact['photo']])) {
                     $record['photo'] = $file_id = self::$contact['photo'];
                 }
             }
@@ -1321,21 +1345,25 @@ class rcmail_action_contacts_index extends rcmail_action
 
         if (!empty($plugin['url'])) {
             $photo_img = $plugin['url'];
-        } elseif (!empty($record['photo']) && preg_match('!^https?://!i', $record['photo'])) {
+        }
+        else if (!empty($record['photo']) && preg_match('!^https?://!i', $record['photo'])) {
             $photo_img = $record['photo'];
-        } elseif (!empty($record['photo'])) {
+        }
+        else if (!empty($record['photo'])) {
             $url = ['_action' => 'photo', '_cid' => $record['ID'], '_source' => self::$SOURCE_ID];
             if (!empty($file_id)) {
                 $url['_photo'] = $ff_value = $file_id;
             }
             $photo_img = $rcmail->url($url);
-        } else {
+        }
+        else {
             $ff_value = '-del-'; // will disable delete-photo action
         }
 
         $content = html::div($attrib, html::img([
-            'src' => $photo_img,
-            'onerror' => 'this.onerror = null; this.src = rcmail.env.photo_placeholder;',
+                'src'     => $photo_img,
+                'alt'     => $rcmail->gettext('contactphoto'),
+                'onerror' => 'this.onerror = null; this.src = rcmail.env.photo_placeholder;',
         ]));
 
         if (!empty(self::$CONTACT_COLTYPES['photo']) && ($rcmail->action == 'edit' || $rcmail->action == 'add')) {
@@ -1370,10 +1398,10 @@ class rcmail_action_contacts_index extends rcmail_action
             return false;
         }
 
-        $search = (array) $_SESSION['contact_search'][$search_request];
+        $search   = (array) $_SESSION['contact_search'][$search_request];
         $sort_col = $rcmail->config->get('addressbook_sort_col', 'name');
-        $afields = $return ? $rcmail->config->get('contactlist_fields') : ['name', 'email'];
-        $records = [];
+        $afields  = $return ? $rcmail->config->get('contactlist_fields') : ['name', 'email'];
+        $records  = [];
 
         foreach ($search as $s => $set) {
             $source = $rcmail->get_address_book($s);
@@ -1392,12 +1420,11 @@ class rcmail_action_contacts_index extends rcmail_action
             }
 
             if ($return) {
-                foreach ($result as $row) {
+                while ($row = $result->next()) {
                     $row['sourceid'] = $s;
                     $key = rcube_addressbook::compose_contact_key($row, $sort_col);
                     $records[$key] = $row;
                 }
-
                 unset($result);
             }
 
@@ -1423,20 +1450,20 @@ class rcmail_action_contacts_index extends rcmail_action
         // forms. If _source is an empty string then the ID is a string
         // containing contact ID and source name in form: <ID>-<SOURCE>
 
-        $cid = rcube_utils::get_input_value('_cid', $request_type);
-        $source = rcube_utils::get_input_string('_source', rcube_utils::INPUT_GPC);
+        $cid    = rcube_utils::get_input_value('_cid', $request_type);
+        $source = (string) rcube_utils::get_input_value('_source', rcube_utils::INPUT_GPC);
 
         if (is_array($cid)) {
             return $cid;
         }
 
-        if (!is_string($cid) || !preg_match('/^[a-zA-Z0-9\+\/=_-]+(,[a-zA-Z0-9\+\/=_-]+)*$/', $cid)) {
+        if (!preg_match('/^[a-zA-Z0-9\+\/=_-]+(,[a-zA-Z0-9\+\/=_-]+)*$/', $cid)) {
             return [];
         }
 
-        $cid = explode(',', $cid);
+        $cid        = explode(',', $cid);
         $got_source = strlen($source);
-        $result = [];
+        $result     = [];
 
         // create per-source contact IDs array
         foreach ($cid as $id) {
@@ -1445,14 +1472,15 @@ class rcmail_action_contacts_index extends rcmail_action
             if (!$got_source) {
                 if ($sep = strrpos($id, '-')) {
                     $contact_id = substr($id, 0, $sep);
-                    $source_id = (string) substr($id, $sep + 1);
+                    $source_id  = (string) substr($id, $sep+1);
                     if (strlen($source_id)) {
                         $result[$source_id][] = $contact_id;
                     }
                 }
-            } else {
-                if (substr($id, -($got_source + 1)) === "-{$source}") {
-                    $id = substr($id, 0, -($got_source + 1));
+            }
+            else {
+                if (substr($id, -($got_source+1)) === "-$source") {
+                    $id = substr($id, 0, -($got_source+1));
                 }
                 $result[$source][] = $id;
             }
@@ -1470,19 +1498,19 @@ class rcmail_action_contacts_index extends rcmail_action
      */
     public static function source_selector($attrib)
     {
-        $rcmail = rcmail::get_instance();
+        $rcmail       = rcmail::get_instance();
         $sources_list = $rcmail->get_address_sources(true, true);
 
         if (count($sources_list) < 2) {
-            $source = $sources_list[self::$SOURCE_ID];
+            $source      = $sources_list[self::$SOURCE_ID];
             $hiddenfield = new html_hiddenfield(['name' => '_source', 'value' => self::$SOURCE_ID]);
 
             return html::span($attrib, $source['name'] . $hiddenfield->show());
         }
 
-        $attrib['name'] = '_source';
+        $attrib['name']       = '_source';
         $attrib['is_escaped'] = true;
-        $attrib['onchange'] = rcmail_output::JS_OBJECT_NAME . ".command('save', 'reload', this.form)";
+        $attrib['onchange']   = rcmail_output::JS_OBJECT_NAME . ".command('save', 'reload', this.form)";
 
         $select = new html_select($attrib);
 

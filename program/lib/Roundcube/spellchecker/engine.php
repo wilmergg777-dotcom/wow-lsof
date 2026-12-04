@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -20,27 +20,26 @@
 
 /**
  * Interface class for a spell-checking backend
+ *
+ * @package    Framework
+ * @subpackage Utils
  */
 abstract class rcube_spellchecker_engine
 {
-    public const MAX_SUGGESTIONS = 10;
-
-    public $matches = [];
-    public $error;
+    const MAX_SUGGESTIONS = 10;
 
     protected $lang;
+    protected $error;
     protected $dictionary;
-    protected $options = [];
-    protected $separator = '/[\s\r\n\t\(\)\/\[\]{}<>\"]+|[:;?!,\.](?=\W|$)/';
+    protected $separator = '/[\s\r\n\t\(\)\/\[\]{}<>\\"]+|[:;?!,\.](?=\W|$)/';
 
     /**
      * Default constructor
      */
-    public function __construct($dict, $lang, $options = [])
+    public function __construct($dict, $lang)
     {
         $this->dictionary = $dict;
         $this->lang = $lang;
-        $this->options = $options;
     }
 
     /**
@@ -48,7 +47,7 @@ abstract class rcube_spellchecker_engine
      *
      * @return array Indexed list of language codes
      */
-    abstract public function languages();
+    abstract function languages();
 
     /**
      * Set content and check spelling
@@ -57,7 +56,7 @@ abstract class rcube_spellchecker_engine
      *
      * @return bool True when no misspelling found, otherwise false
      */
-    abstract public function check($text);
+    abstract function check($text);
 
     /**
      * Returns suggestions for the specified word
@@ -66,7 +65,7 @@ abstract class rcube_spellchecker_engine
      *
      * @return array Suggestions list
      */
-    abstract public function get_suggestions($word);
+    abstract function get_suggestions($word);
 
     /**
      * Returns misspelled words
@@ -76,5 +75,15 @@ abstract class rcube_spellchecker_engine
      *
      * @return array List of misspelled words
      */
-    abstract public function get_words($text = null);
+    abstract function get_words($text = null);
+
+    /**
+     * Returns error message
+     *
+     * @return string Error message
+     */
+    public function error()
+    {
+        return $this->error;
+    }
 }

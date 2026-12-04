@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | Localization file of the Roundcube Webmail Enigma plugin              |
  |                                                                       |
@@ -10,6 +10,8 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/roundcube/roundcube-webmail/plugin-enigma/
 */
 
 $labels['encryption'] = 'Fshehtëzim';
@@ -128,7 +130,7 @@ $messages['keygenerateerror'] = 'S’u arrit të prodhohej një çift kyçesh';
 $messages['keygeneratesuccess'] = 'U prodhua dhe importua me sukses një çift kyçesh.';
 $messages['keygennosupport'] = 'Shfletuesi juaj nuk e mbulon kriptografinë. S’arrihet të prodhohet çift kyçesh!';
 $messages['noidentselected'] = 'Duhet të përzgjidhni të paktën një identitet për kyçin!';
-$messages['nonameident'] = 'Identiteti duhet të ketë të përcaktuar një emër përdoruesi!';
+$messages['nonameident'] = 'Identiteti duhet të ketë të përkufizuar një emër përdoruesi!';
 $labels['newkeysize'] = 'Madhësi kyçi';
 $labels['key2048'] = '2048 bite - parazgjedhje';
 $labels['key4096'] = '4096 bite - më i sigurt';

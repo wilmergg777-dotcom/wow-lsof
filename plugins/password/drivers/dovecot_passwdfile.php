@@ -4,8 +4,16 @@
  * Dovecot passwdfile Password Driver
  *
  * Driver that adds functionality to change the passwords in dovecot v2 passwd-file files.
+ * The code is derived from the Plugin examples by The Roundcube Dev Team
  *
- * @version 1.2
+ * On vanilla dovecot v2 environments, use the correct values for these config settings, too:
+ *
+ * $config['password_dovecot_passwdfile_path']: The path of your dovecot passwd-file '/path/to/filename'
+ * $config['password_dovecotpw']: Full path and 'pw' command of doveadm binary - like '/usr/local/bin/doveadm pw'
+ * $config['password_dovecotpw_method']: Dovecot hashing algo (http://wiki2.dovecot.org/Authentication/PasswordSchemes)
+ * $config['password_dovecotpw_with_method']: True if you want the hashing algo as prefix in your passwd-file
+ *
+ * @version 1.1
  *
  * Copyright (C) 2017, hostNET Medien GmbH, www.hostnet.de
  * Copyright (C) The Roundcube Dev Team
@@ -21,56 +29,48 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program. If not, see https://www.gnu.org/licenses/.
+ * along with this program. If not, see http://www.gnu.org/licenses/.
  */
 
 class rcube_dovecot_passwdfile_password
 {
-    /**
-     * This method is called from roundcube to change the password
-     *
-     * roundcube already validated the old password so we just need to change it at this point
-     *
-     * @param string $currpass Current password
-     * @param string $newpass  New password
-     * @param string $username Login username (configured form based on $config['password_username_format'])
-     *
-     * @return int PASSWORD_SUCCESS|PASSWORD_CONNECT_ERROR|PASSWORD_ERROR
-     */
-    public function save(string $currpass, string $newpass, string $username): int
+    public function save($currpass, $newpass, $username)
     {
-        $rcmail = rcmail::get_instance();
-
-        $passwd_file = $rcmail->config->get('password_dovecot_passwdfile_path') ?: '/etc/mail/imap.passwd';
-        $passwd_file = self::expand_config_value($passwd_file);
+        $rcmail       = rcmail::get_instance();
+        $mailuserfile = $rcmail->config->get('password_dovecot_passwdfile_path') ?: '/etc/mail/imap.passwd';
 
         $password = password::hash_password($newpass);
         $username = escapeshellcmd($username); // FIXME: Do we need this?
-        $content = '';
+        $content  = '';
 
         // read the entire mail user file
-        $fp = fopen($passwd_file, 'r');
+        $fp = fopen($mailuserfile, 'r');
 
         if (empty($fp)) {
-            rcube::raise_error("Password plugin: Unable to read password file {$passwd_file}.", true);
+            rcube::raise_error([
+                    'code' => 600, 'file' => __FILE__, 'line' => __LINE__,
+                    'message' => "Password plugin: Unable to read password file $mailuserfile."
+                ],
+                true, false
+            );
+
             return PASSWORD_CONNECT_ERROR;
         }
 
-        if (flock($fp, \LOCK_EX)) {
+        if (flock($fp, LOCK_EX)) {
             // Read the file and replace the user password
             while (($line = fgets($fp, 40960)) !== false) {
-                if (str_starts_with($line, "{$username}:")) {
-                    $tokens = explode(':', $line);
-                    $tokens[1] = $password;
-                    $line = implode(':', $tokens);
+                if (strpos($line, "$username:") === 0) {
+                    $pos  = strpos($line, ':', strlen("$username:") + 1);
+                    $line = "$username:$password" . substr($line, $pos);
                 }
 
                 $content .= $line;
             }
 
             // Write back the entire file
-            if (file_put_contents($passwd_file, $content)) {
-                flock($fp, \LOCK_UN);
+            if (file_put_contents($mailuserfile, $content)) {
+                flock($fp, LOCK_UN);
                 fclose($fp);
 
                 return PASSWORD_SUCCESS;
@@ -79,32 +79,13 @@ class rcube_dovecot_passwdfile_password
 
         fclose($fp);
 
-        rcube::raise_error("Password plugin: Failed to save file {$passwd_file}.", true);
+        rcube::raise_error([
+                'code' => 600, 'file' => __FILE__, 'line' => __LINE__,
+                'message' => "Password plugin: Failed to save file $mailuserfile."
+            ],
+            true, false
+        );
 
         return PASSWORD_ERROR;
-    }
-
-    private static function expand_config_value(string $subject): string
-    {
-        $rcmail = rcmail::get_instance();
-
-        return strtr($subject, [
-            '%l' => self::get_username_part_idn_aware('local'),
-            '%d' => self::get_username_part_idn_aware('domain'),
-            '%u' => $rcmail->get_user_name(),
-        ]);
-    }
-
-    private static function get_username_part_idn_aware(string $part): string
-    {
-        $rcmail = rcmail::get_instance();
-
-        $part_value = $rcmail->user->get_username($part);
-
-        if ($rcmail->config->get('password_idn_ascii')) {
-            return rcube_utils::idn_to_ascii($part_value);
-        }
-
-        return rcube_utils::idn_to_utf8($part_value);
     }
 }

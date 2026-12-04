@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | Localization file of the Roundcube Webmail Enigma plugin              |
  |                                                                       |
@@ -10,6 +10,8 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/roundcube/roundcube-webmail/plugin-enigma/
 */
 
 $labels['encryption'] = 'Κρυπτογράφηση';
@@ -66,9 +68,6 @@ $labels['newkeyident'] = 'Ταυτότητα';
 $labels['newkeypass'] = 'Κωδικός Πρόσβασης';
 $labels['newkeypassconfirm'] = 'Επιβέβαιωση κωδικού πρόσβασης';
 $labels['newkeytype'] = 'Τύπος κλειδιού';
-$labels['rsa2048'] = 'RSA - 2048 bits';
-$labels['rsa4096'] = 'RSA - 4096 bits';
-$labels['ecckeypair'] = 'ECC (Elliptic Curve)';
 $labels['keygenerating'] = 'Δημιουργία κλειδιών...';
 $labels['encryptionoptions'] = 'Επιλογές κρυπτογράφησης...';
 $labels['encryptmsg'] = 'Κρυπτογράφηση του μηνύματος';
@@ -84,10 +83,7 @@ $labels['findkey'] = 'Αναζήτηση στον(ους) εξυπηρετητή
 $labels['keyimportlabel'] = 'Εισαγωγή από αρχείο';
 $labels['keyimportsearchlabel'] = 'Αναζήτηση στον(ους) εξυπηρετητή(ές) κλειδιών';
 $labels['managekeys'] = 'Διαχείριση PGP κλειδιών';
-$labels['identitymatchingprivkeys'] = 'Έχετε $nr παρόμοια ιδιωτικά κλειδιά αποθηκευμένα στην κλειδοθήκη σας:';
-$labels['identitynoprivkeys'] = 'Αυτός ο αποστολέας δε διαθέτει ακόμη ιδιωτικό κλειδί PGP αποθηκευμένο στην κλειδοθήκη σας.';
 $labels['arialabelkeyexportoptions'] = 'Επιλογές εξαγωγής κλειδιών';
-$labels['arialabelkeysearchform'] = 'Φόρμα αναζήτησης κλειδιών';
 $labels['arialabelkeyoptions'] = 'Επιλογές κλειδιών';
 $messages['sigvalid'] = 'Επαληθευμένη υπογραφή από τον  $sender.';
 $messages['sigvalidpartial'] = 'Επαληθευμένη υπογραφή από τον $sender, αλλά τμήμα του κειμένου δεν έχει υπογραφεί.';
@@ -98,7 +94,6 @@ $messages['sigerror'] = 'Ανεπαλήθευτη υπογραφή. Εσωτερ
 $messages['decryptok'] = 'Το μήνυμα αποκρυπτογραφήθηκε.';
 $messages['decrypterror'] = 'Η αποκρυπτογράφηση απέτυχε.';
 $messages['decryptnokey'] = 'Η αποκρυπτογράφηση απέτυχε. Το ιδιωτικό κλειδί δε βρέθηκε. Ταυτότητα κλειδιού: $keyid.';
-$messages['decryptnomdc'] = 'Η αποκρυπτογράφηση παραλείφθηκε. Το μήνυμα δε διαθέτει προστασία ακεραιότητας.';
 $messages['decryptbadpass'] = 'Η αποκρυπτογράφηση απέτυχε. Μη έγκυρος κωδικός πρόσβασης.';
 $messages['decryptnopass'] = 'Η αποκρυπτογράφηση απέτυχε. Απαιτείται ο κωδικός του κλειδιού.';
 $messages['decryptpartial'] = 'Το μήνυμα αποκρυπτογραφήθηκε, αλλά τμήμα του μηνύματος δεν ήταν κρυπτογραφημένο.';
@@ -121,8 +116,6 @@ $messages['keyremoveconfirm'] = 'Θέλετε σίγουρα να διαγράψ
 $messages['keyremovesuccess'] = 'Το κλειδί(ά) διαγράφηκε επιτυχώς.';
 $messages['keyremoveerror'] = 'Αδυναμία διαγραφής του επιλεγμένου κλειδιού(ών).';
 $messages['keyimporttext'] = 'Μπορείτε να εισάγετε ιδιωτικά ή δημόσια κλειδιά ή να ανακτήσετε υπογραφές σε μοργή ASCII-Armor.';
-$messages['keyimportsearchtext'] = 'Μπορείτε να αναζητήσετε δημόσια κλειδιά βάσει του αναγνωριστικό κλειδιού, του ονόματος χρήστη ή της διεύθυνσης ηλ/νικού ταχυδρομείου και, στη συνέχεια, να τα εισαγάγετε απευθείας.';
-$messages['keystoragenotice'] = 'Όλα τα δημόσια και ιδιωτικά κλειδιά είναι αποθηκευμένα στο διακομιστή.';
 $messages['formerror'] = 'Παρακαλώ συμπληρώστε όλα τα πεδία της φόρμας!';
 $messages['passwordsdiffer'] = 'Οι κωδικοί δεν ταιριάζουν μεταξύ τους!';
 $messages['keygenerateerror'] = 'Αποτυχία δημιουργίας ζεύγους κλειδιών.';

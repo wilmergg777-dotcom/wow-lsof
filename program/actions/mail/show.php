@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -19,9 +19,7 @@
 
 class rcmail_action_mail_show extends rcmail_action_mail_index
 {
-    /** @var ?rcube_message Mail message */
     protected static $MESSAGE;
-
     protected static $CLIENT_MIMETYPES = [];
 
     /**
@@ -29,7 +27,6 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
      *
      * @param array $args Arguments from the previous step(s)
      */
-    #[\Override]
     public function run($args = [])
     {
         $rcmail = rcmail::get_instance();
@@ -37,7 +34,7 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         self::$PRINT_MODE = $rcmail->action == 'print';
 
         // Read browser capabilities and store them in session
-        if ($caps = rcube_utils::get_input_string('_caps', rcube_utils::INPUT_GET)) {
+        if ($caps = rcube_utils::get_input_value('_caps', rcube_utils::INPUT_GET)) {
             $browser_caps = [];
             foreach (explode(',', $caps) as $cap) {
                 $cap = explode('=', $cap);
@@ -47,8 +44,8 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             $_SESSION['browser_caps'] = $browser_caps;
         }
 
-        $msg_id = rcube_utils::get_input_string('_uid', rcube_utils::INPUT_GET);
-        $uid = preg_replace('/\.[0-9.]+$/', '', $msg_id);
+        $msg_id    = rcube_utils::get_input_value('_uid', rcube_utils::INPUT_GET);
+        $uid       = preg_replace('/\.[0-9.]+$/', '', $msg_id);
         $mbox_name = $rcmail->storage->get_folder();
 
         // similar code as in program/steps/mail/get.inc
@@ -57,9 +54,10 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             if (!empty($_GET['_format'])) {
                 $prefer_html = $_GET['_format'] == 'html';
                 $rcmail->config->set('prefer_html', $prefer_html);
-                $_SESSION['msg_formats'][$mbox_name . ':' . $uid] = $prefer_html;
-            } elseif (isset($_SESSION['msg_formats'][$mbox_name . ':' . $uid])) {
-                $rcmail->config->set('prefer_html', $_SESSION['msg_formats'][$mbox_name . ':' . $uid]);
+                $_SESSION['msg_formats'][$mbox_name.':'.$uid] = $prefer_html;
+            }
+            else if (isset($_SESSION['msg_formats'][$mbox_name.':'.$uid])) {
+                $rcmail->config->set('prefer_html', $_SESSION['msg_formats'][$mbox_name.':'.$uid]);
             }
 
             $MESSAGE = new rcube_message($msg_id, $mbox_name, !empty($_GET['_safe']));
@@ -131,12 +129,13 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
                 $v = intval($rcmail->config->get('mail_read_time'));
                 if ($v > 0) {
                     $rcmail->output->set_env('mail_read_time', $v);
-                } elseif ($v == 0) {
+                }
+                else if ($v == 0) {
                     $rcmail->output->command('set_unread_message', $MESSAGE->uid, $mbox_name);
                     $rcmail->plugins->exec_hook('message_read', [
-                        'uid' => $MESSAGE->uid,
-                        'mailbox' => $mbox_name,
-                        'message' => $MESSAGE,
+                            'uid'     => $MESSAGE->uid,
+                            'mailbox' => $mbox_name,
+                            'message' => $MESSAGE,
                     ]);
 
                     $set_seen_flag = true;
@@ -145,21 +144,23 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         }
 
         $rcmail->output->add_handlers([
-            'mailboxname' => [$this, 'mailbox_name_display'],
-            'messageattachments' => [$this, 'message_attachments'],
-            'messageobjects' => [$this, 'message_objects'],
-            'messagesummary' => [$this, 'message_summary'],
-            'messageheaders' => [$this, 'message_headers'],
-            'messagefullheaders' => [$this, 'message_full_headers'],
-            'messagebody' => [$this, 'message_body'],
-            'contactphoto' => [$this, 'message_contactphoto'],
+                'mailboxname'        => [$this, 'mailbox_name_display'],
+                'messageattachments' => [$this, 'message_attachments'],
+                'messageobjects'     => [$this, 'message_objects'],
+                'messagesummary'     => [$this, 'message_summary'],
+                'messageheaders'     => [$this, 'message_headers'],
+                'messagefullheaders' => [$this, 'message_full_headers'],
+                'messagebody'        => [$this, 'message_body'],
+                'contactphoto'       => [$this, 'message_contactphoto'],
         ]);
 
         if ($rcmail->action == 'print' && $rcmail->output->template_exists('messageprint')) {
             $rcmail->output->send('messageprint', false);
-        } elseif ($rcmail->action == 'preview' && $rcmail->output->template_exists('messagepreview')) {
+        }
+        else if ($rcmail->action == 'preview' && $rcmail->output->template_exists('messagepreview')) {
             $rcmail->output->send('messagepreview', false);
-        } else {
+        }
+        else {
             $rcmail->output->send('message', false);
         }
 
@@ -172,16 +173,9 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             }
         }
 
-        $rcmail->output->sendExit();
+        exit;
     }
 
-    /**
-     * Handler for the template object 'messageattachments'.
-     *
-     * @param array $attrib Named parameters
-     *
-     * @return string HTML content showing the message attachments list
-     */
     public static function message_attachments($attrib)
     {
         if (empty(self::$MESSAGE->attachments)) {
@@ -189,29 +183,26 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         }
 
         $rcmail = rcmail::get_instance();
-        $out = $ol = '';
+        $out    =
+        $ol     = '';
         $attachments = [];
 
         foreach (self::$MESSAGE->attachments as $attach_prop) {
             $filename = self::attachment_name($attach_prop, true);
             $filesize = self::message_part_size($attach_prop);
             $mimetype = rcube_mime::fix_mimetype($attach_prop->mimetype);
-            $class = rcube_utils::file2class($mimetype, $filename);
-            $id = 'attach' . $attach_prop->mime_id;
+            $class    = rcube_utils::file2class($mimetype, $filename);
+            $id       = 'attach' . $attach_prop->mime_id;
 
             if ($mimetype == 'application/octet-stream' && ($type = rcube_mime::file_ext_type($filename))) {
                 $mimetype = $type;
             }
 
-            // Skip inline images
-            if (str_starts_with($mimetype, 'image/') && self::$MESSAGE->is_referred_attachment($attach_prop)) {
-                continue;
-            }
-
             if (!empty($attrib['maxlength']) && mb_strlen($filename) > $attrib['maxlength']) {
-                $title = $filename;
+                $title    = $filename;
                 $filename = abbreviate_string($filename, $attrib['maxlength']);
-            } else {
+            }
+            else {
                 $title = '';
             }
 
@@ -222,18 +213,18 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
 
             if (!self::$PRINT_MODE) {
                 $link_attrs = [
-                    'href' => self::$MESSAGE->get_part_url($attach_prop->mime_id, false),
-                    'onclick' => sprintf('%s.command(\'load-attachment\',\'%s\',this); return false',
+                    'href'        => self::$MESSAGE->get_part_url($attach_prop->mime_id, false),
+                    'onclick'     => sprintf('return %s.command(\'load-attachment\',\'%s\',this)',
                         rcmail_output::JS_OBJECT_NAME, $attach_prop->mime_id),
                     'onmouseover' => $title ? '' : 'rcube_webmail.long_subject_title_ex(this, 0)',
-                    'title' => $title,
-                    'class' => 'filename',
+                    'title'       => $title,
+                    'class'       => 'filename',
                 ];
 
                 if ($mimetype != 'message/rfc822' && empty($attach_prop->size)) {
                     $li_class .= ' no-menu';
                     $link_attrs['onclick'] = sprintf('%s.alert_dialog(%s.get_label(\'emptyattachment\')); return false',
-                        rcmail_output::JS_OBJECT_NAME, rcmail_output::JS_OBJECT_NAME);
+                            rcmail_output::JS_OBJECT_NAME, rcmail_output::JS_OBJECT_NAME);
                     $rcmail->output->add_label('emptyattachment');
                 }
 
@@ -256,12 +247,16 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
     {
         $rcmail = rcmail::get_instance();
 
-        $attrib = ['id' => 'remote-objects-message', 'class' => 'notice', 'style' => 'display: none'];
+        $attrib['id']    = 'remote-objects-message';
+        $attrib['class'] = 'notice';
+        $attrib['style'] = 'display: none';
 
         $msg = html::span(null, rcube::Q($rcmail->gettext('blockedresources')));
 
-        $buttons = html::a(
-            ['href' => '#loadremote', 'onclick' => rcmail_output::JS_OBJECT_NAME . ".command('load-remote')"],
+        $buttons = html::a([
+                'href'    => "#loadremote",
+                'onclick' => rcmail_output::JS_OBJECT_NAME . ".command('load-remote')"
+            ],
             rcube::Q($rcmail->gettext('allow'))
         );
 
@@ -270,9 +265,9 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         if (!empty(self::$MESSAGE->sender['mailto']) && ($show_images == 1 || $show_images == 3)) {
             $arg = $show_images == 3 ? rcube_addressbook::TYPE_TRUSTED_SENDER : 'true';
             $buttons .= ' ' . html::a([
-                    'href' => '#loadremotealways',
-                    'onclick' => rcmail_output::JS_OBJECT_NAME . ".command('load-remote', {$arg})",
-                    'style' => 'white-space:nowrap',
+                    'href'    => "#loadremotealways",
+                    'onclick' => rcmail_output::JS_OBJECT_NAME . ".command('load-remote', $arg)",
+                    'style'   => "white-space:nowrap"
                 ],
                 rcube::Q($rcmail->gettext(['name' => 'alwaysallow', 'vars' => ['sender' => self::$MESSAGE->sender['mailto']]]))
             );
@@ -283,52 +278,68 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         return html::div($attrib, $msg . '&nbsp;' . html::span('boxbuttons', $buttons));
     }
 
+    /**
+     * Display a warning whenever a suspicious email address has been found in the message.
+     *
+     * @return string HTML content of the warning element
+     */
+    public static function suspicious_content_warning()
+    {
+        if (empty(self::$SUSPICIOUS_EMAIL)) {
+            return '';
+        }
+
+        $rcmail = rcmail::get_instance();
+
+        $attrib = [
+            'id'    => 'suspicious-content-message',
+            'class' => 'notice',
+        ];
+
+        $msg = html::span(null, rcube::Q($rcmail->gettext('suspiciousemail')));
+
+        return html::div($attrib, $msg);
+    }
+
     public static function message_buttons()
     {
         $rcmail = rcmail::get_instance();
-        $delim = $rcmail->storage->get_hierarchy_delimiter();
-        $dbox = $rcmail->config->get('drafts_mbox');
+        $delim  = $rcmail->storage->get_hierarchy_delimiter();
+        $dbox   = $rcmail->config->get('drafts_mbox');
 
         // the message is not a draft
-        if (!empty(self::$MESSAGE->context)
-            || (
-                !empty(self::$MESSAGE->folder)
-                && (self::$MESSAGE->folder != $dbox && !str_starts_with(self::$MESSAGE->folder, $dbox . $delim))
-            )
+        if (self::$MESSAGE->context
+            || (self::$MESSAGE->folder != $dbox && strpos(self::$MESSAGE->folder, $dbox.$delim) !== 0)
         ) {
             return '';
         }
 
-        $attrib = ['id' => 'message-buttons', 'class' => 'information notice'];
+        $attrib['id']    = 'message-buttons';
+        $attrib['class'] = 'information notice';
 
         $msg = html::span(null, rcube::Q($rcmail->gettext('isdraft')))
             . '&nbsp;'
-            . html::a(
-                ['href' => '#edit', 'onclick' => rcmail_output::JS_OBJECT_NAME . ".command('edit')"],
+            . html::a([
+                    'href'    => "#edit",
+                    'onclick' => rcmail_output::JS_OBJECT_NAME.".command('edit')"
+                ],
                 rcube::Q($rcmail->gettext('edit'))
             );
 
         return html::div($attrib, $msg);
     }
 
-    /**
-     * Handler for the template object 'messageobjects' that contains
-     * warning/info boxes, buttons, etc. related to the displayed message.
-     *
-     * @param array $attrib Named parameters
-     *
-     * @return string HTML content showing the message objects
-     */
     public static function message_objects($attrib)
     {
         if (empty($attrib['id'])) {
             $attrib['id'] = 'message-objects';
         }
 
-        $rcmail = rcmail::get_instance();
+        $rcmail  = rcmail::get_instance();
         $content = [
             self::message_buttons(),
             self::remote_objects_msg(),
+            self::suspicious_content_warning(),
         ];
 
         $plugin = $rcmail->plugins->exec_hook('message_objects',
@@ -339,41 +350,34 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         return html::div($attrib, $content);
     }
 
-    /**
-     * Handler for the template object 'contactphoto'.
-     *
-     * @param array $attrib Named parameters
-     *
-     * @return string HTML content for the IMG tag
-     */
     public static function message_contactphoto($attrib)
     {
-        $rcmail = rcmail::get_instance();
+        $rcmail        = rcmail::get_instance();
         $error_handler = false;
-        $placeholder = 'data:image/gif;base64,' . rcmail_output::BLANK_GIF;
+        $placeholder   = 'data:image/gif;base64,' . rcmail_output::BLANK_GIF;
 
         if (!empty($attrib['placeholder'])) {
             $placeholder = $rcmail->output->abs_url($attrib['placeholder'], true);
             $placeholder = $rcmail->output->asset_url($placeholder);
 
             // set error handler on <img>
-            $error_handler = true;
-            $attrib['onerror'] = "this.onerror = null; this.src = '{$placeholder}';";
+            $error_handler     = true;
+            $attrib['onerror'] = "this.onerror = null; this.src = '$placeholder';";
         }
 
-        if (!empty(self::$MESSAGE->sender)) {
+        if (self::$MESSAGE->sender) {
             $photo_img = $rcmail->url([
-                '_task' => 'addressbook',
-                '_action' => 'photo',
-                '_email' => self::$MESSAGE->sender['mailto'],
-                '_error' => $error_handler ? 1 : null,
-                '_bgcolor' => $attrib['bg-color'] ?? null,
+                    '_task'   => 'addressbook',
+                    '_action' => 'photo',
+                    '_email'  => self::$MESSAGE->sender['mailto'],
+                    '_error'  => $error_handler ? 1 : null,
             ]);
-        } else {
+        }
+        else {
             $photo_img = $placeholder;
         }
 
-        return html::img(['src' => $photo_img] + $attrib);
+        return html::img(['src' => $photo_img, 'alt' => $rcmail->gettext('contactphoto')] + $attrib);
     }
 
     /**
@@ -386,7 +390,8 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         // keep header table attrib
         if (is_array($attrib) && !$sa_attrib && empty($attrib['valueof'])) {
             $sa_attrib = $attrib;
-        } elseif (!is_array($attrib) && is_array($sa_attrib)) {
+        }
+        else if (!is_array($attrib) && is_array($sa_attrib)) {
             $attrib = $sa_attrib;
         }
 
@@ -399,11 +404,13 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         // get associative array of headers object
         if (!$headers) {
             $headers_obj = self::$MESSAGE->headers;
-            $headers = get_object_vars(self::$MESSAGE->headers);
-        } elseif (is_object($headers)) {
+            $headers     = get_object_vars(self::$MESSAGE->headers);
+        }
+        else if (is_object($headers)) {
             $headers_obj = $headers;
-            $headers = get_object_vars($headers_obj);
-        } else {
+            $headers     = get_object_vars($headers_obj);
+        }
+        else {
             $headers_obj = rcube_message_header::from_array($headers);
         }
 
@@ -411,19 +418,21 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
         $standard_headers = ['subject', 'from', 'sender', 'to', 'cc', 'bcc', 'replyto',
             'mail-reply-to', 'mail-followup-to', 'date', 'priority'];
         $exclude_headers = !empty($attrib['exclude']) ? explode(',', $attrib['exclude']) : [];
-        $output_headers = [];
+        $output_headers  = [];
 
-        $attr_max = $attrib['max'] ?? null;
-        $attr_addicon = $attrib['addicon'] ?? null;
-        $charset = !empty($headers['charset']) ? $headers['charset'] : null;
+        $attr_max     = isset($attrib['max']) ? $attrib['max'] : null;
+        $attr_addicon = isset($attrib['addicon']) ? $attrib['addicon'] : null;
+        $charset      = !empty($headers['charset']) ? $headers['charset'] : null;
 
         foreach ($standard_headers as $hkey) {
             $value = null;
             if (!empty($headers[$hkey])) {
                 $value = $headers[$hkey];
-            } elseif (!empty($headers['others'][$hkey])) {
+            }
+            else if (!empty($headers['others'][$hkey])) {
                 $value = $headers['others'][$hkey];
-            } elseif (empty($attrib['valueof'])) {
+            }
+            else if (empty($attrib['valueof'])) {
                 continue;
             }
 
@@ -431,41 +440,65 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
                 continue;
             }
 
-            $ishtml = false;
+            $ishtml       = false;
             $header_title = $rcmail->gettext(preg_replace('/(^mail-|-)/', '', $hkey));
-            $header_value = null;
 
             if ($hkey == 'date') {
                 $header_value = $rcmail->format_date($value,
                     self::$PRINT_MODE ? $rcmail->config->get('date_long', 'x') : null);
-            } elseif ($hkey == 'priority') {
-                $header_value = html::span('prio' . $value, rcube::Q(self::localized_priority($value)));
-                $ishtml = true;
-            } elseif ($hkey == 'replyto') {
-                if ($value != $headers['from']) {
+            }
+            else if ($hkey == 'priority') {
+                if ($value) {
+                    $header_value = html::span('prio' . $value, rcube::Q(self::localized_priority($value)));
+                    $ishtml       = true;
+                }
+                else {
+                    continue;
+                }
+            }
+            else if ($hkey == 'replyto') {
+                if ($headers['replyto'] != $headers['from']) {
                     $header_value = self::address_string($value, $attr_max, true, $attr_addicon, $charset, $header_title);
                     $ishtml = true;
                 }
-            } elseif ($hkey == 'mail-reply-to') {
-                if ((!isset($headers['replyto']) || $value != $headers['replyto']) && $value != $headers['from']) {
+                else {
+                    continue;
+                }
+            }
+            else if ($hkey == 'mail-reply-to') {
+                if ($value
+                    && (!isset($headers['mail-replyto']) || $headers['mail-replyto'] != $headers['replyto'])
+                    && $headers['replyto'] != $headers['from']
+                ) {
                     $header_value = self::address_string($value, $attr_max, true, $attr_addicon, $charset, $header_title);
                     $ishtml = true;
                 }
-            } elseif ($hkey == 'sender') {
-                if ($value != $headers['from']) {
+                else {
+                    continue;
+                }
+            }
+            else if ($hkey == 'sender') {
+                if ($value && (!isset($headers['sender']) || $headers['sender'] != $headers['from'])) {
                     $header_value = self::address_string($value, $attr_max, true, $attr_addicon, $charset, $header_title);
                     $ishtml = true;
                 }
-            } elseif ($hkey == 'mail-followup-to') {
+                else {
+                    continue;
+                }
+            }
+            else if ($hkey == 'mail-followup-to') {
                 $header_value = self::address_string($value, $attr_max, true, $attr_addicon, $charset, $header_title);
                 $ishtml = true;
-            } elseif (in_array($hkey, ['from', 'to', 'cc', 'bcc'])) {
+            }
+            else if (in_array($hkey, ['from', 'to', 'cc', 'bcc'])) {
                 $header_value = self::address_string($value, $attr_max, true, $attr_addicon, $charset, $header_title);
                 $ishtml = true;
-            } elseif ($hkey == 'subject' && empty($value)) { // @phpstan-ignore-line
+            }
+            else if ($hkey == 'subject' && empty($value)) {
                 $header_value = $rcmail->gettext('nosubject');
-            } else {
-                $value = is_array($value) ? implode(' ', $value) : $value;
+            }
+            else {
+                $value        = is_array($value) ? implode(' ', $value) : $value;
                 $header_value = trim(rcube_mime::decode_header($value, $charset));
             }
 
@@ -476,17 +509,17 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             $output_headers[$hkey] = [
                 'title' => $header_title,
                 'value' => $header_value,
-                'raw' => $value,
-                'html' => $ishtml,
+                'raw'   => $value,
+                'html'  => $ishtml,
             ];
         }
 
         $plugin = $rcmail->plugins->exec_hook('message_headers_output', [
-            'output' => $output_headers,
-            'headers' => $headers_obj,
-            'exclude' => $exclude_headers,      // readonly
-            'folder' => self::$MESSAGE->folder, // readonly
-            'uid' => self::$MESSAGE->uid,       // readonly
+                'output'  => $output_headers,
+                'headers' => $headers_obj,
+                'exclude' => $exclude_headers,       // readonly
+                'folder'  => self::$MESSAGE->folder, // readonly
+                'uid'     => self::$MESSAGE->uid,    // readonly
         ]);
 
         // single header value is requested
@@ -523,9 +556,9 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
 
         $rcmail = rcmail::get_instance();
         $header = self::$MESSAGE->context ? 'from' : self::message_list_smart_column_name();
-        $label = 'shortheader' . $header;
-        $date = $rcmail->format_date(self::$MESSAGE->headers->date, $rcmail->config->get('date_long', 'x'));
-        $user = self::$MESSAGE->headers->{$header};
+        $label  = 'shortheader' . $header;
+        $date   = $rcmail->format_date(self::$MESSAGE->headers->date, $rcmail->config->get('date_long', 'x'));
+        $user   = self::$MESSAGE->headers->$header;
 
         if (!$user && $header == 'to' && !empty(self::$MESSAGE->headers->cc)) {
             $user = self::$MESSAGE->headers->cc;
@@ -534,8 +567,8 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             $user = self::$MESSAGE->headers->bcc;
         }
 
-        $vars = ['date' => html::span('text-nowrap', $date)];
         $vars[$header] = self::address_string($user, 1, true, $attrib['addicon'], self::$MESSAGE->headers->charset);
+        $vars['date']  = html::span('text-nowrap', $date);
 
         if (empty($user)) {
             $label = 'shortheaderdate';
@@ -573,14 +606,14 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
     {
         $rcmail = rcmail::get_instance();
 
-        $html = html::div(['id' => 'all-headers', 'class' => 'all', 'style' => 'display:none'],
+        $html = html::div(['id' => "all-headers", 'class' => "all", 'style' => 'display:none'],
             html::div(['id' => 'headers-source'], ''));
 
         $html .= html::div([
-            'class' => 'more-headers show-headers',
-            'onclick' => 'return ' . rcmail_output::JS_OBJECT_NAME . ".command('show-headers','',this)",
-            'title' => $rcmail->gettext('togglefullheaders'),
-        ], '');
+                'class'   => "more-headers show-headers",
+                'onclick' => "return ".rcmail_output::JS_OBJECT_NAME.".command('show-headers','',this)",
+                'title'   => $rcmail->gettext('togglefullheaders')
+            ], '');
 
         $rcmail->output->add_gui_object('all_headers_row', 'all-headers');
         $rcmail->output->add_gui_object('all_headers_box', 'headers-source');
@@ -597,10 +630,7 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
      */
     public static function message_body($attrib)
     {
-        // Exit early if there's no content to be shown anyway.
-        // `mime_parts` also includes a message's body, even if it originally
-        // was the only part of the message.
-        if (empty(self::$MESSAGE) || empty(self::$MESSAGE->mime_parts)) {
+        if (!is_array(self::$MESSAGE->parts) && empty(self::$MESSAGE->body)) {
             return '';
         }
 
@@ -608,10 +638,10 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             $attrib['id'] = 'rcmailMsgBody';
         }
 
-        $rcmail = rcmail::get_instance();
+        $rcmail    = rcmail::get_instance();
         $safe_mode = self::$MESSAGE->is_safe || !empty($_GET['_safe']);
-        $out = '';
-        $part_no = 0;
+        $out       = '';
+        $part_no   = 0;
 
         $header_attrib = [];
         foreach ($attrib as $attr => $value) {
@@ -624,7 +654,8 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             foreach (self::$MESSAGE->parts as $part) {
                 if ($part->type == 'headers') {
                     $out .= html::div('message-partheaders', self::message_headers(count($header_attrib) ? $header_attrib : null, $part->headers));
-                } elseif ($part->type == 'content') {
+                }
+                else if ($part->type == 'content') {
                     // unsupported (e.g. encrypted)
                     if (!empty($part->realtype)) {
                         if ($part->realtype == 'multipart/encrypted' || $part->realtype == 'application/pkcs7-mime') {
@@ -642,14 +673,14 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
                                 $out .= html::span('part-notice', $rcmail->gettext('encryptedmessage'));
                             }
                         }
-
                         continue;
-                    } elseif (!$part->size) {
+                    }
+                    else if (!$part->size) {
                         continue;
                     }
                     // Check if we have enough memory to handle the message in it
                     // #1487424: we need up to 10x more memory than the body
-                    elseif (!rcube_utils::mem_check($part->size * 10)) {
+                    else if (!rcube_utils::mem_check($part->size * 10)) {
                         $out .= self::part_too_big_message(self::$MESSAGE, $part->mime_id);
                         continue;
                     }
@@ -672,17 +703,16 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
                         ['part' => $part, 'prefix' => '', 'message' => self::$MESSAGE]);
 
                     // Set attributes of the part container
-                    $prefer_html = $rcmail->config->get('prefer_html');
-                    $container_class = ($part->ctype_secondary == 'html' && $prefer_html) ? 'message-htmlpart' : 'message-part';
-                    $container_id = $container_class . (++$part_no);
+                    $container_class  = $part->ctype_secondary == 'html' ? 'message-htmlpart' : 'message-part';
+                    $container_id     = $container_class . (++$part_no);
                     $container_attrib = ['class' => $container_class, 'id' => $container_id];
 
                     $body_args = [
-                        'safe' => $safe_mode,
-                        'plain' => !$prefer_html,
-                        'css_prefix' => 'v' . $part_no,
-                        'body_class' => 'rcmBody',
-                        'container_id' => $container_id,
+                        'safe'         => $safe_mode,
+                        'plain'        => !$rcmail->config->get('prefer_html'),
+                        'css_prefix'   => 'v' . $part_no,
+                        'body_class'   => 'rcmBody',
+                        'container_id'     => $container_id,
                         'container_attrib' => $container_attrib,
                     ];
 
@@ -690,81 +720,85 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
                     $body = self::print_body($body, $part, $body_args);
 
                     // check if the message body is PGP encrypted
-                    if (str_contains($body, '-----BEGIN PGP MESSAGE-----')) {
+                    if (strpos($body, '-----BEGIN PGP MESSAGE-----') !== false) {
                         $rcmail->output->set_env('is_pgp_content', '#' . $container_id);
                     }
 
                     $out .= html::div($body_args['container_attrib'], $plugin['prefix'] . $body);
                 }
             }
-        } else {
+        }
+        else {
             // Check if we have enough memory to handle the message in it
             // #1487424: we need up to 10x more memory than the body
-            if (isset(self::$MESSAGE->body) && !rcube_utils::mem_check(strlen(self::$MESSAGE->body) * 10)) {
+            if (!rcube_utils::mem_check(strlen(self::$MESSAGE->body) * 10)) {
                 $out .= self::part_too_big_message(self::$MESSAGE, 0);
-            } else {
+            }
+            else {
                 $plugin = $rcmail->plugins->exec_hook('message_body_prefix',
                     ['part' => self::$MESSAGE, 'prefix' => '']);
 
-                $out .= html::div('message-part', $plugin['prefix'] . self::plain_body(self::$MESSAGE->body));
+                $out .= html::div('message-part',
+                    $plugin['prefix'] . self::plain_body(self::$MESSAGE->body));
             }
         }
 
         // list images after mail body
         if ($rcmail->config->get('inline_images', true) && !empty(self::$MESSAGE->attachments)) {
-            $thumbnail_size = $rcmail->config->get('image_thumbnail_size', 240);
-            $show_label = rcube::Q($rcmail->gettext('showattachment'));
-            $download_label = rcube::Q($rcmail->gettext('download'));
+            $thumbnail_size   = $rcmail->config->get('image_thumbnail_size', 240);
+            $show_label       = rcube::Q($rcmail->gettext('showattachment'));
+            $download_label   = rcube::Q($rcmail->gettext('download'));
 
             foreach (self::$MESSAGE->attachments as $attach_prop) {
+                // skip inline images
+                if (!empty($attach_prop->content_id) && $attach_prop->disposition == 'inline') {
+                    continue;
+                }
+
                 // Content-Type: image/*...
                 if ($mimetype = self::part_image_type($attach_prop)) {
-                    // Skip inline images
-                    if (self::$MESSAGE->is_referred_attachment($attach_prop)) {
-                        continue;
-                    }
-
                     // display thumbnails
                     if ($thumbnail_size) {
                         $supported = in_array($mimetype, self::$CLIENT_MIMETYPES);
                         $show_link_attr = [
-                            'href' => self::$MESSAGE->get_part_url($attach_prop->mime_id, false),
+                            'href'    => self::$MESSAGE->get_part_url($attach_prop->mime_id, false),
                             'onclick' => sprintf(
-                                '%s.command(\'load-attachment\',\'%s\',this); return false',
+                                'return %s.command(\'load-attachment\',\'%s\',this)',
                                 rcmail_output::JS_OBJECT_NAME,
                                 $attach_prop->mime_id
-                            ),
+                            )
                         ];
                         $download_link_attr = [
-                            'href' => $show_link_attr['href'] . '&_download=1',
+                            'href'  => $show_link_attr['href'] . '&_download=1',
                         ];
-                        $show_link = html::a($show_link_attr + ['class' => 'open'], $show_label);
+                        $show_link     = html::a($show_link_attr + ['class' => 'open'], $show_label);
                         $download_link = html::a($download_link_attr + ['class' => 'download'], $download_label);
 
                         $out .= html::p(['class' => 'image-attachment', 'style' => $supported ? '' : 'display:none'],
                             html::a($show_link_attr + ['class' => 'image-link', 'style' => sprintf('width:%dpx', $thumbnail_size)],
                                 html::img([
                                     'class' => 'image-thumbnail',
-                                    'src' => self::$MESSAGE->get_part_url($attach_prop->mime_id, 'image') . '&_thumb=1',
+                                    'src'   => self::$MESSAGE->get_part_url($attach_prop->mime_id, 'image') . '&_thumb=1',
                                     'title' => $attach_prop->filename,
-                                    'alt' => $attach_prop->filename,
+                                    'alt'   => $attach_prop->filename,
                                     'style' => sprintf('max-width:%dpx; max-height:%dpx', $thumbnail_size, $thumbnail_size),
                                     'onload' => $supported ? '' : '$(this).parents(\'p.image-attachment\').show()',
                                 ])
-                            )
-                            . html::span('image-filename', rcube::Q($attach_prop->filename))
-                            . html::span('image-filesize', rcube::Q(self::message_part_size($attach_prop)))
-                            . html::span('attachment-links', ($supported ? $show_link . '&nbsp;' : '') . $download_link)
-                            . html::br(['style' => 'clear:both'])
+                            ) .
+                            html::span('image-filename', rcube::Q($attach_prop->filename)) .
+                            html::span('image-filesize', rcube::Q(self::message_part_size($attach_prop))) .
+                            html::span('attachment-links', ($supported ? $show_link . '&nbsp;' : '') . $download_link) .
+                            html::br(['style' => 'clear:both'])
                         );
-                    } else {
+                    }
+                    else {
                         $out .= html::tag('fieldset', 'image-attachment',
-                            html::tag('legend', 'image-filename', rcube::Q($attach_prop->filename))
-                            . html::p(['align' => 'center'],
+                            html::tag('legend', 'image-filename', rcube::Q($attach_prop->filename)) .
+                            html::p(['align' => 'center'],
                                 html::img([
-                                    'src' => self::$MESSAGE->get_part_url($attach_prop->mime_id, 'image'),
+                                    'src'   => self::$MESSAGE->get_part_url($attach_prop->mime_id, 'image'),
                                     'title' => $attach_prop->filename,
-                                    'alt' => $attach_prop->filename,
+                                    'alt'   => $attach_prop->filename,
                                 ])
                             )
                         );
@@ -785,34 +819,26 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
 
     /**
      * Returns a HTML notice element for too big message parts
-     *
-     * @param rcube_message $message Email message object
-     * @param string        $part_id Message part identifier
-     *
-     * @return string HTML content
      */
-    public static function part_too_big_message($message, $part_id)
+    public static function part_too_big_message($MESSAGE, $part_id)
     {
         $rcmail = rcmail::get_instance();
-        $token = $rcmail->get_request_token();
-        $url = $rcmail->url([
-            'task' => 'mail',
-            'action' => 'get',
-            'download' => 1,
-            'uid' => $message->uid,
-            'part' => $part_id,
-            'mbox' => $message->folder,
-            'token' => $token,
+        $token  = $rcmail->get_request_token();
+        $url    = $rcmail->url([
+                'task'     => 'mail',
+                'action'   => 'get',
+                'download' => 1,
+                'uid'      => $MESSAGE->uid,
+                'part'     => $part_id,
+                'mbox'     => $MESSAGE->folder,
+                'token'    => $token,
         ]);
 
-        return html::span('part-notice', $rcmail->gettext('messagetoobig')
-            . '&nbsp;' . html::a($url, $rcmail->gettext('download')));
+        return html::span('part-notice', $rcmail->gettext('messagetoobig') . '&nbsp;' . html::a($url, $rcmail->gettext('download')));
     }
 
     /**
      * Handle disposition notification requests
-     *
-     * @param rcube_message $message Email message object
      */
     public static function mdn_request_handler($message)
     {
@@ -828,7 +854,7 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
             && $message->folder != $rcmail->config->get('sent_mbox')
         ) {
             $mdn_cfg = intval($rcmail->config->get('mdn_requests'));
-            $exists = $mdn_cfg == 1;
+            $exists  = $mdn_cfg == 1;
 
             // Check sender existence in contacts
             // 3 and 4 = my contacts, 5 and 6 = trusted senders
@@ -848,14 +874,18 @@ class rcmail_action_mail_show extends rcmail_action_mail_index
                 // Send MDN
                 if (rcmail_action_mail_sendmdn::send_mdn($message, $smtp_error)) {
                     $rcmail->output->show_message('receiptsent', 'confirmation');
-                } elseif ($smtp_error && is_string($smtp_error)) {
+                }
+                else if ($smtp_error && is_string($smtp_error)) {
                     $rcmail->output->show_message($smtp_error, 'error');
-                } elseif ($smtp_error && !empty($smtp_error['label'])) {
+                }
+                else if ($smtp_error && !empty($smtp_error['label'])) {
                     $rcmail->output->show_message($smtp_error['label'], 'error', $smtp_error['vars']);
-                } else {
+                }
+                else {
                     $rcmail->output->show_message('errorsendingreceipt', 'error');
                 }
-            } elseif ($mdn_cfg != 2 && $mdn_cfg != 4 && $mdn_cfg != 6) {
+            }
+            else if ($mdn_cfg != 2 && $mdn_cfg != 4 && $mdn_cfg != 6) {
                 // Ask the user
                 $rcmail->output->add_label('sendreceipt', 'mdnrequest', 'send', 'sendalwaysto', 'ignore');
                 $rcmail->output->set_env('mdn_request_save', $mdn_cfg == 3 || $mdn_cfg == 5 ? $mdn_cfg : 0);

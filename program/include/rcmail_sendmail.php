@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -22,56 +22,48 @@
 /**
  * Common code for generating and saving/sending mail message
  * with support for common user interface elements.
+ *
+ * @package Webmail
  */
 class rcmail_sendmail
 {
-    public $data = [];
+    public $data    = [];
     public $options = [];
 
-    /** @var string */
-    protected $message_form;
-
-    /** @var array */
     protected $parse_data = [];
-
-    /** @var rcmail */
+    protected $message_form;
     protected $rcmail;
 
-    /** @var array */
-    protected $temp_files = [];
-
     // define constants for message compose mode
-    public const MODE_NONE = 'none';
-    public const MODE_REPLY = 'reply';
-    public const MODE_FORWARD = 'forward';
-    public const MODE_DRAFT = 'draft';
-    public const MODE_EDIT = 'edit';
+    const MODE_NONE    = 'none';
+    const MODE_REPLY   = 'reply';
+    const MODE_FORWARD = 'forward';
+    const MODE_DRAFT   = 'draft';
+    const MODE_EDIT    = 'edit';
+
 
     /**
      * Object constructor
      *
      * @param array $data    Compose data
      * @param array $options Operation options:
-     *                       savedraft (bool) - Enable save-draft mode
-     *                       sendmail (bool) - Enable send-mail mode
-     *                       saveonly (bool) - Enable save-only mode
-     *                       message (object) - Message object to get some data from
-     *                       error_handler (callback) - Error handler
-     *                       dsn_enabled (bool) - Enable DSN
-     *                       keep_formatting_enabled (bool) - Enable keep formatting
+     *    savedraft (bool) - Enable save-draft mode
+     *    sendmail (bool) - Enable send-mail mode
+     *    saveonly (bool) - Enable save-only mode
+     *    message (object) - Message object to get some data from
+     *    error_handler (callback) - Error handler
+     *    dsn_enabled (bool) - Enable DSN
      */
     public function __construct($data = [], $options = [])
     {
-        $this->rcmail = rcmail::get_instance();
-        $this->data = (array) $data;
+        $this->rcmail  = rcube::get_instance();
+        $this->data    = (array) $data;
         $this->options = (array) $options;
 
         $this->options['sendmail_delay'] = (int) $this->rcmail->config->get('sendmail_delay');
 
         if (empty($options['error_handler'])) {
-            $this->options['error_handler'] = static function () {
-                return false;
-            };
+            $this->options['error_handler'] = function() { return false; };
         }
 
         if (empty($this->data['mode'])) {
@@ -92,7 +84,7 @@ class rcmail_sendmail
     {
         if (!empty($this->options['sendmail']) && $this->options['sendmail_delay']) {
             $last_time = $this->rcmail->config->get('last_message_time');
-            $wait_sec = time() - $this->options['sendmail_delay'] - intval($last_time);
+            $wait_sec  = time() - $this->options['sendmail_delay'] - intval($last_time);
 
             if ($wait_sec < 0) {
                 return $this->options['error_handler']('senttooquickly', 'error', ['sec' => $wait_sec * -1]);
@@ -101,7 +93,7 @@ class rcmail_sendmail
 
         // set default charset
         if (empty($this->options['charset'])) {
-            $charset = rcube_utils::get_input_string('_charset', rcube_utils::INPUT_POST) ?: $this->rcmail->output->get_charset();
+            $charset = rcube_utils::get_input_value('_charset', rcube_utils::INPUT_POST) ?: $this->rcmail->output->get_charset();
             $this->options['charset'] = $charset;
         }
 
@@ -109,18 +101,15 @@ class rcmail_sendmail
 
         $this->parse_data = [];
 
-        $mailto = $this->email_input_format(rcube_utils::get_input_string('_to', rcube_utils::INPUT_POST, true, $charset), true);
-        $mailcc = $this->email_input_format(rcube_utils::get_input_string('_cc', rcube_utils::INPUT_POST, true, $charset), true);
-        $mailbcc = $this->email_input_format(rcube_utils::get_input_string('_bcc', rcube_utils::INPUT_POST, true, $charset), true);
+        $mailto  = $this->email_input_format(rcube_utils::get_input_value('_to', rcube_utils::INPUT_POST, true, $charset), true);
+        $mailcc  = $this->email_input_format(rcube_utils::get_input_value('_cc', rcube_utils::INPUT_POST, true, $charset), true);
+        $mailbcc = $this->email_input_format(rcube_utils::get_input_value('_bcc', rcube_utils::INPUT_POST, true, $charset), true);
 
-        // @phpstan-ignore-next-line
         if (!empty($this->parse_data['INVALID_EMAIL']) && empty($this->options['savedraft'])) {
-            // @phpstan-ignore-next-line
             return $this->options['error_handler']('emailformaterror', 'error', ['email' => $this->parse_data['INVALID_EMAIL']]);
         }
 
         if (($max_recipients = (int) $this->rcmail->config->get('max_recipients')) > 0) {
-            // @phpstan-ignore-next-line
             if ($this->parse_data['RECIPIENT_COUNT'] > $max_recipients) {
                 return $this->options['error_handler']('toomanyrecipients', 'error', ['max' => $max_recipients]);
             }
@@ -129,19 +118,19 @@ class rcmail_sendmail
         if (empty($mailto) && !empty($mailcc)) {
             $mailto = $mailcc;
             $mailcc = null;
-        } elseif (empty($mailto)) {
+        }
+        else if (empty($mailto)) {
             $mailto = 'undisclosed-recipients:;';
         }
 
         $dont_override = (array) $this->rcmail->config->get('dont_override');
-        $mdn_enabled = in_array('mdn_default', $dont_override) ? $this->rcmail->config->get('mdn_default') : !empty($_POST['_mdn']);
-        $dsn_enabled = in_array('dsn_default', $dont_override) ? $this->rcmail->config->get('dsn_default') : !empty($_POST['_dsn']);
-        $keep_formatting_enabled = in_array('keep_formatting_default', $dont_override) ? $this->rcmail->config->get('keep_formatting_default') : !empty($_POST['_keepformatting']);
-        $subject = rcube_utils::get_input_string('_subject', rcube_utils::INPUT_POST, true, $charset);
-        $from = rcube_utils::get_input_string('_from', rcube_utils::INPUT_POST, true, $charset);
-        $replyto = rcube_utils::get_input_string('_replyto', rcube_utils::INPUT_POST, true, $charset);
-        $followupto = rcube_utils::get_input_string('_followupto', rcube_utils::INPUT_POST, true, $charset);
-        $from_string = '';
+        $mdn_enabled   = in_array('mdn_default', $dont_override) ? $this->rcmail->config->get('mdn_default') : !empty($_POST['_mdn']);
+        $dsn_enabled   = in_array('dsn_default', $dont_override) ? $this->rcmail->config->get('dsn_default') : !empty($_POST['_dsn']);
+        $subject       = rcube_utils::get_input_value('_subject', rcube_utils::INPUT_POST, true, $charset);
+        $from          = rcube_utils::get_input_value('_from', rcube_utils::INPUT_POST, true, $charset);
+        $replyto       = rcube_utils::get_input_value('_replyto', rcube_utils::INPUT_POST, true, $charset);
+        $followupto    = rcube_utils::get_input_value('_followupto', rcube_utils::INPUT_POST, true, $charset);
+        $from_string   = '';
 
         // Get sender name and address from identity...
         if (is_numeric($from)) {
@@ -152,15 +141,17 @@ class rcmail_sendmail
                 if ($identity_arr['string']) {
                     $from_string = $identity_arr['string'];
                 }
-            } else {
+            }
+            else {
                 $from = null;
             }
-        } else {
+        }
+        else {
             // ... if there is no identity record, this might be a custom from
             $from_addresses = rcube_mime::decode_address_list($from, null, true, $charset);
 
             if (count($from_addresses) == 1) {
-                $from = $from_addresses[1]['mailto'];
+                $from        = $from_addresses[1]['mailto'];
                 $from_string = $from_addresses[1]['string'];
             }
             // ... otherwise it's empty or invalid
@@ -181,33 +172,36 @@ class rcmail_sendmail
         $from_string = rcube_charset::convert($from_string, RCUBE_CHARSET, $charset);
 
         if (!empty($this->data['param']['message-id'])) {
-            $message_id = $this->data['param']['message-id'];
-        } else {
+            $message_id  = $this->data['param']['message-id'];
+        }
+        else {
             $message_id = $this->rcmail->gen_message_id($from);
         }
 
+        // Don't allow CRLF in subject (#8404)
+        $subject = trim(preg_replace('|\r?\n|', ' ', $subject));
+
         $this->options['dsn_enabled'] = $dsn_enabled;
-        $this->options['keep_formatting_enabled'] = $keep_formatting_enabled;
-        $this->options['from'] = $from;
-        $this->options['mailto'] = $mailto;
+        $this->options['from']        = $from;
+        $this->options['mailto']      = $mailto;
 
         // compose headers array
         $headers = [
-            'Received' => $this->header_received(),
-            'Date' => $this->rcmail->user_date(),
-            'From' => $from_string,
-            'To' => $mailto,
-            'Cc' => $mailcc,
-            'Bcc' => $mailbcc,
-            'Subject' => $subject,
-            'Reply-To' => $this->email_input_format($replyto),
-            'Mail-Reply-To' => $this->email_input_format($replyto),
+            'Received'         => $this->header_received(),
+            'Date'             => $this->rcmail->user_date(),
+            'From'             => $from_string,
+            'To'               => $mailto,
+            'Cc'               => $mailcc,
+            'Bcc'              => $mailbcc,
+            'Subject'          => $subject,
+            'Reply-To'         => $this->email_input_format($replyto),
+            'Mail-Reply-To'    => $this->email_input_format($replyto),
             'Mail-Followup-To' => $this->email_input_format($followupto),
-            'In-Reply-To' => $this->data['reply_msgid'] ?? null,
-            'References' => $this->data['references'] ?? null,
-            'User-Agent' => $this->rcmail->config->get('useragent'),
-            'Message-ID' => $message_id,
-            'X-Sender' => $from,
+            'In-Reply-To'      => isset($this->data['reply_msgid']) ? $this->data['reply_msgid'] : null,
+            'References'       => isset($this->data['references']) ? $this->data['references'] : null,
+            'User-Agent'       => $this->rcmail->config->get('useragent'),
+            'Message-ID'       => $message_id,
+            'X-Sender'         => $from,
         ];
 
         if (!empty($identity_arr['organization'])) {
@@ -219,11 +213,11 @@ class rcmail_sendmail
         }
 
         if (!empty($_POST['_priority'])) {
-            $priority = intval($_POST['_priority']);
+            $priority     = intval($_POST['_priority']);
             $a_priorities = [1 => 'highest', 2 => 'high', 4 => 'low', 5 => 'lowest'];
 
             if (!empty($a_priorities[$priority])) {
-                $headers['X-Priority'] = sprintf('%d (%s)', $priority, ucfirst($a_priorities[$priority]));
+                $headers['X-Priority'] = sprintf("%d (%s)", $priority, ucfirst($a_priorities[$priority]));
             }
         }
 
@@ -233,20 +227,21 @@ class rcmail_sendmail
 
             // Note: We ignore <UID>.<PART> forwards/replies here
             if (
-                isset($this->data['reply_uid'])
+                !empty($this->data['reply_uid'])
                 && ($uid = $this->data['reply_uid'])
                 && !preg_match('/^\d+\.[0-9.]+$/', $uid)
             ) {
-                $draft_info['type'] = 'reply';
-                $draft_info['uid'] = $uid;
+                $draft_info['type']   = 'reply';
+                $draft_info['uid']    = $uid;
                 $draft_info['folder'] = $this->data['mailbox'];
-            } elseif (
+            }
+            else if (
                 !empty($this->data['forward_uid'])
                 && ($uid = rcube_imap_generic::compressMessageSet($this->data['forward_uid']))
                 && !preg_match('/^\d+[0-9.]+$/', $uid)
             ) {
-                $draft_info['type'] = 'forward';
-                $draft_info['uid'] = $uid;
+                $draft_info['type']   = 'forward';
+                $draft_info['uid']    = $uid;
                 $draft_info['folder'] = $this->data['mailbox'];
             }
 
@@ -254,19 +249,8 @@ class rcmail_sendmail
                 $draft_info['dsn'] = 'on';
             }
 
-            if ($keep_formatting_enabled) {
-                $draft_info['keep_formatting'] = 'on';
-            }
-
             if (!empty($draft_info)) {
                 $headers['X-Draft-Info'] = $this->draftinfo_encode($draft_info);
-            }
-        }
-
-        // For security reasons do not allow new-line characters in headers
-        foreach ($headers as $idx => $value) {
-            if (is_string($value)) {
-                $headers[$idx] = trim(preg_replace('/[\r\n\t\s]+/', ' ', $value));
             }
         }
 
@@ -276,21 +260,23 @@ class rcmail_sendmail
     /**
      * Set charset and transfer encoding on the message
      *
-     * @param \Mail_mime $message Message object
-     * @param bool       $flowed  Enable format=flowed
+     * @param Mail_mime $message Message object
+     * @param bool      $flowed  Enable format=flowed
      */
     public function set_message_encoding($message, $flowed = false)
     {
-        $text_charset = $this->options['charset'];
+        $text_charset      = $this->options['charset'];
         $transfer_encoding = '7bit';
-        $head_encoding = 'quoted-printable';
+        $head_encoding     = 'quoted-printable';
 
         // choose encodings for plain/text body and message headers
         if (preg_match('/ISO-2022/i', $text_charset)) {
             $head_encoding = 'base64'; // RFC1468
-        } elseif (preg_match('/[^\x00-\x7F]/', $message->getTXTBody())) {
+        }
+        else if (preg_match('/[^\x00-\x7F]/', $message->getTXTBody())) {
             $transfer_encoding = $this->rcmail->config->get('force_7bit') ? 'quoted-printable' : '8bit';
-        } elseif ($this->options['charset'] == 'UTF-8') {
+        }
+        else if ($this->options['charset'] == 'UTF-8') {
             $text_charset = 'US-ASCII';
         }
 
@@ -299,7 +285,6 @@ class rcmail_sendmail
         }
 
         // encoding settings for mail composing
-        // Note: We don't use 8bit for HTML parts because it would not break lines (#10198)
         $message->setParam('text_encoding', $transfer_encoding);
         $message->setParam('html_encoding', 'quoted-printable');
         $message->setParam('head_encoding', $head_encoding);
@@ -316,24 +301,19 @@ class rcmail_sendmail
      * @param bool   $isHtml      The body is HTML or not
      * @param array  $attachments Optional message attachments array
      *
-     * @return \Mail_mime Message object
+     * @return Mail_mime Message object
      */
     public function create_message($headers, $body, $isHtml = false, $attachments = [])
     {
         $charset = $this->options['charset'];
-
-        if (!empty($this->options['keepformatting'])) {
-            $flowed = false;
-        } else {
-            $flowed = !empty($this->options['savedraft']) || $this->rcmail->config->get('send_format_flowed', true);
-        }
+        $flowed  = !empty($this->options['savedraft']) || $this->rcmail->config->get('send_format_flowed', true);
 
         // create PEAR::Mail_mime instance
-        $MAIL_MIME = new \Mail_mime("\r\n");
+        $MAIL_MIME = new Mail_mime("\r\n");
 
         // Check if we have enough memory to handle the message in it
         // It's faster than using files, so we'll do this if we only can
-        if (!empty($attachments)) {
+        if (is_array($attachments)) {
             $memory = 0;
             foreach ($attachments as $attachment) {
                 $memory += $attachment['size'];
@@ -346,9 +326,9 @@ class rcmail_sendmail
         }
 
         $plugin = $this->rcmail->plugins->exec_hook('message_outgoing_body', [
-            'body' => $body,
-            'type' => $isHtml ? 'html' : 'plain',
-            'message' => $MAIL_MIME,
+                'body'    => $body,
+                'type'    => $isHtml ? 'html' : 'plain',
+                'message' => $MAIL_MIME
         ]);
 
         // For HTML-formatted messages, construct the MIME message with both
@@ -362,11 +342,11 @@ class rcmail_sendmail
             // There's no sense to use multipart/alternative if the text/plain
             // part would be blank. Completely blank text/plain part may confuse
             // some mail clients (#5283)
-            if (trim($plain_body) !== '') {
+            if (strlen(trim($plain_body)) > 0) {
                 $plugin = $this->rcmail->plugins->exec_hook('message_outgoing_body', [
-                    'body' => $plain_body,
-                    'type' => 'alternative',
-                    'message' => $MAIL_MIME,
+                        'body'    => $plain_body,
+                        'type'    => 'alternative',
+                        'message' => $MAIL_MIME
                 ]);
 
                 // add a plain text version of the e-mail as an alternative part.
@@ -375,7 +355,8 @@ class rcmail_sendmail
 
             // Extract image Data URIs into message attachments (#1488502)
             $this->extract_inline_images($MAIL_MIME, $this->options['from']);
-        } else {
+        }
+        else {
             $body = $this->format_plain_body($plugin['body'], $flowed);
 
             $MAIL_MIME->setTXTBody($body, false, true);
@@ -400,19 +381,18 @@ class rcmail_sendmail
      */
     protected function format_plain_body($body, $flowed = false)
     {
-        if (empty($this->options['keepformatting'])) {
-            // set line length for body wrapping
-            $line_length = $this->rcmail->config->get('line_length', 72);
-            $charset = $this->options['charset'];
+        // set line length for body wrapping
+        $line_length = $this->rcmail->config->get('line_length', 72);
+        $charset     = $this->options['charset'];
 
-            if ($flowed) {
-                $body = rcube_mime::format_flowed($body, min($line_length + 2, 79), $charset);
-            } else {
-                $body = rcube_mime::wordwrap($body, $line_length, "\r\n", false, $charset);
-            }
-
-            $body = wordwrap($body, 998, "\r\n", true);
+        if ($flowed) {
+            $body = rcube_mime::format_flowed($body, min($line_length + 2, 79), $charset);
         }
+        else {
+            $body = rcube_mime::wordwrap($body, $line_length, "\r\n", false, $charset);
+        }
+
+        $body = wordwrap($body, 998, "\r\n", true);
 
         // make sure all line endings are CRLF (#1486712)
         $body = preg_replace('/\r?\n/', "\r\n", $body);
@@ -423,16 +403,16 @@ class rcmail_sendmail
     /**
      * Message delivery, and setting Replied/Forwarded flag on success
      *
-     * @param \Mail_mime $message    Message object
-     * @param bool       $disconnect Close SMTP connection after delivery
+     * @param Mail_mime $message    Message object
+     * @param bool      $disconnect Close SMTP connection after delivery
      *
      * @return bool True on success, False on failure
      */
     public function deliver_message($message, $disconnect = true)
     {
         // Handle Delivery Status Notification request
-        $smtp_opts = ['dsn' => $this->options['dsn_enabled']];
-        $smtp_error = null;
+        $smtp_opts     = ['dsn' => $this->options['dsn_enabled']];
+        $smtp_error    = null;
         $mailbody_file = null;
 
         $sent = $this->rcmail->deliver_message($message,
@@ -450,20 +430,18 @@ class rcmail_sendmail
 
             if ($smtp_error && is_string($smtp_error)) {
                 $this->options['error_handler']($smtp_error, 'error');
-            } elseif ($smtp_error && !empty($smtp_error['label'])) {
+            }
+            else if ($smtp_error && !empty($smtp_error['label'])) {
                 $this->options['error_handler']($smtp_error['label'], 'error', $smtp_error['vars']);
-            } else {
+            }
+            else {
                 $this->options['error_handler']('sendingfailed', 'error');
             }
 
             return false;
         }
 
-        // @phpstan-ignore-next-line
-        if ($mailbody_file) {
-            $this->temp_files[$message->headers()['Message-ID']] = $mailbody_file;
-            $this->rcmail->add_shutdown_function(static function () use ($mailbody_file) { @unlink($mailbody_file); });
-        }
+        $message->mailbody_file = $mailbody_file;
 
         // save message sent time
         if ($this->options['sendmail_delay']) {
@@ -475,14 +453,15 @@ class rcmail_sendmail
 
         // set replied/forwarded flag
         if (!empty($this->data['reply_uid'])) {
-            foreach (rcmail_action::get_uids($this->data['reply_uid'], $this->data['mailbox']) as $mbox => $uids) {
+            foreach (rcmail::get_uids($this->data['reply_uid'], $this->data['mailbox']) as $mbox => $uids) {
                 // skip <UID>.<PART> replies
                 if (!preg_match('/^\d+\.[0-9.]+$/', implode(',', (array) $uids))) {
                     $this->rcmail->storage->set_flag($uids, 'ANSWERED', $mbox);
                 }
             }
-        } elseif (!empty($this->data['forward_uid'])) {
-            foreach (rcmail_action::get_uids($this->data['forward_uid'], $this->data['mailbox']) as $mbox => $uids) {
+        }
+        else if (!empty($this->data['forward_uid'])) {
+            foreach (rcmail::get_uids($this->data['forward_uid'], $this->data['mailbox']) as $mbox => $uids) {
                 // skip <UID>.<PART> forwards
                 if (!preg_match('/^\d+\.[0-9.]+$/', implode(',', (array) $uids))) {
                     $this->rcmail->storage->set_flag($uids, 'FORWARDED', $mbox);
@@ -497,7 +476,7 @@ class rcmail_sendmail
      * Save the message into Drafts folder (in savedraft mode)
      * or in Sent mailbox if specified/configured
      *
-     * @param \Mail_mime $message Message object
+     * @param Mail_mime $message Message object
      *
      * @return mixed Operation status
      */
@@ -505,15 +484,17 @@ class rcmail_sendmail
     {
         $store_folder = false;
         $store_target = null;
-        $saved = false;
+        $saved        = false;
 
         // Determine which folder to save message
         if (!empty($this->options['savedraft'])) {
             $store_target = $this->rcmail->config->get('drafts_mbox');
-        } elseif (!$this->rcmail->config->get('no_save_sent_messages')) {
+        }
+        else if (!$this->rcmail->config->get('no_save_sent_messages')) {
             if (isset($_POST['_store_target'])) {
-                $store_target = rcube_utils::get_input_string('_store_target', rcube_utils::INPUT_POST, true);
-            } else {
+                $store_target = rcube_utils::get_input_value('_store_target', rcube_utils::INPUT_POST, true);
+            }
+            else {
                 $store_target = $this->rcmail->config->get('sent_mbox');
             }
         }
@@ -526,54 +507,60 @@ class rcmail_sendmail
                 $store_folder = true;
             }
             // folder may be existing but not subscribed (#1485241)
-            elseif (!$storage->folder_exists($store_target)) {
+            else if (!$storage->folder_exists($store_target)) {
                 $store_folder = $storage->create_folder($store_target, true);
-            } elseif ($storage->subscribe($store_target)) {
+            }
+            else if ($storage->subscribe($store_target)) {
                 $store_folder = true;
             }
 
             // append message to sent box
             if ($store_folder) {
                 // message body in file
-                $msg_id = $message->headers()['Message-ID'];
-                $headers = '';
+                if (!empty($message->mailbody_file) || $message->getParam('delay_file_io')) {
+                    $headers = $message->txtHeaders();
 
-                if ($message->getParam('delay_file_io') && empty($this->temp_files[$msg_id])) {
-                    $msg_file = rcube_utils::temp_filename('msg');
-                    $msg = $message->saveMessageBody($msg_file);
+                    // file already created
+                    if (!empty($message->mailbody_file)) {
+                        $msg = $message->mailbody_file;
+                    }
+                    else {
+                        $message->mailbody_file = rcube_utils::temp_filename('msg');
+                        $msg = $message->saveMessageBody($message->mailbody_file);
 
-                    if (!$msg instanceof \PEAR_Error) {
-                        $this->temp_files[$msg_id] = $msg_file;
-                        $this->rcmail->add_shutdown_function(static function () use ($msg_file) { @unlink($msg_file); });
+                        if (!is_a($msg, 'PEAR_Error')) {
+                            $msg = $message->mailbody_file;
+                        }
                     }
                 }
-
-                if (!empty($this->temp_files[$msg_id])) {
-                    $msg = $this->temp_files[$msg_id];
-                    $headers = $message->txtHeaders();
-                } elseif (empty($msg)) {
-                    $msg = $message->getMessage();
+                else {
+                    $msg     = $message->getMessage();
+                    $headers = '';
                 }
 
-                if ($msg instanceof \PEAR_Error) {
+                if (is_a($msg, 'PEAR_Error')) {
                     rcube::raise_error([
-                        'code' => 650,
-                        'message' => 'Could not create message: ' . $msg->getMessage(),
-                    ], true, false);
-                } else {
-                    $is_file = !empty($this->temp_files[$msg_id]);
-                    $saved = $storage->save_message($store_target, $msg, $headers, $is_file, ['SEEN']);
+                        'code' => 650, 'file' => __FILE__, 'line' => __LINE__,
+                        'message' => "Could not create message: ".$msg->getMessage()],
+                        true, false);
+                }
+                else {
+                    $is_file = !empty($message->mailbody_file);
+                    $saved   = $storage->save_message($store_target, $msg, $headers, $is_file, ['SEEN']);
                 }
             }
 
             // raise error if saving failed
             if (!$saved) {
-                rcube::raise_error([
-                    'code' => 800,
-                    'type' => 'imap',
-                    'message' => "Could not save message in {$store_target}",
-                ], true, false);
+                rcube::raise_error(['code' => 800, 'type' => 'imap',
+                    'file' => __FILE__, 'line' => __LINE__,
+                    'message' => "Could not save message in $store_target"], true, false);
             }
+        }
+
+        if (!empty($message->mailbody_file)) {
+            unlink($message->mailbody_file);
+            unset($message->mailbody_file);
         }
 
         $this->options['store_target'] = $store_target;
@@ -591,32 +578,26 @@ class rcmail_sendmail
     public function header_received()
     {
         if ($this->rcmail->config->get('http_received_header')) {
+            $nldlm       = "\r\n\t";
             $http_header = 'from ';
-            $host = rcube_utils::server_name('HTTP_HOST');
-
-            // Only trusted hosts
-            if (!$this->rcmail->config->get('trusted_host_patterns')) {
-                $host = 'localhost';
-            }
 
             // FROM/VIA
-            if (($addr = rcube_utils::remote_addr()) && $addr != $_SERVER['REMOTE_ADDR']) {
-                $http_header .= $this->received_host($addr) . ' via ';
+            if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+                $hosts        = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'], 2);
+                $http_header .= $this->received_host($hosts[0]) . $nldlm . ' via ';
             }
 
             $http_header .= $this->received_host($_SERVER['REMOTE_ADDR']);
 
             // BY
-            $http_header .= ' by ' . $host;
+            $http_header .= $nldlm . 'by ' . rcube_utils::server_name('HTTP_HOST');
 
             // WITH
-            $http_header .= ' with HTTP (' . $_SERVER['SERVER_PROTOCOL']
+            $http_header .= $nldlm . 'with HTTP (' . $_SERVER['SERVER_PROTOCOL']
                 . ' ' . $_SERVER['REQUEST_METHOD'] . '); ' . date('r');
 
-            return wordwrap($http_header, 69, "\r\n\t");
+            return wordwrap($http_header, 69, $nldlm);
         }
-
-        return null;
     }
 
     /**
@@ -625,7 +606,7 @@ class rcmail_sendmail
     protected function received_host($host)
     {
         $hostname = gethostbyaddr($host);
-        $result = $this->encrypt_host($hostname);
+        $result   = $this->encrypt_host($hostname);
 
         if ($host != $hostname) {
             $result .= ' (' . $this->encrypt_host($host) . ')';
@@ -644,7 +625,7 @@ class rcmail_sendmail
         }
 
         if (!preg_match('/[^0-9:.]/', $host)) {
-            return "[{$host}]";
+            return "[$host]";
         }
 
         return $host;
@@ -680,21 +661,21 @@ class rcmail_sendmail
     /**
      * Extract image attachments from HTML message (data URIs)
      *
-     * @param \Mail_mime $message Message object
-     * @param string     $from    Sender email address
+     * @param Mail_mime $message Message object
+     * @param string    $from    Sender email address
      */
     public static function extract_inline_images($message, $from)
     {
-        $body = $message->getHTMLBody();
+        $body   = $message->getHTMLBody();
         $offset = 0;
-        $list = [];
+        $list   = [];
         $domain = 'localhost';
         $regexp = '#img[^>]+src=[\'"](data:([^;]*);base64,([a-z0-9+/=\r\n]+))([\'"])#i';
 
-        if (preg_match_all($regexp, $body, $matches, \PREG_OFFSET_CAPTURE)) {
-            // get domain for the Content-ID, must be the same as in Mail_mime::get()
-            if (preg_match('#@([0-9a-zA-Z\-\.]+)#', $from, $dm)) {
-                $domain = $dm[1];
+        if (preg_match_all($regexp, $body, $matches, PREG_OFFSET_CAPTURE)) {
+            // get domain for the Content-ID, must be the same as in Mail_Mime::get()
+            if (preg_match('#@([0-9a-zA-Z\-\.]+)#', $from, $m)) {
+                $domain = $m[1];
             }
 
             foreach ($matches[1] as $idx => $m) {
@@ -705,17 +686,17 @@ class rcmail_sendmail
                     continue;
                 }
 
-                $hash = md5($data) . '@' . $domain;
+                $hash      = md5($data) . '@' . $domain;
                 $mime_type = $matches[2][$idx][0];
 
-                if (empty($mime_type) || !rcube_mime::is_mimetype_valid($mime_type)) {
+                if (empty($mime_type)) {
                     $mime_type = rcube_mime::image_content_type($data);
                 }
 
                 // add the image to the MIME message
                 if (empty($list[$hash])) {
-                    $ext = preg_replace('#^[^/]+/#', '', $mime_type);
-                    $name = substr($hash, 0, 8) . '.' . $ext;
+                    $ext         = preg_replace('#^[^/]+/#', '', $mime_type);
+                    $name        = substr($hash, 0, 8) . '.' . $ext;
                     $list[$hash] = $name;
 
                     $message->addHTMLImage($data, $mime_type, $name, false, $hash);
@@ -750,68 +731,67 @@ class rcmail_sendmail
         }
 
         // convert to UTF-8 to preserve \x2c(,) and \x3b(;) used in ISO-2022-JP;
-        if ($charset = $this->options['charset']) {
-            if ($charset != RCUBE_CHARSET) {
-                $mailto = rcube_charset::convert($mailto, $charset, RCUBE_CHARSET);
-            }
-            if (preg_match('/ISO-2022/i', $charset)) {
-                $use_base64 = true;
-            }
+        $charset = $this->options['charset'];
+        if ($charset != RCUBE_CHARSET) {
+            $mailto = rcube_charset::convert($mailto, $charset, RCUBE_CHARSET);
+        }
+        if (preg_match('/ISO-2022/i', $charset)) {
+            $use_base64 = true;
         }
 
         // simplified email regexp, supporting quoted local part
         $email_regexp = '(\S+|("[^"]+"))@\S+';
 
-        $delim = ',;';
-        $regexp = ["/[{$delim}]\\s*[\r\n]+/", '/[\r\n]+/', "/[{$delim}]\\s*\$/m", '/;/', '/(\S{1})(<' . $email_regexp . '>)/U'];
-        $replace = [', ', ', ', '', ',', '\1 \2'];
+        $delim   = ',;';
+        $regexp  = ["/[$delim]\s*[\r\n]+/", '/[\r\n]+/', "/[$delim]\s*\$/m", '/;/', '/(\S{1})(<'.$email_regexp.'>)/U'];
+        $replace = [', ', ', ', '', ',', '\\1 \\2'];
 
         // replace new lines and strip ending ', ', make address input more valid
         $mailto = trim(preg_replace($regexp, $replace, $mailto));
-        $items = rcube_utils::explode_quoted_string("[{$delim}]", $mailto);
+        $items  = rcube_utils::explode_quoted_string("[$delim]", $mailto);
         $result = [];
 
         foreach ($items as $item) {
             $item = trim($item);
             // address in brackets without name (do nothing)
-            if (preg_match('/^<' . $email_regexp . '>$/', $item)) {
-                $item = rcube_utils::idn_to_ascii(trim($item, '<>'));
+            if (preg_match('/^<'.$email_regexp.'>$/', $item)) {
+                $item     = rcube_utils::idn_to_ascii(trim($item, '<>'));
                 $result[] = $item;
             }
             // address without brackets and without name (add brackets)
-            elseif (preg_match('/^' . $email_regexp . '$/', $item)) {
+            else if (preg_match('/^'.$email_regexp.'$/', $item)) {
                 // Remove trailing non-letter characters (#7899)
-                $item = preg_replace('/[^[:alnum:]]+$/u', '', $item);
-                $item = rcube_utils::idn_to_ascii($item);
+                $item     = preg_replace('/[^a-zA-Z]$/', '', $item);
+                $item     = rcube_utils::idn_to_ascii($item);
                 $result[] = $item;
             }
             // address with name (handle name)
-            elseif (preg_match('/<*' . $email_regexp . '>*$/', $item, $matches)) {
+            else if (preg_match('/<*'.$email_regexp.'>*$/', $item, $matches)) {
                 $address = $matches[0];
-                $name = trim(str_replace($address, '', $item));
-                if ($name[0] == '"' && $name[strlen($name) - 1] == '"') {
+                $name    = trim(str_replace($address, '', $item));
+                if ($name[0] == '"' && $name[strlen($name)-1] == '"') {
                     $name = substr($name, 1, -1);
                 }
 
                 // encode "name" field
                 if (!empty($use_base64)) {
                     $name = rcube_charset::convert($name, RCUBE_CHARSET, $charset);
-                    $name = \Mail_mimePart::encodeMB($name, $charset, 'base64');
-                } else {
+                    $name = Mail_mimePart::encodeMB($name, $charset, 'base64');
+                }
+                else {
                     $name = stripcslashes($name);
-                    $name = preg_replace('/[\x00-\x1F]+/', ' ', $name);
                 }
 
-                $address = rcube_utils::idn_to_ascii(trim($address, '<>'));
+                $address  = rcube_utils::idn_to_ascii(trim($address, '<>'));
                 $result[] = format_email_recipient($address, $name);
-                $item = $address;
+                $item     = $address;
             }
 
             // check address format
             $item = trim($item, '<>');
             if ($item && $check && !rcube_utils::check_email($item)) {
                 $this->parse_data['INVALID_EMAIL'] = $item;
-                return '';
+                return;
             }
         }
 
@@ -833,17 +813,18 @@ class rcmail_sendmail
     {
         if ($isHtml && ($file = $this->rcmail->config->get('generic_message_footer_html'))) {
             $html_footer = true;
-        } else {
+        }
+        else {
             $file = $this->rcmail->config->get('generic_message_footer');
             $html_footer = false;
         }
 
         if ($file && realpath($file)) {
             // sanity check
-            if (!preg_match('/\.(php|ini|conf)$/', $file) && !str_contains($file, '/etc/')) {
+            if (!preg_match('/\.(php|ini|conf)$/', $file) && strpos($file, '/etc/') === false) {
                 $footer = file_get_contents($file);
                 if ($isHtml && !$html_footer) {
-                    $t2h = new rcube_text2html($footer, false);
+                    $t2h    = new rcube_text2html($footer, false);
                     $footer = $t2h->get_html();
                 }
 
@@ -854,8 +835,6 @@ class rcmail_sendmail
                 return $footer;
             }
         }
-
-        return null;
     }
 
     /**
@@ -870,7 +849,7 @@ class rcmail_sendmail
         $parts = [];
 
         foreach ($data as $key => $val) {
-            $encode = $key == 'folder' || str_contains($val, ';');
+            $encode  = $key == 'folder' || strpos($val, ';') !== false;
             $parts[] = $key . '=' . ($encode ? 'B::' . base64_encode($val) : $val);
         }
 
@@ -888,15 +867,12 @@ class rcmail_sendmail
     {
         $info = [];
 
-        if (empty(trim($str))) {
-            return $info;
-        }
-
         foreach (preg_split('/;\s+/', $str) as $part) {
-            [$key, $val] = explode('=', $part, 2);
-            if (str_starts_with($val, 'B::')) {
+            list($key, $val) = explode('=', $part, 2);
+            if (strpos($val, 'B::') === 0) {
                 $val = base64_decode(substr($val, 3));
-            } elseif ($key == 'folder') {
+            }
+            else if ($key == 'folder') {
                 $val = base64_decode($val);
             }
 
@@ -911,44 +887,46 @@ class rcmail_sendmail
      */
     public function headers_output($attrib)
     {
-        [$form_start] = $this->form_tags($attrib);
+        list($form_start,) = $this->form_tags($attrib);
 
-        $out = '';
-        $part = strtolower($attrib['part']);
-        $fname = null;
-        $field_type = null;
+        $out          = '';
+        $part         = strtolower($attrib['part']);
+        $fname        = null;
+        $field_type   = null;
         $allow_attrib = [];
-        $param = $part;
+        $param        = $part;
 
         switch ($part) {
-            case 'from':
-                return $form_start . $this->compose_header_from($attrib);
-            case 'to':
-            case 'cc':
-            case 'bcc':
-                $fname = '_' . $part;
+        case 'from':
+            return $form_start . $this->compose_header_from($attrib);
 
-                $allow_attrib = ['id', 'class', 'style', 'cols', 'rows', 'tabindex'];
-                $field_type = 'html_textarea';
-                break;
-            case 'replyto':
-            case 'reply-to':
-                $fname = '_replyto';
-                $param = 'replyto';
+        case 'to':
+        case 'cc':
+        case 'bcc':
+            $fname  = '_' . $part;
 
-            case 'followupto':
-            case 'followup-to':
-                if (!$fname) {
-                    $fname = '_followupto';
-                    $param = 'followupto';
-                }
+            $allow_attrib = ['id', 'class', 'style', 'cols', 'rows', 'tabindex'];
+            $field_type   = 'html_textarea';
+            break;
 
-                $allow_attrib = ['id', 'class', 'style', 'size', 'tabindex'];
-                $field_type = 'html_inputfield';
-                break;
+        case 'replyto':
+        case 'reply-to':
+            $fname  = '_replyto';
+            $param  = 'replyto';
+
+        case 'followupto':
+        case 'followup-to':
+            if (!$fname) {
+                $fname  = '_followupto';
+                $param  = 'followupto';
+            }
+
+            $allow_attrib = ['id', 'class', 'style', 'size', 'tabindex'];
+            $field_type   = 'html_inputfield';
+            break;
         }
 
-        if ($fname) {
+        if ($fname && $field_type) {
             // pass the following attributes to the form class
             $field_attrib = ['name' => $fname, 'spellcheck' => 'false'];
             foreach ($attrib as $attr => $value) {
@@ -957,11 +935,11 @@ class rcmail_sendmail
                 }
             }
 
-            $mode = $this->data['mode'] ?? null;
+            $mode = isset($this->data['mode']) ? $this->data['mode'] : null;
 
             // create textarea object
             $input = new $field_type($field_attrib);
-            $out = $input->show($this->compose_header_value($param, $mode));
+            $out   = $input->show($this->compose_header_value($param, $mode));
         }
 
         if ($form_start) {
@@ -987,21 +965,21 @@ class rcmail_sendmail
             }
         }
 
-        if (!empty($this->data['identities'])) {
+        if (!empty($this->options['message']->identities)) {
             $a_signatures = [];
-            $identities = [];
-            $top_posting = intval($this->rcmail->config->get('reply_mode')) > 0
+            $identities   = [];
+            $top_posting  = intval($this->rcmail->config->get('reply_mode')) > 0
                 && !$this->rcmail->config->get('sig_below')
                 && ($this->data['mode'] == self::MODE_REPLY || $this->data['mode'] == self::MODE_FORWARD);
 
-            $separator = $top_posting ? '---' : '-- ';
+            $separator     = $top_posting ? '---' : '-- ';
             $add_separator = (bool) $this->rcmail->config->get('sig_separator');
 
-            $field_attrib['onchange'] = rcmail_output::JS_OBJECT_NAME . '.change_identity(this)';
+            $field_attrib['onchange'] = rcmail_output::JS_OBJECT_NAME . ".change_identity(this)";
             $select_from = new html_select($field_attrib);
 
             // create SELECT element
-            foreach ($this->data['identities'] as $sql_arr) {
+            foreach ($this->options['message']->identities as $sql_arr) {
                 $identity_id = $sql_arr['identity_id'];
                 $select_from->add(format_email_recipient($sql_arr['email'], $sql_arr['name']), $identity_id);
 
@@ -1012,14 +990,15 @@ class rcmail_sendmail
                     if ($sql_arr['html_signature']) {
                         $text = $this->rcmail->html2text($html, ['links' => false]);
                         $text = trim($text, "\r\n");
-                    } else {
-                        $t2h = new rcube_text2html($text, false);
+                    }
+                    else {
+                        $t2h  = new rcube_text2html($text, false);
                         $html = $t2h->get_html();
                     }
 
                     if ($add_separator && !preg_match('/^--[ -]\r?\n/m', $text)) {
                         $text = $separator . "\n" . ltrim($text, "\r\n");
-                        $html = $separator . '<br>' . $html;
+                        $html = $separator . "<br>" . $html;
                     }
 
                     $a_signatures[$identity_id]['text'] = $text;
@@ -1037,7 +1016,7 @@ class rcmail_sendmail
                 $identities[$identity_id]['email'] = $sql_arr['email'];
             }
 
-            $out = $select_from->show($this->data['from'] ?? null);
+            $out = $select_from->show($this->options['message']->compose['from']);
 
             // add signatures to client
             $this->rcmail->output->set_env('signatures', $a_signatures);
@@ -1045,9 +1024,10 @@ class rcmail_sendmail
         }
         // no identities, display text input field
         else {
+            $from = isset($this->options['message']->compose['from']) ? $this->options['message']->compose['from'] : null;
             $field_attrib['class'] = 'from_address';
             $input_from = new html_inputfield($field_attrib);
-            $out = $input_from->show($this->data['from'] ?? null);
+            $out = $input_from->show($from);
         }
 
         return $out;
@@ -1058,70 +1038,72 @@ class rcmail_sendmail
      */
     protected function compose_header_value($header, $mode)
     {
-        /** @var rcube_message $message */
-        $message = $this->options['message'];
-        $charset = !empty($message->headers) ? $message->headers->charset : RCUBE_CHARSET;
-        $separator = ', ';
-        $fvalue = '';
+        $fvalue        = '';
         $decode_header = true;
-
-        if (!isset($this->data['recipients'])) {
-            $this->data['recipients'] = [];
-        }
+        $message       = $this->options['message'];
+        $charset       = !empty($message->headers) ? $message->headers->charset : RCUBE_CHARSET;
+        $separator     = ', ';
 
         // we have a set of recipients stored is session
         if (
             $header == 'to'
-            && isset($this->data['param']['mailto'])
+            && !empty($this->data['param']['mailto'])
             && ($mailto_id = $this->data['param']['mailto'])
             && !empty($_SESSION['mailto'][$mailto_id])
         ) {
-            $fvalue = urldecode($_SESSION['mailto'][$mailto_id]);
+            $fvalue        = urldecode($_SESSION['mailto'][$mailto_id]);
             $decode_header = false;
-            $charset = $this->rcmail->output->charset;
+            $charset       = $this->rcmail->output->charset;
 
             // make session to not grow up too much
-            $this->rcmail->session->remove("mailto.{$mailto_id}");
-        } elseif (!empty($_POST['_' . $header])) {
-            $fvalue = rcube_utils::get_input_string('_' . $header, rcube_utils::INPUT_POST, true);
+            $this->rcmail->session->remove("mailto.$mailto_id");
+        }
+        else if (!empty($_POST['_' . $header])) {
+            $fvalue  = rcube_utils::get_input_value('_' . $header, rcube_utils::INPUT_POST, true);
             $charset = $this->rcmail->output->charset;
-        } elseif (!empty($this->data['param'][$header])) {
-            $fvalue = $this->data['param'][$header];
+        }
+        else if (!empty($this->data['param'][$header])) {
+            $fvalue  = $this->data['param'][$header];
             $charset = $this->rcmail->output->charset;
-        } elseif ($mode == self::MODE_REPLY) {
+        }
+        else if ($mode == self::MODE_REPLY) {
             // get recipient address(es) out of the message headers
             if ($header == 'to') {
-                $mailfollowup = $message->headers->others['mail-followup-to'] ?? [];
-                $mailreplyto = $message->headers->others['mail-reply-to'] ?? [];
-                $reply_all = $this->data['reply_all'] ?? null;
+                $mailfollowup = isset($message->headers->others['mail-followup-to']) ? $message->headers->others['mail-followup-to'] : [];
+                $mailreplyto  = isset($message->headers->others['mail-reply-to']) ? $message->headers->others['mail-reply-to'] : [];
+                $reply_all    = isset($message->reply_all) ? $message->reply_all : null;
 
                 // Reply to mailing list...
                 if ($reply_all == 'list' && $mailfollowup) {
                     $fvalue = $mailfollowup;
-                } elseif ($reply_all == 'list'
+                }
+                else if ($reply_all == 'list'
                     && preg_match('/<mailto:([^>]+)>/i', $message->headers->others['list-post'], $m)
                 ) {
                     $fvalue = $m[1];
                 }
                 // Reply to...
-                elseif ($reply_all && $mailfollowup) {
+                else if ($reply_all && $mailfollowup) {
                     $fvalue = $mailfollowup;
-                } elseif ($mailreplyto) {
+                }
+                else if ($mailreplyto) {
                     $fvalue = $mailreplyto;
-                } elseif (!empty($message->headers->replyto)) {
-                    $fvalue = $message->headers->replyto;
+                }
+                else if (!empty($message->headers->replyto)) {
+                    $fvalue  = $message->headers->replyto;
                     $replyto = true;
-                } elseif (!empty($message->headers->from)) {
+                }
+                else if (!empty($message->headers->from)) {
                     $fvalue = $message->headers->from;
                 }
 
                 // Reply to message sent by yourself (#1487074, #1489230, #1490439)
                 // Reply-To address need to be unset (#1490233)
-                if (!empty($this->data['ident']) && empty($replyto)) {
+                if (!empty($message->compose['ident']) && empty($replyto)) {
                     foreach ([$fvalue, $message->get_header('from')] as $sender) {
                         $senders = rcube_mime::decode_address_list($sender, null, false, $charset, true);
 
-                        if (in_array($this->data['ident']['email_ascii'], $senders)) {
+                        if (in_array($message->compose['ident']['email_ascii'], $senders)) {
                             $fvalue = $message->headers->to;
                             break;
                         }
@@ -1129,7 +1111,7 @@ class rcmail_sendmail
                 }
             }
             // add recipient of original message if reply to all
-            elseif ($header == 'cc' && !empty($this->data['reply_all']) && $this->data['reply_all'] != 'list') {
+            else if ($header == 'cc' && !empty($message->reply_all) && $message->reply_all != 'list') {
                 if ($v = $message->headers->to) {
                     $fvalue .= $v;
                 }
@@ -1141,10 +1123,10 @@ class rcmail_sendmail
 
                 // When To: and Reply-To: are the same we add From: address to the list (#1489037)
                 if ($v = $message->headers->from) {
-                    $to = $message->headers->to;
+                    $to      = $message->headers->to;
                     $replyto = $message->headers->replyto;
-                    $from = rcube_mime::decode_address_list($v, null, false, $charset, true);
-                    $to = rcube_mime::decode_address_list($to, null, false, $charset, true);
+                    $from    = rcube_mime::decode_address_list($v, null, false, $charset, true);
+                    $to      = rcube_mime::decode_address_list($to, null, false, $charset, true);
                     $replyto = rcube_mime::decode_address_list($replyto, null, false, $charset, true);
 
                     if (!empty($replyto) && !count(array_diff($to, $replyto)) && count(array_diff($from, $to))) {
@@ -1152,28 +1134,34 @@ class rcmail_sendmail
                     }
                 }
             }
-        } elseif (in_array($mode, [self::MODE_DRAFT, self::MODE_EDIT])) {
+        }
+        else if (in_array($mode, [self::MODE_DRAFT, self::MODE_EDIT])) {
             // get drafted headers
             if ($header == 'to' && !empty($message->headers->to)) {
                 $fvalue = $message->get_header('to', true);
-            } elseif ($header == 'cc' && !empty($message->headers->cc)) {
+            }
+            else if ($header == 'cc' && !empty($message->headers->cc)) {
                 $fvalue = $message->get_header('cc', true);
-            } elseif ($header == 'bcc' && !empty($message->headers->bcc)) {
+            }
+            else if ($header == 'bcc' && !empty($message->headers->bcc)) {
                 $fvalue = $message->get_header('bcc', true);
-            } elseif ($header == 'replyto' && !empty($message->headers->others['mail-reply-to'])) {
+            }
+            else if ($header == 'replyto' && !empty($message->headers->others['mail-reply-to'])) {
                 $fvalue = $message->get_header('mail-reply-to');
-            } elseif ($header == 'replyto' && !empty($message->headers->replyto)) {
+            }
+            else if ($header == 'replyto' && !empty($message->headers->replyto)) {
                 $fvalue = $message->get_header('reply-to');
-            } elseif ($header == 'followupto' && !empty($message->headers->others['mail-followup-to'])) {
+            }
+            else if ($header == 'followupto' && !empty($message->headers->others['mail-followup-to'])) {
                 $fvalue = $message->get_header('mail-followup-to');
             }
         }
 
         // split recipients and put them back together in a unique way
         if (!empty($fvalue) && in_array($header, ['to', 'cc', 'bcc'])) {
-            $from_email = !empty($this->data['ident']['email']) ? mb_strtolower($this->data['ident']['email']) : '';
+            $from_email   = @mb_strtolower($message->compose['ident']['email']);
             $to_addresses = rcube_mime::decode_address_list($fvalue, null, $decode_header, $charset);
-            $fvalue = [];
+            $fvalue       = [];
 
             foreach ($to_addresses as $addr_part) {
                 if (empty($addr_part['mailto'])) {
@@ -1182,19 +1170,19 @@ class rcmail_sendmail
 
                 // According to RFC5321 local part of email address is case-sensitive
                 // however, here it is better to compare addresses in case-insensitive manner
-                $mailto = format_email(rcube_utils::idn_to_utf8($addr_part['mailto']));
+                $mailto    = format_email(rcube_utils::idn_to_utf8($addr_part['mailto']));
                 $mailto_lc = mb_strtolower($addr_part['mailto']);
 
                 if (
                     ($header == 'to' || $mode != self::MODE_REPLY || $mailto_lc != $from_email)
-                    && !in_array($mailto_lc, $this->data['recipients'])
+                    && (empty($message->recipients) || !in_array($mailto_lc, (array) $message->recipients))
                 ) {
                     if ($addr_part['name'] && $mailto != $addr_part['name']) {
                         $mailto = format_email_recipient($mailto, $addr_part['name']);
                     }
 
-                    $fvalue[] = $mailto;
-                    $this->data['recipients'][] = $mailto_lc;
+                    $fvalue[]              = $mailto;
+                    $message->recipients[] = $mailto_lc;
                 }
             }
 
@@ -1216,7 +1204,7 @@ class rcmail_sendmail
     {
         $subject = trim($subject);
 
-        //  Add config options for subject prefixes (#7929)
+        //  Add config options for subject prefixes (#7929) 
         $subject = rcube_utils::remove_subject_prefix($subject, 'reply');
         $subject = rcmail::get_instance()->config->get('response_prefix', 'Re:') . ' ' . $subject;
 
@@ -1232,39 +1220,40 @@ class rcmail_sendmail
      */
     public function compose_subject($attrib)
     {
-        [$form_start, $form_end] = $this->form_tags($attrib);
+        list($form_start, $form_end) = $this->form_tags($attrib);
         unset($attrib['form']);
 
-        $attrib['name'] = '_subject';
+        $attrib['name']       = '_subject';
         $attrib['spellcheck'] = 'true';
 
         $textfield = new html_inputfield($attrib);
-        $subject = '';
+        $subject   = '';
 
         // use subject from post
         if (isset($_POST['_subject'])) {
-            $subject = rcube_utils::get_input_string('_subject', rcube_utils::INPUT_POST, true);
-        } elseif (!empty($this->data['param']['subject'])) {
+            $subject = rcube_utils::get_input_value('_subject', rcube_utils::INPUT_POST, TRUE);
+        }
+        else if (!empty($this->data['param']['subject'])) {
             $subject = $this->data['param']['subject'];
         }
         // create a reply-subject
-        elseif ($this->data['mode'] == self::MODE_REPLY) {
+        else if ($this->data['mode'] == self::MODE_REPLY) {
             $subject = self::reply_subject($this->options['message']->subject);
         }
         // create a forward-subject
-        elseif ($this->data['mode'] == self::MODE_FORWARD) {
-            //  Add config options for subject prefixes (#7929)
+        else if ($this->data['mode'] == self::MODE_FORWARD) {
+            //  Add config options for subject prefixes (#7929) 
             $subject = rcube_utils::remove_subject_prefix($this->options['message']->subject, 'forward');
             $subject = trim($this->rcmail->config->get('forward_prefix', 'Fwd:') . ' ' . $subject);
         }
         // create a draft-subject
-        elseif ($this->data['mode'] == self::MODE_DRAFT || $this->data['mode'] == self::MODE_EDIT) {
+        else if ($this->data['mode'] == self::MODE_DRAFT || $this->data['mode'] == self::MODE_EDIT) {
             $subject = $this->options['message']->subject;
         }
 
-        $out = $form_start ? "{$form_start}\n" : '';
+        $out = $form_start ? "$form_start\n" : '';
         $out .= $textfield->show($subject);
-        $out .= $form_end ? "\n{$form_end}" : '';
+        $out .= $form_end ? "\n$form_end" : '';
 
         return $out;
     }
@@ -1284,14 +1273,14 @@ class rcmail_sendmail
         if (!$this->message_form) {
             $hiddenfields = new html_hiddenfield(['name' => '_task', 'value' => $this->rcmail->task]);
             $hiddenfields->add(['name' => '_action', 'value' => 'send']);
-            $hiddenfields->add(['name' => '_id', 'value' => $this->data['id'] ?? '']);
+            $hiddenfields->add(['name' => '_id', 'value' => isset($this->data['id']) ? $this->data['id'] : '']);
             $hiddenfields->add(['name' => '_attachments']);
 
             if (empty($attrib['form'])) {
-                $form_attr = [
-                    'name' => 'form',
+                $form_attr  = [
+                    'name'   => 'form',
                     'method' => 'post',
-                    'class' => !empty($attrib['class']) ? $attrib['class'] : '',
+                    'class'  => !empty($attrib['class']) ? $attrib['class'] : '',
                 ];
                 $form_start = $this->rcmail->output->form_tag($form_attr);
             }
@@ -1299,7 +1288,7 @@ class rcmail_sendmail
             $form_start .= $hiddenfields->show();
         }
 
-        $form_end = ($this->message_form && empty($attrib['form'])) ? '</form>' : '';
+        $form_end  = ($this->message_form && empty($attrib['form'])) ? '</form>' : '';
         $form_name = !empty($attrib['form']) ? $attrib['form'] : 'form';
 
         if (!$this->message_form) {
@@ -1316,7 +1305,7 @@ class rcmail_sendmail
      */
     public function form_head($attrib)
     {
-        [$form_start] = $this->form_tags($attrib);
+        list($form_start,) = $this->form_tags($attrib);
 
         return $form_start;
     }
@@ -1332,12 +1321,13 @@ class rcmail_sendmail
     {
         if (isset($_POST['_store_target'])) {
             $mbox = $_POST['_store_target'];
-        } else {
-            $mbox = $this->data['param']['sent_mbox'] ?? null;
+        }
+        else {
+            $mbox = isset($this->data['param']['sent_mbox']) ? $this->data['param']['sent_mbox'] : null;
         }
 
         $params = [
-            'noselection' => '- ' . $this->rcmail->gettext('dontsave') . ' -',
+            'noselection'   => '- ' . $this->rcmail->gettext('dontsave') . ' -',
             'folder_filter' => 'mail',
             'folder_rights' => 'w',
         ];
@@ -1357,29 +1347,31 @@ class rcmail_sendmail
      */
     public function mdn_checkbox($attrib)
     {
-        [$form_start, $form_end] = $this->form_tags($attrib);
+        list($form_start, $form_end) = $this->form_tags($attrib);
         unset($attrib['form']);
 
         if (empty($attrib['id'])) {
             $attrib['id'] = 'receipt';
         }
 
-        $attrib['name'] = '_mdn';
+        $attrib['name']  = '_mdn';
         $attrib['value'] = '1';
 
         $checkbox = new html_checkbox($attrib);
 
         if (isset($_POST['_mdn'])) {
             $mdn_default = $_POST['_mdn'];
-        } elseif (in_array($this->data['mode'], [self::MODE_DRAFT, self::MODE_EDIT])) {
+        }
+        else if (in_array($this->data['mode'], [self::MODE_DRAFT, self::MODE_EDIT])) {
             $mdn_default = !empty($this->options['message']->headers->mdn_to);
-        } else {
+        }
+        else {
             $mdn_default = $this->rcmail->config->get('mdn_default');
         }
 
-        $out = $form_start ? "{$form_start}\n" : '';
+        $out = $form_start ? "$form_start\n" : '';
         $out .= $checkbox->show($mdn_default);
-        $out .= $form_end ? "\n{$form_end}" : '';
+        $out .= $form_end ? "\n$form_end" : '';
 
         return $out;
     }
@@ -1393,61 +1385,28 @@ class rcmail_sendmail
      */
     public function dsn_checkbox($attrib)
     {
-        [$form_start, $form_end] = $this->form_tags($attrib);
+        list($form_start, $form_end) = $this->form_tags($attrib);
         unset($attrib['form']);
 
         if (empty($attrib['id'])) {
             $attrib['id'] = 'dsn';
         }
 
-        $attrib['name'] = '_dsn';
+        $attrib['name']  = '_dsn';
         $attrib['value'] = '1';
 
         $checkbox = new html_checkbox($attrib);
 
         if (!empty($_POST['_dsn']) || !empty($this->options['dsn_enabled'])) {
             $dsn_value = 1;
-        } else {
+        }
+        else {
             $dsn_value = $this->rcmail->config->get('dsn_default');
         }
 
-        $out = $form_start ? "{$form_start}\n" : '';
+        $out = $form_start ? "$form_start\n" : '';
         $out .= $checkbox->show($dsn_value);
-        $out .= $form_end ? "\n{$form_end}" : '';
-
-        return $out;
-    }
-
-    /**
-     * "Keep formatting" checkbox object for templates
-     *
-     * @param array $attrib Object attributes
-     *
-     * @return string HTML content
-     */
-    public function keep_formatting_checkbox($attrib)
-    {
-        [$form_start, $form_end] = $this->form_tags($attrib);
-        unset($attrib['form']);
-
-        if (empty($attrib['id'])) {
-            $attrib['id'] = '_keepformatting';
-        }
-
-        $attrib['name'] = '_keepformatting';
-        $attrib['value'] = '1';
-
-        $checkbox = new html_checkbox($attrib);
-
-        if (!empty($_POST['_keepformatting']) || !empty($this->options['keep_formatting_enabled'])) {
-            $keep_farmatting_value = 1;
-        } else {
-            $keep_farmatting_value = $this->rcmail->config->get('keep_formatting_default');
-        }
-
-        $out = $form_start ? "{$form_start}\n" : '';
-        $out .= $checkbox->show($keep_farmatting_value);
-        $out .= $form_end ? "\n{$form_end}" : '';
+        $out .= $form_end ? "\n$form_end" : '';
 
         return $out;
     }
@@ -1461,15 +1420,15 @@ class rcmail_sendmail
      */
     public function priority_selector($attrib)
     {
-        [$form_start, $form_end] = $this->form_tags($attrib);
+        list($form_start, $form_end) = $this->form_tags($attrib);
         unset($attrib['form']);
 
         $attrib['name'] = '_priority';
         $prio_list = [
-            $this->rcmail->gettext('lowest') => 5,
-            $this->rcmail->gettext('low') => 4,
-            $this->rcmail->gettext('normal') => 0,
-            $this->rcmail->gettext('high') => 2,
+            $this->rcmail->gettext('lowest')  => 5,
+            $this->rcmail->gettext('low')     => 4,
+            $this->rcmail->gettext('normal')  => 0,
+            $this->rcmail->gettext('high')    => 2,
             $this->rcmail->gettext('highest') => 1,
         ];
 
@@ -1478,17 +1437,19 @@ class rcmail_sendmail
 
         if (isset($_POST['_priority'])) {
             $sel = (int) $_POST['_priority'];
-        } elseif (isset($this->options['message']->headers->priority)
+        }
+        else if (isset($this->options['message']->headers->priority)
             && intval($this->options['message']->headers->priority) != 3
         ) {
             $sel = (int) $this->options['message']->headers->priority;
-        } else {
+        }
+        else {
             $sel = 0;
         }
 
-        $out = $form_start ? "{$form_start}\n" : '';
+        $out = $form_start ? "$form_start\n" : '';
         $out .= $selector->show((int) $sel);
-        $out .= $form_end ? "\n{$form_end}" : '';
+        $out .= $form_end ? "\n$form_end" : '';
 
         return $out;
     }
@@ -1519,8 +1480,9 @@ class rcmail_sendmail
             if (!$rcmail->storage->folder_exists($folder)) {
                 return $rcmail->storage->create_folder($folder, true);
             }
-
-            return $rcmail->storage->subscribe($folder);
+            else {
+                return $rcmail->storage->subscribe($folder);
+            }
         }
 
         return false;
@@ -1531,30 +1493,33 @@ class rcmail_sendmail
      */
     protected function compose_init($message)
     {
+        $message->compose = [];
+
         // get user's identities
-        $this->data['identities'] = $this->rcmail->user->list_identities(null, true);
+        $message->identities = $this->rcmail->user->list_identities(null, true);
 
         // Set From field value
         if (!empty($_POST['_from'])) {
-            $this->data['from'] = rcube_utils::get_input_string('_from', rcube_utils::INPUT_POST);
-        } elseif (!empty($this->data['param']['from'])) {
-            $this->data['from'] = $this->data['param']['from'];
-        } elseif (!empty($this->data['identities'])) {
-            $ident = self::identity_select($message, $this->data['identities'], $this->data['mode']);
+            $message->compose['from'] = rcube_utils::get_input_value('_from', rcube_utils::INPUT_POST);
+        }
+        else if (!empty($this->data['param']['from'])) {
+            $message->compose['from'] = $this->data['param']['from'];
+        }
+        else if (!empty($message->identities)) {
+            $ident = self::identity_select($message, $message->identities, $this->data['mode']);
 
-            $this->data['from'] = $ident['identity_id'];
-            $this->data['ident'] = $ident;
+            $message->compose['from']  = $ident['identity_id'];
+            $message->compose['ident'] = $ident;
         }
 
         $this->rcmail->output->add_handlers([
-            'storetarget' => [$this, 'folder_selector'],
-            'composeheaders' => [$this, 'headers_output'],
-            'composesubject' => [$this, 'compose_subject'],
-            'priorityselector' => [$this, 'priority_selector'],
-            'mdncheckbox' => [$this, 'mdn_checkbox'],
-            'dsncheckbox' => [$this, 'dsn_checkbox'],
-            'keepformattingcheckbox' => [$this, 'keep_formatting_checkbox'],
-            'composeformhead' => [$this, 'form_head'],
+                'storetarget'      => [$this, 'folder_selector'],
+                'composeheaders'   => [$this, 'headers_output'],
+                'composesubject'   => [$this, 'compose_subject'],
+                'priorityselector' => [$this, 'priority_selector'],
+                'mdncheckbox'      => [$this, 'mdn_checkbox'],
+                'dsncheckbox'      => [$this, 'dsn_checkbox'],
+                'composeformhead'  => [$this, 'form_head'],
         ]);
 
         // add some labels to client
@@ -1573,12 +1538,12 @@ class rcmail_sendmail
      * @param array         $identities User identities (if NULL all user identities will be used)
      * @param string        $mode       Composing mode (see self::MODE_*)
      *
-     * @return array|null Selected user identity (or the default identity) data
+     * @return array Selected user identity (or the default identity) data
      */
     public static function identity_select($message, $identities = null, $mode = null)
     {
         $a_recipients = [];
-        $a_names = [];
+        $a_names      = [];
 
         if ($identities === null) {
             $identities = rcmail::get_instance()->user->list_identities(null, true);
@@ -1597,7 +1562,7 @@ class rcmail_sendmail
                 foreach ($a_to as $addr) {
                     if (!empty($addr['mailto'])) {
                         $a_recipients[] = strtolower($addr['mailto']);
-                        $a_names[] = $addr['name'];
+                        $a_names[]      = $addr['name'];
                     }
                 }
 
@@ -1606,7 +1571,7 @@ class rcmail_sendmail
                     foreach ($a_cc as $addr) {
                         if (!empty($addr['mailto'])) {
                             $a_recipients[] = strtolower($addr['mailto']);
-                            $a_names[] = $addr['name'];
+                            $a_names[]      = $addr['name'];
                         }
                     }
                 }
@@ -1623,8 +1588,8 @@ class rcmail_sendmail
             $from = ['mailto' => ''];
         }
 
-        $from_idx = null;
-        $found_idx = ['to' => null, 'from' => null];
+        $from_idx   = null;
+        $found_idx  = ['to' => null, 'from' => null];
         $check_from = in_array($mode, [self::MODE_DRAFT, self::MODE_EDIT, self::MODE_REPLY]);
 
         // Select identity
@@ -1687,9 +1652,9 @@ class rcmail_sendmail
 
         // See identity_select plugin for example usage of this hook
         $plugin = rcmail::get_instance()->plugins->exec_hook('identity_select', [
-            'message' => $message,
-            'identities' => $identities,
-            'selected' => $from_idx,
+                'message'    => $message,
+                'identities' => $identities,
+                'selected'   => $from_idx
         ]);
 
         $selected = $plugin['selected'];
@@ -1699,17 +1664,17 @@ class rcmail_sendmail
             $selected = 0;
         }
 
-        return $identities[$selected] ?? null;
+        return isset($identities[$selected]) ? $identities[$selected] : null;
     }
 
     /**
      * Collect message recipients' addresses
      *
-     * @param \Mail_mime $message The email message
+     * @param Mail_Mime $message The email message
      */
     public static function collect_recipients($message)
     {
-        $rcmail = rcmail::get_instance();
+        $rcmail = rcube::get_instance();
 
         // Find the addressbook source
         $collected_recipients = $rcmail->config->get('collected_recipients');
@@ -1738,11 +1703,11 @@ class rcmail_sendmail
         }
 
         $addresses = rcube_mime::decode_address_list($recipients);
-        $type = rcube_addressbook::TYPE_DEFAULT | rcube_addressbook::TYPE_RECIPIENT;
+        $type      = rcube_addressbook::TYPE_DEFAULT | rcube_addressbook::TYPE_RECIPIENT;
 
         foreach ($addresses as $address) {
             $contact = [
-                'name' => $address['name'],
+                'name'  => $address['name'],
                 'email' => $address['mailto'],
             ];
 

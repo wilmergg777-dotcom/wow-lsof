@@ -10,11 +10,13 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-userinfo/
 */
 
-$labels['userinfo'] = 'Kullanıcı bilgileri';
+$labels['userinfo'] = 'Kullanıcı bilgisi';
 $labels['infoforuser'] = '$user bilgileri';
 $labels['created'] = 'Eklendi';
-$labels['lastlogin'] = 'Son oturum açma';
-$labels['defaultidentity'] = 'Varsayılan kimlik';
-$labels['userid'] = 'Kimlik';
+$labels['lastlogin'] = 'Son Oturum Açma';
+$labels['defaultidentity'] = 'Varsayılan Kimlik';
+$labels['userid'] = 'Kod';

@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-------------------------------------------------------------------------+
  | Key class for the Enigma Plugin                                         |
  |                                                                         |
@@ -18,24 +18,25 @@ class enigma_key
 {
     public $id;
     public $name;
-    public $users = [];
+    public $users   = [];
     public $subkeys = [];
     public $reference;
     public $password;
 
-    public const TYPE_UNKNOWN = 0;
-    public const TYPE_KEYPAIR = 1;
-    public const TYPE_PUBLIC = 2;
+    const TYPE_UNKNOWN = 0;
+    const TYPE_KEYPAIR = 1;
+    const TYPE_PUBLIC  = 2;
 
-    public const CAN_ENCRYPT = 1;
-    public const CAN_SIGN = 2;
-    public const CAN_CERTIFY = 4;
-    public const CAN_AUTHENTICATE = 8;
+    const CAN_ENCRYPT      = 1;
+    const CAN_SIGN         = 2;
+    const CAN_CERTIFY      = 4;
+    const CAN_AUTHENTICATE = 8;
+
 
     /**
      * Keys list sorting callback for usort()
      */
-    public static function cmp($a, $b)
+    static function cmp($a, $b)
     {
         return strcmp($a->name, $b->name);
     }
@@ -45,15 +46,16 @@ class enigma_key
      *
      * @return int One of self::TYPE_* constant values
      */
-    public function get_type()
+    function get_type()
     {
         if (!empty($this->subkeys[0]) && $this->subkeys[0]->has_private) {
-            return self::TYPE_KEYPAIR;
-        } elseif (!empty($this->subkeys[0])) {
-            return self::TYPE_PUBLIC;
+            return enigma_key::TYPE_KEYPAIR;
+        }
+        else if (!empty($this->subkeys[0])) {
+            return enigma_key::TYPE_PUBLIC;
         }
 
-        return self::TYPE_UNKNOWN;
+        return enigma_key::TYPE_UNKNOWN;
     }
 
     /**
@@ -61,7 +63,7 @@ class enigma_key
      *
      * @return bool
      */
-    public function is_revoked()
+    function is_revoked()
     {
         foreach ($this->subkeys as $subkey) {
             if (!$subkey->revoked) {
@@ -77,7 +79,7 @@ class enigma_key
      *
      * @return bool
      */
-    public function is_valid()
+    function is_valid()
     {
         foreach ($this->users as $user) {
             if ($user->valid) {
@@ -93,7 +95,7 @@ class enigma_key
      *
      * @return bool
      */
-    public function is_private()
+    function is_private()
     {
         foreach ($this->subkeys as $subkey) {
             if ($subkey->has_private) {
@@ -112,7 +114,7 @@ class enigma_key
      *
      * @return enigma_subkey|null Subkey object
      */
-    public function find_subkey($email, $mode)
+    function find_subkey($email, $mode)
     {
         foreach ($this->users as $user) {
             if (strcasecmp($user->email, $email) === 0 && $user->valid && !$user->revoked) {
@@ -125,8 +127,6 @@ class enigma_key
                 }
             }
         }
-
-        return null;
     }
 
     /**
@@ -137,7 +137,7 @@ class enigma_key
      *
      * @return string Key short ID
      */
-    public static function format_id($id)
+    static function format_id($id)
     {
         // E.g. 04622F2089E037A5 => 89E037A5
 
@@ -151,14 +151,14 @@ class enigma_key
      *
      * @return string Formatted fingerprint (with spaces)
      */
-    public static function format_fingerprint($fingerprint)
+    static function format_fingerprint($fingerprint)
     {
         if (!$fingerprint) {
             return '';
         }
 
         $result = '';
-        for ($i = 0; $i < 40; $i++) {
+        for ($i=0; $i<40; $i++) {
             if ($i % 4 == 0) {
                 $result .= ' ';
             }

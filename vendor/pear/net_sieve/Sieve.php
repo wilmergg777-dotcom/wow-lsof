@@ -94,28 +94,27 @@ class Net_Sieve
      *
      * @var array
      */
-    var $supportedAuthMethods = [
+    var $supportedAuthMethods = array(
         'DIGEST-MD5',
         'CRAM-MD5',
         'EXTERNAL',
         'PLAIN' ,
         'LOGIN',
         'GSSAPI',
-        'XOAUTH2',
-        'OAUTHBEARER'
-    ];
+        'XOAUTH2'
+    );
 
     /**
      * SASL authentication methods that require Auth_SASL.
      *
      * @var array
      */
-    var $supportedSASLAuthMethods = ['DIGEST-MD5', 'CRAM-MD5'];
+    var $supportedSASLAuthMethods = array('DIGEST-MD5', 'CRAM-MD5');
 
     /**
      * The socket handle.
      *
-     * @var Net_Socket
+     * @var resource
      */
     var $_sock;
 
@@ -131,35 +130,35 @@ class Net_Sieve
      *
      * @var array
      */
-    var $_capability = [];
+    var $_capability = array();
 
     /**
      * Current state of the connection.
      *
      * One of the NET_SIEVE_STATE_* constants.
      *
-     * @var int
+     * @var integer
      */
     var $_state;
 
     /**
      * PEAR object to avoid strict warnings.
      *
-     * @var PEAR
+     * @var PEAR_Error
      */
     var $_pear;
 
     /**
      * Constructor error.
      *
-     * @var PEAR_Error|null
+     * @var PEAR_Error
      */
-    var $_error = null;
+    var $_error;
 
     /**
      * Whether to enable debugging.
      *
-     * @var bool
+     * @var boolean
      */
     var $_debug = false;
 
@@ -175,14 +174,14 @@ class Net_Sieve
     /**
      * Whether to pick up an already established connection.
      *
-     * @var bool
+     * @var boolean
      */
     var $_bypassAuth = false;
 
     /**
      * Whether to use TLS if available.
      *
-     * @var bool
+     * @var boolean
      */
     var $_useTLS = true;
 
@@ -196,7 +195,7 @@ class Net_Sieve
     /**
      * Maximum number of referral loops
      *
-     * @var int
+     * @var array
      */
     var $_maxReferralCount = 15;
 
@@ -224,17 +223,15 @@ class Net_Sieve
      * @param string  $user       Login username.
      * @param string  $pass       Login password.
      * @param string  $host       Hostname of server.
-     * @param int     $port       Port of server.
+     * @param string  $port       Port of server.
      * @param string  $logintype  Type of login to perform (see
-     *                            $supportedAuthMethods), use `OAUTH` and lib
-     *                            will choose between OAUTHBEARER or XOAUTH2
-     *                            according the server's capabilities.
+     *                            $supportedAuthMethods).
      * @param string  $euser      Effective user. If authenticating as an
      *                            administrator, login as this user.
-     * @param bool    $debug      Whether to enable debugging (@see setDebug()).
-     * @param bool    $bypassAuth Skip the authentication phase. Useful if the
+     * @param boolean $debug      Whether to enable debugging (@see setDebug()).
+     * @param string  $bypassAuth Skip the authentication phase. Useful if the
      *                            socket is already open.
-     * @param bool    $useTLS     Use TLS if available.
+     * @param boolean $useTLS     Use TLS if available.
      * @param array   $options    Additional options for
      *                            stream_context_create().
      * @param mixed   $handler    A callback handler for the debug output.
@@ -268,7 +265,6 @@ class Net_Sieve
         /* Try to include the Auth_SASL package.  If the package is not
          * available, we disable the authentication methods that depend upon
          * it. */
-        // @phpstan-ignore-next-line
         if ((@include_once 'Auth/SASL.php') === false) {
             $this->_debug('Auth_SASL not present');
             $this->supportedAuthMethods = array_diff(
@@ -278,28 +274,25 @@ class Net_Sieve
         }
 
         if (is_string($user) && strlen($user) && strlen($pass)) {
-            $res = $this->_handleConnectAndLogin();
-            if ($res !== true) {
-                $this->_error = $res;
-            }
+            $this->_error = $this->_handleConnectAndLogin();
         }
     }
 
     /**
      * Returns any error that may have been generated in the constructor.
      *
-     * @return bool|PEAR_Error False if no error, PEAR_Error otherwise.
+     * @return boolean|PEAR_Error  False if no error, PEAR_Error otherwise.
      */
     function getError()
     {
-        return $this->_error instanceof PEAR_Error ? $this->_error : false;
+        return is_a($this->_error, 'PEAR_Error') ? $this->_error : false;
     }
 
     /**
      * Sets the debug state and handler function.
      *
-     * @param bool     $debug   Whether to enable debugging.
-     * @param callable $handler A custom debug handler. Must be a valid callback.
+     * @param boolean $debug   Whether to enable debugging.
+     * @param string  $handler A custom debug handler. Must be a valid callback.
      *
      * @return void
      */
@@ -338,18 +331,18 @@ class Net_Sieve
     /**
      * Connects to the server and logs in.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error on failure.
+     * @return boolean  True on success, PEAR_Error on failure.
      */
     function _handleConnectAndLogin()
     {
         $res = $this->connect($this->_data['host'], $this->_data['port'], $this->_options, $this->_useTLS);
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
         if ($this->_bypassAuth === false) {
             $res = $this->login($this->_data['user'], $this->_data['pass'], $this->_data['logintype'], $this->_data['euser'], $this->_bypassAuth);
-            if ($res instanceof PEAR_Error) {
+            if (is_a($res, 'PEAR_Error')) {
                 return $res;
             }
         }
@@ -360,13 +353,13 @@ class Net_Sieve
     /**
      * Handles connecting to the server and checks the response validity.
      *
-     * @param string $host    Hostname of server.
-     * @param int    $port    Port of server.
-     * @param array  $options List of options to pass to
-     *                        stream_context_create().
-     * @param bool   $useTLS  Use TLS if available.
+     * @param string  $host    Hostname of server.
+     * @param string  $port    Port of server.
+     * @param array   $options List of options to pass to
+     *                         stream_context_create().
+     * @param boolean $useTLS  Use TLS if available.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function connect($host, $port, $options = null, $useTLS = true)
     {
@@ -383,7 +376,7 @@ class Net_Sieve
         }
 
         $res = $this->_sock->connect($host, $port, false, 5, $options);
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -396,7 +389,7 @@ class Net_Sieve
             $this->_state = NET_SIEVE_STATE_AUTHORISATION;
 
             $res = $this->_doCmd();
-            if ($res instanceof PEAR_Error) {
+            if (is_a($res, 'PEAR_Error')) {
                 return $res;
             }
 
@@ -407,7 +400,7 @@ class Net_Sieve
         // Explicitly ask for the capabilities if needed
         if (empty($this->_capability['implementation'])) {
             $res = $this->_cmdCapability();
-            if ($res instanceof PEAR_Error) {
+            if (is_a($res, 'PEAR_Error')) {
                 return $this->_pear->raiseError(
                     'Failed to connect, server said: ' . $res->getMessage(), 2
                 );
@@ -415,17 +408,11 @@ class Net_Sieve
         }
 
         // Check if we can enable TLS via STARTTLS.
-        if ($useTLS) {
-            if (empty($this->_capability['starttls'])) {
-                return $this->_pear->raiseError('Server does not support STARTTLS', 1);
-            }
-
-            if (!function_exists('stream_socket_enable_crypto')) {
-                return $this->_pear->raiseError('stream_socket_enable_crypto() function not found', 1);
-            }
-
+        if ($useTLS && !empty($this->_capability['starttls'])
+            && function_exists('stream_socket_enable_crypto')
+        ) {
             $res = $this->_startTLS();
-            if ($res instanceof PEAR_Error) {
+            if (is_a($res, 'PEAR_Error')) {
                 return $res;
             }
         }
@@ -436,10 +423,10 @@ class Net_Sieve
     /**
      * Disconnect from the Sieve server.
      *
-     * @param bool $sendLogoutCMD Whether to send LOGOUT command before
-     *                            disconnecting.
+     * @param boolean $sendLogoutCMD Whether to send LOGOUT command before
+     *                               disconnecting.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function disconnect($sendLogoutCMD = true)
     {
@@ -453,9 +440,9 @@ class Net_Sieve
      * @param string  $pass       Login password.
      * @param string  $logintype  Type of login method to use.
      * @param string  $euser      Effective UID (perform on behalf of $euser).
-     * @param bool    $bypassAuth Do not perform authentication.
+     * @param boolean $bypassAuth Do not perform authentication.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function login($user, $pass, $logintype = null, $euser = '', $bypassAuth = false)
     {
@@ -469,9 +456,9 @@ class Net_Sieve
             return $this->_pear->raiseError('Not currently in AUTHORISATION state', 1);
         }
 
-        if (!$bypassAuth) {
+        if (!$bypassAuth ) {
             $res = $this->_cmdAuthenticate($user, $pass, $logintype, $euser);
-            if ($res instanceof PEAR_Error) {
+            if (is_a($res, 'PEAR_Error')) {
                 return $res;
             }
         }
@@ -486,7 +473,7 @@ class Net_Sieve
      *
      * @param string $active Will be set to the name of the active script
      *
-     * @return array|PEAR_Error Indexed array of scriptnames, PEAR_Error on failure
+     * @return array  Indexed array of scriptnames, PEAR_Error on failure
      */
     function listScripts(&$active = null)
     {
@@ -504,15 +491,13 @@ class Net_Sieve
     /**
      * Returns the active script.
      *
-     * @return string|null The active scriptname.
+     * @return string  The active scriptname.
      */
     function getActive()
     {
         if (is_array($scripts = $this->_cmdListScripts())) {
-            return isset($scripts[1]) ? $scripts[1] : null;
+            return $scripts[1];
         }
-
-        return null;
     }
 
     /**
@@ -520,7 +505,7 @@ class Net_Sieve
      *
      * @param string $scriptname The name of the script to be set as active.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error on failure.
+     * @return boolean  True on success, PEAR_Error on failure.
      */
     function setActive($scriptname)
     {
@@ -532,7 +517,7 @@ class Net_Sieve
      *
      * @param string $scriptname The name of the script to be retrieved.
      *
-     * @return string|PEAR_Error The script on success, PEAR_Error on failure.
+     * @return string  The script on success, PEAR_Error on failure.
      */
     function getScript($scriptname)
     {
@@ -544,14 +529,14 @@ class Net_Sieve
      *
      * @param string  $scriptname Name of the script.
      * @param string  $script     The script content.
-     * @param bool    $makeactive Whether to make this the active script.
+     * @param boolean $makeactive Whether to make this the active script.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error on failure.
+     * @return boolean  True on success, PEAR_Error on failure.
      */
     function installScript($scriptname, $script, $makeactive = false)
     {
         $res = $this->_cmdPutScript($scriptname, $script);
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -567,7 +552,7 @@ class Net_Sieve
      *
      * @param string $scriptname Name of the script.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error on failure.
+     * @return boolean  True on success, PEAR_Error on failure.
      */
     function removeScript($scriptname)
     {
@@ -577,10 +562,10 @@ class Net_Sieve
     /**
      * Checks if the server has space to store the script by the server.
      *
-     * @param string $scriptname The name of the script to mark as active.
-     * @param int    $size       The size of the script.
+     * @param string  $scriptname The name of the script to mark as active.
+     * @param integer $size       The size of the script.
      *
-     * @return bool|PEAR_Error True if there is space, PEAR_Error otherwise.
+     * @return boolean|PEAR_Error  True if there is space, PEAR_Error otherwise.
      *
      * @todo Rename to hasSpace()
      */
@@ -591,7 +576,7 @@ class Net_Sieve
         }
 
         $res = $this->_doCmd(sprintf('HAVESPACE %s %d', $this->_escape($scriptname), $size));
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -601,7 +586,7 @@ class Net_Sieve
     /**
      * Returns the list of extensions the server supports.
      *
-     * @return array|PEAR_Error List of extensions or PEAR_Error on failure.
+     * @return array  List of extensions or PEAR_Error on failure.
      */
     function getExtensions()
     {
@@ -617,7 +602,8 @@ class Net_Sieve
      *
      * @param string $extension The extension to check.
      *
-     * @return bool|PEAR_Error Whether the extension is supported or PEAR_Error on failure.
+     * @return boolean  Whether the extension is supported or PEAR_Error on
+     *                  failure.
      */
     function hasExtension($extension)
     {
@@ -640,7 +626,7 @@ class Net_Sieve
     /**
      * Returns the list of authentication methods the server supports.
      *
-     * @return array|PEAR_Error List of authentication methods or PEAR_Error on failure.
+     * @return array  List of authentication methods or PEAR_Error on failure.
      */
     function getAuthMechs()
     {
@@ -656,7 +642,8 @@ class Net_Sieve
      *
      * @param string $method The method to check.
      *
-     * @return bool|PEAR_Error Whether the method is supported or PEAR_Error on failure.
+     * @return boolean  Whether the method is supported or PEAR_Error on
+     *                  failure.
      */
     function hasAuthMech($method)
     {
@@ -686,12 +673,12 @@ class Net_Sieve
      *                           the best (strongest) available method.
      * @param string $euser      The effective uid to authenticate as.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _cmdAuthenticate($uid, $pwd, $userMethod = null, $euser = '')
     {
         $method = $this->_getBestAuthMethod($userMethod);
-        if ($method instanceof PEAR_Error) {
+        if (is_a($method, 'PEAR_Error')) {
             return $method;
         }
 
@@ -711,13 +698,10 @@ class Net_Sieve
             $result = $this->_authEXTERNAL($uid, $pwd, $euser);
             break;
         case 'GSSAPI':
-            $result = $this->_authGSSAPI();
+            $result = $this->_authGSSAPI($pwd);
             break;
         case 'XOAUTH2':
             $result = $this->_authXOAUTH2($uid, $pwd, $euser);
-            break;
-        case 'OAUTHBEARER':
-            $result = $this->_authOAUTHBEARER($uid, $pwd, $euser);
             break;
         default :
             $result = $this->_pear->raiseError(
@@ -727,12 +711,11 @@ class Net_Sieve
         }
 
         $res = $this->_doCmd();
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
-        $res = $this->_cmdCapability();
-        if ($res instanceof PEAR_Error) {
+        if ($this->_pear->isError($res = $this->_cmdCapability())) {
             return $this->_pear->raiseError(
                 'Failed to connect, server said: ' . $res->getMessage(), 2
             );
@@ -748,7 +731,7 @@ class Net_Sieve
      * @param string $pass  The password to authenticate with.
      * @param string $euser The effective uid to authenticate as.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _authPLAIN($user, $pass, $euser)
     {
@@ -767,7 +750,7 @@ class Net_Sieve
      *       must have been set.
      * @see  setServicePrincipal()
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _authGSSAPI()
     {
@@ -827,17 +810,17 @@ class Net_Sieve
      * @param string $pass  The password to authenticate with.
      * @param string $euser The effective uid to authenticate as. Not used.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _authLOGIN($user, $pass, $euser)
     {
         $result = $this->_sendCmd('AUTHENTICATE "LOGIN"');
-        if ($result instanceof PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
 
         $result = $this->_doCmd('"' . base64_encode($user) . '"', true);
-        if ($result instanceof PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
 
@@ -851,12 +834,12 @@ class Net_Sieve
      * @param string $pass  The password to authenticate with.
      * @param string $euser The effective uid to authenticate as. Not used.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _authCRAMMD5($user, $pass, $euser)
     {
         $challenge = $this->_doCmd('AUTHENTICATE "CRAM-MD5"', true);
-        if ($challenge instanceof PEAR_Error) {
+        if (is_a($challenge, 'PEAR_Error')) {
             return $challenge;
         }
 
@@ -865,7 +848,7 @@ class Net_Sieve
         $challenge = base64_decode(trim($challenge));
         $response  = $cram->getResponse($user, $pass, $challenge);
 
-        if ($response instanceof PEAR_Error) {
+        if (is_a($response, 'PEAR_Error')) {
             return $response;
         }
 
@@ -879,12 +862,12 @@ class Net_Sieve
      * @param string $pass  The password to authenticate with.
      * @param string $euser The effective uid to authenticate as.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _authDigestMD5($user, $pass, $euser)
     {
         $challenge = $this->_doCmd('AUTHENTICATE "DIGEST-MD5"', true);
-        if ($challenge instanceof PEAR_Error) {
+        if (is_a($challenge, 'PEAR_Error')) {
             return $challenge;
         }
 
@@ -894,28 +877,28 @@ class Net_Sieve
 
         // @todo Really 'localhost'?
         $response = $digest->getResponse($user, $pass, $challenge, 'localhost', 'sieve', $euser);
-        if ($response instanceof PEAR_Error) {
+        if (is_a($response, 'PEAR_Error')) {
             return $response;
         }
 
         $result = $this->_sendStringResponse(base64_encode($response));
-        if ($result instanceof PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
 
         $result = $this->_doCmd('', true);
-        if ($result instanceof PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
 
         if ($this->_toUpper(substr($result, 0, 2)) == 'OK') {
-            return null;
+            return;
         }
 
         /* We don't use the protocol's third step because SIEVE doesn't allow
          * subsequent authentication, so we just silently ignore it. */
         $result = $this->_sendStringResponse('');
-        if ($result instanceof PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
 
@@ -929,7 +912,7 @@ class Net_Sieve
      * @param string $pass  The password to authenticate with.
      * @param string $euser The effective uid to authenticate as.
      *
-     * @return PEAR_Error|null
+     * @return void
      *
      * @since 1.1.7
      */
@@ -947,11 +930,10 @@ class Net_Sieve
      * Authenticates the user using the XOAUTH2 method.
      *
      * @param string $user  The userid to authenticate as.
-     * @param string $token The access token prefixed by it's type
-     *                      example: "Bearer $access_token".
+     * @param string $token The token to authenticate with.
      * @param string $euser The effective uid to authenticate as.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _authXOAUTH2($user, $token, $euser)
     {
@@ -965,35 +947,11 @@ class Net_Sieve
     }
 
     /**
-     * Authenticates the user using the OAUTHBEARER method.
-     *
-     * @param string $user  The userid to authenticate as.
-     * @param string $token The access token prefixed by it's type
-     *                      example: "Bearer $access_token".
-     * @param string $euser The effective uid to authenticate as.
-     *
-     * @return PEAR_Error|null
-     *
-     * @see https://www.rfc-editor.org/rfc/rfc7628.html
-     * @since 1.4.7
-     */
-    function _authOAUTHBEARER($user, $token, $euser)
-    {
-        // default to $user if $euser is not set
-        if (! $euser) {
-            $euser = $user;
-        }
-
-        $auth = base64_encode("n,a=$euser,\001auth=$token\001\001");
-        return $this->_sendCmd("AUTHENTICATE \"OAUTHBEARER\" \"$auth\"");
-    }
-
-    /**
      * Removes a script from the server.
      *
      * @param string $scriptname Name of the script to delete.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function _cmdDeleteScript($scriptname)
     {
@@ -1002,7 +960,7 @@ class Net_Sieve
         }
 
         $res = $this->_doCmd(sprintf('DELETESCRIPT %s', $this->_escape($scriptname)));
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -1014,7 +972,7 @@ class Net_Sieve
      *
      * @param string $scriptname Name of the script to retrieve.
      *
-     * @return string|PEAR_Error The script if successful, PEAR_Error otherwise.
+     * @return string  The script if successful, PEAR_Error otherwise.
      */
     function _cmdGetScript($scriptname)
     {
@@ -1023,7 +981,7 @@ class Net_Sieve
         }
 
         $res = $this->_doCmd(sprintf('GETSCRIPT %s', $this->_escape($scriptname)));
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -1036,7 +994,7 @@ class Net_Sieve
      *
      * @param string $scriptname The name of the script to mark as active.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function _cmdSetActive($scriptname)
     {
@@ -1045,7 +1003,7 @@ class Net_Sieve
         }
 
         $res = $this->_doCmd(sprintf('SETACTIVE %s', $this->_escape($scriptname)));
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -1055,9 +1013,9 @@ class Net_Sieve
     /**
      * Returns the list of scripts on the server.
      *
-     * @return array|PEAR_Error An array with the list of scripts in the first element
-     *                          and the active script in the second element on success,
-     *                          PEAR_Error otherwise.
+     * @return array  An array with the list of scripts in the first element
+     *                and the active script in the second element on success,
+     *                PEAR_Error otherwise.
      */
     function _cmdListScripts()
     {
@@ -1066,11 +1024,11 @@ class Net_Sieve
         }
 
         $res = $this->_doCmd('LISTSCRIPTS');
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
-        $scripts = [];
+        $scripts = array();
         $activescript = null;
         $res = explode("\r\n", $res);
         foreach ($res as $value) {
@@ -1083,7 +1041,7 @@ class Net_Sieve
             }
         }
 
-        return [$scripts, $activescript];
+        return array($scripts, $activescript);
     }
 
     /**
@@ -1092,7 +1050,7 @@ class Net_Sieve
      * @param string $scriptname Name of the new script.
      * @param string $scriptdata The new script.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function _cmdPutScript($scriptname, $scriptdata)
     {
@@ -1109,7 +1067,7 @@ class Net_Sieve
         );
 
         $res = $this->_doCmd($command);
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -1119,10 +1077,10 @@ class Net_Sieve
     /**
      * Logs out of the server and terminates the connection.
      *
-     * @param bool $sendLogoutCMD Whether to send LOGOUT command before
-     *                            disconnecting.
+     * @param boolean $sendLogoutCMD Whether to send LOGOUT command before
+     *                               disconnecting.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function _cmdLogout($sendLogoutCMD = true)
     {
@@ -1132,7 +1090,7 @@ class Net_Sieve
 
         if ($sendLogoutCMD) {
             $res = $this->_doCmd('LOGOUT');
-            if ($res instanceof PEAR_Error) {
+            if (is_a($res, 'PEAR_Error')) {
                 return $res;
             }
         }
@@ -1146,21 +1104,18 @@ class Net_Sieve
     /**
      * Sends the CAPABILITY command
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error otherwise.
+     * @return boolean  True on success, PEAR_Error otherwise.
      */
     function _cmdCapability()
     {
         if (NET_SIEVE_STATE_DISCONNECTED == $this->_state) {
             return $this->_pear->raiseError('Not currently connected', 1);
         }
-
         $res = $this->_doCmd('CAPABILITY');
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
-
         $this->_parseCapability($res);
-
         return true;
     }
 
@@ -1175,7 +1130,7 @@ class Net_Sieve
     function _parseCapability($data)
     {
         // Clear the cached capabilities.
-        $this->_capability = ['sasl' => [], 'extensions' => []];
+        $this->_capability = array('sasl' => array(), 'extensions' => array());
 
         $data = preg_split('/\r?\n/', $this->_toUpper($data), -1, PREG_SPLIT_NO_EMPTY);
 
@@ -1212,24 +1167,21 @@ class Net_Sieve
      *
      * @param string $cmd The command to send.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _sendCmd($cmd)
     {
         $status = $this->_sock->getStatus();
-        if ($status instanceof PEAR_Error || $status['eof']) {
+        if (is_a($status, 'PEAR_Error') || $status['eof']) {
             return $this->_pear->raiseError('Failed to write to socket: connection lost');
         }
-
         $error = $this->_sock->write($cmd . "\r\n");
-        if ($error instanceof PEAR_Error) {
+        if (is_a($error, 'PEAR_Error')) {
             return $this->_pear->raiseError(
                 'Failed to write to socket: ' . $error->getMessage()
             );
         }
-
         $this->_debug("C: $cmd");
-        return null;
     }
 
     /**
@@ -1237,7 +1189,7 @@ class Net_Sieve
      *
      * @param string $str The string to send.
      *
-     * @return PEAR_Error|null
+     * @return void
      */
     function _sendStringResponse($str)
     {
@@ -1247,12 +1199,12 @@ class Net_Sieve
     /**
      * Receives a single line from the server.
      *
-     * @return string|PEAR_Error The server response line or PEAR_Error.
+     * @return string  The server response line.
      */
     function _recvLn()
     {
         $lastline = $this->_sock->gets(8192);
-        if ($lastline instanceof PEAR_Error) {
+        if (is_a($lastline, 'PEAR_Error')) {
             return $this->_pear->raiseError(
                 'Failed to read from socket: ' . $lastline->getMessage()
             );
@@ -1271,7 +1223,7 @@ class Net_Sieve
     /**
      * Receives a number of bytes from the server.
      *
-     * @param int $length Number of bytes to read.
+     * @param integer $length Number of bytes to read.
      *
      * @return string The server response.
      */
@@ -1290,8 +1242,8 @@ class Net_Sieve
     /**
      * Send a command and retrieves a response from the server.
      *
-     * @param string $cmd  The command to send.
-     * @param bool   $auth Whether this is an authentication command.
+     * @param string  $cmd  The command to send.
+     * @param boolean $auth Whether this is an authentication command.
      *
      * @return string|PEAR_Error Reponse string if an OK response, PEAR_Error
      *                           if a NO response.
@@ -1302,7 +1254,7 @@ class Net_Sieve
         while ($referralCount < $this->_maxReferralCount) {
             if (strlen($cmd)) {
                 $error = $this->_sendCmd($cmd);
-                if ($error instanceof PEAR_Error) {
+                if (is_a($error, 'PEAR_Error')) {
                     return $error;
                 }
             }
@@ -1310,7 +1262,7 @@ class Net_Sieve
             $response = '';
             while (true) {
                 $line = $this->_recvLn();
-                if ($line instanceof PEAR_Error) {
+                if (is_a($line, 'PEAR_Error')) {
                     return $line;
                 }
 
@@ -1333,7 +1285,7 @@ class Net_Sieve
 
                 if (preg_match('/^BYE/i', $line)) {
                     $error = $this->disconnect(false);
-                    if ($error instanceof PEAR_Error) {
+                    if (is_a($error, 'PEAR_Error')) {
                         return $this->_pear->raiseError(
                             'Cannot handle BYE, the error was: '
                             . $error->getMessage(),
@@ -1350,7 +1302,7 @@ class Net_Sieve
                             $this->_data['host']
                         );
                         $error = $this->_handleConnectAndLogin();
-                        if ($error instanceof PEAR_Error) {
+                        if (is_a($error, 'PEAR_Error')) {
                             return $this->_pear->raiseError(
                                 'Cannot follow referral to '
                                 . $this->_data['host'] . ', the error was: '
@@ -1396,28 +1348,20 @@ class Net_Sieve
      *
      * @param string $userMethod Only consider this method as available.
      *
-     * @return string|PEAR_Error The name of the best supported authentication method or
-     *                           a PEAR_Error object on failure.
+     * @return string  The name of the best supported authentication method or
+     *                 a PEAR_Error object on failure.
      */
     function _getBestAuthMethod($userMethod = null)
     {
         if (!isset($this->_capability['sasl'])) {
             return $this->_pear->raiseError('This server doesn\'t support any authentication methods. SASL problem?');
         }
-
         if (!$this->_capability['sasl']) {
             return $this->_pear->raiseError('This server doesn\'t support any authentication methods.');
         }
 
         if ($userMethod) {
-            // special case of OAUTH, use the supported method
-            if ($userMethod === 'OAUTH') {
-                foreach (['OAUTHBEARER', 'XOAUTH2'] as $method) {
-                    if (in_array($method, $this->_capability['sasl'])) {
-                        return $method;
-                    }
-                }
-            } elseif (in_array($userMethod, $this->_capability['sasl'])) {
+            if (in_array($userMethod, $this->_capability['sasl'])) {
                 return $userMethod;
             }
 
@@ -1442,12 +1386,12 @@ class Net_Sieve
     /**
      * Starts a TLS connection.
      *
-     * @return bool|PEAR_Error True on success, PEAR_Error on failure.
+     * @return boolean  True on success, PEAR_Error on failure.
      */
     function _startTLS()
     {
         $res = $this->_doCmd('STARTTLS');
-        if ($res instanceof PEAR_Error) {
+        if (is_a($res, 'PEAR_Error')) {
             return $res;
         }
 
@@ -1485,8 +1429,10 @@ class Net_Sieve
         // Query the server capabilities again now that we are under encryption.
         if (empty($this->_capability['implementation'])) {
             $res = $this->_cmdCapability();
-            if ($res instanceof PEAR_Error) {
-                return $this->_pear->raiseError('Failed to connect, server said: ' . $res->getMessage(), 2);
+            if (is_a($res, 'PEAR_Error')) {
+                return $this->_pear->raiseError(
+                    'Failed to connect, server said: ' . $res->getMessage(), 2
+                );
             }
         }
 
@@ -1498,14 +1444,14 @@ class Net_Sieve
      *
      * @param string $string A string.
      *
-     * @return int The length of the string.
+     * @return integer  The length of the string.
      */
     function _getLineLength($string)
     {
         if (extension_loaded('mbstring')) {
-            return mb_strlen((string) $string, '8bit');
+            return mb_strlen($string, '8bit');
         } else {
-            return strlen((string) $string);
+            return strlen($string);
         }
     }
 
@@ -1514,13 +1460,13 @@ class Net_Sieve
      *
      * @param string $string The string to convert to lowercase.
      *
-     * @return string The lowercased string, based on ASCII encoding.
+     * @return string  The lowercased string, based on ASCII encoding.
      */
     function _toUpper($string)
     {
-        $language = setlocale(LC_CTYPE, '');
+        $language = setlocale(LC_CTYPE, 0);
         setlocale(LC_CTYPE, 'C');
-        $string = strtoupper((string) $string);
+        $string = strtoupper($string);
         setlocale(LC_CTYPE, $language);
         return $string;
     }
@@ -1534,8 +1480,6 @@ class Net_Sieve
      */
     function _escape($string)
     {
-        $string = (string) $string;
-
         // Some implementations don't allow UTF-8 characters in quoted-string,
         // use literal-c2s.
         if (preg_match('/[^\x01-\x09\x0B-\x0C\x0E-\x7F]/', $string)) {
@@ -1556,7 +1500,7 @@ class Net_Sieve
     {
         if ($this->_debug) {
             if ($this->_debug_handler) {
-                call_user_func_array($this->_debug_handler, [$this, $message]);
+                call_user_func_array($this->_debug_handler, array(&$this, $message));
             } else {
                 echo "$message\n";
             }

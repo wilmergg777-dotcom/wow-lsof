@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -21,58 +21,57 @@
 /**
  * Logical representation of a vcard-based address record
  * Provides functions to parse and export vCard data format
+ *
+ * @package    Framework
+ * @subpackage Addressbook
  */
 class rcube_vcard
 {
     private static $values_decoded = false;
     private $raw = [
         'FN' => [],
-        'N' => [['', '', '', '', '']],
+        'N'  => [['','','','','']],
     ];
     private static $fieldmap = [
-        'phone' => 'TEL',
+        'phone'    => 'TEL',
         'birthday' => 'BDAY',
-        'website' => 'URL',
-        'notes' => 'NOTE',
-        'email' => 'EMAIL',
-        'address' => 'ADR',
+        'website'  => 'URL',
+        'notes'    => 'NOTE',
+        'email'    => 'EMAIL',
+        'address'  => 'ADR',
         'jobtitle' => 'TITLE',
-        'department' => 'X-DEPARTMENT',
-        'gender' => 'X-GENDER',
-        'maidenname' => 'X-MAIDENNAME',
+        'department'  => 'X-DEPARTMENT',
+        'gender'      => 'X-GENDER',
+        'maidenname'  => 'X-MAIDENNAME',
         'anniversary' => 'X-ANNIVERSARY',
-        'assistant' => 'X-ASSISTANT',
-        'manager' => 'X-MANAGER',
-        'spouse' => 'X-SPOUSE',
-        'edit' => 'X-AB-EDIT',
-        'groups' => 'CATEGORIES',
+        'assistant'   => 'X-ASSISTANT',
+        'manager'     => 'X-MANAGER',
+        'spouse'      => 'X-SPOUSE',
+        'edit'        => 'X-AB-EDIT',
+        'groups'      => 'CATEGORIES',
     ];
     private $typemap = [
-        'IPHONE' => 'mobile',
-        'CELL' => 'mobile',
+        'IPHONE'   => 'mobile',
+        'CELL'     => 'mobile',
         'WORK,FAX' => 'workfax',
-        'WORK,CELL' => 'other',
-        'HOME,FAX' => 'homefax',
-        'OTHER,FAX' => 'other',
-        'FAX' => 'homefax',
     ];
     private $phonetypemap = [
-        'HOME1' => 'HOME',
-        'BUSINESS1' => 'WORK',
-        'BUSINESS2' => 'WORK2',
+        'HOME1'       => 'HOME',
+        'BUSINESS1'   => 'WORK',
+        'BUSINESS2'   => 'WORK2',
         'BUSINESSFAX' => 'WORK,FAX',
-        'MOBILE' => 'CELL',
+        'MOBILE'      => 'CELL',
     ];
     private $addresstypemap = [
         'BUSINESS' => 'WORK',
     ];
     private $immap = [
         'X-JABBER' => 'jabber',
-        'X-ICQ' => 'icq',
-        'X-MSN' => 'msn',
-        'X-AIM' => 'aim',
-        'X-YAHOO' => 'yahoo',
-        'X-SKYPE' => 'skype',
+        'X-ICQ'    => 'icq',
+        'X-MSN'    => 'msn',
+        'X-AIM'    => 'aim',
+        'X-YAHOO'  => 'yahoo',
+        'X-SKYPE'  => 'skype',
         'X-SKYPE-USERNAME' => 'skype',
     ];
 
@@ -86,6 +85,7 @@ class rcube_vcard
     public $email = [];
 
     public static $eol = "\r\n";
+
 
     /**
      * Constructor
@@ -121,28 +121,26 @@ class rcube_vcard
         $this->raw = self::vcard_decode(self::cleanup($vcard));
 
         // resolve charset parameters
-        if (empty($charset)) {
+        if ($charset == null) {
             $this->raw = self::charset_convert($this->raw);
         }
         // vcard has encoded values and charset should be detected
-        // @phpstan-ignore-next-line
-        elseif (self::$values_decoded) {
-            if ($detect) {
-                $charset = self::detect_encoding(self::vcard_encode($this->raw));
-            }
-            if ($charset != RCUBE_CHARSET) {
-                $this->raw = self::charset_convert($this->raw, $charset);
-            }
+        else if (
+            $detect && self::$values_decoded
+            && ($detected_charset = self::detect_encoding(self::vcard_encode($this->raw)))
+            && $detected_charset != RCUBE_CHARSET
+        ) {
+            $this->raw = self::charset_convert($this->raw, $detected_charset);
         }
 
         // find well-known address fields
-        $this->displayname = $this->raw['FN'][0][0] ?? '';
-        $this->surname = $this->raw['N'][0][0] ?? '';
-        $this->firstname = $this->raw['N'][0][1] ?? '';
-        $this->middlename = $this->raw['N'][0][2] ?? '';
-        $this->nickname = $this->raw['NICKNAME'][0][0] ?? '';
-        $this->organization = $this->raw['ORG'][0][0] ?? '';
-        $this->business = (isset($this->raw['X-ABSHOWAS'][0][0]) && $this->raw['X-ABSHOWAS'][0][0] == 'COMPANY')
+        $this->displayname  = isset($this->raw['FN'][0][0]) ? $this->raw['FN'][0][0] : null;
+        $this->surname      = isset($this->raw['N'][0][0]) ? $this->raw['N'][0][0] : null;
+        $this->firstname    = isset($this->raw['N'][0][1]) ? $this->raw['N'][0][1] : null;
+        $this->middlename   = isset($this->raw['N'][0][2]) ? $this->raw['N'][0][2] : null;
+        $this->nickname     = isset($this->raw['NICKNAME'][0][0]) ? $this->raw['NICKNAME'][0][0] : null;
+        $this->organization = isset($this->raw['ORG'][0][0]) ? $this->raw['ORG'][0][0] : null;
+        $this->business     = (isset($this->raw['X-ABSHOWAS'][0][0]) && $this->raw['X-ABSHOWAS'][0][0] == 'COMPANY')
             || (!empty($this->organization) && isset($this->raw['N'][0]) && @implode('', (array) $this->raw['N'][0]) === '');
 
         if (!empty($this->raw['EMAIL'])) {
@@ -172,13 +170,13 @@ class rcube_vcard
      */
     public function get_assoc()
     {
-        $out = ['name' => $this->displayname];
+        $out     = ['name' => $this->displayname];
         $typemap = $this->typemap;
 
         // copy name fields to output array
         foreach (['firstname', 'surname', 'middlename', 'nickname', 'organization'] as $col) {
-            if (is_string($this->{$col}) && strlen($this->{$col})) {
-                $out[$col] = $this->{$col};
+            if (strlen($this->$col)) {
+                $out[$col] = $this->$col;
             }
         }
 
@@ -198,25 +196,23 @@ class rcube_vcard
 
             foreach ((array) $this->raw[$tag] as $i => $raw) {
                 if (is_array($raw)) {
-                    $key = $col;
+                    $k       = -1;
+                    $key     = $col;
                     $subtype = '';
 
-                    if (!empty($raw['type']) && is_array($raw['type'])) {
+                    if (!empty($raw['type'])) {
                         $raw['type'] = array_map('strtolower', $raw['type']);
 
                         $combined = implode(',', array_diff($raw['type'], ['internet', 'pref']));
                         $combined = strtoupper($combined);
-                        $k = -1;
 
                         if (!empty($typemap[$combined])) {
                             $subtype = $typemap[$combined];
-                        } elseif (!empty($typemap[$raw['type'][++$k]])) {
+                        }
+                        else if (!empty($typemap[$raw['type'][++$k]])) {
                             $subtype = $typemap[$raw['type'][$k]];
-                        } elseif ($tag == 'TEL' && $raw['type'][$k] == 'pref') {
-                            $subtype = 'main';
-                        } elseif ($tag == 'EMAIL' && $raw['type'][$k] == 'pref') {
-                            $subtype = 'other';
-                        } else {
+                        }
+                        else {
                             $subtype = $raw['type'][$k];
                         }
 
@@ -225,7 +221,8 @@ class rcube_vcard
                             if (!empty($raw['type'][$k])) {
                                 if (!empty($typemap[$raw['type'][$k]])) {
                                     $subtype = $typemap[$raw['type'][$k]];
-                                } else {
+                                }
+                                else {
                                     $subtype = $raw['type'][$k];
                                 }
                             }
@@ -238,8 +235,8 @@ class rcube_vcard
                             if (!is_numeric($k) && $v === true && ($k = strtolower($k))
                                 && !in_array($k, ['pref', 'internet', 'voice', 'base64'])
                             ) {
-                                $k_uc = strtoupper($k);
-                                $subtype = !empty($typemap[$k_uc]) ? $typemap[$k_uc] : $k;
+                                $k_uc    = strtoupper($k);
+                                $subtype = $typemap[$k_uc] ?: $k;
                                 break;
                             }
                         }
@@ -256,7 +253,6 @@ class rcube_vcard
 
                     // split ADR values into assoc array
                     if ($tag == 'ADR') {
-                        $value = [];
                         if (isset($raw[2])) {
                             $value['street'] = $raw[2];
                         }
@@ -275,12 +271,14 @@ class rcube_vcard
                         $out[$key][] = $value;
                     }
                     // support vCard v4 date format (YYYYMMDD)
-                    elseif ($tag == 'BDAY' && preg_match('/^([12][90]\d\d)([01]\d)([0123]\d)$/', $raw[0], $m)) {
+                    else if ($tag == 'BDAY' && preg_match('/^([12][90]\d\d)([01]\d)([0123]\d)$/', $raw[0], $m)) {
                         $out[$key][] = sprintf('%04d-%02d-%02d', intval($m[1]), intval($m[2]), intval($m[3]));
-                    } else {
+                    }
+                    else {
                         $out[$key][] = $raw[0];
                     }
-                } else {
+                }
+                else {
                     $out[$col][] = $raw;
                 }
             }
@@ -290,7 +288,7 @@ class rcube_vcard
         foreach ($this->immap as $tag => $type) {
             if (!empty($this->raw[$tag])) {
                 foreach ((array) $this->raw[$tag] as $i => $raw) {
-                    $out['im:' . $type][] = $raw[0];
+                    $out['im:'.$type][] = $raw[0];
                 }
             }
         }
@@ -306,7 +304,7 @@ class rcube_vcard
     /**
      * Convert the data structure into a vcard 3.0 string
      *
-     * @param bool $folded Use RFC2425 folding
+     * @param bool $folder Use RFC2425 folding
      *
      * @return string vCard output
      */
@@ -319,7 +317,7 @@ class rcube_vcard
     /**
      * Clear the given fields in the loaded vcard data
      *
-     * @param array $fields List of field names to be reset
+     * @param array List of field names to be reset
      */
     public function reset($fields = [])
     {
@@ -333,7 +331,7 @@ class rcube_vcard
         }
 
         if (empty($this->raw['N'])) {
-            $this->raw['N'] = [['', '', '', '', '']];
+            $this->raw['N'] = [['','','','','']];
         }
 
         if (empty($this->raw['FN'])) {
@@ -352,109 +350,120 @@ class rcube_vcard
      */
     public function set($field, $value, $type = 'HOME')
     {
-        $field = strtolower($field);
-        $type_uc = strtoupper((string) $type);
+        $field   = strtolower($field);
+        $type_uc = strtoupper($type);
 
         switch ($field) {
-            case 'name':
-            case 'displayname':
-                $this->raw['FN'][0][0] = $this->displayname = $value;
-                break;
-            case 'surname':
-                $this->raw['N'][0][0] = $this->surname = $value;
-                break;
-            case 'firstname':
-                $this->raw['N'][0][1] = $this->firstname = $value;
-                break;
-            case 'middlename':
-                $this->raw['N'][0][2] = $this->middlename = $value;
-                break;
-            case 'prefix':
-                $this->raw['N'][0][3] = $value;
-                break;
-            case 'suffix':
-                $this->raw['N'][0][4] = $value;
-                break;
-            case 'nickname':
-                $this->raw['NICKNAME'][0][0] = $this->nickname = $value;
-                break;
-            case 'organization':
-                $this->raw['ORG'][0][0] = $this->organization = $value;
-                break;
-            case 'photo':
-                if (str_starts_with($value, 'http:')) {
-                    // TODO: fetch file from URL and save it locally?
-                    $this->raw['PHOTO'][0] = [0 => $value, 'url' => true];
-                } else {
-                    $this->raw['PHOTO'][0] = [0 => $value, 'base64' => (bool) preg_match('![^a-z0-9/=+-]!i', $value)];
-                }
+        case 'name':
+        case 'displayname':
+            $this->raw['FN'][0][0] = $this->displayname = $value;
+            break;
 
+        case 'surname':
+            $this->raw['N'][0][0] = $this->surname = $value;
+            break;
+
+        case 'firstname':
+            $this->raw['N'][0][1] = $this->firstname = $value;
+            break;
+
+        case 'middlename':
+            $this->raw['N'][0][2] = $this->middlename = $value;
+            break;
+
+        case 'prefix':
+            $this->raw['N'][0][3] = $value;
+            break;
+
+        case 'suffix':
+            $this->raw['N'][0][4] = $value;
+            break;
+
+        case 'nickname':
+            $this->raw['NICKNAME'][0][0] = $this->nickname = $value;
+            break;
+
+        case 'organization':
+            $this->raw['ORG'][0][0] = $this->organization = $value;
+            break;
+
+        case 'photo':
+            if (strpos($value, 'http:') === 0) {
+                // TODO: fetch file from URL and save it locally?
+                $this->raw['PHOTO'][0] = [0 => $value, 'url' => true];
+            }
+            else {
+                $this->raw['PHOTO'][0] = [0 => $value, 'base64' => (bool) preg_match('![^a-z0-9/=+-]!i', $value)];
+            }
+            break;
+
+        case 'email':
+            $this->raw['EMAIL'][] = [0 => $value, 'type' => array_filter(['INTERNET', $type_uc])];
+            $this->email[] = $value;
+            break;
+
+        case 'im':
+            // save IM subtypes into extension fields
+            $typemap = array_flip($this->immap);
+            if (!empty($typemap[strtolower($type)])) {
+                $field = $typemap[strtolower($type)];
+                $this->raw[$field][] = [$value];
+            }
+            break;
+
+        case 'birthday':
+        case 'anniversary':
+            if (($val = rcube_utils::anytodatetime($value)) && !empty(self::$fieldmap[$field])) {
+                $fn = self::$fieldmap[$field];
+                $this->raw[$fn][] = [0 => $val->format('Y-m-d'), 'value' => ['date']];
+            }
+            break;
+
+        case 'address':
+            if (!empty($this->addresstypemap[$type_uc])) {
+                $type = $this->addresstypemap[$type_uc];
+            }
+
+            if (empty($value[0])) {
+                $value = [
+                    '',
+                    '',
+                    isset($value['street']) ? $value['street'] : '',
+                    isset($value['locality']) ? $value['locality'] : '',
+                    isset($value['region']) ? $value['region'] : '',
+                    isset($value['zipcode']) ? $value['zipcode'] : '',
+                    isset($value['country']) ? $value['country'] : '',
+                ];
+            }
+
+            // fall through if not empty
+            if (!strlen(@implode('', $value))) {
                 break;
-            case 'email':
-                $this->raw['EMAIL'][] = [0 => $value, 'type' => array_filter(['INTERNET', $type_uc])];
-                $this->email[] = $value;
-                break;
-            case 'im':
-                // save IM subtypes into extension fields
-                $typemap = array_flip($this->immap);
-                if (!empty($typemap[strtolower($type)])) {
-                    $field = $typemap[strtolower($type)];
-                    $this->raw[$field][] = [$value];
-                }
+            }
 
-                break;
-            case 'birthday':
-            case 'anniversary':
-                if (($val = rcube_utils::anytodatetime($value)) && !empty(self::$fieldmap[$field])) {
-                    $fn = self::$fieldmap[$field];
-                    $this->raw[$fn][] = [0 => $val->format('Y-m-d'), 'value' => ['date']];
-                }
+        default:
+            if ($field == 'phone' && !empty($this->phonetypemap[$type_uc])) {
+                $type = $this->phonetypemap[$type_uc];
+            }
 
-                break;
-            case 'address':
-                if (!empty($this->addresstypemap[$type_uc])) {
-                    $type = $this->addresstypemap[$type_uc];
-                }
+            if (!empty(self::$fieldmap[$field])) {
+                $tag = self::$fieldmap[$field];
 
-                if (empty($value[0])) {
-                    $value = [
-                        '',
-                        '',
-                        $value['street'] ?? '',
-                        $value['locality'] ?? '',
-                        $value['region'] ?? '',
-                        $value['zipcode'] ?? '',
-                        $value['country'] ?? '',
-                    ];
-                }
-
-                // fall through if not empty
-                if (!strlen(@implode('', $value))) {
-                    break;
-                }
-
-            default:
-                if ($field == 'phone' && !empty($this->phonetypemap[$type_uc])) {
-                    $type = $this->phonetypemap[$type_uc];
-                }
-
-                if (!empty(self::$fieldmap[$field])) {
-                    $tag = self::$fieldmap[$field];
-
-                    if (is_array($value) || (is_string($value) && strlen($value))) {
-                        $this->raw[$tag][] = (array) $value;
-                        if ($type) {
-                            $index = count($this->raw[$tag]) - 1;
-                            $typemap = array_flip($this->typemap);
-                            $type_val = !empty($typemap[$type_uc]) ? $typemap[$type_uc] : $type;
-                            $this->raw[$tag][$index]['type'] = explode(',', $type_val);
-                        }
-                    } else {
-                        unset($this->raw[$tag]);
+                if (is_array($value) || strlen($value)) {
+                    $this->raw[$tag][] = (array) $value;
+                    if ($type) {
+                        $index    = count($this->raw[$tag]) - 1;
+                        $typemap  = array_flip($this->typemap);
+                        $type_val = !empty($typemap[$type_uc]) ? $typemap[$type_uc] : $type;
+                        $this->raw[$tag][$index]['type'] = explode(',', $type_val);
                     }
                 }
+                else {
+                    unset($this->raw[$tag]);
+                }
+            }
 
-                break;
+            break;
         }
     }
 
@@ -531,7 +540,6 @@ class rcube_vcard
      */
     public function extend_fieldmap($map)
     {
-        // @phpstan-ignore-next-line
         if (is_array($map)) {
             self::$fieldmap = array_merge($map, self::$fieldmap);
         }
@@ -548,13 +556,18 @@ class rcube_vcard
     {
         $out = [];
 
-        if (($charset = self::detect_encoding($data)) && $charset != RCUBE_CHARSET) {
+        // check if charsets are specified (usually vcard version < 3.0 but this is not reliable)
+        if (preg_match('/charset=/i', substr($data, 0, 2048))) {
+            $charset = null;
+        }
+        // detect charset and convert to utf-8
+        else if (($charset = self::detect_encoding($data)) && $charset != RCUBE_CHARSET) {
             $data = rcube_charset::convert($data, $charset);
             $data = preg_replace(['/^[\xFE\xFF]{2}/', '/^\xEF\xBB\xBF/', '/^\x00+/'], '', $data); // also remove BOM
             $charset = RCUBE_CHARSET;
         }
 
-        $vcard_block = '';
+        $vcard_block    = '';
         $in_vcard_block = false;
 
         foreach (preg_split("/[\r\n]+/", $data) as $line) {
@@ -562,19 +575,11 @@ class rcube_vcard
                 $vcard_block .= $line . "\n";
             }
 
-            // A folded/continuation line starts with whitespace (RFC 2426) and
-            // must never be mistaken for a block boundary. It is already kept as
-            // content above, so skip the boundary checks for it.
-            if (isset($line[0]) && ($line[0] === ' ' || $line[0] === "\t")) {
-                continue;
-            }
-
             $line = trim($line);
 
             if (preg_match('/^END:VCARD$/i', $line)) {
                 // parse vcard
-                $obj = new self($vcard_block, $charset, false, self::$fieldmap);
-
+                $obj = new rcube_vcard($vcard_block, $charset, true, self::$fieldmap);
                 // FN and N is required by vCard format (RFC 2426)
                 // on import we can be less restrictive, let's addressbook decide
                 if (!empty($obj->displayname) || !empty($obj->surname) || !empty($obj->firstname) || !empty($obj->email)) {
@@ -582,8 +587,9 @@ class rcube_vcard
                 }
 
                 $in_vcard_block = false;
-            } elseif (preg_match('/^BEGIN:VCARD$/i', $line)) {
-                $vcard_block = $line . "\n";
+            }
+            else if (preg_match('/^BEGIN:VCARD$/i', $line)) {
+                $vcard_block    = $line . "\n";
                 $in_vcard_block = true;
             }
         }
@@ -601,22 +607,23 @@ class rcube_vcard
     public static function cleanup($vcard)
     {
         // convert Apple X-ABRELATEDNAMES into X-* fields for better compatibility
-        $vcard = self::item_label_replace($vcard, 'X-ABRELATEDNAMES', '', ['rcube_vcard', 'x_abrelatednames_callback']);
-
-        // convert special types (like Skype) to normal type='skype' classes
-        $vcard = self::item_label_replace($vcard, 'TEL|EMAIL|URL', 'i', static function ($matches) {
-            return $matches[2] . ';type=' . $matches[5] . $matches[3] . ':' . $matches[4];
-        });
+        $vcard = preg_replace_callback(
+            '/item(\d+)\.(X-ABRELATEDNAMES)([^:]*?):(.*?)item\1.X-ABLabel:(?:_\$!<)?([\w() -]*)(?:>!\$_)?./s',
+            ['rcube_vcard', 'x_abrelatednames_callback'],
+            $vcard);
 
         // Cleanup
         $vcard = preg_replace(
             [
+                // convert special types (like Skype) to normal type='skype' classes with this simple regex ;)
+                '/item(\d+)\.(TEL|EMAIL|URL)([^:]*?):(.*?)item\1.X-ABLabel:(?:_\$!<)?([\w() -]*)(?:>!\$_)?./si',
                 '/^item\d*\.X-AB.*$/mi',  // remove cruft like item1.X-AB*
-                '/^[a-z0-9-]+\./mi',      // strip RFC 6350 group prefix, e.g. item1.ADR or HOME.EMAIL becomes ADR/EMAIL
+                '/^item\d*\./mi',         // remove item1.ADR instead of ADR
                 '/\n+/',                  // remove empty lines
                 '/^(N:[^;\r\n]*)$/m',     // if N doesn't have any semicolons, add some
             ],
             [
+                '\2;type=\5\3:\4',
                 '',
                 '',
                 "\n",
@@ -643,90 +650,7 @@ class rcube_vcard
      */
     private static function x_abrelatednames_callback($matches)
     {
-        return 'X-' . strtoupper($matches[5]) . $matches[3] . ':' . $matches[4];
-    }
-
-    /**
-     * Apply Apple item labels: replace each itemN.<property> that has an itemN.X-ABLabel
-     * further on, using the callback.
-     *
-     * Gives the same result as preg_replace_callback() with the regular expression
-     * '/item(\d+)\.(<properties>)([^:]*?):(.*?)item\1.X-ABLabel:(?:_\$!<)?([\w() -]*)(?:>!\$_)?./s<flags>'.
-     * With that expression each property without a label further on searches to the end of the text,
-     * so the time grows with the number of such properties times the text size. Here the labels
-     * are found once, and each property only looks up the next label of its item number.
-     *
-     * @param string   $vcard      vCard block
-     * @param string   $properties Property names, separated with |
-     * @param string   $flags      Regular expression flags ('i' or '')
-     * @param callable $callback   Function that gets the matches array and returns the replacement
-     *
-     * @return string vCard block
-     */
-    private static function item_label_replace($vcard, $properties, $flags, $callback)
-    {
-        // find all labels, with their start and end position, by item number
-        $labels = [];
-        if (preg_match_all('/item(\d+).X-ABLabel:/s' . $flags, $vcard, $matches, \PREG_OFFSET_CAPTURE | \PREG_SET_ORDER)) {
-            foreach ($matches as $m) {
-                $labels[$m[1][0]][] = [$m[0][1], $m[0][1] + strlen($m[0][0])];
-            }
-        }
-
-        $result = '';
-        $offset = 0;
-        $pos = 0;
-        $colon = -1;
-        $next = [];
-
-        while ($labels && preg_match('/item(\d+)\.(' . $properties . ')/s' . $flags, $vcard, $m, \PREG_OFFSET_CAPTURE, $pos)) {
-            $start = $m[0][1];
-            $num = $m[1][0];
-            $name_end = $start + strlen($m[0][0]);
-            $pos = $start + 1;
-
-            if (empty($labels[$num])) {
-                continue;
-            }
-
-            // the property parameters end at the first colon
-            if ($colon < $name_end && ($colon = strpos($vcard, ':', $name_end)) === false) {
-                break;
-            }
-
-            // the first label of the same item number after the colon
-            $idx = $next[$num] ?? 0;
-            while (isset($labels[$num][$idx]) && $labels[$num][$idx][0] <= $colon) {
-                $idx++;
-            }
-            $next[$num] = $idx;
-
-            if (!isset($labels[$num][$idx])) {
-                continue;
-            }
-
-            [$label_start, $label_end] = $labels[$num][$idx];
-
-            // the label value, and one more character (fails only at the end of the text)
-            if (!preg_match('/(?:_\$!<)?([\w() -]*)(?:>!\$_)?./As', $vcard, $value, 0, $label_end)) {
-                continue;
-            }
-
-            $end = $label_end + strlen($value[0]);
-            $args = [
-                substr($vcard, $start, $end - $start),
-                $num,
-                $m[2][0],
-                substr($vcard, $name_end, $colon - $name_end),
-                substr($vcard, $colon + 1, $label_start - $colon - 1),
-                $value[1],
-            ];
-
-            $result .= substr($vcard, $offset, $start - $offset) . $callback($args);
-            $offset = $pos = $end;
-        }
-
-        return $result . substr($vcard, $offset);
+        return 'X-' . strtoupper($matches[5]) . $matches[3] . ':'. $matches[4];
     }
 
     /**
@@ -769,29 +693,6 @@ class rcube_vcard
     }
 
     /**
-     * Perform vCard line unfolding.
-     *
-     * vCard 3.0/4.0 (RFC 2425/2426) folds a logical line by inserting a CRLF
-     * followed by a single whitespace, and unfolding removes both. vCard 2.1
-     * (RFC 822) instead regards "CRLF immediately followed by a LWSP-char as
-     * equivalent to the LWSP-char", i.e. the folding whitespace is kept. See #9647.
-     *
-     * @param string $vcard vCard block to unfold
-     *
-     * @return string Unfolded vCard block (with CR removed, lines delimited by LF)
-     */
-    private static function unfold($vcard)
-    {
-        $vcard = str_replace("\r", '', $vcard);
-
-        if (preg_match('/^VERSION:2\.1\s*$/im', $vcard)) {
-            return str_replace(["\n ", "\n\t"], [' ', "\t"], $vcard);
-        }
-
-        return str_replace(["\n ", "\n\t"], '', $vcard);
-    }
-
-    /**
      * Decodes a vcard block (vcard 3.0 format, unfolded) into an array structure
      *
      * @param string $vcard vCard block to parse
@@ -800,18 +701,18 @@ class rcube_vcard
      */
     private static function vcard_decode($vcard)
     {
-        // Perform line unfolding and split lines
-        $vcard = self::unfold($vcard);
-        $lines = explode("\n", $vcard);
+        // Perform RFC2425 line unfolding and split lines
+        $vcard  = preg_replace(["/\r/", "/\n\s+/"], '', $vcard);
+        $lines  = explode("\n", $vcard);
         $result = [];
 
-        for ($i = 0; $i < count($lines); $i++) {
+        for ($i=0; $i < count($lines); $i++) {
             if (!($pos = strpos($lines[$i], ':'))) {
                 continue;
             }
 
             $prefix = substr($lines[$i], 0, $pos);
-            $data = substr($lines[$i], $pos + 1);
+            $data   = substr($lines[$i], $pos+1);
 
             if (preg_match('/^(BEGIN|END)$/i', $prefix)) {
                 continue;
@@ -820,26 +721,25 @@ class rcube_vcard
             // convert 2.1-style "EMAIL;internet;home:" to 3.0-style "EMAIL;TYPE=internet;TYPE=home:"
             if (
                 !empty($result['VERSION'])
-                && $result['VERSION'][0] == '2.1'
+                && $result['VERSION'][0] == "2.1"
                 && preg_match('/^([^;]+);([^:]+)/', $prefix, $regs2)
                 && !preg_match('/^TYPE=/i', $regs2[2])
             ) {
                 $prefix = $regs2[1];
                 foreach (explode(';', $regs2[2]) as $prop) {
-                    $prefix .= ';' . (strpos($prop, '=') ? $prop : 'TYPE=' . $prop);
+                    $prefix .= ';' . (strpos($prop, '=') ? $prop : 'TYPE='.$prop);
                 }
             }
 
-            if (preg_match_all('/([^\;]+);?/', $prefix, $regs2)) {
+            if (preg_match_all('/([^\\;]+);?/', $prefix, $regs2)) {
                 $entry = [];
                 $field = strtoupper($regs2[1][0]);
-                $enc = null;
+                $enc   = null;
 
                 foreach ($regs2[1] as $attrid => $attr) {
                     $attr = preg_replace('/[\s\t\n\r\0\x0B]/', '', $attr);
-                    [$key, $value] = rcube_utils::explode('=', $attr);
 
-                    if ($value) {
+                    if ((@list($key, $value) = explode('=', $attr)) && $value) {
                         if ($key == 'ENCODING') {
                             $value = strtoupper($value);
                             // add next line(s) to value string if QP line end detected
@@ -849,17 +749,20 @@ class rcube_vcard
                                 }
                             }
                             $enc = $value == 'BASE64' ? 'B' : $value;
-                        } else {
+                        }
+                        else {
                             $lc_key = strtolower($key);
-                            $value = (array) self::vcard_unquote($value, ',');
+                            $value  = (array) self::vcard_unquote($value, ',');
 
                             if (array_key_exists($lc_key, $entry)) {
                                 $entry[$lc_key] = array_merge((array) $entry[$lc_key], $value);
-                            } else {
+                            }
+                            else {
                                 $entry[$lc_key] = $value;
                             }
                         }
-                    } elseif ($attrid > 0) {
+                    }
+                    else if ($attrid > 0) {
                         $entry[strtolower($key)] = true;  // true means attr without =value
                     }
                 }
@@ -874,7 +777,8 @@ class rcube_vcard
                     }
 
                     $data = self::decode_value($data, $enc ?: 'base64');
-                } elseif ($field == 'PHOTO') {
+                }
+                else if ($field == 'PHOTO') {
                     // vCard 4.0 data URI, "PHOTO:data:image/jpeg;base64,..."
                     if (preg_match('/^data:[a-z\/_-]+;base64,/i', $data, $m)) {
                         $entry['encoding'] = $enc = 'B';
@@ -887,7 +791,7 @@ class rcube_vcard
                     $data = self::vcard_unquote($data);
                 }
 
-                if (is_array($data) || strlen($data)) {
+                if (is_array($data) || (is_string($data) && strlen($data))) {
                     $entry = array_merge($entry, (array) $data);
                     $result[$field][] = $entry;
                 }
@@ -910,15 +814,17 @@ class rcube_vcard
     private static function decode_value($value, $encoding)
     {
         switch (strtolower($encoding)) {
-            case 'quoted-printable':
-                self::$values_decoded = true;
-                return quoted_printable_decode($value);
-            case 'base64':
-            case 'b':
-                self::$values_decoded = true;
-                return base64_decode($value);
-            default:
-                return $value;
+        case 'quoted-printable':
+            self::$values_decoded = true;
+            return quoted_printable_decode($value);
+
+        case 'base64':
+        case 'b':
+            self::$values_decoded = true;
+            return base64_decode($value);
+
+        default:
+            return $value;
         }
     }
 
@@ -929,7 +835,7 @@ class rcube_vcard
      *
      * @return string vCard encoded string
      */
-    public static function vcard_encode($data)
+    static function vcard_encode($data)
     {
         $vcard = '';
 
@@ -948,8 +854,8 @@ class rcube_vcard
             $data['N'][0][] = '';
         }
 
-        foreach ((array) $data as $type => $entries) {
-            foreach ((array) $entries as $entry) {
+        foreach ((array)$data as $type => $entries) {
+            foreach ((array)$entries as $entry) {
                 $attr = '';
                 if (is_array($entry)) {
                     $value = [];
@@ -959,33 +865,27 @@ class rcube_vcard
                                 $attrvalues = base64_encode($attrvalues);
                             }
                             $value[] = $attrvalues;
-                        } elseif (is_bool($attrvalues)) {
+                        }
+                        else if (is_bool($attrvalues)) {
                             // true means just a tag, not tag=value, as in PHOTO;BASE64:...
                             if ($attrvalues) {
                                 // vCard v3 uses ENCODING=b (#1489183)
                                 if ($attrname == 'base64') {
-                                    $attr .= ';ENCODING=b';
-                                } else {
-                                    $attr .= strtoupper(";{$attrname}");
+                                    $attr .= ";ENCODING=b";
+                                }
+                                else {
+                                    $attr .= strtoupper(";$attrname");
                                 }
                             }
-                        } else {
-                            foreach ((array) $attrvalues as $attrvalue) {
-                                $attrname = strtoupper($attrname);
-                                // TYPE=OTHER is non-standard, TYPE=INTERNET is redundant, remove these
-                                if ($attrname == 'TYPE') {
-                                    $attrvalue = array_map('strtolower', (array) $attrvalue);
-                                    $attrvalue = array_diff($attrvalue, ['other', 'internet']);
-                                    if (empty($attrvalue)) {
-                                        continue;
-                                    }
-                                }
-
-                                $attr .= ';' . $attrname . '=' . self::vcard_quote($attrvalue, ',');
+                        }
+                        else {
+                            foreach ((array)$attrvalues as $attrvalue) {
+                                $attr .= strtoupper(";$attrname=") . self::vcard_quote($attrvalue, ',');
                             }
                         }
                     }
-                } else {
+                }
+                else {
                     $value = $entry;
                 }
 
@@ -1004,8 +904,8 @@ class rcube_vcard
     /**
      * Join indexed data array to a vcard quoted string
      *
-     * @param array|string $str Field data
-     * @param string       $sep Separator
+     * @param array  $str Field data
+     * @param string $sep Separator
      *
      * @return string Joined and quoted string
      */
@@ -1018,10 +918,10 @@ class rcube_vcard
                 $r[] = self::vcard_quote($part, $sep);
             }
 
-            return implode($sep, $r);
+            return(implode($sep, $r));
         }
 
-        return strtr($str, ['\\' => '\\\\', "\r" => '', "\n" => '\n', $sep => "\\{$sep}"]);
+        return strtr($str, ["\\" => "\\\\", "\r" => '', "\n" => '\n', $sep => "\\$sep"]);
     }
 
     /**
@@ -1037,8 +937,8 @@ class rcube_vcard
         // break string into parts separated by $sep
         if (!empty($sep)) {
             // Handle properly backslash escaping (#1488896)
-            $rep1 = ['\\\\' => "\010", "\\{$sep}" => "\007"];
-            $rep2 = ["\007" => "\\{$sep}", "\010" => '\\\\'];
+            $rep1 = ["\\\\" => "\010", "\\$sep" => "\007"];
+            $rep2 = ["\007" => "\\$sep", "\010" => "\\\\"];
 
             if (count($parts = explode($sep, strtr($str, $rep1))) > 1) {
                 $result = [];
@@ -1057,12 +957,21 @@ class rcube_vcard
         // return strtr($str, ["\r" => '', '\\\\' => '\\', '\n' => "\n", '\N' => "\n", '\,' => ',', '\;' => ';']);
 
         $str = str_replace("\r", '', $str);
+        $pos = 0;
 
-        // "\n" and "\N" are line breaks, other backslashes are removed and the next
-        // character is kept as is; a backslash at the end of the value is dropped
-        return preg_replace_callback('/\\\(.?)/s', static function ($matches) {
-            return $matches[1] == 'n' || $matches[1] == 'N' ? "\n" : $matches[1];
-        }, $str);
+        while (($pos = strpos($str, "\\", $pos)) !== false) {
+            $next = substr($str, $pos + 1, 1);
+            if ($next == 'n' || $next == 'N') {
+                $str = substr_replace($str, "\n", $pos, 2);
+            }
+            else {
+                $str = substr_replace($str, '', $pos, 1);
+            }
+
+            $pos += 1;
+        }
+
+        return $str;
     }
 
     /**
@@ -1085,7 +994,7 @@ class rcube_vcard
     }
 
     /**
-     * Returns character set of a vCard input
+     * Returns UNICODE type based on BOM (Byte Order Mark)
      *
      * @param string $string Input string to test
      *
@@ -1093,67 +1002,8 @@ class rcube_vcard
      */
     private static function detect_encoding($string)
     {
-        // Extract the plain text from the vCard, so the detection is more accurate
-        // This will for example exclude photos
+        $fallback = rcube::get_instance()->config->get('default_charset', 'ISO-8859-1'); // fallback to Latin-1
 
-        // Perform line unfolding and split lines
-        $string = self::unfold($string);
-        $lines = explode("\n", $string);
-        $string = '';
-
-        for ($i = 0, $len = count($lines); $i < $len; $i++) {
-            if (!($pos = strpos($lines[$i], ':'))) {
-                continue;
-            }
-
-            $prefix = substr($lines[$i], 0, $pos);
-
-            // We remove \0 as so it works with UTF-16/UTF-32 encodings
-            $prefix = str_replace("\0", '', $prefix);
-
-            // Take only properties that are known to contain human-readable text
-            if (!preg_match('/^(item\d+\.)?(N|FN|ORG|ADR|NOTE|TITLE|CATEGORIES)(;|$)/', $prefix)) {
-                continue;
-            }
-
-            $data = substr($lines[$i], $pos + 1);
-
-            if (preg_match('/;CHARSET=([a-z0-9-]+)/i', $prefix, $matches)) {
-                // We assume there's only one charset in the input
-                return $matches[1];
-            }
-
-            $matches = null;
-            $enc = null;
-
-            if (stripos($prefix, 'base64') || preg_match('/ENCODING=(QUOTED-PRINTABLE|B|BASE64)/i', $prefix, $matches)) {
-                $enc = $matches ? strtoupper($matches[1]) : 'BASE64';
-                // add next line(s) to value string if QP line end detected
-                if ($enc == 'QUOTED-PRINTABLE') {
-                    while (preg_match('/=$/', $lines[$i])) {
-                        $data .= "\n" . $lines[++$i];
-                    }
-                }
-
-                $data = self::decode_value($data, $enc);
-            }
-
-            if (!$enc || $enc == 'QUOTED-PRINTABLE') {
-                $data = self::vcard_unquote($data);
-            }
-
-            if (is_array($data)) {
-                $data = implode(' ', array_filter($data));
-            }
-
-            $string .= $data . ' ';
-
-            // 100 KB should be enough for charset check
-            if (strlen($string) > 100 * 1024) {
-                break;
-            }
-        }
-
-        return rcube_charset::check($string) ?: RCUBE_CHARSET;
+        return rcube_charset::detect($string, $fallback);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  * Classes for managesieve operations (using PEAR::Net_Sieve)
  *
  * Copyright (C) The Roundcube Dev Team
@@ -17,54 +17,55 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program. If not, see https://www.gnu.org/licenses/.
+ * along with this program. If not, see http://www.gnu.org/licenses/.
  */
 
 // Managesieve Protocol: RFC5804
 
 class rcube_sieve
 {
-    private $sieve;           // Net_Sieve object
-    private $error = false;   // error flag
-    private $errorLines = []; // array of line numbers within sieve script which raised an error
-    private $list = [];       // scripts list
-    private $exts;            // array of supported extensions
-    private $active;          // active script name
+    private $sieve;                 // Net_Sieve object
+    private $error      = false;    // error flag
+    private $errorLines = [];       // array of line numbers within sieve script which raised an error
+    private $list       = [];       // scripts list
+    private $exts;                  // array of supported extensions
+    private $active;                // active script name
 
-    public $script;           // rcube_sieve_script object
-    public $current;          // name of currently loaded script
+    public $script;                 // rcube_sieve_script object
+    public $current;                // name of currently loaded script
 
-    public const ERROR_CONNECTION = 1;
-    public const ERROR_LOGIN = 2;
-    public const ERROR_NOT_EXISTS = 3; // script not exists
-    public const ERROR_INSTALL = 4;    // script installation
-    public const ERROR_ACTIVATE = 5;   // script activation
-    public const ERROR_DELETE = 6;     // script deletion
-    public const ERROR_INTERNAL = 7;   // internal error
-    public const ERROR_DEACTIVATE = 8; // script activation
-    public const ERROR_OTHER = 255;    // other/unknown error
+    const ERROR_CONNECTION = 1;
+    const ERROR_LOGIN      = 2;
+    const ERROR_NOT_EXISTS = 3;    // script not exists
+    const ERROR_INSTALL    = 4;    // script installation
+    const ERROR_ACTIVATE   = 5;    // script activation
+    const ERROR_DELETE     = 6;    // script deletion
+    const ERROR_INTERNAL   = 7;    // internal error
+    const ERROR_DEACTIVATE = 8;    // script activation
+    const ERROR_OTHER      = 255;  // other/unknown error
+
 
     /**
      * Object constructor
      *
-     * @param string $username  Username (for managesieve login)
-     * @param string $password  Password (for managesieve login)
-     * @param string $host      Managesieve server hostname/address
-     * @param int    $port      Managesieve server port number
-     * @param string $auth_type Managesieve authentication method
-     * @param bool   $usetls    Enable/disable TLS use
-     * @param array  $disabled  Disabled extensions
-     * @param bool   $debug     Enable/disable debugging
-     * @param string $auth_cid  Proxy authentication identifier
-     * @param string $auth_pw   Proxy authentication password
-     * @param array  $options   list of options to pass to stream_context_create()
+     * @param string  Username (for managesieve login)
+     * @param string  Password (for managesieve login)
+     * @param string  Managesieve server hostname/address
+     * @param string  Managesieve server port number
+     * @param string  Managesieve authentication method 
+     * @param boolean Enable/disable TLS use
+     * @param array   Disabled extensions
+     * @param boolean Enable/disable debugging
+     * @param string  Proxy authentication identifier
+     * @param string  Proxy authentication password
+     * @param array   List of options to pass to stream_context_create().
      */
     public function __construct($username, $password = '', $host = 'localhost', $port = 4190,
         $auth_type = null, $usetls = true, $disabled = [], $debug = false,
         $auth_cid = null, $auth_pw = null, $options = [], $gssapi_principal = null,
         $gssapi_cname = null)
     {
-        $this->sieve = new \Net_Sieve();
+        $this->sieve = new Net_Sieve();
 
         if ($debug) {
             $this->sieve->setDebug(true, [$this, 'debug_handler']);
@@ -80,15 +81,14 @@ class rcube_sieve
 
         $result = $this->sieve->connect($host, $port, $options, $usetls);
 
-        if ($result instanceof \PEAR_Error) {
-            $this->_set_error(self::ERROR_CONNECTION);
-            return;
+        if (is_a($result, 'PEAR_Error')) {
+            return $this->_set_error(self::ERROR_CONNECTION);
         }
 
         $authz = null;
 
         if (!empty($auth_cid)) {
-            $authz = $username;
+            $authz    = $username;
             $username = $auth_cid;
         }
 
@@ -96,16 +96,10 @@ class rcube_sieve
             $password = $auth_pw;
         }
 
-        // @phpstan-ignore-next-line
-        if ($username === null || $username === '' || $password === null || $password === '') {
-            return;
-        }
-
         $result = $this->sieve->login($username, $password, $auth_type ? strtoupper($auth_type) : null, $authz);
 
-        if ($result instanceof \PEAR_Error) {
-            $this->_set_error(self::ERROR_LOGIN);
-            return;
+        if (is_a($result, 'PEAR_Error')) {
+            return $this->_set_error(self::ERROR_LOGIN);
         }
 
         $this->exts = $this->get_extensions();
@@ -159,7 +153,7 @@ class rcube_sieve
         }
 
         $result = $this->sieve->installScript($name, $script);
-        if ($result instanceof \PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $this->_set_error(self::ERROR_INSTALL);
         }
 
@@ -181,16 +175,21 @@ class rcube_sieve
 
         $result = $this->sieve->installScript($name, $content);
 
-        if ($result instanceof \PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             $rawErrorMessage = $result->getMessage();
-            $errMessages = preg_split("/{$name}:/", $rawErrorMessage);
+            $errMessages = preg_split("/$name:/", $rawErrorMessage);
 
             if (count($errMessages) > 0) {
                 foreach ($errMessages as $singleError) {
                     $res = preg_match('/line (\d+):(.*)/i', $singleError, $matches);
 
-                    if ($res === 1) {
-                        $this->errorLines[] = ['line' => $matches[1], 'msg' => $matches[2]];
+                    if ($res === 1 ) {
+                        if (count($matches) > 2) {
+                            $this->errorLines[] = ['line' => $matches[1], 'msg' => $matches[2]];
+                        }
+                        else {
+                            $this->errorLines[] = ['line' => $matches[1], 'msg' => null];
+                        }
                     }
                 }
             }
@@ -224,7 +223,7 @@ class rcube_sieve
 
         $result = $this->sieve->setActive($name);
 
-        if ($result instanceof \PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $this->_set_error(self::ERROR_ACTIVATE);
         }
 
@@ -244,7 +243,7 @@ class rcube_sieve
 
         $result = $this->sieve->setActive('');
 
-        if ($result instanceof \PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $this->_set_error(self::ERROR_DEACTIVATE);
         }
 
@@ -270,7 +269,7 @@ class rcube_sieve
         if ($name == $this->sieve->getActive()) {
             $result = $this->sieve->setActive('');
 
-            if ($result instanceof \PEAR_Error) {
+            if (is_a($result, 'PEAR_Error')) {
                 return $this->_set_error(self::ERROR_DELETE);
             }
 
@@ -279,7 +278,7 @@ class rcube_sieve
 
         $result = $this->sieve->removeScript($name);
 
-        if ($result instanceof \PEAR_Error) {
+        if (is_a($result, 'PEAR_Error')) {
             return $this->_set_error(self::ERROR_DELETE);
         }
 
@@ -294,8 +293,6 @@ class rcube_sieve
 
     /**
      * Gets list of supported by server Sieve extensions
-     *
-     * @return array|false
      */
     public function get_extensions()
     {
@@ -309,7 +306,7 @@ class rcube_sieve
 
         $ext = $this->sieve->getExtensions();
 
-        if ($ext instanceof \PEAR_Error) {
+        if (is_a($ext, 'PEAR_Error')) {
             return [];
         }
 
@@ -318,7 +315,7 @@ class rcube_sieve
 
         if ($this->script) {
             $supported = $this->script->get_extensions();
-            $ext = array_values(array_intersect($ext, $supported));
+            $ext       = array_values(array_intersect($ext, $supported));
         }
 
         return $ext;
@@ -326,8 +323,6 @@ class rcube_sieve
 
     /**
      * Gets list of scripts from server
-     *
-     * @return array|false
      */
     public function get_scripts()
     {
@@ -337,13 +332,13 @@ class rcube_sieve
             }
 
             $active = null;
-            $list = $this->sieve->listScripts($active);
+            $list   = $this->sieve->listScripts($active);
 
-            if ($list instanceof \PEAR_Error) {
+            if (is_a($list, 'PEAR_Error')) {
                 return $this->_set_error(self::ERROR_OTHER);
             }
 
-            $this->list = $list;
+            $this->list   = $list;
             $this->active = $active;
         }
 
@@ -427,7 +422,7 @@ class rcube_sieve
                     }
                 }
 
-                if (!empty($script->content[$idx + 1]) && $script->content[$idx + 1]['type'] != 'if') {
+                if (!empty($script->content[$idx+1]) && $script->content[$idx+1]['type'] != 'if') {
                     $script->content[$idx]['actions'][] = ['type' => 'stop'];
                 }
             }
@@ -447,7 +442,7 @@ class rcube_sieve
 
         $content = $this->sieve->getScript($name);
 
-        if ($content instanceof \PEAR_Error) {
+        if (is_a($content, 'PEAR_Error')) {
             return $this->_set_error(self::ERROR_OTHER);
         }
 
@@ -468,7 +463,7 @@ class rcube_sieve
         if ($copy) {
             $content = $this->sieve->getScript($copy);
 
-            if ($content instanceof \PEAR_Error) {
+            if (is_a($content, 'PEAR_Error')) {
                 return $this->_set_error(self::ERROR_OTHER);
             }
         }

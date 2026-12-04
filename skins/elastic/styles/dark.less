@@ -13,14 +13,33 @@
 
 html.dark-mode {
     scrollbar-color: @color-dark-scrollbar-thumb @color-dark-scrollbar-track;
+    scrollbar-width: thin;
+
+    textarea,
+    select,
+    .popover-body,
+    .popupmenu,
+    .ui-dialog-content,
+    .frame-content,
+    .formcontent,
+    .table-responsive,
+    .table-responsive-sm,
+    .scroller {
+        // Firefox does not inherit scrollbar size from the html element
+        scrollbar-width: thin;
+    }
 
     &:not(.touch) {
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
         ::-webkit-scrollbar-track {
-            background-color: @color-dark-scrollbar-track;
+            background-color: @color-dark-border;
         }
 
         ::-webkit-scrollbar-thumb {
-            background-color: @color-dark-scrollbar-thumb;
+            background-color: @color-dark-main;
         }
     }
 
@@ -248,7 +267,6 @@ html.dark-mode {
     // Lists
     // ---------------------------------
 
-    .proplist li.with-sublist > a.dropdown,
     .listing tbody td,
     .listing tbody td a,
     .listing li a {
@@ -302,6 +320,10 @@ html.dark-mode {
 
                 span.msgicon.status {
                     color: @color-dark-font;
+
+                    &.unread::before {
+                        color: darken(@color-warning, 30%);
+                    }
                 }
             }
 
@@ -576,44 +598,6 @@ html.dark-mode {
         background: @color-dark-list-selected-background;
     }
 
-    .CodeMirror-cursor {
-        border-left-color: @color-dark-input;
-    }
-
-    // Syntax highlighting (the default CodeMirror theme is meant for light backgrounds)
-    .cm-s-default {
-        .cm-keyword {
-            color: @color-dark-code-keyword;
-        }
-
-        .cm-atom,
-        .cm-builtin,
-        .cm-def {
-            color: @color-dark-code-atom;
-        }
-
-        .cm-number {
-            color: @color-dark-code-number;
-        }
-
-        .cm-operator,
-        .cm-variable-2 {
-            color: @color-dark-code-operator;
-        }
-
-        .cm-string {
-            color: @color-dark-code-string;
-        }
-
-        .cm-string-2 {
-            color: @color-dark-code-string-2;
-        }
-
-        .cm-comment {
-            color: @color-dark-code-comment;
-        }
-    }
-
     .skinselection .skinthumbnail {
         border-color: @color-dark-input-border;
         background: transparent;
@@ -789,9 +773,15 @@ html.dark-mode {
         }
 
         .tox-menu {
+            scrollbar-width: thin;
             background-color: @color-dark-popover-background;
             border-color: @color-dark-popover-border;
             box-shadow: none;
+        }
+
+        .tox-dialog__body-nav,
+        .tox-collection__group {
+            scrollbar-width: thin;
         }
 
         .tox-collection__item-caret svg {
@@ -826,7 +816,8 @@ html.dark-mode {
     // Mail preview
     // ---------------------------------
 
-    .message-part {
+    .message-part,
+    .message-htmlpart {
         border-color: @color-dark-border;
 
         blockquote {
@@ -850,7 +841,9 @@ html.dark-mode {
                 }
             }
         }
+    }
 
+    .message-part {
         span.sig {
             color: @color-dark-hint;
         }
@@ -984,6 +977,7 @@ html.dark-mode {
     }
 
     .ui-menu {
+        scrollbar-width: thin;
         background-color: @color-dark-popover-background;
         border-color: @color-dark-popover-border;
         box-shadow: none;
@@ -1057,24 +1051,6 @@ html.dark-mode {
     .bs-popover-auto[x-placement^="bottom"] > .arrow::after,
     .bs-popover-bottom > .arrow::after {
         border-bottom-color: @color-dark-popover-border;
-    }
-
-    .listing-hover-menu {
-        background-color: @color-dark-popover-background;
-        border-color: @color-dark-border;
-        box-shadow: 0 0 5px black;
-
-        a.button {
-            color: @color-dark-font;
-
-            &:hover {
-                background: transparent;
-            }
-        }
-
-        span.txt {
-            color: @color-dark-hint;
-        }
     }
 
     .nav-tabs {

@@ -122,7 +122,6 @@ class Net_LDAP3
     protected $_current_host;
     protected $_metadata;
     protected $_vlv_indexes_and_searches;
-    protected $additional_filter;
 
 
     /**
@@ -968,6 +967,7 @@ class Net_LDAP3
 
         if (empty($base_dn)) {
             $base_dn = $this->config_get('root_dn');
+            $this->_debug("Using base_dn from domain " . $this->domain . ": " . $base_dn);
         }
 
         $result = $this->search($base_dn, $filter, 'sub', array_keys($attributes));
@@ -1049,14 +1049,7 @@ class Net_LDAP3
             $this->_debug("C: Read [dn: $dn] [(objectclass=*)]");
 
             if (!empty($controls)) {
-                // the $serverctrls parameter of ldap_read() requires PHP >= 7.3
-                if (PHP_VERSION_ID >= 70300) {
-                    $ldap_result = @ldap_read($this->conn, $dn, '(objectclass=*)', $attributes, 0, -1, -1, LDAP_DEREF_NEVER, $controls);
-                }
-                else {
-                    $this->_debug("LDAP: server controls support requires PHP >= 7.3, ignoring controls");
-                    $ldap_result = @ldap_read($this->conn, $dn, '(objectclass=*)', $attributes);
-                }
+                $ldap_result = @ldap_read($this->conn, $dn, '(objectclass=*)', $attributes, 0, -1, -1, LDAP_DEREF_NEVER, $controls);
             }
             else {
                 $ldap_result = @ldap_read($this->conn, $dn, '(objectclass=*)', $attributes);
@@ -1684,7 +1677,7 @@ class Net_LDAP3
             }
 
             $controls = $this->_vlv_set_controls($sort, $this->list_page, $this->page_size,
-                $this->_vlv_search($sort, $props['search'] ?? null));
+                $this->_vlv_search($sort, $props['search']));
 
             $this->vlv_active = (bool) $controls;
         }
@@ -1737,15 +1730,7 @@ class Net_LDAP3
         // when running on a PHP with server controls support we can
         // retrieve the total count from the LDAP search result
         if ($this->vlv_active && (is_array($controls) || function_exists('ldap_parse_virtuallist_control'))) {
-            // the $serverctrls parameter of ldap_parse_result() requires PHP >= 7.3
-            if (PHP_VERSION_ID >= 70300) {
-                $parsed = ldap_parse_result($this->conn, $ldap_result, $errcode, $matcheddn, $errmsg, $referrals, $serverctrls);
-            }
-            else {
-                $parsed = @ldap_parse_result($this->conn, $ldap_result, $errcode, $matcheddn, $errmsg, $referrals);
-            }
-
-            if ($parsed) {
+            if (ldap_parse_result($this->conn, $ldap_result, $errcode, $matcheddn, $errmsg, $referrals, $serverctrls)) {
                 if (PHP_VERSION_ID >= 70300) {
                     $vlv_count   = (int) $serverctrls[self::CONTROL_VLV_RESPONSE]['value']['count'];
                     // FIXME: I don't know this is the same offset value as in ldap_parse_virtuallist_control() below
@@ -1791,7 +1776,7 @@ class Net_LDAP3
     {
         $this->_debug("Net_LDAP3::search_entries with search " . var_export($props, true));
 
-        if (!empty($props['search']) && is_array($props['search']) && array_key_exists('params', $props['search'])) {
+        if (is_array($props['search']) && array_key_exists('params', $props['search'])) {
             $_search = $this->search_filter($props['search']);
             $this->_debug("C: Search filter: $_search");
 
@@ -2549,21 +2534,21 @@ class Net_LDAP3
 
     protected function parse_attribute_level_rights($attribute_value)
     {
-        $attribute_value  = str_replace(', ', ',', $attribute_value);
-        $attribute_values = explode(',', $attribute_value);
+        $attribute_value  = str_replace(", ", ",", $attribute_value);
+        $attribute_values = explode(",", $attribute_value);
         $attribute_value  = [];
 
         foreach ($attribute_values as $access_right) {
-            $access_right_components = explode(':', $access_right);
+            $access_right_components = explode(":", $access_right);
             $access_attribute        = strtolower(array_shift($access_right_components));
             $access_value            = array_shift($access_right_components);
 
             $attribute_value[$access_attribute] = [];
 
             for ($i = 0; $i < strlen($access_value); $i++) {
-                $method = $this->attribute_level_rights_map[substr($access_value, $i, 1)] ?? null;
+                $method = $this->attribute_level_rights_map[substr($access_value, $i, 1)];
 
-                if ($method && !in_array($method, $attribute_value[$access_attribute])) {
+                if (!in_array($method, $attribute_value[$access_attribute])) {
                     $attribute_value[$access_attribute][] = $method;
                 }
             }
@@ -2577,9 +2562,9 @@ class Net_LDAP3
         $_attribute_value = [];
 
         for ($i = 0; $i < strlen($attribute_value); $i++) {
-            $method = $this->entry_level_rights_map[substr($attribute_value, $i, 1)] ?? null;
+            $method = $this->entry_level_rights_map[substr($attribute_value, $i, 1)];
 
-            if ($method && !in_array($method, $_attribute_value)) {
+            if (!in_array($method, $_attribute_value)) {
                 $_attribute_value[] = $method;
             }
         }
@@ -2591,14 +2576,14 @@ class Net_LDAP3
     {
         $metadata = $this->server_metadata();
 
-        return (array) ($metadata['supportedcontrol'] ?? []);
+        return (array) $metadata['supportedcontrol'];
     }
 
     protected function vendor_name()
     {
         $metadata = $this->server_metadata();
 
-        return (string) ($metadata['vendorname'] ?? '');
+        return (string) $metadata['vendorname'];
     }
 
     protected function server_metadata()
@@ -3194,13 +3179,15 @@ class Net_LDAP3
 
         // use cache
         $domain_dn = $this->get_cache_data($ckey);
-        $result = false;
 
         if ($domain_dn) {
             $result = $this->get_entry_attributes($domain_dn, $attributes);
 
             if (!empty($result)) {
                 $result['dn'] = $domain_dn;
+            }
+            else {
+                $result = false;
             }
         }
         else if ($domain_base_dn = $this->config_get('domain_base_dn')) {
@@ -3222,7 +3209,10 @@ class Net_LDAP3
                 $result       = $result->entries(true);
                 $domain_dn    = key($result);
 
-                if (!empty($domain_dn)) {
+                if (empty($domain_dn)) {
+                    $result = false;
+                }
+                else {
                     $result       = $result[$domain_dn];
                     $result['dn'] = $domain_dn;
 

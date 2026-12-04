@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube webmail client                     |
  |                                                                       |
@@ -20,24 +20,28 @@
 
 /**
  * Class for output generation
+ *
+ * @package    Framework
+ * @subpackage View
  */
 abstract class rcube_output
 {
     public $browser;
-    public $skins = [];
-    public $charset = RCUBE_CHARSET;
 
     protected $app;
     protected $config;
-    protected $env = [];
+    protected $charset = RCUBE_CHARSET;
+    protected $env     = [];
+    protected $skins   = [];
+
 
     /**
      * Object constructor
      */
     public function __construct()
     {
-        $this->app = rcube::get_instance();
-        $this->config = $this->app->config;
+        $this->app     = rcube::get_instance();
+        $this->config  = $this->app->config;
         $this->browser = new rcube_browser();
     }
 
@@ -95,7 +99,7 @@ abstract class rcube_output
      */
     public function get_env($name)
     {
-        return $this->env[$name] ?? null;
+        return isset($this->env[$name]) ? $this->env[$name] : null;
     }
 
     /**
@@ -109,13 +113,13 @@ abstract class rcube_output
     /**
      * Invoke display_message command
      *
-     * @param string $message  Message to display
-     * @param string $type     Message type [notice|confirm|error]
-     * @param array  $vars     Key-value pairs to be replaced in localized text
-     * @param bool   $override Override last set message
-     * @param int    $timeout  Message displaying time in seconds
+     * @param string  $message  Message to display
+     * @param string  $type     Message type [notice|confirm|error]
+     * @param array   $vars     Key-value pairs to be replaced in localized text
+     * @param bool    $override Override last set message
+     * @param int     $timeout  Message displaying time in seconds
      */
-    abstract public function show_message($message, $type = 'notice', $vars = null, $override = true, $timeout = 0);
+    abstract function show_message($message, $type = 'notice', $vars = null, $override = true, $timeout = 0);
 
     /**
      * Redirect to a certain url.
@@ -123,12 +127,12 @@ abstract class rcube_output
      * @param array|string $p     Either a string with the action or url parameters as key-value pairs
      * @param int          $delay Delay in seconds
      */
-    abstract public function redirect($p = [], $delay = 1);
+    abstract function redirect($p = [], $delay = 1);
 
     /**
      * Send output to the client.
      */
-    abstract public function send();
+    abstract function send();
 
     /**
      * Send HTTP headers to prevent caching a page
@@ -139,16 +143,24 @@ abstract class rcube_output
             return;
         }
 
-        $this->header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
-        $this->header('Last-Modified: ' . gmdate('D, d M Y H:i:s') . ' GMT');
-        $this->header('Cache-Control: private, no-cache, no-store, must-revalidate, post-check=0, pre-check=0');
-        $this->header('Pragma: no-cache');
+        header("Expires: ".gmdate("D, d M Y H:i:s")." GMT");
+        header("Last-Modified: ".gmdate("D, d M Y H:i:s")." GMT");
+
+        // We need to set the following headers to make downloads work using IE in HTTPS mode.
+        if ($this->browser->ie && rcube_utils::https_check()) {
+            header('Pragma: private');
+            header("Cache-Control: private, must-revalidate");
+        }
+        else {
+            header("Cache-Control: private, no-cache, no-store, must-revalidate, post-check=0, pre-check=0");
+            header("Pragma: no-cache");
+        }
     }
 
     /**
      * Send header with expire date 30 days in future
      *
-     * @param int $offset Expiration time in seconds
+     * @param int Expiration time in seconds
      */
     public function future_expire_header($offset = 2600000)
     {
@@ -156,9 +168,9 @@ abstract class rcube_output
             return;
         }
 
-        $this->header('Expires: ' . gmdate('D, d M Y H:i:s', time() + $offset) . ' GMT');
-        $this->header("Cache-Control: max-age={$offset}");
-        $this->header('Pragma: ');
+        header("Expires: " . gmdate("D, d M Y H:i:s", time()+$offset) . " GMT");
+        header("Cache-Control: max-age=$offset");
+        header("Pragma: ");
     }
 
     /**
@@ -173,6 +185,11 @@ abstract class rcube_output
         }
 
         $headers = [];
+
+        // Unlock IE compatibility mode
+        if ($this->browser->ie) {
+            $headers['X-UA-Compatible'] = 'IE=edge';
+        }
 
         if ($privacy) {
             // Request browser to disable DNS prefetching (CVE-2010-0464)
@@ -190,7 +207,7 @@ abstract class rcube_output
         $plugin = $this->app->plugins->exec_hook('common_headers', ['headers' => $headers, 'privacy' => $privacy]);
 
         foreach ($plugin['headers'] as $header => $value) {
-            $this->header("{$header}: {$value}");
+            header("$header: $value");
         }
     }
 
@@ -216,7 +233,7 @@ abstract class rcube_output
             $params['disposition'] = 'attachment';
         }
 
-        $ctype = 'application/octet-stream';
+        $ctype       = 'application/octet-stream';
         $disposition = $params['disposition'];
 
         if (!empty($params['type']) && is_string($params['type']) && strlen($params['type']) < 256
@@ -231,7 +248,7 @@ abstract class rcube_output
                 $ctype = 'text/plain';
             }
 
-            if (str_starts_with($ctype, 'text')) {
+            if (strpos($ctype, 'text') === 0) {
                 $charset = $this->charset;
                 if (!empty($params['type_charset']) && rcube_charset::is_valid($params['type_charset'])) {
                     $charset = $params['type_charset'];
@@ -241,33 +258,36 @@ abstract class rcube_output
             }
         }
 
-        // @phpstan-ignore-next-line
-        if (is_string($filename) && $filename !== '' && strlen($filename) <= 1024) {
+        if (is_string($filename) && strlen($filename) > 0 && strlen($filename) <= 1024) {
             // For non-ascii characters we'll use RFC2231 syntax
-            $fallback_filename = preg_replace('/[^a-zA-Z0-9_.(),;@+ -]/', '_', $filename);
-            $disposition .= "; filename=\"{$fallback_filename}\"";
-
-            if ($fallback_filename != $filename) {
+            if (!preg_match('/[^a-zA-Z0-9_.:,?;@+ -]/', $filename)) {
+                $disposition .= "; filename=\"{$filename}\"";
+            }
+            else {
                 $filename = rawurlencode($filename);
-                $charset = $this->charset;
+                $charset  = $this->charset;
                 if (!empty($params['charset']) && rcube_charset::is_valid($params['charset'])) {
                     $charset = $params['charset'];
                 }
+
                 $disposition .= "; filename*={$charset}''{$filename}";
             }
         }
 
-        $this->header("Content-Disposition: {$disposition}");
-        $this->header("Content-Type: {$ctype}");
+        header("Content-Disposition: {$disposition}");
+        header("Content-Type: {$ctype}");
+
+        if ($params['disposition'] == 'attachment' && $this->browser->ie) {
+            header("Content-Type: application/force-download");
+        }
 
         if (isset($params['length'])) {
-            $this->header('Content-Length: ' . $params['length']);
+            header("Content-Length: " . $params['length']);
         }
 
         // Use strict security policy to make sure no javascript content is executed
         // img-src is needed to be able to print attachment preview page
-        $this->header("Content-Security-Policy: default-src 'none'; img-src 'self'");
-        $this->header('X-Content-Type-Options: nosniff');
+        header("Content-Security-Policy: default-src 'none'; img-src 'self'");
 
         // don't kill the connection if download takes more than 30 sec.
         if (!array_key_exists('time_limit', $params)) {
@@ -282,13 +302,13 @@ abstract class rcube_output
     /**
      * Show error page and terminate script execution
      *
-     * @param int    $code    Error code
-     * @param string $message Error message
+     * @param int    $code     Error code
+     * @param string $message  Error message
      */
     public function raise_error($code, $message)
     {
         // STUB: to be overloaded by specific output classes
-        fwrite(\STDERR, "Error {$code}: {$message}\n");
+        fwrite(STDERR, "Error $code: $message\n");
         exit(-1);
     }
 
@@ -306,19 +326,21 @@ abstract class rcube_output
     {
         static $colcounts = [];
 
-        $fname = '_' . $name;
-        $attrib['name'] = $fname . (!empty($attrib['array']) ? '[]' : '');
+        $fname           = '_' . $name;
+        $attrib['name']  = $fname . (!empty($attrib['array']) ? '[]' : '');
         $attrib['class'] = trim((!empty($attrib['class']) ? $attrib['class'] : '') . ' ff_' . $name);
 
         if ($type == 'checkbox') {
             $attrib['value'] = '1';
             $input = new html_checkbox($attrib);
-        } elseif ($type == 'textarea') {
+        }
+        else if ($type == 'textarea') {
             if (!empty($attrib['size'])) {
                 $attrib['cols'] = $attrib['size'];
             }
             $input = new html_textarea($attrib);
-        } elseif ($type == 'select') {
+        }
+        else if ($type == 'select') {
             $input = new html_select($attrib);
             if (empty($attrib['skip-empty'])) {
                 $input->add('---', '');
@@ -326,9 +348,11 @@ abstract class rcube_output
             if (!empty($attrib['options'])) {
                 $input->add(array_values($attrib['options']), array_keys($attrib['options']));
             }
-        } elseif ($type == 'password' || (isset($attrib['type']) && $attrib['type'] == 'password')) {
+        }
+        else if ($type == 'password' || (isset($attrib['type']) && $attrib['type'] == 'password')) {
             $input = new html_passwordfield($attrib);
-        } else {
+        }
+        else {
             if (!isset($attrib['type']) || ($attrib['type'] != 'text' && $attrib['type'] != 'hidden')) {
                 $attrib['type'] = 'text';
             }
@@ -342,9 +366,10 @@ abstract class rcube_output
                 if (!isset($colcounts[$name])) {
                     $colcounts[$name] = 0;
                 }
-                $idx = intval($colcounts[$name]++);
-                $value = $postvalue[$idx] ?? null;
-            } else {
+                $idx   = intval($colcounts[$name]++);
+                $value = isset($postvalue[$idx]) ? $postvalue[$idx] : null;
+            }
+            else {
                 $value = $postvalue;
             }
         }
@@ -363,61 +388,32 @@ abstract class rcube_output
      */
     public static function json_serialize($input, $pretty = false, $inline = true)
     {
-        $options = \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE | \JSON_INVALID_UTF8_IGNORE;
+        $options = JSON_UNESCAPED_SLASHES;
 
         // JSON_HEX_TAG is needed for inlining JSON inside of the <script> tag
         // if input contains a html tag it will cause issues (#6207)
         if ($inline) {
-            $options |= \JSON_HEX_TAG;
+            $options |= JSON_HEX_TAG;
+        }
+
+        // JSON_UNESCAPED_UNICODE in PHP < 7.1.0 does not escape U+2028 and U+2029
+        // which causes issues (#6187)
+        if (PHP_VERSION_ID >= 70100) {
+            $options |= JSON_UNESCAPED_UNICODE;
         }
 
         if ($pretty) {
-            $options |= \JSON_PRETTY_PRINT;
+            $options |= JSON_PRETTY_PRINT;
+        }
+
+        // The input need to be valid UTF-8 to use json_encode() in PHP < 7.2
+        if (PHP_VERSION_ID >= 70200) {
+            $options |= JSON_INVALID_UTF8_IGNORE;
+        }
+        else {
+            $input = rcube_charset::clean($input);
         }
 
         return json_encode($input, $options);
-    }
-
-    /**
-     * A wrapper for header() function, so it can be replaced for automated tests
-     *
-     * @param string $header  The header string
-     * @param bool   $replace Replace previously set header?
-     */
-    public function header($header, $replace = true)
-    {
-        header($header, $replace);
-    }
-
-    /**
-     * A helper to send output to the browser and exit
-     *
-     * @param string $body    The output body
-     * @param array  $headers Headers
-     *
-     * @return never
-     */
-    public function sendExit($body = '', $headers = [])
-    {
-        foreach ($headers as $header) {
-            $this->header($header);
-        }
-
-        echo $body;
-        exit;
-    }
-
-    /**
-     * A helper to send HTTP error code and message to the browser, and exit.
-     *
-     * @param int    $code    The HTTP error code
-     * @param string $message The HTTP error message
-     *
-     * @return never
-     */
-    public function sendExitError($code, $message = '')
-    {
-        http_response_code($code);
-        exit($message);
     }
 }

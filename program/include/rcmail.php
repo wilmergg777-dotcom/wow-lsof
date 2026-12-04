@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -23,17 +23,17 @@
 /**
  * Application class of Roundcube Webmail
  * implemented as singleton
+ *
+ * @package Webmail
  */
 class rcmail extends rcube
 {
-    use rcube_uploads;
-
     /**
      * Main tasks.
      *
      * @var array
      */
-    public static $main_tasks = ['mail', 'settings', 'addressbook', 'login', 'logout', 'utils', 'dummy'];
+    public static $main_tasks = ['mail','settings','addressbook','login','logout','utils','oauth','dummy'];
 
     /**
      * Current task.
@@ -47,44 +47,41 @@ class rcmail extends rcube
      *
      * @var string
      */
-    public $action = '';
-
+    public $action    = '';
     public $comm_path = './';
-    public $filename = '';
+    public $filename  = '';
     public $default_skin;
     public $login_error;
     public $oauth;
 
-    /** @var rcmail_output_cli|rcmail_output_html|rcmail_output_json|null Output handler */
-    public $output; // @phpstan-ignore-line
-
     private $address_books = [];
-    private $action_args = [];
+    private $action_map    = [];
+    private $action_args   = [];
 
-    public const ERROR_STORAGE = -2;
-    public const ERROR_INVALID_REQUEST = 1;
-    public const ERROR_INVALID_HOST = 2;
-    public const ERROR_COOKIES_DISABLED = 3;
-    public const ERROR_RATE_LIMIT = 4;
+    const ERROR_STORAGE          = -2;
+    const ERROR_INVALID_REQUEST  = 1;
+    const ERROR_INVALID_HOST     = 2;
+    const ERROR_COOKIES_DISABLED = 3;
+    const ERROR_RATE_LIMIT       = 4;
+
 
     /**
      * This implements the 'singleton' design pattern
      *
-     * @param int     $mode Ignored rcube::get_instance() argument
-     * @param ?string $env  Environment name to run (e.g. live, dev, test)
+     * @param integer $mode Ignored rcube::get_instance() argument
+     * @param string  $env  Environment name to run (e.g. live, dev, test)
      *
      * @return rcmail The one and only instance
      */
-    #[\Override]
-    public static function get_instance($mode = 0, $env = '')
+    static function get_instance($mode = 0, $env = '')
     {
-        if (!self::$instance instanceof self) {
+        if (!self::$instance || !is_a(self::$instance, 'rcmail')) {
             // In cli-server mode env=test
-            if ($env === null && \PHP_SAPI == 'cli-server') {
+            if ($env === null && php_sapi_name() == 'cli-server') {
                 $env = 'test';
             }
 
-            self::$instance = new self($env);
+            self::$instance = new rcmail($env);
             // init AFTER object was linked with self::$instance
             self::$instance->startup();
         }
@@ -106,7 +103,7 @@ class rcmail extends rcube
         }
 
         // load all configured plugins
-        $plugins = (array) $this->config->get('plugins', []);
+        $plugins          = (array) $this->config->get('plugins', []);
         $required_plugins = ['filesystem_attachments', 'jqueryui'];
         $this->plugins->load_plugins($plugins, $required_plugins);
 
@@ -117,11 +114,11 @@ class rcmail extends rcube
         $this->default_skin = $this->config->get('skin');
 
         // create user object
-        $this->set_user(new rcube_user($_SESSION['user_id'] ?? null));
+        $this->set_user(new rcube_user(isset($_SESSION['user_id']) ? $_SESSION['user_id'] : null));
 
         // set task and action properties
-        $this->set_task(rcube_utils::get_input_string('_task', rcube_utils::INPUT_GPC));
-        $this->action = asciiwords(rcube_utils::get_input_string('_action', rcube_utils::INPUT_GPC));
+        $this->set_task(rcube_utils::get_input_value('_task', rcube_utils::INPUT_GPC));
+        $this->action = asciiwords(rcube_utils::get_input_value('_action', rcube_utils::INPUT_GPC));
 
         // reset some session parameters when changing task
         if ($this->task != 'utils') {
@@ -139,18 +136,18 @@ class rcmail extends rcube
         }
 
         // init output class
-        if (\PHP_SAPI == 'cli') {
+        if (php_sapi_name() == 'cli') {
             $this->output = new rcmail_output_cli();
-        } elseif (rcube_utils::request_header('X-Roundcube-Request')) {
+        }
+        else if (!empty($_REQUEST['_remote'])) {
             $this->json_init();
-        } elseif (!empty($_SERVER['REMOTE_ADDR'])) {
+        }
+        else if (!empty($_SERVER['REMOTE_ADDR'])) {
             $this->load_gui(!empty($_REQUEST['_framed']));
         }
 
         // load oauth manager
-        if (\PHP_SAPI != 'cli') {
-            $this->oauth = rcmail_oauth::get_instance();
-        }
+        $this->oauth = rcmail_oauth::get_instance();
 
         // run init method on all the plugins
         $this->plugins->init($this, $this->task);
@@ -163,11 +160,13 @@ class rcmail extends rcube
      */
     public function set_task($task)
     {
-        if (\PHP_SAPI == 'cli') {
+        if (php_sapi_name() == 'cli') {
             $task = 'cli';
-        } elseif (!$this->user || !$this->user->ID) {
+        }
+        else if (!$this->user || !$this->user->ID) {
             $task = 'login';
-        } else {
+        }
+        else {
             $task = asciiwords($task, true) ?: 'mail';
         }
 
@@ -176,7 +175,7 @@ class rcmail extends rcube
             $this->plugins->init($this, $task);
         }
 
-        $this->task = $task;
+        $this->task      = $task;
         $this->comm_path = $this->url(['task' => $this->task]);
 
         if (!empty($_REQUEST['_framed'])) {
@@ -194,24 +193,22 @@ class rcmail extends rcube
      *
      * @param rcube_user $user Current user instance
      */
-    #[\Override]
     public function set_user($user)
     {
         parent::set_user($user);
 
-        $session_lang = $_SESSION['language'] ?? null;
+        $session_lang = isset($_SESSION['language']) ? $_SESSION['language'] : null;
         $lang = $this->language_prop($this->config->get('language', $session_lang));
         $_SESSION['language'] = $this->user->language = $lang;
 
         // set localization
-        setlocale(\LC_ALL, $lang . '.utf8', $lang . '.UTF-8', 'en_US.utf8', 'en_US.UTF-8');
-        ini_set('intl.default_locale', $lang);
+        setlocale(LC_ALL, $lang . '.utf8', $lang . '.UTF-8', 'en_US.utf8', 'en_US.UTF-8');
 
-        // Workaround for https://bugs.php.net/bug.php?id=18556
+        // Workaround for http://bugs.php.net/bug.php?id=18556
         // Also strtoupper/strtolower and other methods are locale-aware
         // for these locales it is problematic (#1490519)
         if (in_array($lang, ['tr_TR', 'ku', 'az_AZ'])) {
-            setlocale(\LC_CTYPE, 'en_US.utf8', 'en_US.UTF-8', 'C');
+            setlocale(LC_CTYPE, 'en_US.utf8', 'en_US.UTF-8', 'C');
         }
     }
 
@@ -220,9 +217,6 @@ class rcmail extends rcube
      */
     public function action_handler()
     {
-        // CSRF prevention
-        $this->request_security_check();
-
         // we're ready, user is authenticated and the request is safe
         $plugin = $this->plugins->exec_hook('ready', ['task' => $this->task, 'action' => $this->action]);
 
@@ -236,26 +230,13 @@ class rcmail extends rcube
             $this->output->send();
         }
 
-        $task = $this->action == 'save-pref' ? 'utils' : $this->task;
-        $task = $task == 'addressbook' ? 'contacts' : $task;
-
-        // check access to disabled actions
-        if ($this->is_action_disabled($task, $this->action ?: 'index')) {
-            self::raise_error(['code' => 404, 'message' => 'Action disabled'], true, true);
-        }
+        $task       = $this->action == 'save-pref' ? 'utils' : $this->task;
+        $task       = $task == 'addressbook' ? 'contacts' : $task;
+        $task_class = "rcmail_action_{$task}_index";
 
         // execute the action index handler
-        $task_class = "rcmail_action_{$task}_index";
         if (class_exists($task_class)) {
-            $task_handler = new $task_class();
-
-            // check access to disabled actions (resolve an alias)
-            if ($this->action && !empty($task_handler::$aliases[$this->action])) {
-                if ($this->is_action_disabled($task, $task_handler::$aliases[$this->action])) {
-                    self::raise_error(['code' => 404, 'message' => 'Action disabled'], true, true);
-                }
-            }
-
+            $task_handler = new $task_class;
             $task_handler->run();
         }
 
@@ -270,9 +251,7 @@ class rcmail extends rcube
 
             // execute action registered to a plugin task
             if ($this->plugins->is_plugin_task($task)) {
-                if (!$this->action) {
-                    $this->action = 'index';
-                }
+                if (!$this->action) $this->action = 'index';
                 $this->plugins->exec_action("{$task}.{$this->action}");
                 break;
             }
@@ -285,17 +264,18 @@ class rcmail extends rcube
             }
 
             $action = str_replace('-', '_', $action);
-            $class = "rcmail_action_{$task}_{$action}";
+            $class  = "rcmail_action_{$task}_{$action}";
 
             // Run the action (except the index)
             if ($class != $task_class && class_exists($class)) {
-                $handler = new $class();
+                $handler = new $class;
                 if (!$handler->checks()) {
                     break;
                 }
                 $handler->run($this->action_args);
                 $redirects++;
-            } else {
+            }
+            else {
                 break;
             }
         }
@@ -309,59 +289,53 @@ class rcmail extends rcube
         $this->output->send($this->task);
 
         // if we arrive here, something went wrong
-        $error = ['code' => 404, 'message' => 'Invalid request'];
-        self::raise_error($error, true, true);
-    }
-
-    /**
-     * Check if the action is disabled
-     */
-    public function is_action_disabled(string $task, string $action)
-    {
-        $disabled_actions = (array) $this->config->get('disabled_actions');
-
-        return in_array($task . '.' . str_replace('_', '-', $action), $disabled_actions)
-            || in_array($task . '.' . str_replace('-', '_', $action), $disabled_actions);
+        $error = ['code' => 404, 'line' => __LINE__, 'file' => __FILE__, 'message' => "Invalid request"];
+        rcmail::raise_error($error, true, true);
     }
 
     /**
      * Return instance of the internal address book class
      *
-     * @param int|string $id        Address book identifier. It accepts also special values:
-     *                              - rcube_addressbook::TYPE_CONTACT (or 'sql') for the SQL addressbook
-     *                              - rcube_addressbook::TYPE_DEFAULT for the default addressbook
-     * @param bool       $writeable True if the address book needs to be writeable
-     * @param bool       $fallback  Fallback to the first existing source, if the configured default wasn't found
+     * @param string $id        Address book identifier. It accepts also special values:
+     *                          - rcube_addressbook::TYPE_CONTACT (or 'sql') for the SQL addressbook
+     *                          - rcube_addressbook::TYPE_DEFAULT for the default addressbook
+     * @param bool   $writeable True if the address book needs to be writeable
+     * @param bool   $fallback  Fallback to the first existing source, if the configured default wasn't found
      *
-     * @return rcube_addressbook|null Address book object
+     * @return rcube_contacts|null Address book object
      */
-    public function get_address_book($id, bool $writeable = false, bool $fallback = true): ?rcube_addressbook
+    public function get_address_book($id, $writeable = false, $fallback = true)
     {
-        $contacts = null;
+        $contacts    = null;
         $ldap_config = (array) $this->config->get('ldap_public');
-        $default = false;
+        $default     = false;
 
         $id = (string) $id;
 
         // 'sql' is the alias for '0' used by autocomplete
         if ($id == 'sql') {
             $id = (string) rcube_addressbook::TYPE_CONTACT;
-        } elseif ($id === strval(rcube_addressbook::TYPE_DEFAULT) || $id === '-1') { // -1 for BC
+        }
+        else if ($id === strval(rcube_addressbook::TYPE_DEFAULT) || $id === '-1') { // -1 for BC
             $id = $this->config->get('default_addressbook');
             $default = true;
         }
 
         // use existing instance
-        if ($id !== null && isset($this->address_books[$id]) && ($this->address_books[$id] instanceof rcube_addressbook)) {
+        if (isset($this->address_books[$id]) && ($this->address_books[$id] instanceof rcube_addressbook)) {
             $contacts = $this->address_books[$id];
-        } elseif ($id && !empty($ldap_config[$id])) {
-            $domain = $this->config->mail_domain($_SESSION['storage_host']);
+        }
+        else if ($id && !empty($ldap_config[$id])) {
+            $domain   = $this->config->mail_domain($_SESSION['storage_host']);
             $contacts = new rcube_ldap($ldap_config[$id], $this->config->get('ldap_debug'), $domain);
-        } elseif ($id === (string) rcube_addressbook::TYPE_CONTACT) {
+        }
+        else if ($id === (string) rcube_addressbook::TYPE_CONTACT) {
             $contacts = new rcube_contacts($this->db, $this->get_user_id());
-        } elseif ($id === (string) rcube_addressbook::TYPE_RECIPIENT || $id === (string) rcube_addressbook::TYPE_TRUSTED_SENDER) {
+        }
+        else if ($id === (string) rcube_addressbook::TYPE_RECIPIENT || $id === (string) rcube_addressbook::TYPE_TRUSTED_SENDER) {
             $contacts = new rcube_addresses($this->db, $this->get_user_id(), (int) $id);
-        } else {
+        }
+        else {
             $plugin = $this->plugins->exec_hook('addressbook_get', ['id' => $id, 'writeable' => $writeable]);
 
             // plugin returned instance of a rcube_addressbook
@@ -381,7 +355,7 @@ class rcmail extends rcube
         // This can happen when user deleted the addressbook (e.g. Kolab folder)
         if ($fallback && !$contacts && (!$id || $default)) {
             $source = $this->get_address_sources($writeable, !$default);
-            $source = array_first($source);
+            $source = reset($source);
 
             if (!empty($source)) {
                 // Note: No fallback here to prevent from an infinite loop
@@ -399,9 +373,12 @@ class rcmail extends rcube
             }
 
             self::raise_error([
-                'code' => 700,
-                'message' => "Addressbook source ({$id}) not found!",
-            ], true, true);
+                    'code'    => 700,
+                    'file'    => __FILE__,
+                    'line'    => __LINE__,
+                    'message' => "Addressbook source ($id) not found!"
+                ],
+                true, true);
         }
 
         // add to the 'books' array for shutdown function
@@ -433,8 +410,6 @@ class rcmail extends rcube
                 return $index;
             }
         }
-
-        return null;
     }
 
     /**
@@ -447,16 +422,16 @@ class rcmail extends rcube
      */
     public function get_address_sources($writeable = false, $skip_hidden = false)
     {
-        $abook_type = strtolower((string) $this->config->get('address_book_type', 'sql'));
-        $ldap_config = (array) $this->config->get('ldap_public');
-        $list = [];
+        $abook_type   = strtolower((string) $this->config->get('address_book_type', 'sql'));
+        $ldap_config  = (array) $this->config->get('ldap_public');
+        $list         = [];
 
         // SQL-based (built-in) address book
         if ($abook_type === 'sql') {
             $list[rcube_addressbook::TYPE_CONTACT] = [
-                'id' => (string) rcube_addressbook::TYPE_CONTACT,
-                'name' => $this->gettext('personaladrbook'),
-                'groups' => true,
+                'id'       => (string) rcube_addressbook::TYPE_CONTACT,
+                'name'     => $this->gettext('personaladrbook'),
+                'groups'   => true,
                 'readonly' => false,
                 'undelete' => $this->config->get('undo_timeout') > 0,
             ];
@@ -471,23 +446,23 @@ class rcmail extends rcube
                 }
 
                 $list[$id] = [
-                    'id' => $id,
-                    'name' => html::quote($prop['name'] ?? ''),
-                    'groups' => !empty($prop['groups']) || !empty($prop['group_filters']),
+                    'id'       => $id,
+                    'name'     => html::quote($prop['name']),
+                    'groups'   => !empty($prop['groups']) || !empty($prop['group_filters']),
                     'readonly' => empty($prop['writable']),
-                    'hidden' => !empty($prop['hidden']),
+                    'hidden'   => !empty($prop['hidden']),
                 ];
             }
         }
 
         $collected_recipients = $this->config->get('collected_recipients');
-        $collected_senders = $this->config->get('collected_senders');
+        $collected_senders    = $this->config->get('collected_senders');
 
         if ($collected_recipients === (string) rcube_addressbook::TYPE_RECIPIENT) {
             $list[rcube_addressbook::TYPE_RECIPIENT] = [
-                'id' => (string) rcube_addressbook::TYPE_RECIPIENT,
-                'name' => $this->gettext('collectedrecipients'),
-                'groups' => false,
+                'id'       => (string) rcube_addressbook::TYPE_RECIPIENT,
+                'name'     => $this->gettext('collectedrecipients'),
+                'groups'   => false,
                 'readonly' => true,
                 'undelete' => false,
                 'deletable' => true,
@@ -496,9 +471,9 @@ class rcmail extends rcube
 
         if ($collected_senders === (string) rcube_addressbook::TYPE_TRUSTED_SENDER) {
             $list[rcube_addressbook::TYPE_TRUSTED_SENDER] = [
-                'id' => (string) rcube_addressbook::TYPE_TRUSTED_SENDER,
-                'name' => $this->gettext('trustedsenders'),
-                'groups' => false,
+                'id'       => (string) rcube_addressbook::TYPE_TRUSTED_SENDER,
+                'name'     => $this->gettext('trustedsenders'),
+                'groups'   => false,
                 'readonly' => true,
                 'undelete' => false,
                 'deletable' => true,
@@ -507,7 +482,7 @@ class rcmail extends rcube
 
         // Plugins can also add address books, or re-order the list
         $plugin = $this->plugins->exec_hook('addressbooks_list', ['sources' => $list]);
-        $list = $plugin['sources'];
+        $list   = $plugin['sources'];
 
         foreach ($list as $idx => $item) {
             // remove from list if not writeable as requested
@@ -515,7 +490,7 @@ class rcmail extends rcube
                 unset($list[$idx]);
             }
             // remove from list if hidden as requested
-            elseif ($skip_hidden && !empty($item['hidden'])) {
+            else if ($skip_hidden && !empty($item['hidden'])) {
                 unset($list[$idx]);
             }
         }
@@ -525,79 +500,54 @@ class rcmail extends rcube
 
     /**
      * Getter for compose responses.
+     * These are stored in local config and user preferences.
      *
-     * @param bool $user_only True to exclude additional static responses
+     * @param bool $sorted    True to sort the list alphabetically
+     * @param bool $user_only True if only this user's responses shall be listed
      *
      * @return array List of the current user's stored responses
      */
-    public function get_compose_responses($user_only = false)
+    public function get_compose_responses($sorted = false, $user_only = false)
     {
-        $responses = $this->user->list_responses();
+        $responses = [];
 
         if (!$user_only) {
-            $additional = [];
             foreach ($this->config->get('compose_responses_static', []) as $response) {
-                $additional[$response['name']] = [
-                    'id' => 'static-' . substr(md5($response['name']), 0, 16),
-                    'name' => $response['name'],
-                    'static' => true,
-                ];
-            }
+                if (empty($response['key'])) {
+                    $response['key'] = substr(md5($response['name']), 0, 16);
+                }
 
-            if (!empty($additional)) {
-                rcube_utils::ksort($additional);
-                $responses = array_merge(array_values($additional), $responses);
+                $response['static'] = true;
+                $response['class']  = 'readonly';
+
+                $k = $sorted ? '0000-' . mb_strtolower($response['name']) : $response['key'];
+                $responses[$k] = $response;
             }
         }
 
+        foreach ($this->config->get('compose_responses', []) as $response) {
+            if (empty($response['key'])) {
+                $response['key'] = substr(md5($response['name']), 0, 16);
+            }
+
+            $k = $sorted ? mb_strtolower($response['name']) : $response['key'];
+            $responses[$k] = $response;
+        }
+
+        // sort list by name
+        if ($sorted) {
+            ksort($responses, SORT_LOCALE_STRING);
+        }
+
+        $responses = array_values($responses);
+
         $hook = $this->plugins->exec_hook('get_compose_responses', [
-            'list' => $responses,
-            'user_only' => $user_only,
+                'list'      => $responses,
+                'sorted'    => $sorted,
+                'user_only' => $user_only,
         ]);
 
         return $hook['list'];
-    }
-
-    /**
-     * Getter for compose response data.
-     *
-     * @param int|string $id Response ID
-     *
-     * @return array|null Response data, Null if not found
-     */
-    public function get_compose_response($id)
-    {
-        $record = null;
-
-        // Static response
-        if (str_starts_with((string) $id, 'static-')) {
-            foreach ($this->config->get('compose_responses_static', []) as $response) {
-                $rid = 'static-' . substr(md5($response['name']), 0, 16);
-                if ($id === $rid) {
-                    $record = [
-                        'id' => $rid,
-                        'name' => $response['name'],
-                        'data' => !empty($response['html']) ? $response['html'] : $response['text'],
-                        'is_html' => !empty($response['html']),
-                        'static' => true,
-                    ];
-                    break;
-                }
-            }
-        }
-
-        // User owned response
-        if (empty($record) && is_numeric($id)) {
-            $record = $this->user->get_response($id);
-        }
-
-        // Plugin-provided response or other modifications
-        $hook = $this->plugins->exec_hook('get_compose_response', [
-            'id' => $id,
-            'record' => $record,
-        ]);
-
-        return $hook['record'];
     }
 
     /**
@@ -612,7 +562,7 @@ class rcmail extends rcube
     public function load_gui($framed = false)
     {
         // init output page
-        if (!$this->output instanceof rcmail_output_html) {
+        if (!($this->output instanceof rcmail_output_html)) {
             $this->output = new rcmail_output_html($this->task, $framed);
         }
 
@@ -635,7 +585,7 @@ class rcmail extends rcube
         }
 
         // set compose mode for all tasks (message compose step can be triggered from everywhere)
-        $this->output->set_env('compose_extwin', $this->config->get('compose_extwin', false));
+        $this->output->set_env('compose_extwin', $this->config->get('compose_extwin',false));
 
         // add some basic labels to client
         $this->output->add_label('loading', 'servererror', 'connerror', 'requesttimedout',
@@ -652,7 +602,7 @@ class rcmail extends rcube
      */
     public function json_init()
     {
-        if (!$this->output instanceof rcmail_output_json) {
+        if (!($this->output instanceof rcmail_output_json)) {
             $this->output = new rcmail_output_json();
         }
 
@@ -662,7 +612,6 @@ class rcmail extends rcube
     /**
      * Create session object and start the session.
      */
-    #[\Override]
     public function session_init()
     {
         parent::session_init();
@@ -684,7 +633,7 @@ class rcmail extends rcube
      *
      * @return bool True on success, False on failure
      */
-    public function login($username, $password, $host = null, $cookiecheck = false)
+    function login($username, $password, $host = null, $cookiecheck = false)
     {
         $this->login_error = null;
 
@@ -697,9 +646,10 @@ class rcmail extends rcube
             return false;
         }
 
-        $imap_host = $this->config->get('imap_host', 'localhost:143');
+        $default_host    = $this->config->get('default_host');
+        $default_port    = $this->config->get('default_port');
         $username_domain = $this->config->get('username_domain');
-        $login_lc = $this->config->get('login_lc', 2);
+        $login_lc        = $this->config->get('login_lc', 2);
 
         // check username input validity
         if (!$this->login_input_checks($username, $password)) {
@@ -709,16 +659,17 @@ class rcmail extends rcube
 
         // host is validated in rcmail::autoselect_host(), so here
         // we'll only handle unset host (if possible)
-        if (!$host && !empty($imap_host)) {
-            if (is_array($imap_host)) {
-                $key = key($imap_host);
-                $host = is_numeric($key) ? $imap_host[$key] : $key;
-            } else {
-                $host = $imap_host;
+        if (!$host && !empty($default_host)) {
+            if (is_array($default_host)) {
+                $key  = key($default_host);
+                $host = is_numeric($key) ? $default_host[$key] : $key;
             }
-        }
+            else {
+                $host = $default_host;
+            }
 
-        $host = rcube_utils::parse_host($host);
+            $host = rcube_utils::parse_host($host);
+        }
 
         if (!$host) {
             $this->login_error = self::ERROR_INVALID_HOST;
@@ -726,9 +677,28 @@ class rcmail extends rcube
         }
 
         // parse $host URL
-        [$host, $scheme, $port] = rcube_utils::parse_host_uri($host, 143, 993);
+        $a_host = parse_url($host);
+        $ssl    = false;
+        $port   = null;
 
-        $ssl = in_array($scheme, ['ssl', 'imaps', 'tls']) ? $scheme : false;
+        if (!empty($a_host['host'])) {
+            $host = $a_host['host'];
+
+            if (isset($a_host['scheme']) && in_array($a_host['scheme'], ['ssl', 'imaps', 'tls'])) {
+                $ssl = $a_host['scheme'];
+            }
+
+            if (!empty($a_host['port'])) {
+                $port = $a_host['port'];
+            }
+            else if ($ssl && $ssl != 'tls' && (!$default_port || $default_port == 143)) {
+                $port = 993;
+            }
+        }
+
+        if (empty($port)) {
+            $port = $default_port;
+        }
 
         // Check if we need to add/force domain to username
         if (!empty($username_domain)) {
@@ -737,7 +707,8 @@ class rcmail extends rcube
                 if (!empty($username_domain[$host])) {
                     $domain = $username_domain[$host];
                 }
-            } else {
+            }
+            else {
                 $domain = $username_domain;
             }
 
@@ -749,7 +720,7 @@ class rcmail extends rcube
                     $username = substr($username, 0, $pos) . '@' . $domain;
                 }
                 // just add domain if not specified
-                elseif ($pos === false) {
+                else if ($pos === false) {
                     $username .= '@' . $domain;
                 }
             }
@@ -760,9 +731,10 @@ class rcmail extends rcube
         if ($login_lc) {
             if ($login_lc == 2 || $login_lc === true) {
                 $username = mb_strtolower($username);
-            } elseif (strpos($username, '@')) {
+            }
+            else if (strpos($username, '@')) {
                 // lowercase domain name
-                [$local, $domain] = rcube_utils::explode('@', $username);
+                list($local, $domain) = rcube_utils::explode('@', $username);
                 $username = $local . '@' . mb_strtolower($domain);
             }
         }
@@ -809,30 +781,39 @@ class rcmail extends rcube
             $user->touch();
         }
         // create new system user
-        elseif ($this->config->get('auto_create_user')) {
+        else if ($this->config->get('auto_create_user')) {
             // Temporarily set user email and password, so plugins can use it
             // this way until we set it in session later. This is required e.g.
             // by the user-specific LDAP operations from new_user_identity plugin.
             $domain = $this->config->mail_domain($host);
             $this->user_email = strpos($username, '@') ? $username : sprintf('%s@%s', $username, $domain);
-            $this->password = $password;
+            $this->password   = $password;
 
             $user = rcube_user::create($username, $host);
 
             $this->user_email = null;
-            $this->password = null;
+            $this->password   = null;
 
             if (!$user) {
                 self::raise_error([
-                    'code' => 620,
-                    'message' => 'Failed to create a user record. Maybe aborted by a plugin?',
-                ], true, false);
+                        'code'    => 620,
+                        'file'    => __FILE__,
+                        'line'    => __LINE__,
+                        'message' => "Failed to create a user record. Maybe aborted by a plugin?"
+                    ],
+                    true, false
+                );
             }
-        } else {
+        }
+        else {
             self::raise_error([
-                'code' => 621,
-                'message' => "Access denied for new user {$username}. 'auto_create_user' is disabled",
-            ], true, false);
+                    'code'    => 621,
+                    'file'    => __FILE__,
+                    'line'    => __LINE__,
+                    'message' => "Access denied for new user $username. 'auto_create_user' is disabled"
+                ],
+                true, false
+            );
         }
 
         // login succeeded
@@ -842,16 +823,16 @@ class rcmail extends rcube
             $this->set_storage_prop();
 
             // set session vars
-            $_SESSION['user_id'] = $user->ID;
-            $_SESSION['username'] = $user->data['username'];
+            $_SESSION['user_id']      = $user->ID;
+            $_SESSION['username']     = $user->data['username'];
             $_SESSION['storage_host'] = $host;
             $_SESSION['storage_port'] = $port;
-            $_SESSION['storage_ssl'] = $ssl;
-            $_SESSION['password'] = $this->encrypt($password);
-            $_SESSION['login_time'] = time();
+            $_SESSION['storage_ssl']  = $ssl;
+            $_SESSION['password']     = $this->encrypt($password);
+            $_SESSION['login_time']   = time();
 
-            $timezone = rcube_utils::get_input_string('_timezone', rcube_utils::INPUT_GPC);
-            if ($timezone && $timezone != '_default_' && preg_match('|^[a-z0-9/_+-]+$|i', $timezone)) {
+            $timezone = rcube_utils::get_input_value('_timezone', rcube_utils::INPUT_GPC);
+            if ($timezone && is_string($timezone) && $timezone != '_default_') {
                 $_SESSION['timezone'] = $timezone;
             }
 
@@ -884,8 +865,6 @@ class rcmail extends rcube
         if ($this->storage && $this->storage->get_error_code() < -1) {
             return self::ERROR_STORAGE;
         }
-
-        return null;
     }
 
     /**
@@ -933,24 +912,24 @@ class rcmail extends rcube
     public function session_error()
     {
         // log session failures
-        $task = rcube_utils::get_input_string('_task', rcube_utils::INPUT_GPC);
+        $task = rcube_utils::get_input_value('_task', rcube_utils::INPUT_GPC);
 
         if ($task && !in_array($task, ['login', 'logout']) && !empty($_COOKIE[ini_get('session.name')])) {
             $sess_id = $_COOKIE[ini_get('session.name')];
-            $log = "Aborted session {$sess_id}; no valid session data found";
-            $error = 'sessionerror';
+            $log     = "Aborted session $sess_id; no valid session data found";
+            $error   = 'sessionerror';
 
             // In rare cases web browser might end up with multiple cookies of the same name
             // but different params, e.g. domain (webmail.domain.tld and .webmail.domain.tld).
             // In such case browser will send both cookies in the request header
             // problem is that PHP session handler can use only one and if that one session
             // does not exist we'll end up here
-            $cookie = rcube_utils::request_header('Cookie');
-            $cookie_sessid = $this->config->get('session_name') ?: 'roundcube_sessid';
+            $cookie          = rcube_utils::request_header('Cookie');
+            $cookie_sessid   = $this->config->get('session_name') ?: 'roundcube_sessid';
             $cookie_sessauth = $this->config->get('session_auth_name') ?: 'roundcube_sessauth';
 
-            if (substr_count($cookie, $cookie_sessid . '=') > 1 || substr_count($cookie, $cookie_sessauth . '=') > 1) {
-                $log .= '. Cookies mismatch';
+            if (substr_count($cookie, $cookie_sessid.'=') > 1 || substr_count($cookie, $cookie_sessauth.'=') > 1) {
+                $log .= ". Cookies mismatch";
                 $error = 'cookiesmismatch';
             }
 
@@ -958,8 +937,6 @@ class rcmail extends rcube
 
             return $error;
         }
-
-        return null;
     }
 
     /**
@@ -969,26 +946,27 @@ class rcmail extends rcube
      */
     public function autoselect_host()
     {
-        $default_host = $this->config->get('imap_host');
-        $host = null;
+        $default_host = $this->config->get('default_host');
+        $host         = null;
 
         if (is_array($default_host)) {
-            $post_host = rcube_utils::get_input_string('_host', rcube_utils::INPUT_POST);
-            $post_user = rcube_utils::get_input_string('_user', rcube_utils::INPUT_POST);
+            $post_host = rcube_utils::get_input_value('_host', rcube_utils::INPUT_POST);
+            $post_user = rcube_utils::get_input_value('_user', rcube_utils::INPUT_POST);
 
-            [, $domain] = rcube_utils::explode('@', $post_user);
+            list(, $domain) = rcube_utils::explode('@', $post_user);
 
             // direct match in default_host array
-            if (!empty($default_host[$post_host]) || in_array($post_host, array_values($default_host))) {
+            if ($default_host[$post_host] || in_array($post_host, array_values($default_host))) {
                 $host = $post_host;
             }
             // try to select host by mail domain
-            elseif (!empty($domain)) {
+            else if (!empty($domain)) {
                 foreach ($default_host as $storage_host => $mail_domains) {
                     if (is_array($mail_domains) && in_array_nocase($domain, $mail_domains)) {
                         $host = $storage_host;
                         break;
-                    } elseif (stripos($storage_host, $domain) !== false || stripos(strval($mail_domains), $domain) !== false) {
+                    }
+                    else if (stripos($storage_host, $domain) !== false || stripos(strval($mail_domains), $domain) !== false) {
                         $host = is_numeric($storage_host) ? $mail_domains : $storage_host;
                         break;
                     }
@@ -997,15 +975,14 @@ class rcmail extends rcube
 
             // take the first entry if $host is still not set
             if (empty($host)) {
-                $key = key($default_host);
+                $key  = key($default_host);
                 $host = is_numeric($key) ? $default_host[$key] : $key;
             }
-        } elseif (empty($default_host)) {
-            $host = rcube_utils::get_input_string('_host', rcube_utils::INPUT_POST);
-            if (!preg_match('~^((imap|imaps|tls|ssl)://)?[\w.-]+(:[0-9]+)?\z~', $host)) {
-                $host = null;
-            }
-        } else {
+        }
+        else if (empty($default_host)) {
+            $host = rcube_utils::get_input_value('_host', rcube_utils::INPUT_POST);
+        }
+        else {
             $host = rcube_utils::parse_host($default_host);
         }
 
@@ -1033,45 +1010,13 @@ class rcmail extends rcube
      */
     public function logout_actions()
     {
-        $storage = $this->get_storage();
+        $storage        = $this->get_storage();
         $logout_expunge = $this->config->get('logout_expunge');
-        $logout_purge = $this->config->get('logout_purge');
-        $trash_mbox = $this->config->get('trash_mbox');
+        $logout_purge   = $this->config->get('logout_purge');
+        $trash_mbox     = $this->config->get('trash_mbox');
 
         if ($logout_purge && !empty($trash_mbox)) {
-            $getMessages = static function ($folder) use ($logout_purge, $storage) {
-                if (is_numeric($logout_purge)) {
-                    $now = new \DateTime('now');
-                    $interval = new \DateInterval('P' . intval($logout_purge) . 'D');
-
-                    return $storage->search_once($folder, 'BEFORE ' . $now->sub($interval)->format('j-M-Y'));
-                }
-
-                return '*';
-            };
-
-            $storage->delete_message($getMessages($trash_mbox), $trash_mbox);
-
-            // Trash subfolders
-            $delimiter = $storage->get_hierarchy_delimiter();
-            $subfolders = array_reverse($storage->list_folders($trash_mbox . $delimiter, '*'));
-            $last = '';
-
-            foreach ($subfolders as $folder) {
-                $messages = $getMessages($folder);
-
-                // Delete the folder if in all-messages mode, or all existing messages are to-be-removed,
-                // but not if there's a subfolder
-                if (
-                    ($messages === '*' || $messages->count() == $storage->count($folder, 'ALL', false, false))
-                    && !str_starts_with($last, $folder . $delimiter)
-                ) {
-                    $storage->delete_folder($folder);
-                } else {
-                    $storage->delete_message($messages, $folder);
-                    $last = $folder;
-                }
-            }
+            $storage->clear_folder($trash_mbox);
         }
 
         if ($logout_expunge) {
@@ -1095,7 +1040,6 @@ class rcmail extends rcube
      *
      * @return string Valid application URL
      */
-    #[\Override]
     public function url($p, $absolute = false, $full = false, $secure = false)
     {
         if (!is_array($p)) {
@@ -1110,34 +1054,33 @@ class rcmail extends rcube
 
         if (!empty($p['_task'])) {
             $task = $p['_task'];
-        } elseif (!empty($p['task'])) {
+        }
+        else if (!empty($p['task'])) {
             $task = $p['task'];
         }
 
         unset($p['task'], $p['_task']);
 
-        $pre = ['_task' => $task];
-        $url = $this->filename;
+        $pre  = ['_task' => $task];
+        $url  = $this->filename;
         $delm = '?';
 
         foreach (array_merge($pre, $p) as $key => $val) {
             if ($val !== '' && $val !== null) {
-                $par = $key[0] == '_' ? $key : ('_' . $key);
-
-                // Handle array values
-                if (is_array($val)) {
-                    foreach ($val as $array_val) {
-                        $url .= $delm . urlencode($par) . '[]=' . urlencode($array_val);
-                        $delm = '&';
-                    }
-                } else {
-                    $url .= $delm . urlencode($par) . '=' . urlencode($val);
-                    $delm = '&';
-                }
+                $par  = $key[0] == '_' ? $key : ('_' . $key);
+                $url .= $delm . urlencode($par) . '=' . urlencode($val);
+                $delm = '&';
             }
         }
 
-        $base_path = $this->get_request_path();
+        $base_path = '';
+        if (!empty($_SERVER['REDIRECT_SCRIPT_URL'])) {
+            $base_path = $_SERVER['REDIRECT_SCRIPT_URL'];
+        }
+        else if (!empty($_SERVER['SCRIPT_NAME'])) {
+            $base_path = $_SERVER['SCRIPT_NAME'];
+        }
+        $base_path = preg_replace('![^/]+$!', '', $base_path);
 
         if ($secure && ($token = $this->get_secure_url_token(true))) {
             // add token to the url
@@ -1149,7 +1092,8 @@ class rcmail extends rcube
 
             // this need to be full url to make redirects work
             $absolute = true;
-        } elseif ($secure && ($token = $this->get_request_token())) {
+        }
+        else if ($secure && ($token = $this->get_request_token())) {
             $url .= $delm . '_token=' . urlencode($token);
         }
 
@@ -1163,55 +1107,23 @@ class rcmail extends rcube
             }
 
             $prefix = rtrim($prefix, '/') . '/';
-        } else {
-            $prefix = $base_path ?: './';
+        }
+        else {
+            $prefix = './';
         }
 
         return $prefix . $url;
     }
 
     /**
-     * Get the the request path
-     */
-    protected function get_request_path()
-    {
-        $path = $this->config->get('request_path');
-
-        if ($path && isset($_SERVER[$path])) {
-            // HTTP headers need to come from a trusted proxy host
-            if (str_starts_with($path, 'HTTP_') && !rcube_utils::check_proxy_whitelist_ip()) {
-                return '/';
-            }
-
-            $path = $_SERVER[$path];
-        } elseif (empty($path)) {
-            foreach (['REQUEST_URI', 'REDIRECT_SCRIPT_URL', 'SCRIPT_NAME'] as $name) {
-                if (!empty($_SERVER[$name])) {
-                    $path = $_SERVER[$name];
-                    break;
-                }
-            }
-        } else {
-            return rtrim($path, '/') . '/';
-        }
-
-        $path = preg_replace('/index\.php.*$/', '', (string) $path);
-        $path = preg_replace('/[?&].*$/', '', $path);
-        $path = preg_replace('![^/]+$!', '', $path);
-
-        return rtrim($path, '/') . '/';
-    }
-
-    /**
      * Function to be executed in script shutdown
      */
-    #[\Override]
     public function shutdown()
     {
         parent::shutdown();
 
         foreach ($this->address_books as $book) {
-            if ($book instanceof rcube_addressbook) {
+            if (is_a($book, 'rcube_addressbook')) {
                 $book->close();
             }
         }
@@ -1220,7 +1132,7 @@ class rcmail extends rcube
 
         // In CLI stop here, prevent from errors when the console.log might exist,
         // but be not accessible
-        if (\PHP_SAPI == 'cli') {
+        if (php_sapi_name() == 'cli') {
             return;
         }
 
@@ -1230,21 +1142,22 @@ class rcmail extends rcube
             $this->config->set('per_user_logging', false);
 
             // make sure logged numbers use unified format
-            setlocale(\LC_NUMERIC, 'en_US.utf8', 'en_US.UTF-8', 'en_US', 'C');
+            setlocale(LC_NUMERIC, 'en_US.utf8', 'en_US.UTF-8', 'en_US', 'C');
 
             if (function_exists('memory_get_usage')) {
-                $mem = round(memory_get_usage() / 1024 / 1024, 1);
+                $mem = round(memory_get_usage() / 1024 /1024, 1);
 
                 if (function_exists('memory_get_peak_usage')) {
-                    $mem .= '/' . round(memory_get_peak_usage() / 1024 / 1024, 1);
+                    $mem .= '/'. round(memory_get_peak_usage() / 1024 / 1024, 1);
                 }
             }
 
-            $log = $this->task . ($this->action ? '/' . $this->action : '') . (isset($mem) ? " [{$mem}]" : '');
+            $log = $this->task . ($this->action ? '/'.$this->action : '') . (isset($mem) ? " [$mem]" : '');
 
             if (defined('RCMAIL_START')) {
                 self::print_timer(RCMAIL_START, $log);
-            } else {
+            }
+            else {
                 self::console($log);
             }
         }
@@ -1259,7 +1172,7 @@ class rcmail extends rcube
     {
         // check request token
         if (!$this->check_request($mode)) {
-            $error = ['code' => 403, 'message' => 'Request security check failed'];
+            $error = ['code' => 403, 'message' => "Request security check failed"];
             self::raise_error($error, false, true);
         }
     }
@@ -1273,7 +1186,7 @@ class rcmail extends rcube
      */
     private function fix_namespace_settings($user)
     {
-        $prefix = (string) $this->storage->get_namespace('prefix');
+        $prefix     = $this->storage->get_namespace('prefix');
         $prefix_len = strlen($prefix);
 
         if (!$prefix_len) {
@@ -1287,7 +1200,7 @@ class rcmail extends rcube
         $prefs = [];
 
         // Build namespace prefix regexp
-        $ns = $this->storage->get_namespace();
+        $ns     = $this->storage->get_namespace();
         $regexp = [];
 
         foreach ($ns as $entry) {
@@ -1311,7 +1224,7 @@ class rcmail extends rcube
             }
         }
 
-        if (($search_mods = $this->config->get('search_mods')) && count($search_mods) > 0) {
+        if (($search_mods = $this->config->get('search_mods')) && !empty($search_mods)) {
             $folders = [];
             foreach ($search_mods as $idx => $value) {
                 if ($idx != 'INBOX' && $idx != '*' && !preg_match($regexp, $idx)) {
@@ -1323,7 +1236,7 @@ class rcmail extends rcube
             $prefs['search_mods'] = $folders;
         }
 
-        if (($threading = $this->config->get('message_threading')) && count($threading) > 0) {
+        if (($threading = $this->config->get('message_threading')) && !empty($threading)) {
             $folders = [];
             foreach ($threading as $idx => $value) {
                 if ($idx != 'INBOX' && !preg_match($regexp, $idx)) {
@@ -1336,12 +1249,14 @@ class rcmail extends rcube
         }
 
         if ($collapsed = $this->config->get('collapsed_folders')) {
-            $folders = explode('&&', $collapsed);
-            $count = count($folders);
+            $folders     = explode('&&', $collapsed);
+            $count       = count($folders);
             $folders_str = '';
 
-            $folders[0] = substr($folders[0], 1);
-            $folders[$count - 1] = substr($folders[$count - 1], 0, -1);
+            if ($count) {
+                $folders[0]        = substr($folders[0], 1);
+                $folders[$count-1] = substr($folders[$count-1], 0, -1);
+            }
 
             foreach ($folders as $value) {
                 if ($value != 'INBOX' && !preg_match($regexp, $value)) {
@@ -1368,7 +1283,7 @@ class rcmail extends rcube
      */
     public function overwrite_action($action, $args = [])
     {
-        $this->action = $action;
+        $this->action      = $action;
         $this->action_args = array_merge($this->action_args, $args);
         $this->output->set_env('action', $action);
     }
@@ -1392,7 +1307,7 @@ class rcmail extends rcube
      * @param rcube_addressbook $source  The addressbook object
      * @param string            $error   Filled with an error message/label on error
      *
-     * @return int|string|bool Contact ID on success, False otherwise
+     * @return int|bool Contact ID on success, False otherwise
      */
     public function contact_create($contact, $source, &$error = null)
     {
@@ -1406,17 +1321,16 @@ class rcmail extends rcube
 
         // validate the contact
         if (!$source->validate($contact, true)) {
-            $err = $source->get_error();
-            if (!empty($err['message'])) {
-                $error = $err['message'];
+            if ($error = $source->get_error()) {
+                $error = $error['message'];
             }
 
             return false;
         }
 
         $plugin = $this->plugins->exec_hook('contact_create', [
-            'record' => $contact,
-            'source' => $this->get_address_book_id($source),
+                'record' => $contact,
+                'source' => $this->get_address_book_id($source),
         ]);
 
         $contact = $plugin['record'];
@@ -1442,12 +1356,9 @@ class rcmail extends rcube
      */
     public function contact_exists($email, $type)
     {
-        // @phpstan-ignore-next-line
         if (empty($email) || !is_string($email) || !strpos($email, '@')) {
             return false;
         }
-
-        $email = rcube_utils::idn_to_utf8($email);
 
         // TODO: Support TYPE_READONLY filter
         $sources = [];
@@ -1482,9 +1393,9 @@ class rcmail extends rcube
         }
 
         $plugin = $this->plugins->exec_hook('contact_exists', [
-            'email' => $email,
-            'type' => $type,
-            'sources' => $sources,
+                'email'   => $email,
+                'type'    => $type,
+                'sources' => $sources,
         ]);
 
         if (!empty($plugin['abort'])) {
@@ -1517,10 +1428,11 @@ class rcmail extends rcube
     {
         // get user's timezone
         try {
-            $tz = new \DateTimeZone($this->config->get('timezone'));
-            $date = new \DateTime('now', $tz);
-        } catch (\Exception $e) {
-            $date = new \DateTime();
+            $tz   = new DateTimeZone($this->config->get('timezone'));
+            $date = new DateTime('now', $tz);
+        }
+        catch (Exception $e) {
+            $date = new DateTime();
         }
 
         return $date->format('r');
@@ -1553,7 +1465,7 @@ class rcmail extends rcube
         // successful login
         else {
             $user_name = $this->get_user_name();
-            $user_id = $this->get_user_id();
+            $user_id   = $this->get_user_id();
 
             if (!$user_id) {
                 return;
@@ -1578,26 +1490,25 @@ class rcmail extends rcube
     public function find_asset($path, $minified = true)
     {
         if (empty($path)) {
-            return null;
+            return;
         }
 
-        $root_path = unslashify(INSTALL_PATH) . '/';
-        $full_path = $root_path . trim($path, '/');
+        $assets_dir = $this->config->get('assets_dir');
+        $root_path  = unslashify($assets_dir ?: INSTALL_PATH) . '/';
+        $full_path  = $root_path . trim($path, '/');
 
         if (file_exists($full_path)) {
             return $path;
         }
 
         if ($minified && preg_match('/(?<!\.min)\.(js|css)$/', $path)) {
-            $path = preg_replace('/\.(js|css)$/', '.min.\1', $path);
+            $path      = preg_replace('/\.(js|css)$/', '.min.\\1', $path);
             $full_path = $root_path . trim($path, '/');
 
             if (file_exists($full_path)) {
                 return $path;
             }
         }
-
-        return null;
     }
 
     /**
@@ -1610,7 +1521,6 @@ class rcmail extends rcube
      * @param string $id_col     Name of the identifier col
      *
      * @return string HTML table code
-     *
      * @deprecated since 1.5-beta, use rcmail_action::table_output()
      */
     public function table_output($attrib, $table_data, $show_cols, $id_col)
@@ -1622,15 +1532,18 @@ class rcmail extends rcube
      * Convert the given date to a human readable form
      * This uses the date formatting properties from config
      *
-     * @param string|int|\DateTime|\DateTimeImmutable $date    Date representation
-     * @param string                                  $format  Date format to use
-     * @param bool                                    $convert Enables date conversion according to user timezone
+     * @param mixed  $date    Date representation (string, timestamp or DateTimeInterface)
+     * @param string $format  Date format to use
+     * @param bool   $convert Enables date conversion according to user timezone
      *
      * @return string Formatted date string
      */
     public function format_date($date, $format = null, $convert = true)
     {
-        if (!$date instanceof \DateTimeInterface) {
+        if ($date instanceof DateTimeInterface) {
+            $timestamp = $date->format('U');
+        }
+        else {
             if (!empty($date)) {
                 $timestamp = rcube_utils::strtotime($date);
             }
@@ -1640,8 +1553,9 @@ class rcmail extends rcube
             }
 
             try {
-                $date = new \DateTime('@' . $timestamp);
-            } catch (\Exception $e) {
+                $date = new DateTime("@".$timestamp);
+            }
+            catch (Exception $e) {
                 return '';
             }
         }
@@ -1649,73 +1563,97 @@ class rcmail extends rcube
         if ($convert) {
             try {
                 // convert to the right timezone
-                $tz = new \DateTimeZone($this->config->get('timezone'));
-                $date = clone $date; // don't modify the original object
+                $stz = date_default_timezone_get();
+                $tz = new DateTimeZone($this->config->get('timezone'));
                 $date->setTimezone($tz);
-            } catch (\Exception $e) {
-                // ignore
+                date_default_timezone_set($tz->getName());
+
+                $timestamp = $date->format('U');
+            }
+            catch (Exception $e) {
             }
         }
 
         // define date format depending on current time
         if (!$format) {
-            $now = new \DateTimeImmutable('now', $date->getTimezone());
-            $today_limit = $now->setTime(0, 0)->getTimestamp();
-            $week_limit = $now->setTime(0, 0)->modify('-6 days')->getTimestamp();
+            $now         = time();
+            $now_date    = getdate($now);
+            $today_limit = mktime(0, 0, 0, $now_date['mon'], $now_date['mday'], $now_date['year']);
+            $week_limit  = mktime(0, 0, 0, $now_date['mon'], $now_date['mday']-6, $now_date['year']);
             $pretty_date = $this->config->get('prettydate');
-            $timestamp = $date->getTimestamp();
 
-            if ($pretty_date && $timestamp > $today_limit && $timestamp <= $now->getTimestamp()) {
+            if ($pretty_date && $timestamp > $today_limit && $timestamp <= $now) {
                 $format = $this->config->get('date_today', $this->config->get('time_format', 'H:i'));
-                $today = true;
-            } elseif ($pretty_date && $timestamp > $week_limit && $timestamp <= $now->getTimestamp()) {
+                $today  = true;
+            }
+            else if ($pretty_date && $timestamp > $week_limit && $timestamp <= $now) {
                 $format = $this->config->get('date_short', 'D H:i');
-            } else {
+            }
+            else {
                 $format = $this->config->get('date_long', 'Y-m-d H:i');
             }
         }
 
+        // strftime() format
+        if (preg_match('/%[a-z]+/i', $format)) {
+            $format = strftime($format, $timestamp);
+
+            if (isset($stz)) {
+                date_default_timezone_set($stz);
+            }
+
+            return !empty($today) ? ($this->gettext('today') . ' ' . $format) : $format;
+        }
+
         // parse format string manually in order to provide localized weekday and month names
+        // an alternative would be to convert the date() format string to fit with strftime()
         $out = '';
         for ($i = 0; $i < strlen($format); $i++) {
-            if ($format[$i] == '\\') {  // skip escape chars
+            if ($format[$i] == "\\") {  // skip escape chars
                 continue;
             }
 
             // write char "as-is"
-            if ($format[$i] == ' ' || ($i > 0 && $format[$i - 1] == '\\')) {
+            if ($format[$i] == ' ' || ($i > 0 && $format[$i-1] == "\\")) {
                 $out .= $format[$i];
             }
             // weekday (short)
-            elseif ($format[$i] == 'D') {
-                $out .= $this->gettext(strtolower($date->format('D')));
+            else if ($format[$i] == 'D') {
+                $out .= $this->gettext(strtolower(date('D', $timestamp)));
             }
             // weekday long
-            elseif ($format[$i] == 'l') {
-                $out .= $this->gettext(strtolower($date->format('l')));
+            else if ($format[$i] == 'l') {
+                $out .= $this->gettext(strtolower(date('l', $timestamp)));
             }
             // month name (short)
-            elseif ($format[$i] == 'M') {
-                $out .= $this->gettext(strtolower($date->format('M')));
+            else if ($format[$i] == 'M') {
+                $out .= $this->gettext(strtolower(date('M', $timestamp)));
             }
             // month name (long)
-            elseif ($format[$i] == 'F') {
-                $out .= $this->gettext('long' . strtolower($date->format('M')));
-            } elseif ($format[$i] == 'x') {
-                $out .= \IntlDateFormatter::formatObject($date, [\IntlDateFormatter::SHORT, \IntlDateFormatter::SHORT]);
-            } else {
-                $out .= $date->format($format[$i]);
+            else if ($format[$i] == 'F') {
+                $out .= $this->gettext('long'.strtolower(date('M', $timestamp)));
+            }
+            else if ($format[$i] == 'x') {
+                $out .= strftime('%x %X', $timestamp);
+            }
+            else {
+                $out .= date($format[$i], $timestamp);
             }
         }
 
         if (!empty($today)) {
             $label = $this->gettext('today');
             // replace $ character with "Today" label (#1486120)
-            if (str_contains($out, '$')) {
+            if (strpos($out, '$') !== false) {
                 $out = preg_replace('/\$/', $label, $out, 1);
-            } else {
+            }
+            else {
                 $out = $label . ' ' . $out;
             }
+        }
+
+        if (isset($stz)) {
+            date_default_timezone_set($stz);
         }
 
         return $out;
@@ -1727,7 +1665,6 @@ class rcmail extends rcube
      * @param array $attrib Named parameters
      *
      * @return string HTML code for the gui object
-     *
      * @deprecated since 1.5-beta, use rcmail_action::folder_list()
      */
     public function folder_list($attrib)
@@ -1741,7 +1678,6 @@ class rcmail extends rcube
      * @param array $p Named parameters
      *
      * @return html_select HTML drop-down object
-     *
      * @deprecated since 1.5-beta, use rcmail_action::folder_selector()
      */
     public function folder_selector($p = [])
@@ -1756,7 +1692,6 @@ class rcmail extends rcube
      * @param string $folder_id IMAP Folder name
      *
      * @return string|null CSS class name
-     *
      * @deprecated since 1.5-beta, use rcmail_action::folder_classname()
      */
     public function folder_classname($folder_id)
@@ -1773,7 +1708,6 @@ class rcmail extends rcube
      * @param bool   $path_remove Remove the path
      *
      * @return string Localized folder name in UTF-8 encoding
-     *
      * @deprecated since 1.5-beta, use rcmail_action::localize_foldername()
      */
     public function localize_foldername($name, $with_path = false, $path_remove = false)
@@ -1797,7 +1731,6 @@ class rcmail extends rcube
      * @param array $attrib Named parameters
      *
      * @return string HTML code for the quota indicator object
-     *
      * @deprecated since 1.5-beta, use rcmail_action::quota_display()
      */
     public static function quota_display($attrib)
@@ -1812,7 +1745,6 @@ class rcmail extends rcube
      * @param array $folder Current folder
      *
      * @return array Quota information
-     *
      * @deprecated since 1.5-beta, use rcmail_action::quota_content()
      */
     public function quota_content($attrib = null, $folder = null)
@@ -1874,7 +1806,6 @@ class rcmail extends rcube
      * @param int $max_size Optional maximum file size in bytes
      *
      * @return string Human-readable file size limit
-     *
      * @deprecated since 1.5-beta, use rcmail_action::upload_init()
      */
     public function upload_init($max_size = null)
@@ -1892,12 +1823,23 @@ class rcmail extends rcube
      * @param int    $max_size   Maximum upload size
      *
      * @return string HTML output
-     *
      * @deprecated since 1.5-beta, use rcmail_action::upload_form()
      */
     public function upload_form($attrib, $name, $action, $input_attr = [], $max_size = null)
     {
         return rcmail_action::upload_form($attrib, $name, $action, $input_attr, $max_size);
+    }
+
+    /**
+     * Outputs uploaded file content (with image thumbnails support
+     *
+     * @param array $file Upload file data
+     *
+     * @deprecated since 1.5-beta, use rcmail_action::display_uploaded_file()
+     */
+    public function display_uploaded_file($file)
+    {
+        rcmail_action::display_uploaded_file($file);
     }
 
     /**
@@ -1916,7 +1858,6 @@ class rcmail extends rcube
      * @param string $font Font name
      *
      * @return string|array Font-family specification array or string (if $font is used)
-     *
      * @deprecated since 1.5-beta, use rcmail_action::autocomplete_init()
      */
     public static function font_defs($font = null)
@@ -1931,7 +1872,6 @@ class rcmail extends rcube
      * @param string &$unit Size unit
      *
      * @return string Byte string
-     *
      * @deprecated since 1.5-beta, use rcmail_action::show_bytes()
      */
     public function show_bytes($bytes, &$unit = null)
@@ -1945,7 +1885,6 @@ class rcmail extends rcube
      * @param rcube_message_part $part Message part
      *
      * @return string Part size (and unit)
-     *
      * @deprecated since 1.5-beta, use rcmail_action::message_part_size()
      */
     public function message_part_size($part)
@@ -1961,8 +1900,7 @@ class rcmail extends rcube
      * @param bool   $is_multifolder Will be set to True if multi-folder request
      * @param int    $mode           Request mode. Default: rcube_utils::INPUT_GPC.
      *
-     * @return array List of message UIDs per folder
-     *
+     * @return array  List of message UIDs per folder
      * @deprecated since 1.5-beta, use rcmail_action::get_uids()
      */
     public static function get_uids($uids = null, $mbox = null, &$is_multifolder = false, $mode = null)
@@ -1971,12 +1909,11 @@ class rcmail extends rcube
     }
 
     /**
-     * Get resource file content
+     * Get resource file content (with assets_dir support)
      *
      * @param string $name File name
      *
      * @return string File content
-     *
      * @deprecated since 1.5-beta, use rcmail_action::get_resource_content()
      */
     public function get_resource_content($name)
@@ -1995,9 +1932,9 @@ class rcmail extends rcube
     public function html2text($html, $options = [])
     {
         $default_options = [
-            'links' => $this->config->get('html2text_links', rcube_html2text::LINKS_DEFAULT),
-            'width' => $this->config->get('html2text_width') ?: 75,
-            'body' => $html,
+            'links'   => true,
+            'width'   => 75,
+            'body'    => $html,
             'charset' => RCUBE_CHARSET,
         ];
 
@@ -2030,14 +1967,15 @@ class rcmail extends rcube
             $host = $_SESSION['storage_host'];
             $user = $_SESSION['username'];
             $port = $_SESSION['storage_port'];
-            $ssl = $_SESSION['storage_ssl'];
+            $ssl  = $_SESSION['storage_ssl'];
             $pass = $this->decrypt($_SESSION['password']);
 
             if (!$storage->connect($host, $user, $pass, $port, $ssl)) {
-                if (!empty($this->output)) {
+                if (is_object($this->output)) {
                     $this->output->show_message('storageerror', 'error');
                 }
-            } else {
+            }
+            else {
                 $this->set_storage_prop();
             }
         }

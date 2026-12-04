@@ -10,11 +10,11 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-userinfo/
 */
 
-$labels['userinfo'] = 'Zanyariyên bikarhêner';
-$labels['infoforuser'] = 'Zanyarî ji bo $bikarhêner';
+$labels['userinfo'] = 'nawnişani bakar henar';
 $labels['created'] = 'Hat afirandin';
-$labels['lastlogin'] = 'Têketina dawî';
-$labels['defaultidentity'] = 'Nasnameya berdest';
-$labels['userid'] = 'NN';
+$labels['lastlogin'] = 'axrin hatna jurawa';
+$labels['defaultidentity'] = 'Nasnameya Pêşsalixbûyî';

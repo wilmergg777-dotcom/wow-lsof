@@ -10,8 +10,9 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-hide_blockquote/
 */
 
 $labels['hide'] = 'Verberg';
 $labels['show'] = 'Weergeven';
-$labels['quotelimit'] = 'Verberg citaat wanneer het aantal regels groter is dan';

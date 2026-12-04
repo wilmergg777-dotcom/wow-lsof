@@ -1,95 +1,85 @@
 ==============================================================
-WEBMAIL AZCUBA PRIMERO DE ENERO - GUÍA DE INSTALACIÓN
+WEBMAIL AZCUBA PRIMERO DE ENERO - INSTALACIÓN / ACTUALIZACIÓN
 ==============================================================
-Paquete probado: layout plano, Roundcube 1.7.7, commit con
-correcciones PHP 7.x + reestructuración para hosting normal.
+Base: Roundcube 1.5.15 - serie con soporte OFICIAL de PHP 5.5 o
+superior (incluye tu PHP 7.0.33 sobre Debian 9).
+Layout plano: la carpeta con index.php ES la raíz del sitio; el
+error de "public_html" de Roundcube 1.7 no puede aparecer aquí.
 
-** NUEVO: este paquete ya NO necesita cambiar el document root. **
-La carpeta extraída es la raíz del sitio: index.php está en la
-raíz y el error "Please, configure your HTTP server to point to
-the /public_html directory" ya no puede aparecer.
+Verificación de este paquete: 538/538 archivos PHP sin errores de
+sintaxis; arranque real probado (login con la marca, assets CSS/JS,
+favicon, instalador y esquema SQLite creados sin errores).
 
-REQUISITOS DEL SERVIDOR
------------------------
-- PHP 7.1 a 7.4 con: pdo_mysql (o pdo_sqlite), mbstring, dom y
-  xml (php-xml), iconv, openssl, json, pcre.
-  Opcional recomendado: ext-intl (sin ella funciona igual).
-- Base de datos: MySQL/MariaDB o SQLite.
-- Servidor IMAP (Dovecot/u otro) y SMTP accesibles.
-- Apache con .htaccess activado (AllowOverride All) o Nginx.
+REQUISITOS (los cumple tu servidor)
+-----------------------------------
+- PHP 5.5+ con: pdo_mysql (o pdo_sqlite), mbstring, dom y xml
+  (paquete php-xml), iconv, openssl, json, pcre.
+- MySQL/MariaDB o SQLite.
+- Servidor IMAP y SMTP accesibles.
+- Apache recomendado: el .htaccess incluido ya bloquea por HTTP
+  config/, temp/, logs/, SQL/, bin/, vendor/ y archivos internos.
 
-PASO 1: SUBIR EL PAQUETE
-------------------------
-Opción A - hosting típico (cPanel, Plesk, FTP):
-  Sube el CONTENIDO de la carpeta webmail-azcuba-php7 (index.php,
-  program/, skins/, vendor/, .htaccess, ...) directamente a la
-  carpeta raíz de tu sitio (normalmente se llama public_html en
-  el hosting). Que quede así:
-      public_html/index.php
-      public_html/.htaccess
-      public_html/program/
-      ...
-Opción B - servidor propio:
-  Apunta el document root (o el dominio) a la carpeta extraída
-  webmail-azcuba-php7 y listo.
+OPCIÓN A - ACTUALIZAR TU ROUNDCUBE 1.4.15 ACTUAL (recomendada)
+--------------------------------------------------------------
+1. Copia de seguridad OBLIGATORIA:
+     cp -a /ruta/webmail /ruta/webmail.copia-$(date +%F)
+     mysqldump -u usuario -p --databases NOMBRE_BD > /root/webmail.sql
+2. Descomprime este ZIP en una carpeta temporal y entra:
+     unzip webmail-azcuba-php7.zip -d /root && cd /root/roundcubemail-1.5.15
+3. Pasa la versión nueva sobre tu instalación actual (conserva tu
+   config/config.inc.php y tus plugins personales):
+     php bin/installto.sh /ruta/webmail
+4. Actualiza la base de datos (aplica el esquema 1.4 -> 1.5):
+     cd /ruta/webmail && php bin/update.sh
+5. Prueba el acceso con una cuenta real. Cuando todo funcione,
+   borra la carpeta temporal y el instalador de producción:
+     rm -rf /root/roundcubemail-1.5.15 /ruta/webmail/installer
+6. La marca "Azcuba Primero de Enero" ya viene aplicada. Si tu
+   config.inc.php antiguo define product_name, pon ahí también:
+     $config['product_name'] = 'Azcuba Primero de Enero';
 
-PASO 2: BASE DE DATOS
----------------------
-MySQL/MariaDB (crea primero la BD desde tu panel o consola):
-  CREATE DATABASE webmail CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-  mysql -u usuario -p webmail < SQL/mysql.initial.sql
-  (o importa SQL/mysql.initial.sql desde phpMyAdmin)
-SQLite (rápido para empezar; coloca el archivo FUERA de la carpeta web):
-  touch /home/TUUSUARIO/webmail.db
-  php bin/initdb.sh --dir SQL
+OPCIÓN B - INSTALACIÓN NUEVA LIMPIA
+-----------------------------------
+1. Sube el CONTENIDO del ZIP a la raíz de tu sitio (en hosting
+   típico: la carpeta public_html del hosting).
+2. Base de datos:
+   MySQL:
+     CREATE DATABASE webmail CHARACTER SET utf8mb4
+       COLLATE utf8mb4_unicode_ci;
+     mysql -u usuario -p webmail < SQL/mysql.initial.sql
+   SQLite (coloca el archivo FUERA de la carpeta web):
+     touch /home/USUARIO/webmail.db
+     php bin/initdb.sh --dir SQL
+3. Configuración:
+     cp config/config.inc.php.sample config/config.inc.php
+   Edita al menos (tus datos reales):
+     $config['db_dsnw'] = 'mysqli://usuario:clave@localhost/webmail';
+     $config['default_host'] = 'localhost:143';
+     $config['smtp_server'] = 'localhost';
+     $config['smtp_user'] = '%u';
+     $config['smtp_pass'] = '%p';
+     $config['des_key'] = 'exactamente-24-caracteres';
+     $config['language'] = 'es_ES';
+4. Permisos: PHP debe poder escribir en logs/ y temp/.
+5. Abre tu dominio y entra con una cuenta del servidor IMAP.
+   Asistente web opcional: http://TU-SERVIDOR/installer/
+   (bórralo al terminar: rm -rf installer)
 
-PASO 3: CONFIGURACIÓN
----------------------
-  cp config/config.inc.php.sample config/config.inc.php
-Edítala con tus datos reales (mínimo):
-  $config['db_dsnw'] = 'mysqli://usuario:clave@localhost/webmail';
-  (para SQLite: 'sqlite:////home/TUUSUARIO/webmail.db')
-  $config['imap_host'] = 'localhost:143';
-  $config['smtp_server'] = 'localhost';
-  $config['smtp_user'] = '%u';
-  $config['smtp_pass'] = '%p';
-  $config['des_key'] = 'exactamente-24-caracteres-cámbial0';
-  $config['support_url'] = '';
-  $config['language'] = 'es_ES';
-La identidad "Azcuba Primero de Enero" ya viene aplicada en el
-título y la interfaz (config/defaults.inc.php y skins).
-
-También puedes usar el asistente web: abre /installer.php en el
-navegador, sigue los pasos y copia la configuración generada en
-config/config.inc.php.
-
-PASO 4: PERMISOS
-----------------
-PHP debe poder escribir en logs/ y temp/:
-  chmod 755 logs temp     (o 775/777 según tu hosting)
-En hosting compartido con FTP, los permisos del usuario FTP
-suelen bastar.
-
-PASO 5: COMPROBAR
------------------
-Abre tu dominio. Debe aparecer el login "Azcuba Primero de Enero".
-Entra con una cuenta de correo del servidor IMAP y prueba: ver
-buzones, abrir un mensaje, buscar, crear un contacto y enviar un
-correo de prueba.
-Si algo falla, revisa logs/errors.log; para depurar el IMAP añade
-temporalmente $config['imap_debug'] = true; y mira logs/imap.log.
+COMPROBACIÓN Y LOGS
+-------------------
+Prueba: ver buzones, abrir un mensaje, buscar, crear un contacto y
+enviar un correo a otra cuenta. Los errores quedan en logs/errors.log.
+Para depurar el IMAP añade temporalmente:
+     $config['imap_debug'] = true;
+y revisa logs/imap.log (quítalo cuando termines).
 
 SEGURIDAD (IMPORTANTE)
 ----------------------
-1. Tras configurar, BORRA del servidor:
-      installer.php  y  installer/
-2. Usa HTTPS siempre (el login viaja en claro sin certificado).
-3. El .htaccess incluido ya bloquea por HTTP: config/, temp/,
-   logs/, SQL/, docs/, bin/, vendor/, archivos .sql/.md/.log y
-   ocultos. En Nginx (.htaccess no aplica) bloquea esos mismos
-   directorios con "deny all;".
-4. Haz copia de seguridad de config/config.inc.php y de la BD.
-5. No subas a producción ningún archivo de prueba que hayas creado
-   durante la instalación.
+1. Usa HTTPS siempre: el login viaja en claro sin certificado.
+2. No dejes el directorio installer/ en producción.
+3. Haz copia de seguridad de config/config.inc.php y de la BD.
+4. PHP 7.0.33 y Debian 9 ya no reciben parches de seguridad: cuando
+   puedas, pasa a PHP 7.4+ (repo sury) o Debian 11/12. Con PHP 7.3+
+   podrás usar además la serie 1.6/1.7, más moderna.
 
 ==============================================================

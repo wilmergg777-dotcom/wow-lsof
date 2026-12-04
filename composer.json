@@ -2,47 +2,39 @@
     "name": "roundcube/roundcubemail",
     "description": "The Roundcube Webmail suite",
     "license": "GPL-3.0-or-later",
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://plugins.roundcube.net"
+        }
+    ],
     "require": {
-        "php": ">=7.1",
-        "bacon/bacon-qr-code": "^2.0.0",
-        "guzzlehttp/guzzle": "^6.5.8 || ^7.0",
-        "guzzlehttp/promises": "^1.5 || ^2.0",
-        "league/commonmark": "^1.5 || ^2.7",
-        "masterminds/html5": "~2.9.0",
-        "mlocati/ip-lib": "^1.22.0",
-        "pear/auth_sasl": "~1.2.0",
-        "pear/crypt_gpg": "~1.7.0",
-        "pear/mail_mime": "^1.10.11",
-        "pear/net_sieve": "^1.4.7",
-        "pear/net_smtp": "~1.12.0",
-        "pear/pear-core-minimal": "~1.10.15",
-        "roundcube/rtf-html-php": "^2.1",
-        "symfony/polyfill-php72": "^1.28",
-        "symfony/polyfill-php73": "^1.28",
-        "kolab/net_ldap3": "~1.1.4"
+        "php": ">=5.5.0",
+        "pear/pear-core-minimal": "~1.10.1",
+        "pear/auth_sasl": "~1.1.0",
+        "pear/mail_mime": "~1.10.0",
+        "pear/net_smtp": "~1.10.0",
+        "pear/crypt_gpg": "~1.6.3",
+        "pear/net_sieve": "~1.4.5",
+        "roundcube/plugin-installer": "0.3.3",
+        "roundcube/rtf-html-php": "~2.1",
+        "masterminds/html5": "~2.7.0",
+        "endroid/qr-code": "~1.6.5",
+        "guzzlehttp/guzzle": "^6.5.5",
+        "kolab/net_ldap3": "~1.1.1",
+        "symfony/polyfill-intl-idn": "1.19.0"
     },
     "suggest": {
         "bjeavons/zxcvbn-php": "^1.0 required for Zxcvbn password strength driver"
     },
-    "autoload": {
-        "files": ["program/lib/Roundcube/compat_polyfills.php"],
-        "classmap": [
-            "program/actions/",
-            "program/include/",
-            "program/lib/"
-        ]
-    },
     "config": {
-        "platform": {
-            "php": "7.1.9",
-            "ext-ldap": "7.1.9"
-        },
-        "platform-check": false,
         "allow-plugins": {
-            "ergebnis/composer-normalize": true,
-            "phpstan/extension-installer": true,
             "roundcube/plugin-installer": true
+        },
+        "audit": {
+            "ignore": [
+                "PKSA-z3gr-8qht-p93v"
+            ]
         }
-    },
-    "version": "1.7.7"
+    }
 }

@@ -10,6 +10,8 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-archive/
 */
 
 $labels['buttontext'] = 'Архивирай';
@@ -17,7 +19,7 @@ $labels['buttontitle'] = 'Архивиране на писмото';
 $labels['archived'] = 'Архивирането премина успешно';
 $labels['archivedreload'] = 'Успешно архивирано. Презаредете страницата за да видите архивираните папки.';
 $labels['archiveerror'] = 'Някои писма не бяха архивирани';
-$labels['archivefolder'] = 'Архив';
+$labels['archivefolder'] = 'Архивирай';
 $labels['settingstitle'] = 'Архив';
 $labels['archivetype'] = 'Раздели архива по';
 $labels['archivetypeyear'] = 'Година (пр. Архив/2012)';

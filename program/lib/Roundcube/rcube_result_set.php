@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -22,8 +22,11 @@
  *
  * Representing an address directory result set.
  * Implements Iterator and can thus be used in foreach() loops.
+ *
+ * @package    Framework
+ * @subpackage Addressbook
  */
-class rcube_result_set implements \Iterator, \ArrayAccess
+class rcube_result_set implements Iterator, ArrayAccess
 {
     /**
      * @var int The number of total records. Note that when only a subset of records is requested,
@@ -32,15 +35,15 @@ class rcube_result_set implements \Iterator, \ArrayAccess
     public $count = 0;
 
     /**
-     * @var int When a subset of the total records is requested, this property gives the index into the total record
+     * @var int When a subset of the total records is requested, $first gives the index into the total record
      *          set from that the data records in this result set start. This is normally a multiple of the
      *          user-configured page size.
      */
     public $first = 0;
 
     /**
-     * @var bool true if the results are from an addressbook that does not support listing all records but
-     *           requires the search function to be used
+     * @var bool True if the results are from an addressbook that does not support listing all records but
+     *           requires the search function to be used.
      */
     public $searchonly = false;
 
@@ -51,18 +54,18 @@ class rcube_result_set implements \Iterator, \ArrayAccess
 
     private $current = 0;
 
-    public function __construct($count = 0, $first = 0)
+    function __construct($count = 0, $first = 0)
     {
         $this->count = (int) $count;
         $this->first = (int) $first;
     }
 
-    public function add($rec)
+    function add($rec)
     {
         $this->records[] = $rec;
     }
 
-    public function iterate()
+    function iterate()
     {
         $current = $this->current();
 
@@ -71,80 +74,68 @@ class rcube_result_set implements \Iterator, \ArrayAccess
         return $current;
     }
 
-    public function first()
+    function first()
     {
         $this->current = 0;
         return $this->current();
     }
 
-    public function seek($i): void
+    function seek($i)
     {
         $this->current = $i;
     }
 
-    // Implement PHP ArrayAccess interface
+    /*** Implement PHP ArrayAccess interface ***/
 
-    #[\Override]
-    public function offsetSet($offset, $value): void
+    public function offsetSet($offset, $value)
     {
-        if ($offset === null) {
+        if (is_null($offset)) {
             $offset = count($this->records);
             $this->records[] = $value;
-        } else {
+        }
+        else {
             $this->records[$offset] = $value;
         }
     }
 
-    #[\Override]
-    public function offsetExists($offset): bool
+    public function offsetExists($offset)
     {
         return isset($this->records[$offset]);
     }
 
-    #[\Override]
-    public function offsetUnset($offset): void
+    public function offsetUnset($offset)
     {
         unset($this->records[$offset]);
     }
 
-    #[\Override]
-    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return $this->records[$offset];
     }
 
-    // PHP 5 Iterator interface
+    /***  PHP 5 Iterator interface  ***/
 
-    #[\Override]
-    public function rewind(): void
+    function rewind()
     {
         $this->current = 0;
     }
 
-    #[\Override]
-    #[\ReturnTypeWillChange]
-    public function current()
+    function current()
     {
-        return $this->records[$this->current] ?? null;
+        return isset($this->records[$this->current]) ? $this->records[$this->current] : null;
     }
 
-    #[\Override]
-    #[\ReturnTypeWillChange]
-    public function key()
+    function key()
     {
         return $this->current;
     }
 
-    #[\Override]
-    #[\ReturnTypeWillChange]
-    public function next()
+    function next()
     {
-        $this->current++;
+        return $this->iterate();
     }
 
-    #[\Override]
-    public function valid(): bool
+    function valid()
     {
         return isset($this->records[$this->current]);
     }

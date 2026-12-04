@@ -13,7 +13,7 @@
   chmod 4550 chgsaslpasswd
 */
 
-int main(int argc, char *argv[])
+main(int argc, char *argv[])
 {
   int rc,cc;
 

@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -22,6 +22,9 @@
 
 /**
  * Class to provide native php session storage
+ *
+ * @package    Framework
+ * @subpackage Core
  */
 class rcube_session_php extends rcube_session
 {
@@ -29,41 +32,13 @@ class rcube_session_php extends rcube_session
      * Native php sessions don't need a save handler.
      * We do need to define abstract function implementations but they are not used.
      */
-    #[\Override]
-    public function open($save_path, $session_name)
-    {
-        return true;
-    }
 
-    #[\Override]
-    public function close()
-    {
-        return true;
-    }
-
-    #[\Override]
-    public function destroy($key)
-    {
-        return true;
-    }
-
-    #[\Override]
-    public function read($key)
-    {
-        return '';
-    }
-
-    #[\Override]
-    protected function save($key, $vars)
-    {
-        return true;
-    }
-
-    #[\Override]
-    protected function update($key, $newvars, $oldvars)
-    {
-        return true;
-    }
+    public function open($save_path, $session_name) {}
+    public function close() {}
+    public function destroy($key) {}
+    public function read($key) {}
+    public function write($key, $vars) {}
+    public function update($key, $newvars, $oldvars) {}
 
     /**
      * Object constructor
@@ -78,14 +53,10 @@ class rcube_session_php extends rcube_session
     /**
      * Wrapper for session_write_close()
      */
-    #[\Override]
     public function write_close()
     {
-        // Do not set a modification-time variable here. It is not read anywhere,
-        // and changing session data on every request defeats session.lazy_write,
-        // forcing a storage write per request. Session keep-alive is handled by
-        // PHP natively via the save handler's updateTimestamp().
         $_SESSION['__IP'] = $this->ip;
+        $_SESSION['__MTIME'] = time();
 
         parent::write_close();
     }
@@ -93,13 +64,12 @@ class rcube_session_php extends rcube_session
     /**
      * Wrapper for session_start()
      */
-    #[\Override]
     public function start()
     {
         parent::start();
 
-        $this->key = session_id();
-        $this->ip = $_SESSION['__IP'] ?? null;
-        $this->expires_at = time() + $this->lifetime;
+        $this->key     = session_id();
+        $this->ip      = $_SESSION['__IP'];
+        $this->changed = $_SESSION['__MTIME'];
     }
 }

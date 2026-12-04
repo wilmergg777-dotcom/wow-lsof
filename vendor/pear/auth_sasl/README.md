@@ -4,13 +4,12 @@
     
 
 Provides code to generate responses to common SASL mechanisms, including:
-- Anonymous
-- Cram-MD5 (DEPRECATED)
-- Digest-MD5 (DEPRECATED)
-- External
-- Login (Pseudo mechanism) (DEPRECATED)
+- Digest-MD5
+- Cram-MD5
 - Plain
-- SCRAM
+- Anonymous
+- Login (Pseudo mechanism)
+- SCRAM	
 
 [Homepage](http://pear.php.net/package/Auth_SASL/)
 

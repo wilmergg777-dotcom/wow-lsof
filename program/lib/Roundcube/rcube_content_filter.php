@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -19,29 +19,29 @@
 
 /**
  * PHP stream filter to detect html/javascript code in attachments
+ *
+ * @package    Framework
+ * @subpackage Utils
  */
-class rcube_content_filter extends \php_user_filter
+class rcube_content_filter extends php_user_filter
 {
     private $buffer = '';
     private $cutoff = 2048;
 
-    #[\Override]
-    public function onCreate(): bool
+    function onCreate()
     {
         $this->cutoff = rand(2048, 3027);
         return true;
     }
 
-    #[\Override]
-    #[\ReturnTypeWillChange]
-    public function filter($in, $out, &$consumed, $closing)
+    function filter($in, $out, &$consumed, $closing)
     {
         while ($bucket = stream_bucket_make_writeable($in)) {
             $this->buffer .= $bucket->data;
 
             // check for evil content and abort
             if (preg_match('/<(script|iframe|object)/i', $this->buffer)) {
-                return \PSFS_ERR_FATAL;
+                return PSFS_ERR_FATAL;
             }
 
             // keep buffer small enough
@@ -49,10 +49,10 @@ class rcube_content_filter extends \php_user_filter
                 $this->buffer = substr($this->buffer, $this->cutoff);
             }
 
-            $consumed += (int) $bucket->datalen;
+            $consumed += $bucket->datalen;
             stream_bucket_append($out, $bucket);
         }
 
-        return \PSFS_PASS_ON;
+        return PSFS_PASS_ON;
     }
 }

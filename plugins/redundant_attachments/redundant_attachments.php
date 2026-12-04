@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  * Redundant attachments
  *
  * This plugin provides a redundant storage for temporary uploaded
@@ -32,12 +32,12 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-require_once RCUBE_PLUGINS_DIR . 'filesystem_attachments/filesystem_attachments.php';
+require_once(RCUBE_PLUGINS_DIR . 'filesystem_attachments/filesystem_attachments.php');
 
 class redundant_attachments extends filesystem_attachments
 {
     // A prefix for the cache key used in the session and in the key field of the cache table
-    public const PREFIX = 'ATTACH';
+    const PREFIX = "ATTACH";
 
     // rcube_cache instance for SQL DB
     private $cache;
@@ -46,6 +46,7 @@ class redundant_attachments extends filesystem_attachments
     private $mem_cache;
 
     private $loaded;
+
 
     /**
      * Loads plugin configuration and initializes cache object(s)
@@ -61,10 +62,10 @@ class redundant_attachments extends filesystem_attachments
         // load configuration
         $this->load_config();
 
-        $ttl = 12 * 60 * 60; // 12 hours
-        $ttl = $rcmail->config->get('redundant_attachments_cache_ttl', $ttl);
+        $ttl      = 12 * 60 * 60; // 12 hours
+        $ttl      = $rcmail->config->get('redundant_attachments_cache_ttl', $ttl);
         $fallback = $rcmail->config->get('redundant_attachments_fallback');
-        $prefix = self::PREFIX;
+        $prefix   = self::PREFIX;
 
         if ($id = session_id()) {
             $prefix .= $id;
@@ -98,14 +99,13 @@ class redundant_attachments extends filesystem_attachments
     /**
      * Save a newly uploaded attachment
      */
-    #[\Override]
-    public function upload($args)
+    function upload($args)
     {
         $args = parent::upload($args);
 
         $this->_load_drivers();
 
-        $key = $this->_key($args);
+        $key  = $this->_key($args);
         $data = base64_encode(file_get_contents($args['path']));
 
         $status = $this->cache->set($key, $data);
@@ -125,8 +125,7 @@ class redundant_attachments extends filesystem_attachments
     /**
      * Save an attachment from a non-upload source (draft or forward)
      */
-    #[\Override]
-    public function save($args)
+    function save($args)
     {
         $args = parent::save($args);
 
@@ -136,7 +135,7 @@ class redundant_attachments extends filesystem_attachments
 
         $args['data'] = null;
 
-        $key = $this->_key($args);
+        $key  = $this->_key($args);
         $data = base64_encode($data);
 
         $status = $this->cache->set($key, $data);
@@ -157,8 +156,7 @@ class redundant_attachments extends filesystem_attachments
      * Remove an attachment from storage
      * This is triggered by the remove attachment button on the compose screen
      */
-    #[\Override]
-    public function remove($args)
+    function remove($args)
     {
         parent::remove($args);
 
@@ -182,8 +180,7 @@ class redundant_attachments extends filesystem_attachments
      * For this plugin, $this->get() will check the file and
      * return it's contents
      */
-    #[\Override]
-    public function display($args)
+    function display($args)
     {
         return $this->get($args);
     }
@@ -192,8 +189,7 @@ class redundant_attachments extends filesystem_attachments
      * When displaying or sending the attachment the file contents are fetched
      * using this method. This is also called by the attachment_display hook.
      */
-    #[\Override]
-    public function get($args)
+    function get($args)
     {
         // attempt to get file from local file system
         $args = parent::get($args);
@@ -223,12 +219,11 @@ class redundant_attachments extends filesystem_attachments
     /**
      * Delete all temp files associated with this user
      */
-    #[\Override]
-    public function cleanup($args)
+    function cleanup($args)
     {
         $this->_load_drivers();
 
-        $group = $args['group'] ?? null;
+        $group = isset($args['group']) ? $args['group'] : null;
 
         if ($this->cache) {
             $this->cache->remove($group, true);

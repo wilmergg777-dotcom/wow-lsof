@@ -14,7 +14,6 @@ class autologon extends rcube_plugin
     /**
      * Plugin initialization
      */
-    #[\Override]
     public function init()
     {
         $this->add_hook('startup', [$this, 'startup']);
@@ -28,7 +27,7 @@ class autologon extends rcube_plugin
      *
      * @return array Hook arguments
      */
-    public function startup($args)
+    function startup($args)
     {
         // change action to login
         if (empty($_SESSION['user_id']) && !empty($_GET['_autologin']) && $this->is_localhost()) {
@@ -45,14 +44,14 @@ class autologon extends rcube_plugin
      *
      * @return array Hook arguments
      */
-    public function authenticate($args)
+    function authenticate($args)
     {
         if (!empty($_GET['_autologin']) && $this->is_localhost()) {
-            $args['user'] = 'me';
-            $args['pass'] = '******';
-            $args['host'] = 'localhost';
+            $args['user']        = 'me';
+            $args['pass']        = '******';
+            $args['host']        = 'localhost';
             $args['cookiecheck'] = false;
-            $args['valid'] = true;
+            $args['valid']       = true;
         }
 
         return $args;

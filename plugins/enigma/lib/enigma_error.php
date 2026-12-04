@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-------------------------------------------------------------------------+
  | Error class for the Enigma Plugin                                       |
  |                                                                         |
@@ -21,37 +21,38 @@ class enigma_error
     private $data = [];
 
     // error codes
-    public const OK = 0;
-    public const INTERNAL = 1;
-    public const NODATA = 2;
-    public const KEYNOTFOUND = 3;
-    public const DELKEY = 4;
-    public const BADPASS = 5;
-    public const EXPIRED = 6;
-    public const UNVERIFIED = 7;
-    public const NOMDC = 8;
+    const OK          = 0;
+    const INTERNAL    = 1;
+    const NODATA      = 2;
+    const KEYNOTFOUND = 3;
+    const DELKEY      = 4;
+    const BADPASS     = 5;
+    const EXPIRED     = 6;
+    const UNVERIFIED  = 7;
+    const NOMDC       = 8;
 
-    public function __construct($code = null, $message = '', $data = [])
+
+    function __construct($code = null, $message = '', $data = [])
     {
-        $this->code = $code;
+        $this->code    = $code;
         $this->message = $message;
-        $this->data = $data;
+        $this->data    = $data;
     }
 
-    public function getCode()
+    function getCode()
     {
         return $this->code;
     }
 
-    public function getMessage()
+    function getMessage()
     {
         return $this->message;
     }
 
-    public function getData($name = null)
+    function getData($name = null)
     {
         if ($name) {
-            return $this->data[$name] ?? null;
+            return isset($this->data[$name]) ? $this->data[$name] : null;
         }
 
         return $this->data;

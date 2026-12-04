@@ -10,8 +10,8 @@
 class example_addressbook_backend extends rcube_addressbook
 {
     public $primary_key = 'ID';
-    public $readonly = true;
-    public $groups = true;
+    public $readonly    = true;
+    public $groups      = true;
 
     private $filter;
     private $result;
@@ -19,32 +19,32 @@ class example_addressbook_backend extends rcube_addressbook
 
     private $db_groups = [
         [
-            'ID' => 'testgroup1',
-            'name' => 'Testgroup',
+            'ID'   => 'testgroup1',
+            'name' => "Testgroup"
         ],
         [
-            'ID' => 'testgroup2',
-            'name' => 'Sample Group',
+            'ID'   => 'testgroup2',
+            'name' => "Sample Group"
         ],
     ];
 
     private $db_users = [
         [
-            'ID' => '111',
-            'name' => 'John Doe',
-            'firstname' => 'John',
-            'surname' => 'Doe',
-            'email' => 'example1@roundcube.net',
-            'groups' => ['testgroup1'],
+            'ID'        => '111',
+            'name'      => "John Doe",
+            'firstname' => "John",
+            'surname'   => "Doe",
+            'email'     => "example1@roundcube.net",
+            'groups'    => ['testgroup1']
         ],
         [
-            'ID' => '112',
-            'name' => 'Jane Example',
-            'firstname' => 'Jane',
-            'surname' => 'Example',
-            'email' => 'example2@roundcube.net',
-            'groups' => ['testgroup2'],
-        ],
+            'ID'        => '112',
+            'name'      => "Jane Example",
+            'firstname' => "Jane",
+            'surname'   => "Example",
+            'email'     => "example2@roundcube.net",
+            'groups'    => ['testgroup2']
+        ]
     ];
 
     public function __construct($name)
@@ -58,47 +58,39 @@ class example_addressbook_backend extends rcube_addressbook
      *
      * @param string $group_id Group identifier
      *
-     * @return ?array group properties as hash array, null in case of error
+     * @return ?array Group properties as hash array, null in case of error.
      */
-    #[\Override]
-    public function get_group($group_id)
+    function get_group($group_id)
     {
         foreach ($this->db_groups as $group) {
             if ($group['ID'] == $group_id) {
                 return $group;
             }
         }
-
-        return null;
     }
 
-    #[\Override]
     public function get_name()
     {
         return $this->name;
     }
 
-    #[\Override]
-    public function set_search_set($filter): void
+    public function set_search_set($filter)
     {
         $this->filter = $filter;
     }
 
-    #[\Override]
     public function get_search_set()
     {
         return $this->filter;
     }
 
-    #[\Override]
-    public function reset(): void
+    public function reset()
     {
         $this->result = null;
         $this->filter = null;
     }
 
-    #[\Override]
-    public function list_groups($search = null, $mode = 0)
+    function list_groups($search = null, $mode = 0)
     {
         if (is_string($search) && strlen($search)) {
             $result = [];
@@ -115,7 +107,6 @@ class example_addressbook_backend extends rcube_addressbook
         return $this->db_groups;
     }
 
-    #[\Override]
     public function list_records($cols = null, $subset = 0, $nocount = false)
     {
         // Note: Paging is not implemented
@@ -123,8 +114,7 @@ class example_addressbook_backend extends rcube_addressbook
         return $this->result = $this->count();
     }
 
-    #[\Override]
-    public function search($fields, $value, $mode = 0, $select = true, $nocount = false, $required = [])
+    public function search($fields, $value, $strict = false, $select = true, $nocount = false, $required = [])
     {
         // Note: we do not implement all possible search request modes and variants.
         //       We implement only the simplest searching case in "select" mode
@@ -136,7 +126,7 @@ class example_addressbook_backend extends rcube_addressbook
 
                 foreach ($record as $key => $data) {
                     $data = is_array($data) ? implode(' ', $data) : (string) $data;
-                    if (str_contains(mb_strtolower($data), mb_strtolower($value))) {
+                    if (strpos(mb_strtolower($data), mb_strtolower($value)) !== false) {
                         $found = true;
                         break;
                     }
@@ -144,7 +134,6 @@ class example_addressbook_backend extends rcube_addressbook
 
                 if ($found) {
                     $result->add($record);
-                    $result->count++;
                 }
             }
         }
@@ -152,13 +141,12 @@ class example_addressbook_backend extends rcube_addressbook
         return $result;
     }
 
-    #[\Override]
     public function count()
     {
         // Note: Paging is not implemented
 
-        $result = new rcube_result_set(0, ($this->list_page - 1) * $this->page_size);
-        $count = 0;
+        $result = new rcube_result_set(0, ($this->list_page-1) * $this->page_size);
+        $count  = 0;
 
         foreach ($this->db_users as $user) {
             if ($this->group_id && (empty($user['groups']) || !in_array($this->group_id, $user['groups']))) {
@@ -176,13 +164,11 @@ class example_addressbook_backend extends rcube_addressbook
         return $result;
     }
 
-    #[\Override]
     public function get_result()
     {
         return $this->result;
     }
 
-    #[\Override]
     public function get_record($id, $assoc = false)
     {
         $result = new rcube_result_set(0);
@@ -208,8 +194,7 @@ class example_addressbook_backend extends rcube_addressbook
      *
      * @return array List of assigned groups, indexed by group ID
      */
-    #[\Override]
-    public function get_record_groups($id)
+    function get_record_groups($id)
     {
         $result = [];
 
@@ -229,41 +214,35 @@ class example_addressbook_backend extends rcube_addressbook
     /**
      * Setter for the current group
      */
-    #[\Override]
-    public function set_group($gid)
+    function set_group($gid)
     {
         $this->group_id = $gid;
     }
 
-    #[\Override]
-    public function create_group($name)
+    function create_group($name)
     {
         $result = false;
 
         return $result;
     }
 
-    #[\Override]
-    public function delete_group($gid)
+    function delete_group($gid)
     {
         return false;
     }
 
-    #[\Override]
-    public function rename_group($gid, $newname, &$newid)
+    function rename_group($gid, $newname, &$newid)
     {
         return $newname;
     }
 
-    #[\Override]
-    public function add_to_group($group_id, $ids)
+    function add_to_group($group_id, $ids)
     {
-        return 0;
+        return false;
     }
 
-    #[\Override]
-    public function remove_from_group($group_id, $ids)
+    function remove_from_group($group_id, $ids)
     {
-        return 0;
+        return false;
     }
 }

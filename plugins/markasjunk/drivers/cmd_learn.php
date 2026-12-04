@@ -3,7 +3,7 @@
 /**
  * Command line learn driver
  *
- * @version 3.1
+ * @version 3.0
  *
  * @author Philip Weir
  * Patched by Julien Vehent to support DSPAM
@@ -40,80 +40,52 @@ class markasjunk_cmd_learn
 
     private function _do_salearn($uids, $spam, $src_mbox)
     {
-        $rcube = rcube::get_instance();
+        $rcube    = rcube::get_instance();
         $temp_dir = realpath($rcube->config->get('temp_dir'));
-        $command = $rcube->config->get($spam ? 'markasjunk_spam_cmd' : 'markasjunk_ham_cmd');
-        $debug = $rcube->config->get('markasjunk_debug');
+        $command  = $rcube->config->get($spam ? 'markasjunk_spam_cmd' : 'markasjunk_ham_cmd');
+        $debug    = $rcube->config->get('markasjunk_debug');
 
         if (!$command) {
             return;
         }
 
-        if (str_contains($command, '%h')) {
-            preg_match_all('/%h:([\w_-]+)/', $command, $header_names, \PREG_SET_ORDER);
-            $header_names = array_column($header_names, 1);
-        }
-
         // backwards compatibility %xds removed in markasjunk v1.12
         $command = str_replace('%xds', '%h:x-dspam-signature', $command);
-
-        $vars = [
-            '%u' => escapeshellarg($rcube->get_user_name()),
-            '%l' => escapeshellarg($rcube->user->get_username('local')),
-            '%d' => escapeshellarg($rcube->user->get_username('domain')),
-        ];
-
-        if (str_contains($command, '%i')) {
+        $command = str_replace('%u', $_SESSION['username'], $command);
+        $command = str_replace('%l', $rcube->user->get_username('local'), $command);
+        $command = str_replace('%d', $rcube->user->get_username('domain'), $command);
+        if (strpos($command, '%i') !== false) {
             $identity = $rcube->user->get_identity();
-            $vars['%i'] = escapeshellarg($identity['email']);
+            $command  = str_replace('%i', $identity['email'], $command);
         }
 
         foreach ($uids as $uid) {
-            $replace = $vars;
+            // reset command for next message
+            $tmp_command = $command;
 
-            if (str_contains($command, '%s')) {
-                $message = new rcube_message($uid);
-                $sender = (string) $message->sender['mailto'];
-
-                // Values from the message must not be parsed as command options
-                if (str_starts_with($sender, '-')) {
-                    if ($debug) {
-                        rcube::write_log('markasjunk', "sender of message {$src_mbox}/{$uid} starts with '-', skipped");
-                    }
-
-                    continue;
-                }
-
-                $replace['%s'] = escapeshellarg($sender);
+            if (strpos($tmp_command, '%s') !== false) {
+                $message     = new rcube_message($uid);
+                $tmp_command = str_replace('%s', escapeshellarg($message->sender['mailto']), $tmp_command);
             }
 
-            if (!empty($header_names)) {
-                /** @var rcube_imap $storage */
+            if (strpos($command, '%h') !== false) {
                 $storage = $rcube->get_storage();
                 $storage->check_connection();
-                $headers = $storage->conn->fetchHeader($src_mbox, $uid, true, false, $header_names);
+                $storage->conn->select($src_mbox);
 
+                preg_match_all('/%h:([\w_-]+)/', $tmp_command, $header_names, PREG_SET_ORDER);
                 foreach ($header_names as $header) {
                     $val = null;
-                    if ($headers) {
-                        $val = $headers->get($header);
-                        $val = is_array($val) ? array_first($val) : $val;
-                    }
-
-                    if (!empty($val) && str_starts_with((string) $val, '-')) {
-                        // Values from the message must not be parsed as command options
-                        if ($debug) {
-                            rcube::write_log('markasjunk', "header {$header} in message {$src_mbox}/{$uid} starts with '-', skipped");
-                        }
-
-                        continue 2;
+                    if ($msg = $storage->conn->fetchHeader($src_mbox, $uid, true, false, [$header[1]])) {
+                        $val = !empty($msg->{$header[1]}) ? $msg->{$header[1]} : $msg->others[$header[1]];
                     }
 
                     if (!empty($val)) {
-                        $replace['%h:' . $header] = escapeshellarg($val);
-                    } else {
+                        $tmp_command = str_replace($header[0], escapeshellarg($val), $tmp_command);
+                    }
+                    else {
                         if ($debug) {
-                            rcube::write_log('markasjunk', "header {$header} not found in message {$src_mbox}/{$uid}");
+                            rcube::write_log('markasjunk', 'header ' . $header[1] . ' not found in message ' . $src_mbox . '/' . $uid);
                         }
 
                         continue 2;
@@ -121,18 +93,17 @@ class markasjunk_cmd_learn
                 }
             }
 
-            if (str_contains($command, '%f')) {
+            if (strpos($command, '%f') !== false) {
                 $tmpfname = tempnam($temp_dir, 'rcmSALearn');
                 file_put_contents($tmpfname, $rcube->storage->get_raw_body($uid));
-                $replace['%f'] = escapeshellarg($tmpfname);
+                $tmp_command = str_replace('%f', escapeshellarg($tmpfname), $tmp_command);
             }
 
-            $tmp_command = strtr($command, $replace);
             $output = shell_exec($tmp_command);
 
             if ($debug) {
                 if ($output) {
-                    $tmp_command .= "\n{$output}";
+                    $tmp_command .= "\n$output";
                 }
 
                 rcube::write_log('markasjunk', $tmp_command);

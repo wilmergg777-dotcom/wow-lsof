@@ -1,6 +1,5 @@
 #!/usr/bin/env php
 <?php
-
 /*
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
@@ -18,31 +17,30 @@
  +-----------------------------------------------------------------------+
 */
 
-define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
+define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/' );
 
 require_once INSTALL_PATH . 'program/include/clisetup.php';
 
 // get arguments
-$opts = rcube_utils::get_opt(['d' => 'dir', 'q' => 'quiet:bool']);
+$opts = rcube_utils::get_opt(['d' => 'dir']);
 
 if (empty($opts['dir'])) {
-    echo "Skin directory not specified (--dir). Using skins/ and plugins/*/skins/.\n";
+    print "Skin directory not specified (--dir). Using skins/ and plugins/*/skins/.\n";
 
-    $dir = INSTALL_PATH . 'skins';
-    $dir_p = INSTALL_PATH . 'plugins';
-    $skins = glob("{$dir}/*", \GLOB_ONLYDIR);
-    $skins_p = glob("{$dir_p}/*/skins/*", \GLOB_ONLYDIR);
+    $dir     = INSTALL_PATH . 'skins';
+    $dir_p   = INSTALL_PATH . 'plugins';
+    $skins   = glob("$dir/*", GLOB_ONLYDIR);
+    $skins_p = glob("$dir_p/*/skins/*", GLOB_ONLYDIR);
 
     $dirs = array_merge($skins, $skins_p);
 }
 // Check if directory exists
-elseif (!file_exists($opts['dir'])) {
+else if (!file_exists($opts['dir'])) {
     rcube::raise_error("Specified directory doesn't exist.", false, true);
-} else {
+}
+else {
     $dirs = [$opts['dir']];
 }
-
-$quiet = !empty($opts['quiet']);
 
 foreach ($dirs as $dir) {
     $img_dir = $dir . '/images';
@@ -50,23 +48,21 @@ foreach ($dirs as $dir) {
         continue;
     }
 
-    $files = get_files($dir);
-    $images = get_images($img_dir);
-    $find = [];
+    $files   = get_files($dir);
+    $images  = get_images($img_dir);
+    $find    = [];
     $replace = [];
 
     // build regexps array
     foreach ($images as $path => $sum) {
-        $path_ex = str_replace('.', '\.', $path);
-        $find[] = "#url\\(['\"]?images/{$path_ex}(\\?v=[a-f0-9-\\.]+)?['\"]?\\)#";
-        $replace[] = "url(images/{$path}?v={$sum})";
+        $path_ex   = str_replace('.', '\\.', $path);
+        $find[]    = "#url\(['\"]?images/$path_ex(\?v=[a-f0-9-\.]+)?['\"]?\)#";
+        $replace[] = "url(images/$path?v=$sum)";
     }
 
     foreach ($files as $file) {
-        $file = $dir . '/' . $file;
-        if (!$quiet) {
-            echo "File: {$file}\n";
-        }
+        $file    = $dir . '/' . $file;
+        print "File: $file\n";
         $content = file_get_contents($file);
         $content = preg_replace($find, $replace, $content, -1, $count);
         if ($count) {
@@ -75,21 +71,19 @@ foreach ($dirs as $dir) {
     }
 }
 
+
 function get_images($dir)
 {
-    global $quiet;
-
     $images = [];
-    $dh = opendir($dir);
+    $dh     = opendir($dir);
 
     while ($file = readdir($dh)) {
         if (preg_match('/^(.+)\.(gif|ico|png|jpg|jpeg)$/', $file, $m)) {
-            $filepath = "{$dir}/{$file}";
+            $filepath = "$dir/$file";
             $images[$file] = substr(md5_file($filepath), 0, 4) . '.' . filesize($filepath);
-            if (!$quiet) {
-                echo "Image: {$filepath} ({$images[$file]})\n";
-            }
-        } elseif ($file != '.' && $file != '..' && is_dir($dir . '/' . $file)) {
+            print "Image: $filepath ({$images[$file]})\n";
+        }
+        else if ($file != '.' && $file != '..' && is_dir($dir . '/' . $file)) {
             foreach (get_images($dir . '/' . $file) as $img => $sum) {
                 $images[$file . '/' . $img] = $sum;
             }
@@ -104,12 +98,13 @@ function get_images($dir)
 function get_files($dir)
 {
     $files = [];
-    $dh = opendir($dir);
+    $dh    = opendir($dir);
 
     while ($file = readdir($dh)) {
         if (preg_match('/^(.+)\.(css|html)$/', $file, $m)) {
             $files[] = $file;
-        } elseif ($file != '.' && $file != '..' && is_dir($dir . '/' . $file)) {
+        }
+        else if ($file != '.' && $file != '..' && is_dir($dir . '/' . $file)) {
             foreach (get_files($dir . '/' . $file) as $f) {
                 $files[] = $file . '/' . $f;
             }

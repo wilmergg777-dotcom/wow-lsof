@@ -1,7 +1,5 @@
 <?php
 
-$config = [];
-
 // Learning driver
 // Use an external process such as sa-learn to learn from spam/ham messages. Default: null.
 // Please see the README for more information
@@ -154,8 +152,8 @@ $config['markasjunk_amacube_config'] = '../amacube/config.inc.php';
 // see the README for an example
 // TEST CAREFULLY BEFORE USE ON REAL MESSAGES
 $config['markasjunk_spam_patterns'] = [
-    'patterns' => [],
-    'replacements' => [],
+    'patterns'     => [],
+    'replacements' => []
 ];
 
 // Patterns to match and replace headers for spam messages
@@ -164,6 +162,6 @@ $config['markasjunk_spam_patterns'] = [
 // see the README for an example
 // TEST CAREFULLY BEFORE USE ON REAL MESSAGES
 $config['markasjunk_ham_patterns'] = [
-    'patterns' => [],
-    'replacements' => [],
+    'patterns'     => [],
+    'replacements' => []
 ];

@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-------------------------------------------------------------------------+
  | Mail_mime wrapper for the Enigma Plugin                                 |
  |                                                                         |
@@ -14,10 +14,10 @@
  +-------------------------------------------------------------------------+
 */
 
-class enigma_mime_message extends \Mail_mime
+class enigma_mime_message extends Mail_mime
 {
-    public const PGP_SIGNED = 1;
-    public const PGP_ENCRYPTED = 2;
+    const PGP_SIGNED    = 1;
+    const PGP_ENCRYPTED = 2;
 
     protected $type;
     protected $message;
@@ -26,18 +26,17 @@ class enigma_mime_message extends \Mail_mime
     protected $encrypted;
     protected $micalg;
 
+
     /**
      * Object constructor
      *
-     * @param \Mail_mime $message Original message
-     * @param int        $type    Output message type
+     * @param Mail_mime Original message
+     * @param int       Output message type
      */
-    public function __construct($message, $type)
+    function __construct($message, $type)
     {
-        parent::__construct();
-
         $this->message = $message;
-        $this->type = $type;
+        $this->type    = $type;
 
         // clone parameters
         foreach (array_keys($this->build_params) as $param) {
@@ -56,10 +55,9 @@ class enigma_mime_message extends \Mail_mime
      *
      * @return bool True if it is multipart, otherwise False
      */
-    #[\Override]
     public function isMultipart()
     {
-        return $this->message instanceof self
+        return $this->message instanceof enigma_mime_message
             || $this->message->isMultipart() || $this->message->getHTMLBody();
     }
 
@@ -74,8 +72,8 @@ class enigma_mime_message extends \Mail_mime
         $headers = $this->message->headers();
 
         if (isset($headers['From'])) {
-            $from = rcube_mime::decode_address_list($headers['From'], 1, false, null, true);
-            $from = $from[1] ?? null;
+            $from    = rcube_mime::decode_address_list($headers['From'], 1, false, null, true);
+            $from    = isset($from[1]) ? $from[1] : null;
 
             return $from;
         }
@@ -92,11 +90,11 @@ class enigma_mime_message extends \Mail_mime
     {
         // get sender address
         $headers = $this->message->headers();
-        $to = rcube_mime::decode_address_list($headers['To'] ?? '', null, false, null, true);
-        $cc = rcube_mime::decode_address_list($headers['Cc'] ?? '', null, false, null, true);
-        $bcc = rcube_mime::decode_address_list($headers['Bcc'] ?? '', null, false, null, true);
+        $to      = rcube_mime::decode_address_list($headers['To'], null, false, null, true);
+        $cc      = rcube_mime::decode_address_list($headers['Cc'], null, false, null, true);
+        $bcc     = rcube_mime::decode_address_list($headers['Bcc'], null, false, null, true);
 
-        $recipients = array_unique(array_filter(array_merge($to, $cc, $bcc)));
+        $recipients = array_unique(array_merge($to, $cc, $bcc));
         $recipients = array_diff($recipients, ['undisclosed-recipients:']);
 
         return array_values($recipients);
@@ -110,7 +108,7 @@ class enigma_mime_message extends \Mail_mime
     public function getOrigBody()
     {
         $_headers = $this->message->headers();
-        $headers = [];
+        $headers  = [];
 
         if (!empty($_headers['Content-Transfer-Encoding'])
             && stripos($_headers['Content-Type'], 'multipart') === false
@@ -125,13 +123,13 @@ class enigma_mime_message extends \Mail_mime
     /**
      * Register signature attachment
      *
-     * @param string $body      Signature body
-     * @param string $algorithm Hash algorithm name
+     * @param string Signature body
+     * @param string Hash algorithm name
      */
     public function addPGPSignature($body, $algorithm = null)
     {
         $this->signature = $body;
-        $this->micalg = $algorithm;
+        $this->micalg    = $algorithm;
 
         // Reset Content-Type to be overwritten with valid boundary
         unset($this->headers['Content-Type']);
@@ -141,7 +139,7 @@ class enigma_mime_message extends \Mail_mime
     /**
      * Register encrypted body
      *
-     * @param string $body Encrypted body
+     * @param string Encrypted body
      */
     public function setPGPEncryptedBody($body)
     {
@@ -155,16 +153,15 @@ class enigma_mime_message extends \Mail_mime
     /**
      * Builds the multipart message.
      *
-     * @param array $params    Build parameters that change the way the email
-     *                         is built. Should be associative. See $_build_params.
-     * @param mixed $filename  Output file where to save the message instead of
-     *                         returning it
-     * @param bool  $skip_head True if you want to return/save only the message
-     *                         without headers
+     * @param array    $params    Build parameters that change the way the email
+     *                            is built. Should be associative. See $_build_params.
+     * @param resource $filename  Output file where to save the message instead of
+     *                            returning it
+     * @param bool     $skip_head True if you want to return/save only the message
+     *                            without headers
      *
-     * @return \PEAR_Error|string|null The MIME message content string, null or PEAR error object
+     * @return mixed The MIME message content string, null or PEAR error object
      */
-    #[\Override]
     public function get($params = null, $filename = null, $skip_head = false)
     {
         if (!empty($params)) {
@@ -177,20 +174,20 @@ class enigma_mime_message extends \Mail_mime
 
         if ($this->type == self::PGP_SIGNED) {
             $params = [
-                'preamble' => 'This is an OpenPGP/MIME signed message (RFC 4880 and 3156)',
-                'content_type' => 'multipart/signed; protocol="application/pgp-signature"',
-                'eol' => $this->build_params['eol'],
+                'preamble'     => "This is an OpenPGP/MIME signed message (RFC 4880 and 3156)",
+                'content_type' => "multipart/signed; protocol=\"application/pgp-signature\"",
+                'eol'          => $this->build_params['eol'],
             ];
 
             if ($this->micalg) {
-                $params['content_type'] .= '; micalg=pgp-' . $this->micalg;
+                $params['content_type'] .= "; micalg=pgp-" . $this->micalg;
             }
 
-            $message = new \Mail_mimePart('', $params);
+            $message = new Mail_mimePart('', $params);
 
             if (!empty($this->body)) {
                 $headers = $this->message->headers();
-                $params = ['content_type' => $headers['Content-Type']];
+                $params  = ['content_type' => $headers['Content-Type']];
 
                 if (!empty($headers['Content-Transfer-Encoding'])
                     && stripos($headers['Content-Type'], 'multipart') === false
@@ -207,40 +204,40 @@ class enigma_mime_message extends \Mail_mime
 
             if (!empty($this->signature)) {
                 $message->addSubpart($this->signature, [
-                    'filename' => 'signature.asc',
-                    'content_type' => 'application/pgp-signature',
-                    'disposition' => 'attachment',
-                    'description' => 'OpenPGP digital signature',
+                        'filename'     => 'signature.asc',
+                        'content_type' => 'application/pgp-signature',
+                        'disposition'  => 'attachment',
+                        'description'  => 'OpenPGP digital signature',
                 ]);
             }
-        } elseif ($this->type == self::PGP_ENCRYPTED) {
+        }
+        else if ($this->type == self::PGP_ENCRYPTED) {
             $params = [
-                'preamble' => 'This is an OpenPGP/MIME encrypted message (RFC 4880 and 3156)',
-                'content_type' => 'multipart/encrypted; protocol="application/pgp-encrypted"',
-                'eol' => $this->build_params['eol'],
+                'preamble'     => "This is an OpenPGP/MIME encrypted message (RFC 4880 and 3156)",
+                'content_type' => "multipart/encrypted; protocol=\"application/pgp-encrypted\"",
+                'eol'          => $this->build_params['eol'],
             ];
 
-            $message = new \Mail_mimePart('', $params);
+            $message = new Mail_mimePart('', $params);
 
             $message->addSubpart('Version: 1', [
-                'content_type' => 'application/pgp-encrypted',
-                'description' => 'PGP/MIME version identification',
+                    'content_type' => 'application/pgp-encrypted',
+                    'description'  => 'PGP/MIME version identification',
             ]);
 
             $message->addSubpart($this->encrypted, [
-                'content_type' => 'application/octet-stream',
-                'description' => 'PGP/MIME encrypted message',
-                'disposition' => 'inline',
-                'filename' => 'encrypted.asc',
+                    'content_type' => 'application/octet-stream',
+                    'description'  => 'PGP/MIME encrypted message',
+                    'disposition'  => 'inline',
+                    'filename'     => 'encrypted.asc',
             ]);
-        } else {
-            throw new \Exception('Unexpected message type');
         }
 
         // Use saved boundary
         if (!empty($this->build_params['boundary'])) {
             $boundary = $this->build_params['boundary'];
-        } else {
+        }
+        else {
             $boundary = null;
         }
 
@@ -254,8 +251,9 @@ class enigma_mime_message extends \Mail_mime
             }
 
             $this->headers = array_merge($this->headers, $headers);
-        } else {
-            $output = $message->encode($boundary);
+        }
+        else {
+            $output = $message->encode($boundary, $skip_head);
 
             if ($this->isError($output)) {
                 return $output;
@@ -279,41 +277,40 @@ class enigma_mime_message extends \Mail_mime
      *
      * @return array Headers array
      */
-    #[\Override]
     protected function contentHeaders()
     {
         $this->checkParams();
 
         $eol = $this->build_params['eol'] ?: "\r\n";
-        $headers = [];
 
         // multipart message: and boundary
         if (!empty($this->build_params['boundary'])) {
             $boundary = $this->build_params['boundary'];
-        } elseif (!empty($this->headers['Content-Type'])
+        }
+        else if (!empty($this->headers['Content-Type'])
             && preg_match('/boundary="([^"]+)"/', $this->headers['Content-Type'], $m)
         ) {
             $boundary = $m[1];
-        } else {
+        }
+        else {
             $boundary = '=_' . md5(rand() . microtime());
         }
 
         $this->build_params['boundary'] = $boundary;
 
         if ($this->type == self::PGP_SIGNED) {
-            $headers['Content-Type'] = "multipart/signed;{$eol}"
-                . " protocol=\"application/pgp-signature\";{$eol}"
-                . " boundary=\"{$boundary}\"";
+            $headers['Content-Type'] = "multipart/signed;$eol"
+                ." protocol=\"application/pgp-signature\";$eol"
+                ." boundary=\"$boundary\"";
 
             if ($this->micalg) {
                 $headers['Content-Type'] .= ";{$eol} micalg=pgp-" . $this->micalg;
             }
-        } elseif ($this->type == self::PGP_ENCRYPTED) {
-            $headers['Content-Type'] = "multipart/encrypted;{$eol}"
-                . " protocol=\"application/pgp-encrypted\";{$eol}"
-                . " boundary=\"{$boundary}\"";
-        } else {
-            throw new \Exception('Unexpected message type');
+        }
+        else if ($this->type == self::PGP_ENCRYPTED) {
+            $headers['Content-Type'] = "multipart/encrypted;$eol"
+                ." protocol=\"application/pgp-encrypted\";$eol"
+                ." boundary=\"$boundary\"";
         }
 
         return $headers;

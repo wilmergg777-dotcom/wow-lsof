@@ -10,16 +10,18 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-password/
 */
 
-$labels['changepasswd']  = 'Parola değiştirme';
+$labels['changepasswd']  = 'Parola Değiştirme';
 $labels['curpasswd']  = 'Geçerli parola:';
 $labels['newpasswd']  = 'Yeni parola:';
 $labels['confpasswd']  = 'Yeni parola onayı:';
 $messages['nopassword'] = 'Yeni parolayı yazın.';
 $messages['nocurpassword'] = 'Geçerli parolayı yazın.';
 $messages['passwordincorrect'] = 'Geçerli parolayı yanlış yazdınız.';
-$messages['passwordinconsistency'] = 'Parola ile onayı aynı değil. Lütfen yeniden deneyin.';
+$messages['passwordinconsistency'] = 'Parola ile onayı aynı değil, lütfen yeniden deneyin.';
 $messages['crypterror'] = 'Yeni parola kaydedilemedi. Şifreleme işlevi bulunamadı.';
 $messages['connecterror'] = 'Yeni parola kaydedilemedi. Bağlantı sorunu.';
 $messages['internalerror'] = 'Yeni parola kaydedilemedi.';

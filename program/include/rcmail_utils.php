@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -20,6 +20,9 @@
 
 /**
  * Roundcube utilities
+ *
+ * @package    Webmail
+ * @subpackage Utils
  */
 class rcmail_utils
 {
@@ -36,13 +39,13 @@ class rcmail_utils
             $rc = rcube::get_instance();
             $db = rcube_db::factory($rc->config->get('db_dsnw'));
 
-            $db->set_debug((bool) $rc->config->get('sql_debug'));
+            $db->set_debug((bool)$rc->config->get('sql_debug'));
 
             // Connect to database
             $db->db_connect('w');
 
             if (!$db->is_connected()) {
-                rcube::raise_error('Failed to connect to database', false, true);
+                rcube::raise_error("Failed to connect to database", false, true);
             }
 
             self::$db = $db;
@@ -58,28 +61,30 @@ class rcmail_utils
      */
     public static function db_init($dir)
     {
-        $db = self::db();
+        $db    = self::db();
         $error = null;
-        $file = $dir . '/' . $db->db_provider . '.initial.sql';
+        $file  = $dir . '/' . $db->db_provider . '.initial.sql';
 
         if (!file_exists($file)) {
-            rcube::raise_error("DDL file {$file} not found", false, true);
+            rcube::raise_error("DDL file $file not found", false, true);
         }
 
-        echo 'Creating database schema... ';
+        echo "Creating database schema... ";
 
         if ($sql = file_get_contents($file)) {
             if (!$db->exec_script($sql)) {
                 $error = $db->is_error();
             }
-        } else {
-            $error = "Unable to read file {$file} or it is empty";
+        }
+        else {
+            $error = "Unable to read file $file or it is empty";
         }
 
         if ($error) {
             echo "[FAILED]\n";
             rcube::raise_error($error, false, true);
-        } else {
+        }
+        else {
             echo "[OK]\n";
         }
     }
@@ -92,7 +97,7 @@ class rcmail_utils
      * @param string $ver     Optional current version number
      * @param array  $opts    Parameters (errors, quiet)
      *
-     * @return bool True on success, False on failure
+     * @return True on success, False on failure
      */
     public static function db_update($dir, $package, $ver = null, $opts = [])
     {
@@ -101,14 +106,13 @@ class rcmail_utils
             if (!empty($opts['errors'])) {
                 rcube::raise_error("Specified database schema directory doesn't exist.", false, true);
             }
-
             return false;
         }
 
         $db = self::db();
 
         // Read DB schema version from database (if 'system' table exists)
-        if (in_array($db->table_name('system'), (array) $db->list_tables())) {
+        if (in_array($db->table_name('system'), (array)$db->list_tables())) {
             $version = self::db_version($package);
         }
 
@@ -118,42 +122,42 @@ class rcmail_utils
             // Note: This is for backward compat. only, do not need to be updated
             $map = [
                 '0.1-stable' => 1,
-                '0.1.1' => 2008030300,
-                '0.2-alpha' => 2008040500,
-                '0.2-beta' => 2008060900,
+                '0.1.1'      => 2008030300,
+                '0.2-alpha'  => 2008040500,
+                '0.2-beta'   => 2008060900,
                 '0.2-stable' => 2008092100,
-                '0.2.1' => 2008092100,
-                '0.2.2' => 2008092100,
+                '0.2.1'      => 2008092100,
+                '0.2.2'      => 2008092100,
                 '0.3-stable' => 2008092100,
-                '0.3.1' => 2009090400,
-                '0.4-beta' => 2009103100,
-                '0.4' => 2010042300,
-                '0.4.1' => 2010042300,
-                '0.4.2' => 2010042300,
-                '0.5-beta' => 2010100600,
-                '0.5' => 2010100600,
-                '0.5.1' => 2010100600,
-                '0.5.2' => 2010100600,
-                '0.5.3' => 2010100600,
-                '0.5.4' => 2010100600,
-                '0.6-beta' => 2011011200,
-                '0.6' => 2011011200,
-                '0.7-beta' => 2011092800,
-                '0.7' => 2011111600,
-                '0.7.1' => 2011111600,
-                '0.7.2' => 2011111600,
-                '0.7.3' => 2011111600,
-                '0.7.4' => 2011111600,
-                '0.8-beta' => 2011121400,
-                '0.8-rc' => 2011121400,
-                '0.8.0' => 2011121400,
-                '0.8.1' => 2011121400,
-                '0.8.2' => 2011121400,
-                '0.8.3' => 2011121400,
-                '0.8.4' => 2011121400,
-                '0.8.5' => 2011121400,
-                '0.8.6' => 2011121400,
-                '0.9-beta' => 2012080700,
+                '0.3.1'      => 2009090400,
+                '0.4-beta'   => 2009103100,
+                '0.4'        => 2010042300,
+                '0.4.1'      => 2010042300,
+                '0.4.2'      => 2010042300,
+                '0.5-beta'   => 2010100600,
+                '0.5'        => 2010100600,
+                '0.5.1'      => 2010100600,
+                '0.5.2'      => 2010100600,
+                '0.5.3'      => 2010100600,
+                '0.5.4'      => 2010100600,
+                '0.6-beta'   => 2011011200,
+                '0.6'        => 2011011200,
+                '0.7-beta'   => 2011092800,
+                '0.7'        => 2011111600,
+                '0.7.1'      => 2011111600,
+                '0.7.2'      => 2011111600,
+                '0.7.3'      => 2011111600,
+                '0.7.4'      => 2011111600,
+                '0.8-beta'   => 2011121400,
+                '0.8-rc'     => 2011121400,
+                '0.8.0'      => 2011121400,
+                '0.8.1'      => 2011121400,
+                '0.8.2'      => 2011121400,
+                '0.8.3'      => 2011121400,
+                '0.8.4'      => 2011121400,
+                '0.8.5'      => 2011121400,
+                '0.8.6'      => 2011121400,
+                '0.9-beta'   => 2012080700,
             ];
 
             $version = $map[$ver];
@@ -166,14 +170,13 @@ class rcmail_utils
 
         $dir .= '/' . $db->db_provider;
         if (!file_exists($dir)) {
-            if (!empty($opts['errors'])) {
-                rcube::raise_error('DDL Upgrade files for ' . $db->db_provider . ' driver not found.', false, true);
+            if ($opts['errors']) {
+                rcube::raise_error("DDL Upgrade files for " . $db->db_provider . " driver not found.", false, true);
             }
-
             return false;
         }
 
-        $dh = opendir($dir);
+        $dh     = opendir($dir);
         $result = [];
 
         while ($file = readdir($dh)) {
@@ -181,16 +184,16 @@ class rcmail_utils
                 $result[] = $m[1];
             }
         }
-        sort($result, \SORT_NUMERIC);
+        sort($result, SORT_NUMERIC);
 
         foreach ($result as $v) {
             if (empty($opts['quiet'])) {
-                echo "Updating database schema for {$package} ({$v})... ";
+                echo "Updating database schema ($v)... ";
             }
 
             // Ignore errors here to print the error only once
             $db->set_option('ignore_errors', true);
-            $error = self::db_update_schema($package, $v, "{$dir}/{$v}.sql");
+            $error = self::db_update_schema($package, $v, "$dir/$v.sql");
             $db->set_option('ignore_errors', false);
 
             if ($error) {
@@ -198,11 +201,11 @@ class rcmail_utils
                     echo "[FAILED]\n";
                 }
                 if (!empty($opts['errors'])) {
-                    rcube::raise_error("Error in DDL upgrade {$v}: {$error}", false, true);
+                    rcube::raise_error("Error in DDL upgrade $v: $error", false, true);
                 }
-
                 return false;
-            } elseif (empty($opts['quiet'])) {
+            }
+            else if (empty($opts['quiet'])) {
                 echo "[OK]\n";
             }
         }
@@ -231,14 +234,14 @@ class rcmail_utils
 
         $system_table = $db->table_name('system', true);
 
-        $db->query('UPDATE ' . $system_table
-            . ' SET `value` = ?'
-            . ' WHERE `name` = ?',
+        $db->query("UPDATE " . $system_table
+            . " SET `value` = ?"
+            . " WHERE `name` = ?",
             $version, $package . '-version');
 
         if (!$db->is_error() && !$db->affected_rows()) {
-            $db->query('INSERT INTO ' . $system_table
-                . ' (`name`, `value`) VALUES (?, ?)',
+            $db->query("INSERT INTO " . $system_table
+                ." (`name`, `value`) VALUES (?, ?)",
                 $package . '-version', $version);
         }
 
@@ -250,21 +253,18 @@ class rcmail_utils
      *
      * @param string $package Package name
      *
-     * @return string|null Version string
+     * @return string Version string
      */
     public static function db_version($package = 'roundcube')
     {
         $db = self::db();
 
-        $db->query('SELECT `value`'
-            . ' FROM ' . $db->table_name('system', true)
-            . ' WHERE `name` = ?',
+        $db->query("SELECT `value`"
+            . " FROM " . $db->table_name('system', true)
+            . " WHERE `name` = ?",
             $package . '-version');
 
-        $row = $db->fetch_array();
-        if ($row === false) {
-            return null;
-        }
+        $row     = $db->fetch_array();
         $version = preg_replace('/[^0-9]/', '', $row[0]);
 
         return $version;
@@ -277,50 +277,41 @@ class rcmail_utils
      */
     public static function db_clean($days)
     {
-        $db = self::db();
-        $threshold = date('Y-m-d 00:00:00', time() - $days * 86400);
-        $tables = [
-            'contacts',
-            'contactgroups',
-            'identities',
-            'responses',
+        // mapping for table name => primary key
+        $primary_keys = [
+            'contacts'      => 'contact_id',
+            'contactgroups' => 'contactgroup_id',
         ];
 
-        foreach ($tables as $table) {
+        $db = self::db();
+
+        $threshold = date('Y-m-d 00:00:00', time() - $days * 86400);
+
+        foreach (['contacts','contactgroups','identities'] as $table) {
             $sqltable = $db->table_name($table, true);
 
-            // delete outdated records
-            $db->query("DELETE FROM {$sqltable} WHERE `del` = 1 AND `changed` < ?", $threshold);
+            // also delete linked records
+            // could be skipped for databases which respect foreign key constraints
+            if ($db->db_provider == 'sqlite' && ($table == 'contacts' || $table == 'contactgroups')) {
+                $pk           = $primary_keys[$table];
+                $memberstable = $db->table_name('contactgroupmembers');
 
-            echo $db->affected_rows() . " records deleted from '{$table}'\n";
-        }
-    }
+                $db->query(
+                    "DELETE FROM " . $db->quote_identifier($memberstable)
+                    . " WHERE `$pk` IN ("
+                        . "SELECT `$pk` FROM $sqltable"
+                        . " WHERE `del` = 1 AND `changed` < ?"
+                    . ")",
+                    $threshold);
 
-    /**
-     * Get the user hostname from a command line
-     */
-    public static function get_host($args)
-    {
-        $rcmail = rcmail::get_instance();
-
-        if (empty($args['host'])) {
-            $hosts = $rcmail->config->get('imap_host');
-            if (is_string($hosts)) {
-                $args['host'] = $hosts;
-            } elseif (is_array($hosts) && count($hosts) == 1) {
-                $args['host'] = array_first($hosts);
-            } else {
-                rcube::raise_error('Specify a host name', false, true);
+                echo $db->affected_rows() . " records deleted from '$memberstable'\n";
             }
-        }
 
-        // host can be a URL like tls://192.168.12.44
-        $host_url = parse_url($args['host'], \PHP_URL_HOST);
-        if ($host_url) {
-            $args['host'] = $host_url;
-        }
+            // delete outdated records
+            $db->query("DELETE FROM $sqltable WHERE `del` = 1 AND `changed` < ?", $threshold);
 
-        return $args['host'];
+            echo $db->affected_rows() . " records deleted from '$table'\n";
+        }
     }
 
     /**
@@ -331,14 +322,15 @@ class rcmail_utils
         $db = self::db();
 
         // iterate over all users
-        $sql_result = $db->query('SELECT `user_id` FROM ' . $db->table_name('users', true) . ' ORDER BY `user_id`');
+        $sql_result = $db->query("SELECT `user_id` FROM " . $db->table_name('users', true) . " ORDER BY `user_id`");
         while ($sql_result && ($sql_arr = $db->fetch_assoc($sql_result))) {
-            echo 'Indexing contacts for user ' . $sql_arr['user_id'] . "...\n";
+            echo "Indexing contacts for user " . $sql_arr['user_id'] . "...\n";
 
             $contacts = new rcube_contacts($db, $sql_arr['user_id']);
             $contacts->set_pagesize(9999);
 
-            foreach ($contacts->list_records() as $row) {
+            $result = $contacts->list_records();
+            while ($result->count && ($row = $result->next())) {
                 unset($row['words']);
                 $contacts->update($row['ID'], $row);
             }
@@ -361,7 +353,8 @@ class rcmail_utils
 
         if ($userid) {
             $query = '`user_id` = ' . intval($userid);
-        } else {
+        }
+        else {
             $query = '1=1';
         }
 
@@ -369,17 +362,18 @@ class rcmail_utils
 
         if ($type == 'bool' || $type == 'boolean') {
             $value = rcube_utils::get_boolean($value);
-        } elseif ($type == 'int' || $type == 'integer') {
+        }
+        else if ($type == 'int' || $type == 'integer') {
             $value = (int) $value;
         }
 
         // iterate over all users
-        $sql_result = $db->query('SELECT * FROM ' . $db->table_name('users', true) . " WHERE {$query}");
+        $sql_result = $db->query("SELECT * FROM " . $db->table_name('users', true) . " WHERE $query");
 
         while ($sql_result && ($sql_arr = $db->fetch_assoc($sql_result))) {
-            echo 'Updating prefs for user ' . $sql_arr['user_id'] . '...';
+            echo "Updating prefs for user " . $sql_arr['user_id'] . "...";
 
-            $user = new rcube_user($sql_arr['user_id'], $sql_arr);
+            $user  = new rcube_user($sql_arr['user_id'], $sql_arr);
             $prefs = $old_prefs = $user->get_prefs();
 
             $prefs[$name] = $value;
@@ -387,7 +381,8 @@ class rcmail_utils
             if ($prefs != $old_prefs) {
                 $user->save_prefs($prefs, true);
                 echo "saved.\n";
-            } else {
+            }
+            else {
                 echo "nothing changed.\n";
             }
         }

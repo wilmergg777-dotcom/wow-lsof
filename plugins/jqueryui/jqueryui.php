@@ -5,8 +5,7 @@
  *
  * Provide the jQuery UI library with according themes.
  *
- * @version 1.13.2
- *
+ * @version 1.12.0
  * @author Cor Bosman <roundcube@wa.ter.net>
  * @author Thomas Bruederli <roundcube@gmail.com>
  * @author Aleksander Machniak <alec@alec.pl>
@@ -14,21 +13,20 @@
  */
 class jqueryui extends rcube_plugin
 {
-    public $noajax = true;
-    public $version = '1.13.2';
+    public $noajax  = true;
+    public $version = '1.12.0';
 
     private static $features = [];
     private static $ui_theme;
     private static $css_path;
     private static $skin_map = [
-        'larry' => 'larry',
+        'larry'   => 'larry',
         'default' => 'elastic',
     ];
 
     /**
      * Plugin initialization
      */
-    #[\Override]
     public function init()
     {
         $rcmail = rcmail::get_instance();
@@ -41,12 +39,13 @@ class jqueryui extends rcube_plugin
         $this->load_config();
 
         // include UI scripts
-        $this->include_script('js/jquery-ui.min.js');
+        $this->include_script("js/jquery-ui.min.js");
 
         // include UI stylesheet
-        $ui_map = $rcmail->config->get('jquery_ui_skin_map', self::$skin_map);
-        $skins = array_keys($rcmail->output->skins);
-        $skins[] = 'elastic';
+        $skin     = $rcmail->config->get('skin');
+        $ui_map   = $rcmail->config->get('jquery_ui_skin_map', self::$skin_map);
+        $skins    = array_keys($rcmail->output->skins);
+        $skins[]  = 'elastic';
 
         foreach ($skins as $skin) {
             self::$ui_theme = !empty($ui_map[$skin]) ? $ui_map[$skin] : $skin;
@@ -66,10 +65,11 @@ class jqueryui extends rcube_plugin
             $lang_s = substr($_SESSION['language'], 0, 2);
 
             foreach ($jquery_ui_i18n as $package) {
-                if (self::asset_exists("js/i18n/{$package}-{$lang_l}.js", false)) {
-                    $this->include_script("js/i18n/{$package}-{$lang_l}.js");
-                } elseif ($lang_s != 'en' && self::asset_exists("js/i18n/{$package}-{$lang_s}.js", false)) {
-                    $this->include_script("js/i18n/{$package}-{$lang_s}.js");
+                if (self::asset_exists("js/i18n/jquery.ui.$package-$lang_l.js", false)) {
+                    $this->include_script("js/i18n/jquery.ui.$package-$lang_l.js");
+                }
+                else if ($lang_s != 'en' && self::asset_exists("js/i18n/jquery.ui.$package-$lang_s.js", false)) {
+                    $this->include_script("js/i18n/jquery.ui.$package-$lang_s.js");
                 }
             }
         }
@@ -77,19 +77,19 @@ class jqueryui extends rcube_plugin
         // Date format for datepicker
         $date_format = $date_format_localized = $rcmail->config->get('date_format', 'Y-m-d');
         $date_format = strtr($date_format, [
-            'y' => 'y',
-            'Y' => 'yy',
-            'm' => 'mm',
-            'n' => 'm',
-            'd' => 'dd',
-            'j' => 'd',
+                'y' => 'y',
+                'Y' => 'yy',
+                'm' => 'mm',
+                'n' => 'm',
+                'd' => 'dd',
+                'j' => 'd',
         ]);
 
         $replaces = ['Y' => 'yyyy', 'y' => 'yy', 'm' => 'mm', 'd' => 'dd', 'j' => 'd', 'n' => 'm'];
 
         foreach (array_keys($replaces) as $key) {
-            if ($rcmail->text_exists("dateformat{$key}")) {
-                $replaces[$key] = $rcmail->gettext("dateformat{$key}");
+            if ($rcmail->text_exists("dateformat$key")) {
+                $replaces[$key] = $rcmail->gettext("dateformat$key");
             }
         }
 
@@ -110,20 +110,19 @@ class jqueryui extends rcube_plugin
 
         self::$features[] = 'miniColors';
 
-        $rcube = rcmail::get_instance();
+        $rcube  = rcube::get_instance();
         $script = 'plugins/jqueryui/js/jquery.minicolors.min.js';
-        $css = self::$css_path . '/jquery.minicolors.css';
+        $css    = self::$css_path . "/jquery.minicolors.css";
 
-        $colors_theme = $rcube->config->get('jquery_ui_colors_theme', 'default');
-        $config = ['theme' => $colors_theme];
-        $config_str = rcube_output::json_serialize($config);
-
-        if (!array_key_exists('elastic', (array) $rcube->output->skins)) {
-            $rcube->output->include_css($css);
-        } else {
-            $rcube->output->include_css('plugins/jqueryui/' . $css);
+        if (!self::asset_exists($css)) {
+            $css = "themes/larry/jquery.minicolors.css";
         }
 
+        $colors_theme = $rcube->config->get('jquery_ui_colors_theme', 'default');
+        $config       = ['theme' => $colors_theme];
+        $config_str   = rcube_output::json_serialize($config);
+
+        $rcube->output->include_css('plugins/jqueryui/' . $css);
         $rcube->output->include_script($script, 'head', false);
         $rcube->output->add_script('$.fn.miniColors = $.fn.minicolors; $("input.colors").minicolors(' . $config_str . ')', 'docready');
         $rcube->output->set_env('minicolors_config', $config);
@@ -141,10 +140,14 @@ class jqueryui extends rcube_plugin
         self::$features[] = 'tagedit';
 
         $script = 'plugins/jqueryui/js/jquery.tagedit.js';
-        $rcube = rcmail::get_instance();
-        $css = self::$css_path . '/tagedit.css';
+        $rcube  = rcube::get_instance();
+        $css    = self::$css_path . "/tagedit.css";
 
         if (!array_key_exists('elastic', (array) $rcube->output->skins)) {
+            if (!self::asset_exists($css)) {
+                $css = "themes/larry/tagedit.css";
+            }
+
             $rcube->output->include_css('plugins/jqueryui/' . $css);
         }
 
@@ -156,8 +159,8 @@ class jqueryui extends rcube_plugin
      */
     protected static function asset_exists($path, $minified = true)
     {
-        $rcube = rcmail::get_instance();
-        $path = (str_contains($path, 'plugins/') ? '/' : '/plugins/jqueryui/') . $path;
+        $rcube = rcube::get_instance();
+        $path = (strpos($path, 'plugins/') !== false ? '/' : '/plugins/jqueryui/') . $path;
 
         return $rcube->find_asset($path, $minified) !== null;
     }

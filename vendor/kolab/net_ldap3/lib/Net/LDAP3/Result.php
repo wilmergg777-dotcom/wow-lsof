@@ -47,8 +47,6 @@ class Net_LDAP3_Result implements Iterator
     private $count;
     private $current;
     private $iteratorkey = 0;
-    private $offset;
-    private $vlv;
 
     /**
      * Default constructor

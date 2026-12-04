@@ -10,7 +10,10 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-managesieve/
 */
+
 
 $labels['filters'] = 'Filtrai';
 $labels['managefilters'] = 'Tvarkyti gaunamų laiškų filtrus';
@@ -60,7 +63,7 @@ $labels['messagesrules'] = 'Gaunamiems laiškams:';
 $labels['messagesactions'] = '…vykdyti šiuos veiksmus:';
 $labels['add'] = 'Pridėti';
 $labels['del'] = 'Pašalinti';
-$labels['sender'] = 'Siuntikas';
+$labels['sender'] = 'Siuntėjas';
 $labels['recipient'] = 'Gavėjas';
 $labels['vacationaddr'] = 'Mano el. pašto adresai:';
 $labels['vacationdays'] = 'Kaip dažnai išsiųsti laiškus (dienomis):';
@@ -131,7 +134,6 @@ $labels['varlowerfirst'] = 'pirmoji raidė mažoji';
 $labels['varupperfirst'] = 'pirmoji raidė didžioji';
 $labels['varquotewildcard'] = 'cituoti specialius simbolius';
 $labels['varlength'] = 'ilgis';
-$labels['varencodeurl'] = 'procentinė koduotė (skirta URL adresams)';
 $labels['notify'] = 'Siųsti priminimą';
 $labels['notifytarget'] = 'Priminimo gavėjas:';
 $labels['notifymessage'] = 'Priminimo laiškas (nebūtina):';
@@ -186,14 +188,8 @@ $labels['asciicasemap'] = 'nepaisantis raidžių registro („ascii-casemap“)'
 $labels['asciinumeric'] = 'skaitinis („ascii-numeric“)';
 $labels['index'] = 'turinys:';
 $labels['indexlast'] = 'atbulai';
-$labels['spamtest'] = 'Brukalo lygis';
-$labels['spamtestisgreaterthan'] = 'yra didesnis nei';
-$labels['spamtestisgreaterthanequal'] = 'yra didesnis nei arba lygus';
-$labels['spamtestislessthan'] = 'yra mažesnis nei';
-$labels['spamtestislessthanequal'] = 'yra mažesnis nei arba lygus';
 $labels['spamtestequals'] = 'yra lygus';
 $labels['spamtestnotequals'] = 'nėra lygus';
-$labels['spamtestisunknown'] = 'yra nežinomas';
 $labels['vacation'] = 'Ne biure';
 $labels['vacation.reply'] = 'Atsakyti laišku';
 $labels['vacation.advanced'] = 'Papildomos nuostatos';

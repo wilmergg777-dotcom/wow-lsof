@@ -216,11 +216,6 @@
 @color-image-tools-hover:               fadeout(@color-main, 50%);
 
 
-// Scrollbars
-@color-scrollbar-thumb:     #c1c1c1;
-@color-scrollbar-track:     #f1f1f1;
-
-
 // Dark mode colors
 @color-dark-main:           darken(@color-main, 30%);
 @color-dark-background:     #21292c;
@@ -267,7 +262,7 @@
 @color-dark-message-error:              @color-dark-error;
 @color-dark-message-loading:            lighten(@color-dark-background, 10%);
 
-@color-dark-scrollbar-thumb:            darken(@color-main, 25%);
+@color-dark-scrollbar-thumb:            @color-dark-main;
 @color-dark-scrollbar-track:            @color-dark-border;
 
 @color-dark-blockquote-0:               lighten(@color-main, 10%);
@@ -276,11 +271,3 @@
 @color-dark-blockquote-0-border:        @color-dark-blockquote-0;
 @color-dark-blockquote-1-border:        @color-dark-blockquote-1;
 @color-dark-blockquote-2-border:        @color-dark-blockquote-2;
-
-@color-dark-code-keyword:               #c792ea;
-@color-dark-code-atom:                  #82aaff;
-@color-dark-code-number:                #f78c6c;
-@color-dark-code-operator:              #89ddff;
-@color-dark-code-string:                #c3e88d;
-@color-dark-code-string-2:              #ffcb6b;
-@color-dark-code-comment:               #a0acb1;

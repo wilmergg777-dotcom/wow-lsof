@@ -10,6 +10,8 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-password/
 */
 
 $labels['changepasswd']  = 'Cambiar contraseña';
@@ -36,6 +38,5 @@ $messages['samepasswd'] = 'La nueva contraseña tiene que ser diferente a la ant
 $messages['passwdexpirewarning'] = '¡ Atención! Su nueva contraseña expirará pronto, cámbiela antes de $expirationdatetime.';
 $messages['passwdexpired'] = 'Su contraseña ha expirado, tiene que cambiarla ahora.';
 $messages['passwdconstraintviolation'] = 'Violación de restricción de contraseña Contraseña probablemente demasiado débil.';
-$messages['pwned_mustnotbedisclosed'] = 'La constraseña no debe ser <a href="$href" target="_blank">comúnmente conocida</a>.';
 $messages['pwned_isdisclosed'] = 'La contraseña es comúnmente conocida.';
 $messages['pwned_fetcherror'] = 'Fallo al verificar la fortaleza de la contraseña.';

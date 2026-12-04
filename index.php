@@ -1,8 +1,8 @@
 <?php
-
-/*
+/**
  +-------------------------------------------------------------------------+
  | Roundcube Webmail IMAP Client                                           |
+ | Version 1.5.15                                                           |
  |                                                                         |
  | Copyright (C) The Roundcube Dev Team                                    |
  |                                                                         |
@@ -28,7 +28,7 @@
  | GNU General Public License for more details.                            |
  |                                                                         |
  | You should have received a copy of the GNU General Public License       |
- | along with this program.  If not, see https://www.gnu.org/licenses/.    |
+ | along with this program.  If not, see http://www.gnu.org/licenses/.     |
  |                                                                         |
  +-------------------------------------------------------------------------+
  | Author: Thomas Bruederli <roundcube@gmail.com>                          |
@@ -37,10 +37,10 @@
 */
 
 // include environment
-require_once __DIR__ . '/program/include/iniset.php';
+require_once 'program/include/iniset.php';
 
 // init application, start session, init output class, etc.
-$RCMAIL = rcmail::get_instance(0, $GLOBALS['env'] ?? null);
+$RCMAIL = rcmail::get_instance(0, isset($GLOBALS['env']) ? $GLOBALS['env'] : null);
 
 // Make the whole PHP output non-cacheable (#1487797)
 $RCMAIL->output->nocacheing_headers();
@@ -49,9 +49,14 @@ $RCMAIL->output->common_headers(!empty($_SESSION['user_id']));
 // turn on output buffering
 ob_start();
 
-// check the initial error state
-if ($RCMAIL->config->get_error() || $RCMAIL->db->is_error()) {
-    rcmail_fatal_error();
+// check if config files had errors
+if ($err_str = $RCMAIL->config->get_error()) {
+    rcmail::raise_error(['code' => 601, 'message' => $err_str], false, true);
+}
+
+// check DB connections and exit on failure
+if ($err_str = $RCMAIL->db->is_error()) {
+    rcmail::raise_error(['code' => 603, 'type' => 'db', 'message' => $err_str], false, true);
 }
 
 // error steps
@@ -63,7 +68,7 @@ if ($RCMAIL->action == 'error' && !empty($_GET['_code'])) {
 if (empty($_SESSION['user_id']) && ($force_https = $RCMAIL->config->get('force_https', false))) {
     // force_https can be true, <hostname>, <hostname>:<port>, <port>
     if (!is_bool($force_https)) {
-        [$host, $port] = explode(':', $force_https);
+        list($host, $port) = explode(':', $force_https);
 
         if (is_numeric($host) && empty($port)) {
             $port = $host;
@@ -98,7 +103,7 @@ $session_error = null;
 // try to log in
 if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
     $request_valid = !empty($_SESSION['temp']) && $RCMAIL->check_request();
-    $pass_charset = $RCMAIL->config->get('password_charset', 'UTF-8');
+    $pass_charset  = $RCMAIL->config->get('password_charset', 'UTF-8');
 
     // purge the session in case of new login when a session already exists
     if ($request_valid) {
@@ -106,12 +111,12 @@ if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
     }
 
     $auth = $RCMAIL->plugins->exec_hook('authenticate', [
-        'host' => $RCMAIL->autoselect_host(),
-        'user' => trim(rcube_utils::get_input_string('_user', rcube_utils::INPUT_POST)),
-        'pass' => rcube_utils::get_input_string('_pass', rcube_utils::INPUT_POST, true, $pass_charset),
-        'valid' => $request_valid,
-        'error' => null,
-        'cookiecheck' => true,
+            'host'  => $RCMAIL->autoselect_host(),
+            'user'  => trim(rcube_utils::get_input_string('_user', rcube_utils::INPUT_POST)),
+            'pass'  => rcube_utils::get_input_string('_pass', rcube_utils::INPUT_POST, true, $pass_charset),
+            'valid' => $request_valid,
+            'error' => null,
+            'cookiecheck' => true,
     ]);
 
     // Login
@@ -151,26 +156,28 @@ if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
 
         // send redirect
         $RCMAIL->output->redirect($redir, 0, true);
-    } else {
+    }
+    else {
         if (!$auth['valid']) {
             $error_code = rcmail::ERROR_INVALID_REQUEST;
-        } else {
+        }
+        else {
             $error_code = is_numeric($auth['error']) ? $auth['error'] : $RCMAIL->login_error();
         }
 
         $error_labels = [
-            rcmail::ERROR_STORAGE => 'storageerror',
+            rcmail::ERROR_STORAGE          => 'storageerror',
             rcmail::ERROR_COOKIES_DISABLED => 'cookiesdisabled',
-            rcmail::ERROR_INVALID_REQUEST => 'invalidrequest',
-            rcmail::ERROR_INVALID_HOST => 'invalidhost',
-            rcmail::ERROR_RATE_LIMIT => 'accountlocked',
+            rcmail::ERROR_INVALID_REQUEST  => 'invalidrequest',
+            rcmail::ERROR_INVALID_HOST     => 'invalidhost',
+            rcmail::ERROR_RATE_LIMIT       => 'accountlocked',
         ];
 
-        $error_message = 'loginfailed';
         if (!empty($auth['error']) && !is_numeric($auth['error'])) {
             $error_message = $auth['error'];
-        } elseif ($error_code !== null && !empty($error_labels[$error_code])) {
-            $error_message = $error_labels[$error_code];
+        }
+        else {
+            $error_message = !empty($error_labels[$error_code]) ? $error_labels[$error_code] : 'loginfailed';
         }
 
         $RCMAIL->output->show_message($error_message, 'warning');
@@ -179,9 +186,9 @@ if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
         $RCMAIL->log_login($auth['user'], true, $error_code);
 
         $RCMAIL->plugins->exec_hook('login_failed', [
-            'code' => $error_code,
-            'host' => $auth['host'],
-            'user' => $auth['user'],
+                'code' => $error_code,
+                'host' => $auth['host'],
+                'user' => $auth['user'],
         ]);
 
         if (!isset($_SESSION['user_id'])) {
@@ -190,15 +197,21 @@ if ($RCMAIL->task == 'login' && $RCMAIL->action == 'login') {
     }
 }
 
+// handle oauth login requests
+else if ($RCMAIL->task == 'login' && $RCMAIL->action == 'oauth' && $RCMAIL->oauth->is_enabled()) {
+    $oauth_handler = new rcmail_action_login_oauth();
+    $oauth_handler->run();
+}
+
 // end session
-elseif ($RCMAIL->task == 'logout' && !empty($_SESSION['user_id'])) {
+else if ($RCMAIL->task == 'logout' && isset($_SESSION['user_id'])) {
     $RCMAIL->request_security_check(rcube_utils::INPUT_GET | rcube_utils::INPUT_POST);
 
-    $userdata = [
+    $userdata = array(
         'user' => $_SESSION['username'],
         'host' => $_SESSION['storage_host'],
         'lang' => $RCMAIL->user->language,
-    ];
+    );
 
     $RCMAIL->output->show_message('loggedout');
 
@@ -208,10 +221,10 @@ elseif ($RCMAIL->task == 'logout' && !empty($_SESSION['user_id'])) {
 }
 
 // check session and auth cookie
-elseif ($RCMAIL->task != 'login' && !empty($_SESSION['user_id'])) {
+else if ($RCMAIL->task != 'login' && $_SESSION['user_id']) {
     if (!$RCMAIL->session->check_auth()) {
-        $session_error = $RCMAIL->session_error() ?: 'sessionerror';
         $RCMAIL->kill_session();
+        $session_error = 'sessionerror';
     }
 }
 
@@ -230,25 +243,41 @@ if (empty($RCMAIL->user->ID)) {
         $RCMAIL->output->send('iframe');
     }
 
-    // Display a warning if installer is active
-    if ($RCMAIL->config->get('enable_installer') && is_readable(__DIR__ . '/installer.php')) {
-        $RCMAIL->output->add_footer(rcmail_install::logonWarning());
+    // check if installer is still active
+    if ($RCMAIL->config->get('enable_installer') && is_readable('./installer/index.php')) {
+        $RCMAIL->output->add_footer(html::div(['id' => 'login-addon', 'style' => "background:#ef9398; border:2px solid #dc5757; padding:0.5em; margin:2em auto; width:50em"],
+            html::tag('h2', array('style' => "margin-top:0.2em"), "Installer script is still accessible") .
+            html::p(null, "The install script of your Roundcube installation is still stored in its default location!") .
+            html::p(null, "Please <b>remove</b> the whole <tt>installer</tt> folder from the Roundcube directory because
+                these files may expose sensitive configuration data like server passwords and encryption keys
+                to the public. Make sure you cannot access the <a href=\"./installer/\">installer script</a> from your browser.")
+        ));
     }
 
     $plugin = $RCMAIL->plugins->exec_hook('unauthenticated', [
-        'task' => 'login',
-        'error' => $session_error,
-        // Return 401 only on failed logins (#7010)
-        'http_code' => empty($session_error) && !empty($error_message) ? 401 : 200,
+            'task'      => 'login',
+            'error'     => $session_error,
+            // Return 401 only on failed logins (#7010)
+            'http_code' => empty($session_error) && !empty($error_message) ? 401 : 200
     ]);
 
     $RCMAIL->set_task($plugin['task']);
 
     if ($plugin['http_code'] == 401) {
-        http_response_code(401);
+        header('HTTP/1.0 401 Unauthorized');
     }
 
     $RCMAIL->output->send($plugin['task']);
+}
+else {
+    // CSRF prevention
+    $RCMAIL->request_security_check();
+
+    // check access to disabled actions
+    $disabled_actions = (array) $RCMAIL->config->get('disabled_actions');
+    if (in_array($RCMAIL->task . '.' . ($RCMAIL->action ?: 'index'), $disabled_actions)) {
+        rcube::raise_error(['code' => 404, 'message' => "Action disabled"], true, true);
+    }
 }
 
 $RCMAIL->action_handler();

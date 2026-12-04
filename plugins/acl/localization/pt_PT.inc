@@ -10,6 +10,8 @@
  | any later version with exceptions for skins & plugins.                |
  | See the README file for a full license statement.                     |
  +-----------------------------------------------------------------------+
+
+ For translation see https://www.transifex.com/projects/p/roundcube-webmail/resource/plugin-acl/
 */
 
 $labels['sharing'] = 'Partilhar';
@@ -19,7 +21,7 @@ $labels['advanced'] = 'Modo avançado';
 $labels['add'] = 'Adicionar';
 $labels['newuser'] = 'Adicionar entrada';
 $labels['editperms'] = 'Editar permissões';
-$labels['actions'] = 'Ações de permissão de acesso...';
+$labels['actions'] = 'Acções de permissão de acesso...';
 $labels['anyone'] = 'Todos os utilizadores (todos)';
 $labels['anonymous'] = 'Convidados (anónimo)';
 $labels['identifier'] = 'Identificador';
@@ -80,7 +82,7 @@ $labels['longaclwrite'] = 'As mensagens podem ser marcadas, guardadas ou copiada
 $labels['longacldelete'] = 'As mensagens podem ser eliminadas';
 $labels['longaclother'] = 'Outros direitos de acesso';
 $labels['ariasummaryacltable'] = 'Lista de direitos de acesso';
-$labels['arialabelaclactions'] = 'Lista de ações';
+$labels['arialabelaclactions'] = 'Lista de acções';
 $labels['arialabelaclform'] = 'Formulário de direitos de acesso';
 $messages['deleting'] = 'A eliminar permissões de acesso...';
 $messages['saving'] = 'A guardar permissões de acesso...';

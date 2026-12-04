@@ -6,7 +6,7 @@
  * Add it to the plugins list in config.inc.php and set
  * path to a virtuser table file to resolve user names and e-mail
  * addresses
- * $config['virtuser_file'] = '';
+ * $rcmail['virtuser_file'] = '';
  *
  * @license GNU GPLv3+
  * @author Aleksander Machniak
@@ -19,10 +19,9 @@ class virtuser_file extends rcube_plugin
     /**
      * Plugin initialization
      */
-    #[\Override]
-    public function init()
+    function init()
     {
-        $this->app = rcmail::get_instance();
+        $this->app  = rcmail::get_instance();
         $this->file = $this->app->config->get('virtuser_file');
 
         if ($this->file) {
@@ -34,18 +33,16 @@ class virtuser_file extends rcube_plugin
     /**
      * User > Email
      */
-    public function user2email($p)
+    function user2email($p)
     {
         $r = $this->findinvirtual('/\s' . preg_quote($p['user'], '/') . '\s*$/');
         $result = [];
 
-        for ($i = 0; $i < count($r); $i++) {
+        for ($i=0; $i<count($r); $i++) {
             $arr = preg_split('/\s+/', $r[$i]);
 
             if (count($arr) > 0 && strpos($arr[0], '@')) {
-                $email = rcube_utils::idn_to_ascii(trim(str_replace('\@', '@', $arr[0])));
-                // support opensmtpd file format #9898
-                $result[] = rtrim($email, ':');
+                $result[] = rcube_utils::idn_to_ascii(trim(str_replace('\\@', '@', $arr[0])));
 
                 if (!empty($p['first'])) {
                     $p['email'] = $result[0];
@@ -62,17 +59,15 @@ class virtuser_file extends rcube_plugin
     /**
      * Email > User
      */
-    public function email2user($p)
+    function email2user($p)
     {
-        $r = $this->findinvirtual('/^' . preg_quote($p['email'], '/') . ':?\s/');
+        $r = $this->findinvirtual('/^' . preg_quote($p['email'], '/') . '\s/');
 
-        for ($i = 0; $i < count($r); $i++) {
+        for ($i=0; $i<count($r); $i++) {
             $arr = preg_split('/\s+/', trim($r[$i]));
 
             if (count($arr) > 0) {
-                // Replace '\@' with '@' to handle cases where internal usernames include an '@' character.
-                // Sometimes usernames with '@' are saved with a leading '\' to avoid conflicts.
-                $p['user'] = trim(str_replace('\@', '@', $arr[count($arr) - 1]));
+                $p['user'] = trim($arr[count($arr)-1]);
                 break;
             }
         }
@@ -89,7 +84,7 @@ class virtuser_file extends rcube_plugin
      */
     private function findinvirtual($pattern)
     {
-        $result = [];
+        $result  = [];
         $virtual = null;
 
         if ($this->file) {

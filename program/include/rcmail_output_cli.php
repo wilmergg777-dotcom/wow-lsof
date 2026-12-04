@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -19,29 +19,36 @@
 
 /**
  * Class for output generation
+ *
+ * @package    Webmail
+ * @subpackage View
  */
 class rcmail_output_cli extends rcmail_output
 {
     public $type = 'cli';
 
     /**
+     * Object constructor
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
      * Call a client method
      *
      * @see rcube_output::command()
      */
-    #[\Override]
-    public function command($cmd, ...$args)
+    function command()
     {
         // NOP
     }
 
     /**
      * Add a localized label to the client environment
-     *
-     * @see rcube_output::add_label()
      */
-    #[\Override]
-    public function add_label(...$args)
+    function add_label()
     {
         // NOP
     }
@@ -51,8 +58,7 @@ class rcmail_output_cli extends rcmail_output
      *
      * @see rcube_output::show_message()
      */
-    #[\Override]
-    public function show_message($message, $type = 'notice', $vars = null, $override = true, $timeout = 0)
+    function show_message($message, $type = 'notice', $vars = null, $override = true, $timeout = 0)
     {
         if ($this->app->text_exists($message)) {
             $message = $this->app->gettext(['name' => $message, 'vars' => $vars]);
@@ -66,8 +72,7 @@ class rcmail_output_cli extends rcmail_output
      *
      * @see rcube_output::redirect()
      */
-    #[\Override]
-    public function redirect($p = [], $delay = 1)
+    function redirect($p = [], $delay = 1)
     {
         // NOP
     }
@@ -75,8 +80,7 @@ class rcmail_output_cli extends rcmail_output
     /**
      * Send output to the client.
      */
-    #[\Override]
-    public function send()
+    function send()
     {
         // NOP
     }

@@ -1,12 +1,6 @@
 <?php
 
-use BaconQrCode\Renderer\Image\ImagickImageBackEnd;
-use BaconQrCode\Renderer\Image\SvgImageBackEnd;
-use BaconQrCode\Renderer\ImageRenderer;
-use BaconQrCode\Renderer\RendererStyle\RendererStyle;
-use BaconQrCode\Writer;
-
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -32,24 +26,23 @@ class rcmail_action_contacts_qrcode extends rcmail_action_contacts_index
      *
      * @param array $args Arguments from the previous step(s)
      */
-    #[\Override]
     public function run($args = [])
     {
         // Get contact ID and source ID from request
-        $cids = self::get_cids();
+        $cids   = self::get_cids();
         $source = key($cids);
-        $cid = $cids ? array_first($cids[$source]) : null;
+        $cid    = $cids ? array_first($cids[$source]) : null;
         $rcmail = rcmail::get_instance();
 
         // read contact record
-        $abook = self::contact_source($source, true);
+        $abook   = self::contact_source($source, true);
         $contact = $abook->get_record($cid, true);
 
         // generate QR code image
         if ($data = self::contact_qrcode($contact)) {
             $headers = [
-                'Content-Type: ' . self::check_support(),
-                'Content-Length: ' . strlen($data),
+                'Content-Type: image/png',
+                'Content-Length: ' . strlen($data)
             ];
 
             $rcmail->output->sendExit($data, $headers);
@@ -58,22 +51,9 @@ class rcmail_action_contacts_qrcode extends rcmail_action_contacts_index
         $rcmail->output->sendExit('', ['HTTP/1.0 404 Contact not found']);
     }
 
-    /**
-     * Generate a QR-code image for a contact
-     *
-     * @param array $contact Contact record
-     *
-     * @return string|null Image content, Null on error or missing PHP extensions
-     */
     public static function contact_qrcode($contact)
     {
         if (empty($contact)) {
-            return null;
-        }
-
-        $type = self::check_support();
-
-        if (empty($type)) {
             return null;
         }
 
@@ -84,9 +64,10 @@ class rcmail_action_contacts_qrcode extends rcmail_action_contacts_index
             'organization', 'phone', 'email', 'jobtitle', 'prefix', 'suffix'];
 
         foreach ($contact as $field => $value) {
-            if (str_contains($field, ':')) {
-                [$field, $section] = explode(':', $field, 2);
-            } else {
+            if (strpos($field, ':') !== false) {
+                list($field, $section) = explode(':', $field, 2);
+            }
+            else {
                 $section = null;
             }
 
@@ -99,38 +80,17 @@ class rcmail_action_contacts_qrcode extends rcmail_action_contacts_index
 
         $data = $vcard->export();
 
-        if (empty($data)) {
-            return null;
-        }
+        $qrCode = new Endroid\QrCode\QrCode();
+        $qrCode
+            ->setText($data)
+            ->setSize(300)
+            ->setPadding(0)
+            ->setErrorCorrection('high')
+        //    ->setLabel('Scan the code')
+        //    ->setLabelFontSize(16)
+            ->setForegroundColor(['r' => 0, 'g' => 0, 'b' => 0, 'a' => 0])
+            ->setBackgroundColor(['r' => 255, 'g' => 255, 'b' => 255, 'a' => 0]);
 
-        $renderer_style = new RendererStyle(300, 1);
-        $renderer_image = $type == 'image/png'
-            ? new ImagickImageBackEnd()
-            : new SvgImageBackEnd();
-
-        $renderer = new ImageRenderer($renderer_style, $renderer_image);
-        $writer = new Writer($renderer);
-
-        return $writer->writeString($data, RCUBE_CHARSET);
-    }
-
-    /**
-     * Check required extensions and classes for QR code generation
-     *
-     * @return string|null Content-type of the image result
-     */
-    public static function check_support()
-    {
-        if (extension_loaded('iconv') && class_exists('BaconQrCode\Renderer\ImageRenderer')) {
-            if (extension_loaded('xmlwriter')) {
-                return 'image/svg+xml';
-            }
-
-            if (extension_loaded('imagick')) {
-                return 'image/png';
-            }
-        }
-
-        return null;
+        return $qrCode->get('png');
     }
 }

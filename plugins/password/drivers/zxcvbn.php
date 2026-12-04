@@ -1,14 +1,11 @@
 <?php
 
-use ZxcvbnPhp\Zxcvbn;
-
 /**
  * Zxcvb Password Strength Driver
  *
  * Driver to check password strength using Zxcvbn-PHP
  *
  * @version 0.1
- *
  * @author Philip Weir
  *
  * Copyright (C) Philip Weir
@@ -24,15 +21,15 @@ use ZxcvbnPhp\Zxcvbn;
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program. If not, see https://www.gnu.org/licenses/.
+ * along with this program. If not, see http://www.gnu.org/licenses/.
  */
 
 class rcube_zxcvbn_password
 {
-    public function strength_rules()
+    function strength_rules()
     {
         $rcmail = rcmail::get_instance();
-        $rules = [
+        $rules  = [
             $rcmail->gettext('password.passwordnoseq'),
             $rcmail->gettext('password.passwordnocommon'),
         ];
@@ -47,20 +44,22 @@ class rcube_zxcvbn_password
      *
      * @return array Score (1 to 5) and Reason
      */
-    public function check_strength($passwd)
+    function check_strength($passwd)
     {
-        if (!class_exists(Zxcvbn::class)) {
-            rcube::raise_error('Password plugin: Zxcvbn library not found.', true, true);
+        if (!class_exists('ZxcvbnPhp\Zxcvbn')) {
+            rcube::raise_error([
+                    'code' => 600,
+                    'file' => __FILE__,
+                    'line' => __LINE__,
+                    'message' => "Password plugin: Zxcvbn library not found."
+                ], true, false
+            );
+
+            return;
         }
 
-        $rcmail = rcmail::get_instance();
-        $userData = [
-            $rcmail->user->get_username('local'),
-            $rcmail->user->get_username(),
-        ];
-
-        $zxcvbn = new Zxcvbn(); // @phpstan-ignore-line
-        $strength = $zxcvbn->passwordStrength($passwd, $userData); // @phpstan-ignore-line
+        $zxcvbn   = new ZxcvbnPhp\Zxcvbn();
+        $strength = $zxcvbn->passwordStrength($passwd);
 
         return [$strength['score'] + 1, $strength['feedback']['warning']];
     }

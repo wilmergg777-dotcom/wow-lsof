@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -21,32 +21,37 @@
 
 /**
  * Interface implementation class for accessing Memcache cache
+ *
+ * @package    Framework
+ * @subpackage Cache
  */
 class rcube_cache_memcache extends rcube_cache
 {
     /**
      * Instance of memcache handler
      *
-     * @var \Memcache|false|null
+     * @var Memcache
      */
     protected static $memcache;
 
+
+    /**
+     * {@inheritdoc}
+     */
     public function __construct($userid, $prefix = '', $ttl = 0, $packed = true, $indexed = false)
     {
         parent::__construct($userid, $prefix, $ttl, $packed, $indexed);
 
-        $rcube = rcube::get_instance();
+        $this->type  = 'memcache';
+        $this->debug = rcube::get_instance()->config->get('memcache_debug');
 
-        $this->type = 'memcache';
-        $this->debug = $rcube->config->get('memcache_debug');
-
-        $rcube->get_memcache();
+        self::engine();
     }
 
     /**
      * Get global handle for memcache access
      *
-     * @return \Memcache|false
+     * @return object Memcache
      */
     public static function engine()
     {
@@ -59,46 +64,45 @@ class rcube_cache_memcache extends rcube_cache
             self::$memcache = false;
 
             rcube::raise_error([
-                'code' => 604,
-                'type' => 'memcache',
-                'line' => __LINE__,
-                'file' => __FILE__,
-                'message' => 'Failed to find Memcache. Make sure php-memcache is included',
-            ], true, true);
+                    'code' => 604,
+                    'type' => 'memcache',
+                    'line' => __LINE__,
+                    'file' => __FILE__,
+                    'message' => "Failed to find Memcache. Make sure php-memcache is included"
+                ],
+                true, true);
         }
 
         // add all configured hosts to pool
         $rcube = rcube::get_instance();
-        $pconnect = $rcube->config->get('memcache_pconnect', true);
-        $timeout = $rcube->config->get('memcache_timeout', 1);
+        $pconnect       = $rcube->config->get('memcache_pconnect', true);
+        $timeout        = $rcube->config->get('memcache_timeout', 1);
         $retry_interval = $rcube->config->get('memcache_retry_interval', 15);
-        $seen = [];
-        $available = 0;
+        $seen           = [];
+        $available      = 0;
 
         // Callback for memcache failure
-        $error_callback = static function ($host, $port) use (&$seen, $available) {
+        $error_callback = function($host, $port) use ($seen, $available) {
             // only report once
-            if (!array_key_exists("{$host}:{$port}", $seen)) {
-                $seen["{$host}:{$port}"] = true;
+            if (!$seen["$host:$port"]++) {
                 $available--;
-
                 rcube::raise_error([
-                    'code' => 604, 'type' => 'memcache',
-                    'line' => __LINE__, 'file' => __FILE__,
-                    'message' => "Memcache failure on host {$host}:{$port}",
-                ], true, false);
+                        'code' => 604, 'type' => 'memcache',
+                        'line' => __LINE__, 'file' => __FILE__,
+                        'message' => "Memcache failure on host $host:$port"
+                    ],
+                    true, false);
             }
         };
 
-        self::$memcache = new \Memcache();
+        self::$memcache = new Memcache;
 
         foreach ((array) $rcube->config->get('memcache_hosts') as $host) {
             if (substr($host, 0, 7) != 'unix://') {
-                [$host, $port] = explode(':', $host);
-                if (!$port) {
-                    $port = 11211;
-                }
-            } else {
+                list($host, $port) = explode(':', $host);
+                if (!$port) $port = 11211;
+            }
+            else {
                 $port = 0;
             }
 
@@ -117,23 +121,8 @@ class rcube_cache_memcache extends rcube_cache
     }
 
     /**
-     * Destroy global handle for memcache connection
-     */
-    public static function engineDestroy()
-    {
-        if (self::$memcache !== null) {
-            if (self::$memcache !== false) {
-                self::$memcache->close();
-            }
-
-            self::$memcache = null;
-        }
-    }
-
-    /**
      * Remove cache records older than ttl
      */
-    #[\Override]
     public function expunge()
     {
         // No need for GC, entries are expunged automatically
@@ -142,7 +131,6 @@ class rcube_cache_memcache extends rcube_cache
     /**
      * Remove expired records of all caches
      */
-    #[\Override]
     public static function gc()
     {
         // No need for GC, entries are expunged automatically
@@ -155,14 +143,13 @@ class rcube_cache_memcache extends rcube_cache
      *
      * @return mixed Cached value
      */
-    #[\Override]
     protected function get_item($key)
     {
-        if (!($memcache = rcube::get_instance()->get_memcache())) {
+        if (!self::$memcache) {
             return false;
         }
 
-        $data = $memcache->get($key);
+        $data = self::$memcache->get($key);
 
         if ($this->debug) {
             $this->debug('get', $key, $data);
@@ -177,19 +164,18 @@ class rcube_cache_memcache extends rcube_cache
      * @param string $key  Cache internal key name
      * @param mixed  $data Serialized cache data
      *
-     * @return bool True on success, False on failure
+     * @param bool True on success, False on failure
      */
-    #[\Override]
     protected function add_item($key, $data)
     {
-        if (!($memcache = rcube::get_instance()->get_memcache())) {
+        if (!self::$memcache) {
             return false;
         }
 
-        $result = $memcache->replace($key, $data, \MEMCACHE_COMPRESSED, $this->ttl);
+        $result = self::$memcache->replace($key, $data, MEMCACHE_COMPRESSED, $this->ttl);
 
         if (!$result) {
-            $result = $memcache->set($key, $data, \MEMCACHE_COMPRESSED, $this->ttl);
+            $result = self::$memcache->set($key, $data, MEMCACHE_COMPRESSED, $this->ttl);
         }
 
         if ($this->debug) {
@@ -204,17 +190,16 @@ class rcube_cache_memcache extends rcube_cache
      *
      * @param string $key Cache internal key name
      *
-     * @return bool True on success, False on failure
+     * @param bool True on success, False on failure
      */
-    #[\Override]
     protected function delete_item($key)
     {
-        if (!($memcache = rcube::get_instance()->get_memcache())) {
+        if (!self::$memcache) {
             return false;
         }
 
         // #1488592: use 2nd argument
-        $result = $memcache->delete($key, 0);
+        $result = self::$memcache->delete($key, 0);
 
         if ($this->debug) {
             $this->debug('delete', $key, null, $result);

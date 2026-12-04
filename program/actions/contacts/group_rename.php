@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -27,11 +27,10 @@ class rcmail_action_contacts_group_rename extends rcmail_action_contacts_index
      *
      * @param array $args Arguments from the previous step(s)
      */
-    #[\Override]
     public function run($args = [])
     {
-        $rcmail = rcmail::get_instance();
-        $source = rcube_utils::get_input_string('_source', rcube_utils::INPUT_GPC);
+        $rcmail   = rcmail::get_instance();
+        $source   = rcube_utils::get_input_value('_source', rcube_utils::INPUT_GPC);
         $contacts = self::contact_source($source);
 
         if ($contacts->readonly || !$contacts->groups) {
@@ -40,19 +39,20 @@ class rcmail_action_contacts_group_rename extends rcmail_action_contacts_index
         }
 
         if (
-            ($gid = rcube_utils::get_input_string('_gid', rcube_utils::INPUT_POST))
-            && ($name = trim(rcube_utils::get_input_string('_name', rcube_utils::INPUT_POST, true)))
+            ($gid = rcube_utils::get_input_value('_gid', rcube_utils::INPUT_POST))
+            && ($name = trim(rcube_utils::get_input_value('_name', rcube_utils::INPUT_POST, true)))
         ) {
             $newgid = null;
             $plugin = $rcmail->plugins->exec_hook('group_rename', [
-                'group_id' => $gid,
-                'name' => $name,
-                'source' => $source,
+                    'group_id' => $gid,
+                    'name'     => $name,
+                    'source'   => $source,
             ]);
 
             if (empty($plugin['abort'])) {
                 $newname = $contacts->rename_group($gid, $plugin['name'], $newgid);
-            } else {
+            }
+            else {
                 $newname = $plugin['result'];
             }
         }
@@ -60,12 +60,13 @@ class rcmail_action_contacts_group_rename extends rcmail_action_contacts_index
         if (!empty($newname)) {
             $rcmail->output->show_message('grouprenamed', 'confirmation');
             $rcmail->output->command('update_contact_group', [
-                'source' => $source,
-                'id' => $gid,
-                'name' => $newname,
-                'newid' => $newgid ?? null,
+                    'source' => $source,
+                    'id'     => $gid,
+                    'name'   => $newname,
+                    'newid'  => isset($newgid) ? $newgid : null
             ]);
-        } else {
+        }
+        else {
             $error = !empty($plugin['message']) ? $plugin['message'] : 'errorsaving';
             $rcmail->output->show_message($error, 'error');
         }

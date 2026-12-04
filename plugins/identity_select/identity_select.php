@@ -23,8 +23,8 @@ class identity_select extends rcube_plugin
 {
     public $task = 'mail';
 
-    #[\Override]
-    public function init()
+
+    function init()
     {
         $this->add_hook('identity_select', [$this, 'select']);
         $this->add_hook('storage_init', [$this, 'storage_init']);
@@ -33,16 +33,17 @@ class identity_select extends rcube_plugin
     /**
      * Adds additional headers to supported headers list
      */
-    public function storage_init($p)
+    function storage_init($p)
     {
         $rcmail = rcmail::get_instance();
 
         if ($add_headers = (array) $rcmail->config->get('identity_select_headers', [])) {
-            $add_headers = strtoupper(implode(' ', $add_headers));
+            $add_headers = strtoupper(join(' ', $add_headers));
 
             if (isset($p['fetch_headers'])) {
                 $p['fetch_headers'] .= ' ' . $add_headers;
-            } else {
+            }
+            else {
                 $p['fetch_headers'] = $add_headers;
             }
         }
@@ -53,7 +54,7 @@ class identity_select extends rcube_plugin
     /**
      * Identity selection
      */
-    public function select($p)
+    function select($p)
     {
         if ($p['selected'] !== null || empty($p['message']->headers)) {
             return $p;

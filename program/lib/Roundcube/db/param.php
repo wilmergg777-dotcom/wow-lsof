@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -19,12 +19,16 @@
 
 /**
  * Database query parameter
+ *
+ * @package    Framework
+ * @subpackage Database
  */
-class rcube_db_param implements \Stringable
+class rcube_db_param
 {
     protected $db;
     protected $type;
     protected $value;
+
 
     /**
      * Object constructor
@@ -35,15 +39,14 @@ class rcube_db_param implements \Stringable
      */
     public function __construct($db, $value, $type = null)
     {
-        $this->db = $db;
+        $this->db    = $db;
         $this->value = $value;
-        $this->type = $type;
+        $this->type  = $type;
     }
 
     /**
      * Returns the value as string for inlining into SQL query
      */
-    #[\Override]
     public function __toString()
     {
         if ($this->type === rcube_db::TYPE_SQL) {

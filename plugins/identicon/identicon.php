@@ -7,25 +7,22 @@
  * for contacts/addresses that do not have a photo image.
  *
  * @todo: Make it optional and configurable via user preferences
- *
  * @todo: Make color palettes match the current skin
- *
  * @todo: Implement optional SVG generator
  *
  * @license GNU GPLv3+
  * @author Aleksander Machniak <alec@alec.pl>
- *
- * @website https://roundcube.net
+ * @website http://roundcube.net
  */
 class identicon extends rcube_plugin
 {
     public $task = 'addressbook';
 
+
     /**
      * Plugin initialization.
      */
-    #[\Override]
-    public function init()
+    function init()
     {
         $this->add_hook('contact_photo', [$this, 'contact_photo']);
     }
@@ -33,7 +30,7 @@ class identicon extends rcube_plugin
     /**
      * 'contact_photo' hook handler to inject an identicon image
      */
-    public function contact_photo($args)
+    function contact_photo($args)
     {
         // pre-conditions, exit if photo already exists or invalid input
         if (!empty($args['url']) || !empty($args['data'])
@@ -58,22 +55,18 @@ class identicon extends rcube_plugin
             if ($email) {
                 require_once __DIR__ . '/identicon_engine.php';
 
-                if (!empty($args['attrib']['bg-color'])) {
-                    $bgcolor = $args['attrib']['bg-color'];
-                } else {
-                    $bgcolor = rcube_utils::get_input_string('_bgcolor', rcube_utils::INPUT_GET);
-                }
-
-                $identicon = new identicon_engine($email, null, $bgcolor);
+                $identicon = new identicon_engine($email);
 
                 if ($rcmail->action == 'show') {
                     // set photo URL using data-uri
                     if (($icon = $identicon->getBinary()) && ($icon = base64_encode($icon))) {
-                        $mimetype = $identicon->getMimetype();
+                        $mimetype    = $identicon->getMimetype();
                         $args['url'] = sprintf('data:%s;base64,%s', $mimetype, $icon);
                     }
-                } else {
+                }
+                else {
                     // send the icon to the browser
+                    $identicon = new identicon_engine($email);
                     if ($identicon->sendOutput()) {
                         exit;
                     }

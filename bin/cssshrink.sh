@@ -1,21 +1,18 @@
 #!/bin/sh
 
-PWD=`dirname "$0"`
-BIN=`which csso`
-
 set -e
 
-if [ -e "$PWD/../node_modules/.bin/csso" ]; then
-    BIN="$PWD/../node_modules/.bin/csso"
-fi
+PWD=`dirname "$0"`
 
 do_shrink() {
     rm -f "$2"
-    $BIN $1 -o $2 --no-restructure
+    csso $1 -o $2 --no-restructure
 }
 
-if [ -z "$BIN" ]; then
-    echo "csso not found. Please run 'npm install'."
+if which csso > /dev/null 2>&1; then
+    :
+else
+    echo "csso not found. Please install e.g. 'npm install -g csso-cli'."
     exit 1
 fi
 

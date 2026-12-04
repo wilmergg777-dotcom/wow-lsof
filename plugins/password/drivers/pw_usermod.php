@@ -9,7 +9,6 @@
  * For installation instructions please read the README file.
  *
  * @version 2.0
- *
  * @author Alex Cartwright <acartwright@mutinydesign.co.uk>
  * @author Adamson Huang <adomputer@gmail.com>
  *
@@ -26,7 +25,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program. If not, see https://www.gnu.org/licenses/.
+ * along with this program. If not, see http://www.gnu.org/licenses/.
  */
 
 class rcube_pw_usermod_password
@@ -37,13 +36,19 @@ class rcube_pw_usermod_password
         $cmd .= ' ' . escapeshellarg($username) . ' > /dev/null';
 
         $handle = popen($cmd, 'w');
-        fwrite($handle, "{$newpass}\n");
+        fwrite($handle, "$newpass\n");
 
         if (pclose($handle) == 0) {
             return PASSWORD_SUCCESS;
         }
 
-        rcube::raise_error("Password plugin: Unable to execute {$cmd}", true);
+        rcube::raise_error([
+                'code' => 600,
+                'file' => __FILE__,
+                'line' => __LINE__,
+                'message' => "Password plugin: Unable to execute $cmd"
+            ], true, false
+        );
 
         return PASSWORD_ERROR;
     }

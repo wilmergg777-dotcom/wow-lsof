@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-------------------------------------------------------------------------+
  | Signature class for the Enigma Plugin                                   |
  |                                                                         |
@@ -44,22 +44,19 @@ class enigma_signature
             return $this->name;
         }
 
-        $key = $this->fingerprint ? $engine->get_key($this->fingerprint) : null;
-
-        if ($key) {
-            $from = $message->headers->from;
+        if ($this->fingerprint && ($key = $engine->get_key($this->fingerprint))) {
+            $from    = $message->headers->from;
             $charset = $message->headers->charset;
 
             // Get From: header from the parent part, if it's a forwarded message
-            if ($part_id && str_contains($part_id, '.')) {
+            if ($part_id && strpos($part_id, '.') !== false) {
                 $level = explode('.', $part_id);
                 $parts = $message->mime_parts();
 
-                while (count($level) > 1) {
-                    array_pop($level);
-                    $parent = implode('.', $level);
+                while (array_pop($level) !== null) {
+                    $parent = join('.', $level);
                     if (!empty($parts[$parent]) && $parts[$parent]->mimetype == 'message/rfc822') {
-                        $from = $parts[$parent]->headers['from'];
+                        $from    = $parts[$parent]->headers['from'];
                         $charset = $parts[$parent]->charset;
                         break;
                     }

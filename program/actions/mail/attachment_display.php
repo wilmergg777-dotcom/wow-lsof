@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -26,15 +26,10 @@ class rcmail_action_mail_attachment_display extends rcmail_action_mail_attachmen
      *
      * @param array $args Arguments from the previous step(s)
      */
-    #[\Override]
     public function run($args = [])
     {
         self::init();
-
-        $rcmail = rcmail::get_instance();
-        $file = $rcmail->get_uploaded_file(self::$file_id);
-
-        self::display_uploaded_file($file);
+        self::display_uploaded_file(self::get_attachment());
         exit;
     }
 }

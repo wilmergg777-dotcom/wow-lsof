@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -20,11 +20,14 @@
 
 /**
  * Interface class for accessing Roundcube messages cache
+ *
+ * @package    Framework
+ * @subpackage Storage
  */
 class rcube_imap_cache
 {
-    public const MODE_INDEX = 1;
-    public const MODE_MESSAGE = 2;
+    const MODE_INDEX   = 1;
+    const MODE_MESSAGE = 2;
 
     /**
      * Instance of rcube_imap
@@ -68,10 +71,8 @@ class rcube_imap_cache
      */
     private $icache = [];
 
-    /** @var int */
-    private $mode = 0;
-
     private $skip_deleted = false;
+    private $mode;
     private $index_table;
     private $thread_table;
     private $messages_table;
@@ -81,25 +82,26 @@ class rcube_imap_cache
      * with good performance. Bad thing is we need to know used flags.
      */
     public $flags = [
-        1 => 'SEEN',            // RFC3501
-        2 => 'DELETED',         // RFC3501
-        4 => 'ANSWERED',        // RFC3501
-        8 => 'FLAGGED',         // RFC3501
-        16 => 'DRAFT',          // RFC3501
-        32 => 'MDNSENT',        // RFC3503
-        64 => 'FORWARDED',      // RFC5550
-        128 => 'SUBMITPENDING', // RFC5550
-        256 => 'SUBMITTED',     // RFC5550
-        512 => 'JUNK',
-        1024 => 'NONJUNK',
-        2048 => 'LABEL1',
-        4096 => 'LABEL2',
-        8192 => 'LABEL3',
-        16384 => 'LABEL4',
-        32768 => 'LABEL5',
-        65536 => 'HASATTACHMENT',
-        131072 => 'HASNOATTACHMENT',
+        1       => 'SEEN',          // RFC3501
+        2       => 'DELETED',       // RFC3501
+        4       => 'ANSWERED',      // RFC3501
+        8       => 'FLAGGED',       // RFC3501
+        16      => 'DRAFT',         // RFC3501
+        32      => 'MDNSENT',       // RFC3503
+        64      => 'FORWARDED',     // RFC5550
+        128     => 'SUBMITPENDING', // RFC5550
+        256     => 'SUBMITTED',     // RFC5550
+        512     => 'JUNK',
+        1024    => 'NONJUNK',
+        2048    => 'LABEL1',
+        4096    => 'LABEL2',
+        8192    => 'LABEL3',
+        16384   => 'LABEL4',
+        32768   => 'LABEL5',
+        65536   => 'HASATTACHMENT',
+        131072  => 'HASNOATTACHMENT',
     ];
+
 
     /**
      * Object constructor.
@@ -108,30 +110,28 @@ class rcube_imap_cache
      * @param rcube_imap $imap         IMAP handler
      * @param int        $userid       User identifier
      * @param bool       $skip_deleted skip_deleted flag
-     * @param int        $ttl          Expiration time of cache items
+     * @param string     $ttl          Expiration time of memcache/apc items
      * @param int        $threshold    Maximum cached message size
      */
-    public function __construct($db, $imap, $userid, $skip_deleted, $ttl = 0, $threshold = 0)
+    function __construct($db, $imap, $userid, $skip_deleted, $ttl = 0, $threshold = 0)
     {
         // convert ttl string to seconds
         $ttl = get_offset_sec($ttl);
-        if ($ttl > 2592000) {
-            $ttl = 2592000;
-        }
+        if ($ttl > 2592000) $ttl = 2592000;
 
-        $this->db = $db;
-        $this->imap = $imap;
-        $this->userid = $userid;
+        $this->db           = $db;
+        $this->imap         = $imap;
+        $this->userid       = $userid;
         $this->skip_deleted = $skip_deleted;
-        $this->ttl = $ttl;
-        $this->threshold = $threshold;
+        $this->ttl          = $ttl;
+        $this->threshold    = $threshold;
 
         // cache all possible information by default
         $this->mode = self::MODE_INDEX | self::MODE_MESSAGE;
 
         // database tables
-        $this->index_table = $db->table_name('cache_index', true);
-        $this->thread_table = $db->table_name('cache_thread', true);
+        $this->index_table    = $db->table_name('cache_index', true);
+        $this->thread_table   = $db->table_name('cache_thread', true);
         $this->messages_table = $db->table_name('cache_messages', true);
     }
 
@@ -141,7 +141,7 @@ class rcube_imap_cache
     public function close()
     {
         $this->save_icache();
-        $this->icache = [];
+        $this->icache = null;
     }
 
     /**
@@ -158,14 +158,14 @@ class rcube_imap_cache
      * Return (sorted) messages index (UIDs).
      * If index doesn't exist or is invalid, will be updated.
      *
-     * @param string $mailbox    Folder name
-     * @param string $sort_field Sorting column
-     * @param string $sort_order Sorting order (ASC|DESC)
-     * @param bool   $existing   Skip index initialization if it doesn't exist in DB
+     * @param string  $mailbox     Folder name
+     * @param string  $sort_field  Sorting column
+     * @param string  $sort_order  Sorting order (ASC|DESC)
+     * @param bool    $exiting     Skip index initialization if it doesn't exist in DB
      *
-     * @return rcube_result_index|null Messages index
+     * @return array Messages index
      */
-    public function get_index($mailbox, $sort_field = null, $sort_order = null, $existing = false)
+    function get_index($mailbox, $sort_field = null, $sort_order = null, $existing = false)
     {
         if (empty($this->icache[$mailbox])) {
             $this->icache[$mailbox] = [];
@@ -180,12 +180,11 @@ class rcube_imap_cache
                 $index = $this->icache[$mailbox]['index'];
             }
             // We've got a valid index
-            elseif ($sort_field == 'ANY' || $this->icache[$mailbox]['index']['sort_field'] == $sort_field) {
+            else if ($sort_field == 'ANY' || $this->icache[$mailbox]['index']['sort_field'] == $sort_field) {
                 $result = $this->icache[$mailbox]['index']['object'];
                 if ($result->get_parameters('ORDER') != $sort_order) {
                     $result->revert();
                 }
-
                 return $result;
             }
         }
@@ -211,16 +210,16 @@ class rcube_imap_cache
         // Entry exists, check cache status
         if (!empty($index)) {
             $exists = true;
-            $modseq = $index['modseq'] ?? null;
-            $isf = $index['sort_field'] ?? '';
+            $modseq = isset($index['modseq']) ? $index['modseq'] : null;
 
             if ($sort_field == 'ANY') {
-                $sort_field = $isf;
+                $sort_field = $index['sort_field'];
             }
 
-            if ($sort_field != $isf) {
+            if ($sort_field != $index['sort_field']) {
                 $is_valid = false;
-            } else {
+            }
+            else {
                 $is_valid = $this->validate($mailbox, $index, $exists);
             }
 
@@ -231,7 +230,8 @@ class rcube_imap_cache
                     $data->revert();
                 }
             }
-        } else {
+        }
+        else {
             if ($existing) {
                 return null;
             }
@@ -250,7 +250,7 @@ class rcube_imap_cache
         if ($data === null) {
             // Get mailbox data (UIDVALIDITY, counters, etc.) for status check
             $mbox_data = $this->imap->folder_data($mailbox);
-            $data = $this->get_index_data($mailbox, $sort_field, $sort_order, $mbox_data);
+            $data      = $this->get_index_data($mailbox, $sort_field, $sort_order, $mbox_data);
 
             if (isset($mbox_data['HIGHESTMODSEQ'])) {
                 $modseq = $mbox_data['HIGHESTMODSEQ'];
@@ -261,10 +261,10 @@ class rcube_imap_cache
         }
 
         $this->icache[$mailbox]['index'] = [
-            'validated' => true,
-            'object' => $data,
+            'validated'  => true,
+            'object'     => $data,
             'sort_field' => $sort_field,
-            'modseq' => $modseq,
+            'modseq'     => $modseq
         ];
 
         return $data;
@@ -276,9 +276,9 @@ class rcube_imap_cache
      *
      * @param string $mailbox Folder name
      *
-     * @return rcube_result_thread Messages threaded index
+     * @return array Messages threaded index
      */
-    public function get_thread($mailbox)
+    function get_thread($mailbox)
     {
         if (empty($this->icache[$mailbox])) {
             $this->icache[$mailbox] = [];
@@ -303,7 +303,7 @@ class rcube_imap_cache
 
         // Entry exist, check cache status
         if (!empty($index)) {
-            $exists = true;
+            $exists   = true;
             $is_valid = $this->validate($mailbox, $index, $exists);
 
             if (!$is_valid) {
@@ -330,12 +330,12 @@ class rcube_imap_cache
     /**
      * Returns list of messages (headers). See rcube_imap::fetch_headers().
      *
-     * @param string $mailbox Folder name
-     * @param array  $msgs    Message UIDs
+     * @param string $mailbox  Folder name
+     * @param array  $msgs     Message UIDs
      *
      * @return array The list of messages (rcube_message_header) indexed by UID
      */
-    public function get_messages($mailbox, $msgs = [])
+    function get_messages($mailbox, $msgs = [])
     {
         $result = [];
 
@@ -346,17 +346,17 @@ class rcube_imap_cache
         if ($this->mode & self::MODE_MESSAGE) {
             // Fetch messages from cache
             $sql_result = $this->db->query(
-                'SELECT `uid`, `data`, `flags`'
-                . " FROM {$this->messages_table}"
-                . ' WHERE `user_id` = ?'
-                    . ' AND `mailbox` = ?'
-                    . ' AND `uid` IN (' . $this->db->array2list($msgs, 'integer') . ')',
+                "SELECT `uid`, `data`, `flags`"
+                ." FROM {$this->messages_table}"
+                ." WHERE `user_id` = ?"
+                    ." AND `mailbox` = ?"
+                    ." AND `uid` IN (".$this->db->array2list($msgs, 'integer').")",
                 $this->userid, $mailbox);
 
             $msgs = array_flip($msgs);
 
             while ($sql_arr = $this->db->fetch_assoc($sql_result)) {
-                $uid = intval($sql_arr['uid']);
+                $uid          = intval($sql_arr['uid']);
                 $result[$uid] = $this->build_message($sql_arr);
 
                 if (!empty($result[$uid])) {
@@ -379,7 +379,6 @@ class rcube_imap_cache
             // Insert to DB and add to result list
             if (!empty($messages)) {
                 foreach ($messages as $msg) {
-                    // @phpstan-ignore-next-line
                     if ($this->mode & self::MODE_MESSAGE) {
                         $this->add_message($mailbox, $msg, !array_key_exists($msg->uid, $result));
                     }
@@ -395,15 +394,15 @@ class rcube_imap_cache
     /**
      * Returns message data.
      *
-     * @param string $mailbox Folder name
-     * @param int    $uid     Message UID
-     * @param bool   $update  If message doesn't exists in cache it will be fetched
-     *                        from IMAP server
-     * @param bool   $cache   Enables internal cache usage
+     * @param string $mailbox  Folder name
+     * @param int    $uid      Message UID
+     * @param bool   $update   If message doesn't exists in cache it will be fetched
+     *                         from IMAP server
+     * @param bool   $no_cache Enables internal cache usage
      *
      * @return rcube_message_header Message data
      */
-    public function get_message($mailbox, $uid, $update = true, $cache = true)
+    function get_message($mailbox, $uid, $update = true, $cache = true)
     {
         // Check internal cache
         if (!empty($this->icache['__message'])
@@ -414,20 +413,20 @@ class rcube_imap_cache
         }
 
         $message = null;
-        $found = false;
+        $found   = false;
 
         if ($this->mode & self::MODE_MESSAGE) {
             $sql_result = $this->db->query(
-                'SELECT `flags`, `data`'
-                . " FROM {$this->messages_table}"
-                . ' WHERE `user_id` = ?'
-                    . ' AND `mailbox` = ?'
-                    . ' AND `uid` = ?',
-                $this->userid, $mailbox, (int) $uid);
+                "SELECT `flags`, `data`"
+                ." FROM {$this->messages_table}"
+                ." WHERE `user_id` = ?"
+                    ." AND `mailbox` = ?"
+                    ." AND `uid` = ?",
+                    $this->userid, $mailbox, (int)$uid);
 
             if ($sql_arr = $this->db->fetch_assoc($sql_result)) {
                 $message = $this->build_message($sql_arr);
-                $found = true;
+                $found   = true;
             }
         }
 
@@ -452,10 +451,10 @@ class rcube_imap_cache
             $this->save_icache();
 
             $this->icache['__message'] = [
-                'object' => $message,
+                'object'  => $message,
                 'mailbox' => $mailbox,
-                'exists' => $found,
-                'md5sum' => md5(serialize($message)),
+                'exists'  => $found,
+                'md5sum'  => md5(serialize($message)),
             ];
         }
 
@@ -465,11 +464,11 @@ class rcube_imap_cache
     /**
      * Saves the message in cache.
      *
-     * @param string                $mailbox Folder name
-     * @param ?rcube_message_header $message Message data
-     * @param bool                  $force   Skips message in-cache existence check
+     * @param string               $mailbox  Folder name
+     * @param rcube_message_header $message  Message data
+     * @param bool                 $force    Skips message in-cache existence check
      */
-    public function add_message($mailbox, $message, $force = false)
+    function add_message($mailbox, $message, $force = false)
     {
         if (!is_object($message) || empty($message->uid)) {
             return;
@@ -480,7 +479,7 @@ class rcube_imap_cache
         }
 
         $flags = 0;
-        $msg = clone $message;
+        $msg   = clone $message;
 
         if (!empty($message->flags)) {
             foreach ($this->flags as $idx => $flag) {
@@ -490,9 +489,9 @@ class rcube_imap_cache
             }
         }
 
-        $msg->flags = [];
+        unset($msg->flags);
 
-        $msg = $this->db->encode($msg, true);
+        $msg     = $this->db->encode($msg, true);
         $expires = $this->db->param($this->ttl ? $this->db->now($this->ttl) : 'NULL', rcube_db::TYPE_SQL);
 
         $this->db->insert_or_update(
@@ -506,13 +505,13 @@ class rcube_imap_cache
     /**
      * Sets the flag for specified message.
      *
-     * @param string $mailbox Folder name
-     * @param ?array $uids    Message UIDs or null to change flag
-     *                        of all messages in a folder
-     * @param string $flag    The name of the flag
-     * @param bool   $enabled Flag state
+     * @param string  $mailbox  Folder name
+     * @param array   $uids     Message UIDs or null to change flag
+     *                          of all messages in a folder
+     * @param string  $flag     The name of the flag
+     * @param bool    $enabled  Flag state
      */
-    public function change_flag($mailbox, $uids, $flag, $enabled = false)
+    function change_flag($mailbox, $uids, $flag, $enabled = false)
     {
         if (empty($uids)) {
             return;
@@ -523,17 +522,16 @@ class rcube_imap_cache
         }
 
         $flag = strtoupper($flag);
-        $idx = (int) array_search($flag, $this->flags);
+        $idx  = (int) array_search($flag, $this->flags);
+        $uids = (array) $uids;
 
         if (!$idx) {
             return;
         }
 
-        $uids = (array) $uids;
-
         // Internal cache update
         if (
-            isset($this->icache['__message'])
+            !empty($this->icache['__message'])
             && ($message = $this->icache['__message'])
             && $message['mailbox'] === $mailbox
             && in_array($message['object']->uid, $uids)
@@ -545,15 +543,16 @@ class rcube_imap_cache
             }
         }
 
+        $binary_check = $this->db->db_provider == 'oracle' ? "BITAND(`flags`, %d)" : "(`flags` & %d)";
+
         $this->db->query(
             "UPDATE {$this->messages_table}"
-            . ' SET `expires` = ' . ($this->ttl ? $this->db->now($this->ttl) : 'NULL')
-            . ', `flags` = `flags` ' . ($enabled ? "+ {$idx}" : "- {$idx}")
-            . ' WHERE `user_id` = ?'
-                . ' AND `mailbox` = ?'
-                // @phpstan-ignore-next-line
-                . (count($uids) > 0 ? ' AND `uid` IN (' . $this->db->array2list($uids, 'integer') . ')' : '')
-                . " AND (`flags` & {$idx}) = " . ($enabled ? '0' : $idx),
+            ." SET `expires` = ". ($this->ttl ? $this->db->now($this->ttl) : 'NULL')
+            .", `flags` = `flags` ".($enabled ? "+ $idx" : "- $idx")
+            ." WHERE `user_id` = ?"
+                ." AND `mailbox` = ?"
+                .(!empty($uids) ? " AND `uid` IN (".$this->db->array2list($uids, 'integer').")" : "")
+                ." AND " . sprintf($binary_check, $idx) . ($enabled ? " = 0" : " = $idx"),
             $this->userid, $mailbox
         );
     }
@@ -561,10 +560,10 @@ class rcube_imap_cache
     /**
      * Removes message(s) from cache.
      *
-     * @param string $mailbox Folder name
-     * @param ?array $uids    Message UIDs, NULL removes all messages
+     * @param string $mailbox  Folder name
+     * @param array  $uids     Message UIDs, NULL removes all messages
      */
-    public function remove_message($mailbox = null, $uids = null)
+    function remove_message($mailbox = null, $uids = null)
     {
         if (!($this->mode & self::MODE_MESSAGE)) {
             return;
@@ -573,13 +572,14 @@ class rcube_imap_cache
         if (!strlen($mailbox)) {
             $this->db->query(
                 "DELETE FROM {$this->messages_table}"
-                . ' WHERE `user_id` = ?',
+                ." WHERE `user_id` = ?",
                 $this->userid);
-        } else {
+        }
+        else {
             // Remove the message from internal cache
             if (
                 !empty($uids)
-                && isset($this->icache['__message'])
+                && !empty($this->icache['__message'])
                 && ($message = $this->icache['__message'])
                 && $message['mailbox'] === $mailbox
                 && in_array($message['object']->uid, (array) $uids)
@@ -589,9 +589,9 @@ class rcube_imap_cache
 
             $this->db->query(
                 "DELETE FROM {$this->messages_table}"
-                . ' WHERE `user_id` = ?'
-                    . ' AND `mailbox` = ?'
-                    . ($uids !== null ? ' AND `uid` IN (' . $this->db->array2list((array) $uids, 'integer') . ')' : ''),
+                ." WHERE `user_id` = ?"
+                    ." AND `mailbox` = ?"
+                    .($uids !== null ? " AND `uid` IN (".$this->db->array2list((array)$uids, 'integer').")" : ""),
                 $this->userid, $mailbox
             );
         }
@@ -600,10 +600,10 @@ class rcube_imap_cache
     /**
      * Clears index cache.
      *
-     * @param string $mailbox Folder name
-     * @param bool   $remove  Enable to remove the DB row
+     * @param string  $mailbox     Folder name
+     * @param bool    $remove      Enable to remove the DB row
      */
-    public function remove_index($mailbox = null, $remove = false)
+    function remove_index($mailbox = null, $remove = false)
     {
         if (!($this->mode & self::MODE_INDEX)) {
             return;
@@ -615,16 +615,17 @@ class rcube_imap_cache
         if ($remove) {
             $this->db->query(
                 "DELETE FROM {$this->index_table}"
-                . ' WHERE `user_id` = ?'
-                    . (strlen($mailbox) ? ' AND `mailbox` = ' . $this->db->quote($mailbox) : ''),
+                ." WHERE `user_id` = ?"
+                    .(strlen($mailbox) ? " AND `mailbox` = ".$this->db->quote($mailbox) : ""),
                 $this->userid
             );
-        } else {
+        }
+        else {
             $this->db->query(
                 "UPDATE {$this->index_table}"
-                . ' SET `valid` = 0'
-                . ' WHERE `user_id` = ?'
-                    . (strlen($mailbox) ? ' AND `mailbox` = ' . $this->db->quote($mailbox) : ''),
+                ." SET `valid` = 0"
+                ." WHERE `user_id` = ?"
+                    .(strlen($mailbox) ? " AND `mailbox` = ".$this->db->quote($mailbox) : ""),
                 $this->userid
             );
         }
@@ -633,7 +634,8 @@ class rcube_imap_cache
             unset($this->icache[$mailbox]['index']);
             // Index removed, set flag to skip SELECT query in get_index()
             $this->icache[$mailbox]['index_queried'] = true;
-        } else {
+        }
+        else {
             $this->icache = [];
         }
     }
@@ -643,7 +645,7 @@ class rcube_imap_cache
      *
      * @param string $mailbox Folder name
      */
-    public function remove_thread($mailbox = null)
+    function remove_thread($mailbox = null)
     {
         if (!($this->mode & self::MODE_INDEX)) {
             return;
@@ -651,8 +653,8 @@ class rcube_imap_cache
 
         $this->db->query(
             "DELETE FROM {$this->thread_table}"
-            . ' WHERE `user_id` = ?'
-                . (strlen($mailbox) ? ' AND `mailbox` = ' . $this->db->quote($mailbox) : ''),
+            ." WHERE `user_id` = ?"
+                .(strlen($mailbox) ? " AND `mailbox` = ".$this->db->quote($mailbox) : ""),
             $this->userid
         );
 
@@ -660,7 +662,8 @@ class rcube_imap_cache
             unset($this->icache[$mailbox]['thread']);
             // Thread data removed, set flag to skip SELECT query in get_thread()
             $this->icache[$mailbox]['thread_queried'] = true;
-        } else {
+        }
+        else {
             $this->icache = [];
         }
     }
@@ -668,10 +671,10 @@ class rcube_imap_cache
     /**
      * Clears the cache.
      *
-     * @param string $mailbox Folder name
-     * @param array  $uids    Message UIDs, NULL removes all messages in a folder
+     * @param string $mailbox  Folder name
+     * @param array  $uids     Message UIDs, NULL removes all messages in a folder
      */
-    public function clear($mailbox = null, $uids = null)
+    function clear($mailbox = null, $uids = null)
     {
         $this->remove_index($mailbox, true);
         $this->remove_thread($mailbox);
@@ -681,20 +684,20 @@ class rcube_imap_cache
     /**
      * Delete expired cache entries
      */
-    public static function gc()
+    static function gc()
     {
         $rcube = rcube::get_instance();
-        $db = $rcube->get_dbh();
-        $now = $db->now();
+        $db    = $rcube->get_dbh();
+        $now   = $db->now();
 
-        $db->query('DELETE FROM ' . $db->table_name('cache_messages', true)
-              . " WHERE `expires` < {$now}");
+        $db->query("DELETE FROM " . $db->table_name('cache_messages', true)
+              ." WHERE `expires` < $now");
 
-        $db->query('DELETE FROM ' . $db->table_name('cache_index', true)
-              . " WHERE `expires` < {$now}");
+        $db->query("DELETE FROM " . $db->table_name('cache_index', true)
+              ." WHERE `expires` < $now");
 
-        $db->query('DELETE FROM ' . $db->table_name('cache_thread', true)
-              . " WHERE `expires` < {$now}");
+        $db->query("DELETE FROM ".$db->table_name('cache_thread', true)
+              ." WHERE `expires` < $now");
     }
 
     /**
@@ -708,15 +711,15 @@ class rcube_imap_cache
 
         // Get index from DB
         $sql_result = $this->db->query(
-            'SELECT `data`, `valid`'
-            . " FROM {$this->index_table}"
-            . ' WHERE `user_id` = ?'
-                . ' AND `mailbox` = ?',
+            "SELECT `data`, `valid`"
+            ." FROM {$this->index_table}"
+            ." WHERE `user_id` = ?"
+                ." AND `mailbox` = ?",
             $this->userid, $mailbox
         );
 
         if ($sql_arr = $this->db->fetch_assoc($sql_result)) {
-            $data = explode('@', $sql_arr['data']);
+            $data  = explode('@', $sql_arr['data']);
             $index = $this->db->decode($data[0], true);
             unset($data[0]);
 
@@ -725,13 +728,13 @@ class rcube_imap_cache
             }
 
             return [
-                'valid' => $sql_arr['valid'],
-                'object' => $index,
+                'valid'      => $sql_arr['valid'],
+                'object'     => $index,
                 'sort_field' => $data[1],
-                'deleted' => $data[2],
-                'validity' => $data[3],
-                'uidnext' => $data[4],
-                'modseq' => $data[5],
+                'deleted'    => $data[2],
+                'validity'   => $data[3],
+                'uidnext'    => $data[4],
+                'modseq'     => $data[5],
             ];
         }
     }
@@ -747,14 +750,14 @@ class rcube_imap_cache
 
         // Get thread from DB
         $sql_result = $this->db->query(
-            'SELECT `data`'
-            . " FROM {$this->thread_table}"
-            . ' WHERE `user_id` = ?'
-                . ' AND `mailbox` = ?',
+            "SELECT `data`"
+            ." FROM {$this->thread_table}"
+            ." WHERE `user_id` = ?"
+                ." AND `mailbox` = ?",
             $this->userid, $mailbox);
 
         if ($sql_arr = $this->db->fetch_assoc($sql_result)) {
-            $data = explode('@', $sql_arr['data']);
+            $data   = explode('@', $sql_arr['data']);
             $thread = $this->db->decode($data[0], true);
             unset($data[0]);
 
@@ -763,10 +766,10 @@ class rcube_imap_cache
             }
 
             return [
-                'object' => $thread,
-                'deleted' => $data[1],
+                'object'   => $thread,
+                'deleted'  => $data[1],
                 'validity' => $data[2],
-                'uidnext' => $data[3],
+                'uidnext'  => $data[3],
             ];
         }
     }
@@ -786,10 +789,10 @@ class rcube_imap_cache
             (int) $this->skip_deleted,
             (int) $mbox_data['UIDVALIDITY'],
             (int) $mbox_data['UIDNEXT'],
-            $modseq ?: ($mbox_data['HIGHESTMODSEQ'] ?? ''),
+            $modseq ?: (isset($mbox_data['HIGHESTMODSEQ']) ? $mbox_data['HIGHESTMODSEQ'] : ''),
         ];
 
-        $data = implode('@', $data);
+        $data    = implode('@', $data);
         $expires = $this->db->param($this->ttl ? $this->db->now($this->ttl) : 'NULL', rcube_db::TYPE_SQL);
 
         $this->db->insert_or_update(
@@ -816,7 +819,7 @@ class rcube_imap_cache
             (int) $mbox_data['UIDNEXT'],
         ];
 
-        $data = implode('@', $data);
+        $data    = implode('@', $data);
         $expires = $this->db->param($this->ttl ? $this->db->now($this->ttl) : 'NULL', rcube_db::TYPE_SQL);
 
         $this->db->insert_or_update(
@@ -832,8 +835,8 @@ class rcube_imap_cache
      */
     private function validate($mailbox, $index, &$exists = true)
     {
-        $object = $index['object'];
-        $is_thread = $object instanceof rcube_result_thread;
+        $object    = $index['object'];
+        $is_thread = is_a($object, 'rcube_result_thread');
 
         // sanity check
         if (empty($object)) {
@@ -852,7 +855,7 @@ class rcube_imap_cache
         // and many rcube_imap changes to connect when needed
 
         // Check UIDVALIDITY
-        if (empty($index['validity']) || $index['validity'] != $mbox_data['UIDVALIDITY']) {
+        if ($index['validity'] != $mbox_data['UIDVALIDITY']) {
             $this->clear($mailbox);
             $exists = false;
             return false;
@@ -867,7 +870,7 @@ class rcube_imap_cache
             }
         }
         // Folder is not empty but cache is
-        elseif ($object->is_empty()) {
+        else if ($object->is_empty()) {
             unset($this->icache[$mailbox][$is_thread ? 'thread' : 'index']);
             return false;
         }
@@ -902,7 +905,6 @@ class rcube_imap_cache
             if (!$this->skip_deleted && $mbox_data['EXISTS'] != $object->count_messages()) {
                 return false;
             }
-
             return true;
         }
 
@@ -924,26 +926,29 @@ class rcube_imap_cache
                     return false;
                 }
 
-                sort($uids_new, \SORT_NUMERIC);
-                sort($uids_old, \SORT_NUMERIC);
+                sort($uids_new, SORT_NUMERIC);
+                sort($uids_old, SORT_NUMERIC);
 
                 if ($uids_old != $uids_new) {
                     return false;
                 }
-            } elseif ($object->is_empty()) {
+            }
+            else if ($object->is_empty()) {
                 // We have to run ALL UNDELETED search anyway for this case, so we can
                 // return early to skip the following search command.
                 return false;
-            } else {
+            }
+            else {
                 // get all undeleted messages excluding cached UIDs
                 $existing = rcube_imap_generic::compressMessageSet($object->get());
-                $ids = $this->imap->search_once($mailbox, "ALL UNDELETED NOT UID {$existing}");
+                $ids = $this->imap->search_once($mailbox, "ALL UNDELETED NOT UID $existing");
 
                 if (!$ids->is_empty()) {
                     return false;
                 }
             }
-        } else {
+        }
+        else {
             // check messages number...
             if ($mbox_data['EXISTS'] != $object->count()) {
                 return false;
@@ -962,7 +967,7 @@ class rcube_imap_cache
      *
      * @param string $mailbox Folder name
      */
-    public function synchronize($mailbox)
+    function synchronize($mailbox)
     {
         // RFC4549: Synchronization Operations for Disconnected IMAP4 Clients
         // RFC4551: IMAP Extension for Conditional STORE Operation
@@ -970,7 +975,7 @@ class rcube_imap_cache
         // RFC5162: IMAP Extensions for Quick Mailbox Resynchronization
 
         // @TODO: synchronize with other methods?
-        $qresync = $this->imap->get_capability('QRESYNC');
+        $qresync   = $this->imap->get_capability('QRESYNC');
         $condstore = $qresync ? true : $this->imap->get_capability('CONDSTORE');
 
         if (!$qresync && !$condstore) {
@@ -1014,7 +1019,7 @@ class rcube_imap_cache
         $mbox_data = $this->imap->folder_data($mailbox);
 
         if (empty($mbox_data)) {
-            return;
+             return;
         }
 
         // Check UIDVALIDITY
@@ -1033,16 +1038,16 @@ class rcube_imap_cache
             return;
         }
 
-        $uids = [];
+        $uids    = [];
         $removed = [];
 
         // Get known UIDs
         if ($this->mode & self::MODE_MESSAGE) {
             $sql_result = $this->db->query(
-                'SELECT `uid`'
-                . " FROM {$this->messages_table}"
-                . ' WHERE `user_id` = ?'
-                    . ' AND `mailbox` = ?',
+                "SELECT `uid`"
+                ." FROM {$this->messages_table}"
+                ." WHERE `user_id` = ?"
+                    ." AND `mailbox` = ?",
                 $this->userid, $mailbox
             );
 
@@ -1079,11 +1084,11 @@ class rcube_imap_cache
 
                     $this->db->query(
                         "UPDATE {$this->messages_table}"
-                        . ' SET `flags` = ?, `expires` = ' . ($this->ttl ? $this->db->now($this->ttl) : 'NULL')
-                        . ' WHERE `user_id` = ?'
-                            . ' AND `mailbox` = ?'
-                            . ' AND `uid` = ?'
-                            . ' AND `flags` <> ?',
+                        ." SET `flags` = ?, `expires` = " . ($this->ttl ? $this->db->now($this->ttl) : 'NULL')
+                        ." WHERE `user_id` = ?"
+                            ." AND `mailbox` = ?"
+                            ." AND `uid` = ?"
+                            ." AND `flags` <> ?",
                         $flags, $this->userid, $mailbox, $uid, $flags
                     );
                 }
@@ -1094,7 +1099,7 @@ class rcube_imap_cache
                 $mbox_data = $this->imap->folder_data($mailbox);
 
                 // Removed messages found
-                $uids = !empty($mbox_data['VANISHED']) ? rcube_imap_generic::uncompressMessageSet($mbox_data['VANISHED']) : null;
+                $uids = isset($mbox_data['VANISHED']) ? rcube_imap_generic::uncompressMessageSet($mbox_data['VANISHED']) : null;
                 if (!empty($uids)) {
                     $removed = array_merge($removed, $uids);
                     // Invalidate index
@@ -1110,7 +1115,7 @@ class rcube_imap_cache
 
         $sort_field = $index['sort_field'];
         $sort_order = $index['object']->get_parameters('ORDER');
-        $exists = true;
+        $exists     = true;
 
         // Validate index
         if (!$this->validate($mailbox, $index, $exists)) {
@@ -1122,7 +1127,8 @@ class rcube_imap_cache
 
             // Update index
             $data = $this->get_index_data($mailbox, $sort_field, $sort_order, $mbox_data);
-        } else {
+        }
+        else {
             $data = $index['object'];
         }
 
@@ -1138,7 +1144,7 @@ class rcube_imap_cache
      *
      * @param array $sql_arr Message row data
      *
-     * @return ?rcube_message_header Message object
+     * @return rcube_message_header Message object
      */
     private function build_message($sql_arr)
     {
@@ -1150,7 +1156,7 @@ class rcube_imap_cache
                 if (($sql_arr['flags'] & $idx) == $idx) {
                     $message->flags[$flag] = true;
                 }
-            }
+           }
         }
 
         return $message;
@@ -1182,7 +1188,7 @@ class rcube_imap_cache
     /**
      * Prepares message object to be stored in database.
      *
-     * @param rcube_message_header|rcube_message_part $msg
+     * @param rcube_message_header|rcube_message_part
      */
     private function message_object_prepare(&$msg, &$size = 0)
     {
@@ -1191,8 +1197,9 @@ class rcube_imap_cache
             $length = strlen($msg->body);
 
             if (!empty($msg->body_modified) || $size + $length > $this->threshold * 1024) {
-                $msg->body = null;
-            } else {
+                unset($msg->body);
+            }
+            else {
                 $size += $length;
             }
         }
@@ -1201,14 +1208,12 @@ class rcube_imap_cache
         // Another solution would be to use object's copy in rcube_message class
         // to prevent related issues, however I'm not sure which is better
         if (!empty($msg->mimetype)) {
-            [$msg->ctype_primary, $msg->ctype_secondary] = explode('/', $msg->mimetype);
+            list($msg->ctype_primary, $msg->ctype_secondary) = explode('/', $msg->mimetype);
         }
 
-        if ($msg instanceof rcube_message_part) {
-            $msg->replaces = [];
-        }
+        unset($msg->replaces);
 
-        if (is_object($msg->structure)) {
+        if (!empty($msg->structure) && is_object($msg->structure)) {
             $this->message_object_prepare($msg->structure, $size);
         }
 
@@ -1228,10 +1233,11 @@ class rcube_imap_cache
             $mbox_data = $this->imap->folder_data($mailbox);
         }
 
-        if (!empty($mbox_data['EXISTS'])) {
+        if ($mbox_data['EXISTS']) {
             // fetch sorted sequence numbers
             $index = $this->imap->index_direct($mailbox, $sort_field, $sort_order);
-        } else {
+        }
+        else {
             $index = new rcube_result_index($mailbox, '* SORT');
         }
 
@@ -1247,7 +1253,7 @@ class rcube_imap_cache
             $mbox_data = $this->imap->folder_data($mailbox);
         }
 
-        if (!empty($mbox_data['EXISTS'])) {
+        if ($mbox_data['EXISTS']) {
             // get all threads (default sort order)
             return $this->imap->threads_direct($mailbox);
         }

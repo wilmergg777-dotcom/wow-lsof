@@ -18,7 +18,7 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program. If not, see https://www.gnu.org/licenses/.
+ * along with this program. If not, see http://www.gnu.org/licenses/.
  */
 
 class rcube_sieve_vacation extends rcube_sieve_engine
@@ -27,8 +27,7 @@ class rcube_sieve_vacation extends rcube_sieve_engine
     protected $script_name;
     protected $vacation = [];
 
-    #[\Override]
-    public function actions()
+    function actions()
     {
         $error = $this->start('vacation');
 
@@ -40,7 +39,7 @@ class rcube_sieve_vacation extends rcube_sieve_engine
 
         $this->plugin->add_label('vacation.saving');
         $this->rc->output->add_handlers([
-            'vacationform' => [$this, 'vacation_form'],
+                'vacationform' => [$this, 'vacation_form'],
         ]);
 
         $this->rc->output->set_pagetitle($this->plugin->gettext('vacation'));
@@ -54,15 +53,14 @@ class rcube_sieve_vacation extends rcube_sieve_engine
      *
      * @return int Connection status: 0 on success, >0 on failure
      */
-    #[\Override]
     protected function load_script($script_name = null)
     {
         if ($this->script_name !== null) {
             return 0;
         }
 
-        $list = $this->list_scripts();
-        $master = $this->rc->config->get('managesieve_kolab_master');
+        $list     = $this->list_scripts();
+        $master   = $this->rc->config->get('managesieve_kolab_master');
         $included = [];
 
         $this->script_name = false;
@@ -78,7 +76,8 @@ class rcube_sieve_vacation extends rcube_sieve_engine
                             if ($action['type'] == 'vacation') {
                                 $this->script_name = $script;
                                 return 0;
-                            } elseif (empty($master) && empty($action['global']) && $action['type'] == 'include') {
+                            }
+                            else if (empty($master) && empty($action['global']) && $action['type'] == 'include') {
                                 $included[] = $action['target'];
                             }
                         }
@@ -117,7 +116,8 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             // use any (first) active or just existing script (in that order)
             if (!empty($this->active)) {
                 $this->sieve->load($this->script_name = $this->active[0]);
-            } else {
+            }
+            else {
                 $this->sieve->load($this->script_name = $list[0]);
             }
         }
@@ -131,7 +131,7 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             return;
         }
 
-        $list = [];
+        $list   = [];
         $active = in_array($this->script_name, $this->active);
 
         // find (first) vacation rule
@@ -143,29 +143,23 @@ class rcube_sieve_vacation extends rcube_sieve_engine
                 foreach ($rule['actions'] as $act) {
                     if ($act['type'] == 'discard' || $act['type'] == 'keep') {
                         $action = $act['type'];
-                    } elseif ($act['type'] == 'redirect') {
+                    }
+                    else if ($act['type'] == 'redirect') {
                         $action = $act['copy'] ? 'copy' : 'redirect';
                         $target = $act['target'];
                     }
                 }
 
-                // According to RFC5260, currentdate target can be a string-list,
-                // but here we support only a single value (#10074)
-                foreach ($rule['tests'] as $i => $r) {
-                    if ($r['test'] == 'currentdate' && is_array($r['arg'])) {
-                        $rule['tests'][$i]['arg'] = array_first($r['arg']);
-                    }
-                }
-
                 $this->vacation = array_merge($rule['actions'][0], [
-                    'idx' => $idx,
-                    'disabled' => $rule['disabled'] || !$active,
-                    'name' => $rule['name'],
-                    'tests' => $rule['tests'],
-                    'action' => $action,
-                    'target' => $target,
+                        'idx'      => $idx,
+                        'disabled' => $rule['disabled'] || !$active,
+                        'name'     => $rule['name'],
+                        'tests'    => $rule['tests'],
+                        'action'   => $action,
+                        'target'   => $target,
                 ]);
-            } elseif ($active) {
+            }
+            else if ($active) {
                 $list[$idx] = $rule['name'] ?: ('#' . ($idx + 1));
             }
         }
@@ -179,49 +173,49 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             return;
         }
 
-        $date_extension = in_array('date', $this->exts);
+        $date_extension  = in_array('date', $this->exts);
         $regex_extension = in_array('regex', $this->exts);
 
         // set user's timezone
         try {
-            $timezone = new \DateTimeZone($this->rc->config->get('timezone', 'GMT'));
-        } catch (\Exception $e) {
-            $timezone = new \DateTimeZone('GMT');
+            $timezone = new DateTimeZone($this->rc->config->get('timezone', 'GMT'));
+        }
+        catch (Exception $e) {
+            $timezone = new DateTimeZone('GMT');
         }
 
-        $status = rcube_utils::get_input_string('vacation_status', rcube_utils::INPUT_POST);
-        $from = rcube_utils::get_input_string('vacation_from', rcube_utils::INPUT_POST, true);
-        $subject = rcube_utils::get_input_string('vacation_subject', rcube_utils::INPUT_POST, true);
-        $reason = rcube_utils::get_input_string('vacation_reason', rcube_utils::INPUT_POST, true);
-        $addresses = rcube_utils::get_input_value('vacation_addresses', rcube_utils::INPUT_POST, true);
-        $interval = rcube_utils::get_input_string('vacation_interval', rcube_utils::INPUT_POST);
-        $interval_type = rcube_utils::get_input_string('vacation_interval_type', rcube_utils::INPUT_POST);
-        $date_from = rcube_utils::get_input_string('vacation_datefrom', rcube_utils::INPUT_POST);
-        $date_to = rcube_utils::get_input_string('vacation_dateto', rcube_utils::INPUT_POST);
-        $time_from = rcube_utils::get_input_string('vacation_timefrom', rcube_utils::INPUT_POST);
-        $time_to = rcube_utils::get_input_string('vacation_timeto', rcube_utils::INPUT_POST);
-        $after = rcube_utils::get_input_string('vacation_after', rcube_utils::INPUT_POST);
-        $action = rcube_utils::get_input_string('vacation_action', rcube_utils::INPUT_POST);
-        $target = rcube_utils::get_input_string('action_target', rcube_utils::INPUT_POST, true);
-        $target_domain = rcube_utils::get_input_string('action_domain', rcube_utils::INPUT_POST);
+        $status        = rcube_utils::get_input_value('vacation_status', rcube_utils::INPUT_POST);
+        $from          = rcube_utils::get_input_value('vacation_from', rcube_utils::INPUT_POST, true);
+        $subject       = rcube_utils::get_input_value('vacation_subject', rcube_utils::INPUT_POST, true);
+        $reason        = rcube_utils::get_input_value('vacation_reason', rcube_utils::INPUT_POST, true);
+        $addresses     = rcube_utils::get_input_value('vacation_addresses', rcube_utils::INPUT_POST, true);
+        $interval      = rcube_utils::get_input_value('vacation_interval', rcube_utils::INPUT_POST);
+        $interval_type = rcube_utils::get_input_value('vacation_interval_type', rcube_utils::INPUT_POST);
+        $date_from     = rcube_utils::get_input_value('vacation_datefrom', rcube_utils::INPUT_POST);
+        $date_to       = rcube_utils::get_input_value('vacation_dateto', rcube_utils::INPUT_POST);
+        $time_from     = rcube_utils::get_input_value('vacation_timefrom', rcube_utils::INPUT_POST);
+        $time_to       = rcube_utils::get_input_value('vacation_timeto', rcube_utils::INPUT_POST);
+        $after         = rcube_utils::get_input_value('vacation_after', rcube_utils::INPUT_POST);
+        $action        = rcube_utils::get_input_value('vacation_action', rcube_utils::INPUT_POST);
+        $target        = rcube_utils::get_input_value('action_target', rcube_utils::INPUT_POST, true);
+        $target_domain = rcube_utils::get_input_value('action_domain', rcube_utils::INPUT_POST);
 
-        $interval_type = $interval_type == 'seconds' ? 'seconds' : 'days';
-        $vacation_tests = !empty($this->vacation['tests']) ? $this->vacation['tests'] : [];
-        $vacation_action = [
-            'type' => 'vacation',
-            'reason' => $this->strip_value(str_replace("\r\n", "\n", $reason), true),
-            'subject' => trim($subject),
-            'from' => trim($from),
-            'addresses' => $addresses,
-        ];
+        $interval_type                   = $interval_type == 'seconds' ? 'seconds' : 'days';
+        $vacation_action['type']         = 'vacation';
+        $vacation_action['reason']       = $this->strip_value(str_replace("\r\n", "\n", $reason), true);
+        $vacation_action['subject']      = trim($subject);
+        $vacation_action['from']         = trim($from);
+        $vacation_action['addresses']    = $addresses;
         $vacation_action[$interval_type] = $interval;
+        $vacation_tests                  = !empty($this->vacation['tests']) ? $this->vacation['tests'] : [];
 
         foreach ((array) $vacation_action['addresses'] as $aidx => $address) {
             $vacation_action['addresses'][$aidx] = $address = trim($address);
 
             if (empty($address)) {
                 unset($vacation_action['addresses'][$aidx]);
-            } elseif (!rcube_utils::check_email($address)) {
+            }
+            else if (!rcube_utils::check_email($address)) {
                 $error = 'noemailwarning';
                 break;
             }
@@ -231,23 +225,24 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             // According to RFC5230 the :from string must specify a valid [RFC2822] mailbox-list
             // we'll try to extract addresses and validate them separately
             $from = rcube_mime::decode_address_list($vacation_action['from'], null, true, RCUBE_CHARSET);
-            foreach ($from as $idx => $addr) {
+            foreach ((array) $from as $idx => $addr) {
                 if (empty($addr['mailto']) || !rcube_utils::check_email($addr['mailto'])) {
                     $error = $from_error = 'noemailwarning';
                     break;
                 }
-
-                $from[$idx] = format_email_recipient($addr['mailto'], $addr['name']);
+                else {
+                    $from[$idx] = format_email_recipient($addr['mailto'], $addr['name']);
+                }
             }
 
             // Only one address is allowed (at least on cyrus imap)
-            if (count($from) > 1) {
+            if (is_array($from) && count($from) > 1) {
                 $error = $from_error = 'noemailwarning';
             }
 
             // Then we convert it back to RFC2822 format
             if (empty($from_error) && !empty($from)) {
-                $vacation_action['from'] = \Mail_mimePart::encodeHeader(
+                $vacation_action['from'] = Mail_mimePart::encodeHeader(
                     'From', implode(', ', $from), RCUBE_CHARSET, 'base64', '');
             }
         }
@@ -270,13 +265,35 @@ class rcube_sieve_vacation extends rcube_sieve_engine
         }
 
         if ($date_extension) {
-            if ($cdt = $this->get_currentdate_test($date_from, $time_from, $timezone, 'ge')) {
-                $vacation_tests[] = $cdt;
+            $date_format = $this->rc->config->get('date_format', 'Y-m-d');
+            foreach (['date_from', 'date_to'] as $var) {
+                $time = ${str_replace('date', 'time', $var)};
+                $date = rcube_utils::format_datestr($$var, $date_format);
+                $date = trim($date . ' ' . $time);
+
+                if ($date && ($dt = rcube_utils::anytodatetime($date, $timezone))) {
+                    if ($time) {
+                        $vacation_tests[] = [
+                            'test' => 'currentdate',
+                            'part' => 'iso8601',
+                            'type' => 'value-' . ($var == 'date_from' ? 'ge' : 'le'),
+                            'zone' => $dt->format('O'),
+                            'arg'  => str_replace('+00:00', 'Z', strtoupper($dt->format('c'))),
+                        ];
+                    }
+                    else {
+                        $vacation_tests[] = [
+                            'test' => 'currentdate',
+                            'part' => 'date',
+                            'type' => 'value-' . ($var == 'date_from' ? 'ge' : 'le'),
+                            'zone' => $dt->format('O'),
+                            'arg'  => $dt->format('Y-m-d'),
+                        ];
+                    }
+                }
             }
-            if ($cdt = $this->get_currentdate_test($date_to, $time_to, $timezone, 'le')) {
-                $vacation_tests[] = $cdt;
-            }
-        } elseif ($regex_extension) {
+        }
+        else if ($regex_extension) {
             // Add date range rules if range specified
             if ($date_from && $date_to) {
                 if ($tests = self::build_regexp_tests($date_from, $date_to, $error)) {
@@ -300,19 +317,19 @@ class rcube_sieve_vacation extends rcube_sieve_engine
         }
 
         if (empty($error)) {
-            $rule = $this->vacation;
-            $rule['type'] = 'if';
-            $rule['name'] = !empty($rule['name']) ? $rule['name'] : $this->plugin->gettext('vacation');
-            $rule['disabled'] = $status == 'off';
-            $rule['tests'] = $vacation_tests;
-            $rule['join'] = $date_extension ? count($vacation_tests) > 1 : false;
-            $rule['actions'] = [$vacation_action];
-            $rule['after'] = $after;
+            $rule               = $this->vacation;
+            $rule['type']       = 'if';
+            $rule['name']       = !empty($rule['name']) ? $rule['name'] : $this->plugin->gettext('vacation');
+            $rule['disabled']   = $status == 'off';
+            $rule['tests']      = $vacation_tests;
+            $rule['join']       = $date_extension ? count($vacation_tests) > 1 : false;
+            $rule['actions']    = [$vacation_action];
+            $rule['after']      = $after;
 
             if ($action && $action != 'keep') {
                 $rule['actions'][] = [
-                    'type' => $action == 'discard' ? 'discard' : 'redirect',
-                    'copy' => $action == 'copy',
+                    'type'   => $action == 'discard' ? 'discard' : 'redirect',
+                    'copy'   => $action == 'copy',
                     'target' => $action != 'discard' ? $target : '',
                 ];
             }
@@ -337,19 +354,19 @@ class rcube_sieve_vacation extends rcube_sieve_engine
     public function vacation_form($attrib)
     {
         // check supported extensions
-        $date_extension = in_array('date', $this->exts);
-        $regex_extension = in_array('regex', $this->exts);
+        $date_extension    = in_array('date', $this->exts);
+        $regex_extension   = in_array('regex', $this->exts);
         $seconds_extension = in_array('vacation-seconds', $this->exts);
 
         // build FORM tag
         $form_id = !empty($attrib['id']) ? $attrib['id'] : 'form';
-        $out = $this->rc->output->request_form([
-                'id' => $form_id,
-                'name' => $form_id,
-                'method' => 'post',
-                'task' => 'settings',
-                'action' => 'plugin.managesieve-vacation',
-                'noclose' => true,
+        $out     = $this->rc->output->request_form([
+                'id'      => $form_id,
+                'name'    => $form_id,
+                'method'  => 'post',
+                'task'    => 'settings',
+                'action'  => 'plugin.managesieve-vacation',
+                'noclose' => true
             ] + $attrib
         );
 
@@ -364,7 +381,8 @@ class rcube_sieve_vacation extends rcube_sieve_engine
                 $default_identity = $this->rc->user->list_emails(true);
                 $this->vacation['from'] = format_email_recipient($default_identity['email'], $default_identity['name']);
             }
-        } elseif (!empty($this->vacation['from'])) {
+        }
+        else if (!empty($this->vacation['from'])) {
             $from = rcube_mime::decode_address_list($this->vacation['from'], null, true, RCUBE_CHARSET);
             foreach ((array) $from as $idx => $addr) {
                 $from[$idx] = format_email_recipient($addr['mailto'], $addr['name']);
@@ -373,21 +391,21 @@ class rcube_sieve_vacation extends rcube_sieve_engine
         }
 
         // form elements
-        $from = new html_inputfield(['name' => 'vacation_from', 'id' => 'vacation_from', 'size' => 50, 'class' => 'form-control']);
-        $subject = new html_inputfield(['name' => 'vacation_subject', 'id' => 'vacation_subject', 'size' => 50, 'class' => 'form-control']);
-        $reason = new html_textarea(['name' => 'vacation_reason', 'id' => 'vacation_reason', 'cols' => 60, 'rows' => 8]);
-        $interval = new html_inputfield(['name' => 'vacation_interval', 'id' => 'vacation_interval', 'size' => 5, 'class' => 'form-control']);
+        $from      = new html_inputfield(['name' => 'vacation_from', 'id' => 'vacation_from', 'size' => 50, 'class' => 'form-control']);
+        $subject   = new html_inputfield(['name' => 'vacation_subject', 'id' => 'vacation_subject', 'size' => 50, 'class' => 'form-control']);
+        $reason    = new html_textarea(['name' => 'vacation_reason', 'id' => 'vacation_reason', 'cols' => 60, 'rows' => 8]);
+        $interval  = new html_inputfield(['name' => 'vacation_interval', 'id' => 'vacation_interval', 'size' => 5, 'class' => 'form-control']);
         $addresses = '<textarea name="vacation_addresses" id="vacation_addresses" data-type="list" data-size="30" style="display: none">'
             . (!empty($this->vacation['addresses']) ? rcube::Q(implode("\n", (array) $this->vacation['addresses']), 'strict', false) : '')
             . '</textarea>';
-        $status = new html_select(['name' => 'vacation_status', 'id' => 'vacation_status', 'class' => 'custom-select']);
-        $action = new html_select(['name' => 'vacation_action', 'id' => 'vacation_action', 'class' => 'custom-select', 'onchange' => 'vacation_action_select()']);
+        $status    = new html_select(['name' => 'vacation_status', 'id' => 'vacation_status', 'class' => 'custom-select']);
+        $action    = new html_select(['name' => 'vacation_action', 'id' => 'vacation_action', 'class' => 'custom-select', 'onchange' => 'vacation_action_select()']);
         $addresses_link = new html_inputfield([
-            'type' => 'button',
-            'href' => '#',
-            'class' => 'button',
-            'onclick' => rcmail_output::JS_OBJECT_NAME . '.managesieve_vacation_addresses()',
-        ]);
+                'type'    => 'button',
+                'href'    => '#',
+                'class' => 'button',
+                'onclick' => rcmail_output::JS_OBJECT_NAME . '.managesieve_vacation_addresses()'
+            ]);
 
         $redirect = !empty($this->vacation['action'])
             && ($this->vacation['action'] == 'redirect' || $this->vacation['action'] == 'copy');
@@ -423,23 +441,24 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             $interval_select->add($this->plugin->gettext('days'), 'days');
             $interval_select->add($this->plugin->gettext('seconds'), 'seconds');
             $interval_txt .= $interval_select->show(isset($this->vacation['seconds']) ? 'seconds' : 'days');
-        } else {
+        }
+        else {
             $interval_txt .= "\n" . html::span('input-group-append',
                 html::span('input-group-text', $this->plugin->gettext('days')));
         }
 
         $date_format = $this->rc->config->get('date_format', 'Y-m-d');
         $time_format = $this->rc->config->get('time_format', 'H:i');
-        $date_value = [];
 
         if ($date_extension || $regex_extension) {
             $date_from = new html_inputfield(['name' => 'vacation_datefrom', 'id' => 'vacation_datefrom', 'class' => 'datepicker form-control', 'size' => 12]);
-            $date_to = new html_inputfield(['name' => 'vacation_dateto', 'id' => 'vacation_dateto', 'class' => 'datepicker form-control', 'size' => 12]);
+            $date_to   = new html_inputfield(['name' => 'vacation_dateto', 'id' => 'vacation_dateto', 'class' => 'datepicker form-control', 'size' => 12]);
         }
 
         if ($date_extension) {
-            $time_from = new html_inputfield(['name' => 'vacation_timefrom', 'id' => 'vacation_timefrom', 'size' => 7, 'class' => 'form-control']);
-            $time_to = new html_inputfield(['name' => 'vacation_timeto', 'id' => 'vacation_timeto', 'size' => 7, 'class' => 'form-control']);
+            $time_from  = new html_inputfield(['name' => 'vacation_timefrom', 'id' => 'vacation_timefrom', 'size' => 7, 'class' => 'form-control']);
+            $time_to    = new html_inputfield(['name' => 'vacation_timeto', 'id' => 'vacation_timeto', 'size' => 7, 'class' => 'form-control']);
+            $date_value = [];
 
             if (!empty($this->vacation['tests'])) {
                 foreach ((array) $this->vacation['tests'] as $test) {
@@ -448,28 +467,28 @@ class rcube_sieve_vacation extends rcube_sieve_engine
 
                         if ($test['part'] == 'date') {
                             $date_value[$idx]['date'] = $test['arg'];
-                        } elseif ($test['part'] == 'iso8601') {
+                        }
+                        else if ($test['part'] == 'iso8601') {
                             $date_value[$idx]['datetime'] = $test['arg'];
                         }
                     }
                 }
             }
 
-            foreach (['from', 'to'] as $idx) {
-                if ($value = $date_value[$idx] ?? null) {
-                    $date = !empty($value['datetime']) ? $value['datetime'] : $value['date'];
-                    $date_value[$idx] = $this->rc->format_date($date, $date_format, false);
+            foreach ($date_value as $idx => $value) {
+                $date = !empty($value['datetime']) ? $value['datetime'] : $value['date'];
+                $date_value[$idx] = $this->rc->format_date($date, $date_format, false);
 
-                    if (!empty($value['datetime'])) {
-                        $date_value['time_' . $idx] = $this->rc->format_date($date, $time_format, true);
-                    }
+                if (!empty($value['datetime'])) {
+                    $date_value['time_' . $idx] = $this->rc->format_date($date, $time_format, true);
                 }
             }
-        } elseif ($regex_extension) {
+        }
+        else if ($regex_extension) {
             // Sieve 'date' extension not available, read start/end from RegEx based rules instead
             if ($date_tests = self::parse_regexp_tests($this->vacation['tests'])) {
                 $date_value['from'] = $this->rc->format_date($date_tests['from'], $date_format, false);
-                $date_value['to'] = $this->rc->format_date($date_tests['to'], $date_format, false);
+                $date_value['to']   = $this->rc->format_date($date_tests['to'], $date_format, false);
             }
         }
 
@@ -484,7 +503,7 @@ class rcube_sieve_vacation extends rcube_sieve_engine
 
             if ($redirect && !empty($this->vacation['target'])) {
                 $parts = explode('@', $this->vacation['target']);
-                if (count($parts) > 1) {
+                if (!empty($parts)) {
                     $this->vacation['domain'] = array_pop($parts);
                     $this->vacation['target'] = implode('@', $parts);
                 }
@@ -494,7 +513,7 @@ class rcube_sieve_vacation extends rcube_sieve_engine
         // redirect target
         $action_target = ' <span id="action_target_span" class="input-group"' . (!$redirect ? ' style="display:none"' : '') . '>'
             . '<input type="text" name="action_target" id="action_target"'
-            . ' value="' . ($redirect ? rcube::Q($this->vacation['target'], 'strict', false) : '') . '"'
+            . ' value="' .($redirect ? rcube::Q($this->vacation['target'], 'strict', false) : '') . '"'
             . (!empty($domain_select) ? ' size="20"' : ' size="35"') . '/>'
             . (!empty($domain_select) ? ' <span class="input-group-append input-group-prepend"><span class="input-group-text">@</span></span>'
                 . $domain_select->show(!empty($this->vacation['domain']) ? $this->vacation['domain'] : null) : '')
@@ -513,8 +532,6 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             $table->add(null, $date_from->show(!empty($date_value['from']) ? $date_value['from'] : null)
                 . (!empty($time_from) ? ' ' . $time_from->show(!empty($date_value['time_from']) ? $date_value['time_from'] : null) : '')
             );
-        }
-        if (!empty($date_to)) {
             $table->add('title', html::label('vacation_dateto', $this->plugin->gettext('vacation.end')));
             $table->add(null, $date_to->show(!empty($date_value['to']) ? $date_value['to'] : null)
                 . (!empty($time_to) ? ' ' . $time_to->show(!empty($date_value['time_to']) ? $date_value['time_to'] : null) : ''));
@@ -562,9 +579,9 @@ class rcube_sieve_vacation extends rcube_sieve_engine
 
     protected static function build_regexp_tests($date_from, $date_to, &$error)
     {
-        $tests = [];
-        $dt_from = rcube_utils::anytodatetime($date_from);
-        $dt_to = rcube_utils::anytodatetime($date_to);
+        $tests    = [];
+        $dt_from  = rcube_utils::anytodatetime($date_from);
+        $dt_to    = rcube_utils::anytodatetime($date_to);
         $interval = $dt_from->diff($dt_to);
 
         if ($interval->invert || $interval->days > 365) {
@@ -572,25 +589,26 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             return;
         }
 
-        $dt_i = $dt_from;
-        $interval = new \DateInterval('P1D');
+        $dt_i     = $dt_from;
+        $interval = new DateInterval('P1D');
         $matchexp = '';
 
         while (!$dt_i->diff($dt_to)->invert) {
-            $days = (int) $dt_i->format('d');
-            $matchexp .= $days < 10 ? "[ 0]{$days}" : $days;
+            $days     = (int) $dt_i->format('d');
+            $matchexp .= $days < 10 ? "[ 0]$days" : $days;
 
             if ($days == $dt_i->format('t') || $dt_i->diff($dt_to)->days == 0) {
                 $test = [
                     'test' => 'header',
                     'type' => 'regex',
                     'arg1' => 'received',
-                    'arg2' => "({$matchexp}) " . $dt_i->format('M Y'),
+                    'arg2' => "($matchexp) " . $dt_i->format('M Y')
                 ];
 
-                $tests[] = $test;
+                $tests[]  = $test;
                 $matchexp = '';
-            } else {
+            }
+            else {
                 $matchexp .= '|';
             }
 
@@ -603,19 +621,19 @@ class rcube_sieve_vacation extends rcube_sieve_engine
     protected static function parse_regexp_tests($tests)
     {
         $rx_from = '/^\(([0-9]{2}).*\)\s([A-Za-z]+)\s([0-9]{4})/';
-        $rx_to = '/^\(.*([0-9]{2})\)\s([A-Za-z]+)\s([0-9]{4})/';
-        $result = [];
+        $rx_to   = '/^\(.*([0-9]{2})\)\s([A-Za-z]+)\s([0-9]{4})/';
+        $result  = [];
 
         foreach ((array) $tests as $test) {
             if ($test['test'] == 'header' && $test['type'] == 'regex' && $test['arg1'] == 'received') {
                 $textexp = preg_replace('/\[ ([^\]]*)\]/', '0', $test['arg2']);
 
                 if (empty($result['from']) && preg_match($rx_from, $textexp, $matches)) {
-                    $result['from'] = $matches[1] . ' ' . $matches[2] . ' ' . $matches[3];
+                    $result['from'] = $matches[1]." ".$matches[2]." ".$matches[3];
                 }
 
                 if (preg_match($rx_to, $textexp, $matches)) {
-                    $result['to'] = $matches[1] . ' ' . $matches[2] . ' ' . $matches[3];
+                    $result['to'] = $matches[1]." ".$matches[2]." ".$matches[3];
                 }
             }
         }
@@ -633,16 +651,20 @@ class rcube_sieve_vacation extends rcube_sieve_engine
 
         if (isset($vacation['seconds'])) {
             $interval = $vacation['seconds'];
-        } elseif (isset($vacation['days'])) {
+        }
+        else if (isset($vacation['days'])) {
             $interval = $vacation['days'];
-        } elseif ($interval_cfg = $rcube->config->get('managesieve_vacation_interval')) {
+        }
+        else if ($interval_cfg = $rcube->config->get('managesieve_vacation_interval')) {
             if (preg_match('/^([0-9]+)s$/', $interval_cfg, $m)) {
                 if ($seconds_extension) {
                     $vacation['seconds'] = ($interval = intval($m[1])) ? $interval : null;
-                } else {
-                    $vacation['days'] = $interval = ceil(intval($m[1]) / 86400);
                 }
-            } else {
+                else {
+                    $vacation['days'] = $interval = ceil(intval($m[1])/86400);
+                }
+            }
+            else {
                 $vacation['days'] = $interval = intval($interval_cfg);
             }
         }
@@ -662,61 +684,69 @@ class rcube_sieve_vacation extends rcube_sieve_engine
         $this->vacation_rule();
 
         // check supported extensions
-        $date_extension = in_array('date', $this->exts);
+        $date_extension  = in_array('date', $this->exts);
         $regex_extension = in_array('regex', $this->exts);
 
         // set user's timezone
         try {
-            $timezone = new \DateTimeZone($this->rc->config->get('timezone', 'GMT'));
-        } catch (\Exception $e) {
-            $timezone = new \DateTimeZone('GMT');
+            $timezone = new DateTimeZone($this->rc->config->get('timezone', 'GMT'));
+        }
+        catch (Exception $e) {
+            $timezone = new DateTimeZone('GMT');
         }
 
         $interval = null;
-        $start = null;
-        $end = null;
+        $start    = null;
+        $end      = null;
 
         if ($date_extension) {
+            $date_value = [];
             if (!empty($this->vacation['tests'])) {
                 foreach ((array) $this->vacation['tests'] as $test) {
                     if ($test['test'] == 'currentdate') {
-                        if ($test['part'] == 'date' || $test['part'] == 'iso8601') {
-                            $dt = new \DateTime($test['arg'], $timezone);
-                            if ($test['type'] == 'value-ge') {
-                                $start = $dt;
-                            } else {
-                                $end = $dt;
-                            }
+                        $idx = $test['type'] == 'value-ge' ? 'start' : 'end';
+
+                        if ($test['part'] == 'date') {
+                            $date_value[$idx]['date'] = $test['arg'];
+                        }
+                        else if ($test['part'] == 'iso8601') {
+                            $date_value[$idx]['datetime'] = $test['arg'];
                         }
                     }
                 }
             }
-        } elseif ($regex_extension) {
+
+            foreach ($date_value as $idx => $value) {
+                ${$idx} = new DateTime(!empty($value['datetime']) ? $value['datetime'] : $value['date'], $timezone);
+            }
+        }
+        else if ($regex_extension) {
             // Sieve 'date' extension not available, read start/end from RegEx based rules instead
             if ($date_tests = self::parse_regexp_tests($this->vacation['tests'])) {
-                $start = new \DateTime($date_tests['from'] . ' 00:00:00', $timezone);
-                $end = new \DateTime($date_tests['to'] . ' 23:59:59', $timezone);
+                $start = new DateTime($date_tests['from'] . ' ' . '00:00:00', $timezone);
+                $end   = new DateTime($date_tests['to'] . ' ' . '23:59:59', $timezone);
             }
         }
 
         if (isset($this->vacation['seconds'])) {
             $interval = $this->vacation['seconds'] . 's';
-        } elseif (isset($this->vacation['days'])) {
+        }
+        else if (isset($this->vacation['days'])) {
             $interval = $this->vacation['days'] . 'd';
         }
 
         $vacation = [
             'supported' => $this->exts,
-            'interval' => $interval,
-            'start' => $start,
-            'end' => $end,
-            'enabled' => !empty($this->vacation['reason']) && empty($this->vacation['disabled']),
-            'message' => $this->vacation['reason'] ?? null,
-            'subject' => $this->vacation['subject'] ?? null,
-            'action' => $this->vacation['action'] ?? null,
-            'target' => $this->vacation['target'] ?? null,
-            'addresses' => $this->vacation['addresses'] ?? null,
-            'from' => $this->vacation['from'] ?? null,
+            'interval'  => $interval,
+            'start'     => $start,
+            'end'       => $end,
+            'enabled'   => !empty($this->vacation['reason']) && empty($this->vacation['disabled']),
+            'message'   => isset($this->vacation['reason']) ? $this->vacation['reason'] : null,
+            'subject'   => isset($this->vacation['subject']) ? $this->vacation['subject'] : null,
+            'action'    => isset($this->vacation['action']) ? $this->vacation['action'] : null,
+            'target'    => isset($this->vacation['target']) ? $this->vacation['target'] : null,
+            'addresses' => isset($this->vacation['addresses']) ? $this->vacation['addresses'] : null,
+            'from'      => isset($this->vacation['from']) ? $this->vacation['from'] : null,
         ];
 
         return $vacation;
@@ -725,38 +755,37 @@ class rcube_sieve_vacation extends rcube_sieve_engine
     /**
      * API: set vacation rule
      *
-     * @param array $data Vacation rule information (see self::get_vacation())
+     * @param array $vacation Vacation rule information (see self::get_vacation())
      *
      * @return bool True on success, False on failure
      */
     public function set_vacation($data)
     {
-        $this->exts = $this->sieve->get_extensions();
+        $this->exts  = $this->sieve->get_extensions();
         $this->error = false;
 
         $this->init_script();
         $this->vacation_rule();
 
         // check supported extensions
-        $date_extension = in_array('date', $this->exts);
+        $date_extension  = in_array('date', $this->exts);
         $regex_extension = in_array('regex', $this->exts);
 
-        $vacation = [
-            'type' => 'vacation',
-            'reason' => $this->strip_value(str_replace("\r\n", "\n", $data['message']), true),
-            'addresses' => $data['addresses'],
-            'subject' => trim($data['subject']),
-            'from' => trim($data['from']),
-        ];
-        $vacation_tests = (array) $this->vacation['tests'];
+        $vacation['type']      = 'vacation';
+        $vacation['reason']    = $this->strip_value(str_replace("\r\n", "\n", $data['message']), true);
+        $vacation['addresses'] = $data['addresses'];
+        $vacation['subject']   = trim($data['subject']);
+        $vacation['from']      = trim($data['from']);
+        $vacation_tests        = (array) $this->vacation['tests'];
 
         foreach ((array) $vacation['addresses'] as $aidx => $address) {
             $vacation['addresses'][$aidx] = $address = trim($address);
 
             if (empty($address)) {
                 unset($vacation['addresses'][$aidx]);
-            } elseif (!rcube_utils::check_email($address)) {
-                $this->error = "Invalid address in vacation addresses: {$address}";
+            }
+            else if (!rcube_utils::check_email($address)) {
+                $this->error = "Invalid address in vacation addresses: $address";
                 return false;
             }
         }
@@ -767,15 +796,16 @@ class rcube_sieve_vacation extends rcube_sieve_engine
         }
 
         if ($vacation['reason'] == '') {
-            $this->error = 'No vacation message specified';
+            $this->error = "No vacation message specified";
             return false;
         }
 
         if (!empty($data['interval'])) {
             if (!preg_match('/^([0-9]+)\s*([sd])$/', $data['interval'], $m)) {
-                $this->error = 'Invalid vacation interval value: ' . $data['interval'];
+                $this->error = "Invalid vacation interval value: " . $data['interval'];
                 return false;
-            } elseif ($m[1]) {
+            }
+            else if ($m[1]) {
                 $vacation[strtolower($m[2]) == 's' ? 'seconds' : 'days'] = $m[1];
             }
         }
@@ -798,11 +828,12 @@ class rcube_sieve_vacation extends rcube_sieve_engine
                         'part' => 'iso8601',
                         'type' => 'value-' . ($var == 'start' ? 'ge' : 'le'),
                         'zone' => $dt->format('O'),
-                        'arg' => str_replace('+00:00', 'Z', strtoupper($dt->format('c'))),
+                        'arg'  => str_replace('+00:00', 'Z', strtoupper($dt->format('c'))),
                     ];
                 }
             }
-        } elseif ($regex_extension) {
+        }
+        else if ($regex_extension) {
             // Add date range rules if range specified
             if (!empty($data['start']) && !empty($data['end'])) {
                 if ($tests = self::build_regexp_tests($data['start'], $data['end'], $error)) {
@@ -810,7 +841,7 @@ class rcube_sieve_vacation extends rcube_sieve_engine
                 }
 
                 if ($error) {
-                    $this->error = 'Invalid dates specified or unsupported period length';
+                    $this->error = "Invalid dates specified or unsupported period length";
                     return false;
                 }
             }
@@ -818,11 +849,12 @@ class rcube_sieve_vacation extends rcube_sieve_engine
 
         if ($data['action'] == 'redirect' || $data['action'] == 'copy') {
             if (empty($data['target']) || !rcube_utils::check_email($data['target'])) {
-                $this->error = 'Invalid address in action target: ' . $data['target'];
+                $this->error = "Invalid address in action target: " . $data['target'];
                 return false;
             }
-        } elseif ($data['action'] && $data['action'] != 'keep' && $data['action'] != 'discard') {
-            $this->error = 'Unsupported vacation action: ' . $data['action'];
+        }
+        else if ($data['action'] && $data['action'] != 'keep' && $data['action'] != 'discard') {
+            $this->error = "Unsupported vacation action: " . $data['action'];
             return false;
         }
 
@@ -830,18 +862,18 @@ class rcube_sieve_vacation extends rcube_sieve_engine
             $vacation_tests = (array) $this->rc->config->get('managesieve_vacation_test', [['test' => 'true']]);
         }
 
-        $rule = $this->vacation;
-        $rule['type'] = 'if';
-        $rule['name'] = !empty($rule['name']) ? $rule['name'] : 'Out-of-Office';
+        $rule             = $this->vacation;
+        $rule['type']     = 'if';
+        $rule['name']     = !empty($rule['name']) ? $rule['name'] : 'Out-of-Office';
         $rule['disabled'] = isset($data['enabled']) && !$data['enabled'];
-        $rule['tests'] = $vacation_tests;
-        $rule['join'] = $date_extension ? count($vacation_tests) > 1 : false;
-        $rule['actions'] = [$vacation];
+        $rule['tests']    = $vacation_tests;
+        $rule['join']     = $date_extension ? count($vacation_tests) > 1 : false;
+        $rule['actions']  = [$vacation];
 
         if (!empty($data['action']) && $data['action'] != 'keep') {
             $rule['actions'][] = [
-                'type' => $data['action'] == 'discard' ? 'discard' : 'redirect',
-                'copy' => $data['action'] == 'copy',
+                'type'   => $data['action'] == 'discard' ? 'discard' : 'redirect',
+                'copy'   => $data['action'] == 'copy',
                 'target' => $data['action'] != 'discard' ? $data['target'] : '',
             ];
         }
@@ -852,7 +884,6 @@ class rcube_sieve_vacation extends rcube_sieve_engine
     /**
      * API: connect to managesieve server
      */
-    #[\Override]
     public function connect($username, $password)
     {
         $error = parent::connect($username, $password);
@@ -872,34 +903,5 @@ class rcube_sieve_vacation extends rcube_sieve_engine
     public function get_error()
     {
         return $this->error;
-    }
-
-    /**
-     * Get a currentdate test definition
-     */
-    protected function get_currentdate_test($date, $time, $timezone, $op)
-    {
-        $date_format = $this->rc->config->get('date_format', 'Y-m-d');
-        $date = rcube_utils::format_datestr($date, $date_format);
-        $date = trim($date . ' ' . $time);
-
-        if (!$date || !($dt = rcube_utils::anytodatetime($date, $timezone))) {
-            return null;
-        }
-
-        $test = [
-            'test' => 'currentdate',
-            'part' => 'date',
-            'type' => 'value-' . $op,
-            'zone' => $dt->format('O'),
-            'arg' => $dt->format('Y-m-d'),
-        ];
-
-        if ($time) {
-            $test['part'] = 'iso8601';
-            $test['arg'] = str_replace('+00:00', 'Z', strtoupper($dt->format('c')));
-        }
-
-        return $test;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-/*
+/**
  +-----------------------------------------------------------------------+
  | This file is part of the Roundcube Webmail client                     |
  |                                                                       |
@@ -17,7 +17,7 @@
  +-----------------------------------------------------------------------+
 */
 
-class rcmail_action_settings_response_save extends rcmail_action_settings_index
+class rcmail_action_settings_response_save extends rcmail_action_settings_response_edit
 {
     protected static $mode = self::MODE_HTTP;
 
@@ -26,83 +26,63 @@ class rcmail_action_settings_response_save extends rcmail_action_settings_index
      *
      * @param array $args Arguments from the previous step(s)
      */
-    #[\Override]
     public function run($args = [])
     {
         $rcmail = rcmail::get_instance();
 
-        $id = trim(rcube_utils::get_input_string('_id', rcube_utils::INPUT_POST));
-        $name = trim(rcube_utils::get_input_string('_name', rcube_utils::INPUT_POST));
-        $text = trim(rcube_utils::get_input_string('_text', rcube_utils::INPUT_POST, true));
-        $is_html = (bool) rcube_utils::get_input_string('_is_html', rcube_utils::INPUT_POST);
+        self::set_response();
 
-        $response = [
-            'id' => $id,
-            'name' => $name,
-            'data' => $text,
-            'is_html' => $is_html,
-        ];
+        if (isset($_POST['_name']) && empty(self::$response['static'])) {
+            $name = trim(rcube_utils::get_input_value('_name', rcube_utils::INPUT_POST));
+            $text = trim(rcube_utils::get_input_value('_text', rcube_utils::INPUT_POST, true));
 
-        if (!empty($text) && $is_html) {
-            // replace uploaded images with data URIs
-            $text = self::attach_images($text, 'response');
-            // XSS protection in HTML signature (#1489251)
-            $text = self::wash_html($text);
+            if (!empty($name) && !empty($text)) {
+                $dupes = 0;
 
-            $response['data'] = $text;
-        }
+                foreach (self::$responses as $i => $resp) {
+                    if (!empty(self::$response) && self::$response['index'] === $i) {
+                        continue;
+                    }
+                    if (strcasecmp($name, preg_replace('/\s\(\d+\)$/', '', $resp['name'])) == 0) {
+                        $dupes++;
+                    }
+                }
 
-        if (empty($name) || empty($text)) {
-            // TODO: error
-            $rcmail->output->show_message('formincomplete', 'error');
-            $rcmail->overwrite_action('edit-response', ['post' => $response]);
-            return;
-        }
+                if ($dupes) {  // require a unique name
+                    $name .= ' (' . ++$dupes . ')';
+                }
 
-        if (!empty($id) && is_numeric($id)) {
-            $plugin = $rcmail->plugins->exec_hook('response_update', ['id' => $id, 'record' => $response]);
-            $response = $plugin['record'];
+                $response = [
+                    'name'   => $name,
+                    'text'   => $text,
+                    'format' => 'text',
+                    'key'    => substr(md5($name), 0, 16)
+                ];
 
-            if (!$plugin['abort']) {
-                $updated = $rcmail->user->update_response($id, $response);
-            } else {
-                $updated = $plugin['result'];
+                if (!empty(self::$response) && self::$responses[self::$response['index']]) {
+                    self::$responses[self::$response['index']] = $response;
+                }
+                else {
+                    self::$responses[] = $response;
+                }
+
+                self::$responses = array_filter(self::$responses, function($item) { return empty($item['static']); });
+
+                if ($rcmail->user->save_prefs(['compose_responses' => array_values(self::$responses)])) {
+                    $key = !empty(self::$response) ? self::$response['key'] : null;
+
+                    $rcmail->output->show_message('successfullysaved', 'confirmation');
+                    $rcmail->output->command('parent.update_response_row', $response, $key);
+                    $rcmail->overwrite_action('edit-response');
+                    self::$response = $response;
+                }
             }
-
-            if ($updated) {
-                $rcmail->output->show_message('successfullysaved', 'confirmation');
-                $rcmail->output->command('parent.update_response_row', $id, rcube::Q($response['name']));
-            } else {
-                // show error message
-                $error = !empty($plugin['message']) ? $plugin['message'] : 'errorsaving';
-                $rcmail->output->show_message($error, 'error', null, false);
-            }
-        } else {
-            $plugin = $rcmail->plugins->exec_hook('response_create', ['record' => $response]);
-            $response = $plugin['record'];
-
-            if (!$plugin['abort']) {
-                $insert_id = $rcmail->user->insert_response($response);
-            } else {
-                $insert_id = $plugin['result'];
-            }
-
-            if ($insert_id) {
-                $rcmail->output->show_message('successfullysaved', 'confirmation');
-
-                $response['id'] = $_GET['_id'] = $insert_id;
-
-                // add a new row to the list
-                $rcmail->output->command('parent.update_response_row', $insert_id, rcube::Q($response['name']), true);
-            } else {
-                $error = !empty($plugin['message']) ? $plugin['message'] : 'errorsaving';
-                $rcmail->output->show_message($error, 'error', null, false);
-                $rcmail->overwrite_action('add-response');
-                return;
+            else {
+                $rcmail->output->show_message('formincomplete', 'error');
             }
         }
 
         // display the form again
-        $rcmail->overwrite_action('edit-response', ['post' => $response]);
+        $rcmail->overwrite_action(empty(self::$response) ? 'add-response' : 'edit-response');
     }
 }
