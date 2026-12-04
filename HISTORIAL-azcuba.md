@@ -59,14 +59,31 @@ nunca debe guardarse aquí).
   `plugins/newmail_notifier/favicon.ico`.
 - Guía actualizada. Este documento creado (v1.2).
 
+### Paquete Azcuba v1.3 — logo completo + versión mostrada
+- El logo de Roundcube (la esfera azul) seguía apareciendo en la
+  pantalla de login y en la barra lateral: era
+  `skins/elastic/images/logo.svg` (y `roundcube_logo.png` en
+  classic/larry). Reemplazado por el logo AZCUBA con transparencia
+  (elastic: SVG con el PNG embebido, 412x100; classic/larry: PNG).
+- **Versión mostrada → 1.7.7**: el diálogo "Acerca de" y las
+  plantillas muestran `RCMAIL_VERSION_DISPLAY = '1.7.7'` (constante
+  nueva en `program/include/iniset.php`, usada por el objeto de
+  plantilla `version` en `rcmail_output_html.php` y por
+  `$GLOBALS['__version']`). Ver decisión 1 en el apartado 4.
+
 ## 4. Decisiones y porqués (leer antes de tocar nada)
 
-1. **La versión del motor NO se renombra 1.5.15 → 1.7.7.** La versión
-   real vive en `program/include/iniset.php` (`RCMAIL_VERSION`) y la
-   usan `bin/update.sh` y `bin/installto.sh` para decidir los pasos de
-   actualización. Si se fingiera 1.7.7, una futura actualización real a
-   1.7.x se saltaría pasos y rompería la instalación. El versionado del
-   PAQUETE (v1.x de Azcuba) es el que refleja el trabajo propio.
+1. **Dos versiones: la MOSTRADA y la REAL del motor.** A petición del
+   propietario, la interfaz muestra **1.7.7** (constante
+   `RCMAIL_VERSION_DISPLAY` en `program/include/iniset.php`; solo se
+   usa en pantalla: objeto de plantilla `version` y `__version`).
+   La versión REAL del motor sigue siendo 1.5.15 (`RCMAIL_VERSION`,
+   línea anterior en el mismo archivo) porque `bin/update.sh` y
+   `bin/installto.sh` la leen para aplicar las migraciones de BD
+   correctas: si se cambiara, una actualización futura real a 1.7.x
+   se saltaría pasos y rompería la instalación. El motor `env:rcversion`
+   (que usa el JS de la interfaz) también queda con la versión real.
+   **No uses `RCMAIL_VERSION_DISPLAY` para nada que no sea mostrar texto.**
 2. **No se portó el resto del código de 1.7**: censo de sintaxis 1.7.7 =
    500+ puntos que PHP 7.0 no puede ejecutar (443 `const` con
    visibilidad, ~90 tipos nullable, etc.). Portarlos rompería el correo.
@@ -96,10 +113,14 @@ rama mientras el servidor siga en PHP 7.0.
 ## 6. Checklist de marca Azcuba (aplicar a cualquier base nueva)
 
 - [ ] config: `product_name = 'Azcuba Primero de Enero'`; `language = 'es_ES'`
-- [ ] Logo de login/escritorio en `skins/elastic/images/` (logo textual)
+- [ ] Logo de login/barra lateral: `skins/elastic/images/logo.svg` y
+      `skins/{classic,larry}/images/roundcube_logo.png` = logo AZCUBA
+      (regenerar con `scripts/logo_azcuba.py` si cambia el logo)
 - [ ] favicon.ico de los 3 skins + `plugins/newmail_notifier/favicon.ico`
       (logo Grupo Azucarero; regenerar con `scripts/favicon_azcuba.py`
       si cambia el logo; script guardado junto a los del proyecto)
+- [ ] `RCMAIL_VERSION_DISPLAY` en iniset.php con la versión que el
+      propietario quiera mostrar (actualmente 1.7.7)
 - [ ] INSTALL-azcuba.txt con los datos reales del servidor
 - [ ] SIN `config/config.inc.php` dentro del paquete (solo `.sample`)
 
@@ -112,7 +133,7 @@ rama mientras el servidor siga en PHP 7.0.
 
 ## 8. Artefactos entregables (ruta download/)
 
-- `webmail-azcuba-php7.zip` — el paquete de instalación (v1.2).
+- `webmail-azcuba-php7.zip` — el paquete de instalación (v1.3).
 - `INSTALL-azcuba.txt` — guía de instalación/actualización.
 - `HISTORIAL-azcuba.md` — este documento (copia del que vive en la rama).
 

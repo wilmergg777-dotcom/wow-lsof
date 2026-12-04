@@ -983,7 +983,7 @@ EOF;
      */
     protected function parse_with_globals($input)
     {
-        $GLOBALS['__version']   = html::quote(RCMAIL_VERSION);
+        $GLOBALS['__version']   = html::quote(RCMAIL_VERSION_DISPLAY);
         $GLOBALS['__comm_path'] = html::quote($this->app->comm_path);
         $GLOBALS['__skin_path'] = html::quote($this->base_path);
 
@@ -1526,7 +1526,9 @@ EOF;
                     $content = html::quote($name);
                 }
                 else if ($object == 'version') {
-                    $ver = (string) RCMAIL_VERSION;
+                    // Se muestra RCMAIL_VERSION_DISPLAY (1.7.7); la versión
+                    // real del motor queda en RCMAIL_VERSION para update.sh.
+                    $ver = (string) RCMAIL_VERSION_DISPLAY;
                     if (is_file(RCUBE_INSTALL_PATH . '.svn/entries')) {
                         if (preg_match('/Revision:\s(\d+)/', @shell_exec('svn info'), $regs))
                           $ver .= ' [SVN r'.$regs[1].']';

@@ -23,6 +23,10 @@ use GuzzleHttp\Cookie\FileCookieJar;
 
 // application constants
 define('RCMAIL_VERSION', '1.5.15');
+// Versión MOSTRADA en la interfaz (Acerca de / plantillas). La versión
+// real del motor (línea anterior) NO se cambia: bin/update.sh y
+// bin/installto.sh la leen para aplicar las migraciones correctas.
+define('RCMAIL_VERSION_DISPLAY', '1.7.7');
 define('RCMAIL_START', microtime(true));
 
 if (!defined('INSTALL_PATH')) {

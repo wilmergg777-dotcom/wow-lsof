@@ -83,6 +83,13 @@ MEJORAS DE LA SERIE 1.6/1.7 INCLUIDAS EN ESTE PAQUETE
   notificación de correo nuevo usan el logo de Grupo Azucarero
   (aplicado a los tres skins y al plugin newmail_notifier). Si el
   navegador no lo muestra aún, vacía la caché del navegador.
+- LOGO AZCUBA: la esfera de Roundcube fue sustituida por el logo
+  AZCUBA en la pantalla de login, en la barra lateral (elastic) y en
+  classic/larry.
+- VERSIÓN MOSTRADA: la interfaz muestra "Azcuba Primero de Enero
+  1.7.7" (Acerca de). El motor real sigue siendo 1.5.15 para que
+  bin/update.sh e installto.sh apliquen las migraciones correctas;
+  esa distinción está documentada en HISTORIAL-azcuba.md.
 
 Nota honesta sobre el resto de diferencias con 1.7.7: son parches
 internos y correcciones ligadas al motor PHP moderno (el composer
