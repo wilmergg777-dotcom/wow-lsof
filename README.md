@@ -15,10 +15,11 @@
 | APK original | ✅ DISPONIBLE | `https://astroio.duckdns.org/de/MC4.apk` (1,29 GB, 64 bits, port comunitario) |
 | APK descompilada (apktool) | ✅ | [`apk/descompilado/`](apk/) — smali, res, urls localizadas |
 | APK descomprimida (rama `apk`) | ✅ | [`apk/descomprimida/`](apk/) — copiada desde la rama `apk` para tener todo organizado |
-| **Web pública (PHP + MySQL)** | ✅ **NUEVA** | [`web-publica/`](web-publica/) — cuentas, partidas en vivo, ranking |
-| Login de la APK | 🔜 Fase 2 | la APK pedirá usuario/contraseña de la web (`/api/login.php`) |
-| Partidas reportadas en vivo | 🔜 Fase 2 | `/api/reportar.php` ya está listo; falta integrarlo con el juego |
-| Reducir APK (quitar campaña) | 🔜 Fase 3 | eliminar el sistema de campaña para que pese menos |
+| **Web pública (PHP + MySQL)** | ✅ | [`web-publica/`](web-publica/) — cuentas, partidas en vivo, ranking |
+| **Login de la APK (v0.2)** | ✅ **NUEVO** | pantalla de acceso al abrir el juego, valida contra `/api/login.php` y auto-entrada con `/api/token.php` |
+| **APK de primera prueba** | ✅ **NUEVO** | reconstruida y firmada (ver [`apk/README.md`](apk/README.md)) — lista para instalar en un móvil |
+| Partidas reportadas en vivo | 🔜 Fase 2b | `/api/reportar.php` ya está listo; falta integrarlo con el juego |
+| Reducir APK (campaña) | 🔜 Fase 3 | los mapas van dentro de los paquetes `.sobfs`/ZET de Gameloft mezclados con el multijugador; análisis avanzado en [`apk/README.md`](apk/README.md) |
 
 ## Estructura de la rama
 
@@ -41,11 +42,13 @@
 ## Cómo juega un jugador (objetivo final)
 
 1. Crea su cuenta en la web pública (`http://82.29.53.143/` → CREAR CUENTA).
-2. Descarga la APK del servidor (`https://astroio.duckdns.org/de/MC4.apk`).
+2. Descarga la APK nueva del servidor (`MC4-Servidor-v0.2.apk`).
 3. Abre el juego → introduce su usuario y contraseña de la web.
 4. Juega en red; su partida aparece en `partidas.php` en directo.
 
-Mientras llega la APK nueva, el método vigente es la VPN local
+Mientras la web no esté instalada en el VPS, la APK no podrá validar la cuenta
+(no hay modo sin conexión: el acceso es obligatorio, como se acordó).
+El método de red vigente es la VPN local
 (Hin2n / EasyN2N → `82.29.53.143:7654`, comunidad `mc4-9b1a7e38`, n2n v3).
 
 ## Web pública en 30 segundos

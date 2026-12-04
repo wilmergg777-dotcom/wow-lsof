@@ -25,6 +25,7 @@ web-publica/
 │   ├── api/
 │   │   ├── health.php      ← estado (web + BD)
 │   │   ├── login.php       ← LOGIN DE LA APK (usuario+contrasena → token)
+│   │   ├── token.php       ← LA APK valida la sesión guardada (auto-entrada)
 │   │   ├── registro.php    ← registro desde el juego (desactivado por defecto)
 │   │   ├── partidas.php    ← partidas en curso (JSON)
 │   │   ├── ping.php        ← agente del VPS reporta jugadores/salas
@@ -63,10 +64,13 @@ Ver [INSTALL.md](INSTALL.md). Resumen:
 sudo bash instalar-web-publica.sh     # desde el ZIP, en el VPS
 ```
 
-## Integración con la APK (siguiente fase)
+## Integración con la APK (hecha — APK v0.2)
 
-Cuando la APK esté parcheada, al abrir el juego pedirá usuario y contraseña y
-los validará contra `http://82.29.53.143/api/login.php`. Respuesta de ejemplo:
+La APK parcheada (rama `mc4`, carpeta `apk/`) pide usuario y contraseña al
+abrir el juego y los valida contra `http://82.29.53.143/api/login.php`.
+La sesión se guarda en el móvil y se revalida en cada arranque con
+`/api/token.php` (amplía la sesión 7 días; con eso el jugador no vuelve a
+escribir su cuenta salvo que caduque o cierre sesión). Respuesta de ejemplo:
 
 ```json
 {
