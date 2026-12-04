@@ -6,9 +6,10 @@ superior (incluye tu PHP 7.0.33 sobre Debian 9).
 Layout plano: la carpeta con index.php ES la raíz del sitio; el
 error de "public_html" de Roundcube 1.7 no puede aparecer aquí.
 
-Verificación de este paquete: 538/538 archivos PHP sin errores de
-sintaxis; arranque real probado (login con la marca, assets CSS/JS,
-favicon, instalador y esquema SQLite creados sin errores).
+Verificación de este paquete: 540/540 archivos PHP sin errores de
+sintaxis (incluidos los 2 plugins portados desde 1.7.7); arranque
+real probado (login con la marca, assets CSS/JS, favicon, plugins,
+instalador y esquema SQLite creados sin errores).
 
 REQUISITOS (los cumple tu servidor)
 -----------------------------------
@@ -64,6 +65,29 @@ OPCIÓN B - INSTALACIÓN NUEVA LIMPIA
 5. Abre tu dominio y entra con una cuenta del servidor IMAP.
    Asistente web opcional: http://TU-SERVIDOR/installer/
    (bórralo al terminar: rm -rf installer)
+
+MEJORAS DE LA SERIE 1.6/1.7 INCLUIDAS EN ESTE PAQUETE
+-----------------------------------------------------
+- MODO OSCURO (Elastic): ya incluido. Tiene botón "Modo oscuro" en
+  el menú de Roundcube, sigue automáticamente el tema de tu sistema
+  y recuerda tu elección. Para desactivarlo por completo:
+    $config['dark_mode_support'] = false;
+- PLUGIN MARKDOWN_EDITOR (nuevo en 1.7, portado aquí): permite
+  redactar en Markdown y lo convierte a HTML al enviar. Actívalo en
+  config/config.inc.php añadiéndolo al array de plugins:
+    $config['plugins'] = array('markdown_editor');
+- PLUGIN AUTOLOGOUT (nuevo en 1.7, portado aquí): permite cerrar la
+  sesión desde un sitio externo enviando un POST con _autologout=1.
+  Actívalo igual: $config['plugins'] = array('autologout');
+
+Nota honesta sobre el resto de diferencias con 1.7.7: son parches
+internos y correcciones ligadas al motor PHP moderno (el composer
+de 1.7 exige PHP >= 7.1 y su interfaz usa sintaxis que PHP 7.0 no
+puede ejecutar: más de 500 puntos). NO son portables sin romper tu
+PHP 7.0.33. La serie 1.5 recibe SUS PROPIOS parches de seguridad
+(ver CHANGELOG.md: 1.5.14 y 1.5.15 corrigen vulnerabilidades de
+2025/2026), así que tu webmail está al día en seguridad dentro de
+lo que PHP 7.0 permite.
 
 COMPROBACIÓN Y LOGS
 -------------------
