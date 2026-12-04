@@ -79,6 +79,10 @@ MEJORAS DE LA SERIE 1.6/1.7 INCLUIDAS EN ESTE PAQUETE
 - PLUGIN AUTOLOGOUT (nuevo en 1.7, portado aquí): permite cerrar la
   sesión desde un sitio externo enviando un POST con _autologout=1.
   Actívalo igual: $config['plugins'] = array('autologout');
+- ICONO AZCUBA: el favicon de la pestaña del navegador y el icono de
+  notificación de correo nuevo usan el logo de Grupo Azucarero
+  (aplicado a los tres skins y al plugin newmail_notifier). Si el
+  navegador no lo muestra aún, vacía la caché del navegador.
 
 Nota honesta sobre el resto de diferencias con 1.7.7: son parches
 internos y correcciones ligadas al motor PHP moderno (el composer
