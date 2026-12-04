@@ -1,0 +1,53 @@
+# Roundcube Webmail (layout plano para hosting normal)
+# Este archivo se sirve desde la carpeta donde está index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Bloquear directorios internos (no deben ser accesibles por HTTP)
+RewriteRule ^(config|temp|logs|SQL|docs|bin|vendor|\.git)(/|$) - [F,L]
+
+# Bloquear archivos ocultos (.htaccess, .gitignore, ...)
+RewriteRule (^|/)\. - [F,L]
+
+# Favicon servido a través de static.php
+RewriteRule ^favicon\.ico$ static.php/skins/elastic/images/favicon.ico
+</IfModule>
+
+# Bloquear archivos de desarrollo y datos
+<FilesMatch "(?i)(\.(sql|md|lock|dist|log|sh)$|Makefile|composer\.json|\.gitignore)">
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+SetOutputFilter DEFLATE
+</IfModule>
+
+# prefer to brotli over gzip if brotli is available
+<IfModule mod_brotli.c>
+SetOutputFilter BROTLI_COMPRESS
+# some assets have been compressed, so no need to do it again
+SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|web[pm]|woff2?)$ no-brotli
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 month"
+</IfModule>
+
+FileETag MTime Size
+
+<IfModule mod_autoindex.c>
+Options -Indexes
+</IfModule>
+
+<IfModule mod_headers.c>
+# Disable page indexing
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

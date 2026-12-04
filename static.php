@@ -52,11 +52,10 @@ const ALLOWED_PATHS = [
     'installer/',
     'plugins/',
     'program/',
-    'public_html/',
     'skins/',
 ];
 
-define('INSTALL_PATH', realpath(__DIR__ . '/..') . '/');
+define('INSTALL_PATH', realpath(__DIR__) . '/');
 
 // PHP 7.x compatibility: this script runs outside the composer autoload,
 // load the polyfills for the PHP 8 str_* helpers used below. No-op on PHP 8.

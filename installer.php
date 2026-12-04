@@ -18,9 +18,9 @@
  +-----------------------------------------------------------------------+
 */
 
-if (!file_exists(__DIR__ . '/../installer/index.php')) {
+if (!file_exists(__DIR__ . '/installer/index.php')) {
     http_response_code(404);
     exit;
 }
 
-require __DIR__ . '/../installer/index.php';
+require __DIR__ . '/installer/index.php';
