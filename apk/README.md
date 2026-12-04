@@ -4,7 +4,8 @@ Espacio de trabajo del APK de Modern Combat 4: Zero Hour y su versión descompil
 
 ## Identificación del APK (2026-11-30)
 
-- **Origen:** https://astroio.duckdns.org/de/mc4.apk — 1,2 GB, empaquetado el 2026-11-02.
+- **Origen:** https://astroio.duckdns.org/de/MC4.apk — 1,2 GB, **de nuevo disponible
+  (recomprobado el 2026-12-04: HTTP 200, 1 296 856 042 bytes)**.
 - **Paquete:** `com.gameloft.android.ANMP.GloftM4HM` (paquete original de Gameloft para MC4).
 - **Tipo:** port de 64 bits de la comunidad, NO es el APK original de 2012. Lo delata el loader
   (`org.apkvision.mc4.Entry` y `com.apkvision.mc4av.SetupActivity`) y las librerías recompiladas.
@@ -39,5 +40,13 @@ Espacio de trabajo del APK de Modern Combat 4: Zero Hour y su versión descompil
 
 ## Estado
 
-Descompilado y analizado. Pendientes: extraer los `.obb` para localizar las
-configuraciones de armas y mapas, y trazar cómo el port gestiona el modo online.
+Descompilado y analizado. Además, en `descomprimida/` está la APK de la rama
+`apk` (Kotlin, «Inicial apk 3.14») copiada aquí para tener todo organizado.
+
+Pendientes:
+1. **Login en la APK**: pedir usuario y contraseña al abrir el juego y
+   validarlos contra la web pública (`POST http://82.29.53.143/api/login.php`).
+2. Extraer los `.obb` para localizar las configuraciones de armas y mapas,
+   y trazar cómo el port gestiona el modo online.
+3. **Quitar la campaña** del juego para reducir el tamaño de la APK.
+

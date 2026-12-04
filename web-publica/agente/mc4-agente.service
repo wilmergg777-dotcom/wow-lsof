@@ -1,0 +1,15 @@
+[Unit]
+Description=MC4 — Agente que reporta jugadores conectados a la web pública
+After=network-online.target mc4-supernode.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# La clave se escribe al instalar (instalar-web-publica.sh) o edítala aquí:
+Environment=CLAVE_SERVIDOR=CAMBIA_ESTA_CLAVE_DE_SERVIDOR
+ExecStart=/usr/bin/python3 /opt/mc4/agente_mc4.py --clave ${CLAVE_SERVIDOR} --intervalo 15
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
