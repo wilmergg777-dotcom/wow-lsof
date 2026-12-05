@@ -34,6 +34,9 @@ require __DIR__ . '/../includes/cabecera.php';
     <?php if ($cuenta): ?>
       <a class="btn btn-grande" href="partidas.php">VER PARTIDAS EN VIVO</a>
       <a class="btn btn-grande btn-vacio" href="perfil.php">MI PERFIL</a>
+      <?php if (($cuenta['rol'] ?? '') === 'admin'): ?>
+        <a class="btn btn-grande btn-admin" href="servidor.php">PANEL ADMIN</a>
+      <?php endif; ?>
     <?php else: ?>
       <a class="btn btn-grande" href="registro.php">CREAR CUENTA GRATIS</a>
       <a class="btn btn-grande btn-vacio" href="login.php">YA TENGO CUENTA</a>
@@ -93,9 +96,9 @@ require __DIR__ . '/../includes/cabecera.php';
       <li><strong>Juega en red:</strong> tu partida aparecerá en la lista de
         <a class="enlace" href="partidas.php">partidas en vivo</a>.</li>
     </ol>
-    <p class="nota">Mientras termina la nueva APK, los jugadores conectados por
-      VPN local (Hin2n / EasyN2N) usan: servidor <code>82.29.53.143:7654</code>,
-      comunidad <code>mc4-9b1a7e38</code>, protocolo n2n v3.</p>
+    <p class="nota">Si el juego o la APK te piden datos de la VPN local
+      (Hin2n / EasyN2N), pídelos al administrador en privado: esos datos
+      no se publican en la web.</p>
   </div>
   <div>
     <h2 class="titulo-seccion">ÚLTIMAS <span class="acento">CUENTAS</span></h2>

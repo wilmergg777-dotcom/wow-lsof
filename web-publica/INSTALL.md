@@ -174,10 +174,8 @@ Crea `/etc/apache2/sites-available/mc4-publica.conf`:
     #     SetHandler "proxy:unix:/run/php/php8.2-fpm.sock|fcgi://localhost"
     # </FilesMatch>
 
-    # Panel de administración (Node) también en /panel/
-    ProxyPreserveHost Off
-    ProxyPass /panel/ http://127.0.0.1:5000/
-    ProxyPassReverse /panel/ http://127.0.0.1:5000/
+    # WEB UNIFICADA: la parte admin vive en esta misma web (/servidor.php).
+    RedirectMatch permanent ^/panel/$ http://82.29.53.143/servidor.php
 
     <Directory /var/www/mc4-publica/public>
         Options -Indexes

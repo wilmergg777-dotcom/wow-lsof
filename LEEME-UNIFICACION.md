@@ -56,13 +56,49 @@ el directorio de cuentas del juego (también te avisa).
 
 | URL / cosa | Esperado |
 | --- | --- |
-| `http://82.29.53.143/` | La web única (200) |
+| `http://82.29.53.143/` | La web única (200) — y SIN IP del VPS ni datos de la VPN |
+| Portada siendo admin | Botón **PANEL ADMIN** también en la portada |
 | Entrar como admin → perfil | Botón **ABRIR WEB DEL SERVIDOR** + **GESTIONAR CUENTAS** |
 | Barra superior siendo admin | Botón rojo **PANEL ADMIN** |
 | `http://82.29.53.143/servidor.php` sin ser admin | «Esa sección es solo para administradores» |
 | `journalctl -u mc4-cuentas -n 5` | «DESCARGA: N cuentas … SUBIDA: …» cada 5 min |
 | `http://82.29.53.143/panel/` | Redirige a `/servidor.php` |
 | phpMyAdmin → cuentas | columna `rol` con jugador/admin |
+
+## Privacidad: nada del VPS en las páginas públicas
+
+La portada ya NO muestra el IP del VPS, ni el puerto de la VPN, ni el nombre
+de la comunidad n2n (Hin2n / EasyN2N). Ahora solo dice: «si el juego te pide
+datos de la VPN, pídelos al administrador en privado». Esos datos los
+mantienes tú (WhatsApp/Discord a cada jugador) — nadie ajeno debe verlos.
+La tabla de partidas pública nunca mostró la IP interna; esa columna solo
+se ve en `servidor.php`, que es solo para admins.
+
+## ¿Puedo borrar la carpeta vieja del panel admin (Node/MongoDB)? — SÍ
+
+Ya no hace falta nada de eso: el código del panel antiguo (`web/mc4` React y
+`web/backend` Node) salió del repo en esta misma rama (sigue en el historial
+de git por si algún día hiciera falta) y en el VPS se borra a mano. Tras
+ejecutar `unificar-web.sh` y comprobar que la web única funciona con tu
+cuenta admin:
+
+```bash
+# 1. Para el panel viejo si corría como servicio o proceso suelto:
+systemctl list-units --type=service | grep -iE "mc4|node|pm2"   # localiza el nombre
+systemctl disable --now <nombre-del-servicio-del-panel>          # si existía
+pkill -f "node app.js" 2>/dev/null                               # si estaba suelto
+
+# 2. MongoDB ya NO se usa: se puede parar y desactivar
+systemctl disable --now mongod 2>/dev/null || true
+
+# 3. Borra la carpeta del panel viejo (la que tenía app.js y la build de React).
+#    NO es /var/www/mc4-publica — esa es la WEB ÚNICA, ¡no la toques!
+rm -rf /ruta-de-la-carpeta-del-panel-viejo
+```
+
+Lo que **NO** debes borrar nunca: `/var/www/mc4-publica` (web única),
+la base de datos MySQL `mc4_web`, los `datos/` del servidor de juego
+(cuentas y personajes) ni el agente (`/opt/mc4`).
 
 ## Si algo falla
 
