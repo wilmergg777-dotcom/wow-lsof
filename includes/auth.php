@@ -39,6 +39,16 @@ if ($__entry !== 'install.php' && $__entry !== 'logout.php' && function_exists('
 if ($__entry !== 'install.php' && $__entry !== 'logout.php' && function_exists('auto_migrate_v6')) {
     auto_migrate_v6();
 }
+// Auto-migración v7: tabla news (anuncios), notificaciones sin límite de
+// caracteres, moneda en los pedidos y carrito con reserva de stock (24 h).
+if ($__entry !== 'install.php' && $__entry !== 'logout.php' && function_exists('auto_migrate_v7')) {
+    auto_migrate_v7();
+}
+// Caduca las reservas de carrito de más de 24 h: el stock vuelve a la tienda
+// y el producto se quita del carrito (sin rastro, como una compra cancelada).
+if ($__entry !== 'install.php' && $__entry !== 'logout.php' && function_exists('cart_expire_old')) {
+    cart_expire_old();
+}
 // Auto-migración del sistema de soporte (tickets, bugs y sugerencias).
 if ($__entry !== 'install.php' && $__entry !== 'logout.php' && function_exists('auto_migrate_support')) {
     auto_migrate_support();

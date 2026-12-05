@@ -30,10 +30,32 @@ function money(int|float|null $n): string {
     return number_format((float)$n, 0, ',', ' ') . ' CUP';
 }
 
-/* Precio con la moneda del producto (CUP o USD). Si no se pasa moneda, usa CUP. */
+/* Precio con la moneda del producto (CUP, USD o ZEL). Si no se pasa moneda, usa CUP. */
 function price_label(int|float|null $n, string $currency = 'CUP'): string {
-    $cur = $currency === 'USD' ? ' USD' : ' CUP';
+    $cur = in_array($currency, ['CUP', 'USD', 'ZEL'], true) ? ' ' . $currency : ' CUP';
     return number_format((float)$n, 0, ',', ' ') . $cur;
+}
+
+/* Nombre legible de la moneda (para avisos y paneles). */
+function currency_label(string $currency): string {
+    return ['CUP' => 'CUP (pesos cubanos)', 'USD' => 'USD (dólares)', 'ZEL' => 'ZEL (Zelle)'][$currency] ?? $currency;
+}
+
+/* Formatea una tarjeta de 16 dígitos en grupos de 4 (XXXX XXXX XXXX XXXX).
+   Si no es una tarjeta de 16 dígitos, la devuelve tal cual. */
+function card_format(?string $num): string {
+    $clean = preg_replace('/[\s\-]/', '', (string)$num);
+    if ($clean && ctype_digit($clean) && strlen($clean) === 16) {
+        return trim(chunk_split($clean, 4, ' '));
+    }
+    return (string)$num;
+}
+
+/* Valida el número de tarjeta/cuenta bancaria de Cuba: 16 dígitos.
+   Acepta espacios o guiones dentro; devuelve el número limpio o null si no es válido. */
+function card16_normalize(string $num): ?string {
+    $clean = preg_replace('/[\s\-]/', '', trim($num));
+    return ($clean && ctype_digit($clean) && strlen($clean) === 16) ? $clean : null;
 }
 
 /* Texto corto del método de pago del producto. */
@@ -1259,4 +1281,103 @@ function fmt_bytes(int $b): string {
     if ($b >= 1048576) return round($b / 1048576, 1) . ' MB';
     if ($b >= 1024) return round($b / 1024) . ' KB';
     return $b . ' B';
+}
+
+/* ============================================================
+   CARRITO CON RESERVA DE STOCK (expira a las 24 horas)
+   ============================================================
+   Al agregar un producto al carrito se DESCUENTA del stock en el
+   acto (queda reservado para quien lo puso en el carrito). Si en
+   24 horas no se completa la compra, la reserva caduca: el stock
+   vuelve a la tienda y el producto se quita del carrito sin dejar
+   rastro (como si la compra se hubiera cancelado sola).
+
+   Reglas que aplican en producto.php, carrito.php y checkout.php:
+   - products.stock es el stock DISPONIBLE (ya sin las reservas).
+   - Al aumentar cantidad se descuenta la diferencia; al bajar o
+     quitar se devuelve la diferencia.
+   - Al crear el pedido NO se vuelve a descontar (ya está reservado).
+   - Al cancelar un pedido sí se devuelve el stock completo. */
+
+/* Cuántas horas dura una reserva de carrito antes de caducar. */
+function cart_reserve_hours(): int {
+    return 24;
+}
+
+/* Caduca las reservas viejas: devuelve el stock y limpia el carrito.
+   Se llama al cargar cualquier página (una consulta ligera cuando no
+   hay nada caducado). Los items LEGADOS (created_at NULL, de la versión
+   anterior que descontaba al comprar) se borran sin devolver stock,
+   porque su stock nunca se descontó. Devuelve cuántos items quitó. */
+function cart_expire_old(): int {
+    try {
+        $cutoff = date('Y-m-d H:i:s', time() - cart_reserve_hours() * 3600);
+        $st = db()->prepare('SELECT id, product_id, qty, created_at FROM cart_items WHERE created_at IS NULL OR created_at < ? LIMIT 500');
+        $st->execute([$cutoff]);
+        $rows = $st->fetchAll();
+        if (!$rows) return 0;
+        $quitados = 0;
+        foreach ($rows as $r) {
+            // Los legados (created_at NULL) no devuelven stock: nunca se descontó
+            if (!empty($r['created_at']) && !empty($r['product_id'])) {
+                db()->prepare('UPDATE products SET stock = stock + ? WHERE id = ?')
+                    ->execute([(int)$r['qty'], (int)$r['product_id']]);
+            }
+            db()->prepare('DELETE FROM cart_items WHERE id = ?')->execute([(int)$r['id']]);
+            $quitados++;
+        }
+        return $quitados;
+    } catch (Throwable $e) { return 0; } // nunca debe romper la web
+}
+
+/* ---------- Migración v7: anuncios (news), cuerpo de notificaciones
+   sin límite y carrito con reserva de stock (cart_items.created_at). ---------- */
+function migrate_v7(): void {
+    // Tabla news: historial de anuncios del panel (sin límite de caracteres)
+    if (DB_DRIVER === 'mysql') {
+        db()->exec("CREATE TABLE IF NOT EXISTS news (
+            id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            admin_id INT UNSIGNED NOT NULL,
+            title VARCHAR(200) NOT NULL,
+            body TEXT NULL,
+            recipients INT NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL,
+            INDEX (admin_id), INDEX (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        // notifications.body: de VARCHAR(600) a TEXT (anuncios sin límite)
+        try { db()->exec("ALTER TABLE notifications MODIFY body TEXT NULL"); } catch (Throwable $e) {}
+        try { db()->exec("ALTER TABLE news MODIFY body TEXT NULL"); } catch (Throwable $e) {}
+    } else {
+        db()->exec("CREATE TABLE IF NOT EXISTS news (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            admin_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            body TEXT,
+            recipients INTEGER NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL
+        )");
+    }
+    // cart_items.created_at: marca la hora de la reserva (expira en 24 h).
+    // Los items legados quedan con created_at NULL y cart_expire_old() los
+    // borra sin devolver stock (su stock nunca llegó a descontarse).
+    db_add_column('cart_items', 'created_at', 'DATETIME NULL', 'DATETIME');
+    if (DB_DRIVER === 'mysql') {
+        try { db()->exec("CREATE INDEX idx_cart_created ON cart_items (created_at)"); } catch (Throwable $e) {}
+    }
+    // orders.currency / order_items.currency: moneda del pedido (CUP, USD, ZEL o MIX)
+    db_add_column('orders', 'currency', "VARCHAR(8) NOT NULL DEFAULT 'CUP'", "TEXT NOT NULL DEFAULT 'CUP'");
+    db_add_column('order_items', 'currency', "VARCHAR(8) NOT NULL DEFAULT 'CUP'", "TEXT NOT NULL DEFAULT 'CUP'");
+}
+
+function auto_migrate_v7(): void {
+    static $done = false;
+    if ($done) return;
+    $done = true;
+    if (!db_installed()) return;
+    if (setting_get('v7_migrated') === '1') return;
+    try {
+        migrate_v7();
+        setting_set('v7_migrated', '1');
+    } catch (Throwable $e) { /* la migración nunca debe romper la web */
+    }
 }

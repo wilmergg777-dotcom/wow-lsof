@@ -9,6 +9,7 @@ $adminMenu = [
     'productos.php'  => [icon('package', 16), 'Productos'],
     'tiendas.php'    => [icon('store', 16), 'Mini tiendas'],
     'usuarios.php'   => [icon('users', 16), 'Usuarios'],
+    'noticias.php'   => [icon('megaphone', 16), 'Anuncios'],
     'soporte.php'    => [icon('life-buoy', 16), 'Soporte', $__soportePend],
     'inversiones.php' => [icon('trending-up', 16), 'Inversiones'],
     'mensajeros.php' => [icon('bike', 16), 'Mensajeros KYC'],

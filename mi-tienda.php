@@ -87,15 +87,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $bAcc = trim($_POST['bank_account'] ?? '');
             $bHolder = trim($_POST['bank_holder'] ?? '');
             $bPhone = trim($_POST['bank_phone'] ?? '');
-            if (mb_strlen($bLabel) < 3 || mb_strlen($bBank) < 3 || mb_strlen($bAcc) < 8 || mb_strlen($bHolder) < 3) {
-                flash('Tus datos bancarios son obligatorios: etiqueta, banco, número de cuenta (mínimo 8) y titular. Los necesita el administrador para pagarte tus ventas.', 'err');
+            $bAccNorm = card16_normalize($bAcc);
+            if (mb_strlen($bLabel) < 3 || mb_strlen($bBank) < 3 || !$bAccNorm || mb_strlen($bHolder) < 3) {
+                flash('Tus datos bancarios son obligatorios: etiqueta, banco, tarjeta de 16 dígitos y titular. Con ellos tus clientes te transfieren DIRECTO el dinero de sus compras.', 'err');
                 $bancoOk = false;
             }
         }
         if ($bancoOk) {
             if ($sinBanco) {
                 db()->prepare('INSERT INTO user_bank_accounts (user_id, label, bank_name, account_number, holder, phone, is_active, created_at) VALUES (?,?,?,?,?,?,1,?)')
-                    ->execute([$u['id'], $bLabel, $bBank, $bAcc, $bHolder, $bPhone ?: null, date('Y-m-d H:i:s')]);
+                    ->execute([$u['id'], $bLabel, $bBank, $bAccNorm, $bHolder, $bPhone ?: null, date('Y-m-d H:i:s')]);
                 sec_log('banco_usuario_guardado', 'Cuenta al crear tienda: ' . $bLabel . ' (' . $bBank . ')', (int)$u['id']);
             }
             if ($store) {
@@ -204,11 +205,12 @@ include __DIR__ . '/includes/header.php';
           <input class="input" name="bank_name" required value="<?= e($_POST['bank_name'] ?? '') ?>" placeholder="Ej: Banco Popular de Ahorro"></div>
       </div>
       <div class="row" style="gap:12px">
-        <div style="flex:1;min-width:180px"><label class="f">Número de cuenta *</label>
-          <input class="input" name="bank_account" required minlength="8" value="<?= e($_POST['bank_account'] ?? '') ?>" placeholder="Mínimo 8 dígitos"></div>
+        <div style="flex:1;min-width:180px"><label class="f">Número de tarjeta *</label>
+          <input class="input" name="bank_account" required inputmode="numeric" pattern="[0-9 ]{16,20}" title="16 dígitos" value="<?= e($_POST['bank_account'] ?? '') ?>" placeholder="16 dígitos, ej: 9227 0688 1234 5678"></div>
         <div style="flex:1;min-width:180px"><label class="f">Titular *</label>
           <input class="input" name="bank_holder" required value="<?= e($_POST['bank_holder'] ?? '') ?>" placeholder="Dueño de la cuenta"></div>
       </div>
+      <p class="help">La tarjeta bancaria cubana tiene <b>16 dígitos</b>. Tus clientes transferirán DIRECTO a esta tarjeta cuando te compren: no hay intermediario.</p>
       <div><label class="f">Teléfono de la cuenta (opcional)</label>
         <input class="input" name="bank_phone" value="<?= e($_POST['bank_phone'] ?? '') ?>" placeholder="Ej: +53 5 123 4567"></div>
     <?php else: ?>

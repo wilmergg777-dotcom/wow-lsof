@@ -110,13 +110,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $holder = trim($_POST['holder'] ?? '');
             $phone = trim($_POST['phone'] ?? '');
             $active = isset($_POST['is_active']) ? 1 : 0;
+            $accNorm = card16_normalize($acc);
             if (mb_strlen($label) < 3) flash('Pon una etiqueta (ej: "BPA principal").', 'err');
             elseif (mb_strlen($bank) < 3) flash('Escribe el nombre del banco.', 'err');
-            elseif (mb_strlen($acc) < 8) flash('Escribe el número de cuenta (mínimo 8 dígitos).', 'err');
+            elseif (!$accNorm) flash('La tarjeta debe tener exactamente 16 dígitos (acepta espacios si quieres). Ej: 9227 0688 1234 5678.', 'err');
             elseif (mb_strlen($holder) < 3) flash('Escribe el titular de la cuenta.', 'err');
             else {
                 db()->prepare('INSERT INTO user_bank_accounts (user_id, label, bank_name, account_number, holder, phone, is_active, created_at) VALUES (?,?,?,?,?,?,?,?)')
-                    ->execute([$u['id'], $label, $bank, $acc, $holder, $phone ?: null, $active, date('Y-m-d H:i:s')]);
+                    ->execute([$u['id'], $label, $bank, $accNorm, $holder, $phone ?: null, $active, date('Y-m-d H:i:s')]);
                 sec_log('banco_usuario_guardado', 'Cuenta: ' . $label . ' (' . $bank . ')', (int)$u['id']);
                 flash('Cuenta bancaria guardada. Tus clientes verán estos datos para transferirte el pago de sus compras.', 'ok');
             }
@@ -161,7 +162,7 @@ try {
 include __DIR__ . '/includes/header.php';
 ?>
 <h1 style="color:var(--violet-dark)"><?= icon('user', 26) ?> Mi Cuenta</h1>
-<p class="muted mb">Hola, <?= e($u['name']) ?>. Tu saldo: <b><?= money($u['balance_cup']) ?></b> · <a href="invertir.php">Ver saldo e inversiones</a></p>
+<p class="muted mb">Hola, <?= e($u['name']) ?>.<?php if ($myStore): ?> Tu saldo: <b><?= money($u['balance_cup']) ?></b> · <a href="invertir.php">Ver saldo e inversiones</a><?php else: ?> Si abres tu mini tienda, aquí gestionarás el saldo para pagar su suscripción mensual.<?php endif; ?></p>
 
 <div class="pill-tabs">
   <a href="cuenta.php?tab=datos" class="<?= $tab === 'datos' ? 'on' : '' ?>">Datos personales</a>
@@ -298,8 +299,9 @@ include __DIR__ . '/includes/header.php';
           <input class="input" name="label" required placeholder="Ej: BPA principal, Bandec, etc."></div>
         <div><label class="f">Banco *</label>
           <input class="input" name="bank_name" required placeholder="Ej: Banco Popular de Ahorro"></div>
-        <div><label class="f">Número de cuenta *</label>
-          <input class="input" name="account_number" required minlength="8" placeholder="Mínimo 8 dígitos"></div>
+        <div><label class="f">Número de tarjeta *</label>
+          <input class="input" name="account_number" required inputmode="numeric" pattern="[0-9 ]{16,20}" title="16 dígitos" placeholder="16 dígitos, ej: 9227 0688 1234 5678">
+          <p class="help">Las tarjetas bancarias de Cuba tienen <b>16 dígitos</b>. Puedes escribirlos con o sin espacios.</p></div>
         <div><label class="f">Titular *</label>
           <input class="input" name="holder" required placeholder="Nombre completo del dueño de la cuenta"></div>
         <div><label class="f">Teléfono (opcional)</label>
@@ -326,7 +328,7 @@ include __DIR__ . '/includes/header.php';
           </div>
           <div class="row mt" style="gap:12px;flex-wrap:wrap">
             <div><span class="help">Banco:</span><br><b><?= e($c['bank_name']) ?></b></div>
-            <div><span class="help">Cuenta:</span><br><b><?= e($c['account_number']) ?></b></div>
+            <div><span class="help">Tarjeta:</span><br><b><?= e(card_format($c['account_number'])) ?></b></div>
             <div><span class="help">Titular:</span><br><b><?= e($c['holder']) ?></b></div>
             <?php if ($c['phone']): ?><div><span class="help">Tel:</span><br><b><?= e($c['phone']) ?></b></div><?php endif; ?>
           </div>

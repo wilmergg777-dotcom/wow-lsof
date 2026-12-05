@@ -19,17 +19,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $accion = $_POST['accion'] ?? '';
 
-    /* ---------- Publicar noticia (llega a todos los usuarios registrados) ---------- */
+    /* ---------- Publicar anuncio (llega a todos los usuarios registrados, SIN límite de caracteres) ---------- */
     if ($accion === 'publicar') {
         $titulo = trim($_POST['titulo'] ?? '');
         $descr  = trim($_POST['descripcion'] ?? '');
-        if ($titulo === '' || mb_strlen($titulo) > 160) {
-            flash('Escribe el nombre de la noticia (máximo 160 caracteres).', 'err');
-        } elseif ($descr === '' || mb_strlen($descr) > 500) {
-            flash('Escribe la descripción de la noticia (máximo 500 caracteres).', 'err');
+        if ($titulo === '' || mb_strlen($titulo) > 200) {
+            flash('Escribe el nombre del anuncio (hasta 200 caracteres).', 'err');
+        } elseif ($descr === '') {
+            flash('Escribe el texto del anuncio (sin límite de caracteres).', 'err');
         } else {
             $fecha = date('Y-m-d H:i:s');
-            // Guarda la noticia en el historial del panel.
+            // Guarda el anuncio en el historial del panel (body TEXT: sin límite).
             db()->prepare('INSERT INTO news (admin_id, title, body, recipients, created_at) VALUES (?,?,?,?,?)')
                 ->execute([(int)$admin['id'], $titulo, $descr, 0, $fecha]);
             $newsId = (int)db()->lastInsertId();
@@ -39,8 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute([mb_substr('📢 ' . $titulo, 0, 160), $descr, $fecha]);
             $total = (int)(db()->query('SELECT COUNT(*) c FROM users')->fetch()['c'] ?? 0);
             db()->prepare('UPDATE news SET recipients = ? WHERE id = ?')->execute([$total, $newsId]);
-            sec_log('noticia_publicada', 'Noticia #' . $newsId . ' «' . $titulo . '» enviada a ' . $total . ' usuarios', (int)$admin['id']);
-            flash('Noticia publicada: le llegó a ' . $total . ' usuario(s) registrado(s).', 'ok');
+            sec_log('noticia_publicada', 'Anuncio #' . $newsId . ' «' . $titulo . '» (' . mb_strlen($descr) . ' caracteres) enviado a ' . $total . ' usuarios', (int)$admin['id']);
+            flash('Anuncio publicado: le llegó a ' . $total . ' usuario(s) registrado(s).', 'ok');
         }
         redirect('noticias.php');
     }
@@ -60,43 +60,44 @@ $totalUsuarios = (int)(db()->query('SELECT COUNT(*) c FROM users')->fetch()['c']
 
 include __DIR__ . '/admin-header.php';
 ?>
-<h1 style="color:var(--violet-dark)"><?= icon('megaphone', 26) ?> Noticias</h1>
-<p class="muted mb">Publica un aviso y le llega a <b>todos los usuarios registrados</b> (<?= $totalUsuarios ?> ahora mismo)
-   en la parte de <b>Notificaciones</b> de la web.</p>
+<h1 style="color:var(--violet-dark)"><?= icon('megaphone', 26) ?> Anuncios</h1>
+<p class="muted mb">Publica un anuncio y le llega a <b>todos los usuarios registrados</b> (<?= $totalUsuarios ?> ahora mismo)
+   en la parte de <b>Notificaciones</b> de la tienda (la campanita).</p>
 
 <div class="card mb">
-  <h2 style="margin-top:0"><?= icon('bell', 18) ?> Nueva noticia</h2>
+  <h2 style="margin-top:0"><?= icon('bell', 18) ?> Nuevo anuncio</h2>
+  <p class="help mb">El anuncio llega como notificación a <b>todos los usuarios registrados</b> y aparece en la campanita de la tienda. <b>Sin límite de caracteres</b>: escribe el texto tan largo como quieras.</p>
   <form method="post">
     <?= csrf_field() ?>
     <input type="hidden" name="accion" value="publicar">
     <div class="mb">
-      <label class="help" for="titulo">Nombre de la noticia</label>
-      <input class="input" id="titulo" name="titulo" maxlength="160" required
+      <label class="help" for="titulo">Nombre del anuncio</label>
+      <input class="input" id="titulo" name="titulo" maxlength="200" required
              placeholder="Ejemplo: ¡Nueva zona de entrega en La Habana!" value="<?= e($_POST['titulo'] ?? '') ?>">
     </div>
     <div class="mb">
-      <label class="help" for="descripcion">Descripción de la noticia</label>
-      <textarea class="input" id="descripcion" name="descripcion" maxlength="500" rows="5" required
-                placeholder="Cuenta los detalles de la noticia para los usuarios…"><?= e($_POST['descripcion'] ?? '') ?></textarea>
-      <div class="help" style="margin-top:4px">Máximo 500 caracteres.</div>
+      <label class="help" for="descripcion">Texto del anuncio (sin límite de caracteres)</label>
+      <textarea class="input" id="descripcion" name="descripcion" rows="8" required
+                placeholder="Cuenta los detalles del anuncio para los usuarios… puedes escribir todo el texto que necesites, sin límite."><?= e($_POST['descripcion'] ?? '') ?></textarea>
+      <div class="help" style="margin-top:4px">Sin límite de caracteres.</div>
     </div>
-    <button class="btn btn-violet" type="submit" onclick="return confirmDel('¿Publicar la noticia? Le llegará a todos los usuarios registrados.')">
-      <?= icon('megaphone', 16) ?> Publicar noticia
+    <button class="btn btn-violet" type="submit" onclick="return confirmDel('¿Publicar el anuncio? Le llegará a todos los usuarios registrados.')">
+      <?= icon('megaphone', 16) ?> Publicar anuncio
     </button>
   </form>
 </div>
 
-<h2 style="color:var(--violet-dark)">Noticias publicadas</h2>
+<h2 style="color:var(--violet-dark)">Anuncios publicados</h2>
 <?php if (!$noticias): ?>
-  <div class="card empty">Todavía no has publicado ninguna noticia.</div>
+  <div class="card empty">Todavía no has publicado ningún anuncio.</div>
 <?php else: ?>
   <div class="table-wrap"><table class="tbl">
-    <tr><th>Noticia</th><th>Publicada</th><th>Destinatarios</th><th>Publicado por</th><th></th></tr>
+    <tr><th>Anuncio</th><th>Publicada</th><th>Destinatarios</th><th>Publicado por</th><th></th></tr>
     <?php foreach ($noticias as $n): ?>
       <tr>
         <td>
           <b><?= e($n['title']) ?></b>
-          <div class="help"><?= e($n['body']) ?></div>
+          <div class="help"><?= nl2br(e($n['body'])) ?></div>
         </td>
         <td class="muted" style="white-space:nowrap"><?= e(fdate($n['created_at'])) ?></td>
         <td><span class="badge b-info"><?= (int)$n['recipients'] ?> usuario(s)</span></td>
@@ -105,7 +106,7 @@ include __DIR__ . '/admin-header.php';
           <form method="post"><?= csrf_field() ?>
             <input type="hidden" name="accion" value="eliminar">
             <input type="hidden" name="id" value="<?= (int)$n['id'] ?>">
-            <button class="btn btn-red btn-sm" type="submit" onclick="return confirmDel('¿Eliminar esta noticia del historial?')"><?= icon('x', 14) ?> Eliminar</button>
+            <button class="btn btn-red btn-sm" type="submit" onclick="return confirmDel('¿Eliminar este anuncio del historial?')"><?= icon('x', 14) ?> Eliminar</button>
           </form>
         </td>
       </tr>

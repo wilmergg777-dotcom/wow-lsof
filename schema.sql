@@ -103,7 +103,9 @@ CREATE TABLE IF NOT EXISTS cart_items (
     user_id INT UNSIGNED NOT NULL,
     product_id INT UNSIGNED NOT NULL,
     qty INT NOT NULL DEFAULT 1,
-    UNIQUE KEY uq_cart (user_id, product_id)
+    created_at DATETIME NULL,
+    UNIQUE KEY uq_cart (user_id, product_id),
+    INDEX (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS orders (
@@ -111,6 +113,7 @@ CREATE TABLE IF NOT EXISTS orders (
     code VARCHAR(20) NOT NULL,
     buyer_id INT UNSIGNED NOT NULL,
     total_cup INT NOT NULL,
+    currency VARCHAR(8) NOT NULL DEFAULT 'CUP',
     payment_method VARCHAR(20) NOT NULL DEFAULT 'efectivo',
     transfer_id VARCHAR(80) NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'pendiente',
@@ -149,6 +152,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     store_id INT UNSIGNED NULL,
     title VARCHAR(160) NOT NULL,
     price_cup INT NOT NULL,
+    currency VARCHAR(8) NOT NULL DEFAULT 'CUP',
     qty INT NOT NULL DEFAULT 1,
     photo VARCHAR(300) NULL,
     INDEX (order_id), INDEX (store_id)
@@ -182,11 +186,23 @@ CREATE TABLE IF NOT EXISTS notifications (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
     title VARCHAR(160) NOT NULL,
-    body VARCHAR(600) NULL,
+    body TEXT NULL,
     link VARCHAR(240) NULL,
     is_read TINYINT(1) NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL,
     INDEX (user_id, is_read)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Anuncios del administrador (panel admin → Noticias): le llegan como
+-- notificación a TODOS los usuarios. Sin límite de caracteres (body TEXT).
+CREATE TABLE IF NOT EXISTS news (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    admin_id INT UNSIGNED NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    body TEXT NULL,
+    recipients INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL,
+    INDEX (admin_id), INDEX (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS security_log (

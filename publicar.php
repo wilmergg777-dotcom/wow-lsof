@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $desc = mb_substr(trim($_POST['description'] ?? ''), 0, 2000);
     $price = (int)($_POST['price_cup'] ?? 0);
     $oldPrice = (int)($_POST['old_price_cup'] ?? 0);
-    $currency = ($_POST['currency'] ?? 'CUP') === 'USD' ? 'USD' : 'CUP';
+    $currency = in_array($_POST['currency'] ?? '', ['CUP', 'USD', 'ZEL'], true) ? $_POST['currency'] : 'CUP';
     $paymentMethod = in_array($_POST['payment_method'] ?? '', ['efectivo', 'transferencia', 'ambos'], true)
         ? $_POST['payment_method'] : 'efectivo';
     $stock = max(0, (int)($_POST['stock'] ?? 0));
@@ -135,8 +135,9 @@ include __DIR__ . '/includes/header.php';
           <?php $cur = $editing['currency'] ?? ($_POST['currency'] ?? 'CUP'); ?>
           <option value="CUP" <?= $cur === 'CUP' ? 'selected' : '' ?>>CUP (pesos cubanos)</option>
           <option value="USD" <?= $cur === 'USD' ? 'selected' : '' ?>>USD (dólares)</option>
+          <option value="ZEL" <?= $cur === 'ZEL' ? 'selected' : '' ?>>ZEL (Zelle)</option>
         </select>
-        <p class="help">Elige en qué moneda vas a cobrar este producto.</p>
+        <p class="help">Elige en qué moneda vas a cobrar este producto: CUP, USD o ZEL.</p>
       </div>
       <div style="flex:1;min-width:200px">
         <label class="f">Forma de cobro *</label>

@@ -22,20 +22,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $holder = trim($_POST['holder'] ?? '');
         $phone = trim($_POST['phone'] ?? '');
         $active = isset($_POST['is_active']) ? 1 : 0;
+        $accNorm = card16_normalize($acc);
 
         if (mb_strlen($label) < 3) flash('Pon una etiqueta (ej: "BPA principal").', 'err');
         elseif (mb_strlen($bank) < 3) flash('Escribe el nombre del banco.', 'err');
-        elseif (mb_strlen($acc) < 8) flash('Escribe el número de cuenta (mínimo 8).', 'err');
+        elseif (!$accNorm) flash('La tarjeta debe tener exactamente 16 dígitos (con o sin espacios).', 'err');
         elseif (mb_strlen($holder) < 3) flash('Escribe el titular de la cuenta.', 'err');
         else {
             if ($id > 0) {
                 // Solo el admin dueño puede editar
                 db()->prepare('UPDATE admin_bank_accounts SET label=?, bank_name=?, account_number=?, holder=?, phone=?, is_active=? WHERE id=? AND admin_id=?')
-                    ->execute([$label, $bank, $acc, $holder, $phone ?: null, $active, $id, $admin['id']]);
+                    ->execute([$label, $bank, $accNorm, $holder, $phone ?: null, $active, $id, $admin['id']]);
                 flash('Cuenta bancaria actualizada.', 'ok');
             } else {
                 db()->prepare('INSERT INTO admin_bank_accounts (admin_id, label, bank_name, account_number, holder, phone, is_active, created_at) VALUES (?,?,?,?,?,?,?,?)')
-                    ->execute([$admin['id'], $label, $bank, $acc, $holder, $phone ?: null, $active, date('Y-m-d H:i:s')]);
+                    ->execute([$admin['id'], $label, $bank, $accNorm, $holder, $phone ?: null, $active, date('Y-m-d H:i:s')]);
                 flash('Cuenta bancaria añadida. Los usuarios ya pueden elegirla al invertir.', 'ok');
             }
             sec_log('banco_guardado', 'Cuenta: ' . $label . ' (' . $bank . ')', (int)$admin['id']);
@@ -119,8 +120,8 @@ include __DIR__ . '/admin-header.php';
         <input class="input" name="label" required value="<?= e($editCuenta['label'] ?? '') ?>" placeholder="Ej: BPA principal, Bandec, etc."></div>
       <div><label class="f">Banco *</label>
         <input class="input" name="bank_name" required value="<?= e($editCuenta['bank_name'] ?? '') ?>" placeholder="Ej: Banco Popular de Ahorro"></div>
-      <div><label class="f">Número de cuenta *</label>
-        <input class="input" name="account_number" required value="<?= e($editCuenta['account_number'] ?? '') ?>"></div>
+      <div><label class="f">Número de tarjeta (16 dígitos) *</label>
+        <input class="input" name="account_number" required inputmode="numeric" pattern="[0-9 ]{16,20}" title="16 dígitos" value="<?= e($editCuenta['account_number'] ?? '') ?>" placeholder="Ej: 9227 0688 1234 5678"></div>
       <div><label class="f">Titular *</label>
         <input class="input" name="holder" required value="<?= e($editCuenta['holder'] ?? '') ?>"></div>
       <div><label class="f">Teléfono (opcional)</label>
@@ -148,7 +149,7 @@ include __DIR__ . '/admin-header.php';
         </div>
         <div class="row mt" style="gap:12px;flex-wrap:wrap">
           <div><span class="help">Banco:</span><br><b><?= e($c['bank_name']) ?></b></div>
-          <div><span class="help">Cuenta:</span><br><b><?= e($c['account_number']) ?></b></div>
+          <div><span class="help">Tarjeta:</span><br><b><?= e(card_format($c['account_number'])) ?></b></div>
           <div><span class="help">Titular:</span><br><b><?= e($c['holder']) ?></b></div>
           <?php if ($c['phone']): ?><div><span class="help">Tel:</span><br><b><?= e($c['phone']) ?></b></div><?php endif; ?>
         </div>

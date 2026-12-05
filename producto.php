@@ -33,7 +33,9 @@ $photos = photos_of($p['photos']);
 $off = !empty($p['old_price_cup']) && (int)$p['old_price_cup'] > (int)$p['price_cup'];
 $pct = $off ? round((1 - $p['price_cup'] / $p['old_price_cup']) * 100) : 0;
 
-// Agregar al carrito
+// Agregar al carrito: la cantidad queda RESERVADA (se descuenta del stock
+// en el acto). Si en 24 h no se completa la compra, la reserva caduca y el
+// stock vuelve a la tienda solo (cart_expire_old() en auth.php).
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'agregar') {
     csrf_check();
     $u = require_login('producto.php?id=' . $id);
@@ -41,22 +43,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'agreg
     if ((int)$p['stock'] <= 0) {
         flash('Este producto está agotado.', 'err');
     } else {
-        $qty = min($qty, (int)$p['stock']);
-        // Suma sin pasarse del stock. OJO: no se usa MIN(qty+?,?) en el SQL porque
-        // algunas builds de SQLite lo evalúan mal dentro de UPDATE/ON CONFLICT;
-        // el valor final se calcula aquí en PHP y se guarda con un UPDATE/INSERT simple.
+        // Cuántas unidades tiene ya reservadas este usuario en el carrito
         $hay = db()->prepare('SELECT qty FROM cart_items WHERE user_id = ? AND product_id = ?');
         $hay->execute([$u['id'], $id]);
         $actual = (int)($hay->fetch()['qty'] ?? 0);
+        // Lo que queremos reservar ahora no puede superar el stock disponible
         $nueva = min($actual + $qty, (int)$p['stock']);
-        if ($actual > 0) {
-            db()->prepare('UPDATE cart_items SET qty = ? WHERE user_id = ? AND product_id = ?')
-                ->execute([$nueva, $u['id'], $id]);
-        } else {
-            db()->prepare('INSERT INTO cart_items (user_id, product_id, qty) VALUES (?,?,?)')
-                ->execute([$u['id'], $id, $nueva]);
+        $delta = $nueva - $actual; // unidades nuevas a reservar
+        if ($delta > 0) {
+            // Descuenta del stock SOLO si sigue habiendo disponible (atómico)
+            $st3 = db()->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?');
+            $st3->execute([$delta, $id, $delta]);
+            if ($st3->rowCount() === 0) {
+                flash('Ya no queda stock suficiente de «' . $p['title'] . '».', 'err');
+                redirect('producto.php?id=' . $id);
+            }
         }
-        flash('Agregado al carrito: ' . $p['title'], 'ok');
+        if ($actual > 0) {
+            db()->prepare('UPDATE cart_items SET qty = ?, created_at = ? WHERE user_id = ? AND product_id = ?')
+                ->execute([$nueva, date('Y-m-d H:i:s'), $u['id'], $id]);
+        } else {
+            db()->prepare('INSERT INTO cart_items (user_id, product_id, qty, created_at) VALUES (?,?,?,?)')
+                ->execute([$u['id'], $id, $nueva, date('Y-m-d H:i:s')]);
+        }
+        flash('Agregado al carrito: ' . $p['title'] . ' (reservado por ' . cart_reserve_hours() . ' horas)', 'ok');
         redirect('carrito.php');
     }
 }
@@ -96,7 +106,7 @@ include __DIR__ . '/includes/header.php';
 
     <div class="row mb" style="gap:8px;flex-wrap:wrap">
       <span class="badge b-info"><?= icon('banknote', 14) ?> <?= e(payment_label($p['payment_method'] ?? 'efectivo')) ?></span>
-      <span class="badge b-ok"><?= e(($p['currency'] ?? 'CUP') === 'USD' ? 'Cobro en USD' : 'Cobro en CUP') ?></span>
+      <span class="badge b-ok"><?= e(($p['currency'] ?? 'CUP') === 'USD' ? 'Cobro en USD' : (($p['currency'] ?? 'CUP') === 'ZEL' ? 'Cobro en ZEL' : 'Cobro en CUP')) ?></span>
     </div>
 
     <div class="row mb">

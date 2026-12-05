@@ -75,12 +75,14 @@ function fillMunis(prov, selId, opts) {
         <?php if ($__supOpen > 0): ?><span class="dot"><?= $__supOpen > 9 ? '9+' : $__supOpen ?></span><?php endif; ?>
       </a>
       <?php if ($__user): ?>
-        <!-- Saldo del usuario arriba (visible siempre, como en Amazon/eBay) -->
-        <a class="balance-chip" href="<?= $__up ?>invertir.php" title="Ver mi saldo e inversiones">
+        <!-- Saldo: solo para dueños de mini tiendas (sirve para pagar el alquiler de la tienda) -->
+        <?php if ($__is_seller): ?>
+        <a class="balance-chip" href="<?= $__up ?>invertir.php" title="Mi saldo: para pagar la suscripción de mi mini tienda">
           <?= icon('wallet', 18) ?>
           <span class="balance-chip-lbl">Saldo</span>
           <b><?= money($__user['balance_cup'] ?? 0) ?></b>
         </a>
+        <?php endif; ?>
         <a class="icon-link" href="<?= $__up ?>notificaciones.php" title="Notificaciones">
           <?= icon('bell', 20) ?>
           <?php if ($__unread > 0): ?><span class="dot"><?= $__unread > 9 ? '9+' : $__unread ?></span><?php endif; ?>
@@ -109,7 +111,7 @@ function fillMunis(prov, selId, opts) {
             <a href="<?= $__up ?>ir-tienda.php"><?= icon('home', 16) ?> Ir a la tienda</a>
             <a href="<?= $__up ?>descargar-app.php"><?= icon('home', 16) ?> 📱 App Android</a>
             <a href="<?= $__up ?>pedidos.php"><?= icon('package', 16) ?> Mis Pedidos</a>
-            <a href="<?= $__up ?>invertir.php"><?= icon('trending-up', 16) ?> Saldo e inversiones</a>
+            <?php if ($__is_seller): ?><a href="<?= $__up ?>invertir.php"><?= icon('trending-up', 16) ?> Saldo e inversiones</a><?php endif; ?>
             <a href="<?= $__up ?>vender.php"><?= icon('store', 16) ?> Mi Mini Tienda</a>
             <a href="<?= $__up ?>mensajero-kyc.php"><?= icon('bike', 16) ?> Perfil de mensajero</a>
             <?php if (approved_messenger((int)$__user['id'])): ?><a href="<?= $__up ?>mis-entregas.php"><?= icon('package', 16) ?> Mis entregas</a><?php endif; ?>

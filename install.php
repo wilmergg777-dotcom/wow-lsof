@@ -112,13 +112,16 @@ function create_tables(): void {
                 user_id INT UNSIGNED NOT NULL,
                 product_id INT UNSIGNED NOT NULL,
                 qty INT NOT NULL DEFAULT 1,
-                UNIQUE KEY uq_cart (user_id, product_id)
+                created_at DATETIME NULL,
+                UNIQUE KEY uq_cart (user_id, product_id),
+                INDEX (created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
             "CREATE TABLE IF NOT EXISTS orders (
                 id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                 code VARCHAR(20) NOT NULL,
                 buyer_id INT UNSIGNED NOT NULL,
                 total_cup INT NOT NULL,
+                currency VARCHAR(8) NOT NULL DEFAULT 'CUP',
                 payment_method VARCHAR(20) NOT NULL DEFAULT 'efectivo',
                 transfer_id VARCHAR(80) NULL,
                 status VARCHAR(20) NOT NULL DEFAULT 'pendiente',
@@ -139,6 +142,7 @@ function create_tables(): void {
                 store_id INT UNSIGNED NULL,
                 title VARCHAR(160) NOT NULL,
                 price_cup INT NOT NULL,
+                currency VARCHAR(8) NOT NULL DEFAULT 'CUP',
                 qty INT NOT NULL DEFAULT 1,
                 photo VARCHAR(300) NULL,
                 INDEX (order_id), INDEX (store_id)
@@ -156,11 +160,20 @@ function create_tables(): void {
                 id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                 user_id INT UNSIGNED NOT NULL,
                 title VARCHAR(160) NOT NULL,
-                body VARCHAR(600) NULL,
+                body TEXT NULL,
                 link VARCHAR(240) NULL,
                 is_read TINYINT(1) NOT NULL DEFAULT 0,
                 created_at DATETIME NOT NULL,
                 INDEX (user_id, is_read)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+            "CREATE TABLE IF NOT EXISTS news (
+                id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                admin_id INT UNSIGNED NOT NULL,
+                title VARCHAR(200) NOT NULL,
+                body TEXT NULL,
+                recipients INT NOT NULL DEFAULT 0,
+                created_at DATETIME NOT NULL,
+                INDEX (admin_id), INDEX (created_at)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
             "CREATE TABLE IF NOT EXISTS security_log (
                 id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -319,13 +332,16 @@ function create_tables(): void {
                 user_id INTEGER NOT NULL,
                 product_id INTEGER NOT NULL,
                 qty INTEGER NOT NULL DEFAULT 1,
+                created_at DATETIME,
                 UNIQUE (user_id, product_id)
             )",
+            "CREATE INDEX IF NOT EXISTS idx_cart_created ON cart_items(created_at)",
             "CREATE TABLE IF NOT EXISTS orders (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 code TEXT NOT NULL,
                 buyer_id INTEGER NOT NULL,
                 total_cup INTEGER NOT NULL,
+                currency TEXT NOT NULL DEFAULT 'CUP',
                 payment_method TEXT NOT NULL DEFAULT 'efectivo',
                 transfer_id TEXT,
                 status TEXT NOT NULL DEFAULT 'pendiente',
@@ -347,6 +363,7 @@ function create_tables(): void {
                 store_id INTEGER,
                 title TEXT NOT NULL,
                 price_cup INTEGER NOT NULL,
+                currency TEXT NOT NULL DEFAULT 'CUP',
                 qty INTEGER NOT NULL DEFAULT 1,
                 photo TEXT
             )",
@@ -366,6 +383,14 @@ function create_tables(): void {
                 body TEXT,
                 link TEXT,
                 is_read INTEGER NOT NULL DEFAULT 0,
+                created_at DATETIME NOT NULL
+            )",
+            "CREATE TABLE IF NOT EXISTS news (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                admin_id INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                body TEXT,
+                recipients INTEGER NOT NULL DEFAULT 0,
                 created_at DATETIME NOT NULL
             )",
             "CREATE TABLE IF NOT EXISTS security_log (

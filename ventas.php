@@ -19,6 +19,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $chk->execute([$orderId, $sid]);
     if ((int)$chk->fetch()['c'] === 0) { flash('Ese pedido no tiene productos de tu tienda.', 'err'); redirect('ventas.php'); }
 
+    // ── Revisión de la transferencia del comprador ──
+    // El dueño de la tienda comprueba el ID con su banco: si recibió el dinero,
+    // CONFIRMA (pedido → confirmado); si no, RECHAZA y el comprador envía el ID bueno.
+    $accionVenta = $_POST['accion_venta'] ?? '';
+    if (in_array($accionVenta, ['confirmar_transfer', 'rechazar_transfer'], true)) {
+        $stO = db()->prepare('SELECT * FROM orders WHERE id = ?');
+        $stO->execute([$orderId]);
+        $o = $stO->fetch();
+        if ($o && $o['payment_method'] === 'transferencia' && $o['status'] === 'pendiente' && !empty($o['transfer_id'])) {
+            if ($accionVenta === 'confirmar_transfer') {
+                db()->prepare('UPDATE orders SET status = "confirmado" WHERE id = ?')->execute([$orderId]);
+                notify((int)$o['buyer_id'], 'Transferencia confirmada ✓', 'El dueño de la tienda revisó y CONFIRMÓ la transferencia del pedido ' . $o['code'] . ' (ID: ' . $o['transfer_id'] . '). Tu pedido ya se prepara para la entrega.', 'pedido.php?id=' . $orderId);
+                sec_log('transferencia_confirmada', 'Pedido ' . $o['code'] . ': transferencia ' . $o['transfer_id'] . ' confirmada por ' . $store['name'], (int)$u['id']);
+                flash('Transferencia del pedido ' . $o['code'] . ' CONFIRMADA. El comprador recibió el aviso.', 'ok');
+            } else {
+                db()->prepare('UPDATE orders SET transfer_id = NULL WHERE id = ?')->execute([$orderId]);
+                notify((int)$o['buyer_id'], 'Transferencia sin confirmar', 'El dueño de la tienda no pudo confirmar el ID «' . $o['transfer_id'] . '» del pedido ' . $o['code'] . '. Coordina por teléfono y envía de nuevo el ID correcto desde el detalle del pedido.', 'pedido.php?id=' . $orderId);
+                sec_log('transferencia_rechazada', 'Pedido ' . $o['code'] . ': ID ' . $o['transfer_id'] . ' rechazado por ' . $store['name'], (int)$u['id']);
+                flash('ID de transferencia del pedido ' . $o['code'] . ' rechazado: el comprador deberá enviar el correcto.', 'ok');
+            }
+        }
+        redirect('ventas.php');
+    }
+
     $validos = ['pendiente' => 'pendiente', 'confirmado' => 'confirmado', 'entregado' => 'entregado'];
     if (isset($validos[$new])) {
         // Cambia el estado global del pedido (el comprador lo ve)
@@ -117,7 +141,16 @@ include __DIR__ . '/includes/header.php';
         </div>
         <div style="text-align:right">
           <div class="help">Tu parte</div>
-          <div style="font-weight:800;color:var(--violet-dark)"><?= money($o['mi_parte']) ?></div>
+          <div style="font-weight:800;color:var(--violet-dark)">
+            <?php
+              $misTot = [];
+              foreach ($mis as $mi) {
+                  $c2 = in_array($mi['currency'] ?? 'CUP', ['CUP', 'USD', 'ZEL'], true) ? $mi['currency'] : 'CUP';
+                  $misTot[$c2] = ($misTot[$c2] ?? 0) + ((int)$mi['qty'] * (int)$mi['price_cup']);
+              }
+              foreach ($misTot as $c2 => $t2) echo e(price_label($t2, $c2)) . '<br>';
+            ?>
+          </div>
         </div>
       </div>
       <div class="table-wrap mt"><table class="tbl">
@@ -144,7 +177,34 @@ include __DIR__ . '/includes/header.php';
         <?php elseif ($o['status'] === 'entregado'): ?>
           <span class="badge b-info">★ Esperando que el cliente confirme y valore</span>
         <?php endif; ?>
+        <?php if ($o['payment_method'] === 'transferencia' && $o['status'] === 'pendiente'): ?>
+          <?php if (!empty($o['transfer_id'])): ?>
+            <span class="badge b-info">ID enviado: <?= e($o['transfer_id']) ?> — en revisión</span>
+          <?php else: ?>
+            <span class="badge b-warn">Esperando el ID de la transferencia del comprador</span>
+          <?php endif; ?>
+        <?php endif; ?>
       </div>
+
+      <?php /* Revisión de la transferencia: el dueño confirma o rechaza con su banco */ ?>
+      <?php if ($o['payment_method'] === 'transferencia' && $o['status'] === 'pendiente' && !empty($o['transfer_id'])): ?>
+        <div class="card mt" style="border:2px solid var(--yellow-dark);padding:12px">
+          <b><?= icon('landmark', 16) ?> Transferencia pendiente de revisar (ID: <?= e($o['transfer_id']) ?>)</b>
+          <p class="help mb">Comprueba en tu banco que recibiste el pago con este ID. Si coincide, confírmala para que el pedido avance; si no, recházala y el comprador enviará el ID correcto.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <form method="post" onsubmit="return confirmDel('¿Confirmar que recibiste la transferencia con el ID <?= e($o['transfer_id']) ?>?')"><?= csrf_field() ?>
+              <input type="hidden" name="order_id" value="<?= (int)$o['id'] ?>">
+              <input type="hidden" name="accion_venta" value="confirmar_transfer">
+              <button class="btn btn-green" type="submit" style="font-weight:800"><?= icon('check', 15) ?> Confirmar transferencia</button>
+            </form>
+            <form method="post" onsubmit="return confirmDel('¿Rechazar este ID? El comprador tendrá que revisar y enviar el correcto.')"><?= csrf_field() ?>
+              <input type="hidden" name="order_id" value="<?= (int)$o['id'] ?>">
+              <input type="hidden" name="accion_venta" value="rechazar_transfer">
+              <button class="btn btn-red btn-sm" type="submit"><?= icon('x', 14) ?> No coincide / rechazar</button>
+            </form>
+          </div>
+        </div>
+      <?php endif; ?>
       <div class="row mt" style="gap:8px;flex-wrap:wrap">
         <form method="post" class="row"><?= csrf_field() ?>
           <input type="hidden" name="order_id" value="<?= (int)$o['id'] ?>">

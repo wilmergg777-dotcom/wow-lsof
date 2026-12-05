@@ -1,11 +1,13 @@
 <?php
-/** Checkout: datos de entrega y método de pago (efectivo o transferencia, todo en CUP). */
+/** Checkout: datos de entrega y método de pago (efectivo o transferencia).
+ *  El stock de lo que está en el carrito ya está RESERVADO desde que se
+ *  agregó (descuento al agregar), así que aquí NO se vuelve a descontar. */
 require_once __DIR__ . '/includes/auth.php';
 $u = require_login('checkout.php');
 $page_title = 'Finalizar compra — ' . SITE_NAME;
 
 // Productos del carrito (vivos y con stock)
-$st = db()->prepare('SELECT ci.qty, p.id, p.title, p.price_cup, p.stock, p.photos, p.store_id, s.owner_id AS store_owner, s.name AS store_name, s.trial_until, s.subscription_until
+$st = db()->prepare('SELECT ci.qty, ci.created_at, p.id, p.title, p.price_cup, p.currency, p.payment_method AS prod_payment, p.stock, p.photos, p.store_id, s.owner_id AS store_owner, s.name AS store_name, s.trial_until, s.subscription_until
                      FROM cart_items ci
                      JOIN products p ON p.id = ci.product_id
                      LEFT JOIN stores s ON s.id = p.store_id
@@ -15,10 +17,21 @@ $raw = $st->fetchAll();
 $items = [];
 foreach ($raw as $it) {
     $suspended = !empty($it['store_id']) && store_status(['trial_until' => $it['trial_until'], 'subscription_until' => $it['subscription_until']]) === 'suspendida';
-    if ((int)$it['stock'] <= 0 || $suspended) continue;
+    if ((int)$it['stock'] < 0 || $suspended) continue;
     $items[] = $it;
 }
-$total = array_sum(array_map(fn($i) => $i['price_cup'] * $i['qty'], $items));
+// Totales por moneda (CUP / USD / ZEL): cada producto se cobra en su moneda
+$totales = [];
+$allowEfectivo = true;   // ¿todos los productos aceptan efectivo?
+$allowTransfer = true;   // ¿todos aceptan transferencia?
+foreach ($items as $it) {
+    $cur = in_array($it['currency'] ?? 'CUP', ['CUP', 'USD', 'ZEL'], true) ? $it['currency'] : 'CUP';
+    $totales[$cur] = ($totales[$cur] ?? 0) + ((int)$it['price_cup'] * (int)$it['qty']);
+    $pm = $it['prod_payment'] ?? 'ambos';
+    if ($pm === 'transferencia') $allowEfectivo = false;
+    if ($pm === 'efectivo') $allowTransfer = false;
+}
+$metodoDefault = $allowTransfer ? 'transferencia' : ($allowEfectivo ? 'efectivo' : '');
 
 if (!$items) {
     flash('Tu carrito está vacío.', 'info');
@@ -40,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     if (!rate_limit('checkout', 20, 600)) { flash('Demasiadas operaciones seguidas. Espera unos minutos.', 'err'); redirect('checkout.php'); }
 
-    $metodo = $_POST['metodo'] === 'transferencia' ? 'transferencia' : 'efectivo';
+    $metodo = ($_POST['metodo'] ?? '') === 'transferencia' ? 'transferencia' : 'efectivo';
     $address = trim($_POST['address'] ?? '');
     $province = trim($_POST['province'] ?? '');
     $municipality = trim($_POST['municipality'] ?? '');
@@ -65,55 +78,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($address) < 10) $errores[] = 'Escribe la dirección de entrega completa (calle, número, municipio).';
     if (!$validProv) $errores[] = 'Selecciona la provincia donde vas a recibir el pedido.';
     if (mb_strlen($phone) < 8) $errores[] = 'Escribe un teléfono de contacto válido.';
+    // El método de pago debe ser aceptado por TODOS los productos del carrito
+    if (!$allowEfectivo && !$allowTransfer) {
+        $errores[] = 'Tu carrito mezcla productos que solo aceptan efectivo con productos que solo aceptan transferencia. Deja en el carrito productos compatibles entre sí.';
+    } elseif ($metodo === 'efectivo' && !$allowEfectivo) {
+        $errores[] = 'Alguno de los productos de tu carrito se cobra SOLO por transferencia bancaria: elige transferencia.';
+    } elseif ($metodo === 'transferencia' && !$allowTransfer) {
+        $errores[] = 'Alguno de los productos de tu carrito se cobra SOLO en efectivo: elige efectivo.';
+    }
     if ($metodo === 'transferencia' && $payMissing) $errores[] = 'Alguna tienda de tu carrito todavía no configuró sus datos de transferencia. Elige efectivo o coordina el pago con el vendedor.';
 
     if ($errores) {
         foreach ($errores as $er) flash($er, 'err');
     } else {
-        // Verifica el stock otra vez justo antes de crear el pedido
-        $falla = false;
-        foreach ($items as $it) {
-            $st2 = db()->prepare('SELECT stock, title FROM products WHERE id = ?');
-            $st2->execute([(int)$it['id']]);
-            $row = $st2->fetch();
-            if (!$row || (int)$row['stock'] < (int)$it['qty']) { flash('«' . $row['title'] . '» ya no tiene stock suficiente.', 'err'); $falla = true; }
-        }
-        if (!$falla) {
-            $code = 'VL-' . strtoupper(bin2hex(random_bytes(3)));
-            db()->beginTransaction();
-            try {
-                db()->prepare('INSERT INTO orders (code, buyer_id, total_cup, payment_method, transfer_id, status, address, province, municipality, delivery_lat, delivery_lng, phone, note, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-                    ->execute([$code, $u['id'], $total, $metodo, $metodo === 'transferencia' ? ($transferId ?: null) : null, 'pendiente', $address, $province, $municipality, $latVal, $lngVal, $phone, $note, date('Y-m-d H:i:s')]);
-                $orderId = (int)db()->lastInsertId();
+        $code = 'VL-' . strtoupper(bin2hex(random_bytes(3)));
+        // Moneda del pedido: la de los productos si todos coinciden, MIX si se mezclan
+        $monedas = array_keys($totales);
+        $monedaPedido = count($monedas) === 1 ? $monedas[0] : 'MIX';
+        $totalSuma = array_sum($totales);
+        db()->beginTransaction();
+        try {
+            db()->prepare('INSERT INTO orders (code, buyer_id, total_cup, currency, payment_method, transfer_id, status, address, province, municipality, delivery_lat, delivery_lng, phone, note, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+                ->execute([$code, $u['id'], $totalSuma, $monedaPedido, $metodo, $metodo === 'transferencia' ? ($transferId ?: null) : null, 'pendiente', $address, $province, $municipality, $latVal, $lngVal, $phone, $note, date('Y-m-d H:i:s')]);
+            $orderId = (int)db()->lastInsertId();
 
-                foreach ($items as $it) {
-                    db()->prepare('INSERT INTO order_items (order_id, product_id, store_id, title, price_cup, qty, photo) VALUES (?,?,?,?,?,?,?)')
-                        ->execute([$orderId, (int)$it['id'], $it['store_id'] ? (int)$it['store_id'] : null, $it['title'], (int)$it['price_cup'], (int)$it['qty'], photo_of($it['photos'])]);
-                    db()->prepare('UPDATE products SET stock = stock - ? WHERE id = ?')->execute([(int)$it['qty'], (int)$it['id']]);
-                    db()->prepare('DELETE FROM cart_items WHERE user_id = ? AND product_id = ?')->execute([$u['id'], (int)$it['id']]);
+            foreach ($items as $it) {
+                // Items LEGADOS (carritos de la versión anterior): su stock no
+                // estaba reservado, se descuenta ahora. Los normales ya lo están.
+                $legacy = empty($it['created_at']);
+                if ($legacy) {
+                    db()->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?')
+                        ->execute([(int)$it['qty'], (int)$it['id'], (int)$it['qty']]);
                 }
-                db()->commit();
-            } catch (Throwable $e) {
-                db()->rollBack();
-                throw $e;
+                $cur = in_array($it['currency'] ?? 'CUP', ['CUP', 'USD', 'ZEL'], true) ? $it['currency'] : 'CUP';
+                db()->prepare('INSERT INTO order_items (order_id, product_id, store_id, title, price_cup, currency, qty, photo) VALUES (?,?,?,?,?,?,?,?)')
+                    ->execute([$orderId, (int)$it['id'], $it['store_id'] ? (int)$it['store_id'] : null, $it['title'], (int)$it['price_cup'], $cur, (int)$it['qty'], photo_of($it['photos'])]);
+                db()->prepare('DELETE FROM cart_items WHERE user_id = ? AND product_id = ?')->execute([$u['id'], (int)$it['id']]);
             }
-
-            // Ubicación legible para los avisos
-            $locTxt = province_name($province) . ($municipality ? ' / ' . municipality_name($province, $municipality) : '');
-            // Avisos: comprador, vendedores implicados y administradores
-            notify((int)$u['id'], 'Pedido ' . $code . ' creado', 'Tu pedido por ' . money($total) . ' (' . $metodo . ') quedó pendiente para entregar en ' . $locTxt . '. ' . ($metodo === 'transferencia' ? 'Si aún no enviaste la transferencia, guarda el ID en el detalle del pedido.' : 'Coordinarás el pago en efectivo al entregar.'), 'pedido.php?id=' . $orderId);
-            $sellerIds = [];
-            foreach ($items as $it) if (!empty($it['store_owner'])) $sellerIds[(int)$it['store_owner']] = true;
-            foreach (array_keys($sellerIds) as $sid) {
-                notify($sid, '¡Nueva venta en tu mini tienda!', 'Te compraron productos para el pedido ' . $code . ' con entrega en ' . $locTxt . '. Revísalo en Ventas recibidas.', 'ventas.php');
-            }
-            foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
-                notify((int)$adm['id'], 'Nuevo pedido ' . $code, 'Compra de ' . money($total) . ' por ' . $metodo . ' con entrega en ' . $locTxt . '. Revisa el pedido en el panel.', 'admin/pedidos.php');
-            }
-            sec_log('pedido', 'Pedido ' . $code . ' por ' . money($total) . ' (' . $metodo . ') entrega en ' . $locTxt, (int)$u['id']);
-            flash('¡Pedido ' . $code . ' creado! Revisa los detalles y el pago.', 'ok');
-            redirect('pedido.php?id=' . $orderId);
+            db()->commit();
+        } catch (Throwable $e) {
+            db()->rollBack();
+            throw $e;
         }
+
+        // Resumen legible del total (por moneda) para los avisos
+        $totalTxt = implode(' + ', array_map(fn($c, $t) => number_format((float)$t, 0, ',', ' ') . ' ' . $c, array_keys($totales), $totales));
+        // Ubicación legible para los avisos
+        $locTxt = province_name($province) . ($municipality ? ' / ' . municipality_name($province, $municipality) : '');
+        // Avisos: comprador, vendedores implicados y administradores
+        notify((int)$u['id'], 'Pedido ' . $code . ' creado', 'Tu pedido (' . $totalTxt . ') quedó pendiente para entregar en ' . $locTxt . '. ' . ($metodo === 'transferencia' ? ($transferId ? 'El dueño de la tienda revisará el ID de tu transferencia y la confirmará.' : 'Transfiere a los datos del vendedor y envía el ID desde el detalle del pedido.') : 'Coordinarás el pago en efectivo al entregar.'), 'pedido.php?id=' . $orderId);
+        $sellerIds = [];
+        foreach ($items as $it) if (!empty($it['store_owner'])) $sellerIds[(int)$it['store_owner']] = true;
+        foreach (array_keys($sellerIds) as $sid) {
+            notify($sid, '¡Nueva venta en tu mini tienda!', 'Te compraron productos para el pedido ' . $code . ' con entrega en ' . $locTxt . '. Revísalo en Ventas recibidas.', 'ventas.php');
+        }
+        foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
+            notify((int)$adm['id'], 'Nuevo pedido ' . $code, 'Compra de ' . $totalTxt . ' por ' . $metodo . ' con entrega en ' . $locTxt . '. Revisa el pedido en el panel.', 'admin/pedidos.php');
+        }
+        sec_log('pedido', 'Pedido ' . $code . ' (' . $totalTxt . ') ' . $metodo . ' entrega en ' . $locTxt, (int)$u['id']);
+        flash('¡Pedido ' . $code . ' creado! Revisa los detalles y el pago.', 'ok');
+        redirect('pedido.php?id=' . $orderId);
     }
 }
 
@@ -134,12 +158,14 @@ include __DIR__ . '/includes/header.php';
       <?php foreach ($items as $it): ?>
       <tr>
         <td class="t-title"><?= e($it['title']) ?> <?php if (!empty($it['store_name'])): ?><span class="muted">(<?= e($it['store_name']) ?>)</span><?php endif; ?></td>
-        <td style="white-space:nowrap"><?= (int)$it['qty'] ?> × <?= money($it['price_cup']) ?></td>
+        <td style="white-space:nowrap"><?= (int)$it['qty'] ?> × <?= e(price_label($it['price_cup'], $it['currency'] ?? 'CUP')) ?></td>
       </tr>
       <?php endforeach; ?>
-      <tr><td style="text-align:right;font-weight:800">TOTAL</td><td style="font-size:18px;font-weight:800;color:var(--violet-dark)"><?= money($total) ?></td></tr>
+      <tr><td style="text-align:right;font-weight:800">TOTAL</td><td style="font-size:18px;font-weight:800;color:var(--violet-dark)">
+        <?php foreach ($totales as $cur => $t): ?><?= e(price_label($t, $cur)) ?><br><?php endforeach; ?>
+      </td></tr>
     </table></div>
-    <p class="help mt">Todo el pago es en pesos cubanos (CUP). Puedes pagar en efectivo al recibir o por transferencia bancaria.</p>
+    <p class="help mt">Cada producto se paga en la moneda que eligió su vendedor (CUP, USD o ZEL). Si tu carrito mezcla monedas, pagarás cada grupo al vendedor correspondiente. Puedes pagar en efectivo al recibir o por transferencia bancaria (el dinero va directo al vendedor de cada tienda).</p>
   </div>
 
   <div class="card">
@@ -187,26 +213,36 @@ include __DIR__ . '/includes/header.php';
       </div>
 
       <h2 style="color:var(--violet-dark);font-size:18px;margin:16px 0 4px">Método de pago</h2>
+      <?php if (!$allowEfectivo || !$allowTransfer): ?>
+        <div class="flash flash-info mb">
+          <?php if ($allowTransfer && !$allowEfectivo): ?>Los productos de tu carrito se cobran <b>solo por transferencia bancaria</b> (así lo definió el vendedor al crear la venta).<?php endif; ?>
+          <?php if ($allowEfectivo && !$allowTransfer): ?>Los productos de tu carrito se cobran <b>solo en efectivo</b> (así lo definió el vendedor al crear la venta).<?php endif; ?>
+        </div>
+      <?php endif; ?>
       <div class="pay-methods">
-        <div class="pay-method <?= ($_POST['metodo'] ?? 'efectivo') === 'efectivo' ? 'on' : '' ?>" onclick="pickMethod(this, 'efectivo')">
+        <?php if ($allowEfectivo): ?>
+        <div class="pay-method <?= ($_POST['metodo'] ?? $metodoDefault) === 'efectivo' ? 'on' : '' ?>" onclick="pickMethod(this, 'efectivo')">
           <span class="rad"></span>
-          <div><b><?= icon('banknote', 18) ?> Efectivo</b><small>Pagas en CUP al recibir el pedido.</small></div>
+          <div><b><?= icon('banknote', 18) ?> Efectivo</b><small>Pagas al recibir el pedido, en la moneda acordada con el vendedor.</small></div>
         </div>
-        <div class="pay-method <?= ($_POST['metodo'] ?? '') === 'transferencia' ? 'on' : '' ?>" onclick="pickMethod(this, 'transferencia')">
+        <?php endif; ?>
+        <?php if ($allowTransfer): ?>
+        <div class="pay-method <?= ($_POST['metodo'] ?? $metodoDefault) === 'transferencia' ? 'on' : '' ?>" onclick="pickMethod(this, 'transferencia')">
           <span class="rad"></span>
-          <div><b><?= icon('landmark', 18) ?> Transferencia bancaria</b><small>Transfiere a los datos del vendedor y guarda el ID.</small></div>
+          <div><b><?= icon('landmark', 18) ?> Transferencia bancaria</b><small>Transfiere DIRECTO a los datos del vendedor y guarda el ID.</small></div>
         </div>
+        <?php endif; ?>
       </div>
-      <input type="radio" name="metodo" value="efectivo" id="efectivo" <?= ($_POST['metodo'] ?? 'efectivo') === 'efectivo' ? 'checked' : '' ?> style="display:none">
-      <input type="radio" name="metodo" value="transferencia" id="transferencia" <?= ($_POST['metodo'] ?? '') === 'transferencia' ? 'checked' : '' ?> style="display:none">
+      <input type="radio" name="metodo" value="efectivo" id="efectivo" <?= ($_POST['metodo'] ?? $metodoDefault) === 'efectivo' ? 'checked' : '' ?> style="display:none">
+      <input type="radio" name="metodo" value="transferencia" id="transferencia" <?= ($_POST['metodo'] ?? $metodoDefault) === 'transferencia' ? 'checked' : '' ?> style="display:none">
 
-      <div id="box-transferencia" style="display:<?= ($_POST['metodo'] ?? '') === 'transferencia' ? '' : 'none' ?>">
+      <div id="box-transferencia" style="display:<?= ($_POST['metodo'] ?? $metodoDefault) === 'transferencia' ? '' : 'none' ?>">
         <?php if (!$payMissing): ?>
           <?php if ($cartStores): foreach ($cartStores as $spd): ?>
             <div class="paydata">
               <h3>Transfiere a la tienda <?= e($spd['store_name']) ?> y guarda el ID de la operación</h3>
               <div class="row"><b>Banco:</b><span><?= e($spd['bank']['bank_name']) ?></span></div>
-              <div class="row"><b>Tarjeta/Cuenta:</b><span><?= e($spd['bank']['account_number']) ?></span></div>
+              <div class="row"><b>Tarjeta/Cuenta:</b><span><?= e(card_format($spd['bank']['account_number'])) ?></span></div>
               <div class="row"><b>Titular:</b><span><?= e($spd['bank']['holder']) ?></span></div>
               <div class="row"><b>Teléfono:</b><span><?= e($spd['bank']['phone'] ?? '—') ?></span></div>
             </div>
@@ -229,14 +265,14 @@ include __DIR__ . '/includes/header.php';
         <?php endif; ?>
       </div>
 
-      <div id="box-efectivo" style="display:<?= ($_POST['metodo'] ?? 'efectivo') === 'efectivo' ? '' : 'none' ?>">
+      <div id="box-efectivo" style="display:<?= ($_POST['metodo'] ?? $metodoDefault) === 'efectivo' ? '' : 'none' ?>">
         <div class="paydata">
           <h3>Pago en efectivo</h3>
-          <p style="font-size:14.5px">Al entregar tu pedido pagarás <b><?= money($total) ?></b> en efectivo. Ten el dinero listo y confirma la entrega con el vendedor.</p>
+          <p style="font-size:14.5px">Al entregar tu pedido pagarás <b><?php foreach ($totales as $cur => $t) echo e(price_label($t, $cur)) . ' '; ?></b> en efectivo. Ten el dinero listo y confirma la entrega con el vendedor.</p>
         </div>
       </div>
 
-      <button class="btn btn-yellow mt" type="submit" style="width:100%"><?= icon('check', 18) ?> Confirmar pedido de <?= money($total) ?></button>
+      <button class="btn btn-yellow mt" type="submit" style="width:100%"><?= icon('check', 18) ?> Confirmar pedido de <?php foreach ($totales as $cur => $t) echo e(price_label($t, $cur)) . ' '; ?></button>
     </form>
   </div>
 </div>

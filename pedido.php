@@ -34,6 +34,14 @@ foreach ($items as $it) {
     }
 }
 
+// Totales del pedido por moneda (CUP / USD / ZEL): cada producto se cobra
+// en la moneda que eligió su vendedor al crear la venta.
+$totalesPedido = [];
+foreach ($items as $it) {
+    $cur = in_array($it['currency'] ?? 'CUP', ['CUP', 'USD', 'ZEL'], true) ? $it['currency'] : 'CUP';
+    $totalesPedido[$cur] = ($totalesPedido[$cur] ?? 0) + ((int)$it['price_cup'] * (int)$it['qty']);
+}
+
 // Enviar el ID de la transferencia más tarde (solo el comprador)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'transfer' && $isBuyer) {
     csrf_check();
@@ -42,13 +50,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'trans
         flash('Escribe el ID completo de la transferencia (aparece en el comprobante del banco).', 'err');
     } else {
         db()->prepare('UPDATE orders SET transfer_id = ? WHERE id = ?')->execute([$tid, $id]);
+        // Avisa a los DUEÑOS de las tiendas implicadas: ellos revisan el ID
+        // con su banco y confirman (o rechazan) la transferencia. No hay
+        // intermediario: el dinero va directo del comprador al vendedor.
+        $stOw = db()->prepare('SELECT DISTINCT s.owner_id, s.name FROM order_items oi JOIN stores s ON s.id = oi.store_id WHERE oi.order_id = ? AND oi.store_id IS NOT NULL');
+        $stOw->execute([$id]);
+        foreach ($stOw->fetchAll() as $ow) {
+            notify((int)$ow['owner_id'], 'ID de transferencia para revisar', 'El comprador envió el ID «' . $tid . '» para el pedido ' . $o['code'] . ' (tienda ' . $ow['name'] . '). Revísalo con tu banco y confirma o rechaza la transferencia en Ventas recibidas.', 'ventas.php');
+        }
         foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
             notify((int)$adm['id'], 'ID de transferencia enviado', 'El cliente envió el ID de la transferencia del pedido ' . $o['code'] . ': ' . $tid, 'admin/pedidos.php');
         }
         sec_log('transferencia_enviada', 'Pedido ' . $o['code'] . ': ID ' . $tid, (int)$u['id']);
-        flash('¡Listo! Guardamos el ID de tu transferencia. El administrador la verificará y confirmará tu pedido.', 'ok');
+        flash('¡Listo! Guardamos el ID de tu transferencia. El dueño de la tienda la revisará y te avisará si queda confirmada.', 'ok');
         redirect('pedido.php?id=' . $id);
     }
+}
+// ── Vendedor/administrador: revisar la transferencia del comprador ──
+// El dueño de la tienda comprueba el ID con su banco: si es correcto la
+// CONFIRMA (pedido → confirmado); si no, la RECHAZA (pide el ID bueno).
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isStaff && in_array($_POST['accion'] ?? '', ['confirmar_transfer', 'rechazar_transfer'], true)) {
+    csrf_check();
+    if ($o['payment_method'] === 'transferencia' && $o['status'] === 'pendiente' && !empty($o['transfer_id'])) {
+        if ($_POST['accion'] === 'confirmar_transfer') {
+            db()->prepare('UPDATE orders SET status = "confirmado" WHERE id = ?')->execute([$id]);
+            notify((int)$o['buyer_id'], 'Transferencia confirmada ✓', 'El dueño de la tienda revisó y CONFIRMÓ la transferencia del pedido ' . $o['code'] . ' (ID: ' . $o['transfer_id'] . '). Tu pedido ya se prepara para la entrega.', 'pedido.php?id=' . $id);
+            sec_log('transferencia_confirmada', 'Pedido ' . $o['code'] . ': transferencia ' . $o['transfer_id'] . ' confirmada', (int)$u['id']);
+            flash('Transferencia CONFIRMADA: el comprador recibió el aviso y el pedido pasa a «confirmado».', 'ok');
+        } else {
+            db()->prepare('UPDATE orders SET transfer_id = NULL WHERE id = ?')->execute([$id]);
+            notify((int)$o['buyer_id'], 'Transferencia sin confirmar', 'El dueño de la tienda no pudo confirmar el ID «' . $o['transfer_id'] . '» del pedido ' . $o['code'] . '. Coordinar por teléfono y enviar de nuevo el ID correcto desde este pedido.', 'pedido.php?id=' . $id);
+            sec_log('transferencia_rechazada', 'Pedido ' . $o['code'] . ': ID ' . $o['transfer_id'] . ' rechazado', (int)$u['id']);
+            flash('Transferencia NO confirmada: el comprador recibió un aviso para enviar el ID correcto.', 'ok');
+        }
+        redirect('pedido.php?id=' . $id);
+    }
+    redirect('pedido.php?id=' . $id);
 }
 // Cancelar el pedido si sigue pendiente (solo el comprador)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'cancelar' && $isBuyer) {
@@ -181,10 +218,12 @@ include __DIR__ . '/includes/header.php';
             <?php if (!empty($it['sid'])): ?><a class="help" href="tienda.php?id=<?= (int)$it['sid'] ?>">Tienda: <?= e($it['store_name']) ?></a><?php endif; ?>
           </div>
         </td>
-        <td style="white-space:nowrap"><?= (int)$it['qty'] ?> × <?= money($it['price_cup']) ?></td>
+        <td style="white-space:nowrap"><?= (int)$it['qty'] ?> × <?= e(price_label($it['price_cup'], $it['currency'] ?? 'CUP')) ?></td>
       </tr>
       <?php endforeach; ?>
-      <tr><td style="text-align:right;font-weight:800">TOTAL</td><td style="font-weight:800;color:var(--violet-dark)"><?= money($o['total_cup']) ?></td></tr>
+      <tr><td style="text-align:right;font-weight:800">TOTAL</td><td style="font-weight:800;color:var(--violet-dark)">
+        <?php foreach ($totalesPedido as $cur => $t): ?><?= e(price_label($t, $cur)) ?><br><?php endforeach; ?>
+      </td></tr>
     </table></div>
   </div>
 
@@ -218,7 +257,7 @@ include __DIR__ . '/includes/header.php';
           <h3>Datos para transferir a la tienda <?= e($spp['name']) ?></h3>
           <?php if ($spp['data']): ?>
             <div class="row"><b>Banco:</b><span><?= e($spp['data']['bank']['bank_name']) ?></span></div>
-            <div class="row"><b>Tarjeta/Cuenta:</b><span><?= e($spp['data']['bank']['account_number']) ?></span></div>
+            <div class="row"><b>Tarjeta/Cuenta:</b><span><?= e(card_format($spp['data']['bank']['account_number'])) ?></span></div>
             <div class="row"><b>Titular:</b><span><?= e($spp['data']['bank']['holder']) ?></span></div>
             <div class="row"><b>Teléfono:</b><span><?= e($spp['data']['bank']['phone'] ?? '—') ?></span></div>
           <?php else: ?>
@@ -226,12 +265,12 @@ include __DIR__ . '/includes/header.php';
           <?php endif; ?>
         </div>
       <?php endforeach; ?>
-        <p class="help">El dinero de la transferencia va directo al vendedor de la tienda. La plataforma no intermedia el pago de las ventas: solo cobra la suscripción mensual a la tienda.</p>
+        <p class="help">El dinero de la transferencia va DIRECTO del comprador al dueño de la tienda: no hay intermediario. La plataforma solo cobra la suscripción mensual de la mini tienda.</p>
       <?php else: ?>
         <div class="paydata">
           <h3>Datos para transferir</h3>
           <div class="row"><b>Banco:</b><span><?= e($pay['bank_name'] ?? '—') ?></span></div>
-          <div class="row"><b>Tarjeta:</b><span><?= e($pay['card_number'] ?? '—') ?></span></div>
+          <div class="row"><b>Tarjeta:</b><span><?= e(card_format($pay['card_number'] ?? null)) ?></span></div>
           <div class="row"><b>Titular:</b><span><?= e($pay['holder'] ?? '—') ?></span></div>
           <div class="row"><b>Teléfono:</b><span><?= e($pay['phone'] ?? '—') ?></span></div>
         </div>
@@ -239,6 +278,11 @@ include __DIR__ . '/includes/header.php';
       <div class="row mb">
         <b>ID de la transferencia:</b>
         <span><?= $o['transfer_id'] ? '<span class="badge b-ok">' . e($o['transfer_id']) . '</span>' : '<span class="badge b-warn">Sin enviar</span>' ?></span>
+        <?php if ($o['transfer_id'] && $o['status'] === 'pendiente'): ?>
+          <span class="badge b-info"><?= icon('eye', 13) ?> En revisión del dueño de la tienda</span>
+        <?php elseif ($o['transfer_id'] && $o['status'] === 'confirmado'): ?>
+          <span class="badge b-ok"><?= icon('check', 13) ?> Transferencia confirmada por el dueño</span>
+        <?php endif; ?>
       </div>
       <?php if ($isBuyer && !$o['transfer_id'] && $o['status'] === 'pendiente'): ?>
         <form method="post"><?= csrf_field() ?>
@@ -248,8 +292,25 @@ include __DIR__ . '/includes/header.php';
             <input class="input" name="transfer_id" placeholder="Ej: TB 0012345678" required style="max-width:280px">
             <button class="btn btn-violet" type="submit">Guardar ID</button>
           </div>
-          <p class="help mt">El ID aparece en el comprobante del banco o de la app de transferencia (Transfermóvil, EnZona…).</p>
+          <p class="help mt">El ID aparece en el comprobante del banco o de la app de transferencia (Transfermóvil, EnZona…). Al enviarlo, el dueño de la tienda recibe un aviso y la revisa.</p>
         </form>
+      <?php endif; ?>
+      <?php /* Vendedor / administrador: confirmar o rechazar la transferencia */ ?>
+      <?php if ($isStaff && $o['transfer_id'] && $o['status'] === 'pendiente'): ?>
+        <div class="card mt" style="border:2px solid var(--yellow-dark);padding:12px">
+          <b><?= icon('landmark', 16) ?> Revisión de la transferencia</b>
+          <p class="help mb">Comprueba en tu banco que recibiste el importe del pedido con el ID «<?= e($o['transfer_id']) ?>». Si coincide, confírmala; si no, recházala y el comprador deberá enviar el ID correcto.</p>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <form method="post" onsubmit="return confirmDel('¿Confirmar que recibiste la transferencia con el ID <?= e($o['transfer_id']) ?>?')"><?= csrf_field() ?>
+              <input type="hidden" name="accion" value="confirmar_transfer">
+              <button class="btn btn-green" type="submit" style="font-weight:800"><?= icon('check', 15) ?> Confirmar transferencia</button>
+            </form>
+            <form method="post" onsubmit="return confirmDel('¿Rechazar este ID? El comprador tendrá que revisar y enviar el correcto.')"><?= csrf_field() ?>
+              <input type="hidden" name="accion" value="rechazar_transfer">
+              <button class="btn btn-red btn-sm" type="submit"><?= icon('x', 14) ?> No coincide / rechazar</button>
+            </form>
+          </div>
+        </div>
       <?php endif; ?>
     <?php endif; ?>
 

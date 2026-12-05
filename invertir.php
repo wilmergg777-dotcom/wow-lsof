@@ -1,16 +1,19 @@
 <?php
 /**
  * ============================================================
- * INVERSIONES
+ * SALDO E INVERSIONES (solo para DUEÑOS de mini tiendas)
  * ============================================================
- * Flujo:
- *  1. El usuario solicita una inversión (monto). Opcionalmente elige a qué admin
+ * Este saldo NO sirve para comprar productos: sirve únicamente
+ * para que el dueño de una mini tienda acredite dinero en su
+ * cuenta dentro de la tienda y pague el ALQUILER (suscripción
+ * mensual) de su mini tienda. El flujo:
+ *  1. El dueño solicita una inversión (monto). Opcionalmente elige a qué admin
  *     transferir (de los admins con cuentas bancarias activas).
- *  2. Se notifica a TODOS los admins. El primero que la acepta la "bloquea"
- *     (accepted_admin_id), y a los demás les desaparece de su cola.
- *  3. Al usuario le llegan los datos bancarios del admin que aceptó.
- *  4. El usuario hace la transferencia bancaria y registra el código de transferencia.
- *  5. El admin valida el código: si coincide con su banco, aprueba; si no, cancela.
+ *  2. Se notifica a TODOS los admins. El primero que la acepta la "bloquea".
+ *  3. Al dueño le llegan los datos bancarios del admin que aceptó.
+ *  4. Hace la transferencia bancaria y registra el código de transferencia.
+ *  5. El admin valida el código: si coincide con su banco, aprueba y acredita
+ *     el saldo; ese saldo solo se puede gastar pagando la suscripción.
  *
  * Estados de una inversión:
  *  - solicitada   : recién pedida, esperando que un admin la acepte
@@ -22,8 +25,8 @@
  * ============================================================
  */
 require_once __DIR__ . '/includes/auth.php';
-$u = require_login('invertir.php');
-$page_title = 'Invertir — ' . SITE_NAME;
+$u = require_seller();
+$page_title = 'Saldo e inversiones — ' . SITE_NAME;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -143,7 +146,7 @@ if ($verInv && $verInv['accepted_admin_id']) {
 include __DIR__ . '/includes/header.php';
 ?>
 <h1 style="color:var(--violet-dark)"><?= icon('trending-up', 26) ?> Saldo e inversiones</h1>
-<p class="muted mb">Solicita una inversión. Un administrador la aceptará, te enviará sus datos bancarios, transfieres y subes el código de transferencia para que lo valide. Al aprobarse, el saldo se acredita aquí mismo.</p>
+<p class="muted mb">Esta página es <b>solo para dueños de mini tiendas</b>: el saldo que acreditas aquí sirve únicamente para <b>pagar el alquiler (suscripción mensual) de tu mini tienda</b>. No se puede usar para comprar productos. Solicitas la inversión, un administrador la acepta, transfieres DIRECTO a su cuenta y subes el código para que lo valide.</p>
 
 <!-- Saldo disponible (antes estaba en la billetera; ahora todo se gestiona desde aquí) -->
 <div class="card mb" style="max-width:640px;background:linear-gradient(135deg,var(--violet-light),var(--violet-dark));color:#fff">
