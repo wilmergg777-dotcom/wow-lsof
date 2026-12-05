@@ -469,7 +469,7 @@ public class LoginGate {
             c.setReadTimeout(20000);
             c.setDoOutput(true);
             c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            c.setRequestProperty("User-Agent", "MC4-APK/0.4");
+            c.setRequestProperty("User-Agent", "MC4-APK/0.5");
             byte[] datos = cuerpo.getBytes("UTF-8");
             c.setFixedLengthStreamingMode(datos.length);
             java.io.OutputStream salida = c.getOutputStream();
@@ -494,7 +494,7 @@ public class LoginGate {
             c.setRequestMethod("GET");
             c.setConnectTimeout(12000);
             c.setReadTimeout(20000);
-            c.setRequestProperty("User-Agent", "MC4-APK/0.4");
+            c.setRequestProperty("User-Agent", "MC4-APK/0.5");
             int codigo = c.getResponseCode();
             java.io.InputStream entrada = (codigo >= 200 && codigo < 300)
                     ? c.getInputStream() : c.getErrorStream();

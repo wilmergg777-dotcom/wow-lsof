@@ -19,6 +19,83 @@ lanzadora `.MC4`, `SplashScreenActivity`, `GameInstaller`, `GLiveHTML`,
 `IGPFreemiumActivity`, Billing y Facebook — la estructura Java original de
 Gameloft (no hay loader de terceros).
 
+## APK v0.5 — CAMPAÑA BLOQUEADA + TODO EL TRÁFICO HACIA EL VPS (2026-12-05)
+
+**Archivo:** `MC4-Servidor-v0.5.apk` (27 650 013 B, MD5
+`3e94edc5ea4930a096e71274ac4e9d22`) — entrega:
+**<https://gofile.io/d/jiE0pU2l>**. Misma firma del proyecto que v0.4: se
+instala encima sin desinstalar. versionCode/Name intactos (12329 /
+`1.2.3e`), así que los nombres de las OBB siguen válidos. La OBB NO cambia:
+no hay que volver a bajar los 2 GB.
+
+### 1) Campaña fuera, multijugador intacto (cirugía nativa)
+
+Los menús de MC4 son movies gameswf dentro de los packs `.obfs` de la OBB
+(inalcanzables sin descifrar), pero **la librería exporta los símbolos** de
+los handlers de cada botón. Se neutralizó la ENTRADA de campaña con un
+retorno inmediato en el prólogo de tres funciones de `libModernCombat4.so`
+(ARM32: `bx lr` 4 B; x86: `ret` 1 B; se devuelve antes de tocar la pila):
+
+| Handler | Vaddr ARM32 | Vaddr x86 | Qué era |
+| --- | --- | --- | --- |
+| `onEnteringCampaign` | `0x007589FC` | `0x00832140` | botón CAMPAÑA del menú principal (espejo de `onEnteringMultiplayer`) |
+| `onStartNewCampaign` | `0x0075ECBC` | `0x0083C670` | «nueva partida» de campaña |
+| `onContinueCampaign` | `0x0075EA58` | `0x0083C3B0` | «continuar» campaña |
+
+NO se toca nada del multijugador (`onEnteringMultiplayer`,
+`onStartMatchmaking`, `onJoinCustomGame`, `onAskForMPMaps`, `enterMPMode`,
+`onStartGame`…) ni `onAskForCampaignMaps` (su pantalla queda inalcanzable).
+El botón CAMPAÑA queda inerte: sin pantalla, sin avisos, sin misiones.
+Mapas, armas, acciones y modos multijugador: intactos (no se tocó un byte
+de lógica de MP ni de los packs de datos). Script:
+[`patch_v05_nativo.py`](../../scripts) + inspección previa con capstone
+(`inspeccion_prologos_v05.py`).
+
+### 2) Todos los servicios de Gameloft → astroio.duckdns.org
+
+Parcheo literal en sitio (el ELF no se desplaza ni un byte; relleno NUL
+cuando el host nuevo es más corto):
+
+- **Nativo**: `gllive.gameloft.com` (mismos 19 caracteres) →
+  `astroio.duckdns.org` — `/ope/ServerConfig.php`,
+  `/ope/GenericXPlayer_v1.php`; `mc4.eve.gameloft.com:20001` (host+puerto
+  como un bloque) → `astroio.duckdns.org:20001`;
+  `game-portal.gameloft.com/android/1597/public/scripts` →
+  `astroio.duckdns.org/…`; todas las URL de `201205igp.gameloft.com`
+  (avisos/ofertas → silencio). Excepciones: `gdid.gameloft.com` (no cabe:
+  17→19; el juego usa ID local), `www.gameloft.com/privacy-notice` (legal).
+- **Java (smali)**: `livewebapp.gameloft.com` (XPlayer/GLiveHTML:
+  `ckecklogin.php`, `settings.php`, `unlock.php`, `glive3d/`),
+  `201205igp.gameloft.com`, `secure.gameloft.com/tryandbuy/notifications/`
+  y `/android/3g_carrier.php` → `astroio.duckdns.org`. Los enlaces legales
+  y Google Play no se tocan. Script: [`patch_v05_smali.py`](../../scripts).
+- **`res/raw/data.txt`**: `DYNAMIC:http://dl.gameloft.com/…` →
+  `https://astroio.duckdns.org/partners/androidmarket/d.cdn.php`.
+
+### 3) Login (sin cambios respecto a v0.4) y verificación
+
+LoginGate v0.5 (UA `MC4-APK/0.5`) contra `POST /MC4/api/login.php` +
+`/api/token.php` + aviso de `/api/version.php`. Comprobaciones en vivo del
+VPS al construir: `version.php` → `{"ok":true,"version":"1.2.3"}`;
+`login.php` con credenciales falsas → rechazo correcto (MySQL `mc4_web`);
+`registro.php` → HTTP 200. **Pendiente en el VPS**: `/ope/*`, `/scripts/*`
+y `game-portal` responden 404 y el puerto **20001 está cerrado** — se
+entrega `mc4-emulador-fase1-stub.zip` (28 stubs PHP capturadores + LEEME de
+despliegue): responde 200 vacío (avisos en silencio) y registra cada
+petición real del juego en `mc4-peticiones.log` para construir el emulador
+real (fase 2). El puerto 20001 (servidor de partida EVE) es fase 2.
+
+### 4) Técnica de construcción (misma cirugía que v0.4, extendida)
+
+Las 215 entradas de la APK original se conservan byte a byte salvo 4:
+`classes.dex` (apktool: enganche LoginGate + URLs v0.5), `data.txt` y las
+DOS `libModernCombat4.so` (campaña + endpoints); se añade `classes2.dex`
+(STORED). `zipalign -f 4` + `apksigner` con `firma/mc4.keystore`. Scripts:
+[`construir_mc4_v05.sh`](../../scripts) +
+[`cirugia_mc4_v05.py`](../../scripts). Verificación final sobre el archivo
+entregado: 12/12 comprobaciones OK (6 offsets de campaña, GLive/EVE→VPS,
+cero residuos gameloft, LoginGate presente, integridad ZIP, firma).
+
 ## APK v0.4 — primera entrega sobre la base nueva
 
 **Archivo:** `MC4-Servidor-v0.4.apk` (27 650 013 B) — construida el
