@@ -1,0 +1,20 @@
+[Unit]
+Description=MC4 — Sincroniza cuentas entre la web (MySQL) y el servidor de juego
+# WEB UNIFICADA: la web, phpMyAdmin y el juego comparten las mismas cuentas.
+# Las de la web/phpMyAdmin llegan al juego y las creadas en el juego
+# entran en la base de datos (cada 5 minutos, sin tocar personajes).
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Edita estas 3 líneas al instalar (unificar-web.sh las rellena solo):
+Environment=WEB_URL=http://82.29.53.143
+Environment=CLAVE_SERVIDOR=CAMBIA_ESTA_CLAVE_DE_SERVIDOR
+Environment=DIR_CUENTAS=/var/lib/mc4/datos/cuentas
+ExecStart=/usr/bin/python3 /opt/mc4/sincronizar_cuentas.py --web ${WEB_URL} --clave ${CLAVE_SERVIDOR} --dir ${DIR_CUENTAS} --intervalo 300
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

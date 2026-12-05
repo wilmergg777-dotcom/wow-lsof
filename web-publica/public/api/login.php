@@ -12,7 +12,8 @@
  *   "ok": true,
  *   "token": "hex de 64 caracteres (sesión de juego, válida 7 días)",
  *   "expira": "2026-12-11 20:00:00",
- *   "jugador": { "id": 1, "usuario": "...", "bajas": 0, "muertes": 0, "partidas": 0 }
+ *   "jugador": { "id": 1, "usuario": "...", "bajas": 0, "muertes": 0, "partidas": 0, "rol": "jugador" }
+ *              (rol: "jugador" | "admin" — los admins ven el PANEL ADMIN en la web)
  * }
  *
  * La APK guarda el token y lo envía en las demás llamadas
@@ -61,7 +62,7 @@ registrar_intento($usuario, $ip, true);
 mantenimiento_rapido();
 
 $st = $db->prepare(
-    'SELECT id, usuario, bajas, muertes, partidas_jugadas FROM cuentas WHERE id = ? LIMIT 1'
+    'SELECT id, usuario, bajas, muertes, partidas_jugadas, rol FROM cuentas WHERE id = ? LIMIT 1'
 );
 $st->execute([$c['id']]);
 $j = $st->fetch();
@@ -76,5 +77,6 @@ json_respuesta([
         'bajas'    => (int) $j['bajas'],
         'muertes'  => (int) $j['muertes'],
         'partidas' => (int) $j['partidas_jugadas'],
+        'rol'      => $j['rol'] ?? 'jugador',
     ],
 ]);

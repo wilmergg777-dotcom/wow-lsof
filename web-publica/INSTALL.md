@@ -242,7 +242,9 @@ a2ensite mc4-tienda && apache2ctl configtest && systemctl reload apache2
 | API health | `http://82.29.53.143/api/health.php` | `{"status":"ok","db":"conectada",...}` |
 | Registro | `http://82.29.53.143/registro.php` | Crear cuenta de jugador |
 | Partidas | `http://82.29.53.143/partidas.php` | Lista en vivo (vacía al principio) |
-| Panel | `http://82.29.53.143/panel/` o `:5000` | Panel de siempre, intacto |
+| Web del servidor (admins) | `http://82.29.53.143/servidor.php` | Estado, partidas en vivo y BD — con botón PANEL ADMIN en la barra |
+| Gestión de cuentas (admins) | `http://82.29.53.143/admin.php` | Crear admins, roles, ban, reset de clave |
+| `/panel/` (antiguo) | `http://82.29.53.143/panel/` | Redirige a `servidor.php` (la web de :5000 ya no hace falta) |
 | Xnova | `http://astroio.duckdns.org/` | Igual que siempre (sin cambios) |
 | royalbet | `http://royalbet.duckdns.org/` | Igual que siempre (sin cambios) |
 | APK | `http://astroio.duckdns.org/de/MC4.apk` | Descarga de la APK (sin cambios) |
@@ -259,6 +261,30 @@ systemctl daemon-reload
 systemctl enable --now mc4-agente.service
 journalctl -u mc4-agente -n 20      # para ver cómo va
 ```
+
+### 6. WEB UNIFICADA — una sola web, una sola base de datos (recomendado)
+
+La web del servidor (antes Node/MongoDB en :5000) ya NO es una web aparte:
+vive dentro de esta misma web (`servidor.php` y `admin.php`) con la MISMA
+base de datos MySQL, y las cuentas de la web y del juego se sincronizan.
+Para desplegarlo en una instalación ya hecha:
+
+```bash
+sudo bash unificar-web.sh
+```
+
+(Actualiza archivos, aplica la migración SQL de la columna `rol`, instala el
+servicio de sincronización `mc4-cuentas.service` y redirige `/panel/` a
+`servidor.php`.) Para una instalación NUEVA con `instalar-web-publica.sh`
+ya sale todo así; solo falta importar `sql/mc4_web.sql` (que ya incluye
+`rol`) y crear el admin:
+
+```sql
+UPDATE cuentas SET rol = 'admin' WHERE usuario = 'TUUSUARIO';
+```
+
+Detalles completos (roles, botón PANEL ADMIN, sincronización de cuentas
+web ↔ juego, problemas típicos) en `LEEME-UNIFICACION.md` del repositorio.
 
 ## Reparar la web tras un borrado o error (reparador de los 2 problemas)
 
@@ -310,6 +336,8 @@ Variables opcionales (por si tus rutas son distintas):
 | `/api/registro.php` | POST | (desactivado) | Crear cuenta desde el juego (por plan: solo desde la web) |
 | `/api/ping.php` | POST | agente (X-Server-Key) | Reporta jugadores conectados y salas |
 | `/api/reportar.php` | POST | servidor (X-Server-Key) | Alta/actualización de partidas en curso |
+| `/api/cuentas_servidor.php` | GET | sincronizador (X-Server-Key) | Exporta las cuentas (SQL) para el servidor de juego |
+| `/api/importar_cuentas.php` | POST | sincronizador (X-Server-Key) | Da de alta en la web las cuentas creadas en el juego |
 
 ## Preguntas rápidas
 

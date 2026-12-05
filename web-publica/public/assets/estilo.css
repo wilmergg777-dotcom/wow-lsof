@@ -111,6 +111,16 @@ code {
   border: 1px solid var(--borde);
 }
 .btn-vacio:hover { border-color: var(--acento); color: var(--acento); }
+/* ── Web unificada: botón PANEL ADMIN (solo admins) y acciones de tabla ── */
+.btn-admin {
+  background: linear-gradient(180deg, #e5484d, #b02a2e);
+  color: #fff;
+  font-weight: 800;
+}
+.btn-admin:hover { filter: brightness(1.15); }
+.acciones-tabla { display: flex; gap: 6px; flex-wrap: wrap; }
+.aviso { border: 1px solid var(--borde); border-radius: 4px; padding: 12px 16px; margin: 0 0 20px; }
+.aviso ul { margin: 0; padding-left: 18px; }
 
 /* ── Página ─────────────────────────────────────────────────────── */
 .pagina {

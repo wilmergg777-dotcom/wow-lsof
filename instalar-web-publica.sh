@@ -202,9 +202,8 @@ $ALIAS_DE
 $BLOQUE_PHP
 
     # El panel de administración (Node, puerto 5000) sigue disponible aquí:
-    ProxyPreserveHost Off
-    ProxyPass /panel/ http://127.0.0.1:5000/
-    ProxyPassReverse /panel/ http://127.0.0.1:5000/
+    # WEB UNIFICADA: la parte admin vive en esta misma web (/servidor.php).
+    RedirectMatch permanent ^/panel/$ http://${IP_PUBLICA}/servidor.php
 
     <Directory /var/www/mc4-publica/public>
         Options -Indexes

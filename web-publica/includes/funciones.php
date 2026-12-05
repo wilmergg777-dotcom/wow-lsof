@@ -57,7 +57,7 @@ function cuenta_actual(): ?array
     }
     $db = db();
     $st = $db->prepare(
-        'SELECT id, usuario, correo, creado, ultimo_acceso, bajas, muertes, partidas_jugadas, estado
+        'SELECT id, usuario, correo, creado, ultimo_acceso, bajas, muertes, partidas_jugadas, estado, rol
          FROM cuentas WHERE id = ? LIMIT 1'
     );
     $st->execute([$_SESSION['cuenta_id']]);
@@ -77,6 +77,41 @@ function exigir_cuenta(): array
         exit;
     }
     return $c;
+}
+
+/* ── Administradores (rol='admin' en la tabla cuentas) ─────────────── */
+
+/** ¿La cuenta conectada es administrador? El rol se guarda en MySQL
+ *  (tabla cuentas, columna rol): también se puede poner con phpMyAdmin:
+ *  UPDATE cuentas SET rol='admin' WHERE usuario='TUUSUARIO'; */
+function es_admin(): bool
+{
+    $c = cuenta_actual();
+    return $c !== null && ($c['rol'] ?? 'jugador') === 'admin';
+}
+
+/** Exige sesión de ADMIN; si no, aviso y vuelta al inicio. */
+function exigir_admin(): array
+{
+    $c = exigir_cuenta();
+    if (($c['rol'] ?? 'jugador') !== 'admin') {
+        iniciar_sesion();
+        $_SESSION['aviso'] = 'Esa sección es solo para administradores.';
+        header('Location: index.php');
+        exit;
+    }
+    return $c;
+}
+
+/** True si la tabla cuentas ya tiene la columna rol (migración aplicada). */
+function hay_columna_rol(PDO $db): bool
+{
+    try {
+        $db->query('SELECT rol FROM cuentas LIMIT 1');
+        return true;
+    } catch (PDOException $e) {
+        return false;
+    }
 }
 
 /* ── Validación ────────────────────────────────────────────────────── */

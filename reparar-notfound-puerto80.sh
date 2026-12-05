@@ -302,9 +302,8 @@ $ALIAS_DE
 
 $BLOQUE_PHP
 
-    ProxyPreserveHost Off
-    ProxyPass /panel/ http://127.0.0.1:5000/
-    ProxyPassReverse /panel/ http://127.0.0.1:5000/
+    # WEB UNIFICADA: la parte admin vive en esta misma web (/servidor.php).
+    RedirectMatch permanent ^/panel/$ http://${IP_PUBLICA}/servidor.php
 
     <Directory $MC4_DIR/public>
         Options -Indexes

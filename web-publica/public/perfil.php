@@ -42,6 +42,21 @@ require __DIR__ . '/../includes/cabecera.php';
   <div class="tarjeta-estado"><h3>K / D</h3><p class="dato-grande"><?= kd((float) $cuenta['bajas'], (float) $cuenta['muertes']) ?></p></div>
 </section>
 
+<?php if (($cuenta['rol'] ?? 'jugador') === 'admin'): ?>
+<section class="bloque">
+  <h2 class="titulo-seccion">ADMINISTRACIÓN DEL <span class="acento">SERVIDOR</span></h2>
+  <p>Tu cuenta tiene rol de <strong>administrador</strong>: la parte admin vive aquí
+     dentro, en esta misma web. Todo se guarda en la misma base de datos (SQL):</p>
+  <div class="hero-botones">
+    <a class="btn btn-grande" href="servidor.php">ABRIR WEB DEL SERVIDOR</a>
+    <a class="btn btn-grande btn-vacio" href="admin.php">GESTIONAR CUENTAS</a>
+  </div>
+  <p class="nota">El rol se guarda en la tabla <code>cuentas</code> (columna <code>rol</code>).
+     También puedes ponérselo a alguien con phpMyAdmin:
+     <code>UPDATE cuentas SET rol='admin' WHERE usuario='TUUSUARIO';</code></p>
+</section>
+<?php endif; ?>
+
 <section class="bloque dos-columnas">
   <div>
     <h2 class="titulo-seccion">ENTRAR EN EL <span class="acento">JUEGO</span></h2>

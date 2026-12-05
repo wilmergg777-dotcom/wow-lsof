@@ -15,6 +15,12 @@ $menu = [
     'partidas' => ['partidas.php', 'PARTIDAS'],
     'jugadores'=> ['jugadores.php','JUGADORES'],
 ];
+// WEB UNIFICADA: la parte admin vive DENTRO de esta web y solo se ve
+// con rol='admin' (se pone en MySQL/phpMyAdmin o en admin.php).
+if ($cuenta && ($cuenta['rol'] ?? '') === 'admin') {
+    $menu['servidor'] = ['servidor.php', 'SERVIDOR'];
+    $menu['admin']    = ['admin.php', 'ADMIN'];
+}
 ?><!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,6 +43,9 @@ $menu = [
     </nav>
     <div class="sesion">
       <?php if ($cuenta): ?>
+        <?php if (($cuenta['rol'] ?? '') === 'admin'): ?>
+          <a class="btn btn-mini btn-admin" href="servidor.php">PANEL&nbsp;ADMIN</a>
+        <?php endif; ?>
         <a class="btn btn-mini" href="perfil.php"><?= limpiar($cuenta['usuario']) ?></a>
         <a class="btn btn-mini btn-vacio" href="logout.php">SALIR</a>
       <?php else: ?>
@@ -47,3 +56,7 @@ $menu = [
   </div>
 </header>
 <main class="pagina">
+<?php if (!empty($_SESSION['aviso'])): ?>
+  <div class="aviso error"><?= limpiar($_SESSION['aviso']) ?></div>
+  <?php unset($_SESSION['aviso']); ?>
+<?php endif; ?>

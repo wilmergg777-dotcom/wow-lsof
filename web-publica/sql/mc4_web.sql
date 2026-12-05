@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS `cuentas` (
   `correo`           VARCHAR(120) DEFAULT NULL,
   `contrasena`       VARCHAR(255) NOT NULL,          -- hash bcrypt (password_hash)
   `estado`           ENUM('activo','baneado') NOT NULL DEFAULT 'activo',
+  `rol`              ENUM('jugador','admin') NOT NULL DEFAULT 'jugador',  -- admin = ve el PANEL ADMIN en la web
   `bajas`            INT UNSIGNED NOT NULL DEFAULT 0,
   `muertes`          INT UNSIGNED NOT NULL DEFAULT 0,
   `partidas_jugadas` INT UNSIGNED NOT NULL DEFAULT 0,
