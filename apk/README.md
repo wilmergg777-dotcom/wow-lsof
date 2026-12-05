@@ -3,6 +3,34 @@
 Espacio de trabajo del APK de Modern Combat 4: Zero Hour y su versión
 modificada del servidor privado.
 
+## APK v0.3.1 — URL real corregida tras prueba contra el servidor (2026-12-05)
+
+**Archivo:** `MC4-Servidor-v0.3.1.apk` (1 297 539 091 bytes, MD5
+`2597cb7662d81668757f103ac25f30c3`) — sustituye a la v0.3.
+
+La prueba real contra el servidor destapó dos problemas:
+
+1. **La APK apuntaba al host equivocado.** `http://82.29.53.143` ya no sirve
+   la web PHP (ahí responde una app Express vieja: «Cannot POST /api/login.php»).
+   La web unificada vive en `https://astroio.duckdns.org/MC4/`. `LoginGate`
+   ahora usa esa base (TLS válido, Android 10+ lo acepta nativo). Corregido
+   recompilando LoginGate → `classes4.dex` e inyectándolo sobre la v0.3
+   (`scripts/swap_classes4.py`) + zipalign + firma (misma clave). CRC de las
+   242 entradas verificado tras la cirugía.
+2. **`api/login.php` responde 500 con credenciales correctas.** Diagnóstico
+   por diferencial: usuario/clave malos → 401 JSON limpio; sesión inventada
+   → 401; credenciales correctas → 500 con cuerpo vacío. Es el INSERT en
+   `sesiones_api`, tabla que falta en la base de datos del VPS (creada por el
+   esquema completo `sql/mc4_web.sql`, no presente en la DB ya creada).
+   Solución empaquetada: `web-publica/sql/migracion_sesiones_api.sql`
+   (CREATE TABLE IF NOT EXISTS `sesiones_api` + `intentos_login`) para
+   importar una vez en phpMyAdmin.
+
+Además verificado en esta ronda: `apksigner` puede emitir firma v2 válida para
+Android 8 (verificada con `--min-sdk-version 26`) — el bloqueo real del móvil
+Android 8 es el `minSdk 29` del puerto de apkvision, no la firma. Librerías
+ELF validadas (2× arm64-v8a + 1× arm32) y CRC completo de la APK final.
+
 ## APK v0.3 — sistema de versiones de datos (2026-12-05)
 
 **Archivo:** `MC4-Servidor-v0.3.apk` (1 297 539 091 bytes, MD5

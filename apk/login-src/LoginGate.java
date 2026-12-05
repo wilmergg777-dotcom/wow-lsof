@@ -34,8 +34,13 @@ import org.json.JSONObject;
  */
 public class LoginGate {
 
-    /** IP del VPS (cambia aquí si el servidor cambia de dirección). */
-    private static final String URL_BASE = "http://82.29.53.143";
+    /**
+     * Web pública del servidor (subcarpeta /MC4 del vhost astroio.duckdns.org).
+     * ATENCIÓN: la IP sola (82.29.53.143) NO sirve la web PHP (ahí contesta una
+     * app Express vieja); hay que usar el dominio con la subcarpeta. El
+     * certificado es válido (Let's Encrypt) y Android 10+ lo acepta sin cambios.
+     */
+    private static final String URL_BASE = "https://astroio.duckdns.org/MC4";
 
     private static final String PREFS = "mc4_cuenta";
 

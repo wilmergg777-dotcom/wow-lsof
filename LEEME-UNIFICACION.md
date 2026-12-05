@@ -98,6 +98,15 @@ añade la columna `avatar` y la tabla `chat`). `unificar-web.sh` la aplica
 solo si hace falta. Si la web está de recién instalada, basta el esquema
 completo `sql/mc4_web.sql`.
 
+## Migración OBLIGATORIA para el login de la APK
+
+Si tu base de datos es anterior a la web unificada, **`api/login.php` da
+HTTP 500 al entrar con una cuenta buena** (probado en el VPS: falla el INSERT
+en `sesiones_api`, tabla que no existe). Importa en phpMyAdmin
+`sql/migracion_sesiones_api.sql` — crea `sesiones_api` (sesiones de la APK)
+e `intentos_login` (bloqueo de fuerza bruta) sin tocar datos. Tras importar,
+un login real deja de dar 500 y `api/health.php` sigue en `"db":"conectada"`.
+
 ## Comprobación rápida
 
 | URL / cosa | Esperado |
