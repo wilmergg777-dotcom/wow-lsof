@@ -3,7 +3,7 @@
  * MC4 — Web pública · Salir
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 iniciar_sesion();
 $_SESSION = [];
 if (ini_get('session.use_cookies')) {

@@ -7,16 +7,16 @@
  * SOLO ADMINISTRADORES: rol='admin' en la tabla cuentas.
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $cuenta = exigir_admin();
 $db     = db();
 
 if (!hay_columna_rol($db)) {
     $titulo = 'Migración pendiente · MC4';
-    require __DIR__ . '/../includes/cabecera.php';
+    require mc4_includes('cabecera.php');
     echo '<section class="bloque"><div class="aviso error">La tabla <code>cuentas</code> aún no tiene la columna <code>rol</code>: '
        . 'importa en phpMyAdmin <code>sql/migracion_unificar.sql</code> o ejecuta <code>sudo bash unificar-web.sh</code>.</div></section>';
-    require __DIR__ . '/../includes/pie.php';
+    require mc4_includes('pie.php');
     exit;
 }
 
@@ -40,16 +40,20 @@ $st = $db->query("SELECT COUNT(*) FROM cuentas WHERE rol = 'admin'");
 $total_admins = (int) $st->fetchColumn();
 $st = $db->query("SELECT COUNT(*) FROM cuentas WHERE estado = 'baneado'");
 $total_baneadas = (int) $st->fetchColumn();
-$st = $db->query('SELECT COUNT(*) FROM sesiones_api WHERE expira > NOW()');
+$st = $db->query('SELECT COUNT(*) FROM sesiones_api WHERE expira > CURRENT_TIMESTAMP');
 $sesiones_activas = (int) $st->fetchColumn();
-$st = $db->query('SELECT COUNT(*) FROM cuentas WHERE creado > (NOW() - INTERVAL 7 DAY)');
+$limite7 = date('Y-m-d H:i:s', time() - 7 * 86400);
+$st = $db->prepare('SELECT COUNT(*) FROM cuentas WHERE creado > ?');
+$st->execute([$limite7]);
 $nuevos_7d = (int) $st->fetchColumn();
-$st = $db->query('SELECT COUNT(*) FROM intentos_login WHERE ok = 0 AND momento > (NOW() - INTERVAL 1 HOUR)');
+$limite1 = date('Y-m-d H:i:s', time() - 3600);
+$st = $db->prepare('SELECT COUNT(*) FROM intentos_login WHERE ok = 0 AND momento > ?');
+$st->execute([$limite1]);
 $fallos_1h = (int) $st->fetchColumn();
 
 $titulo = 'Web del servidor · MC4 (ADMIN)';
 $activa = 'servidor';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="cabecera-pagina">
@@ -143,4 +147,4 @@ require __DIR__ . '/../includes/cabecera.php';
   </div>
 </section>
 
-<?php require __DIR__ . '/../includes/pie.php';
+<?php require mc4_includes('pie.php');

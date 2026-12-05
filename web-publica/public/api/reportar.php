@@ -18,7 +18,8 @@
  * Las partidas sin actividad durante 10 minutos se marcan solas como finalizadas.
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 if (!clave_servidor_valida()) {
     json_respuesta(['ok' => false, 'error' => 'Clave de servidor no válida'], 403);
@@ -43,30 +44,62 @@ if (!empty($datos['finalizada'])) {
     json_respuesta(['ok' => true, 'estado' => 'finalizada']);
 }
 
+// alta o actualización compatible con MySQL y SQLite:
+// primero UPDATE; si no tocó ninguna fila, INSERT (si pierde una carrera con
+// otra petición, el duplicado se ignora: la partida ya está actualizada).
+// Los campos que no vienen en el reporte (nombre, mapa, modo, ip, lista)
+// conservan su valor anterior (CASE WHEN funciona igual en MySQL y SQLite).
+$nombre = recortar((string) ($datos['nombre'] ?? ''), 80);
+$mapa   = recortar((string) ($datos['mapa'] ?? ''), 60);
+$modo   = recortar((string) ($datos['modo'] ?? ''), 40);
+$jug    = max(0, (int) ($datos['jugadores'] ?? 0));
+$maxj   = max(1, (int) ($datos['max_jugadores'] ?? 12));
+$ip     = recortar((string) ($datos['ip_red'] ?? ''), 64);
+
 $st = $db->prepare(
-    "INSERT INTO partidas (clave, nombre, mapa, modo, jugadores, max_jugadores, ip_red, jugadores_lista, estado)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'en_curso')
-     ON DUPLICATE KEY UPDATE
-        nombre        = VALUES(nombre),
-        mapa          = VALUES(mapa),
-        modo          = VALUES(modo),
-        jugadores     = VALUES(jugadores),
-        max_jugadores = VALUES(max_jugadores),
-        ip_red        = VALUES(ip_red),
-        jugadores_lista = VALUES(jugadores_lista),
-        estado        = 'en_curso',
-        actualizada   = NOW()"
+    "UPDATE partidas SET
+        nombre          = CASE WHEN ? != '' THEN ? ELSE nombre END,
+        mapa            = CASE WHEN ? != '' THEN ? ELSE mapa END,
+        modo            = CASE WHEN ? != '' THEN ? ELSE modo END,
+        jugadores       = ?,
+        max_jugadores   = ?,
+        ip_red          = CASE WHEN ? != '' THEN ? ELSE ip_red END,
+        jugadores_lista = CASE WHEN ? IS NOT NULL THEN ? ELSE jugadores_lista END,
+        estado          = 'en_curso',
+        actualizada     = CURRENT_TIMESTAMP
+     WHERE clave = ?"
 );
 $st->execute([
+    $nombre, $nombre,
+    $mapa, $mapa,
+    $modo, $modo,
+    $jug,
+    $maxj,
+    $ip, $ip,
+    $listaSql, $listaSql,
     $clave,
-    recortar((string) ($datos['nombre'] ?? ''), 80) ?: 'Partida sin nombre',
-    recortar((string) ($datos['mapa'] ?? ''), 60),
-    recortar((string) ($datos['modo'] ?? ''), 40),
-    max(0, (int) ($datos['jugadores'] ?? 0)),
-    max(1, (int) ($datos['max_jugadores'] ?? 12)),
-    recortar((string) ($datos['ip_red'] ?? ''), 64),
-    $listaSql,
 ]);
+
+if ($st->rowCount() === 0) {
+    try {
+        $st = $db->prepare(
+            "INSERT INTO partidas (clave, nombre, mapa, modo, jugadores, max_jugadores, ip_red, jugadores_lista, estado)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'en_curso')"
+        );
+        $st->execute([
+            $clave,
+            $nombre !== '' ? $nombre : 'Partida sin nombre',
+            $mapa,
+            $modo,
+            $jug,
+            $maxj,
+            $ip,
+            $listaSql,
+        ]);
+    } catch (PDOException $e) {
+        // ya existía (duplicado): se toma como actualización correcta
+    }
+}
 
 mantenimiento_rapido();
 

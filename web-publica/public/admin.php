@@ -8,16 +8,16 @@
  * lo mismo desde phpMyAdmin.
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $cuenta  = exigir_admin();
 $db      = db();
 
 if (!hay_columna_rol($db)) {
     $titulo = 'Migración pendiente · MC4';
-    require __DIR__ . '/../includes/cabecera.php';
+    require mc4_includes('cabecera.php');
     echo '<section class="bloque"><div class="aviso error">La tabla <code>cuentas</code> aún no tiene la columna <code>rol</code>: '
        . 'importa en phpMyAdmin <code>sql/migracion_unificar.sql</code> o ejecuta <code>sudo bash unificar-web.sh</code>.</div></section>';
-    require __DIR__ . '/../includes/pie.php';
+    require mc4_includes('pie.php');
     exit;
 }
 
@@ -103,7 +103,7 @@ $lista = $db->query(
     "SELECT c.id, c.usuario, c.correo, c.rol, c.estado, c.bajas, c.muertes,
             c.creado, c.ultimo_acceso,
             (SELECT COUNT(*) FROM sesiones_api s
-              WHERE s.cuenta_id = c.id AND s.expira > NOW()) AS sesiones
+              WHERE s.cuenta_id = c.id AND s.expira > CURRENT_TIMESTAMP) AS sesiones
      FROM cuentas c
      ORDER BY (c.rol = 'admin') DESC, c.usuario ASC
      LIMIT 200"
@@ -111,7 +111,7 @@ $lista = $db->query(
 
 $titulo = 'Gestión de cuentas · MC4 (ADMIN)';
 $activa = 'admin';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="cabecera-pagina">
@@ -216,4 +216,4 @@ require __DIR__ . '/../includes/cabecera.php';
   </div>
 </section>
 
-<?php require __DIR__ . '/../includes/pie.php';
+<?php require mc4_includes('pie.php');

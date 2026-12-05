@@ -18,7 +18,8 @@
  * siga activo, no tiene que entrar otra vez).
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_respuesta(['ok' => false, 'error' => 'Usa POST con el token'], 405);
@@ -35,7 +36,7 @@ if ($token === '') {
 $db = db();
 $st = $db->prepare(
     'SELECT s.cuenta_id, s.expira FROM sesiones_api s
-     WHERE s.token = ? AND s.expira > NOW() LIMIT 1'
+     WHERE s.token = ? AND s.expira > CURRENT_TIMESTAMP LIMIT 1'
 );
 $st->execute([$token]);
 $s = $st->fetch();

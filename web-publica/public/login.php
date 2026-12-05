@@ -3,7 +3,7 @@
  * MC4 — Web pública · Entrar
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $db = db();
 
 $errores = [];
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             iniciar_sesion();
             session_regenerate_id(true);
             $_SESSION['cuenta_id'] = (int) $c['id'];
-            $db->prepare('UPDATE cuentas SET ultimo_acceso = NOW() WHERE id = ?')
+            $db->prepare('UPDATE cuentas SET ultimo_acceso = CURRENT_TIMESTAMP WHERE id = ?')
                ->execute([$c['id']]);
             registrar_intento($usuario, $ip, true);
             header('Location: perfil.php');
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titulo = 'Entrar · MC4';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="cabecera-pagina">
@@ -76,4 +76,4 @@ require __DIR__ . '/../includes/cabecera.php';
   </form>
 </section>
 
-<?php require __DIR__ . '/../includes/pie.php';
+<?php require mc4_includes('pie.php');

@@ -20,7 +20,8 @@
  * (cabecera X-Token o parámetro token) para identificarse.
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_respuesta(['ok' => false, 'error' => 'Usa POST con usuario y contrasena'], 405);
@@ -57,7 +58,7 @@ $expiraSql = date('Y-m-d H:i:s', time() + 7 * 86400);
 $st = $db->prepare('INSERT INTO sesiones_api (token, cuenta_id, ip, expira) VALUES (?, ?, ?, ?)');
 $st->execute([$token, (int) $c['id'], $ip, $expiraSql]);
 
-$db->prepare('UPDATE cuentas SET ultimo_acceso = NOW() WHERE id = ?')->execute([$c['id']]);
+$db->prepare('UPDATE cuentas SET ultimo_acceso = CURRENT_TIMESTAMP WHERE id = ?')->execute([$c['id']]);
 registrar_intento($usuario, $ip, true);
 mantenimiento_rapido();
 

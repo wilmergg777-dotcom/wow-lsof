@@ -8,12 +8,21 @@ require_once __DIR__ . '/funciones.php';
 
 $titulo     = $titulo     ?? 'MC4 · Servidor privado';
 $activa     = $activa     ?? '';
-$cuenta     = cuenta_actual();
+// Si la base de datos no responde, la web sigue pintándose como visitante
+// (el diagnóstico de estado.php explica qué pasa).
+$cuenta = null;
+try {
+    $cuenta = cuenta_actual();
+} catch (Throwable $e) {
+    $cuenta = null;
+}
 $cfg        = require __DIR__ . '/config.php';
 $menu = [
     ''         => ['index.php',    'INICIO'],
     'partidas' => ['partidas.php', 'PARTIDAS'],
     'jugadores'=> ['jugadores.php','JUGADORES'],
+    'chat'     => ['chat.php',     'CHAT'],
+    'descarga' => ['descargar.php','DESCARGA'],
 ];
 // WEB UNIFICADA: la parte admin vive DENTRO de esta web y solo se ve
 // con rol='admin' (se pone en MySQL/phpMyAdmin o en admin.php).
@@ -27,6 +36,7 @@ if ($cuenta && ($cuenta['rol'] ?? '') === 'admin') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= limpiar($titulo) ?></title>
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
@@ -46,7 +56,10 @@ if ($cuenta && ($cuenta['rol'] ?? '') === 'admin') {
         <?php if (($cuenta['rol'] ?? '') === 'admin'): ?>
           <a class="btn btn-mini btn-admin" href="servidor.php">PANEL&nbsp;ADMIN</a>
         <?php endif; ?>
-        <a class="btn btn-mini" href="perfil.php"><?= limpiar($cuenta['usuario']) ?></a>
+        <a class="btn btn-mini btn-perfil" href="perfil.php">
+          <?= avatar_img($cuenta['avatar'] ?? null, $cuenta['usuario']) ?>
+          <span><?= limpiar($cuenta['usuario']) ?></span>
+        </a>
         <a class="btn btn-mini btn-vacio" href="logout.php">SALIR</a>
       <?php else: ?>
         <a class="btn btn-mini btn-vacio" href="login.php">ENTRAR</a>

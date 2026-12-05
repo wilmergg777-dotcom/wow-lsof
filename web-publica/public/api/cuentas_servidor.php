@@ -19,7 +19,8 @@
  * en el juego. La sincronización la hace agente/sincronizar_cuentas.py.
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     json_respuesta(['ok' => false, 'error' => 'Usa GET'], 405);

@@ -4,13 +4,13 @@
  * Listado de cuentas registradas con sus estadísticas (ranking por bajas).
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $db = db();
 $jugadores = cuentas_ranking($db, 200);
 
 $titulo = 'Jugadores · MC4';
 $activa = 'jugadores';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="cabecera-pagina">
@@ -38,7 +38,7 @@ require __DIR__ . '/../includes/cabecera.php';
         <?php foreach ($jugadores as $i => $j): ?>
           <tr>
             <td class="dim"><?= $i + 1 ?></td>
-            <td><span class="jugador-chip"><?= limpiar($j['usuario']) ?></span></td>
+            <td><span class="jugador-chip con-avatar"><?= avatar_img($j['avatar'] ?? null, (string) $j['usuario']) ?><?= limpiar($j['usuario']) ?></span></td>
             <td><?= (int) $j['bajas'] ?></td>
             <td><?= (int) $j['muertes'] ?></td>
             <td><?= kd((float) $j['bajas'], (float) $j['muertes']) ?></td>
@@ -53,4 +53,4 @@ require __DIR__ . '/../includes/cabecera.php';
   <?php endif; ?>
 </section>
 
-<?php require __DIR__ . '/../includes/pie.php';
+<?php require mc4_includes('pie.php');

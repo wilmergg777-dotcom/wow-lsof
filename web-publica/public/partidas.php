@@ -4,13 +4,13 @@
  * Lista completa con auto-refresco cada 10 s (estilo Battlelog / servidor browser).
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $db  = db();
 mantenimiento_rapido();
 
 $titulo = 'Partidas en vivo · MC4';
 $activa = 'partidas';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="cabecera-pagina">
@@ -94,4 +94,4 @@ function tarjeta_partida(array $p): string
     </article>
     <?php return ob_get_clean();
 }
-require __DIR__ . '/../includes/pie.php';
+require mc4_includes('pie.php');

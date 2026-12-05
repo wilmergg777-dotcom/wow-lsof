@@ -339,9 +339,10 @@ Variables opcionales (por si tus rutas son distintas):
 
 ## Preguntas rápidas
 
-- **¿La cuenta del panel y la del juego son lo mismo?** No. El panel usa su
-  `usuarios.json` (administradores). Las cuentas de juego están en MySQL
-  (`cuentas`) y se crean en la web pública.
+- **¿Las cuentas de la web y las del juego son lo mismo?** SÍ (desde la
+  unificación): web, APK y juego usan la MISMA base MySQL (`cuentas`). Los
+  administradores son cuentas con `rol='admin'` (se ponen en phpMyAdmin o
+  en ADMIN de la propia web).
 - **¿Cómo pruebo la API del juego sin tener la APK nueva?**
   ```bash
   curl -X POST http://82.29.53.143/api/login.php \
@@ -352,3 +353,27 @@ Variables opcionales (por si tus rutas son distintas):
 - **¿Las partidas aparecen solas?** Los datos de partidas los reporta el
   servidor vía `/api/reportar.php` (se integrará con la APK/servidor en la
   fase de parcheo). El agente ya reporta los **jugadores conectados** hoy mismo.
+
+## Novedades: diagnóstico, descarga, chat y avatares
+
+- **`estado.php`** — diagnóstico público de la instalación: PHP, extensiones,
+  archivos, conexión a la BD, tablas y columnas. Si algo falla muestra la
+  ayuda exacta. Ábrelo SIEMPR tras instalar o si una página da error; y si
+  una página llegara a fallar, ya no verás un 500 en blanco: verás una
+  pantalla oscura con el motivo y el consejo de abrir `estado.php`.
+- **`descargar.php`** — página de descarga de la APK (menú DESCARGA): botón
+  grande, requisitos, pasos de instalación y preguntas frecuentes.
+- **`chat.php` + `api/chat.php`** — chat interno para cuentas de la web.
+  Requiere la tabla `chat`: importa `sql/migracion_chat_avatares.sql`
+  (añade la tabla y la columna `avatar` de las cuentas). Los admins ocultan
+  mensajes con la ✕; no se borran, quedan como «eliminado por un
+  administrador».
+- **Avatares** — 8 soldados en `public/img/avatares/` que cada jugador elige
+  en su perfil. Fondo del sitio en `public/img/fondo.jpg` (si al subir por
+  FTP falta la carpeta `img/`, `estado.php` lo marca en rojo).
+- **La web funciona en cualquier layout**: raíz, subcarpeta (`/MC4/`) o
+  aplanada (`.php` junto a `includes/`) — lo detecta `boot.php` solo.
+
+| Ruta | Método | Quién | Para qué |
+| --- | --- | --- | --- |
+| `/api/chat.php` | GET/POST | usuarios de la web | Leer/enviar mensajes del chat interno |

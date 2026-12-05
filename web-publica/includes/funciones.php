@@ -6,6 +6,106 @@
 
 require_once __DIR__ . '/db.php';
 
+/* ── Compatibilidad con PHP 7.x ────────────────────────────────────── */
+/* Por si el VPS aún corre PHP 7.4 (str_starts_with llega con PHP 8). */
+if (!function_exists('str_starts_with')) {
+    function str_starts_with(string $pajar, string $aguja): bool
+    {
+        return $aguja === '' || strncmp($pajar, $aguja, strlen($aguja)) === 0;
+    }
+}
+
+/* ── Rutas y arranque ──────────────────────────────────────────────── */
+
+/** Ruta absoluta de un archivo de includes/ (la web funciona en raíz o subcarpeta). */
+function mc4_includes(string $archivo): string
+{
+    return MC4_INCLUDES . '/' . $archivo;
+}
+
+/** Página de error amistosa: nunca un 500 en blanco. */
+function mc4_pagina_error(string $mensaje, string $detalle = ''): void
+{
+    static $ya = false;
+    if ($ya) {
+        return;
+    }
+    $ya = true;
+    if (defined('MC4_JSON')) {
+        if (!headers_sent()) {
+            http_response_code(500);
+        }
+        echo json_encode(
+            ['ok' => false, 'error' => 'Error interno del servidor', 'detalle' => $mensaje],
+            JSON_UNESCAPED_UNICODE
+        );
+        return;
+    }
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=utf-8');
+    }
+    $m = limpiar(recortar($mensaje, 300));
+    $d = $detalle !== '' ? '<p class="det" style="color:#8a94a3">' . limpiar(recortar($detalle, 300)) . '</p>' : '';
+    echo '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
+       . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+       . '<title>MC4 · Error</title></head>'
+       . '<body style="background:#10131a;color:#d7dde5;font-family:Arial,sans-serif;'
+       . 'max-width:700px;margin:8vh auto;padding:0 20px;line-height:1.65">'
+       . '<h1 style="color:#ff8c1a;letter-spacing:.05em">MC4 · LA WEB DIO UN ERROR</h1>'
+       . "<p><strong style=\"color:#e5484d\">" . $m . '</strong></p>' . $d
+       . '<p>Abre <code>estado.php</code> en el navegador: ahí se ve exactamente '
+       . 'qué falta (base de datos, tablas, archivos) y qué hacer en cada caso.</p>'
+       . '</body></html>';
+}
+
+/** Activa el candado: cualquier error grave muestra una página con ayuda. */
+function mc4_manejadores_errores(): void
+{
+    if (PHP_SAPI === 'cli') {
+        return;
+    }
+    error_reporting(E_ALL);
+    ini_set('display_errors', '0');
+    set_exception_handler(static function (Throwable $e): void {
+        mc4_pagina_error(
+            $e->getMessage(),
+            'en ' . basename($e->getFile()) . ' línea ' . $e->getLine()
+        );
+    });
+    register_shutdown_function(static function (): void {
+        $e = error_get_last();
+        if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+            mc4_pagina_error(
+                $e['message'],
+                'en ' . basename((string) ($e['file'] ?? '?')) . ' línea ' . ($e['line'] ?? '?')
+            );
+        }
+    });
+}
+
+/* ── Avatares ──────────────────────────────────────────────────────── */
+
+/** ¿Es un avatar válido? Los 8 que vienen con la web: a1…a8 (img/avatares/). */
+function avatar_valido(string $a): bool
+{
+    return (bool) preg_match('/^a([1-8])$/', $a);
+}
+
+/** URL del avatar de una cuenta (por defecto a1). */
+function avatar_url(?string $a): string
+{
+    $a = avatar_valido((string) $a) ? (string) $a : 'a1';
+    return 'img/avatares/' . $a . '.jpg';
+}
+
+/** Etiqueta <img> del avatar (tamaños por CSS con $clase). */
+function avatar_img(?string $a, string $usuario, string $clase = 'avatar-mini'): string
+{
+    return '<img class="' . limpiar($clase) . '" src="' . avatar_url($a)
+         . '" alt="avatar de ' . limpiar($usuario) . '">';
+}
+
 /* ── Sesión segura ─────────────────────────────────────────────────── */
 
 function iniciar_sesion(): void
@@ -57,7 +157,7 @@ function cuenta_actual(): ?array
     }
     $db = db();
     $st = $db->prepare(
-        'SELECT id, usuario, correo, creado, ultimo_acceso, bajas, muertes, partidas_jugadas, estado, rol
+        'SELECT id, usuario, correo, creado, ultimo_acceso, bajas, muertes, partidas_jugadas, estado, rol, avatar
          FROM cuentas WHERE id = ? LIMIT 1'
     );
     $st->execute([$_SESSION['cuenta_id']]);
@@ -182,12 +282,13 @@ function clave_servidor_valida(): bool
 
 function login_bloqueado(string $usuario, string $ip): bool
 {
-    $db = db();
+    $db     = db();
+    $limite = date('Y-m-d H:i:s', time() - 600);   // últimos 10 minutos
     $st = $db->prepare(
         'SELECT COUNT(*) FROM intentos_login
-         WHERE (usuario = ? OR ip = ?) AND ok = 0 AND momento > (NOW() - INTERVAL 10 MINUTE)'
+         WHERE (usuario = ? OR ip = ?) AND ok = 0 AND momento > ?'
     );
-    $st->execute([$usuario, $ip]);
+    $st->execute([$usuario, $ip, $limite]);
     return (int) $st->fetchColumn() >= 8;
 }
 
@@ -260,10 +361,10 @@ function estado_servidor(PDO $db): array
 function cuentas_ranking(PDO $db, int $limite = 100): array
 {
     $st = $db->prepare(
-        'SELECT usuario, bajas, muertes, partidas_jugadas, creado, ultimo_acceso
+        'SELECT usuario, avatar, bajas, muertes, partidas_jugadas, creado, ultimo_acceso
          FROM cuentas
          WHERE estado = "activo"
-         ORDER BY bajas DESC, (bajas / IF(muertes = 0, 1, muertes)) DESC
+         ORDER BY bajas DESC, (bajas / CASE WHEN muertes = 0 THEN 1 ELSE muertes END) DESC
          LIMIT ' . (int) $limite
     );
     $st->execute();
@@ -273,10 +374,12 @@ function cuentas_ranking(PDO $db, int $limite = 100): array
 /** Borra sesiones API caducadas y marca partidas estancadas como finalizadas. */
 function mantenimiento_rapido(): void
 {
-    $db = db();
-    $db->exec('DELETE FROM sesiones_api WHERE expira < NOW()');
-    $db->exec(
+    $db     = db();
+    $limite = date('Y-m-d H:i:s', time() - 600);   // sin actividad 10 minutos
+    $db->exec('DELETE FROM sesiones_api WHERE expira < CURRENT_TIMESTAMP');
+    $st = $db->prepare(
         "UPDATE partidas SET estado = 'finalizada'
-         WHERE estado = 'en_curso' AND actualizada < (NOW() - INTERVAL 10 MINUTE)"
+         WHERE estado = 'en_curso' AND actualizada < ?"
     );
+    $st->execute([$limite]);
 }

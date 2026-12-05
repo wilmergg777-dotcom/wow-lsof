@@ -6,7 +6,8 @@
  * GET /api/partidas.php            → { ok, servidor: {...}, partidas: [...] }
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 $db = db();
 mantenimiento_rapido();

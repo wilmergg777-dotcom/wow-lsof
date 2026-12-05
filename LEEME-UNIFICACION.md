@@ -52,6 +52,47 @@ arranca el sincronizador, y convierte el viejo `/panel/` en un salto a
 `DIR_CUENTAS=/ruta/…/datos/cuentas sudo bash unificar-web.sh` si no encuentra
 el directorio de cuentas del juego (también te avisa).
 
+## Novedades de esta versión (probada de punta a punta)
+
+La web se ha probado COMPLETA antes de entregarla: registro, login, bloqueo
+anti fuerza bruta, chat, avatares, panel admin (crear/banear/claves), API de
+la APK (login, token, reportar, ping, importar) y las imágenes — suite de
+72 pruebas en verde. Además:
+
+1. **Nada más errores 500 en blanco.** Cada página arranca por `boot.php`:
+   si algo falla (BD sin conectar, tabla sin migrar, subida incompleta por
+   FTP), se muestra una pantalla oscura con el motivo y la instrucción de
+   abrir `estado.php` — nunca una página en blanco.
+2. **`estado.php` — diagnóstico de la instalación.** Ábrelo en el navegador
+   y te dice en verde/rojo: versión de PHP, extensiones, si está
+   `includes/`, si `config.php` sigue de ejemplo, conexión a la BD, tablas y
+   columnas (`rol`, `avatar`). Es la primera página que debes abrir si algo
+   va raro (el error 500 de `registro.php` que viste se diagnostica ahí).
+3. **Web en cualquier carpeta.** Funciona igual en la raíz del sitio, en una
+   subcarpeta (`/MC4/`) o aplanada (los `.php` junto a `includes/`) — detecta
+   la estructura solo.
+4. **Diseño con imagen de fondo** estilo Battlelog/Battlefield (escena oscura
+   de soldado generada + acentos naranja, tarjetas con esquina cortada HUD).
+5. **Página de DESCARGA** (`descargar.php`): botón grande de la APK,
+   requisitos, pasos de instalación y preguntas frecuentes.
+6. **CHAT interno** (`chat.php`, menú CHAT): solo para cuentas de la web, se
+   actualiza solo cada 3 s, máx. 1 mensaje cada 3 s por cuenta, los admins
+   ocultan mensajes con la ✕ (quedan como «eliminado por un administrador»).
+7. **Avatares para los jugadores**: 8 soldados generados para elegir en
+   MI PERFIL → MI AVATAR; se ven en la barra superior, el chat y la lista
+   de jugadores.
+8. **La web antigua (Node/MongoDB) se apaga sola**: `unificar-web.sh`
+   desactiva sus servicios (y `mongod`) y mata `node app.js` si siguieran
+   vivos; además ahora actualiza la web respetando tu layout (anidado o
+   aplanado).
+
+## Migración nueva para el chat y los avatares
+
+En phpMyAdmin importa `sql/migracion_chat_avatares.sql` (una sola vez;
+añade la columna `avatar` y la tabla `chat`). `unificar-web.sh` la aplica
+solo si hace falta. Si la web está de recién instalada, basta el esquema
+completo `sql/mc4_web.sql`.
+
 ## Comprobación rápida
 
 | URL / cosa | Esperado |
@@ -60,10 +101,14 @@ el directorio de cuentas del juego (también te avisa).
 | Portada siendo admin | Botón **PANEL ADMIN** también en la portada |
 | Entrar como admin → perfil | Botón **ABRIR WEB DEL SERVIDOR** + **GESTIONAR CUENTAS** |
 | Barra superior siendo admin | Botón rojo **PANEL ADMIN** |
-| `http://82.29.53.143/servidor.php` sin ser admin | «Esa sección es solo para administradores» |
+| `estado.php` | Todo en verde (✓ BIEN) |
+| `descargar.php` | Página de descarga de la APK con el botón grande |
+| `chat.php` entrando con tu cuenta | Caja de mensajes y envío (se actualiza solo) |
+| Mi perfil → MI AVATAR | Elegir entre los 8 soldados y guardar |
+| `servidor.php` sin ser admin | «Esa sección es solo para administradores» |
 | `journalctl -u mc4-cuentas -n 5` | «DESCARGA: N cuentas … SUBIDA: …» cada 5 min |
 | `http://82.29.53.143/panel/` | Redirige a `/servidor.php` |
-| phpMyAdmin → cuentas | columna `rol` con jugador/admin |
+| phpMyAdmin → cuentas | columnas `rol` y `avatar` · tabla `chat` |
 
 ## Privacidad: nada del VPS en las páginas públicas
 

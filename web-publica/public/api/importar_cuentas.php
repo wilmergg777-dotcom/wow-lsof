@@ -17,7 +17,8 @@
  * estadísticas se gestionan en la web/admin.php o por phpMyAdmin.
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_respuesta(['ok' => false, 'error' => 'Usa POST con JSON'], 405);
@@ -37,9 +38,11 @@ $insertados = 0;
 $existentes = 0;
 $rechazadas = 0;
 
+// inserta; si el usuario ya existía, lo cuenta como tal (compatible con
+// MySQL y SQLite — sin INSERT IGNORE ni FROM_UNIXTIME)
 $st = $db->prepare(
-    'INSERT IGNORE INTO cuentas (usuario, contrasena, rol, creado)
-     VALUES (?, ?, "jugador", FROM_UNIXTIME(? / 1000))'
+    "INSERT INTO cuentas (usuario, contrasena, rol, creado)
+     VALUES (?, ?, 'jugador', ?)"
 );
 
 foreach ($lista as $c) {
@@ -54,8 +57,12 @@ foreach ($lista as $c) {
         $rechazadas++;
         continue;
     }
-    $st->execute([$usuario, $hash, $creado]);
-    $st->rowCount() > 0 ? $insertados++ : $existentes++;
+    try {
+        $st->execute([$usuario, $hash, date('Y-m-d H:i:s', (int) round($creado / 1000))]);
+        $insertados++;
+    } catch (PDOException $e) {
+        $existentes++;      // usuario duplicado
+    }
 }
 
 json_respuesta([

@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS `cuentas` (
   `contrasena`       VARCHAR(255) NOT NULL,          -- hash bcrypt (password_hash)
   `estado`           ENUM('activo','baneado') NOT NULL DEFAULT 'activo',
   `rol`              ENUM('jugador','admin') NOT NULL DEFAULT 'jugador',  -- admin = ve el PANEL ADMIN en la web
+  `avatar`           VARCHAR(20) NOT NULL DEFAULT 'a1',   -- a1…a8 (img/avatares/)
   `bajas`            INT UNSIGNED NOT NULL DEFAULT 0,
   `muertes`          INT UNSIGNED NOT NULL DEFAULT 0,
   `partidas_jugadas` INT UNSIGNED NOT NULL DEFAULT 0,
@@ -77,6 +78,21 @@ CREATE TABLE IF NOT EXISTS `intentos_login` (
   `ok`      TINYINT(1) NOT NULL DEFAULT 0,
   `momento` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY `ix_intentos` (`usuario`, `ip`, `ok`, `momento`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── Chat interno de la comunidad (solo usuarios con cuenta) ──
+-- La página chat.php lo lee y api/chat.php lo escribe. Un admin puede
+-- ocultar mensajes: estado pasa de 'visible' a 'borrado' (no se borra).
+CREATE TABLE IF NOT EXISTS `chat` (
+  `id`        INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `cuenta_id` INT UNSIGNED NOT NULL,
+  `mensaje`   VARCHAR(500) NOT NULL,
+  `estado`    ENUM('visible','borrado') NOT NULL DEFAULT 'visible',
+  `momento`   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `ix_chat_orden` (`id`),
+  KEY `ix_chat_cuenta` (`cuenta_id`, `momento`),
+  CONSTRAINT `fk_chat_cuenta`
+    FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── (Opcional) Una partida de prueba para ver la web funcionando.

@@ -4,7 +4,8 @@
  * GET /api/health.php
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 $cfg = require __DIR__ . '/../../includes/config.php';
 $datos = ['status' => 'ok', 'servicio' => 'web-publica-mc4', 'tiempo' => date('c')];

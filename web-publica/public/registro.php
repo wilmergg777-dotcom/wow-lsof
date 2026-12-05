@@ -4,7 +4,7 @@
  * Aquí los jugadores crean el usuario y contraseña que luego usan en la APK.
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $db = db();
 
 $errores  = [];
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $titulo = 'Crear cuenta · MC4';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="cabecera-pagina">
@@ -103,4 +103,4 @@ require __DIR__ . '/../includes/cabecera.php';
   </form>
 </section>
 
-<?php require __DIR__ . '/../includes/pie.php';
+<?php require mc4_includes('pie.php');

@@ -99,8 +99,15 @@ restaurar_web() {
         cp -a "$DEST/includes/config.php" "$BACKUP/config-real-$(basename "$DEST").php"
         PRESERVA=1
     fi
-    mkdir -p "$DEST"
-    cp -a "$FUENTE/." "$DEST/"
+    # ¿La web vive ANIDADA (…/public/index.php + …/includes/) o APLANADA
+    # (index.php junto a includes/, como en /var/www/html/MC4)? Se respeta
+    # el layout que ya tenga el servidor.
+    local DESTINO_PUBLICO="$DEST/public"
+    [ -f "$DEST/index.php" ] && DESTINO_PUBLICO="$DEST"
+    mkdir -p "$DESTINO_PUBLICO" "$DEST/includes" "$DEST/sql"
+    cp -a "$FUENTE/public/." "$DESTINO_PUBLICO/"
+    cp -a "$FUENTE/includes/." "$DEST/includes/"
+    cp -a "$FUENTE/sql/." "$DEST/sql/"
     chown -R www-data:www-data "$DEST"
     if [ -n "$PRESERVA" ]; then
         cp -a "$BACKUP/config-real-$(basename "$DEST").php" "$DEST/includes/config.php"
@@ -120,17 +127,40 @@ if [ -d "$MC4_HTML" ] && { [ -d "$MC4_HTML/public" ] || [ -f "$MC4_HTML/includes
     restaurar_web "$MC4_HTML"
 fi
 
-# ── 2. Migración SQL (columna rol) ──────────────────────────────────────────
+# ── 1b. Web antigua (Node/MongoDB): apagar si sigue corriendo ───────────────
 echo
-info "── 2. Base de datos (columna rol en cuentas) ──"
+info "── 1b. Web del servidor antigua (Node/MongoDB) ──"
+if command -v systemctl >/dev/null; then
+    for SVC in $(systemctl list-units --type=service --all --no-legend 2>/dev/null \
+                 | awk '{print $1}' | grep -Ei 'mc4.*(web|panel)|node|pm2' || true); do
+        systemctl disable --now "$SVC" >/dev/null 2>&1 \
+            && ok "Servicio antiguo apagado y desactivado: $SVC"
+    done
+    if systemctl disable --now mongod >/dev/null 2>&1; then
+        ok "MongoDB (mongod) apagado y desactivado — ya no se usa."
+    else
+        info "MongoDB no estaba activo (normal si ya se quitó)."
+    fi
+fi
+if pkill -f 'node app.js' 2>/dev/null; then
+    ok "Proceso suelto «node app.js» detenido."
+fi
+info "La parte admin vive ahora DENTRO de la web única (/servidor.php)."
+
+# ── 2. Migración SQL (columna rol, avatar y tabla chat) ─────────────────────
+echo
+info "── 2. Base de datos (columnas rol y avatar, tabla chat) ──"
 CFG="$WEBROOT/includes/config.php"
 if ! command -v php >/dev/null || ! command -v mysql >/dev/null; then
-    mal "Falta php o mysql en consola: importa a mano en phpMyAdmin el archivo"
-    mal "  $FUENTE/sql/migracion_unificar.sql   (si dice «Duplicate column», ya estaba)"
+    mal "Falta php o mysql en consola: importa a mano en phpMyAdmin los archivos"
+    mal "  $FUENTE/sql/migracion_unificar.sql        (columna rol)"
+    mal "  $FUENTE/sql/migracion_chat_avatares.sql   (avatar + tabla chat)"
+    mal "  (si dicen «Duplicate column/table», ya estaba aplicado)"
 elif config_real "$CFG"; then
     DB_NOMBRE="$(php -r '$c=require $argv[1]; echo $c["db"]["nombre"];' "$CFG" 2>/dev/null)"
     DB_USUARIO="$(php -r '$c=require $argv[1]; echo $c["db"]["usuario"];' "$CFG" 2>/dev/null)"
     DB_CLAVE="$(php -r '$c=require $argv[1]; echo $c["db"]["clave"];' "$CFG" 2>/dev/null)"
+
     ROL_HAY="$(mysql -h127.0.0.1 -u"$DB_USUARIO" -p"$DB_CLAVE" -N -e \
         "SHOW COLUMNS FROM \`${DB_NOMBRE}\`.cuentas LIKE 'rol'" 2>/dev/null | head -1 || true)"
     if [ -n "$ROL_HAY" ]; then
@@ -143,9 +173,43 @@ elif config_real "$CFG"; then
             mal "  $FUENTE/sql/migracion_unificar.sql"
         fi
     fi
+
+    AVA_HAY="$(mysql -h127.0.0.1 -u"$DB_USUARIO" -p"$DB_CLAVE" -N -e \
+        "SHOW COLUMNS FROM \`${DB_NOMBRE}\`.cuentas LIKE 'avatar'" 2>/dev/null | head -1 || true)"
+    if [ -n "$AVA_HAY" ]; then
+        ok "La columna «avatar» ya existe."
+    else
+        if mysql -h127.0.0.1 -u"$DB_USUARIO" -p"$DB_CLAVE" < "$FUENTE/sql/migracion_chat_avatares.sql" 2>/dev/null; then
+            ok "Migración aplicada: cuentas.avatar y tabla chat."
+        else
+            mal "No pude aplicar la migración del chat/avatares — importa a mano:"
+            mal "  $FUENTE/sql/migracion_chat_avatares.sql"
+        fi
+    fi
+
+    CHAT_HAY="$(mysql -h127.0.0.1 -u"$DB_USUARIO" -p"$DB_CLAVE" -N -e \
+        "SHOW TABLES FROM \`${DB_NOMBRE}\` LIKE 'chat'" 2>/dev/null | head -1 || true)"
+    if [ -z "$CHAT_HAY" ]; then
+        mysql -h127.0.0.1 -u"$DB_USUARIO" -p"$DB_CLAVE" "$DB_NOMBRE" <<'SQL' >/dev/null 2>&1 \
+            && ok "Tabla chat creada (faltaba a medias)." \
+            || mal "Crea la tabla chat a mano: $FUENTE/sql/migracion_chat_avatares.sql"
+CREATE TABLE IF NOT EXISTS `chat` (
+  `id`        INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `cuenta_id` INT UNSIGNED NOT NULL,
+  `mensaje`   VARCHAR(500) NOT NULL,
+  `estado`    ENUM('visible','borrado') NOT NULL DEFAULT 'visible',
+  `momento`   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `ix_chat_orden` (`id`),
+  KEY `ix_chat_cuenta` (`cuenta_id`, `momento`),
+  CONSTRAINT `fk_chat_cuenta` FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+SQL
+    else
+        ok "La tabla «chat» ya existe."
+    fi
 else
     mal "config.php tiene claves de ejemplo: repáralo primero (reparar-notfound-puerto80.sh)"
-    mal "y luego importa $FUENTE/sql/migracion_unificar.sql por phpMyAdmin."
+    mal "y luego importa $FUENTE/sql/migracion_unificar.sql y $FUENTE/sql/migracion_chat_avatares.sql por phpMyAdmin."
 fi
 
 # ── 3. Sincronizador de cuentas (web SQL ↔ juego) ───────────────────────────

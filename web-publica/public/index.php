@@ -4,7 +4,7 @@
  * Estado del servidor + resumen de partidas en vivo + cómo conectarse.
  */
 
-require_once __DIR__ . '/../includes/funciones.php';
+require_once __DIR__ . '/boot.php';
 $db     = db();
 mantenimiento_rapido();
 $estado = estado_servidor($db);
@@ -20,7 +20,7 @@ if (!empty($estado['salas']['valor'])) {
 
 $titulo = 'MC4 · Servidor privado — Inicio';
 $activa = '';
-require __DIR__ . '/../includes/cabecera.php';
+require mc4_includes('cabecera.php');
 ?>
 
 <section class="hero">
@@ -142,4 +142,4 @@ function tarjeta_partida(array $p): string
     </article>
     <?php return ob_get_clean();
 }
-require __DIR__ . '/../includes/pie.php';
+require mc4_includes('pie.php');

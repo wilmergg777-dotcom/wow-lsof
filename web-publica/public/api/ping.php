@@ -6,7 +6,8 @@
  * { "jugadores": 3, "salas": [ {"nombre": "mc4-9b1a7e38", "jugadores": 3} ] }
  */
 
-require_once __DIR__ . '/../../includes/funciones.php';
+define('MC4_JSON', true);
+require_once __DIR__ . '/../boot.php';
 
 if (!clave_servidor_valida()) {
     json_respuesta(['ok' => false, 'error' => 'Clave de servidor no válida'], 403);
@@ -24,12 +25,22 @@ if (!is_array($salas)) {
 }
 
 $db = db();
-$st = $db->prepare(
-    'INSERT INTO estado_servidor (clave, valor) VALUES (?, ?)
-     ON DUPLICATE KEY UPDATE valor = VALUES(valor), actualizada = NOW()'
-);
-$st->execute(['jugadores', (string) $jugadores]);
-$st->execute(['salas', json_encode($salas, JSON_UNESCAPED_UNICODE)]);
+// guarda o actualiza cada clave (compatible con MySQL y SQLite):
+// primero UPDATE; si no tocó filas, INSERT.
+$guardar_clave = static function (string $clave, string $valor) use ($db): void {
+    $st = $db->prepare('UPDATE estado_servidor SET valor = ?, actualizada = CURRENT_TIMESTAMP WHERE clave = ?');
+    $st->execute([$valor, $clave]);
+    if ($st->rowCount() === 0) {
+        try {
+            $st = $db->prepare('INSERT INTO estado_servidor (clave, valor) VALUES (?, ?)');
+            $st->execute([$clave, $valor]);
+        } catch (PDOException $e) {
+            // otra petición la creó al mismo tiempo: sin importancia
+        }
+    }
+};
+$guardar_clave('jugadores', (string) $jugadores);
+$guardar_clave('salas', json_encode($salas, JSON_UNESCAPED_UNICODE));
 
 json_respuesta([
     'ok'        => true,
