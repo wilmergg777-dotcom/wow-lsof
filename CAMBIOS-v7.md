@@ -10,20 +10,33 @@ anuncios sin límite de caracteres, la tarjeta de 16 dígitos en toda la tienda,
 la confirmación de transferencias por el dueño de cada mini tienda y deja el
 saldo/inversiones solo para los dueños de mini tiendas (alquiler).
 
-## 1. Login / registro / recuperación (ARREGLADO)
+## 1. Login / registro / recuperación (ARREGLADO + captcha de letras y números)
 
 - **Causa del fallo**: el archivo `includes/captcha.php` llegó vacío en una
   actualización anterior. El registro y la "olvidé mi contraseña" llaman a
   `captcha_field()`, `captcha_check_post()`, `captcha_scripts()` y la imagen
   `captcha.php` llama a `captcha_render_image()`: todas daban
   *Call to undefined function* (fatal error). El registro estaba roto.
-- **Arreglo**: se reconstruyó `includes/captcha.php` completo: imagen GD de
-  5 dígitos con ruido, un solo uso por código, recarga al tocar la imagen,
-  y respeta el interruptor "captcha de imagen" del panel (Administración →
-  Anti-bot). No necesita ningún archivo de fuente.
-- El login en sí ya estaba bien (bloqueo tras 5 intentos, Turnstile, sesión
-  única por dispositivo, respuestas anti-enumeración): se probó todo el flujo
-  y se mantiene igual.
+- **Arreglo**: se reconstruyó `includes/captcha.php` completo, ahora en su
+  versión 2 con **letras y números**, portando el diseño propio de AstroIO
+  (rama testeo, `CaptchaImageHelper` v2.4.28):
+  - Código de **5 caracteres alfanuméricos** (letras mayúsculas y números),
+    con charset **sin ambigüedades**: sin 0/O, sin 1/I/L, sin S/5.
+  - Comparación **sin distinguir mayúsculas/minúsculas** (escribe como sea).
+  - **Caduca a los 10 minutos** de generarse.
+  - **Un solo uso**: se consume al validar, acierte o no.
+  - Imagen oscura 180×60 con caracteres rotados y de colores (cyan, blanco,
+    naranja, verde, violeta), ruido de puntos, líneas cruzadas y ondas.
+  - Anti-caché agresivo en la imagen y el código **nunca va en el HTML**.
+  - Compatible con PHP 8 (el 4.º argumento de `imagerotate()` ya no existe).
+- **El LOGIN ahora también pide el captcha de imagen** (antes solo tenía
+  Cloudflare Turnstile, que no se ve si no hay claves configuradas): el
+  captcha de letras y números aparece siempre, y Turnstile queda como
+  comprobación extra si está configurado. Lo mismo en registro y en
+  recuperación de contraseña. El admin puede apagar el captcha de imagen
+  desde Administración → Anti-bot.
+- El resto del login se mantiene: bloqueo tras 5 intentos, sesión única por
+  dispositivo, respuestas anti-enumeración.
 
 ## 2. Carrito con RESERVA DE STOCK y caducidad a las 24 horas
 
@@ -106,8 +119,9 @@ saldo/inversiones solo para los dueños de mini tiendas (alquiler).
 
 - `includes/functions.php` — migración v7, reserva de stock, card16, ZEL
 - `includes/auth.php` — migración v7 + caducidad del carrito al cargar
-- `includes/captcha.php` — RECONSTRUIDO (estaba vacío)
+- `includes/captcha.php` — RECONSTRUIDO (estaba vacío) y ahora con LETRAS Y NÚMEROS, diseño de AstroIO (testeo)
 - `includes/header.php` — saldo solo vendedores
+- `login.php` — captcha de imagen (letras y números) obligatorio para entrar
 - `install.php`, `schema.sql` — tablas nuevas para instalaciones limpias
 - `producto.php` — descuenta stock al agregar, badge ZEL
 - `carrito.php` — matemática de reservas, totales por moneda, aviso 24 h

@@ -11,6 +11,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     if (!rate_limit('login', 10, 600)) {
         $error = 'Demasiados intentos desde esta conexión. Espera 10 minutos e inténtalo otra vez.';
+    } elseif (!captcha_check_post()) {
+        // Captcha de imagen (letras y números) contra ataques de bots
+        $error = 'El código de la imagen (letras y números) no es correcto o ya caducó. Inténtalo otra vez.';
+        sec_log('login_captcha_fallido', 'Captcha incorrecto en login');
     } elseif (!turnstile_check_post()) {
         $error = 'No pudimos verificar que eres humano (anti-bot). Recarga la página e inténtalo otra vez.';
         sec_log('login_turnstile_fallido', 'Verificación anti-bot fallida en login');
@@ -52,6 +56,7 @@ include __DIR__ . '/includes/header.php';
         <input class="input" type="email" name="email" placeholder="tucorreo@ejemplo.com" required autofocus value="<?= e($_POST['email'] ?? '') ?>"></div>
       <div><label class="f">Contraseña</label>
         <input class="input" type="password" name="password" placeholder="Tu contraseña" required></div>
+      <?php captcha_field('cap-login'); ?>
       <?php turnstile_field('ts-login'); ?>
       <button class="btn btn-violet" type="submit" style="width:100%">Entrar</button>
     </form>
@@ -61,5 +66,6 @@ include __DIR__ . '/includes/header.php';
     </div>
   </div>
 </div>
+<?php captcha_scripts(); ?>
 <?php turnstile_scripts(); ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>
