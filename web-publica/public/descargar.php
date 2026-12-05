@@ -28,8 +28,9 @@ require mc4_includes('cabecera.php');
     <div class="descarga-icono" aria-hidden="true">⬇</div>
     <div class="descarga-info">
       <h2>MODERN COMBAT 4 · APK DEL SERVIDOR</h2>
-      <p class="nota">Tamaño aproximado: <strong>1,2 GB</strong> · Android 4.0 o superior ·
-        funciona con la cuenta que creas aquí en la web.</p>
+      <p class="nota">Tamaño: <strong>27,5 MB</strong> la APK · aparte van las <strong>dos OBB del juego</strong>
+        (main.1100 y patch.12222, ≈ 2 GB, en <code>astroio.duckdns.org/de/</code>) ·
+        Android 4.0 o superior · funciona con la cuenta que creas aquí en la web.</p>
     </div>
     <a class="btn btn-grande" href="<?= limpiar($urlApk) ?>" download rel="noopener">DESCARGAR AHORA</a>
   </div>
@@ -51,6 +52,9 @@ require mc4_includes('cabecera.php');
       <li><strong>Descarga la APK</strong> con el botón de arriba.</li>
       <li><strong>Permite orígenes desconocidos</strong> cuando Android lo pida
         (Ajustes → Seguridad, o el aviso al abrir el archivo).</li>
+      <li><strong>Copia las dos OBB</strong> (main.1100…obb y patch.12222…obb) en
+        <code>Android/obb/com.gameloft.android.ANMP.GloftM4HM/</code> de tu memoria
+        — sin las OBB el juego no arranca.</li>
       <li><strong>Instala</strong> tocando el archivo descargado y espera a que termine.</li>
       <li><strong>Abre el juego</strong>: cuando pida usuario y contraseña,
         usa exactamente los de tu cuenta de esta web.</li>

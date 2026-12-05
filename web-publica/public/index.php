@@ -46,7 +46,7 @@ require mc4_includes('cabecera.php');
 
 <section class="tarjetas-estado">
   <div class="tarjeta-estado">
-    <h3>SERVidor <span class="punto <?= $agente_vivo ? 'verde' : 'rojo' ?>"></span></h3>
+    <h3>SERVIDOR <span class="punto <?= $agente_vivo ? 'verde' : 'rojo' ?>"></span></h3>
     <p class="dato-grande"><?= $agente_vivo ? 'EN LÍNEA' : 'SIN DATOS' ?></p>
     <p class="nota">Agente del servidor: <?= hace_cuanto($agente_ultimo) ?></p>
   </div>
@@ -88,17 +88,19 @@ require mc4_includes('cabecera.php');
     <h2 class="titulo-seccion">CÓMO <span class="acento">ENTRAR</span></h2>
     <ol class="pasos">
       <li><strong>Crea tu cuenta</strong> aquí en la web (usuario y contraseña).</li>
-      <li><strong>Descarga la APK</strong> del servidor:
-        <a href="<?= limpiar($cfg['url_apk']) ?>" class="enlace">astroio.duckdns.org/de/MC4.apk</a>
-        (1,2 GB — desinstala antes el MC4 original).</li>
+      <li><strong>Descarga la APK</strong> del servidor (27,5 MB) y las dos OBB del juego
+        (main.1100 y patch.12222, ~2 GB) que están en la misma carpeta
+        <a href="<?= limpiar($cfg['url_apk']) ?>" class="enlace">astroio.duckdns.org/de/</a> —
+        desinstala antes el MC4 original si lo tienes.</li>
       <li><strong>Abre el juego</strong> e inicia sesión con tu usuario y contraseña
         de esta web cuando la APK lo pida.</li>
       <li><strong>Juega en red:</strong> tu partida aparecerá en la lista de
         <a class="enlace" href="partidas.php">partidas en vivo</a>.</li>
     </ol>
-    <p class="nota">Si el juego o la APK te piden datos de la VPN local
-      (Hin2n / EasyN2N), pídelos al administrador en privado: esos datos
-      no se publican en la web.</p>
+    <p class="nota">El acceso con la cuenta de esta web es <strong>obligatorio</strong>:
+      la APK no deja entrar si los credenciales no coinciden. Si tu cuenta da
+      problemas, escríbelo en el <a class="enlace" href="chat.php">chat</a>.
+      Las OBB se copian en <code>Android/obb/com.gameloft.android.ANMP.GloftM4HM/</code>.</p>
   </div>
   <div>
     <h2 class="titulo-seccion">ÚLTIMAS <span class="acento">CUENTAS</span></h2>
