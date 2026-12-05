@@ -85,6 +85,11 @@ la APK (login, token, reportar, ping, importar) y las imágenes — suite de
    desactiva sus servicios (y `mongod`) y mata `node app.js` si siguieran
    vivos; además ahora actualiza la web respetando tu layout (anidado o
    aplanado).
+9. **API de versiones para la APK** (`api/version.php` + `api/datos.php`,
+   paquetes en `public/datos/`): la APK del servidor comprueba al entrar si
+   hay datos del juego más nuevos y los descarga SIN reinstalar la APK.
+   Para publicar una actualización: sube el paquete a `datos/` y edita
+   `datos/version.json` (pasos en el LEEME-APK).
 
 ## Migración nueva para el chat y los avatares
 

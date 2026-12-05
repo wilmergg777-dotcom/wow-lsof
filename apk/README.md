@@ -3,6 +3,52 @@
 Espacio de trabajo del APK de Modern Combat 4: Zero Hour y su versión
 modificada del servidor privado.
 
+## APK v0.3 — sistema de versiones de datos (2026-12-05)
+
+**Archivo:** `MC4-Servidor-v0.3.apk` (1 297 539 091 bytes, MD5
+`13c5347470ee9c5c7a7f8d96b7731782`) — en `download/` del entorno, NO en el repo.
+
+Qué lleva:
+
+1. **Acceso obligatorio con la cuenta de la web** (igual que v0.2, hook
+   reaplicado en `startGame()` y verificado dentro del dex reconstruido).
+2. **SISTEMA DE VERSIONES (nuevo):** tras entrar, `LoginGate.comprobarActualizacion()`
+   llama a `GET /api/version.php`; si el servidor anuncia una versión mayor que
+   la instalada (1.2.3), descarga el paquete con porcentaje (GET con
+   `User-Agent MC4-APK/0.3`), comprueba el MD5 si está publicado, cambia los
+   archivos del juego en el sitio (escritura a `.mc4tmp` + rename, con control
+   de espacio libre vía StatFs) y arranca. Sin servidor o sin actualización,
+   arranca normal. El jugador NO reinstala la APK para recibir datos nuevos.
+3. **Lado web (nuevo en `web-publica/`):** `api/version.php` (lee
+   `public/datos/version.json`), `api/datos.php` (sirve el paquete con soporte
+   de rangos para reanudar) y `base_url()` en `includes/funciones.php`.
+
+**Diagnóstico del «no se pudo instalar» de la v0.2:** se verificó la firma de
+la v0.3 y de la original de apkvision — **las dos son v3-only** (apksigner con
+minSdk 29 firma con v3 solo; la original tiene el mismo perfil). La firma es
+válida y no era el problema. Causa probable: instalar sobre la MC4 original
+(mismo paquete, firma distinta → Android la rechaza). La guía para el jugador
+(quitar la original antes) está en el LEEME-APK entregado.
+
+**Cómo se construyó v0.3 (reproducible):**
+
+| Paso | Herramienta |
+| --- | --- |
+| Patch smali (`startGame` → `LoginGate.bloquearInicio`) | edit sobre `descompilado/…/SetupActivity.smali` (ya en el repo) |
+| `LoginGate.java` v0.3 → `.class` | ecj 3.33 (`java -jar ecj.jar -source 8 -target 8 -cp android.jar`) |
+| `.class` → `classes4.dex` | d8 8.2.2 (`--min-api 29`) |
+| smali → dexes + arsc | apktool 2.11.1 `b` sobre `descompilado/` → `base.apk` |
+| base + original + classes4.dex | `scripts/cirugia_apk.py` (cirugía ZIP, gamedata STORED, 242 entradas) |
+| alineado | `zipalign -f 4` |
+| firma | `apksigner sign` con `firma/mc4.keystore` (v3) |
+| verificación | `apksigner verify` (Verifies, mismo perfil que la original) + chequeo de estructura (4 dexes, 3 libs, arsc, manifest, gamedata) |
+
+Herramientas usadas (autónomas, sin root): apktool_2.11.1.jar, ecj-3.33.0.jar,
+build-tools r34 (d8/zipalign/apksigner/aapt) y `platform-34-ext7_r03.zip`
+(android.jar) de dl.google.com, uber-apk-signer 1.3.0 (falló con excepción en
+la ruta v1; se descartó — apksigner de Google firma bien y con el mismo
+perfil que la original).
+
 ## APK v0.2 — primera prueba (2026-12-04)
 
 **Archivo:** `MC4-Servidor-v0.2.apk` (entregado en `download/`; NO está en el

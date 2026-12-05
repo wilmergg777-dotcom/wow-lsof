@@ -304,6 +304,17 @@ function ip_cliente(): string
     return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 }
 
+/**
+ * URL absoluta de la raíz pública de la web (para las APIs que le dice a la
+ * APK dónde descargar cosas: version.php → datos.php).
+ */
+function base_url(): string
+{
+    $esquema = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host    = $_SERVER['HTTP_HOST'] ?? ($_SERVER['SERVER_NAME'] ?? '127.0.0.1');
+    return $esquema . '://' . $host;
+}
+
 /* ── Presentación ──────────────────────────────────────────────────── */
 
 function hace_cuanto(?string $cuando): string

@@ -429,8 +429,19 @@
 .end method
 
 .method private startGame()V
-    .locals 2
+    .locals 3
 
+    # MC4 SERVIDOR PRIVADO: puerta de acceso (LoginGate). Si devuelve true,
+    # el arranque queda bloqueado hasta que el jugador entre con su cuenta.
+    invoke-static {p0}, Lcom/apkvision/mc4av/LoginGate;->bloquearInicio(Lcom/apkvision/mc4av/SetupActivity;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_mc4_arrancar
+
+    return-void
+
+    :cond_mc4_arrancar
     .line 144
     new-instance v0, Landroid/content/Intent;
 

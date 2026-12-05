@@ -18,7 +18,7 @@ import android.widget.TextView;
 import org.json.JSONObject;
 
 /**
- * MC4 · Puerta de acceso del servidor privado.
+ * MC4 · Puerta de acceso y actualizaciones del servidor privado.
  *
  * SetupActivity llama a LoginGate.bloquearInicio() justo antes de arrancar el juego.
  * Si el jugador no ha entrado todavía, se muestra la pantalla de acceso y no se
@@ -26,6 +26,11 @@ import org.json.JSONObject;
  * mc4_web) valide el usuario y la contraseña.
  *
  * La cuenta se crea en la web pública; aquí solo se entra con ella.
+ *
+ * v0.3 · Sistema de versiones de los DATOS: al entrar, la APK pregunta a
+ * /api/version.php si hay datos del juego más nuevos (mapas, armas, ajustes)
+ * y, si los hay, los descarga y los cambia en el sitio SIN reinstalar la APK.
+ * Si no hay red o falla, el juego arranca igual con los datos que ya tiene.
  */
 public class LoginGate {
 
@@ -33,6 +38,15 @@ public class LoginGate {
     private static final String URL_BASE = "http://82.29.53.143";
 
     private static final String PREFS = "mc4_cuenta";
+
+    /** Versión de los datos del juego incluidos en esta APK (res/raw/infoversion.txt). */
+    private static final String DATOS_DE_LA_APK = "1.2.3";
+
+    /** Nombre del paquete de actualización mientras se descarga. */
+    private static final String PAQUETE = "actualizacion-mc4.zip";
+
+    /** Marca que usa el cargador para saber que los datos están preparados. */
+    private static final String MARCA = ".revived_data_v1";
 
     private static SetupActivity actividad;
     private static boolean logueado = false;
@@ -165,7 +179,7 @@ public class LoginGate {
                             android.content.Intent.ACTION_VIEW,
                             android.net.Uri.parse(URL_BASE + "/registro.php")));
                 } catch (Exception e) {
-                    aviso("No hay navegador para abrir la web.");
+                    texto("No hay navegador para abrir la web.");
                 }
             }
         });
@@ -197,6 +211,26 @@ public class LoginGate {
             public void run() {
                 estado.setText(texto);
                 botonEntrar.setEnabled(true);
+            }
+        });
+    }
+
+    /** Mensaje de estado sin reactivar el botón (para fases automáticas). */
+    private static void texto(String mensaje) {
+        manejador.post(new Runnable() {
+            @Override
+            public void run() {
+                estado.setText(mensaje);
+            }
+        });
+    }
+
+    /** Línea de progreso (descarga, descompresión, extracción). */
+    private static void progreso(String mensaje) {
+        manejador.post(new Runnable() {
+            @Override
+            public void run() {
+                progresoDatos.setText(mensaje);
             }
         });
     }
@@ -282,7 +316,10 @@ public class LoginGate {
         }).start();
     }
 
-    /** Login correcto: esperar a que los datos del juego estén listos y arrancar. */
+    /**
+     * Login correcto: comprobar si el servidor tiene datos del juego más nuevos
+     * (actualización sin reinstalar) y, al terminar, esperar el arranque.
+     */
     private static void entrar(final Activity act) {
         logueado = true;
         manejador.post(new Runnable() {
@@ -292,9 +329,228 @@ public class LoginGate {
                 botonEntrar.setEnabled(false);
                 campoUsuario.setEnabled(false);
                 campoClave.setEnabled(false);
-                esperarDatos(act, 0);
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            comprobarActualizacion(act);
+                        } catch (Throwable t) {
+                            // nunca impedir jugar por un fallo de actualización
+                        }
+                        manejador.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                esperarDatos(act, 0);
+                            }
+                        });
+                    }
+                }).start();
             }
         });
+    }
+
+    /* ── Sistema de versiones: datos del juego actualizables ───────────── */
+
+    /** Pregunta al servidor si hay datos más nuevos y los aplica si se puede. */
+    private static void comprobarActualizacion(Activity act) {
+        String local = prefs(act).getString("datos_version", DATOS_DE_LA_APK);
+
+        JSONObject v;
+        try {
+            v = new JSONObject(getURL(URL_BASE + "/api/version.php"));
+        } catch (Exception e) {
+            return;   // sin respuesta (o API aún sin publicar): arrancar con lo que hay
+        }
+        if (!v.optBoolean("ok", false)) {
+            return;
+        }
+        String remota = v.optString("version", "").trim();
+        if (remota.length() == 0 || !versionNueva(local, remota)) {
+            return;   // los datos ya están al día
+        }
+
+        long tamano = v.optLong("tamano", -1);
+        String sumaMd5 = v.optString("md5", "").trim();
+        texto("Hay una actualización de datos (" + remota + ").\nPreparando…");
+
+        if (!hayEspacio(act, tamano)) {
+            texto("Hay actualización de datos pero no hay espacio libre suficiente\n"
+                    + "(hacen falta unos 4 GB). El juego arrancará con los datos actuales.");
+            return;
+        }
+
+        java.io.File dir = act.getExternalFilesDir(null);
+        if (dir == null) {
+            return;
+        }
+
+        // 1) descargar el paquete nuevo
+        java.io.File paquete = new java.io.File(dir, PAQUETE);
+        paquete.delete();
+        try {
+            progreso("Descargando actualización… 0%");
+            descargar(v.optString("archivo", URL_BASE + "/api/datos.php"), paquete, tamano);
+        } catch (Exception e) {
+            paquete.delete();
+            texto("La descarga de la actualización falló.\nEl juego arrancará con los datos actuales.");
+            return;
+        }
+
+        // 2) comprobar la integridad si el servidor publicó la suma MD5
+        if (sumaMd5.length() > 0) {
+            try {
+                if (!md5Archivo(paquete).equalsIgnoreCase(sumaMd5)) {
+                    paquete.delete();
+                    texto("La descarga llegó corrupta.\nEl juego arrancará con los datos actuales.");
+                    return;
+                }
+            } catch (Exception e) {
+                // sin MD5 local válido: seguir (el ZIP se validará al abrirlo)
+            }
+        }
+
+        // 3) cambiar los datos (cada archivo se escribe a temporal y se mueve)
+        try {
+            texto("Instalando los datos nuevos…");
+            cambiarDatos(act, dir, paquete);
+            paquete.delete();
+            new java.io.File(dir, MARCA).createNewFile();
+            prefs(act).edit().putString("datos_version", remota).apply();
+            texto("Datos actualizados a la versión " + remota + ".");
+        } catch (Exception e) {
+            paquete.delete();
+            texto("No se pudo instalar la actualización.\nEl juego arrancará con los datos actuales.");
+        }
+    }
+
+    /** Descarga el paquete a destino, mostrando el porcentaje. */
+    private static void descargar(String url, java.io.File destino, long tamanoAnunciado) throws Exception {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setRequestMethod("GET");
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(30000);
+            c.setRequestProperty("User-Agent", "MC4-APK/0.3");
+            int codigo = c.getResponseCode();
+            if (codigo < 200 || codigo >= 300) {
+                throw new IllegalStateException("HTTP " + codigo);
+            }
+            long total = c.getContentLength() > 0 ? c.getContentLength() : tamanoAnunciado;
+            java.io.InputStream entrada = new java.io.BufferedInputStream(c.getInputStream(), 65536);
+            java.io.OutputStream salida = new java.io.FileOutputStream(destino);
+            byte[] b = new byte[65536];
+            long escritos = 0;
+            int ultimoPorcentaje = -1;
+            int n;
+            while ((n = entrada.read(b)) > 0) {
+                salida.write(b, 0, n);
+                escritos += n;
+                if (total > 0) {
+                    int porcentaje = (int) (escritos * 100 / total);
+                    if (porcentaje != ultimoPorcentaje && porcentaje % 5 == 0) {
+                        ultimoPorcentaje = porcentaje;
+                        progreso("Descargando actualización… " + porcentaje + "%");
+                    }
+                }
+            }
+            salida.flush();
+            salida.close();
+            entrada.close();
+            if (total > 0 && escritos < total) {
+                throw new IllegalStateException("Descarga incompleta");
+            }
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
+    }
+
+    /** Extrae el paquete sobre los datos del juego, archivo a archivo. */
+    private static void cambiarDatos(Activity act, java.io.File dir, java.io.File paquete) throws Exception {
+        java.util.zip.ZipInputStream z = new java.util.zip.ZipInputStream(
+                new java.io.BufferedInputStream(new java.io.FileInputStream(paquete), 65536));
+        java.util.zip.ZipEntry e;
+        java.io.File raiz = dir.getCanonicalFile();
+        byte[] b = new byte[65536];
+        while ((e = z.getNextEntry()) != null) {
+            if (e.isDirectory()) {
+                continue;
+            }
+            java.io.File destino = new java.io.File(dir, e.getName());
+            if (!destino.getCanonicalFile().getPath().startsWith(raiz.getPath())) {
+                continue;   // nunca escribir fuera del directorio del juego
+            }
+            java.io.File padre = destino.getParentFile();
+            if (padre != null && !padre.isDirectory() && !padre.mkdirs()) {
+                throw new IllegalStateException("Sin espacio o sin permisos para " + e.getName());
+            }
+            java.io.File temporal = new java.io.File(destino.getAbsolutePath() + ".mc4tmp");
+            java.io.FileOutputStream salida = new java.io.FileOutputStream(temporal);
+            int n;
+            while ((n = z.read(b)) > 0) {
+                salida.write(b, 0, n);
+            }
+            salida.flush();
+            salida.close();
+            z.closeEntry();
+            destino.delete();
+            if (!temporal.renameTo(destino)) {
+                temporal.delete();
+                throw new IllegalStateException("No se pudo colocar " + e.getName());
+            }
+        }
+        z.close();
+    }
+
+    /** ¿Hay espacio para el paquete y para convivir con los datos viejos? */
+    private static boolean hayEspacio(Activity act, long tamano) {
+        try {
+            java.io.File dir = act.getExternalFilesDir(null);
+            android.os.StatFs espacio = new android.os.StatFs(dir.getAbsolutePath());
+            long libre = espacio.getAvailableBytes();
+            long necesarios = (tamano > 0 ? tamano : 1300000000L) + 2600000000L;
+            return libre > necesarios;
+        } catch (Exception e) {
+            return true;   // si no se puede saber, no bloquear
+        }
+    }
+
+    /** true solo si «remota» es estrictamente mayor que «actual» (1.2.4 > 1.2.3). */
+    private static boolean versionNueva(String actual, String remota) {
+        try {
+            String[] a = actual.trim().split("\\.");
+            String[] b = remota.trim().split("\\.");
+            int n = Math.max(a.length, b.length);
+            for (int i = 0; i < n; i++) {
+                int x = i < a.length ? Integer.parseInt(a[i].trim()) : 0;
+                int y = i < b.length ? Integer.parseInt(b[i].trim()) : 0;
+                if (y != x) {
+                    return y > x;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static String md5Archivo(java.io.File f) throws Exception {
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("MD5");
+        java.io.InputStream in = new java.io.FileInputStream(f);
+        byte[] b = new byte[65536];
+        int n;
+        while ((n = in.read(b)) > 0) {
+            md.update(b, 0, n);
+        }
+        in.close();
+        StringBuilder s = new StringBuilder();
+        for (byte x : md.digest()) {
+            s.append(Character.forDigit((x >> 4) & 15, 16));
+            s.append(Character.forDigit(x & 15, 16));
+        }
+        return s.toString();
     }
 
     /**
@@ -305,7 +561,7 @@ public class LoginGate {
         boolean listo;
         try {
             java.io.File dir = act.getExternalFilesDir(null);
-            java.io.File marca = new java.io.File(dir, ".revived_data_v1");
+            java.io.File marca = new java.io.File(dir, MARCA);
             java.io.File obbPrincipal = new java.io.File(dir,
                     "main.1100.com.gameloft.android.ANMP.GloftM4HM.obb");
             listo = marca.exists() || obbPrincipal.exists();
@@ -366,7 +622,7 @@ public class LoginGate {
             c.setReadTimeout(12000);
             c.setDoOutput(true);
             c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            c.setRequestProperty("User-Agent", "MC4-APK/0.2");
+            c.setRequestProperty("User-Agent", "MC4-APK/0.3");
             byte[] cuerpo = datos.getBytes("UTF-8");
             c.setFixedLengthStreamingMode(cuerpo.length);
             java.io.OutputStream salida = c.getOutputStream();
@@ -384,6 +640,34 @@ public class LoginGate {
             if (entrada == null) {
                 throw new IllegalStateException("Sin respuesta (HTTP " + codigo + ")");
             }
+            java.io.ByteArrayOutputStream memoria = new java.io.ByteArrayOutputStream();
+            byte[] b = new byte[4096];
+            int n;
+            while ((n = entrada.read(b)) > 0) {
+                memoria.write(b, 0, n);
+            }
+            entrada.close();
+            return memoria.toString("UTF-8");
+        } finally {
+            if (c != null) {
+                c.disconnect();
+            }
+        }
+    }
+
+    private static String getURL(String url) throws Exception {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            c.setRequestMethod("GET");
+            c.setConnectTimeout(12000);
+            c.setReadTimeout(12000);
+            c.setRequestProperty("User-Agent", "MC4-APK/0.3");
+            int codigo = c.getResponseCode();
+            if (codigo < 200 || codigo >= 300) {
+                throw new IllegalStateException("HTTP " + codigo);
+            }
+            java.io.InputStream entrada = c.getInputStream();
             java.io.ByteArrayOutputStream memoria = new java.io.ByteArrayOutputStream();
             byte[] b = new byte[4096];
             int n;
