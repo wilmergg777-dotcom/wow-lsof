@@ -107,6 +107,37 @@ en `sesiones_api`, tabla que no existe). Importa en phpMyAdmin
 e `intentos_login` (bloqueo de fuerza bruta) sin tocar datos. Tras importar,
 un login real deja de dar 500 y `api/health.php` sigue en `"db":"conectada"`.
 
+## PANEL ADMIN ampliado: ELIMINAR CUENTA y CONTROL DEL SERVIDOR
+
+Dos funciones nuevas del panel unificado (2026-12-05) que recuperan y mejoran
+lo que hacía el panel antiguo del puerto 5000:
+
+1. **ELIMINAR CUENTA** (en `admin.php`, botón ELIMINAR de cada fila): borra
+   TODO el usuario — cuenta, estadísticas, sesiones de juego y mensajes del
+   chat — con confirmación escribiendo el nombre exacto y protecciones
+   (no puedes eliminarte a ti mismo ni al último admin). El nombre queda
+   7 días en la tabla `cuentas_borradas` y `sincronizar_cuentas.py` borra
+   también su archivo del servidor de juego en la pasada siguiente.
+2. **CONTROL DEL SERVIDOR** (en `servidor.php`, sección CONTROL): los botones
+   REINICIAR / ARRANCAR / PARAR SERVIDOR DE JUEGO, REINICIAR SUPERNODO (VPN)
+   y VER ÚLTIMOS LOGS. La orden queda en la tabla `comandos`, el agente del
+   VPS la recoge en ≤ 30 s, la ejecuta (SOLO las de su lista blanca) y la
+   salida vuelve al panel con su historial.
+
+Para activarlo en el VPS:
+
+- Importa en phpMyAdmin `sql/migracion_panel_admin.sql` (una vez; crea
+  `comandos` y `cuentas_borradas`, no toca datos).
+- Sube el agente nuevo y reinícialo: `sudo cp agente/agente_mc4.py /opt/mc4/
+  && sudo systemctl restart mc4-agente.service`.
+- **Ajusta los nombres de servicio en la lista blanca** del agente
+  (`COMANDOS` al principio de `agente_mc4.py`): el supernodo es
+  `mc4-supernode.service`; el del servidor de juego se pone por defecto como
+  `mc4-servidor.service` — cámbialo si el tuyo se llama distinto
+  (`systemctl list-units --type=service | grep mc4`), o pásalo con
+  `--comandos /etc/mc4/agente_comandos.json` (JSON `{"nombre": "comando"}`)
+  sin editar el código.
+
 ## Comprobación rápida
 
 | URL / cosa | Esperado |

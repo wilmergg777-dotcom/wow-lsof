@@ -115,6 +115,22 @@ def una_pasada(web: str, clave: str, dir_cuentas: str) -> None:
                 actualizadas += 1
     log(f"DESCARGA: {len(usuarios_sql)} cuentas en la web → {altas} nuevas en el juego, {actualizadas} hashes actualizados")
 
+    # ── 1b. BAJAS: cuentas ELIMINADAS en la web → quitar su .json del juego ──
+    # La web devuelve en «borradas» los nombres eliminados por el admin en los
+    # últimos 7 días (tabla cuentas_borradas). Solo se borran archivos de esas
+    # cuentas concretas: jamás toca las cuentas que existan solo en el juego.
+    bajas = 0
+    for usuario in datos.get("borradas", []):
+        ruta_baja = os.path.join(dir_cuentas, sanitizar(str(usuario)) + ".json")
+        if os.path.isfile(ruta_baja):
+            try:
+                os.remove(ruta_baja)
+                bajas += 1
+            except OSError as e:
+                log(f"no pude borrar {ruta_baja}: {e}")
+    if bajas:
+        log(f"BAJAS: {bajas} cuenta(s) eliminada(s) del juego (borradas en la web)")
+
     # ── 2. SUBIDA: cuentas del juego que faltan en la web ───────────────
     por_subir = []
     for nombre in sorted(os.listdir(dir_cuentas)):

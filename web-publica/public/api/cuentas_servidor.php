@@ -31,7 +31,7 @@ if (!clave_servidor_valida()) {
 
 $db = db();
 $st = $db->query(
-    "SELECT usuario, contrasena AS hash, UNIX_TIMESTAMP(creado) * 1000 AS creado_unix_ms
+    "SELECT usuario, contrasena AS hash, creado
      FROM cuentas
      WHERE estado = 'activo' AND usuario <> ''
      ORDER BY id ASC"
@@ -39,15 +39,35 @@ $st = $db->query(
 
 $cuentas = [];
 foreach ($st->fetchAll() as $f) {
+    // portable: strtotime funciona igual con TIMESTAMP de MySQL y con SQLite
     $cuentas[] = [
         'usuario'        => $f['usuario'],
         'hash'           => $f['hash'],
-        'creado_unix_ms' => (int) $f['creado_unix_ms'],
+        'creado_unix_ms' => (int) (strtotime((string) $f['creado']) * 1000),
     ];
 }
 
+// Bajas recientes (7 días): cuentas eliminadas por el admin para que la
+// sincronización borre también su archivo del servidor de juego. Si la
+// migración no está importada todavía, responde sin bajas y sin fallar.
+$borradas = [];
+try {
+    $b = $db->query(
+        "SELECT DISTINCT usuario FROM cuentas_borradas
+         WHERE momento > " . ($db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite'
+            ? "datetime('now', '-7 day')"
+            : 'CURRENT_TIMESTAMP - INTERVAL 7 DAY')
+    )->fetchAll();
+    foreach ($b as $f) {
+        $borradas[] = $f['usuario'];
+    }
+} catch (PDOException $e) {
+    // tabla aún no creada: sin importancia para esta respuesta
+}
+
 json_respuesta([
-    'ok'      => true,
-    'total'   => count($cuentas),
-    'cuentas' => $cuentas,
+    'ok'       => true,
+    'total'    => count($cuentas),
+    'cuentas'  => $cuentas,
+    'borradas' => $borradas,
 ]);

@@ -23,6 +23,7 @@ if (!hay_columna_rol($db)) {
 
 $errores = [];
 $mensajes = [];
+$confirmarEliminar = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (verificar_csrf($_POST['csrf'] ?? null)) {
@@ -44,6 +45,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $mensajes[] = "Cuenta «{$nuevo}» creada como {$rolNuevo}. Ya puede entrar en la web, la APK y el juego.";
                 } catch (PDOException $e) {
                     $errores[] = 'No se pudo crear (¿usuario repetido?) — también existe en phpMyAdmin.';
+                }
+            }
+        } elseif ($accion === 'pedir_eliminar') {
+            // muestra el formulario de confirmación (no borra nada todavía)
+            if ($destino === $cuenta['usuario']) {
+                $errores[] = 'No puedes eliminar tu propia cuenta.';
+            } else {
+                $st = $db->prepare('SELECT id FROM cuentas WHERE usuario = ? LIMIT 1');
+                $st->execute([$destino]);
+                $confirmarEliminar = $st->fetch() ? $destino : null;
+                if ($confirmarEliminar === null) {
+                    $errores[] = "La cuenta «{$destino}» no existe.";
+                }
+            }
+        } elseif ($accion === 'eliminar') {
+            // ELIMINACIÓN TOTAL: cuenta + estadísticas + sesiones + mensajes del
+            // chat (en cascada) + intentos de login; el nombre queda 7 días en
+            // cuentas_borradas para que la sincronización lo quite del juego.
+            $confirmacion = trim($_POST['confirmar'] ?? '');
+            if ($destino === $cuenta['usuario']) {
+                $errores[] = 'No puedes eliminar tu propia cuenta.';
+            } elseif ($confirmacion !== $destino) {
+                $errores[] = 'Confirmación incorrecta: escribe el nombre EXACTO de la cuenta para borrarla.';
+            } else {
+                $st = $db->prepare('SELECT id, rol FROM cuentas WHERE usuario = ? LIMIT 1');
+                $st->execute([$destino]);
+                $dest = $st->fetch();
+                if (!$dest) {
+                    $errores[] = "La cuenta «{$destino}» no existe.";
+                } else {
+                    $st = $db->query("SELECT COUNT(*) FROM cuentas WHERE rol = 'admin'");
+                    if ($dest['rol'] === 'admin' && (int) $st->fetchColumn() <= 1) {
+                        $errores[] = 'No puedes eliminar al ÚNICO administrador.';
+                    } else {
+                        $id = (int) $dest['id'];
+                        $st = $db->prepare('SELECT COUNT(*) FROM chat WHERE cuenta_id = ?');
+                        $st->execute([$id]);
+                        $nChat = (int) $st->fetchColumn();
+                        $st = $db->prepare('SELECT COUNT(*) FROM sesiones_api WHERE cuenta_id = ?');
+                        $st->execute([$id]);
+                        $nSes = (int) $st->fetchColumn();
+
+                        $db->beginTransaction();
+                        try {
+                            // borrado explícito de los datos dependientes (además de
+                            // la cascada de las FK, que SQLite no aplica): igual de
+                            // válido en MySQL (producción) y SQLite (pruebas)
+                            $db->prepare('DELETE FROM sesiones_api WHERE cuenta_id = ?')->execute([$id]);
+                            $db->prepare('DELETE FROM chat WHERE cuenta_id = ?')->execute([$id]);
+                            $db->prepare('DELETE FROM cuentas WHERE id = ?')->execute([$id]);
+                            $db->prepare('DELETE FROM intentos_login WHERE usuario = ?')->execute([$destino]);
+                            $db->prepare('INSERT INTO cuentas_borradas (usuario) VALUES (?)')->execute([$destino]);
+                            $db->commit();
+                            $mensajes[] = "Cuenta «{$destino}» ELIMINADA del todo: {$nSes} sesión(es) de juego y "
+                                . "{$nChat} mensaje(s) del chat borrados con ella. Su archivo se quitará del "
+                                . 'servidor de juego en la próxima sincronización (mc4-cuentas.service).';
+                        } catch (PDOException $e) {
+                            $db->rollBack();
+                            $errores[] = 'No se pudo eliminar (error de base de datos). Inténtalo de nuevo.';
+                        }
+                    }
                 }
             }
         } elseif ($destino !== '') {
@@ -131,6 +193,27 @@ require mc4_includes('cabecera.php');
   <div class="aviso"><ul><?php foreach ($mensajes as $m) echo '<li>' . limpiar($m) . '</li>'; ?></ul></div>
 <?php endif; ?>
 
+<?php if ($confirmarEliminar !== null): ?>
+  <section class="bloque">
+    <div class="aviso error">
+      <strong>¿ELIMINAR LA CUENTA «<?= limpiar($confirmarEliminar) ?>» PARA SIEMPRE?</strong><br>
+      Esto borra TODOS sus datos: la cuenta, sus estadísticas (bajas/muertes), sus sesiones de juego
+      y todos sus mensajes del chat. El nombre queda 7 días en la lista de bajas para que la
+      sincronización lo quite también del servidor de juego. <strong>No hay vuelta atrás.</strong>
+    </div>
+    <form method="post" action="admin.php" class="formulario">
+      <?= campo_csrf() ?>
+      <input type="hidden" name="accion" value="eliminar">
+      <input type="hidden" name="usuario" value="<?= limpiar($confirmarEliminar) ?>">
+      <label>ESCRIBE «<?= limpiar($confirmarEliminar) ?>» PARA CONFIRMAR<br>
+        <input type="text" name="confirmar" required autocomplete="off">
+      </label>
+      <button class="btn" type="submit">ELIMINAR TODO</button>
+      <a class="btn btn-mini btn-vacio" href="admin.php">CANCELAR</a>
+    </form>
+  </section>
+<?php endif; ?>
+
 <section class="bloque">
   <h2 class="titulo-seccion">CUENTAS <span class="acento">REGISTRADAS</span></h2>
   <div class="contenedor-tabla">
@@ -168,6 +251,15 @@ require mc4_includes('cabecera.php');
                 <button class="btn btn-mini btn-vacio" type="submit"
                   <?= ($l['usuario'] === $cuenta['usuario']) ? 'title="No puedes banearte a ti mismo" disabled' : '' ?>>
                   <?= $l['estado'] === 'baneado' ? 'ACTIVAR' : 'BANEAR' ?>
+                </button>
+              </form>
+              <form method="post" action="admin.php">
+                <?= campo_csrf() ?>
+                <input type="hidden" name="accion" value="pedir_eliminar">
+                <input type="hidden" name="usuario" value="<?= limpiar($l['usuario']) ?>">
+                <button class="btn btn-mini btn-vacio" type="submit"
+                  <?= ($l['usuario'] === $cuenta['usuario']) ? 'title="No puedes eliminar tu propia cuenta" disabled' : '' ?>>
+                  ELIMINAR
                 </button>
               </form>
             </div>

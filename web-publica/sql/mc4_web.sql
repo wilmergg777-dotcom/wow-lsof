@@ -95,6 +95,33 @@ CREATE TABLE IF NOT EXISTS `chat` (
     FOREIGN KEY (`cuenta_id`) REFERENCES `cuentas` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ── Comandos del PANEL ADMIN · SERVIDOR (web → agente del VPS) ──
+-- El admin pulsa REINICIAR/PARAR/ARRANCAR/LOGS en la web; la orden queda
+-- en cola y el agente del VPS (agente_mc4.py) la recoge con su clave de
+-- servidor, la ejecuta SOLO si está en su lista blanca y devuelve el texto
+-- de salida, que se guarda aquí para mostrarlo en el panel.
+CREATE TABLE IF NOT EXISTS `comandos` (
+  `id`        INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `comando`   VARCHAR(40) NOT NULL,               -- nombre de la orden (lista blanca, nunca texto libre)
+  `autor`     VARCHAR(24) NOT NULL DEFAULT '',    -- admin que la pidió
+  `estado`    ENUM('pendiente','enviado','ejecutado','error') NOT NULL DEFAULT 'pendiente',
+  `resultado` TEXT DEFAULT NULL,                   -- salida del agente (recortada)
+  `creada`    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `ejecutada` TIMESTAMP NULL DEFAULT NULL,
+  KEY `ix_comandos_estado` (`estado`, `id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── Registro de cuentas ELIMINADAS (para quitarlas también del juego) ──
+-- Al eliminar una cuenta se borra TODO en la web (cuenta, estadísticas,
+-- sesiones y mensajes en cascada) y aquí queda el nombre 7 días para que
+-- sincronizar_cuentas.py borre también su archivo del servidor de juego.
+CREATE TABLE IF NOT EXISTS `cuentas_borradas` (
+  `id`      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `usuario` VARCHAR(24) NOT NULL,
+  `momento` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY `ix_borradas_momento` (`momento`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ── (Opcional) Una partida de prueba para ver la web funcionando.
 --     Bórrala con: DELETE FROM partidas WHERE clave='demo';
 -- INSERT INTO partidas (clave, nombre, mapa, modo, jugadores, max_jugadores)

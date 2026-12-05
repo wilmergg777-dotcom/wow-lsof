@@ -1,5 +1,5 @@
 [Unit]
-Description=MC4 — Agente que reporta jugadores conectados a la web pública
+Description=MC4 — Agente del VPS: reporta jugadores/salas y ejecuta las órdenes del PANEL ADMIN · SERVIDOR
 After=network-online.target mc4-supernode.service
 Wants=network-online.target
 

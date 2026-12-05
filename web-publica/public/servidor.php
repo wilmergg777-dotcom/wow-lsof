@@ -51,6 +51,63 @@ $st = $db->prepare('SELECT COUNT(*) FROM intentos_login WHERE ok = 0 AND momento
 $st->execute([$limite1]);
 $fallos_1h = (int) $st->fetchColumn();
 
+// ── CONTROL DEL SERVIDOR (lo que antes hacía el panel viejo del :5000) ──
+// El admin apunta la orden aquí; queda en la tabla `comandos` y el agente
+// del VPS (agente_mc4.py) la ejecuta en ≤ 30 s si está en SU lista blanca.
+$ORDENES = [
+    'reiniciar_juego'     => 'REINICIAR SERVIDOR DE JUEGO',
+    'arrancar_juego'      => 'ARRANCAR SERVIDOR DE JUEGO',
+    'parar_juego'         => 'PARAR SERVIDOR DE JUEGO',
+    'reiniciar_supernodo' => 'REINICIAR SUPERNODO (VPN)',
+    'logs_juego'          => 'VER ÚLTIMOS LOGS DEL JUEGO',
+];
+
+$errores  = [];
+$mensajes = [];
+$comandosOk = true;
+try {
+    $db->query('SELECT id FROM comandos LIMIT 1');
+} catch (PDOException $e) {
+    $comandosOk = false; // falta migracion_panel_admin.sql
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verificar_csrf($_POST['csrf'] ?? null)) {
+        $errores[] = 'Sesión caducada: envía el formulario de nuevo.';
+    } elseif (!$comandosOk) {
+        $errores[] = 'Falta la tabla comandos: importa en phpMyAdmin sql/migracion_panel_admin.sql.';
+    } else {
+        $accion = $_POST['accion'] ?? '';
+        if ($accion === 'comando') {
+            $orden = $_POST['comando'] ?? '';
+            if (!isset($ORDENES[$orden])) {
+                $errores[] = 'Orden desconocida (solo se aceptan las del panel).';
+            } else {
+                $db->prepare('INSERT INTO comandos (comando, autor) VALUES (?, ?)')
+                   ->execute([$orden, $cuenta['usuario']]);
+                $mensajes[] = 'Orden apuntada: «' . $ORDENES[$orden] . '». El agente del VPS la ejecuta '
+                            . 'en cuanto la recoja (≤ 30 s) y aquí verás su salida.';
+            }
+        } elseif ($accion === 'limpiar') {
+            $n = $db->exec("DELETE FROM comandos WHERE estado IN ('ejecutado','error')");
+            $mensajes[] = "Historial limpiado ({$n} órdenes terminadas).";
+        } else {
+            $errores[] = 'Acción desconocida.';
+        }
+    }
+}
+
+// Cola/historial de órdenes (las últimas, la pendiente primero)
+$cola = [];
+if ($comandosOk) {
+    $cola = $db->query(
+        "SELECT id, comando, autor, estado, resultado, creada, ejecutada
+         FROM comandos
+         ORDER BY (estado = 'pendiente') DESC, (estado = 'enviado') DESC, id DESC
+         LIMIT 15"
+    )->fetchAll();
+}
+
 $titulo = 'Web del servidor · MC4 (ADMIN)';
 $activa = 'servidor';
 require mc4_includes('cabecera.php');
@@ -65,6 +122,77 @@ require mc4_includes('cabecera.php');
   </div>
   <a class="btn btn-mini btn-vacio" href="admin.php">GESTIONAR CUENTAS</a>
 </section>
+
+<?php if ($errores): ?>
+  <div class="aviso error"><ul><?php foreach ($errores as $e) echo '<li>' . limpiar($e) . '</li>'; ?></ul></div>
+<?php endif; ?>
+<?php if ($mensajes): ?>
+  <div class="aviso"><ul><?php foreach ($mensajes as $m) echo '<li>' . limpiar($m) . '</li>'; ?></ul></div>
+<?php endif; ?>
+
+<?php if (!$comandosOk): ?>
+  <section class="bloque">
+    <div class="aviso error">El CONTROL DEL SERVIDOR necesita la tabla <code>comandos</code>:
+      importa en phpMyAdmin <code>sql/migracion_panel_admin.sql</code> (una vez, no toca datos).</div>
+  </section>
+<?php else: ?>
+
+<section class="bloque">
+  <h2 class="titulo-seccion">CONTROL DEL <span class="acento">SERVIDOR</span></h2>
+  <p class="nota">Las mismas órdenes que tenía el panel antiguo, ahora desde aquí: la orden se guarda en la
+    base de datos y el <strong>agente del VPS</strong> (mc4-agente.service) la ejecuta en ≤ 30 s.
+    La salida del comando vuelve al panel y queda en el historial de abajo.</p>
+  <div class="acciones-tabla">
+    <?php foreach ($ORDENES as $claveOrden => $texto): ?>
+      <form method="post" action="servidor.php">
+        <?= campo_csrf() ?>
+        <input type="hidden" name="accion" value="comando">
+        <input type="hidden" name="comando" value="<?= limpiar($claveOrden) ?>">
+        <button class="btn" type="submit"><?= $texto ?></button>
+      </form>
+    <?php endforeach; ?>
+  </div>
+  <p class="nota">REINICIAR/ARRANCAR/PARAR actúan sobre el servicio del servidor de juego;
+    REINICIAR SUPERNODO levanta de nuevo la red virtual (VPN) que usa el juego;
+    VER LOGS devuelve las últimas líneas del servicio (útil para diagnosticar caídas).</p>
+</section>
+
+<section class="bloque">
+  <h2 class="titulo-seccion">ÓRDENES <span class="acento">RECIENTES</span></h2>
+  <?php if (!$cola): ?>
+    <div class="vacio">Todavía no hay órdenes. Usa los botones de arriba.</div>
+  <?php else: ?>
+    <div class="contenedor-tabla">
+      <table class="tabla">
+        <tr><th>#</th><th>ORDEN</th><th>PEDIDA POR</th><th>PEDIDA</th><th>ESTADO</th><th>RESULTADO</th></tr>
+        <?php foreach ($cola as $c): ?>
+          <tr>
+            <td><?= (int) $c['id'] ?></td>
+            <td><strong><?= limpiar($ORDENES[$c['comando']] ?? $c['comando']) ?></strong></td>
+            <td><?= limpiar($c['autor']) ?></td>
+            <td><?= hace_cuanto($c['creada']) ?></td>
+            <td><?php
+              $e = $c['estado'];
+              echo $e === 'pendiente' ? '⏳ pendiente' : ($e === 'enviado' ? '→ en el VPS…'
+                 : ($e === 'ejecutado' ? '✓ ejecutada' : '✕ error'));
+            ?></td>
+            <td><?php if ($c['resultado'] !== null): ?>
+              <details><summary class="enlace">ver salida</summary>
+                <pre class="salida-comando"><?= limpiar(mb_substr((string) $c['resultado'], 0, 2000)) ?></pre>
+              </details>
+            <?php else: ?>—<?php endif; ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </table>
+    </div>
+    <form method="post" action="servidor.php">
+      <?= campo_csrf() ?>
+      <input type="hidden" name="accion" value="limpiar">
+      <button class="btn btn-mini btn-vacio" type="submit">LIMPIAR HISTORIAL</button>
+    </form>
+  <?php endif; ?>
+</section>
+<?php endif; ?>
 
 <section class="tarjetas-estado">
   <div class="tarjeta-estado">

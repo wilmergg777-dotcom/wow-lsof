@@ -29,6 +29,7 @@ web-publica/
 │   │   ├── registro.php    ← registro desde el juego (desactivado por defecto)
 │   │   ├── partidas.php    ← partidas en curso (JSON)
 │   │   ├── ping.php        ← agente del VPS reporta jugadores/salas
+│   │   ├── comandos.php    ← cola de órdenes del PANEL ADMIN · SERVIDOR
 │   │   └── reportar.php    ← servidor reporta/actualiza partidas
 │   └── assets/
 │       ├── estilo.css      ← tema oscuro estilo Battlelog
@@ -38,9 +39,13 @@ web-publica/
 │   ├── db.php              ← conexión PDO
 │   ├── funciones.php       ← sesiones, CSRF, validación, JSON
 │   ├── cabecera.php / pie.php
-├── sql/mc4_web.sql         ← esquema para phpMyAdmin (5 tablas)
+├── sql/mc4_web.sql         ← esquema para phpMyAdmin (7 tablas)
+│   ├── migracion_panel_admin.sql  ← para webs YA instaladas (comandos + bajas)
+│   └── migracion_sesiones_api.sql ← para webs YA instaladas (login de la APK)
 ├── agente/
-│   ├── agente_mc4.py       ← agente VPS: supernodo → web (jugadores conectados)
+│   ├── agente_mc4.py       ← agente VPS: reporta jugadores/salas Y ejecuta
+│   │                          las órdenes del PANEL ADMIN · SERVIDOR
+│   ├── sincronizar_cuentas.py ← cuentas web ↔ juego (borra las eliminadas)
 │   └── mc4-agente.service  ← unidad systemd del agente
 ├── INSTALL.md              ← instalación (automática y manual)
 └── README.md               ← este archivo
