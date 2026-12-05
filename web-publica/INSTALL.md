@@ -260,6 +260,41 @@ systemctl enable --now mc4-agente.service
 journalctl -u mc4-agente -n 20      # para ver cómo va
 ```
 
+## Reparar la web tras un borrado o error (reparador de los 2 problemas)
+
+Si borraste carpetas, volviste a copiar cosas y ahora ves **403** en
+`astroio.duckdns.org/MC4/` o **«Not Found … Apache … Port 80»** en
+`http://82.29.53.143/`, ejecuta el reparador desde el ZIP descomprimido:
+
+```bash
+sudo bash reparar-web-mc4.sh
+```
+
+Qué arregla y cómo:
+
+| Problema | Causa típica | Lo que hace el script |
+| --- | --- | --- |
+| **403 en `astroio.duckdns.org/MC4/`** | La copia en `/var/www/html/MC4` quedó sin el router `.htaccess` / `index.php`, o está anidada (`MC4/web-publica/…`) | Restaura los archivos desde `web-publica/` (conservando una `config.php` real), aplana copias anidadas y añade el Alias de Apache con `instalar-alias-subcarpeta.sh` |
+| **«Not Found» en `http://82.29.53.143/` (puerto 80)** | `/var/www/mc4-publica` restaurada mal o incompleta (el `DocumentRoot …/public` del vhost no existe → Apache da 404), o el vhost `mc4-publica.conf` se borró, o `includes/config.php` se perdió/sustituyó por el del repo | Restaura `/var/www/mc4-publica`, recrea y activa el vhost si falta, y recupera las claves de `/root/mc4-web-instalacion.txt` (o las regenera si MySQL acepta root) escribiendo un `config.php` válido |
+
+Detalles importantes:
+
+- **Tu `config.php` real se conserva** si ya tiene claves válidas; solo se
+  regenera si falta o trae los placeholders del repo (`CAMBIA_ESTA_CLAVE…`).
+  Si genera claves nuevas, las deja en `/root/mc4-reparacion-claves.txt` y
+  actualiza el agente (`mc4-agente.service`) para que sigan coincidiendo.
+- Todo lo que toca queda con copia de seguridad en
+  `/root/mc4-backup-repara-<fecha>/`, y prueba la configuración de Apache
+  con `configtest` antes de recargar (rollback si algo falla).
+- Al final imprime los códigos HTTP de las dos webs:
+  `http://82.29.53.143/` debe dar **200** (antes Not Found) y
+  `https://astroio.duckdns.org/MC4/` **200** (antes 403).
+- No toca Xnova, royalbet ni la tienda; la reparación es aditiva.
+
+Variables opcionales (por si tus rutas son distintas):
+`IP_PUBLICA=…`, `MC4_DIR=/var/www/mc4-publica`, `MC4_HTML=/var/www/html/MC4`,
+`MC4_DOMINIO=mc4.duckdns.org`.
+
 ## Qué hace cada endpoint (API)
 
 | Endpoint | Método | Quién lo usa | Qué hace |
