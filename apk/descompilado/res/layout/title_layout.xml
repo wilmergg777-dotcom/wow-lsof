@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout style="@style/data_downloader_title_layout"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/data_downloader_title_background" android:visibility="gone" android:src="@drawable/data_downloader_title_background" style="@style/data_downloader_title_background_style" />
-    <ImageView android:id="@id/data_downloader_title_logo" android:visibility="gone" android:src="@drawable/data_downloader_title_logo" style="@style/data_downloader_title_logo_style" />
-    <com.gameloft.layout.DataDownloaderTextView android:id="@id/data_downloader_title_text" android:visibility="gone" android:text="@string/app_name" style="@style/data_downloader_title_text_style" />
-</FrameLayout>

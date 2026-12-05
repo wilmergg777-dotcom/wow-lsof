@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="eula_info_1">While this game is free to play, some game items may be purchased with real money. You can control in-app purchases from the settings menu of the Play Store app.\\u0009\u0009 </string>
-    <string name="eula_info_3">To play this game you must be 13 and above (16 and above in the European Union ) and read and accept the following\\u0009\u0009 </string>
-    <string name="gl_privacy_policy">GAMELOFT PRIVACY POLICY\\u0009\u0009 </string>
-    <string name="terms_of_use">Terms of Use\\u0009\u0009 </string>
-    <string name="license_agreement">END-USER LICENSE AGREEMENT\\u0009\u0009 </string>
-    <string name="accept">Accept\\u0009\u0009 </string>
-</resources>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="end|bottom|center" android:layout_gravity="end|bottom|center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4.0dip"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <Button android:textColor="#ffffffff" android:id="@id/button_parent" android:background="@drawable/parentinfo_button" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Parent Info" />
-</LinearLayout>

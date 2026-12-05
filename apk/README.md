@@ -1,179 +1,129 @@
-# apk/ — APK de Modern Combat 4
+# apk/ — APK de Modern Combat 4 (rama desde cero)
 
-Espacio de trabajo del APK de Modern Combat 4: Zero Hour y su versión
-modificada del servidor privado.
+## 2026-12-05 · NUEVA BASE: APK original de Gameloft con OBB separada
 
-## APK v0.3.1 — URL real corregida tras prueba contra el servidor (2026-12-05)
+La base anterior (el port de 64 bits de la comunidad, 1,2 GB con
+`gamedata.zip` dentro) **se descarta**: daba problemas y su decompilado
+(`descompilado/`, `descomprimida/`) se ha borrado de la rama. Se empieza
+desde cero con la APK que puso el dueño del proyecto en el servidor:
 
-**Archivo:** `MC4-Servidor-v0.3.1.apk` (1 297 539 091 bytes, MD5
-`2597cb7662d81668757f103ac25f30c3`) — sustituye a la v0.3.
+| Archivo | Tamaño | Qué es |
+| --- | --- | --- |
+| `https://astroio.duckdns.org/de/MC4.apk` | 27 515 886 B | **APK original de Gameloft** (código), versionCode 12329, versionName `1.2.3e`, minSdk 9, targetSdk 27 |
+| `https://astroio.duckdns.org/de/main.1100.com.gameloft.android.ANMP.GloftM4HM.obb` | 2 052 015 324 B | Datos del juego v1100 |
+| `https://astroio.duckdns.org/de/patch.12222.com.gameloft.android.ANMP.GloftM4HM.obb` | 15 093 838 B | Parche de datos v12222 (tapa a los archivos repetidos de la main) |
 
-La prueba real contra el servidor destapó dos problemas:
+Esta base **instala bien en el teléfono del proyecto** (probada) y mantiene
+el paquete original `com.gameloft.android.ANMP.GloftM4HM` con la actividad
+lanzadora `.MC4`, `SplashScreenActivity`, `GameInstaller`, `GLiveHTML`,
+`IGPFreemiumActivity`, Billing y Facebook — la estructura Java original de
+Gameloft (no hay loader de terceros).
 
-1. **La APK apuntaba al host equivocado.** `http://82.29.53.143` ya no sirve
-   la web PHP (ahí responde una app Express vieja: «Cannot POST /api/login.php»).
-   La web unificada vive en `https://astroio.duckdns.org/MC4/`. `LoginGate`
-   ahora usa esa base (TLS válido, Android 10+ lo acepta nativo). Corregido
-   recompilando LoginGate → `classes4.dex` e inyectándolo sobre la v0.3
-   (`scripts/swap_classes4.py`) + zipalign + firma (misma clave). CRC de las
-   242 entradas verificado tras la cirugía.
-2. **`api/login.php` responde 500 con credenciales correctas.** Diagnóstico
-   por diferencial: usuario/clave malos → 401 JSON limpio; sesión inventada
-   → 401; credenciales correctas → 500 con cuerpo vacío. Es el INSERT en
-   `sesiones_api`, tabla que falta en la base de datos del VPS (creada por el
-   esquema completo `sql/mc4_web.sql`, no presente en la DB ya creada).
-   Solución empaquetada: `web-publica/sql/migracion_sesiones_api.sql`
-   (CREATE TABLE IF NOT EXISTS `sesiones_api` + `intentos_login`) para
-   importar una vez en phpMyAdmin.
+## APK v0.4 — primera entrega sobre la base nueva
 
-Además verificado en esta ronda: `apksigner` puede emitir firma v2 válida para
-Android 8 (verificada con `--min-sdk-version 26`) — el bloqueo real del móvil
-Android 8 es el `minSdk 29` del puerto de apkvision, no la firma. Librerías
-ELF validadas (2× arm64-v8a + 1× arm32) y CRC completo de la APK final.
+**Archivo:** `MC4-Servidor-v0.4.apk` (27 650 013 B) — construida el
+2026-12-05 con [`construir_mc4_v04.sh`](../../scripts) + cirugía ZIP. NO
+está en el repo por tamaño; se entrega en `download/` del entorno.
 
-## APK v0.3 — sistema de versiones de datos (2026-12-05)
+1. **Login obligatorio con la cuenta de la web** (mismo sistema que
+   v0.2/v0.3, adaptado a esta base):
+   - Enganche en `MC4.startWelcomeScreen(I)`: el motor nativo llama a ese
+     método para mostrar la pantalla de bienvenida; el smali parcheado
+     consulta primero a `LoginGate.bloquearInicio()` y, si devuelve true,
+     **no arranca el juego** y enseña el acceso.
+   - `LoginGate` obtiene la Activity por reflexión
+     (`MC4.getActivityContext()`) y reanuda el flujo con
+     `SplashScreenActivity.startCached()` cuando la cuenta se valida.
+   - Valida contra `POST https://astroio.duckdns.org/MC4/api/login.php`
+     (MySQL `mc4_web`, la base que se gestiona con phpMyAdmin) y revalida
+     sesiones con `POST /api/token.php` (7 días por uso). Sin credenciales
+     que coincidan NO se entra; no hay modo sin conexión.
+   - Botón **CREAR CUENTA (WEB)** abre `registro.php` en el navegador.
+2. **Aviso de versión de datos**: tras entrar consulta
+   `GET /api/version.php`; si el servidor anuncia datos más nuevos que
+   `1.2.3`, lo muestra. En esta base el contenido vive en la OBB (no se
+   cambia en caliente como el gamedata del port), así que la entrega de
+   contenido será OBB patch / APK nueva.
+3. **Técnica de construcción (sin tocar los recursos):**
+   - `LoginGate.java` → ecj 3.33 (Java 8) → d8 8.2.2 (`--min-api 9`) →
+     `classes2.dex` (17 288 B).
+   - Parche smali mínimo en `MC4.smali` (reemplazo exacto del cuerpo de
+     `startWelcomeScreen`) → `classes.dex` reconstruido con apktool 2.11.1.
+   - **Cirugía ZIP**: se conservan las 215 entradas originales byte a byte
+     (`resources.arsc` y librerías idénticas, CRC verificado), se sustituye
+     solo `classes.dex` y se añade `classes2.dex` (STORED).
+   - `zipalign -f 4` + `apksigner sign` con [`firma/mc4.keystore`](firma/README.md)
+     (misma clave del proyecto: si instaló una v0.2/v0.3, actualiza sin
+     desinstalar; si instaló la APK ORIGINAL de Gameloft, hay que
+     desinstalarla antes — firma distinta).
 
-**Archivo:** `MC4-Servidor-v0.3.apk` (1 297 539 091 bytes, MD5
-`13c5347470ee9c5c7a7f8d96b7731782`) — en `download/` del entorno, NO en el repo.
+## Conexión de esta base: endpoints hallados (fase 2b)
 
-Qué lleva:
+URLs extraídas del smali — lista completa en
+[`analisis/nueva-base-urls.txt`](analisis/nueva-base-urls.txt):
 
-1. **Acceso obligatorio con la cuenta de la web** (igual que v0.2, hook
-   reaplicado en `startGame()` y verificado dentro del dex reconstruido).
-2. **SISTEMA DE VERSIONES (nuevo):** tras entrar, `LoginGate.comprobarActualizacion()`
-   llama a `GET /api/version.php`; si el servidor anuncia una versión mayor que
-   la instalada (1.2.3), descarga el paquete con porcentaje (GET con
-   `User-Agent MC4-APK/0.3`), comprueba el MD5 si está publicado, cambia los
-   archivos del juego en el sitio (escritura a `.mc4tmp` + rename, con control
-   de espacio libre vía StatFs) y arranca. Sin servidor o sin actualización,
-   arranca normal. El jugador NO reinstala la APK para recibir datos nuevos.
-3. **Lado web (nuevo en `web-publica/`):** `api/version.php` (lee
-   `public/datos/version.json`), `api/datos.php` (sirve el paquete con soporte
-   de rangos para reanudar) y `base_url()` en `includes/funciones.php`.
+| Endpoint | Papel | Estado |
+| --- | --- | --- |
+| `http://dl.gameloft.com/partners/androidmarket/d.cdn.php` | Config de descarga dinámica (`res/raw/data.txt`, texto plano `DYNAMIC:…`) | Vivo; primer punto a redirigir |
+| `https://201205igp.gameloft.com/redir/?from=`, `hdloading.php`, `ads/…`, `freemium/hdfreemium.php`, `rewards.php` | IGP: splash, carga, ofertas, recompensas | Vivo (responde 200) |
+| `https://livewebapp.gameloft.com/scripts/ckecklogin.php` | **Login Gameloft Live (usuario+contraseña)** | Gancho natural del login de juego |
+| `https://livewebapp.gameloft.com/scripts/settings.php`, `unlock.php` | Perfil y trofeos GLive | Igual |
+| `https://secure.gameloft.com/tryandbuy/notifications/`, `3g_carrier.php` | Licencias/operadora | Menor |
+| `http://127.0.0.1:9/offline` | Fallback sin conexión | Referencia |
 
-**Diagnóstico del «no se pudo instalar» de la v0.2:** se verificó la firma de
-la v0.3 y de la original de apkvision — **las dos son v3-only** (apksigner con
-minSdk 29 firma con v3 solo; la original tiene el mismo perfil). La firma es
-válida y no era el problema. Causa probable: instalar sobre la MC4 original
-(mismo paquete, firma distinta → Android la rechaza). La guía para el jugador
-(quitar la original antes) está en el LEEME-APK entregado.
+Plan (acordado: **la APK conecta DIRECTAMENTE a nuestro servidor, sin VPN ni
+red local**): parchear las cadenas de estos endpoints hacia
+`astroio.duckdns.org` y levantar los PHP equivalentes en la web pública
+(emulador de Gameloft) para que el modo online del juego trabaje contra el
+VPS. El multijugador de fondo corre en las librerías nativas ofuscadas
+(`libModernCombat4.so`, 24,8 MB arm32 / 31,7 MB x86, libcurl embebido); su
+tráfico se dirigirá por el mismo redireccionamiento y el emulador.
 
-**Cómo se construyó v0.3 (reproducible):**
+## Formato de la OBB (main.1100 + patch.12222)
 
-| Paso | Herramienta |
-| --- | --- |
-| Patch smali (`startGame` → `LoginGate.bloquearInicio`) | edit sobre `descompilado/…/SetupActivity.smali` (ya en el repo) |
-| `LoginGate.java` v0.3 → `.class` | ecj 3.33 (`java -jar ecj.jar -source 8 -target 8 -cp android.jar`) |
-| `.class` → `classes4.dex` | d8 8.2.2 (`--min-api 29`) |
-| smali → dexes + arsc | apktool 2.11.1 `b` sobre `descompilado/` → `base.apk` |
-| base + original + classes4.dex | `scripts/cirugia_apk.py` (cirugía ZIP, gamedata STORED, 242 entradas) |
-| alineado | `zipalign -f 4` |
-| firma | `apksigner sign` con `firma/mc4.keystore` (v3) |
-| verificación | `apksigner verify` (Verifies, mismo perfil que la original) + chequeo de estructura (4 dexes, 3 libs, arsc, manifest, gamedata) |
+La OBB es un ZIP con entradas **almacenadas sin comprimir**. Estructura en
+3 capas (listado completo en [`analisis/nueva-base-obb-main.tsv`](analisis/nueva-base-obb-main.tsv)):
 
-Herramientas usadas (autónomas, sin root): apktool_2.11.1.jar, ecj-3.33.0.jar,
-build-tools r34 (d8/zipalign/apksigner/aapt) y `platform-34-ext7_r03.zip`
-(android.jar) de dl.google.com, uber-apk-signer 1.3.0 (falló con excepción en
-la ruta v1; se descartó — apksigner de Google firma bien y con el mismo
-perfil que la original).
+```
+main.1100…obb (ZIP)
+├── data_1 … data_6        ← 1,99 GB: CADA data_N es OTRO ZIP (STORED)
+│     └── *.obfs / *.sobfs ← paquetes de recursos de Gameloft con nombre hash
+├── briefing1-5.mp4 + 55 subtítulos .srt (11 idiomas)  ← campañas, 55 MB sueltos
+├── LOGO_Gameloft_640x960.mp4, TP_Transitions.trans, oconf.bar
+```
 
-## APK v0.2 — primera prueba (2026-12-04)
-
-**Archivo:** `MC4-Servidor-v0.2.apk` (entregado en `download/`; NO está en el
-repo por tamaño).
-
-Qué lleva esta versión:
-
-1. **Pantalla de acceso obligatoria** — al abrir el juego aparece el acceso
-   con *Usuario* y *Contraseña*. Las cuentas son las de la web pública
-   (`http://82.29.53.143/`), es decir la base de datos MySQL `mc4_web`
-   gestionada por phpMyAdmin. Sin entrar, el juego no arranca.
-   - Valida contra `POST /api/login.php` y guarda un token de sesión.
-   - En los arranques siguientes revalida con `POST /api/token.php`
-     (auto-entrada; la sesión se amplía 7 días con cada uso).
-   - Botón **CREAR CUENTA (WEB)** que abre `http://82.29.53.143/registro.php`.
-2. **Datos del juego intactos** — `assets/gamedata.zip` va copiado byte a
-   byte de la APK original (CRC comprobado: `7e2d1fc3`, idéntico). El juego
-   funciona exactamente igual que el original; lo único nuevo es el acceso.
-3. **Mismo motor y multijugador** — la APK se conecta al servidor por la red
-   virtual n2n (`82.29.53.143:7654`) usando el modo multijugador Wi-Fi local
-   del juego.
-
-**Sobre quitar la campaña (fase 3):** los mapas de campaña NO van en archivos
-apartes, sino DENTRO de los contenedores propios de Gameloft (`data_1…data_6`
-del OBB, índice final con firma `ZET_` y paquetes `.sobfs` con nombre hash)
-mezclados con el contenido multijugador. Quitarlos sin romper el juego exige
-descifrar ese formato (análisis ya avanzado con `scripts/analizar_obb*.py`).
-Solo los vídeos de briefing (`briefing1-5.mp4` + subtítulos, ~55 MB) están
-sueltos en el OBB; quitarlos obliga a reconstruir y recomprimir los 2 GB del
-paquete, lo que en el entorno de trabajo no era viable en una sola pasada.
-Queda como fase 3 junto con el recorte de los paquetes empaquetados.
-
-Cómo se construyó (cirugía a nivel ZIP, sin apktool build):
-
-| Paso | Detalle |
-| --- | --- |
-| Enganche del login | `SetupActivity.startGame()` ahora llama primero a `LoginGate.bloquearInicio()` (smali parcheado, ver `login-src/`) |
-| Nuevo código | `LoginGate` (pantalla + HTTP + token) compilado a `classes4.dex` |
-| Datos del juego | `assets/gamedata.zip` copiado bit a bit del original (verificación por CRC) |
-| Firma | keystore nueva del proyecto (`firma/mc4.keystore`) + `apksigner` (v3) |
-
-Scripts usados (en `/scripts` del entorno de trabajo, no en el repo):
-`patchear_smali.py`, `construir_apk2.py`; código fuente en [`login-src/`](login-src/).
-
-**Prueba recomendada antes de jugar:**
-1. Instalar la web en el VPS (`sudo bash instalar-web-publica.sh`) y crear una cuenta.
-2. Instalar la APK en un Android 10+ (arm64). Al abrirla debe pedir la cuenta.
-3. Conectarse a la VPN n2n y crear/entrar en una partida LAN; comprobar que
-   la partida aparece en `partidas.php`.
-4. La campaña sigue dentro (datos intactos en v0.2): si se juega, funciona
-   como en el original. El recorte llega con la fase 3.
-
-## Identificación del APK original (2026-11-30)
-
-- **Origen:** https://astroio.duckdns.org/de/MC4.apk — 1,2 GB, **de nuevo disponible
-  (recomprobado el 2026-12-04: HTTP 200, 1 296 856 042 bytes)**.
-- **Paquete:** `com.gameloft.android.ANMP.GloftM4HM` (paquete original de Gameloft para MC4).
-- **Tipo:** port de 64 bits de la comunidad, NO es el APK original de 2012. Lo delata el loader
-  (`org.apkvision.mc4.Entry` y `com.apkvision.mc4av.SetupActivity`) y las librerías recompiladas.
-- **Arquitectura:** solo `arm64-v8a` — `libModernCombat4.so` (4,9 MB), `libModernCombat4arm32.so` (23,7 MB) y `libModernCombat4aot.so` (100 MB).
-- **Capa Java mínima:** 3 dex con ~1 MB en total; la lógica del juego vive en las librerías nativas.
-
-## Hallazgos de conexión (primer análisis)
-
-- Descarga de datos del loader: `http://dl.gameloft.com/partners/androidmarket/d.cdn.php`
-  (`res/raw/data.txt`, sin tocar: el loader cae a los datos locales si no responde).
-- Servicios Gameloft del juego: `http://201205igp.gameloft.com` y
-  `https://201205igp.gameloft.com/redir/?from=` — **siguen vivos** (comprobado
-  2026-12-04: gllive responde 200), por eso la v0.2 NO los redirige; se
-  redirigirán cuando haya endpoints PHP propios que contestar (fase 2b).
-- Fallback sin conexión: `http://127.0.0.1:9/offline`
-- `eventParameters.json`: telemetría de Gameloft (eventos de campaña, armas usadas, etc.).
-- El port juega online mediante el **modo multijugador Wi-Fi local** del juego; la red virtual
-  del VPS (carpeta `server/`) hará de "red local" para los jugadores. La ruta de emulador
-  (Ruta B) partiría de sustituir las llamadas a `201205igp.gameloft.com`.
+- `patch.12222.obb` repite `data_2/4/5/6` con contenido **más nuevo** y el
+  juego los prefiere sobre los de la main (mecanismo clásico Gameloft).
+  Contiene `.obfs` (config/scripts) y `.sobfs` (recursos) con nombre hash.
+- `data_1` 517 MB, `data_2` 503 MB, `data_3` 781 MB, `data_4` 61 MB,
+  `data_5` 2,3 MB, `data_6` 129 MB.
+- El índice real de recursos vive dentro de los contenedores (firma `ZET_`
+  al final, según el análisis del ciclo anterior con la base vieja, mismo
+  formato `.sobfs`). Añadir armas/mapas (fase 3) pasa por ese índice.
 
 ## Qué contiene esta carpeta
 
-- `descompilado/` — salida de apktool 2.11.1: `AndroidManifest.xml`, `apktool.yml`,
-  `res/` (recursos decodificados), `smali/`, `smali_classes2/`, `smali_classes3/` y `original/`.
-- `login-src/` — **código fuente del acceso** (`LoginGate.java` + stub de
-  `SetupActivity` para compilar; el stub no entra en la APK).
-- `descompilado/gamedata-listado.txt` — índice completo de `assets/gamedata.zip`.
-- `descompilado/urls-encontradas.txt` — URLs localizadas en smali, recursos y librerías nativas.
+- `login-src/LoginGate.java` — código fuente del acceso (v0.4, base nueva;
+  sin stub: usa reflexión contra `MC4` y `SplashScreenActivity`).
+- `firma/mc4.keystore` + `firma/README.md` — clave del proyecto (NO perder).
+- `analisis/nueva-base-obb-main.tsv` — listado completo de la OBB main
+  (69 entradas, offsets incluidos).
+- `analisis/nueva-base-apk-listado.txt` — listado completo de la APK.
+- `analisis/nueva-base-urls.txt` — todas las URLs del smali + data.txt.
+- El decompilado de esta base NO se sube al repo (peso); se regenera con
+  `apktool d -f MC4.apk -o mc4-nueva-out` y está en el entorno de trabajo.
 
-## Sobre la campaña (fase 3 — pendiente)
+## Historia preservada (base antigua — port comunitario, descartada)
 
-Los datos del juego viven en `main.1100…obb`, que contiene `data_1…data_6`:
-contenedores propios de Gameloft (tabla índice final con firma `ZET_`) con
-archivos `.sobfs` de nombre numérico (paquetes de recursos con texturas,
-audio, shaders y mapas mezclados). Para poder quitar los mapas de campaña hay
-que 1) descifrar el índice `ZET` (nombre → recurso), 2) mapear los nombres
-hash con las rutas de campaña y 3) reconstruir el paquete. Se documentó en
-`scripts/analizar_obb*.py` del entorno de trabajo.
-
-## No subido a GitHub (por tamaño; se conserva en local)
-
-- `mc4.apk` (1,2 GB) y `MC4-Servidor-v0.2.apk` — APKs, quedan en `download/` del entorno.
-- `descompilado/assets/gamedata.zip` (1,17 GB) — los dos `.obb` del juego.
-- `descompilado/lib/` (130 MB) — binarios nativos arm64.
+- **v0.2 (2026-12-04):** primera APK con login obligatorio contra la web
+  (enganche en `SetupActivity.startGame()` del port, `classes4.dex`,
+  cirugía ZIP con gamedata intacta, firma nueva del proyecto).
+- **v0.3 / v0.3.1 (2026-12-05):** sistema de versiones de datos (descarga
+  sin reinstalar sobre el gamedata del port) + corrección de la URL real de
+  la web (`https://astroio.duckdns.org/MC4/`) tras prueba contra el VPS y
+  migración `sesiones_api` para phpMyAdmin.
+- **Por qué se descarta:** la base del port daba problemas (minSdk 29 que
+  excluía Android 8, gamedata dentro de la APK, loader de terceros
+  `apkvision`). La base nueva es la APK original de Gameloft: minSdk 9,
+  OBB separada y estructura Java auténtica — y el dueño del proyecto la
+  probó e instaló bien en su teléfono.

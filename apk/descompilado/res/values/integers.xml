@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <integer name="google_play_services_version">8487000</integer>
-    <integer name="iab20_cplr_dialog_margin">5</integer>
-    <integer name="iab20_cptb_dialog_margin">10</integer>
-    <integer name="iab20_lr_dialog_margin">10</integer>
-    <integer name="iab20_tb_dialog_margin">20</integer>
-    <integer name="iab20_dialog_button_text_size">?android:textAppearanceSmall</integer>
-</resources>
