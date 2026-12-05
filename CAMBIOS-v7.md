@@ -49,6 +49,21 @@ saldo/inversiones solo para los dueños de mini tiendas (alquiler).
   el muro anti-bot es el captcha de letras y números. Si el POST trae un
   token, ese sí se valida de verdad (un token falso rechaza el envío).
   Turnstile queda como comprobación opcional para quien lo quiera activar.
+- **PUEDES ELEGIR EL SISTEMA** (nuevo en el panel): Administración →
+  Seguridad anti-bot ahora muestra una elección clara con 4 opciones:
+  1. **Solo captcha de imagen** (letras y números) — recomendado,
+     funciona sin Internet y sin servicios externos.
+  2. **Los dos** (captcha de imagen + Turnstile) — doble capa.
+  3. **Solo Cloudflare Turnstile** — necesita tus claves; si el POST llega
+     sin token y el captcha de imagen está apagado, el envío se rechaza
+     (Turnstile pasa a ser el único muro).
+  4. **Ninguno** — sin protección (no recomendado, solo para pruebas).
+  El interruptor de Turnstile ya no depende de tener claves pegadas: si
+  está activado sin claves, el panel lo avisa ("FALTAN CLAVES") y el widget
+  simplemente no se muestra. Cada elección queda anotada en el log de
+  seguridad con fecha y el admin que la hizo. También se puede cambiar sin
+  entrar al panel con SQL directo: archivo `ACTIVAR-ANTIBOT.sql` (opciones
+  A ambos · B solo imagen · C solo Turnstile · D ninguno).
 - El resto del login se mantiene: bloqueo tras 5 intentos, sesión única por
   dispositivo, respuestas anti-enumeración.
 
@@ -155,6 +170,8 @@ saldo/inversiones solo para los dueños de mini tiendas (alquiler).
 - `admin/admin-header.php` — menú "Anuncios"
 - `admin/mis-bancos.php` — tarjeta de 16 dígitos
 - `ACTUALIZAR-BD-v7.sql` — SQL manual (opcional; la web se auto-migra)
+- `ACTIVAR-ANTIBOT.sql` — SQL para elegir el sistema anti-bot a mano
+  (ambos / solo imagen / solo Turnstile / ninguno)
 
 ## Notas para el servidor
 

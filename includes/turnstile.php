@@ -19,11 +19,12 @@
  * ============================================================
  */
 
-/* ¿Turnstile está activado y con claves configuradas? */
+/* ¿Turnstile está activado? SOLO manda el interruptor del panel
+   (Administración → Seguridad anti-bot). Que falten las claves no cambia
+   el interruptor: el widget simplemente no se muestra hasta que el admin
+   las pegue (y el panel lo avisa con la etiqueta "Faltan claves"). */
 function turnstile_enabled(): bool {
-    return setting_get('turnstile_enabled', '0') === '1'
-        && turnstile_site_key() !== ''
-        && turnstile_secret_key() !== '';
+    return setting_get('turnstile_enabled', '0') === '1';
 }
 
 /* Clave pública del sitio (Site Key). */
@@ -158,22 +159,27 @@ function turnstile_verify(?string $token): bool {
 /**
  * Verifica el token de Turnstile del POST actual.
  *
- * Regla (v7): el captcha de imagen de LETRAS Y NÚMEROS es el muro contra
- * los bots; Turnstile es solo una comprobación extra y NUNCA bloquea a un
- * humano de verdad:
- *   - Si el POST llega SIN token (el widget no cargó, p. ej. porque el
- *     servidor o la red del usuario no alcanza challenges.cloudflare.com,
- *     o el usuario tardó mucho en la página) → se DEJA PASAR y solo se
- *     anota en el log de seguridad.
- *   - Si el POST trae token → se valida de verdad con Cloudflare; un token
- *     falso o ya usado sí rechaza el envío.
+ * El admin elige el sistema en Administración → Seguridad anti-bot:
+ * solo captcha de imagen, solo Turnstile, ambos o ninguno. La regla:
+ *   - Si el POST trae token → se valida de verdad con Cloudflare (un
+ *     token falso o ya usado rechaza el envío).
+ *   - Si llega SIN token (el widget no cargó, p. ej. porque la red no
+ *     alcanza challenges.cloudflare.com):
+ *       · Si el captcha de imagen está ACTIVO, ese es el muro → se deja
+ *         pasar y solo se anota en el log.
+ *       · Si el captcha de imagen está APAGADO, Turnstile es el único
+ *         muro → sin token NO se pasa.
  */
 function turnstile_check_post(): bool {
     if (!turnstile_enabled()) return true;
     $token = trim((string)($_POST['cf-turnstile-response'] ?? ''));
     if ($token === '') {
-        sec_log('turnstile_sin_token', 'POST sin token de Turnstile (se deja pasar: el captcha de imagen es el muro)');
-        return true;
+        if (captcha_enabled()) {
+            sec_log('turnstile_sin_token', 'POST sin token de Turnstile (se deja pasar: el captcha de imagen es el muro)');
+            return true;
+        }
+        sec_log('turnstile_sin_token_bloqueado', 'POST sin token de Turnstile y captcha de imagen apagado: envío rechazado');
+        return false;
     }
     return turnstile_verify($token);
 }
