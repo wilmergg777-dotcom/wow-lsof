@@ -119,6 +119,40 @@ mantienes tú (WhatsApp/Discord a cada jugador) — nadie ajeno debe verlos.
 La tabla de partidas pública nunca mostró la IP interna; esa columna solo
 se ve en `servidor.php`, que es solo para admins.
 
+## La IP/admin da «Error: ENOENT … backend/admin/panel.html» — la web vieja sigue viva
+
+Si al entrar a `http://TU-IP/admin` (como antes) ves un error así:
+
+```
+Error: ENOENT: no such file or directory, stat
+'/var/www/html/web-MC4/backend/admin/panel.html'
+```
+
+eso **NO lo da la web unificada** (PHP no escribe esos errores): es el
+**servidor Node antiguo que todavía corre** en el VPS — o Apache que aún
+tiene un `ProxyPass` que lo llama — y como borraste sus archivos por FTP,
+ahora casca al buscar `panel.html`. No es que «la unificación esté mal»:
+es basura del panel viejo que hay que apagar. Arreglo en un comando:
+
+```bash
+sudo bash apagar-web-vieja.sh
+```
+
+El script: localiza y desactiva los servicios systemd de Node (los detecta
+por su `ExecStart`, aunque se llamen distinto), detiene `pm2` si existiera,
+mata los procesos `node` sueltos de la web vieja, apaga `mongod`, **comenta
+los `ProxyPass` de Apache** que apuntaban al panel viejo (con copia de cada
+archivo `.conf.pre-apagar-web-vieja`) y recarga Apache. Todo se puede
+repetir sin peligro y nunca toca `mc4-cuentas.service` (el sincronizador
+nuestro) ni la web única.
+
+Después, el panel de admin se entra como corresponde ahora:
+
+- **`http://TU-IP/servidor.php`** con tu cuenta admin, o el botón
+  **PANEL ADMIN** de la web (aparece solo si tu cuenta tiene `rol='admin'`).
+- La ruta vieja `/admin` **ya no existe a propósito** — todo el panel vive
+  dentro de la web única desde la unificación.
+
 ## ¿Puedo borrar la carpeta vieja del panel admin (Node/MongoDB)? — SÍ
 
 Ya no hace falta nada de eso: el código del panel antiguo (`web/mc4` React y
@@ -128,10 +162,8 @@ ejecutar `unificar-web.sh` y comprobar que la web única funciona con tu
 cuenta admin:
 
 ```bash
-# 1. Para el panel viejo si corría como servicio o proceso suelto:
-systemctl list-units --type=service | grep -iE "mc4|node|pm2"   # localiza el nombre
-systemctl disable --now <nombre-del-servicio-del-panel>          # si existía
-pkill -f "node app.js" 2>/dev/null                               # si estaba suelto
+# 1. Para el panel viejo y limpia Apache (lo hace TODO):
+sudo bash apagar-web-vieja.sh
 
 # 2. MongoDB ya NO se usa: se puede parar y desactivar
 systemctl disable --now mongod 2>/dev/null || true

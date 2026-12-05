@@ -130,20 +130,26 @@ fi
 # ── 1b. Web antigua (Node/MongoDB): apagar si sigue corriendo ───────────────
 echo
 info "── 1b. Web del servidor antigua (Node/MongoDB) ──"
-if command -v systemctl >/dev/null; then
-    for SVC in $(systemctl list-units --type=service --all --no-legend 2>/dev/null \
-                 | awk '{print $1}' | grep -Ei 'mc4.*(web|panel)|node|pm2' || true); do
-        systemctl disable --now "$SVC" >/dev/null 2>&1 \
-            && ok "Servicio antiguo apagado y desactivado: $SVC"
-    done
-    if systemctl disable --now mongod >/dev/null 2>&1; then
-        ok "MongoDB (mongod) apagado y desactivado — ya no se usa."
-    else
-        info "MongoDB no estaba activo (normal si ya se quitó)."
+if [ -f "$(dirname "$0")/apagar-web-vieja.sh" ]; then
+    bash "$(dirname "$0")/apagar-web-vieja.sh"
+else
+    if command -v systemctl >/dev/null; then
+        for SVC in $(systemctl list-units --type=service --all --no-legend 2>/dev/null \
+                     | awk '{print $1}' | grep -Ei 'mc4.*(web|panel)|node|pm2' || true); do
+            systemctl disable --now "$SVC" >/dev/null 2>&1 \
+                && ok "Servicio antiguo apagado y desactivado: $SVC"
+        done
+        if systemctl disable --now mongod >/dev/null 2>&1; then
+            ok "MongoDB (mongod) apagado y desactivado — ya no se usa."
+        else
+            info "MongoDB no estaba activo (normal si ya se quitó)."
+        fi
     fi
-fi
-if pkill -f 'node app.js' 2>/dev/null; then
-    ok "Proceso suelto «node app.js» detenido."
+    if pkill -f 'node app.js' 2>/dev/null; then
+        ok "Proceso suelto «node app.js» detenido."
+    fi
+    info "Consejo: sube también apagar-web-vieja.sh y ejecútalo — limpia los restos"
+    info "de Apache (ProxyPass) que aún «llaman» a la web vieja."
 fi
 info "La parte admin vive ahora DENTRO de la web única (/servidor.php)."
 
