@@ -270,6 +270,10 @@ Si borraste carpetas, volviste a copiar cosas y ahora ves **403** en
 sudo bash reparar-web-mc4.sh
 ```
 
+> ¿Solo te falla el «Not Found» del puerto 80? Hay un reparador enfocado
+> únicamente en ese problema: `sudo bash reparar-notfound-puerto80.sh`
+> (con `SOLO_DIAGNOSTICO=1` delante solo informa, sin cambiar nada).
+
 Qué arregla y cómo:
 
 | Problema | Causa típica | Lo que hace el script |
