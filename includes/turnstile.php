@@ -71,13 +71,23 @@ function turnstile_show(): bool {
 
 /**
  * Imprime el <div> donde se renderiza el widget de Turnstile.
- * El id se usa para poder tener varios widgets en la misma página si hace falta.
+ * Integración ESTÁNDAR de Cloudflare: el widget se dibuja solo dentro del
+ * <div class="cf-turnstile"> e inyecta su propio <input name="cf-turnstile-response">
+ * dentro del formulario, que es el que lee turnstile_check_post().
+ *
+ * Antes había aquí dos fallos que dejaban el POST SIEMPRE sin token (y por
+ * tanto el error "No pudimos verificar que eres humano" aunque el usuario
+ * lo resolviera todo):
+ *  1. data-callback="onTurnstileSuccess_<id>" apuntaba a una función que
+ *     nunca se definió (solo existía onTurnstileSuccess_global).
+ *  2. Un <input hidden> manual vacío con el mismo nombre que el input que
+ *     inyecta Cloudflare; en PHP el último valor pisa al bueno.
+ * Se quitaron los dos.
  */
 function turnstile_field(string $id = 'turnstile-widget'): void {
     if (!turnstile_show()) return;
     $siteKey = e(turnstile_effective_site_key());
-    echo '<div class="cf-turnstile" id="' . $id . '" data-sitekey="' . $siteKey . '" data-callback="onTurnstileSuccess_' . $id . '"></div>';
-    echo '<input type="hidden" name="cf-turnstile-response" id="cf-turnstile-response-' . $id . '" value="">';
+    echo '<div class="cf-turnstile" id="' . $id . '" data-sitekey="' . $siteKey . '"></div>';
 }
 
 /**
@@ -89,15 +99,6 @@ function turnstile_scripts(): void {
     if ($printed || !turnstile_show()) return;
     $printed = true;
     echo '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
-    // Callback global para sincronizar el token con el hidden input
-    echo '<script>
-window.onTurnstileSuccess_global = function(token, id) {
-  if (!id) return;
-  var el = document.getElementById("cf-turnstile-response-" + id);
-  if (el) el.value = token;
-};
-// Turnstile llama al callback con (token); generamos un callback por id
-</script>';
 }
 
 /**
@@ -155,11 +156,24 @@ function turnstile_verify(?string $token): bool {
 }
 
 /**
- * Verifica el token de Turnstile del POST actual; si falla, registra el error
- * y devuelve false (la página que llama decide qué hacer).
+ * Verifica el token de Turnstile del POST actual.
+ *
+ * Regla (v7): el captcha de imagen de LETRAS Y NÚMEROS es el muro contra
+ * los bots; Turnstile es solo una comprobación extra y NUNCA bloquea a un
+ * humano de verdad:
+ *   - Si el POST llega SIN token (el widget no cargó, p. ej. porque el
+ *     servidor o la red del usuario no alcanza challenges.cloudflare.com,
+ *     o el usuario tardó mucho en la página) → se DEJA PASAR y solo se
+ *     anota en el log de seguridad.
+ *   - Si el POST trae token → se valida de verdad con Cloudflare; un token
+ *     falso o ya usado sí rechaza el envío.
  */
 function turnstile_check_post(): bool {
     if (!turnstile_enabled()) return true;
-    $token = $_POST['cf-turnstile-response'] ?? '';
+    $token = trim((string)($_POST['cf-turnstile-response'] ?? ''));
+    if ($token === '') {
+        sec_log('turnstile_sin_token', 'POST sin token de Turnstile (se deja pasar: el captcha de imagen es el muro)');
+        return true;
+    }
     return turnstile_verify($token);
 }

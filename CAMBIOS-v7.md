@@ -35,6 +35,20 @@ saldo/inversiones solo para los dueños de mini tiendas (alquiler).
   comprobación extra si está configurado. Lo mismo en registro y en
   recuperación de contraseña. El admin puede apagar el captcha de imagen
   desde Administración → Anti-bot.
+- **Turnstile ya no bloquea a nadie (arreglado)**: si después de escribir
+  bien el captcha de letras salía "No pudimos verificar que eres humano",
+  era Cloudflare Turnstile, que tenía dos fallos en su integración:
+  1. El widget pedía un callback (`onTurnstileSuccess_<id>`) que nunca se
+     había definido, y un campo oculto manual vacío pisaba al que inyecta
+     Cloudflare: el POST llegaba SIEMPRE sin token, aunque el usuario lo
+     resolviera bien.
+  2. Si el servidor o la red del usuario no alcanza
+     challenges.cloudflare.com, el widget ni carga.
+  Ahora el widget usa la integración estándar de Cloudflare y, si el POST
+  llega sin token, **se deja pasar** (solo se anota en el log de seguridad):
+  el muro anti-bot es el captcha de letras y números. Si el POST trae un
+  token, ese sí se valida de verdad (un token falso rechaza el envío).
+  Turnstile queda como comprobación opcional para quien lo quiera activar.
 - El resto del login se mantiene: bloqueo tras 5 intentos, sesión única por
   dispositivo, respuestas anti-enumeración.
 
@@ -122,6 +136,8 @@ saldo/inversiones solo para los dueños de mini tiendas (alquiler).
 - `includes/captcha.php` — RECONSTRUIDO (estaba vacío) y ahora con LETRAS Y NÚMEROS, diseño de AstroIO (testeo)
 - `includes/header.php` — saldo solo vendedores
 - `login.php` — captcha de imagen (letras y números) obligatorio para entrar
+- `includes/turnstile.php` — arreglado: integración estándar de Cloudflare y
+  nunca bloquea si el token no llega (manda el captcha de imagen)
 - `install.php`, `schema.sql` — tablas nuevas para instalaciones limpias
 - `producto.php` — descuenta stock al agregar, badge ZEL
 - `carrito.php` — matemática de reservas, totales por moneda, aviso 24 h
