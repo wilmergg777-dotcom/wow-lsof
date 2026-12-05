@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KlikCuba</string>
+    <string name="sin_conexion">Sin conexión a internet</string>
+    <string name="sin_conexion_msj">No se pudo conectar con la tienda. Revisa tu wifi o tus datos móviles y vuelve a intentarlo.</string>
+    <string name="reintentar">Reintentar</string>
+</resources>
