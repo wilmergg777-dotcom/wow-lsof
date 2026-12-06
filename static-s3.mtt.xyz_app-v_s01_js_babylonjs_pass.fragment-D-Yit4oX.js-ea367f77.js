@@ -1,0 +1,5 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({passPixelShader:()=>a}),r=`passPixelShader`,i=`varying vec2 vUV;uniform sampler2D textureSampler;
+#define CUSTOM_FRAGMENT_DEFINITIONS
+void main(void) 
+{gl_FragColor=texture2D(textureSampler,vUV);}`;t.ShadersStore[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_pass.fragment-D-Yit4oX.js.map

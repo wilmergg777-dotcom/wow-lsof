@@ -1,0 +1,2 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{eb as t,tb as n}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{t as r}from"./grpc_im-TVtgaYX3.js";var i=e({WORLD_CHANNEL_PRODUCTION_TO_ID:()=>o,WORLD_CHANNEL_TARGET:()=>c,WORLD_CHANNEL_TO_ID:()=>a,getWorldChannelTarget:()=>u,worldChannelTarget:()=>s}),a=0x8d5dce53500d,o=0x8db1fcbf600c;function s(e){return{conversationID:`chatroom_${e}`,toID:e,chatType:r.Chatroom}}var c=s(a),l=s(o);function u(e=n()){return e===t.Production?l:c}export{i as n,u as t};
+//# sourceMappingURL=shared_target-Cb3Iq8nA.js.map

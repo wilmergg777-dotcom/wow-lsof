@@ -1,0 +1,2 @@
+var e=`showApprovals`,t=t=>{let n=new URLSearchParams({activityId:String(t==null?void 0:t.actId)});return t!=null&&t.fromInvitation?(n.set(`inviteTeamId`,String(t.teamId)),n.set(`inviteTeamName`,t.teamName),n.set(`source`,`chat`)):(t==null?void 0:t.fromInvitation)===!1&&n.set(e,`1`),n.toString()};export{t as n,e as t};
+//# sourceMappingURL=lobby_noticeNavigation-BxyYt41x.js.map

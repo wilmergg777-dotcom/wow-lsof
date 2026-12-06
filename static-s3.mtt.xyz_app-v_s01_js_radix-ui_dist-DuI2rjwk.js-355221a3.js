@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";var n=e(t(),1);function r(e){let t=n.useRef({value:e,previous:e});return n.useMemo(()=>(t.current.value!==e&&(t.current.previous=t.current.value,t.current.value=e),t.current.previous),[e])}export{r as t};
+//# sourceMappingURL=_@radix-ui_dist-DuI2rjwk.js.map

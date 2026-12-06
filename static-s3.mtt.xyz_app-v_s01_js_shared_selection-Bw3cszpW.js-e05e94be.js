@@ -1,0 +1,2 @@
+var e=`vault_id`,t=t=>{let n=new URLSearchParams(t).get(e);if(!n)return;let r=Number(n);return Number.isSafeInteger(r)&&r>0?r:void 0},n=(t,n)=>{let r=new URLSearchParams(t);return r.set(e,String(n)),r.toString()},r=t=>{let n=new URLSearchParams(t);return n.delete(e),n.toString()};export{n,r,t};
+//# sourceMappingURL=shared_selection-Bw3cszpW.js.map

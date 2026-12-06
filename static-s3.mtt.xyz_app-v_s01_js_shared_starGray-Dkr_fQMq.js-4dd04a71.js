@@ -1,0 +1,2 @@
+var e=`https://static-s3.mtt.xyz/app-v/s01/assets/star-CSN1VN9k.png`,t=`https://static-s3.mtt.xyz/app-v/s01/assets/starGray-Vvy3gCUO.png`;export{e as n,t};
+//# sourceMappingURL=shared_starGray-Dkr_fQMq.js.map

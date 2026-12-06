@@ -1,0 +1,2 @@
+var e=new Map,t=3,n=t=>{let n=e.get(t);if(n)return n;let r=new Promise(e=>{if(typeof window>`u`||typeof Image>`u`){e();return}let n=new Image,r=()=>e();n.onload=r,n.onerror=r,n.src=t,n.complete&&r()});return e.set(t,r),r},r=async(e,n)=>{let r=0,i=Math.min(t,e.length),a=Array.from({length:i},async()=>{for(;r<e.length;){let t=e[r];r+=1,await n(t)}});await Promise.all(a)},i=e=>r(e,async e=>{if(typeof e==`string`){await n(e);return}if(typeof e==`function`){await e();return}await e});export{i as t};
+//# sourceMappingURL=shared_preloadStaticAssets-fBtYNMcf.js.map

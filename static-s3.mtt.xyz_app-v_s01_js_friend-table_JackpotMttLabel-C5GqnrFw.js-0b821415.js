@@ -1,0 +1,2 @@
+import{Cp as e}from"./precache_shared_fs-shared-Bdz8dDmY.js";import{j as t}from"./precache__react-dom_fs-react-CURr6IY9.js";import{t as n}from"./friend-table_index.module-BmIwWQBO.js";var r=t();function i(){return(0,r.jsx)(`div`,{className:e(`tw-ml-4 tw-flex-center`,n.jackpotAmountMtt),children:(0,r.jsx)(`div`,{className:e(`tw-inline-block !tw-px-0 !tw-py-4 tw-text-32 tw-font-[700] mobile:tw-text-24`,n.jackpotAmountMttText),children:`MTT`})})}export{i as t};
+//# sourceMappingURL=friend-table_JackpotMttLabel-C5GqnrFw.js.map

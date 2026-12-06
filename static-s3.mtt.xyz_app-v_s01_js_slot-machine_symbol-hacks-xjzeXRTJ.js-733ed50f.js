@@ -1,0 +1,2 @@
+function e(e){try{var t;if(e.renderer){e.destroy({removeView:!0},{children:!0});return}(t=e.stage)==null||t.destroy({children:!0})}catch{}}var t={"777_ORANGE":{scale:1.15},"777_7":{scale:1.8,offset:{x:-15,y:10}},"777_SCATTER":{scale:1.35},"777_777":{scale:1.9},"777_3BAR":{scale:1.85},"777_2BAR":{scale:1.8},"777_BAR":{scale:1.8,offset:{x:-1,y:0}},"777_PLUM":{scale:.95},"777_WILD":{scale:.95},"777_GRAPES":{scale:1.02}};export{e as n,t};
+//# sourceMappingURL=slot-machine_symbol-hacks-xjzeXRTJ.js.map

@@ -1,0 +1,2 @@
+import{Ru as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var n=(n=e.UnknownType)=>{switch(n){case e.Fans:case e.UnknownType:return t(`Follow`);case e.Follow:return t(`Following`);case e.Friend:return t(`Friends`);default:return``}};export{n as t};
+//# sourceMappingURL=shared_follow-BiKGJRDp.js.map

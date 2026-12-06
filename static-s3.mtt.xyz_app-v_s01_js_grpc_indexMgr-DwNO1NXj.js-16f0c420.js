@@ -1,0 +1,2 @@
+import{Di as e,Ey as t,Jd as n,if as r,uf as i}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var a=new class extends n{constructor(){super();let n=new i({format:`binary`,baseUrl:t.grpc+`/matchlist_noauth/`});this.addClient(new e(r),new e(n))}async listTicketMatches(e){return await this.noAuthClient.listTicketMatches(e).response}async listMatchListType(e){return await this.authClient.listMatchListType(e).response}};export{a as listTicketMgr};
+//# sourceMappingURL=grpc_indexMgr-DwNO1NXj.js.map

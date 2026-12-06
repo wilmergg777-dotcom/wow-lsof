@@ -1,0 +1,3 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/precache_grpc_fs-grpc-BMnOWQnS.js","js/_rolldown-runtime-BcKkbAw3.js","js/precache__antd_fs-antd-context-leaf-CMNFhDag.js","js/precache__fs-vendor-DCeMHgtA.js","js/precache__@babel_fs-tiny-shared-C3tsQ9RG.js","js/precache__react-dom_fs-react-CURr6IY9.js"])))=>i.map(i=>d[i]);
+import{Tv as e,lx as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var n=e(async()=>(await t(async()=>{let{hallSupportMgr:e}=await import(`./precache_grpc_fs-grpc-BMnOWQnS.js`).then(e=>e.Ni);return{hallSupportMgr:e}},__vite__mapDeps([0,1,2,3,4,5]))).hallSupportMgr);export{n as t};
+//# sourceMappingURL=grpc_support-BAQ-rTTA.js.map

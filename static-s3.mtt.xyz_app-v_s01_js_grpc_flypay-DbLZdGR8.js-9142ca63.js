@@ -1,0 +1,3 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/grpc_flypayMgr-BJyQYDFe.js","js/precache_grpc_fs-grpc-BMnOWQnS.js","js/_rolldown-runtime-BcKkbAw3.js","js/precache__antd_fs-antd-context-leaf-CMNFhDag.js","js/precache__fs-vendor-DCeMHgtA.js","js/precache__@babel_fs-tiny-shared-C3tsQ9RG.js","js/precache__react-dom_fs-react-CURr6IY9.js","js/grpc_flypay-oqHumGOS.js"])))=>i.map(i=>d[i]);
+import{Tv as e,lx as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var n=e(async()=>(await t(async()=>{let{flyPayMgr:e}=await import(`./grpc_flypayMgr-BJyQYDFe.js`);return{flyPayMgr:e}},__vite__mapDeps([0,1,2,3,4,5,6,7]))).flyPayMgr);export{n as t};
+//# sourceMappingURL=grpc_flypay-DbLZdGR8.js.map

@@ -1,0 +1,2 @@
+import{Oi as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{Ft as t}from"./precache__fs-vendor-DCeMHgtA.js";import{cf as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";var r=()=>{let{data:r}=t({enabled:n.isLogin,queryKey:[`rechargeDrawCardScore`],queryFn:()=>e.getRechargeDrawCardScore({})});return!!(r!=null&&r.activityID)&&(r==null?void 0:r.currentScore)>=10&&(r==null?void 0:r.isVisible)};export{r as t};
+//# sourceMappingURL=lobby_useShowLotteryHomeCard-BHEsM9zv.js.map

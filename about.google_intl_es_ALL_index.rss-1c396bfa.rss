@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Google: Nuestros productos, datos empresariales y tecnología</title>
+    <link>https://about.google/intl/es_ALL/</link>
+    <description>Conoce más sobre Google, los servicios y productos de IA, y descubre cómo usamos la tecnología para mejorar la vida de las personas en todo el mundo.</description>
+    <language>es-419</language>
+    <lastBuildDate>Fri, 30 Oct 2026 22:53:39 GMT</lastBuildDate>
+    <atom:link href="https://about.google/intl/es_ALL/index.rss" type="application/rss+xml" rel="self" />
+  </channel>
+</rss>

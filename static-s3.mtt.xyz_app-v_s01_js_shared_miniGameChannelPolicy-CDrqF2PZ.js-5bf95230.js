@@ -1,0 +1,2 @@
+import{Sb as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{fo as t}from"./precache_shared_fs-shared-Bdz8dDmY.js";function n(n){return n?e()&&t(n):!1}function r(t){return t&&!e()}export{r as n,n as t};
+//# sourceMappingURL=shared_miniGameChannelPolicy-CDrqF2PZ.js.map

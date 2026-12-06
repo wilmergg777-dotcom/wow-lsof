@@ -1,0 +1,2 @@
+import{rt as e}from"./_viem_ccip-BAKlZPXj.js";import{X as t,Z as n}from"./_viem_chain-BeJ1bgxa.js";import{t as r}from"./_viem_account-CjaOUA35.js";async function i(i,{account:a=i.account,message:o}){if(!a)throw new r({docsPath:`/docs/actions/wallet/signMessage`});let s=e(a);if(s.signMessage)return s.signMessage({message:o});let c=typeof o==`string`?t(o):o.raw instanceof Uint8Array?n(o.raw):o.raw;return i.request({method:`personal_sign`,params:[c,s.address]},{retryCount:0})}export{i as t};
+//# sourceMappingURL=_viem_signMessage-B4w0ZrcM.js.map

@@ -1,0 +1,3 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({meshUVSpaceRendererMaskerVertexShaderWGSL:()=>a}),r=`meshUVSpaceRendererMaskerVertexShader`,i=`attribute uv: vec2f;varying vUV: vec2f;@vertex
+fn main(input : VertexInputs)->FragmentInputs {vertexOutputs.position= vec4f( vec2f(input.uv.x,input.uv.y)*2.0-1.0,0.,1.0);vertexOutputs.vUV=input.uv;}`;t.ShadersStoreWGSL[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_meshUVSpaceRendererMasker.vertex-CkPLpnXW.js.map

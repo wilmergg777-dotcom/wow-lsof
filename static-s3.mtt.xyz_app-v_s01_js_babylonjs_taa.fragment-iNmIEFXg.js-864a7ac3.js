@@ -1,0 +1,4 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({taaPixelShaderWGSL:()=>a}),r=`taaPixelShader`,i=`var textureSampler: texture_2d<f32>;var historySampler: texture_2d<f32>;uniform factor: f32;@fragment
+fn main(input: FragmentInputs)->FragmentOutputs {let c=textureLoad(textureSampler,vec2<i32>(fragmentInputs.position.xy),0);let h=textureLoad(historySampler,vec2<i32>(fragmentInputs.position.xy),0);fragmentOutputs.color= mix(h,c,uniforms.factor);}
+`;t.ShadersStoreWGSL[r]=i;var a={name:r,shader:i};export{n as t};
+//# sourceMappingURL=_@babylonjs_taa.fragment-iNmIEFXg.js.map

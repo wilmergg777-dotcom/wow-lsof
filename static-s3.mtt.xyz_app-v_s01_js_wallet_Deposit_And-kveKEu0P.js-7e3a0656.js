@@ -1,0 +1,2 @@
+import{Iv as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{_ as t,j as n}from"./precache__react-dom_fs-react-CURr6IY9.js";var r=n(),i=({search:n})=>{let i=t();return(0,r.jsx)(`span`,{className:`iconfont icon-handbook tw-text-[24px] tw-text-[#aaa] hover:tw-text-white tw-cursor-pointer`,onClick:()=>{i({pathname:e.GuideDetail,search:n})}})};export{i as t};
+//# sourceMappingURL=wallet_Deposit_And-kveKEu0P.js.map

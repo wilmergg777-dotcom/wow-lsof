@@ -1,0 +1,22 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";import"./_@babylonjs_clipPlaneFragment-DEGVT9yW.js";import"./_@babylonjs_clipPlaneFragmentDeclaration-Bgnxi2Fk.js";import"./_@babylonjs_fogFragmentDeclaration-DQH393VV.js";import"./_@babylonjs_fogFragment-CEAj3dYL.js";var n=e({colorPixelShaderWGSL:()=>a}),r=`colorPixelShader`,i=`#if defined(VERTEXCOLOR) || defined(INSTANCESCOLOR) && defined(INSTANCES)
+#define VERTEXCOLOR
+varying vColor: vec4f;
+#else
+uniform color: vec4f;
+#endif
+#include<clipPlaneFragmentDeclaration>
+#include<fogFragmentDeclaration>
+#define CUSTOM_FRAGMENT_DEFINITIONS
+@fragment
+fn main(input: FragmentInputs)->FragmentOutputs {
+#define CUSTOM_FRAGMENT_MAIN_BEGIN
+#include<clipPlaneFragment>
+#if defined(VERTEXCOLOR) || defined(INSTANCESCOLOR) && defined(INSTANCES)
+fragmentOutputs.color=input.vColor;
+#else
+fragmentOutputs.color=uniforms.color;
+#endif
+#include<fogFragment>(color,fragmentOutputs.color)
+#define CUSTOM_FRAGMENT_MAIN_END
+}`;t.ShadersStoreWGSL[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_color.fragment-BX8Coo0k.js.map

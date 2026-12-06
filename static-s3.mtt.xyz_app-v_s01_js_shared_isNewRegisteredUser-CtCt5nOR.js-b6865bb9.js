@@ -1,0 +1,2 @@
+import{cf as e}from"./precache_shared_fs-shared-Bdz8dDmY.js";var t=async t=>{var n;if(!t)return!1;let r=await e.getUserOpsInfo(t);if(!r)throw Error(`用户运营标签未返回`);return((n=r.playerTags)==null?void 0:n.some(e=>e.playerTagID===0x8fc7afa5000d||e.playerTagID===0x8fc21da40004))??!1};export{t as isNewRegisteredUser};
+//# sourceMappingURL=shared_isNewRegisteredUser-CtCt5nOR.js.map

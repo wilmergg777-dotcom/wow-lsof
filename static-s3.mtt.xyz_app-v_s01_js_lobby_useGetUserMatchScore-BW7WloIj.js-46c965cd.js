@@ -1,0 +1,2 @@
+import{Ft as e}from"./precache__fs-vendor-DCeMHgtA.js";import{c as t}from"./shared_gr-10-BtyyR9Yx.js";var n=n=>e({queryKey:[`getUserMatchScore`,n],queryFn:async()=>{var e;let r=await t.batchGetUserMatchScore({matchKeys:[n]});return(r==null||(e=r.scoreList)==null||(e=e[0])==null?void 0:e.score)||0}}),r=n=>e({queryKey:[`batchGetUserMatchScore`,n],queryFn:async()=>{let e=await t.batchGetUserMatchScore({matchKeys:n});return(e==null?void 0:e.scoreList)||[]}});export{n,r as t};
+//# sourceMappingURL=lobby_useGetUserMatchScore-BW7WloIj.js.map

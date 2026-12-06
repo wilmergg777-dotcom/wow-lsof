@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{yt as n}from"./precache__fs-vendor-DCeMHgtA.js";import{Mt as r}from"./precache_lobby_fs-lobby-BUz0YWl5.js";var i=e(t()),a=n(({onUnread:e})=>{let{hasUnread:t,getUnreadCount:n}=r;return(0,i.useEffect)(()=>{n()},[]),(0,i.useEffect)(()=>{e(t)},[t]),null});export{a as GetNewsUnread};
+//# sourceMappingURL=lobby_GetNewsUnread-B_TRC0g-.js.map

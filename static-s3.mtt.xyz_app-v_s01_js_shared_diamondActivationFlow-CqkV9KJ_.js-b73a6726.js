@@ -1,0 +1,2 @@
+var e=new Map,t=e=>Number(e),n=(n,r)=>{let i=t(n);Number.isFinite(i)&&e.set(i,r)},r=n=>{if(n==null||n===``)return;let r=t(n);if(!Number.isFinite(r))return;let i=e.get(r);e.delete(r),i==null||i()};export{n,r as t};
+//# sourceMappingURL=shared_diamondActivationFlow-CqkV9KJ_.js.map

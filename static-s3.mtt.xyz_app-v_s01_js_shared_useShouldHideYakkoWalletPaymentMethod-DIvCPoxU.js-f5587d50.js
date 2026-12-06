@@ -1,0 +1,2 @@
+import{Nb as e,Wb as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{ha as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";var r=`transsion`;function i(t){return e({os:t.os,platform:t.platform})||t.complianceMode?!0:!!(t.mallChannelReady&&t.mallChannel===r)}function a(){let e=n(),r=t().identity;return i({os:r==null?void 0:r.os,platform:r==null?void 0:r.platform,mallChannel:e.channel,mallChannelReady:e.status===`ready`,complianceMode:!1})}export{a as t};
+//# sourceMappingURL=shared_useShouldHideYakkoWalletPaymentMethod-DIvCPoxU.js.map

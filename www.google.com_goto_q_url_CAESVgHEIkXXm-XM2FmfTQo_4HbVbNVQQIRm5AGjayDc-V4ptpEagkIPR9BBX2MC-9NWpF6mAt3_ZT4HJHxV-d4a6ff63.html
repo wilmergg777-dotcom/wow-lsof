@@ -1,0 +1,90 @@
+<!doctype html><html class="notranslate" translate="no" data-prefers-color-scheme="dark"><head><meta name="google" content="notranslate"/><meta charset="UTF-8"/><title>MTT SPORTS</title><meta name="description" content="Welcome to MTT Sports! Web3 event platform that brings the excitement of Texas Hold'em competitions right to your fingertips."/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="MTT Sports"/><meta name="twitter:title" content="MTT Sports"/><meta name="twitter:description" content="Welcome to MTT Sports! Web3 event platform that brings the excitement of Texas Hold'em competitions right to your fingertips."/><meta name="twitter:image" content="https://cdn-web.mtt.xyz/static/frame.png"/><meta property="og:type" content="article"/><meta property="og:title" content="MTT Sports"/><meta property="og:description" content="Welcome to MTT Sports! Web3 event platform that brings the excitement of Texas Hold'em competitions right to your fingertips."/><meta property="og:url" content="https://sports.mtt.xyz"/><meta property="og:image" content="https://cdn-web.mtt.xyz/static/frame.png"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="theme-color" content="#151515"/><meta name="msapplication-navbutton-color" content="#151515"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="#151515"/><meta name="format-detection" content="telephone=no"/><link rel="icon" href="https://static-s3.mtt.xyz/obj-size-only/sports-app/favicon.ico"/><link rel="apple-touch-icon" href="https://static-s3.mtt.xyz/obj-size-only/sports-app/favicon.png" sizes="180x180"/><link rel="dns-prefetch" href="//static-s3.mtt.xyz"/><link rel="dns-prefetch" href="//api.mtt.xyz"/><link rel="dns-prefetch" href="//sentry.mtt.xyz"/><link rel="dns-prefetch" href="//eagleapi-sg.mtt.xyz"/><link rel="stylesheet" href="https://static-s3.mtt.xyz/obj-size-only/sports-app/loading.css"/><script>const getHostEnv = () => {
+      const hostname = location.hostname
+      if (hostname.startsWith('nodeport-test')) {
+        return 'test'
+      } else if (
+        ['local-test.mtt', 'dev.mtt', 'nodeport.'].some(str => hostname.startsWith(str)) ||
+        ['.local', '.localhost'].some(str => hostname.endsWith(str)) ||
+        /^\d[\d.:]+$/.test(hostname)
+      ) {
+        return 'development'
+      } else {
+        return 'production'
+      }
+    }
+
+    const getEnv = () => {
+      const envValue = localStorage.getItem('DevEnv')
+      if (envValue) {
+        return envValue
+      } else {
+        return getHostEnv()
+      }
+    }
+
+    const lang = localStorage.getItem('LanguageCode');
+    const env = getEnv();
+
+    (function () {
+      const loginInfo = localStorage.getItem('LoginKey')
+      const uidRegex = /"uid":(\d+)/;
+      const uid = loginInfo?.match(uidRegex)?.[1];
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+      fetch('https://user-wallet.mtt.network/beforemount', {
+        keepalive: true,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          "env": env,
+          "is_mobile": isMobile,
+          "$user_id": uid,
+          "lang": lang,
+        })
+      })
+    })();
+
+    (function () {
+      let avifImg = new Image() 
+      avifImg.src = 'https://cdn-mttweb.mtt.xyz/mid/gray-dot.avif'
+      avifImg.onload = () => {
+        window.avifSupported = true
+        avifImg.src = null
+        avifImg = null
+      }
+    })();
+
+    (function () {
+      let hostname = 'api-dev.mtt.xyz:31963'
+      if (env === 'production') {
+        hostname = 'api.mtt.xyz'
+      } else if (env === 'test') {
+        hostname = 'api-test.mtt.xyz'
+      }
+      fetch(`https://${hostname}/index_noauth/bpt.hall.index.v1.IndexService.http/GetMultiMatchNotices`,
+        {
+          method: 'POST', body: JSON.stringify({
+            lang: lang || 'en'
+          })
+        }).then(res => res.json()).then(res => {
+          window.homeBanners = res.notices
+        })
+    })();</script><script>window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault()
+      window.deferredPwaPrompt = e
+    })
+    window.addEventListener('appinstalled', function () {
+      window.pwaInstalled = true
+    })</script><script src="https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js" defer="defer"></script><link rel="prefetch" href="https://challenges.cloudflare.com/turnstile/v0/api.js" as="script"/><script type="module" crossorigin src="https://static-s3.mtt.xyz/obj-size-only/sports-app/entry/index-SS8ZhP0k.js"></script><link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:inline-sw">if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/sw.js', { scope: '/' })})}</script></head><body data-theme="mttUI"><div id="root" data-vaul-drawer-wrapper></div><div class="mtt-loading-box" id="mtt-loading-box"><div class="mtt-global-loading" id="mtt-global-loading"><div class="mtt-global-loading__body_wrap"><div class="mtt-global-loading__body"></div><div class="mtt-global-loading__wing_l"></div><div class="mtt-global-loading__wing_r"></div></div><div class="mtt-global-loading__txt"></div></div><div id="mtt-router-loading" class="mtt-router-loading" style="display:none"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><script>function hideGlobalLoading() {
+      var pathname = window.location.pathname
+      return pathname !== '/' && pathname.indexOf('/home/') <= -1
+    }
+    function switchLoading() {
+      var isNotHome = hideGlobalLoading()
+      document.getElementById('mtt-global-loading').style.display = isNotHome ? 'none' : 'flex'
+      document.getElementById('mtt-router-loading').style.display = isNotHome ? 'block' : 'none'
+    }
+    switchLoading()
+    window.switchLoading = switchLoading</script><noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2002361436879852&ev=PageView&noscript=1"/></noscript><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTHDV9MV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript></body></html>

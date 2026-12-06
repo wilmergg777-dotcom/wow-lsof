@@ -1,0 +1,2 @@
+var e=`me_bind`,t=`account_security_bind`;function n(e){return e?`openGuestRegister`:`platformAccountList`}function r(e){return!e}function i(e){return e}async function a(e){return!(e.isGuest&&e.promptSoftBind&&await e.promptSoftBind(`logout_first`)===`bind`)}export{a,i,e as n,r as o,n as r,t};
+//# sourceMappingURL=lobby_guestMePage-DchUQuz3.js.map

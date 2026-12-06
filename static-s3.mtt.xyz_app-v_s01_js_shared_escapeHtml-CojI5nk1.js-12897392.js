@@ -1,0 +1,2 @@
+function e(e){return e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`).replace(/"/g,`&quot;`).replace(/'/g,`&#39;`)}function t(e){return e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`)}function n(n,r,i=e=>`<b>${e}</b>`){let a=n??``;if(!r)return e(a);let o=t(r),s=RegExp(`(${o})`,`gi`);return a.split(s).map(t=>{if(!t)return``;let n=e(t);return RegExp(`^${o}$`,`i`).test(t)?i(n):n}).join(``)}export{n,e as t};
+//# sourceMappingURL=shared_escapeHtml-CojI5nk1.js.map

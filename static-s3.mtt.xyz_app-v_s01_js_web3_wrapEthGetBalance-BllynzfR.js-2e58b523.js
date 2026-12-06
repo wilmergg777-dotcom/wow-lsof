@@ -1,0 +1,2 @@
+import{pu as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var t=async(t,n,r=``)=>{let i=await e.wrapEthGetBalance({chainId:n,address:t,erc20Contract:r}).then(e=>({balance:e==null?void 0:e.balance})).catch(()=>({balance:`0`}));return BigInt((i==null?void 0:i.balance)||`0`)};export{t};
+//# sourceMappingURL=web3_wrapEthGetBalance-BllynzfR.js.map

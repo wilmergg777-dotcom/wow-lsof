@@ -1,0 +1,2 @@
+import{nv as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";function t(t){return t===e.NoticeTypeNonChainReward}function n(e){let t=new Image;return t.src=e,`decode`in t?t.decode().catch(()=>new Promise((e,n)=>{t.onload=()=>e(),t.onerror=()=>n()})):new Promise((e,n)=>{t.onload=()=>e(),t.onerror=()=>n()})}export{n,t};
+//# sourceMappingURL=lobby_func-BKRxJxM9.js.map

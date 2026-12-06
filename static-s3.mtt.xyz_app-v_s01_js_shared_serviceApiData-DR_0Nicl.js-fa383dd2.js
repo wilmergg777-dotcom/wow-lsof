@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";var n=e(t());function r(e,t={defaultLoading:!1}){let[r,i]=n.useState((t==null?void 0:t.defaultLoading)??!1),[a,o]=n.useState([]),[s,c]=n.useState(!0),[l,u]=n.useState();async function d(t=!1){i(!0);try{let{data:n,hasNextPage:r}=await e(a.length);o(t?n:e=>[...e,...n]),c(r)}catch(e){u(e)}finally{i(!1)}}return{loading:r,items:a,hasNextPage:s,error:l,loadMore:d}}export{r as t};
+//# sourceMappingURL=shared_serviceApiData-DR_0Nicl.js.map

@@ -1,0 +1,2 @@
+var e=3e3,t=e=>[`activityHubMgr.getWelcomePackInfo`,e,`modal-chain`];function n(e){let t=e[1];return typeof t==`number`?t:void 0}function r(e,n){e.setQueryData(t(n),e=>e&&{...e,status:1})}function i(e){return e.hasUid?e.isFetched?e.alreadyPresented?`wait`:e.status===3?`show`:`complete`:e.timedOut?`complete`:`wait`:`complete`}export{i as a,n as i,t as n,r,e as t};
+//# sourceMappingURL=shared_regSuccessChainAction-DBfPONQt.js.map

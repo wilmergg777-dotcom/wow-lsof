@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POKER SPOT TRAINER | Entrenamiento MTT Profesional con IA</title>
+    <meta name="description" content="Entrenador táctico de torneos MTT con Inteligencia Artificial, presión ICM, matrices GTO 13x13 y Dr. Granate IA.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0B0B0D;
+            --card: #141418;
+            --card-light: #1D1D24;
+            --gold: #D4AF37;
+            --gold-bright: #F3D060;
+            --red: #D32F2F;
+            --red-bright: #EF4444;
+            --garnet: #881337;
+            --green: #22C55E;
+            --text: #F2F4F8;
+            --muted: #98A0B0;
+            --border: #2C2A32;
+            --border-gold: rgba(212, 175, 55, 0.38);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 50% 6%, rgba(211, 47, 47, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 82% 35%, rgba(212, 175, 55, 0.08) 0%, transparent 48%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23d4af37' fill-opacity='0.035' font-family='Arial' font-size='26'%3E%3Ctext x='14' y='34'%3E%E2%99%A0%3C/text%3E%3Ctext x='74' y='34'%3E%E2%99%A5%3C/text%3E%3Ctext x='16' y='94'%3E%E2%99%A6%3C/text%3E%3Ctext x='74' y='94'%3E%E2%99%A3%3C/text%3E%3C/g%3E%3C/svg%3E");
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- SCROLL REVEAL --- */
+        .reveal { opacity: 0; transform: translateY(34px); transition: all 0.75s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        h1, h2, h3, h4 { font-weight: 900; color: var(--text); margin-bottom: 1rem; }
+        h1 { font-size: clamp(34px, 5.5vw, 62px); line-height: 1.07; letter-spacing: -0.03em; }
+        h1 span, h2 span { color: var(--gold-bright); }
+        h2 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.12; text-align: center; margin-bottom: 48px; }
+        a { text-decoration: none; transition: all 0.25s ease; }
+        p { color: var(--muted); font-size: 1.05rem; }
+
+        /* --- BARRA SUPERIOR DE IDIOMAS + NAVEGACIÓN --- */
+        .top-utility {
+            background: #08080A;
+            border-bottom: 1px solid var(--border);
+            padding: 7px 20px;
+            font-size: 12px;
+        }
+        .top-utility-inner {
+            max-width: 1320px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .lang-switcher { display: flex; gap: 6px; align-items: center; }
+        .lang-btn {
+            background: var(--card); border: 1px solid var(--border); color: var(--muted);
+            padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
+        }
+        .lang-btn:hover { border-color: var(--gold); color: #FFF; }
+        .lang-btn.active {
+            background: rgba(212, 175, 55, 0.18); border-color: var(--gold-bright); color: var(--gold-bright);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(11, 11, 13, 0.94);
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+        .nav-wrap {
+            max-width: 1320px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 20px; gap: 12px;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; color: #FFF; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.4px; }
+        .nav-brand img { width: 38px; height: 38px; object-fit: contain; }
+        .nav-links { display: flex; align-items: center; gap: 18px; }
+        .nav-links a { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+        .nav-links a:hover, .nav-links a.highlight-link { color: var(--gold-bright); }
+
+        .mobile-menu-btn {
+            display: none; background: var(--card-light); border: 1px solid var(--border-gold);
+            color: var(--gold-bright); width: 40px; height: 40px; border-radius: 10px;
+            font-size: 20px; font-weight: 900; cursor: pointer;
+        }
+        .mobile-nav {
+            display: none; flex-direction: column; gap: 10px;
+            background: #111116; border-bottom: 1px solid var(--border-gold);
+            padding: 16px 20px;
+        }
+        .mobile-nav.open { display: flex; }
+        .mobile-nav a { color: #FFF; font-weight: 700; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+        /* --- BOTONES CON EFECTO SHINE --- */
+        .btn-poker-gold {
+            position: relative; overflow: hidden;
+            background: linear-gradient(180deg, #F3D060 0%, #C89B26 100%);
+            color: #120E04 !important; padding: 16px 34px;
+            border-radius: 14px; font-weight: 900; text-transform: uppercase;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: none; box-shadow: 0 8px 28px rgba(212, 175, 55, 0.34);
+            cursor: pointer; letter-spacing: 0.6px; font-size: 0.94rem;
+        }
+        .btn-poker-gold::after {
+            content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-25deg);
+            animation: btnShine 3.8s infinite;
+        }
+        @keyframes btnShine { 0%, 70% { left: -120%; } 100% { left: 160%; } }
+        .btn-poker-gold:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(212, 175, 55, 0.58); filter: brightness(1.06); }
+
+        .btn-poker-outline {
+            background: rgba(255,255,255,0.03); color: var(--text) !important; padding: 16px 32px;
+            border-radius: 14px; font-weight: 800; text-transform: uppercase;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: 1.5px solid var(--border-gold); font-size: 0.94rem; cursor: pointer;
+        }
+        .btn-poker-outline:hover { border-color: var(--gold-bright); color: var(--gold-bright) !important; transform: translateY(-3px); background: rgba(212, 175, 55, 0.08); }
+
+        .btn-poker-red {
+            background: linear-gradient(180deg, #E53935 0%, #B71C1C 100%);
+            color: #FFF !important; padding: 16px 32px; border-radius: 14px;
+            font-weight: 900; text-transform: uppercase; display: inline-flex;
+            align-items: center; justify-content: center; gap: 8px;
+            border: none; box-shadow: 0 8px 25px rgba(211, 47, 47, 0.35);
+            cursor: pointer; font-size: 0.94rem;
+        }
+        .btn-poker-red:hover { transform: translateY(-3px); filter: brightness(1.08); }
+
+        /* --- HERO + LOGO FLOTANTE --- */
+        .hero-sec { position: relative; padding: 72px 20px 88px; text-align: center; overflow: hidden; }
+        .floating-suit {
+            position: absolute; font-size: 4.5rem; opacity: 0.06; color: var(--gold);
+            pointer-events: none; animation: driftSuit 8s ease-in-out infinite;
+        }
+        @keyframes driftSuit { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-22px) rotate(12deg); } }
+
+        .logo-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin: 0 auto 30px auto; }
+        .logo-stage::before {
+            content: ""; position: absolute; width: 300px; height: 300px; top: 50%; left: 50%;
+            transform: translate(-50%, -55%);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(211, 47, 47, 0.16) 45%, transparent 72%);
+            border-radius: 50%; filter: blur(14px); z-index: 0; animation: pulseAura 3.5s ease-in-out infinite;
+        }
+        .logo-main {
+            width: 245px; max-width: 68vw; height: auto; position: relative; z-index: 2;
+            filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.9));
+            animation: floatLogo 3.5s ease-in-out infinite;
+        }
+        .logo-shadow {
+            width: 145px; height: 18px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, transparent 72%);
+            border-radius: 50%; margin-top: 10px; z-index: 1; animation: shadowFloat 3.5s ease-in-out infinite;
+        }
+        @keyframes floatLogo { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-14px) scale(1.03); } }
+        @keyframes shadowFloat { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(0.7); opacity: 0.38; } }
+        @keyframes pulseAura { 0%, 100% { opacity: 0.7; transform: translate(-50%, -55%) scale(0.95); } 50% { opacity: 1; transform: translate(-50%, -55%) scale(1.08); } }
+
+        /* --- CÓMO FUNCIONA (3 PASOS) --- */
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; max-width: 1180px; margin: 0 auto; }
+        .step-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+            padding: 32px 26px; position: relative; transition: 0.3s;
+        }
+        .step-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+        .step-badge {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #120E04; font-weight: 900; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+        }
+
+        /* --- DR. GRANATE IA SPOTLIGHT --- */
+        .granate-showcase {
+            max-width: 1180px; margin: 0 auto;
+            background: linear-gradient(135deg, #2D0C17 0%, #141418 65%);
+            border: 1.5px solid rgba(190, 18, 60, 0.55); border-radius: 28px;
+            padding: 44px 34px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 34px;
+            align-items: center; box-shadow: 0 24px 65px rgba(0,0,0,0.65);
+        }
+        .chat-mock {
+            background: #0D0D11; border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .bubble { padding: 12px 14px; border-radius: 14px; font-size: 0.9rem; line-height: 1.45; }
+        .bubble.u { background: rgba(212, 175, 55, 0.16); border: 1px solid var(--border-gold); color: #FEF3C7; align-self: flex-end; max-width: 85%; }
+        .bubble.ai { background: #1E1318; border: 1px solid rgba(190, 18, 60, 0.45); color: #F3F4F6; align-self: flex-start; max-width: 92%; }
+
+        /* --- FEATURES, TESTIMONIOS, FAQ & PRICING --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; max-width: 1220px; margin: 0 auto; }
+        .feature-item {
+            background: var(--card); padding: 30px 26px; border-radius: 22px;
+            border: 1px solid var(--border); transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .feature-item:hover { border-color: var(--border-gold); transform: translateY(-6px); }
+        .feature-icon { font-size: 2.1rem; margin-bottom: 10px; }
+        .feature-item h4 { font-size: 1.2rem; margin: 0 0 8px 0; }
+        .feature-item p { font-size: 0.94rem; margin: 0; }
+
+        .poker-card {
+            background-color: var(--card); border: 1.5px solid var(--border); border-radius: 26px;
+            padding: 42px 30px; display: flex; flex-direction: column; transition: 0.35s; position: relative;
+        }
+        .poker-card:hover { transform: translateY(-10px); border-color: var(--border-gold); }
+        .poker-card.featured {
+            border: 2px solid var(--gold);
+            background: linear-gradient(160deg, #241417 0%, #141418 100%);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.18);
+        }
+        .best-seller-ribbon {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--red-bright); color: #FFF; padding: 7px 22px; border-radius: 999px;
+            font-weight: 900; font-size: 0.78rem; white-space: nowrap; letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        .stat-item { text-align: center; padding: 28px 18px; background: var(--card); border-radius: 20px; border: 1px solid var(--border); }
+        .stat-value { font-size: 3rem; font-weight: 900; color: var(--gold-bright); line-height: 1; }
+        .stat-label { text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.8rem; color: var(--muted); margin-top: 10px; font-weight: 700; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1180px; margin: 0 auto; }
+        .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+
+        /* FAQ ACORDEÓN */
+        .faq-wrap { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+        .faq-q {
+            width: 100%; background: none; border: none; color: #FFF; padding: 18px 20px;
+            text-align: left; font-size: 1rem; font-weight: 800; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-a { display: none; padding: 0 20px 18px 20px; font-size: 0.94rem; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px; }
+        .faq-item.open .faq-a { display: block; }
+        .faq-item.open { border-color: var(--border-gold); }
+
+        /* PARTNERS BANNER */
+        .partners-banner {
+            max-width: 1180px; margin: 0 auto;
+            background: linear-gradient(135deg, #281318 0%, #141418 65%);
+            border: 1.5px solid var(--border-gold); border-radius: 26px;
+            padding: 44px 34px; display: flex; flex-wrap: wrap;
+            align-items: center; justify-content: space-between; gap: 24px;
+        }
+
+        /* SIMULADOR DEMO */
+        .simulator-container {
+            width: 100%; max-width: 880px; margin: 36px auto;
+            border-radius: 26px; border: 2px solid var(--border-gold);
+            overflow: hidden; box-shadow: 0 35px 85px rgba(0,0,0,0.8);
+            background: #0F0F13; position: relative; min-height: 640px;
+        }
+        .demo-overlay {
+            position: absolute; inset: 0; background: rgba(11, 11, 13, 0.96);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; z-index: 10; padding: 34px; transition: opacity 0.5s, visibility 0.5s;
+        }
+        .demo-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        #demo-app { padding: 24px; text-align: left; opacity: 0; transition: opacity 0.6s; display: none; }
+        #demo-app.visible { display: block; opacity: 1; }
+        .demo-app-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+        .demo-app-card select, .demo-app-card button.demo-btn {
+            width: 100%; min-height: 50px; border: 1px solid var(--border); border-radius: 14px;
+            padding: 12px; font-size: 15px; font-weight: 800; color: #fff;
+            background: var(--card-light); margin-top: 10px; cursor: pointer;
+        }
+        .demo-app-card button.demo-primary { background: linear-gradient(180deg, #F3D060 0%, #C89B26 100%); color: #120E04; border: none; }
+        .demo-label { color: var(--gold-bright); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 800; }
+        .demo-title { font-size: 21px; margin: 6px 0 4px; font-weight: 900; }
+        .demo-hand { font-size: 34px; font-weight: 900; margin: 4px 0 12px; color: #fff; }
+        .demo-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 14px; }
+        .demo-chip { background: rgba(212,175,55,0.12); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; }
+        .demo-metaBox { background: #0E0E12; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
+        .demo-metaK { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+        .demo-metaV { font-size: 14px; font-weight: 700; color: #fff; }
+        .demo-question { margin-top: 16px; background: rgba(212,175,55,0.1); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; font-size: 18px; font-weight: 900; color: #fff; }
+        .demo-feedback { display: none; margin-top: 14px; border-radius: 14px; padding: 16px; line-height: 1.55; font-size: 15px; border: 1px solid var(--border); color: #fff; }
+        .demo-ok { background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.45); }
+        .demo-warn { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.45); }
+        .demo-bad { background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.45); }
+        .demo-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+        .demo-stat { background: #0E0E12; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+        .demo-statV { font-size: 25px; font-weight: 900; margin-top: 4px; color: var(--gold-bright); }
+
+        /* CONTACTO, WA & FOOTER */
+        .contact-form { max-width: 680px; margin: 0 auto; background: var(--card); padding: 38px 30px; border-radius: 26px; border: 1px solid var(--border-gold); }
+        .form-group { margin-bottom: 18px; text-align: left; }
+        .form-label { display: block; margin-bottom: 6px; color: #D5D9E2; font-weight: 700; font-size: 0.9rem; }
+        .form-input { width: 100%; padding: 14px 15px; border-radius: 12px; background: #0B0B0D; border: 1px solid var(--border); color: var(--text); font-family: inherit; font-size: 0.96rem; }
+        .form-input:focus { outline: none; border-color: var(--gold); }
+        textarea.form-input { resize: vertical; min-height: 120px; }
+
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 28px; right: 28px;
+            background-color: #25d366; color: #FFF; border-radius: 50%; z-index: 1000;
+            display: flex; align-items: center; justify-content: center; animation: pulse-wa 2s infinite;
+        }
+        .whatsapp-float svg { width: 30px; height: 30px; fill: currentColor; }
+        @keyframes pulse-wa { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; width: 100%; background: var(--card);
+            border-top: 2px solid var(--gold); padding: 14px 24px; display: flex;
+            justify-content: space-between; align-items: center; gap: 14px; z-index: 10000; transition: 0.4s;
+        }
+        .cookie-banner.hidden { opacity: 0; transform: translateY(100%); pointer-events: none; }
+
+        footer { padding: 68px 20px 38px; border-top: 1px solid var(--border); background-color: #08080A; }
+        .footer-grid { max-width: 1260px; margin: 0 auto 44px auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; }
+        .footer-col h4 { font-size: 0.92rem; color: var(--gold-bright); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+        .footer-col a { color: var(--muted); display: block; margin-bottom: 9px; font-size: 0.92rem; }
+        .footer-col a:hover { color: #FFF; }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+            .granate-showcase { grid-template-columns: 1fr; padding: 30px 22px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .cookie-banner { flex-direction: column; text-align: center; }
+            .partners-banner { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR: SELECTOR DE IDIOMAS + ACCESO RÁPIDO -->
+    <div class="top-utility">
+        <div class="top-utility-inner">
+            <div style="color: var(--muted);">
+                <span data-i18n="top_tag">🏆 Entrenador MTT con IA · 100% Educativo (+18)</span>
+            </div>
+            <div class="lang-switcher" aria-label="Selector de idioma">
+                <button class="lang-btn active" id="lang-es" onclick="setLanguage('es')">🇪🇸 ES</button>
+                <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">🇺🇸 EN</button>
+                <button class="lang-btn" id="lang-pt" onclick="setLanguage('pt')">🇧🇷 PT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER CON BARRA DE NAVEGACIÓN COMPLETA -->
+    <header>
+        <div class="nav-wrap">
+            <a href="/" class="nav-brand">
+                <img src="app/img/logo_pst.webp" alt="Logo Poker Spot Trainer">
+                <div>POKER SPOT <span style="color: var(--gold-bright);">TRAINER</span></div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/" data-i18n="nav_home">Inicio</a>
+                <a href="#como-funciona" data-i18n="nav_how">Cómo Funciona</a>
+                <a href="#demo" data-i18n="nav_demo">Demo ICM</a>
+                <a href="#pricing" data-i18n="nav_plans">Planes</a>
+                <a href="/partners/" class="highlight-link" data-i18n="nav_partners">🤝 Partners</a>
+                <a href="/legales/" data-i18n="nav_legal">Legales</a>
+            </nav>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a href="/app/" class="btn-poker-gold" style="padding: 10px 18px; font-size: 0.8rem;" data-i18n="nav_app">Abrir App</a>
+                <button class="mobile-menu-btn" onclick="document.getElementById('mobile-nav').classList.toggle('open')" aria-label="Menú">☰</button>
+            </div>
+        </div>
+        <div id="mobile-nav" class="mobile-nav">
+            <a href="/" data-i18n="nav_home">Inicio</a>
+            <a href="#como-funciona" onclick="this.parentElement.classList.remove('open')" data-i18n="nav_how">Cómo Funciona</a>
+            <a href="#demo" onclick="this.parentElement.classList.remove('open')" data-i18n="nav_demo">Demo ICM</a>
+            <a href="#pricing" onclick="this.parentElement.classList.remove('open')" data-i18n="nav_plans">Planes</a>
+            <a href="/partners/" style="color: var(--gold-bright);" data-i18n="nav_partners">🤝 Partners / Sellers</a>
+            <a href="/legales/" data-i18n="nav_legal">Aviso Legal y Privacidad</a>
+            <a href="/app/" style="color: var(--green);" data-i18n="nav_app">▶ Entrar a la App</a>
+        </div>
+    </header>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/5491160956099?text=Hola!%20Quiero%20consultar%20por%20Poker%20Spot%20Trainer" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 413.3c-32.6 0-64.6-8.8-92.6-25.3l-6.6-3.9-68.8 18 18.3-67.1-4.3-6.8c-18.6-29.6-28.4-64-28.4-99.3 0-103.1 84-187 187.3-187 50 0 97 19.5 132.3 54.8 35.3 35.3 54.8 82.3 54.8 132.3 0 103.1-84 187.1-187.1 187.1zm102.6-140.4c-5.6-2.8-33.3-16.4-38.5-18.3-5.2-1.9-9-2.8-12.8 2.8-3.7 5.6-14.5 18.3-17.8 22-3.3 3.8-6.6 4.2-12.2 1.4-5.6-2.8-23.7-8.8-45.2-28.1-16.7-15.1-28-33.8-31.3-39.4-3.3-5.6-.4-8.6 2.4-11.4 2.5-2.5 5.6-6.6 8.4-9.8 2.8-3.3 3.8-5.6 5.6-9.4 1.9-3.8.9-7 0-9.8-1-2.8-12.8-30.9-17.5-42.3-4.6-11.2-9.2-9.7-12.8-9.8-3.3-.1-7.1-.1-10.8-.1-3.8 0-9.8 1.4-14.9 7-5.2 5.6-20 19.5-20 47.5 0 28 20.5 55 23.3 58.8 2.8 3.8 40 61.1 96.9 85.7 13.5 5.9 24.1 9.4 32.3 12.1 13.6 4.3 26 3.7 35.8 2.2 11-1.7 33.3-13.6 38-26.7 4.7-13.1 4.7-24.3 3.3-26.7-1.4-2.4-5.1-3.8-10.7-6.6z"/></svg>
+    </a>
+
+    <!-- AGE GATE +18 -->
+    <div id="age-gate" style="position: fixed; inset: 0; background: rgba(7, 7, 9, 0.97); backdrop-filter: blur(18px); z-index: 99999; display: flex; justify-content: center; align-items: center; text-align: center; transition: opacity 0.45s ease; padding: 20px;">
+        <div style="background: var(--card); border: 2px solid var(--gold); border-radius: 28px; padding: 40px 28px; max-width: 450px; width: 100%; box-shadow: 0 0 70px rgba(212, 175, 55, 0.25);">
+            <img src="app/img/logo_pst.webp" alt="Logo" style="width: 92px; margin-bottom: 12px;">
+            <div style="font-size: 0.8rem; font-weight: 900; color: var(--red-bright); letter-spacing: 1.5px; margin-bottom: 6px;">18+ ONLY</div>
+            <h2 style="margin: 0 0 10px 0; font-size: 1.7rem;" data-i18n="age_title">Verificación de Edad</h2>
+            <p style="font-size: 0.95rem; margin-bottom: 24px;" data-i18n="age_desc">Poker Spot Trainer es una plataforma 100% educativa de entrenamiento estratégico sin apuestas ni dinero real. ¿Confirmás que sos mayor de 18 años?</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" id="btn-yes" class="btn-poker-gold" style="width: 100%;" data-i18n="age_yes">Sí, soy mayor de 18 años</button>
+                <button type="button" class="btn-poker-outline" style="width: 100%;" onclick="window.location.assign('https://www.google.com');" data-i18n="age_no">No, salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-sec">
+        <div class="floating-suit" style="top: 12%; left: 8%;">♠</div>
+        <div class="floating-suit" style="top: 24%; right: 10%; animation-delay: 2s; color: var(--red-bright);">♥</div>
+        <div class="floating-suit" style="bottom: 18%; left: 14%; animation-delay: 4s;">♦</div>
+        <div class="floating-suit" style="bottom: 22%; right: 12%; animation-delay: 1.5s;">♣</div>
+
+        <div class="logo-stage reveal">
+            <img src="app/img/logo_pst.webp" alt="Logo Poker Spot Trainer" class="logo-main">
+            <div class="logo-shadow"></div>
+        </div>
+
+        <div class="reveal reveal-delay-1" style="background: rgba(212, 175, 55, 0.12); color: var(--gold-bright); padding: 8px 22px; border-radius: 999px; display: inline-block; font-weight: 900; font-size: 0.78rem; margin-bottom: 22px; border: 1px solid var(--border-gold); letter-spacing: 1.4px;" data-i18n="hero_badge">
+            HIGH PERFORMANCE MTT TRAINING · IA &amp; ICM
+        </div>
+
+        <h1 class="reveal reveal-delay-2" style="max-width: 980px; margin: 0 auto 22px;" data-i18n="hero_title">
+            Dominá la presión del ICM y <span>dejá de regalar fichas</span> en torneos.
+        </h1>
+
+        <p class="reveal reveal-delay-3" style="max-width: 740px; margin: 0 auto 38px; font-size: 1.15rem;" data-i18n="hero_sub">
+            El gimnasio táctico de bolsillo para jugadores de MTT. Entrená 5 minutos al día con escenarios reales de Burbuja y Mesa Final, matrices GTO 13x13, Rating ELO y las correcciones en vivo de <strong>Dr. Granate IA</strong>.
+        </p>
+
+        <div class="reveal reveal-delay-3" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="/app/" class="btn-poker-gold" style="padding: 18px 42px; font-size: 1rem;" data-i18n="hero_cta1">🚀 Empezar Gratis en la App</a>
+            <a href="#demo" class="btn-poker-outline" style="padding: 18px 34px; font-size: 1rem;" data-i18n="hero_cta2">Probar Demo ICM Aquí</a>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA EN 3 PASOS -->
+    <section id="como-funciona" style="padding: 80px 20px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.35);">
+        <h2 class="reveal" data-i18n="how_title">Cómo mejorás tu ROI en <span>3 pasos</span></h2>
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-badge">1</div>
+                <h3 style="margin: 0 0 8px 0;" data-i18n="step1_t">Diagnóstico de Fugas</h3>
+                <p style="margin: 0; font-size: 0.95rem;" data-i18n="step1_d">Respondé 3 preguntas rápidas al entrar y nuestra IA calcula cuántas BB/100 estás perdiendo hoy en burbuja o mesa final.</p>
+            </div>
+            <div class="step-card reveal reveal-delay-1">
+                <div class="step-badge">2</div>
+                <h3 style="margin: 0 0 8px 0;" data-i18n="step2_t">Ráfagas de 5 Minutos</h3>
+                <p style="margin: 0; font-size: 0.95rem;" data-i18n="step2_d">Entrená en una mesa real con Timer de presión, frecuencias GTO y matriz 13x13 interactiva desde tu celular.</p>
+            </div>
+            <div class="step-card reveal reveal-delay-2">
+                <div class="step-badge">3</div>
+                <h3 style="margin: 0 0 8px 0;" data-i18n="step3_t">Subí tu Rating ELO</h3>
+                <p style="margin: 0; font-size: 0.95rem;" data-i18n="step3_d">Corregí cada error con Dr. Granate IA, bajá tu EV Loss y escalá posiciones en el Ranking Semanal contra otros regulares.</p>
+            </div>
+        </div>
+        <div class="reveal" style="text-align: center; margin-top: 40px;">
+            <a href="/app/" class="btn-poker-gold" data-i18n="how_cta">Hacer mi Diagnóstico Gratis →</a>
+        </div>
+    </section>
+
+    <!-- DR. GRANATE IA SPOTLIGHT -->
+    <section style="padding: 85px 20px; border-top: 1px solid var(--border);">
+        <div class="granate-showcase reveal">
+            <div>
+                <div style="font-size: 0.8rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.5px; margin-bottom: 8px;">🎩 INTELIGENCIA ARTIFICIAL APLICADA AL MTT</div>
+                <h2 style="text-align: left; margin: 0 0 14px 0; font-size: clamp(26px, 3.8vw, 38px);" data-i18n="granate_title">Conocé a <span>Dr. Granate IA</span>, tu coach táctico 24/7</h2>
+                <p style="margin: 0 0 24px 0;" data-i18n="granate_desc">
+                    ¿No entendés por qué un solver foldea AJo en burbuja o paga con QQ frente a un shove? Preguntale directo en el chat después de cada mano y recibí una explicación clara en segundos.
+                </p>
+                <a href="/app/" class="btn-poker-gold" data-i18n="granate_cta">Hablar con Dr. Granate en la App →</a>
+            </div>
+            <div class="chat-mock">
+                <div class="bubble u" data-i18n="chat_u">¿Por qué foldeo AJo en CO con 18 BB si en chipEV es Raise 100%?</div>
+                <div class="bubble ai" data-i18n="chat_ai"><strong>🎩 Dr. Granate:</strong> Porque en burbuja directa con dos shorts de 7 BB y 5 BB detrás, el salto a premios dispara tu riesgo de eliminación. Proteger tu $EV vale más que robar 1.5 BB.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section id="features" style="padding: 85px 20px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.35);">
+        <h2 class="reveal" data-i18n="feat_title">Todo lo que necesitás para <span>aplastar torneos</span></h2>
+        <div class="features-grid">
+            <div class="feature-item reveal"><div class="feature-icon">📊</div><h4 data-i18n="f1_t">Matrices GTO 13x13</h4><p data-i18n="f1_d">Visualizá el rango exacto con frecuencias de Raise, Call y Fold apenas terminás cada mano.</p></div>
+            <div class="feature-item reveal reveal-delay-1"><div class="feature-icon">⏱️</div><h4 data-i18n="f2_t">Timer de Presión Real</h4><p data-i18n="f2_d">Entrená bajo reloj de 15 segundos para automatizar decisiones difíciles sin entrar en tilt.</p></div>
+            <div class="feature-item reveal reveal-delay-2"><div class="feature-icon">🔍</div><h4 data-i18n="f3_t">Leak Finder &amp; EV Loss</h4><p data-i18n="f3_d">Detectamos exactamente en qué posiciones perdés más ciegas y medimos tu progreso real.</p></div>
+            <div class="feature-item reveal"><div class="feature-icon">🗺️</div><h4 data-i18n="f4_t">Camino de Maestría</h4><p data-i18n="f4_d">Módulos progresivos desde Burbuja 15 BB hasta Laddering Extremo en Mesa Final.</p></div>
+            <div class="feature-item reveal reveal-delay-1"><div class="feature-icon">🏆</div><h4 data-i18n="f5_t">Rating ELO &amp; Rachas</h4><p data-i18n="f5_d">Mantené tu hábito con rachas semanales y competí en el Leaderboard global de regulares.</p></div>
+            <div class="feature-item reveal reveal-delay-2"><div class="feature-icon">📱</div><h4 data-i18n="f6_t">100% Móvil &amp; Web</h4><p data-i18n="f6_d">Sincronización automática en la nube con tu cuenta de Google. Entrená desde cualquier lugar.</p></div>
+        </div>
+    </section>
+
+    <!-- DEMO INTERACTIVA -->
+    <section id="demo" style="padding: 85px 20px; border-top: 1px solid var(--border);">
+        <h2 class="reveal" data-i18n="demo_title">Poné a prueba tu <span>instinto ICM</span> ahora</h2>
+        <div class="simulator-container reveal">
+            <div id="demo-start-layer" class="demo-overlay">
+                <img src="app/img/logo_pst.webp" alt="Logo" style="width: 104px; margin-bottom: 16px;">
+                <h3 style="margin: 0 0 10px 0; font-size: 1.6rem;" data-i18n="demo_card_t">Simulador Rápido ICM (12 Spots)</h3>
+                <p style="max-width: 460px; margin: 0 0 24px 0; font-size: 0.96rem;" data-i18n="demo_card_d">Elegí tu línea en cada escenario y descubrí cuántas fichas estás dejando en la mesa.</p>
+                <button class="btn-poker-gold" onclick="startPremiumDemo()" data-i18n="demo_btn">▶ COMENZAR DEMO INTERACTIVA</button>
+            </div>
+            <div id="demo-expired-layer" class="demo-overlay hidden">
+                <div style="max-width: 520px;">
+                    <h3 style="color: var(--gold-bright); font-size: 1.8rem; margin-bottom: 12px;" data-i18n="demo_end_t">¿Te gustó el entrenamiento?</h3>
+                    <p data-i18n="demo_end_d">En la App oficial tenés la mesa animada completa, Timer de presión, Matriz 13x13 y Dr. Granate IA.</p>
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px;">
+                        <a href="/app/" class="btn-poker-gold" data-i18n="hero_cta1">🚀 Empezar Gratis en la App</a>
+                    </div>
+                </div>
+            </div>
+            <div id="demo-app">
+                <div class="demo-app-card">
+                    <select id="modeSelect">
+                        <option value="ALL">Modo Aleatorio – Todos los spots ICM</option>
+                        <option value="BUBBLE">Solo Burbuja / ITM</option>
+                        <option value="FT">Solo Mesa Final / Laddering</option>
+                        <option value="CALLJAM">Solo Call vs Jam</option>
+                    </select>
+                </div>
+                <div class="demo-app-card">
+                    <div class="demo-label">Spot</div>
+                    <div class="demo-title" id="spotTitle">Cargando...</div>
+                    <div class="demo-hand" id="heroHand">--</div>
+                    <div class="demo-chips" id="tags"></div>
+                    <div id="metaWrap"></div>
+                    <div class="demo-question" id="question">Preparando...</div>
+                    <div id="answers"></div>
+                    <div class="demo-feedback" id="feedback"></div>
+                    <button class="demo-btn demo-primary" id="nextBtn" disabled>Siguiente spot →</button>
+                </div>
+                <div class="demo-app-card" style="margin-bottom:0;">
+                    <div class="demo-stats">
+                        <div class="demo-stat"><div class="demo-metaK">Score</div><div class="demo-statV" id="score">0</div></div>
+                        <div class="demo-stat"><div class="demo-metaK">Spot</div><div class="demo-statV"><span id="current">1</span>/<span id="total">0</span></div></div>
+                        <div class="demo-stat"><div class="demo-metaK">Óptimas</div><div class="demo-statV" id="optimal" style="color:var(--green);">0</div></div>
+                        <div class="demo-stat"><div class="demo-metaK">Errores</div><div class="demo-statV" id="mistakes" style="color:var(--red-bright);">0</div></div>
+                    </div>
+                    <div style="color:var(--muted); font-size:13px; margin-top:10px;" id="progressText"></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; max-width: 1120px; margin: 56px auto 0 auto;" id="stats-section">
+            <div class="stat-item reveal"><div class="stat-value"><span class="counter" data-target="98">0</span>%</div><div class="stat-label" data-i18n="st1">Precisión GTO / ICM</div></div>
+            <div class="stat-item reveal reveal-delay-1"><div class="stat-value">+<span class="counter" data-target="300">0</span></div><div class="stat-label" data-i18n="st2">Spots de Élite</div></div>
+            <div class="stat-item reveal reveal-delay-2"><div class="stat-value"><span class="counter" data-target="5">0</span> min</div><div class="stat-label" data-i18n="st3">Rutina Diaria</div></div>
+            <div class="stat-item reveal reveal-delay-3"><div class="stat-value">24/7</div><div class="stat-label">Dr. Granate IA</div></div>
+        </div>
+    </section>
+
+    <!-- PLANES -->
+    <section id="pricing" style="padding: 90px 20px; background: rgba(0,0,0,0.35); border-top: 1px solid var(--border);">
+        <h2 class="reveal" style="margin-bottom: 14px;" data-i18n="price_title">Elegí tu Plan <span>MTT</span></h2>
+        <p class="reveal" style="text-align: center; max-width: 640px; margin: 0 auto 48px auto;" data-i18n="price_sub">Empezá gratis en la app y desbloqueá todo el poder de la IA cuando quieras.</p>
+
+        <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; max-width: 1160px; margin: 0 auto; align-items: stretch;">
+            <div class="poker-card">
+                <div style="color: var(--gold-bright); font-weight: 800; font-size: 0.82rem;">INICIAL</div>
+                <h3 style="margin: 4px 0 8px 0; font-size: 1.55rem;">START PRO</h3>
+                <div style="font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 16px;">$7,99<span style="font-size: 1rem; color: var(--muted); font-weight: 500;">/mes</span></div>
+                <ul style="list-style: none; padding: 0; flex-grow: 1; font-size: 0.94rem; line-height: 1.85; color: #D5D9E2; margin-bottom: 24px;">
+                    <li><span style="color: var(--gold-bright);">♠</span> 50 Spots reales (Burbuja y Push/Fold)</li>
+                    <li><span style="color: var(--gold-bright);">♠</span> 1 Ráfaga diaria + filtros 15bb / 25bb</li>
+                    <li><span style="color: var(--gold-bright);">♠</span> Tablas básicas de Open Raise 13x13</li>
+                    <li><span style="color: var(--gold-bright);">♠</span> 5 consultas diarias a Dr. Granate IA</li>
+                </ul>
+                <a href="/app/" class="btn-poker-outline" style="width: 100%;" data-i18n="btn_pro">Empezar Start PRO</a>
+            </div>
+
+            <div class="poker-card featured">
+                <div class="best-seller-ribbon" data-i18n="ribbon_best">MÁS VENDIDO</div>
+                <div style="color: var(--gold-bright); font-weight: 800; font-size: 0.82rem; margin-top: 8px;">RECOMENDADO</div>
+                <h3 style="margin: 4px 0 8px 0; font-size: 1.6rem; color: var(--gold-bright);">GET BUNDLE</h3>
+                <div style="font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 16px;">$14,99<span style="font-size: 1rem; color: var(--muted); font-weight: 500;">/mes</span></div>
+                <ul style="list-style: none; padding: 0; flex-grow: 1; font-size: 0.94rem; line-height: 1.85; color: #FFF; margin-bottom: 24px;">
+                    <li><span style="color: var(--gold-bright);">♠</span> <strong>150 Spots</strong> (Burbuja, Mesa Final y Laddering)</li>
+                    <li><span style="color: var(--gold-bright);">♠</span> <strong>Ráfagas ilimitadas</strong> + Timer de presión</li>
+                    <li><span style="color: var(--gold-bright);">♠</span> Tablas 13x13 completas (Open + Call/3-Bet)</li>
+                    <li><span style="color: var(--gold-bright);">♠</span> 25 consultas diarias a Dr. Granate IA</li>
+                </ul>
+                <a href="/app/" class="btn-poker-gold" style="width: 100%;" data-i18n="btn_bundle">Desbloquear Get Bundle</a>
+            </div>
+
+            <div class="poker-card" style="border-color: rgba(211, 47, 47, 0.45);">
+                <div style="color: var(--red-bright); font-weight: 800; font-size: 0.82rem;">ALTO RENDIMIENTO</div>
+                <h3 style="margin: 4px 0 8px 0; font-size: 1.55rem;">GO ELITE</h3>
+                <div style="font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 16px;">$21,99<span style="font-size: 1rem; color: var(--muted); font-weight: 500;">/mes</span></div>
+                <ul style="list-style: none; padding: 0; flex-grow: 1; font-size: 0.94rem; line-height: 1.85; color: #D5D9E2; margin-bottom: 24px;">
+                    <li><span style="color: var(--red-bright);">♠</span> <strong>+300 Spots ilimitados</strong> + Modo Examen</li>
+                    <li><span style="color: var(--red-bright);">♠</span> Filtros totales (Stack, Fase, Posición, 3-Bet)</li>
+                    <li><span style="color: var(--red-bright);">♠</span> Matriz dinámica GTO + estadísticas EV Loss</li>
+                    <li><span style="color: var(--red-bright);">♠</span> <strong>Dr. Granate IA ilimitado 24/7</strong></li>
+                </ul>
+                <a href="/app/" class="btn-poker-red" style="width: 100%;" data-i18n="btn_elite">Ir a Nivel Élite</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section style="padding: 80px 20px; border-top: 1px solid var(--border);">
+        <h2 class="reveal" data-i18n="rev_title">Lo que dicen los <span>jugadores</span></h2>
+        <div class="review-grid">
+            <div class="review-card reveal">
+                <div style="color: var(--gold-bright); margin-bottom: 8px;">★★★★★</div>
+                <p style="font-size: 0.95rem; color: #E5E7EB; margin: 0 0 12px 0;">"Antes pagaba de más en burbuja por intuición. Con 10 minutos al día en la app dejé de regalar fichas y llegué a 3 mesas finales este mes."</p>
+                <strong style="font-size: 0.88rem; color: var(--gold-bright);">Martín G. · Regular MTT (Argentina)</strong>
+            </div>
+            <div class="review-card reveal reveal-delay-1">
+                <div style="color: var(--gold-bright); margin-bottom: 8px;">★★★★★</div>
+                <p style="font-size: 0.95rem; color: #E5E7EB; margin: 0 0 12px 0;">"La matriz 13x13 después de cada mano y poder preguntarle a Dr. Granate vale diez veces lo que cuesta el plan Bundle."</p>
+                <strong style="font-size: 0.88rem; color: var(--gold-bright);">Lucas R. · Grinder $11–$33 (México)</strong>
+            </div>
+            <div class="review-card reveal reveal-delay-2">
+                <div style="color: var(--gold-bright); margin-bottom: 8px;">★★★★★</div>
+                <p style="font-size: 0.95rem; color: #E5E7EB; margin: 0 0 12px 0;">"Lo usamos en nuestro club para premiar a los ganadores de la liga semanal. Los jugadores quedan enganchadísimos con el ELO."</p>
+                <strong style="font-size: 0.88rem; color: var(--gold-bright);">Diego M. · Admin de Club (España)</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ) -->
+    <section style="padding: 80px 20px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.35);">
+        <h2 class="reveal" data-i18n="faq_title">Preguntas <span>Frecuentes</span></h2>
+        <div class="faq-wrap reveal">
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="fq1">¿Es una casa de apuestas o se juega por dinero real?</span><span>+</span></button>
+                <div class="faq-a" data-i18n="fa1">No. Poker Spot Trainer es 100% educativo. No acepta apuestas, depósitos ni retiros; sirve exclusivamente para entrenar estrategia matemática de torneos (MTT/ICM/GTO).</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="fq2">¿Puedo empezar gratis sin poner tarjeta?</span><span>+</span></button>
+                <div class="faq-a" data-i18n="fa2">Sí. Ingresás con tu cuenta de Google en 1 clic, hacés tu diagnóstico de fugas y entrenás gratis antes de decidir si querés pasar a un plan pago.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="fq3">¿Cómo funcionan los códigos prepagos de Clubes o Partners?</span><span>+</span></button>
+                <div class="faq-a" data-i18n="fa3">Si compraste tu acceso a un Partner oficial o lo ganaste en un club, solo tocás "Canjear Código" dentro de la app y tu plan se activa al instante sin tarjeta.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER PARTNERS -->
+    <section style="padding: 75px 20px; border-top: 1px solid var(--border);">
+        <div class="partners-banner reveal">
+            <div style="max-width: 650px;">
+                <div style="font-size: 0.8rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.5px; margin-bottom: 8px;" data-i18n="part_tag">🤝 PROGRAMA OFICIAL DE PARTNERS &amp; CLUBES</div>
+                <h2 style="text-align: left; font-size: clamp(24px, 3.5vw, 34px); margin: 0 0 10px 0;" data-i18n="part_title">¿Tenés un club de póker o comunidad? <span>Monetizala en USD.</span></h2>
+                <p style="margin: 0; font-size: 0.98rem;" data-i18n="part_desc">Ganá entre un 20% y 25% recurrente como Afiliado sin inversión, o accedé a un 40% OFF en lotes mayoristas de códigos prepagos.</p>
+            </div>
+            <a href="/partners/" class="btn-poker-gold" data-i18n="part_cta">Ir a Partners →</a>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="padding: 85px 20px; border-top: 1px solid var(--border); text-align: center;">
+        <h2 class="reveal" style="margin-bottom: 14px;" data-i18n="cont_title">Contacto <span>Directo</span></h2>
+        <p class="reveal" style="margin: 0 auto 38px auto; max-width: 580px;" data-i18n="cont_sub">¿Tenés dudas sobre la app, licencias para clubes o tu cuenta? Escribinos y te respondemos hoy mismo.</p>
+        <div class="contact-form reveal">
+            <form action="https://formsubmit.co/info@pokerspottrainer.com" method="POST">
+                <input type="hidden" name="_subject" value="NUEVO LEAD: Consulta Poker Spot Trainer">
+                <input type="hidden" name="_captcha" value="false">
+                <div style="display: flex; gap: 14px; margin-bottom: 18px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 210px; text-align: left;"><label class="form-label">Nombre</label><input type="text" name="Nombre" class="form-input" required></div>
+                    <div style="flex: 1; min-width: 210px; text-align: left;"><label class="form-label">Apellido</label><input type="text" name="Apellido" class="form-input" required></div>
+                </div>
+                <div class="form-group"><label class="form-label">Email</label><input type="email" name="Email" class="form-input" required></div>
+                <div class="form-group"><label class="form-label">WhatsApp</label><input type="tel" name="Telefono" class="form-input" required></div>
+                <div class="form-group"><label class="form-label">Mensaje</label><textarea name="Mensaje" class="form-input" required></textarea></div>
+                <button type="submit" class="btn-poker-gold" style="width: 100%;" data-i18n="cont_btn">Enviar Consulta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid reveal">
+            <div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+                    <img src="app/img/logo_pst.webp" alt="Logo" style="width: 44px; height: 44px; object-fit: contain;">
+                    <div style="font-size: 1.35rem; font-weight: 900;">POKER SPOT <span style="color: var(--gold-bright);">TRAINER</span></div>
+                </div>
+                <p style="font-size: 0.9rem; max-width: 360px; margin: 0 0 10px 0;">Plataforma educativa de entrenamiento MTT con IA, matrices GTO y presión ICM. Sin apuestas ni dinero real (18+).</p>
+                <div style="font-size: 0.8rem; color: var(--muted);">Titular: DE MARE DANIEL FERNANDO (CUIT: 20-22498426-0)<br>Ministro Brin 2938, Piso 2, Of. 2001 · Lanús Oeste, Buenos Aires.</div>
+            </div>
+            <div class="footer-col">
+                <h4>Plataforma</h4>
+                <a href="/">Inicio</a>
+                <a href="/app/">Abrir Web App</a>
+                <a href="#demo">Demo ICM</a>
+                <a href="#pricing">Planes</a>
+            </div>
+            <div class="footer-col">
+                <h4>Comercial</h4>
+                <a href="/partners/">Programa Partners</a>
+                <a href="/partners/#calculadora">Calculadora USD</a>
+                <a href="#contacto">Contacto</a>
+                <a href="https://wa.me/5491160956099" target="_blank">WhatsApp: +54 9 11 6095-6099</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legales</h4>
+                <a href="/legales/#aviso-legal">Aviso Legal</a>
+                <a href="/legales/#terminos">Términos y Condiciones</a>
+                <a href="/legales/#privacidad">Privacidad</a>
+                <a href="/legales/#eliminar-cuenta">Eliminar Cuenta</a>
+            </div>
+        </div>
+        <div style="max-width: 1260px; margin: 0 auto; padding-top: 22px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.84rem;">
+            <div>© 2026 POKER SPOT TRAINER. Todos los derechos reservados.</div>
+            <div><a href="mailto:info@pokerspottrainer.com" style="color: var(--gold-bright);">info@pokerspottrainer.com</a> · <a href="mailto:consultas@drdemare.com.ar" style="color: var(--muted);">consultas@drdemare.com.ar</a></div>
+        </div>
+    </footer>
+
+    <!-- COOKIES -->
+    <div id="cookie-banner" class="cookie-banner hidden">
+        <p style="margin: 0; font-size: 0.86rem; color: var(--muted);">Utilizamos cookies técnicas para guardar tu idioma y sesión. <a href="/legales/#privacidad" style="color: var(--gold-bright); text-decoration: underline;">Privacidad</a>.</p>
+        <button class="btn-poker-gold" style="padding: 9px 20px; font-size: 0.78rem;" onclick="acceptCookies()">ACEPTAR</button>
+    </div>
+
+    <script>
+        // --- SISTEMA MULTI-IDIOMA GLOBAL (ES / EN / PT) CON PERSISTENCIA ---
+        const I18N = {
+            es: {
+                top_tag: "🏆 Entrenador MTT con IA · 100% Educativo (+18)",
+                nav_home: "Inicio", nav_how: "Cómo Funciona", nav_demo: "Demo ICM", nav_plans: "Planes", nav_partners: "🤝 Partners", nav_legal: "Legales", nav_app: "Abrir App",
+                age_title: "Verificación de Edad", age_desc: "Poker Spot Trainer es una plataforma 100% educativa de entrenamiento estratégico sin apuestas ni dinero real. ¿Confirmás que sos mayor de 18 años?", age_yes: "Sí, soy mayor de 18 años", age_no: "No, salir",
+                hero_badge: "HIGH PERFORMANCE MTT TRAINING · IA & ICM",
+                hero_title: "Dominá la presión del ICM y <span>dejá de regalar fichas</span> en torneos.",
+                hero_sub: "El gimnasio táctico de bolsillo para jugadores de MTT. Entrená 5 minutos al día con escenarios reales de Burbuja y Mesa Final, matrices GTO 13x13, Rating ELO y las correcciones en vivo de <strong>Dr. Granate IA</strong>.",
+                hero_cta1: "🚀 Empezar Gratis en la App", hero_cta2: "Probar Demo ICM Aquí",
+                how_title: "Cómo mejorás tu ROI en <span>3 pasos</span>",
+                step1_t: "Diagnóstico de Fugas", step1_d: "Respondé 3 preguntas rápidas al entrar y nuestra IA calcula cuántas BB/100 estás perdiendo hoy en burbuja o mesa final.",
+                step2_t: "Ráfagas de 5 Minutos", step2_d: "Entrená en una mesa real con Timer de presión, frecuencias GTO y matriz 13x13 interactiva desde tu celular.",
+                step3_t: "Subí tu Rating ELO", step3_d: "Corregí cada error con Dr. Granate IA, bajá tu EV Loss y escalá posiciones en el Ranking Semanal contra otros regulares.",
+                how_cta: "Hacer mi Diagnóstico Gratis →",
+                granate_title: "Conocé a <span>Dr. Granate IA</span>, tu coach táctico 24/7",
+                granate_desc: "¿No entendés por qué un solver foldea AJo en burbuja o paga con QQ frente a un shove? Preguntale directo en el chat después de cada mano y recibí una explicación clara en segundos.",
+                granate_cta: "Hablar con Dr. Granate en la App →",
+                chat_u: "¿Por qué foldeo AJo en CO con 18 BB si en chipEV es Raise 100%?",
+                chat_ai: "<strong>🎩 Dr. Granate:</strong> Porque en burbuja directa con dos shorts de 7 BB y 5 BB detrás, el salto a premios dispara tu riesgo de eliminación. Proteger tu $EV vale más que robar 1.5 BB.",
+                feat_title: "Todo lo que necesitás para <span>aplastar torneos</span>",
+                f1_t: "Matrices GTO 13x13", f1_d: "Visualizá el rango exacto con frecuencias de Raise, Call y Fold apenas terminás cada mano.",
+                f2_t: "Timer de Presión Real", f2_d: "Entrená bajo reloj de 15 segundos para automatizar decisiones difíciles sin entrar en tilt.",
+                f3_t: "Leak Finder & EV Loss", f3_d: "Detectamos exactamente en qué posiciones perdés más ciegas y medimos tu progreso real.",
+                f4_t: "Camino de Maestría", f4_d: "Módulos progresivos desde Burbuja 15 BB hasta Laddering Extremo en Mesa Final.",
+                f5_t: "Rating ELO & Rachas", f5_d: "Mantené tu hábito con rachas semanales y competí en el Leaderboard global de regulares.",
+                f6_t: "100% Móvil & Web", f6_d: "Sincronización automática en la nube con tu cuenta de Google. Entrená desde cualquier lugar.",
+                demo_title: "Poné a prueba tu <span>instinto ICM</span> ahora",
+                demo_card_t: "Simulador Rápido ICM (12 Spots)", demo_card_d: "Elegí tu línea en cada escenario y descubrí cuántas fichas estás dejando en la mesa.", demo_btn: "▶ COMENZAR DEMO INTERACTIVA",
+                demo_end_t: "¿Te gustó el entrenamiento?", demo_end_d: "En la App oficial tenés la mesa animada completa, Timer de presión, Matriz 13x13 y Dr. Granate IA.",
+                st1: "Precisión GTO / ICM", st2: "Spots de Élite", st3: "Rutina Diaria",
+                price_title: "Elegí tu Plan <span>MTT</span>", price_sub: "Empezá gratis en la app y desbloqueá todo el poder de la IA cuando quieras.",
+                ribbon_best: "MÁS VENDIDO", btn_pro: "Empezar Start PRO", btn_bundle: "Desbloquear Get Bundle", btn_elite: "Ir a Nivel Élite",
+                rev_title: "Lo que dicen los <span>jugadores</span>",
+                faq_title: "Preguntas <span>Frecuentes</span>",
+                fq1: "¿Es una casa de apuestas o se juega por dinero real?", fa1: "No. Poker Spot Trainer es 100% educativo. No acepta apuestas, depósitos ni retiros; sirve exclusivamente para entrenar estrategia matemática de torneos (MTT/ICM/GTO).",
+                fq2: "¿Puedo empezar gratis sin poner tarjeta?", fa2: "Sí. Ingresás con tu cuenta de Google en 1 clic, hacés tu diagnóstico de fugas y entrenás gratis antes de decidir si querés pasar a un plan pago.",
+                fq3: "¿Cómo funcionan los códigos prepagos de Clubes o Partners?", fa3: "Si compraste tu acceso a un Partner oficial o lo ganaste en un club, solo tocás 'Canjear Código' dentro de la app y tu plan se activa al instante sin tarjeta.",
+                part_tag: "🤝 PROGRAMA OFICIAL DE PARTNERS & CLUBES", part_title: "¿Tenés un club de póker o comunidad? <span>Monetizala en USD.</span>", part_desc: "Ganá entre un 20% y 25% recurrente como Afiliado sin inversión, o accedé a un 40% OFF en lotes mayoristas de códigos prepagos.", part_cta: "Ir a Partners →",
+                cont_title: "Contacto <span>Directo</span>", cont_sub: "¿Tenés dudas sobre la app, licencias para clubes o tu cuenta? Escribinos y te respondemos hoy mismo.", cont_btn: "Enviar Consulta"
+            },
+            en: {
+                top_tag: "🏆 AI MTT Poker Trainer · 100% Educational (18+)",
+                nav_home: "Home", nav_how: "How It Works", nav_demo: "ICM Demo", nav_plans: "Pricing", nav_partners: "🤝 Partners", nav_legal: "Legal", nav_app: "Open App",
+                age_title: "Age Verification", age_desc: "Poker Spot Trainer is a 100% educational strategy platform with no real-money gambling or wagering. Do you confirm you are 18+?", age_yes: "Yes, I am 18 or older", age_no: "No, exit",
+                hero_badge: "HIGH PERFORMANCE MTT TRAINING · AI & ICM",
+                hero_title: "Master ICM pressure and <span>stop leaking chips</span> in tournaments.",
+                hero_sub: "The pocket tactical gym for MTT players. Train 5 minutes a day with real Bubble & Final Table spots, 13x13 GTO ranges, ELO Rating, and live coaching from <strong>Dr. Granate AI</strong>.",
+                hero_cta1: "🚀 Start Free in the App", hero_cta2: "Try ICM Demo Here",
+                how_title: "Boost your ROI in <span>3 steps</span>",
+                step1_t: "Leak Diagnosis", step1_d: "Answer 3 quick questions and our AI estimates how many BB/100 you are leaking today on the bubble or final table.",
+                step2_t: "5-Minute Drills", step2_d: "Train on a realistic table with a pressure timer, GTO frequencies, and interactive 13x13 charts right on your phone.",
+                step3_t: "Climb ELO Rating", step3_d: "Fix every mistake with Dr. Granate AI, slash your EV Loss, and climb the Weekly Leaderboard.",
+                how_cta: "Take Free Diagnosis →",
+                granate_title: "Meet <span>Dr. Granate AI</span>, your 24/7 tactical coach",
+                granate_desc: "Not sure why a solver folds AJo on the bubble or calls QQ vs a shove? Ask directly in the chat after any hand and get a clear answer in seconds.",
+                granate_cta: "Chat with Dr. Granate in App →",
+                chat_u: "Why fold AJo in CO with 18 BB if it's a 100% Raise in chipEV?",
+                chat_ai: "<strong>🎩 Dr. Granate:</strong> On the direct bubble with 7 BB and 5 BB short stacks behind, bust-out risk skyrockets. Protecting your $EV beats stealing 1.5 BB.",
+                feat_title: "Everything you need to <span>crush tournaments</span>",
+                f1_t: "13x13 GTO Matrices", f1_d: "Inspect exact Raise, Call, and Fold frequencies immediately after every hand.",
+                f2_t: "Real Pressure Timer", f2_d: "Train under a 15-second shot clock to automate tough decisions without tilting.",
+                f3_t: "Leak Finder & EV Loss", f3_d: "Pinpoint exactly which positions cost you the most big blinds and track your progress.",
+                f4_t: "Mastery Path", f4_d: "Progressive modules from 15 BB Bubble play to Extreme Final Table Laddering.",
+                f5_t: "ELO Rating & Streaks", f5_d: "Build daily study habits with weekly streaks and compete on the global leaderboard.",
+                f6_t: "100% Mobile & Web", f6_d: "Automatic cloud sync with your Google account. Train anywhere, anytime.",
+                demo_title: "Test your <span>ICM instincts</span> now",
+                demo_card_t: "Quick ICM Simulator (12 Spots)", demo_card_d: "Pick your line in each scenario and discover how many chips you leave on the table.", demo_btn: "▶ START INTERACTIVE DEMO",
+                demo_end_t: "Enjoyed the training?", demo_end_d: "Inside the official App you get the full animated table, pressure timer, 13x13 matrix, and Dr. Granate AI.",
+                st1: "GTO / ICM Accuracy", st2: "Elite Spots", st3: "Daily Routine",
+                price_title: "Choose your <span>MTT Plan</span>", price_sub: "Start free in the app and unlock full AI power whenever you're ready.",
+                ribbon_best: "BEST SELLER", btn_pro: "Start PRO", btn_bundle: "Unlock Get Bundle", btn_elite: "Go Elite",
+                rev_title: "What <span>players</span> say",
+                faq_title: "Frequently Asked <span>Questions</span>",
+                fq1: "Is this a gambling site or real-money poker?", fa1: "No. Poker Spot Trainer is 100% educational. No wagers, deposits, or cash-outs—built solely to train MTT/ICM/GTO strategy.",
+                fq2: "Can I start free without a credit card?", fa2: "Yes. Sign in with Google in 1 click, get your leak diagnosis, and train for free before deciding to upgrade.",
+                fq3: "How do Club or Partner prepaid codes work?", fa3: "If you bought access from an official Partner or won it in a club, tap 'Redeem Code' inside the app to activate instantly.",
+                part_tag: "🤝 OFFICIAL PARTNERS & CLUBS PROGRAM", part_title: "Run a poker club or community? <span>Monetize in USD.</span>", part_desc: "Earn 20%–25% recurring affiliate commission with zero investment, or get 40% OFF wholesale prepaid license bundles.", part_cta: "Go to Partners →",
+                cont_title: "Direct <span>Contact</span>", cont_sub: "Questions about the app, club licenses, or your account? Message us and we'll reply today.", cont_btn: "Send Message"
+            },
+            pt: {
+                top_tag: "🏆 Treinador MTT com IA · 100% Educativo (+18)",
+                nav_home: "Início", nav_how: "Como Funciona", nav_demo: "Demo ICM", nav_plans: "Planos", nav_partners: "🤝 Parceiros", nav_legal: "Legais", nav_app: "Abrir App",
+                age_title: "Verificação de Idade", age_desc: "Poker Spot Trainer é uma plataforma 100% educativa de estratégia sem apostas nem dinheiro real. Você confirma ter mais de 18 anos?", age_yes: "Sim, tenho mais de 18 anos", age_no: "Não, sair",
+                hero_badge: "HIGH PERFORMANCE MTT TRAINING · IA & ICM",
+                hero_title: "Domine a pressão do ICM e <span>pare de perder fichas</span> em torneios.",
+                hero_sub: "A academia tática de bolso para jogadores de MTT. Treine 5 minutos por dia com spots reais de Bolha e Mesa Final, matrizes GTO 13x13, Rating ELO e o <strong>Dr. Granate IA</strong>.",
+                hero_cta1: "🚀 Começar Grátis no App", hero_cta2: "Testar Demo ICM Aqui",
+                how_title: "Como aumentar seu ROI em <span>3 passos</span>",
+                step1_t: "Diagnóstico de Leaks", step1_d: "Responda 3 perguntas rápidas e nossa IA calcula quantas BB/100 você perde hoje na bolha ou mesa final.",
+                step2_t: "Treinos de 5 Minutos", step2_d: "Treine em uma mesa real com Timer de pressão, frequências GTO e matriz 13x13 interativa no celular.",
+                step3_t: "Suba seu Rating ELO", step3_d: "Corrija cada erro com o Dr. Granate IA, reduza seu EV Loss e suba no Ranking Semanal.",
+                how_cta: "Fazer Diagnóstico Grátis →",
+                granate_title: "Conheça o <span>Dr. Granate IA</span>, seu coach tático 24/7",
+                granate_desc: "Não entende por que o solver folda AJo na bolha ou paga com QQ contra um shove? Pergunte direto no chat após cada mão e receba a explicação em segundos.",
+                granate_cta: "Falar com Dr. Granate no App →",
+                chat_u: "Por que foldar AJo no CO com 18 BB se em chipEV é Raise 100%?",
+                chat_ai: "<strong>🎩 Dr. Granate:</strong> Na bolha direta com dois shorts de 7 BB e 5 BB atrás, o risco de eliminação dispara. Proteger seu $EV vale muito mais do que roubar 1.5 BB.",
+                feat_title: "Tudo que você precisa para <span>esmagar torneios</span>",
+                f1_t: "Matrizes GTO 13x13", f1_d: "Veja o range exato com frequências de Raise, Call e Fold logo após cada mão.",
+                f2_t: "Timer de Pressão Real", f2_d: "Treine com relógio de 15 segundos para automatizar decisões difíceis sem tiltar.",
+                f3_t: "Leak Finder & EV Loss", f3_d: "Detectamos exatamente em quais posições você perde mais blinds e medimos sua evolução.",
+                f4_t: "Trilha de Maestria", f4_d: "Módulos progressivos desde Bolha 15 BB até Laddering Extremo na Mesa Final.",
+                f5_t: "Rating ELO & Sequências", f5_d: "Mantenha o hábito com sequências semanais e dispute o Leaderboard global.",
+                f6_t: "100% Mobile & Web", f6_d: "Sincronização automática na nuvem com sua conta Google. Treine de qualquer lugar.",
+                demo_title: "Teste seu <span>instinto ICM</span> agora",
+                demo_card_t: "Simulador Rápido ICM (12 Spots)", demo_card_d: "Escolha sua linha em cada cenário e descubra quantas fichas está deixando na mesa.", demo_btn: "▶ COMEÇAR DEMO INTERATIVA",
+                demo_end_t: "Gostou do treino?", demo_end_d: "No App oficial você tem a mesa animada completa, Timer de pressão, Matriz 13x13 e Dr. Granate IA.",
+                st1: "Precisão GTO / ICM", st2: "Spots de Elite", st3: "Rotina Diária",
+                price_title: "Escolha seu Plano <span>MTT</span>", price_sub: "Comece grátis no app e desbloqueie todo o poder da IA quando quiser.",
+                ribbon_best: "MAIS VENDIDO", btn_pro: "Começar Start PRO", btn_bundle: "Desbloquear Get Bundle", btn_elite: "Ir para o Nível Elite",
+                rev_title: "O que dizem os <span>jogadores</span>",
+                faq_title: "Perguntas <span>Frequentes</span>",
+                fq1: "É casa de apostas ou envolve dinheiro real?", fa1: "Não. Poker Spot Trainer é 100% educativo. Sem apostas, depósitos ou saques—feito exclusivamente para treinar estratégia MTT/ICM/GTO.",
+                fq2: "Posso começar grátis sem cartão?", fa2: "Sim. Entre com o Google em 1 clique, faça seu diagnóstico de leaks e treine grátis antes de decidir assinar.",
+                fq3: "Como funcionam os códigos pré-pagos de Clubes?", fa3: "Se você comprou acesso de um Parceiro oficial ou ganhou em um clube, basta tocar em 'Resgatar Código' no app para ativar na hora.",
+                part_tag: "🤝 PROGRAMA OFICIAL DE PARCEIROS & CLUBES", part_title: "Tem um clube de poker ou comunidade? <span>Monetize em USD.</span>", part_desc: "Ganhe de 20% a 25% recorrente como Afiliado sem investimento, ou tenha 40% OFF em lotes de códigos pré-pagos.", part_cta: "Ir para Parceiros →",
+                cont_title: "Contato <span>Direto</span>", cont_sub: "Dúvidas sobre o app, licenças para clubes ou sua conta? Escreva e respondemos hoje mesmo.", cont_btn: "Enviar Mensagem"
+            }
+        };
+
+        window.setLanguage = function(lang) {
+            if (!I18N[lang]) lang = 'es';
+            localStorage.setItem('pst_lang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById('lang-' + lang);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+            });
+        };
+
+        // Aplicar idioma guardado al cargar (o detectar navegador)
+        const savedLang = localStorage.getItem('pst_lang') || (navigator.language.startsWith('pt') ? 'pt' : (navigator.language.startsWith('en') ? 'en' : 'es'));
+        setLanguage(savedLang);
+
+        // --- AGE GATE & COOKIES ---
+        const ageGate = document.getElementById('age-gate');
+        if (localStorage.getItem('ageVerified') === 'true') { ageGate.style.display = 'none'; }
+        document.getElementById('btn-yes').addEventListener('click', () => {
+            localStorage.setItem('ageVerified', 'true');
+            ageGate.style.opacity = '0';
+            setTimeout(() => ageGate.style.display = 'none', 450);
+        });
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookie-banner').classList.add('hidden');
+        }
+
+        // --- SIMULADOR DEMO (12 SPOTS) ---
+        function showExpiredLayer() {
+            document.getElementById('demo-start-layer').classList.add('hidden');
+            document.getElementById('demo-app').classList.remove('visible');
+            setTimeout(() => { document.getElementById('demo-app').style.display = 'none'; document.getElementById('demo-expired-layer').classList.remove('hidden'); }, 450);
+        }
+        function startPremiumDemo() {
+            if (localStorage.getItem('pokerDemoUsed')) { showExpiredLayer(); }
+            else {
+                document.getElementById('demo-start-layer').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('demo-app').style.display = 'block';
+                    setTimeout(() => document.getElementById('demo-app').classList.add('visible'), 50);
+                    localStorage.setItem('pokerDemoUsed', 'true');
+                    buildSession();
+                }, 400);
+            }
+        }
+
+        var ALL_SPOTS = [{"title": "ICM DEMO 1 – Burbuja directa", "hand": "A♠ J♦", "tags": ["ICM", "Burbuja", "CO"], "meta": {"Nivel": "1.000/2.000/2.000", "Stack": "18 BB", "Posición": "CO", "Mesa": "Quedan 10, cobran 9", "Stacks detrás": "BTN 14 BB / SB 7 BB / BB 5 BB"}, "question": "¿Cuál es la mejor línea?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Fold", "acceptable": ["Raise 2x"], "explanation": "Con dos stacks muy cortos detrás y un jugador por bustear antes de ITM, el valor de supervivencia sube muchísimo. El fold disciplinado supera la agresión marginal."}, {"title": "ICM DEMO 2 – Chip leader presionando", "hand": "K♣ 8♣", "tags": ["ICM", "Presión", "BTN"], "meta": {"Nivel": "1.500/3.000/3.000", "Stack": "42 BB", "Posición": "BTN", "Rol": "Chip leader", "Blinds": "SB 16 BB / BB 11 BB"}, "question": "¿Qué acción preferís?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Raise 2x", "acceptable": ["Jam"], "explanation": "Como chip leader podés abrir amplio y presionar stacks medios/cortos que no pueden defender liviano por ICM."}, {"title": "ICM DEMO 3 – Call vs jam en FT", "hand": "Q♠ Q♥", "tags": ["ICM", "FT", "Call vs Jam"], "meta": {"Mesa Final": "9 left", "Tu stack": "17 BB", "Villano": "UTG jam 9 BB", "Stacks cortos": "6 BB y 4 BB vivos"}, "question": "¿Qué hacés?", "answers": ["Fold", "Call", "Reshove"], "best": "Call", "acceptable": [], "explanation": "QQ sigue siendo demasiado fuerte para foldear contra 9 BB incluso bajo ICM."}, {"title": "ICM DEMO 4 – Medium stack atrapado", "hand": "A♣ 9♣", "tags": ["ICM", "Mesa Final", "Disciplina"], "meta": {"Mesa Final": "7 left", "Tu stack": "16 BB", "Posición": "HJ"}, "question": "¿Qué elegís?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Fold", "acceptable": [], "explanation": "El medium stack sufre muchísimo en ICM cuando hay varios stacks cortos vivos."}, {"title": "ICM DEMO 5 – SB vs BB con short extremo", "hand": "K♦ 6♦", "tags": ["ICM", "SB vs BB", "Short Stack"], "meta": {"Mesa": "6 left", "Tu stack": "8 BB en SB", "Otro stack": "2.5 BB próximo a pagar BB"}, "question": "¿Cuál es la línea preferida?", "answers": ["Fold", "Limp", "Jam"], "best": "Fold", "acceptable": ["Limp"], "explanation": "Con un stack de 2.5 BB a punto de entrar, la supervivencia pesa muchísimo."}, {"title": "ICM DEMO 6 – Burbuja, stack corto obligado", "hand": "A♥ 7♥", "tags": ["ICM", "Burbuja", "Short Stack"], "meta": {"Quedan": "10 jugadores, cobran 9", "Tu stack": "4.5 BB", "Posición": "BTN"}, "question": "¿Qué hacés?", "answers": ["Fold", "Min-raise", "Jam"], "best": "Jam", "acceptable": [], "explanation": "Con 4.5 BB A7s es jam claro para recuperar fold equity y no morir consumido."}, {"title": "ICM DEMO 7 – Call demasiado lindo", "hand": "A♠ T♠", "tags": ["ICM", "Call vs Jam", "Burbuja"], "meta": {"Quedan": "11 jugadores, cobran 9", "Tu stack": "22 BB", "Villano": "CO jam 11 BB"}, "question": "¿Qué preferís?", "answers": ["Fold", "Call", "Reshove"], "best": "Fold", "acceptable": [], "explanation": "En burbuja con stacks cortos vivos, pagar con ATs es muy caro en $EV."}, {"title": "ICM DEMO 8 – FT, chip leader vs stack medio", "hand": "J♣ 9♣", "tags": ["ICM", "FT", "Chip Leader"], "meta": {"Mesa Final": "8 left", "Tu stack": "48 BB (chip leader)", "BB": "19 BB"}, "question": "¿Qué acción preferís en BTN?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Raise 2x", "acceptable": ["Fold"], "explanation": "Como chip leader abrir chico mantiene tu edge ICM y fuerza folds extras."}, {"title": "ICM DEMO 9 – Short stack, spot obligado FT", "hand": "Q♥ T♥", "tags": ["ICM", "FT", "Push/Fold"], "meta": {"Mesa Final": "6 left", "Tu stack": "5.5 BB", "Posición": "CO"}, "question": "¿Qué elegís?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Jam", "acceptable": [], "explanation": "Con 5.5 BB QTs es jam rentable con valiosa fold equity."}, {"title": "ICM DEMO 10 – Laddering extremo", "hand": "K♠ Q♠", "tags": ["ICM", "Laddering", "Call vs Jam"], "meta": {"Mesa Final": "4 left", "Tu stack": "20 BB", "Villano": "CL jam 14 BB", "Short stack": "3 BB"}, "question": "¿Qué hacés?", "answers": ["Fold", "Call", "Reshove"], "best": "Fold", "acceptable": [], "explanation": "Con un short de 3 BB y saltos fuertes de premios, foldear KQs protege tu $EV."}, {"title": "ICM DEMO 11 – Open disciplinado FT", "hand": "7♠ 7♦", "tags": ["ICM", "Mesa Final", "Open"], "meta": {"Mesa Final": "5 left", "Tu stack": "13 BB", "Posición": "HJ"}, "question": "¿Línea preferida?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Jam", "acceptable": ["Fold"], "explanation": "77 juega mejor como jam que como raise con 13 BB bajo presión ICM."}, {"title": "ICM DEMO 12 – Burbuja, stack medio prudente", "hand": "K♥ J♥", "tags": ["ICM", "Burbuja", "Disciplina"], "meta": {"Quedan": "10 jugadores, cobran 9", "Tu stack": "19 BB", "Posición": "BTN"}, "question": "¿Cuál es la mejor línea?", "answers": ["Fold", "Raise 2x", "Jam"], "best": "Fold", "acceptable": ["Raise 2x"], "explanation": "Con dos stacks más cortos en ciegas, la paciencia ICM es edge puro."}];
+        var session = [], mode = 'ALL', idx = 0, score = 0, optimal = 0, mistakes = 0, acceptable = 0, answered = false;
+
+        function byId(id){ return document.getElementById(id); }
+        function shuffle(arr){ var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function hasTag(s, tag){ return s.tags.indexOf(tag) !== -1; }
+
+        function buildSession(){
+            if (mode === 'ALL') session = shuffle(ALL_SPOTS);
+            else if (mode === 'BUBBLE') session = shuffle(ALL_SPOTS.filter(s => hasTag(s,'Burbuja') || hasTag(s,'Short Stack')));
+            else if (mode === 'FT') session = shuffle(ALL_SPOTS.filter(s => hasTag(s,'FT') || hasTag(s,'Mesa Final') || hasTag(s,'Laddering')));
+            else if (mode === 'CALLJAM') session = shuffle(ALL_SPOTS.filter(s => hasTag(s,'Call vs Jam')));
+            if (!session.length) session = shuffle(ALL_SPOTS);
+            idx = 0; score = 0; optimal = 0; mistakes = 0; acceptable = 0; answered = false;
+            byId('total').textContent = String(session.length);
+            render();
+        }
+        function render(){
+            if (!session.length) return;
+            var s = session[idx];
+            byId('spotTitle').textContent = s.title; byId('heroHand').textContent = s.hand; byId('current').textContent = String(idx + 1);
+            var tags = byId('tags'); tags.innerHTML = '';
+            s.tags.forEach(t => { var d = document.createElement('div'); d.className = 'demo-chip'; d.textContent = t; tags.appendChild(d); });
+            var metaWrap = byId('metaWrap'); metaWrap.innerHTML = '';
+            for (var k in s.meta){ var box = document.createElement('div'); box.className = 'demo-metaBox'; box.innerHTML = '<div class="demo-metaK">' + k + '</div><div class="demo-metaV">' + s.meta[k] + '</div>'; metaWrap.appendChild(box); }
+            byId('question').textContent = s.question;
+            var answers = byId('answers'); answers.innerHTML = '';
+            s.answers.forEach(ans => { var b = document.createElement('button'); b.className = 'demo-btn'; b.textContent = ans; b.onclick = function(){ answer(ans); }; answers.appendChild(b); });
+            var fb = byId('feedback'); fb.style.display = 'none'; fb.className = 'demo-feedback'; fb.innerHTML = '';
+            byId('nextBtn').disabled = true; answered = false; updateProgress();
+        }
+        function answer(choice){
+            if (answered) return; answered = true;
+            var s = session[idx], fb = byId('feedback'), title = '❌ Error', klass = 'demo-bad';
+            if (choice === s.best){ score += 10; optimal += 1; title = '✅ Óptimo'; klass = 'demo-ok'; }
+            else if (s.acceptable.indexOf(choice) !== -1){ score += 5; acceptable += 1; title = '🟡 Aceptable'; klass = 'demo-warn'; }
+            else { mistakes += 1; }
+            fb.className = 'demo-feedback ' + klass; fb.style.display = 'block';
+            fb.innerHTML = '<strong style="font-size:17px;">' + title + '</strong><br><br>' + s.explanation;
+            Array.from(byId('answers').getElementsByTagName('button')).forEach(b => b.disabled = true);
+            byId('nextBtn').disabled = false; updateProgress();
+        }
+        function updateProgress(){
+            byId('score').textContent = String(score); byId('optimal').textContent = String(optimal); byId('mistakes').textContent = String(mistakes);
+        }
+        function nextSpot(){ if (idx < session.length - 1){ idx += 1; render(); } else { showExpiredLayer(); } }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (!localStorage.getItem('cookiesAccepted')) document.getElementById('cookie-banner').classList.remove('hidden');
+            if (localStorage.getItem('pokerDemoUsed')) {
+                document.getElementById('demo-start-layer').classList.add('hidden');
+                document.getElementById('demo-app').style.display = 'none';
+                document.getElementById('demo-expired-layer').classList.remove('hidden');
+            }
+            byId('modeSelect').onchange = function(){ mode = this.value; buildSession(); };
+            byId('nextBtn').onclick = function(){ nextSpot(); };
+
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+            }, { rootMargin: "0px 0px -40px 0px" });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            const counters = document.querySelectorAll('.counter');
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        counters.forEach(c => {
+                            const target = +c.getAttribute('data-target');
+                            const step = Math.max(1, Math.ceil(target / 60));
+                            const tick = () => { const val = +c.innerText; if (val < target) { c.innerText = Math.min(target, val + step); setTimeout(tick, 20); } };
+                            tick();
+                        });
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            const statsSec = document.getElementById('stats-section');
+            if (statsSec) statsObserver.observe(statsSec);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{j as n}from"./precache__react-dom_fs-react-CURr6IY9.js";var r=e(t(),1);n();var i=r.createContext(void 0);function a(e){let t=r.useContext(i);return e||t||`ltr`}export{a as t};
+//# sourceMappingURL=_@radix-ui_dist-DSK2ub3I.js.map

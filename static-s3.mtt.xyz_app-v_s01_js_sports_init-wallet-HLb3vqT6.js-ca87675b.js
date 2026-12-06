@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import"./wallet_wallet-D_Bm8UrC.js";var n=e(t());function r(){return(0,n.useEffect)(()=>{let e=()=>void 0,t=setTimeout(()=>{e=()=>{}},1);return()=>{clearTimeout(t),e==null||e()}},[]),null}export{r as InitWallet,r as default};
+//# sourceMappingURL=sports_init-wallet-HLb3vqT6.js.map

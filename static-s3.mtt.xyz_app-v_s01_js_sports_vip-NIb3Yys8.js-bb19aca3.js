@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{Vr as n}from"./precache__fs-vendor-DCeMHgtA.js";import{cf as r}from"./precache_shared_fs-shared-Bdz8dDmY.js";import{t as i}from"./lobby_vip-B6za1dAA.js";var a=e(t()),o=!1,s=()=>{o||(o=!0,n(()=>r.uid,async e=>{e&&(await PENDING(`init vipMgr query`),i.getUserVipBenefit())}))},c=()=>((0,a.useEffect)(()=>{s()},[]),null);export{c as InitStateVip,s as initVip};
+//# sourceMappingURL=sports_vip-NIb3Yys8.js.map

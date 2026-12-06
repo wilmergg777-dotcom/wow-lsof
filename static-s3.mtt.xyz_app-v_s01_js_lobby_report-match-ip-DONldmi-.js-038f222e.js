@@ -1,0 +1,2 @@
+import{Us as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{cf as t}from"./precache_shared_fs-shared-Bdz8dDmY.js";function n(n,r){let i=t.uid;return i?e.clientReportEagleWithIP({eventName:`match_ip`,uid:i,data:new TextEncoder().encode(JSON.stringify({matchkey:n,$user_id:t.uid,scene:r})),projectID:``,isBatch:!1}).catch(e=>{}):Promise.resolve()}export{n as t};
+//# sourceMappingURL=lobby_report-match-ip-DONldmi-.js.map

@@ -1,0 +1,2 @@
+import{t as e}from"./_antd-mobile_bound-DJ3Y6R4o.js";function t(e,t,n){return e*t*n/(t+n*e)}function n(n,r,i,a,o=.15){return o===0?e(n,r,i):n<r?-t(r-n,a,o)+r:n>i?+t(n-i,a,o)+i:n}export{n as t};
+//# sourceMappingURL=_antd-mobile_rubberband-CNC4LPw0.js.map

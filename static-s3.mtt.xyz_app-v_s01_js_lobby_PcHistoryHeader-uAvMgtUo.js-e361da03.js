@@ -1,0 +1,2 @@
+import{j as e}from"./precache__react-dom_fs-react-CURr6IY9.js";var n=e(),r=()=>(0,n.jsxs)(`div`,{className:`pc-history-header`,children:[(0,n.jsx)(`div`,{className:`divider`}),(0,n.jsx)(`div`,{className:`title`,children:t(`History`)}),(0,n.jsx)(`div`,{className:`divider`})]});export{r as t};
+//# sourceMappingURL=lobby_PcHistoryHeader-uAvMgtUo.js.map

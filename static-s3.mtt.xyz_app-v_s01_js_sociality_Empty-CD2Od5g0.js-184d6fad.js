@@ -1,0 +1,2 @@
+import{Oo as e}from"./precache_shared_fs-shared-Bdz8dDmY.js";import{j as n}from"./precache__react-dom_fs-react-CURr6IY9.js";import{t as r}from"./shared_empty-CN33_LWB.js";var i=n(),a=({content:n})=>(0,i.jsx)(`div`,{className:`empty-wrap-comp`,children:(0,i.jsx)(e,{emptyIcon:(0,i.jsx)(`img`,{src:r}),content:n||t(`NoData`)})});export{a as t};
+//# sourceMappingURL=sociality_Empty-CD2Od5g0.js.map

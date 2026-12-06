@@ -1,0 +1,2 @@
+import{p as e}from"./grpc_gr-8-Bv7BSYz6.js";import{d as t,l as n}from"./pixi-game_gr-9-DHDqukBD.js";import{t as r}from"./wallet_useProvider-B1sNZbsp.js";var i=()=>{let{provider:i}=r();return{provider:i,runner:!!i,getReadContract:(n,r)=>new t(n,r||e,i),getBrowserSigner:async()=>{if(!window.ethereum)return null;let e=new n(window.ethereum);return e&&await(e==null?void 0:e.getSigner())}}};export{i as t};
+//# sourceMappingURL=wallet_useContract-Ckd3NmfC.js.map

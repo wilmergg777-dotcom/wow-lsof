@@ -1,0 +1,2 @@
+var e=({bufferUnmounted:e=!1,cap:t=10,getId:n}={})=>{let r,i=[];return{project:(a,o)=>{if(r){r(a,o);return}if(!e)return;let s=n==null?void 0:n(a);i=[{animate:o,item:a},...i.filter(e=>!s||(n==null?void 0:n(e.item))!==s)].slice(0,t)},setHandler:e=>{if(r=e,!r||!i.length)return;let t=i;i=[],t.slice().reverse().forEach(e=>r==null?void 0:r(e.item,e.animate))}}};export{e as t};
+//# sourceMappingURL=shared_myBetLive-C7YuyBKN.js.map

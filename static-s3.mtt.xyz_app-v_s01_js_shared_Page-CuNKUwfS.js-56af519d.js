@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{Iv as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{n}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{_ as r,x as i}from"./precache__react-dom_fs-react-CURr6IY9.js";var a=e(n()),o=`__invite_code__`,s=()=>{let e=i(),n=r();return(0,a.useLayoutEffect)(()=>{let r=(e==null?void 0:e.code)||``;window.localStorage.setItem(o,r),setTimeout(()=>{n(`${t.Root}?i=${r}`,{replace:!0})},1)},[]),null};export{o as INVITE_CODE_STORAGE_KEY,s as default};
+//# sourceMappingURL=shared_Page-CuNKUwfS.js.map

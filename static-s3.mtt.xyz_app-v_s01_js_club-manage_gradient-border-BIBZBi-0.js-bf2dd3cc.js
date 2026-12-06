@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{Cp as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";import{j as r}from"./precache__react-dom_fs-react-CURr6IY9.js";var i=e(t()),a=r(),o=(0,i.forwardRef)(({className:e,...t},r)=>(0,a.jsx)(`div`,{ref:r,className:n(`gradient-border-div`,e),...t}));o.displayName=`GradientBorder`;export{o as t};
+//# sourceMappingURL=club-manage_gradient-border-BIBZBi-0.js.map

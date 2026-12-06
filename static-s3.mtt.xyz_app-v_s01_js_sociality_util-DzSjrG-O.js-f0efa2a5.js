@@ -1,0 +1,2 @@
+import{ks as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var t=t=>{let{chatType:n,fromID:r,toID:i}=t;switch(n){case e.Single:{let e=[r,i].sort((e,t)=>e-t);return`single_${e[0]}_${e[1]}`}case e.Official:return`official_${r}_${i}`;case e.Group:return`group_${i}`}return``};export{t};
+//# sourceMappingURL=sociality_util-DzSjrG-O.js.map

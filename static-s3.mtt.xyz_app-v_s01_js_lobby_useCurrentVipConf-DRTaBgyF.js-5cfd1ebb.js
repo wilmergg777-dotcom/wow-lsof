@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{q as n}from"./precache_lobby_fs-lobby-BUz0YWl5.js";var r=e(t());function i(e){let{data:t,isLoading:i}=n(),a=i,o=(0,r.useMemo)(()=>!t||!e?null:t.find(t=>t.level===e),[t,e]);return(0,r.useMemo)(()=>({level:e,isLoading:a,data:o}),[e,a,o])}export{i as t};
+//# sourceMappingURL=lobby_useCurrentVipConf-DRTaBgyF.js.map

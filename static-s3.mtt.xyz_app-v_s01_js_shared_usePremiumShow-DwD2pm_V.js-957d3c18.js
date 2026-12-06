@@ -1,0 +1,2 @@
+import{Ft as e,ot as t}from"./precache__fs-vendor-DCeMHgtA.js";import{Fd as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";var r=()=>{let{data:r}=e({queryKey:[`IS_PREMIUM_SHOW`],initialData:!1,queryFn:()=>!1});return{IS_PREMIUM_SHOW:r,updatePremiumStatus:t(e=>{n.setQueryData([`IS_PREMIUM_SHOW`],e)})}};export{r as t};
+//# sourceMappingURL=shared_usePremiumShow-DwD2pm_V.js.map

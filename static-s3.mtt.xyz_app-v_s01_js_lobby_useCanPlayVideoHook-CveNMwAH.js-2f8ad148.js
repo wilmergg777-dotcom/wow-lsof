@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";var n=e(t()),r=()=>{let[e,t]=(0,n.useState)(!0);return(0,n.useEffect)(()=>{(async()=>{try{var e,n;let r=await((e=(n=window.navigator).getBattery)==null?void 0:e.call(n)),i=(r==null?void 0:r.level)<=.2||window.navigator.userAgent.toLowerCase().includes(`save-data`);t(!i)}catch{t(!1)}})()},[]),{canPlayVideo:e,setCanPlayVideo:t}};export{r as t};
+//# sourceMappingURL=lobby_useCanPlayVideoHook-CveNMwAH.js.map

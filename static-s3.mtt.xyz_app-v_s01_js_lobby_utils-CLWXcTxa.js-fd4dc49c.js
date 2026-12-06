@@ -1,0 +1,2 @@
+import{xt as e}from"./precache__fs-vendor-DCeMHgtA.js";var t=t=>{let n=new e(t||0);return n.isFinite()?n.toFormat({groupSeparator:`,`,groupSize:3,decimalSeparator:`.`}):`—`},n=(e,t=!1)=>new Intl.NumberFormat(`en`,{notation:t?`compact`:`standard`,maximumFractionDigits:2}).format((e||0)/100);export{t as n,n as t};
+//# sourceMappingURL=lobby_utils-CLWXcTxa.js.map

@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{ws as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";var r=e(t());function i(){let e=n();return(0,r.useMemo)(()=>({address:e}),[e])}export{i as t};
+//# sourceMappingURL=wallet_useAddress-DY8esTQC.js.map

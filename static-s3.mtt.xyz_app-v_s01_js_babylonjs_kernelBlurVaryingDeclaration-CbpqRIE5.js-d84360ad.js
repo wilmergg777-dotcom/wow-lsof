@@ -1,0 +1,2 @@
+import{t as e}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var t=`kernelBlurVaryingDeclaration`,n=`varying sampleCoord{X}: vec2f;`;e.IncludesShadersStoreWGSL[t]=n;
+//# sourceMappingURL=_@babylonjs_kernelBlurVaryingDeclaration-CbpqRIE5.js.map

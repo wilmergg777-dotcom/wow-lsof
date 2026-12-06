@@ -1,0 +1,3 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({meshUVSpaceRendererMaskerPixelShader:()=>a}),r=`meshUVSpaceRendererMaskerPixelShader`,i=`varying vec2 vUV;void main(void) {gl_FragColor=vec4(1.0,1.0,1.0,1.0);}
+`;t.ShadersStore[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_meshUVSpaceRendererMasker.fragment-Dfc0DRAh.js.map

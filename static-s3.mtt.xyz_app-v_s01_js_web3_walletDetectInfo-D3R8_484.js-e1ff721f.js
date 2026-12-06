@@ -1,0 +1,2 @@
+var e=function(e){return e.METAMASK=`io.metamask`,e.METAMASK_MOBILE=`io.metamask.mobile`,e.KEPLR=`app.keplr`,e.PHANTOM=`app.phantom`,e.BINANCE=`com.binance.wallet`,e.OKEX=`com.okex.wallet`,e.CRYPTO=`crypto ???`,e}({}),t={ready:!1,hasInjected:!1,providers:[],hasMetamask:!1,hasPhantom:!1,hasBinance:!1,hasKeplr:!1,hasOkx:!1,hasAnnounce:!1,browser:``};export{e as n,t};
+//# sourceMappingURL=web3_walletDetectInfo-D3R8_484.js.map

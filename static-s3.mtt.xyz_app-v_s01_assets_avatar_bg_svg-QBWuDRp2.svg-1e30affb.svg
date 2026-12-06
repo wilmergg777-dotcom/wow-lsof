@@ -1,0 +1,9 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon_touixnagk">
+<rect id="bg_avatar1" opacity="0.5" x="2" y="2" width="116" height="116" rx="58" stroke="black" stroke-width="4"/>
+<rect id="bg_avatar0" x="1.5" y="1.5" width="117" height="117" rx="58.5" stroke="#2F3438" stroke-width="3"/>
+<g id="bg_avatar" style="mix-blend-mode:overlay" opacity="0.3">
+<rect x="0.5" y="0.5" width="119" height="119" rx="59.5" stroke="white"/>
+</g>
+</g>
+</svg>

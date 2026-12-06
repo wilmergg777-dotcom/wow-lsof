@@ -1,0 +1,2 @@
+var e=new Map,t=0,n=()=>t,r=(n,r,i=t)=>i===t&&(e.set(n,r),!0),i=()=>{t+=1;let n=Array.from(e.values());e.clear(),n.forEach(e=>{try{e()}catch{}})};export{r as n,i as r,n as t};
+//# sourceMappingURL=mini-game_modalLifecycle-Aso2kfSF.js.map

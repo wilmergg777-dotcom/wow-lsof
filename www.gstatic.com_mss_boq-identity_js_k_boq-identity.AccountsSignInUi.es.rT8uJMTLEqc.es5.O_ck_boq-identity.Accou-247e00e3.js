@@ -1,0 +1,46 @@
+"use strict";this.default_AccountsSignInUi=this.default_AccountsSignInUi||{};(function(_){var window=this;
+try{
+_.adb=_.B("rmumx",[]);
+_.uVb=_.Zn(_.vb("tRszL"),_.tVb,new _.tVb);
+_.m("rmumx");
+var H6c=function(){_.vu.call(this)};_.K(H6c,_.Du);H6c.Ea=_.Du.Ea;H6c.prototype.mI=function(a){var b=this;return _.Xu(this).Mb(function(){var c=a.Kv;var d,e=c==null?void 0:(d=c.aa())==null?void 0:d.aa();c=(c==null?void 0:c.da())&&e!=null;_.uu(b.Aa(),"njAxm",c);c=b.Aa();d=a;e={layoutCustomization:_.uVb};d=d||{};d=_.E6c(e,d.Kv);_.cR(c,d)}).Jb()()};_.Iu(_.adb,H6c);
+_.n();
+_.fdb=_.B("E87wgc",[]);
+_.m("E87wgc");
+var I6c=function(){_.vu.call(this)};_.K(I6c,_.Du);I6c.Ea=_.Du.Ea;I6c.prototype.da=function(){this.trigger("jR85Td")};I6c.prototype.$wa$pKJJqe=function(){return this.da};_.Iu(_.fdb,I6c);
+_.n();
+_.Afb=_.B("MDFeYd",[_.Co]);
+_.m("MDFeYd");
+var lfe=function(a,b){return _.kfe(b,a.appName,a.OEa)},mfe=function(a){_.vu.call(this);this.jd=a.service.dialog};_.K(mfe,_.Du);mfe.Ea=function(){return{service:{dialog:_.CA}}};mfe.prototype.openDialog=function(){this.jd.Mk(lfe,{appName:_.Un(this.getData("appName")),OEa:_.Un(this.getData("thirdPartyEmail"))});return!0};mfe.prototype.$wa$CnOdef=function(){return this.openDialog};_.Iu(_.Afb,mfe);
+_.n();
+_.ddb=_.B("qPYxq",[]);
+_.m("qPYxq");
+var n7c=function(){_.vu.call(this)};_.K(n7c,_.Du);n7c.Ea=_.Du.Ea;n7c.prototype.setContent=function(a){var b=this;return _.Xu(this).Mb(function(){if(a===null)b.Aa().empty();else{var c=b.Aa();_.cR(_.dR(c),a)}}).Jb()()};n7c.prototype.setEnabled=function(a){var b=this;return _.Xu(this).Mb(function(){_.uu(b.Aa(),"RDPZE",!a);_.cA(b.Aa().el(),"disabled",!a)}).Jb()()};_.Iu(_.ddb,n7c);
+_.n();
+_.deb=_.B("kRGwK",[]);
+_.eeb=_.B("Tbb4sb",[_.po,_.uo,_.so,_.deb]);
+_.m("FHru6e");
+_.w4d={VGa:0,aKa:1,xLa:2,JIa:3,OJa:4};_.x4d={gIa:0,DEFAULT:1,CIa:2};
+_.n();
+_.m("kRGwK");
+_.Z0=function(){_.vu.call(this)};_.K(_.Z0,_.Du);_.Z0.Ea=_.Du.Ea;_.Z0.prototype.jk=function(a){var b=this.Aa();_.cR(_.dR(b),a)};_.Z0.prototype.Yc=function(a){_.uu(this.Aa(),"RDPZE",a);_.cA(this.Aa().el(),"disabled",a)};_.Z0.prototype.Jn=function(a){_.uu(this.Aa(),"eLNT1d",a);_.cA(this.Aa().el(),"hidden",a)};_.Iu(_.deb,_.Z0);
+_.n();
+_.m("Tbb4sb");
+var Tde,Ude,Vde;Tde=function(a,b){a=a||{};return _.RGa(b,a.Wj,a.icon)};Ude=function(a,b){a=a||{};return _.SGa(b,a.Hja,a.Vj,a.mla,a.ts,a.heading,a.jh,a.Ik,a.icon,a.Xb,a.bP,a.Ii,a.summary,a.tF)};Vde=function(a,b){a=a||{};return _.UGa(b,a.Vj,a.Xb,a.bP)};
+_.$0=function(a){_.vu.call(this);this.da=null;this.Gf=!1;this.Re=this.ja=null;this.aa("rBXYNb").first();this.soy=a.pb.soy;this.Wj=this.getData("calloutType").enum(_.w4d,0);this.ts=this.getData("expandType").enum(_.x4d,0);this.Ba=a.controllers.Kaa[0]||null;this.Wa=a.service.Pb;this.wa=a.service.Xe.getValue(_.Lz);this.action=a.we.action;this.ea=a.we.iX};_.K(_.$0,_.Z0);
+_.$0.Ea=function(){return{pb:{soy:_.Gs},controllers:{Kaa:{jsname:"PFa3yd",Ua:_.tu}},we:{action:{jsname:"JIbuQc",Ua:_.tu},iX:{jsname:"OiiCO",Ua:_.tu}},service:{Pb:_.Pz,Xe:_.Dz}}};_.$0.prototype.Gt=function(){return this.aa("MZArnb").first()};_.$0.prototype.Ii=function(){return this.Aa().Kb("nn7x3d")};_.$0.prototype.jk=function(a){var b=this.Va("MZArnb");_.cR(_.dR(b),a)};
+var Wde=function(a,b){if(b!==a.ja){var c=a.aa("tJHJj").first();b&&c?_.cA(c.el(),"hidden",!0):_.dA(c.el(),"hidden");_.uu(a.Aa(),"S7S4N",!b);c=a.Ii();(b&&c||!b&&!c)&&a.tD(!1);a.ja=b}};_.k=_.$0.prototype;
+_.k.Kw=function(a){var b=this.Aa().Kb("PsAlOe"),c=this.aa("Ud7fr").first();if(a||b)if(!a&&b)c.remove(),this.aa("HSrbLb").first().remove(),Wde(this,!0);else{var d=c&&c.find("span").first(),e=a===null?"":a;d?(d.empty(),_.cR(d,e)):c?(c.empty(),_.cR(_.dR(c),e)):c||(c=this.aa("tJHJj").first(),c.empty(),c.append(this.soy.ea(Ude,(0,_.ah)({},{heading:a},b&&{icon:_.Es(this.soy,Tde,{Wj:this.Wj})}))),Wde(this,!1))}};
+_.k.YL=function(a){var b=this.aa("HSrbLb").first();b&&(_.G6c(a)?b.empty():_.cR(_.dR(b),a),a===null?_.cA(b.el(),"hidden",!0):_.dA(b.el(),"hidden"))};
+_.k.Ay=function(a){if(this.ea)this.ea&&(a=(new _.yo).uf(a),this.ea.Ay(a));else a:{if(!this.da){var b=this.aa("Ayj0Lb");if(!b.size())break a;b=b.first();var c=b.getData("illustration").toString(),d={};this.da={NK:(d[c]=b,d),iC:b,PJ:c}}a!==this.da.PJ&&(b=!1,c=this.da.NK[a],c||(b=!0,c=new _.bp(this.soy.Vc(Vde,{Xb:a})),this.da.NK[a]=c),this.da.iC.hide(),b?this.da.iC.after(c):c.show(),this.da.iC=c,this.da.PJ=a)}};_.k.yC=function(){return this.ea};_.k.tD=function(a){_.uu(this.Aa(),"nn7x3d",a)};
+_.k.setExpanded=function(a){var b=this;if(a!==this.Gf){if(this.ts===2){if(this.Gf)return;this.Ba.setExpanded(a)}else{var c=this.aa("rBXYNb").first();if(!c)return;_.cA(c.el(),"expanded",a)}Xde(this,!a).then(function(){b.vs()});Yde(this,a);this.Gf=a;this.trigger(this.Gf?"u0AQve":"kg58of",this)}};var Xde=function(a,b){return _.Xu(a).Mb(function(){_.uu(a.Aa(),"jVwmLb",b)}).Jb()()};_.$0.prototype.vs=function(){return Promise.resolve()};_.$0.prototype.Kx=function(){return this.ts===2&&!!this.Gt()};
+_.$0.prototype.Oh=function(){this.setExpanded(!this.Gf)};_.$0.prototype.Oc=function(){return this.wa};var Yde=function(a,b){a.Oc()!==0&&a.Wa.aa(a.Oc(),37068,(b?"expand: ":"unexpand: ")+a.aa("tJHJj").first().Tb())};_.$0.prototype.Xo=function(){this.trigger("nd3iyc")};_.$0.prototype.Jw=function(a){this.action&&this.action.Sc(a)};_.$0.prototype.VL=function(a){this.action&&this.action.setEnabled(a)};_.$0.prototype.QC=function(){return this.action?this.action.isEnabled():!1};
+_.$0.prototype.$wa$vMtP7c=function(){return this.QC};_.$0.prototype.$wa$lUXF7e=function(){return this.Xo};_.$0.prototype.$wa$jkaCtf=function(){return this.Oh};_.$0.prototype.$wa$TYtvV=function(){return this.Kx};_.$0.prototype.$wa$vPDv0b=function(){return this.vs};_.$0.prototype.$wa$pT9jvc=function(){return this.yC};_.$0.prototype.$wa$rbHhPd=function(){return this.Gt};_.Iu(_.eeb,_.$0);
+_.n();
+_.Jdb=_.B("YgOFye",[]);
+_.m("YgOFye");
+var Tce=function(){_.vu.call(this)};_.K(Tce,_.Du);Tce.Ea=_.Du.Ea;Tce.prototype.setValue=function(a){_.Au(this.Aa(),a)};Tce.prototype.getValue=function(){return _.zu(this.Aa())};Tce.prototype.$wa$HvnK2b=function(){return this.getValue};_.Iu(_.Jdb,Tce);
+_.n();
+}catch(e){_._DumpException(e)}
+}).call(this,this.default_AccountsSignInUi);
+// Google Inc.

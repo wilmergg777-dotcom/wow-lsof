@@ -1,0 +1,2 @@
+var e=`tw-text-16 tw-leading-24 tw-text-[#AAA] mobile:tw-text-14 mobile:tw-leading-19 [&_b]:tw-mb-6 [&_b]:tw-mt-10 [&_b]:tw-inline-block [&_b]:tw-text-16 [&_b]:tw-font-[600] [&_b]:tw-text-[#f0f0f0] [&_b]:pc:tw-text-18`;export{e as t};
+//# sourceMappingURL=shared_gameInfoDescription-B8Pm6clw.js.map

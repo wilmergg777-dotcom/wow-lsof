@@ -1,0 +1,2 @@
+import{Fy as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var t=`0x986B43e9F4Ca4BD63C99d668eAcd9870248bA81b`,n=`0x9f83A5C8086f1e3D9C0C240575f3A2dEa3C84248`,r=`0xa9Cf2f405280B6902EFd6aFadE9E094e78E656B5`,i=`0x9020Bf5e30DD369E50E7bbcb338fbC1984a581Ad`,a=e?r:t,o=e?i:n,s=`https://cdn-mttweb.mtt.xyz/mid/erc20-token/cHscKlYG.png`;export{s as n,a as r,o as t};
+//# sourceMappingURL=wallet_info-BcffzTaj.js.map

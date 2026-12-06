@@ -1,0 +1,3 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({taaPixelShader:()=>a}),r=`taaPixelShader`,i=`varying vec2 vUV;uniform sampler2D textureSampler;uniform sampler2D historySampler;uniform float factor;void main() {vec4 c=texelFetch(textureSampler,ivec2(gl_FragCoord.xy),0);vec4 h=texelFetch(historySampler,ivec2(gl_FragCoord.xy),0);gl_FragColor=mix(h,c,factor);}
+`;t.ShadersStore[r]=i;var a={name:r,shader:i};export{n as t};
+//# sourceMappingURL=_@babylonjs_taa.fragment-CUj8eKkf.js.map

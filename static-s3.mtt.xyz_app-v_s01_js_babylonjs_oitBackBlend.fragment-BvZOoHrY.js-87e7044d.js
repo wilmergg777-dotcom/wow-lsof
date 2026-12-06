@@ -1,0 +1,3 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({oitBackBlendPixelShader:()=>a}),r=`oitBackBlendPixelShader`,i=`precision highp float;uniform sampler2D uBackColor;void main() {glFragColor=texelFetch(uBackColor,ivec2(gl_FragCoord.xy),0);if (glFragColor.a==0.0) { 
+discard;}}`;t.ShadersStore[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_oitBackBlend.fragment-BvZOoHrY.js.map

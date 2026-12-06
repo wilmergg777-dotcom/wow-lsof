@@ -1,0 +1,2 @@
+var e=new Map;function t(t){let n=e.get(t);if(n)return n;try{let n=new Intl.NumberFormat(void 0,{style:`currency`,currency:t});return e.set(t,n),n}catch{return}}function n(e){let{currency:n,minor:r}=e;if(r==null||!Number.isFinite(r)||r<0)return;let i=n==null?void 0:n.trim().toUpperCase();if(!i)return;let a=t(i);if(!a)return;let o=r/10**(a.resolvedOptions().maximumFractionDigits??2);if(Number.isFinite(o))return a.format(o)}export{n as t};
+//# sourceMappingURL=shared_channelPriceFormat-AmQ3tlES.js.map

@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{Vr as n}from"./precache__fs-vendor-DCeMHgtA.js";import{Zi as r,cf as i}from"./precache_shared_fs-shared-Bdz8dDmY.js";var a=e(t()),o=!1;function s(){o||(o=!0,n(()=>i.uid,async e=>{await PENDING(`delay init message-store`),e&&r.initMyMatchList()},{fireImmediately:!0}))}function c(){return(0,a.useEffect)(()=>{s()},[]),null}export{c as InitStateMessage};
+//# sourceMappingURL=sports_message-agOoLwej.js.map

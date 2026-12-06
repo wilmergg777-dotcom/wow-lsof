@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{lf as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{n}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{rt as r}from"./precache__fs-vendor-DCeMHgtA.js";var i=e(n()),a=(e,n={})=>{let{isEnable:a=!0}=n,o=r(n);(0,i.useEffect)(()=>{let n=o.current;if(a&&e){var r;t().joinRoom(e),(r=n.onJoinRoom)==null||r.call(n)}return()=>{if(a&&e){var r;t().leaveRoom(e),n==null||(r=n.onLeaveRoom)==null||r.call(n)}}},[e,a,o])};export{a as t};
+//# sourceMappingURL=shared_useJoinRoom-Buh6ATxQ.js.map

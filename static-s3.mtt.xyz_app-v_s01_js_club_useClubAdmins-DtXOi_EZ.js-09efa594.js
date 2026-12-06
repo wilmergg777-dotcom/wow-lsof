@@ -1,0 +1,2 @@
+import{Vs as e,zc as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{Ft as n}from"./precache__fs-vendor-DCeMHgtA.js";import{cf as r}from"./precache_shared_fs-shared-Bdz8dDmY.js";function i(i){var a;let o=r.uid,s=n({enabled:!!(i&&o),queryKey:[`clubMgr.batchGetClubMember`,i,o],queryFn:async()=>{var e;return((e=(await t.batchGetClubMember({userId:o,clubIdList:[i],identitys:[]})).clubMembers)==null?void 0:e[0])||null}});return[e.ADMIN,e.FOUNDER].includes((a=s.data)==null?void 0:a.identity)}export{i as t};
+//# sourceMappingURL=club_useClubAdmins-DtXOi_EZ.js.map

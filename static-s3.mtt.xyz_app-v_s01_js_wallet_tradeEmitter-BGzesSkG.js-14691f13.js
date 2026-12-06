@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{yn as n}from"./precache__fs-vendor-DCeMHgtA.js";var r=e(t()),i=function(e){return e.TRADE_RESULT=`trade:result`,e.TRADE_SUCCESS=`trade_success`,e.VIP_SUCCESS=`vip_success`,e}({}),a=n();function o(e){(0,r.useEffect)(()=>(a.on(`trade:result`,e),()=>a.off(`trade:result`,e)),[e])}export{a as n,o as r,i as t};
+//# sourceMappingURL=wallet_tradeEmitter-BGzesSkG.js.map

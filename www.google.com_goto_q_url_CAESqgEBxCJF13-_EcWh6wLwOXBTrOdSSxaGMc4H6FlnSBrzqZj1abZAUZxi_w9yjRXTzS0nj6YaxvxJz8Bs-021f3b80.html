@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en" data-theme="editorial" data-mode="light" data-mode-pref="system">
+ <head>
+  <base href="https://app.getmtt.com/forgot-password">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a" data-light="#0a0a0a" data-dark="#12110f">
+  <script>
+    // Runs before first paint: resolve "System" to the OS setting.
+    (function () {
+      var root = document.documentElement;
+      if (root.getAttribute('data-mode-pref') !== 'system') return;
+      try {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.setAttribute('data-mode', 'dark');
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', tc.getAttribute('data-dark'));
+        }
+      } catch (e) {
+        console.warn('[mode] could not read the system color scheme; staying light:', e);
+      }
+    })();
+  </script>
+  <title>Forgot password — MTT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600;1,700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    :root, :root[data-theme="editorial"] {
+      --color-brand:              10 10 10;
+      --color-brand-dark:         0 0 0;
+      --color-brand-light:        245 213 71;
+      --color-brand-fg:           250 250 247;
+      --color-accent:             212 80 43;
+      --color-accent-dark:        184 66 33;
+      --color-bg:                 250 250 247;
+      --color-surface:            255 255 255;
+      --color-text:               10 10 10;
+      --color-text-muted:         90 90 90;
+      --color-border:             229 226 220;
+      --color-status-positive:    45 106 79;
+      --color-status-positive-fg: 250 250 247;
+      --color-highlight:          245 213 71;
+      /* PR #34-ext: navbar logo chip background. Brand-constant cream
+         for v1 — the wordmark is identical across all themes; only the
+         surrounding chrome varies. The variable structure is preserved
+         (rather than hardcoded inside .mtt-logo) so a future PR can flip
+         this to `transparent` for whichever theme moves to a cream
+         navbar surface. Today every theme uses bg-brand on <header>,
+         so the cream chip provides necessary contrast everywhere. */
+      --logo-chip-bg:             #fafaf7;
+    }
+    :root[data-theme="classic"] {
+      --color-brand:              30 58 138;
+      --color-brand-dark:         30 64 175;
+      --color-brand-light:        232 239 255;
+      --color-brand-fg:           255 255 255;
+      --color-accent:             30 64 175;
+      --color-accent-dark:        30 58 138;
+      --color-bg:                 255 255 255;
+      --color-surface:            249 250 251;
+      --color-text:               17 24 39;
+      --color-text-muted:         107 114 128;
+      --color-border:             229 231 235;
+      --color-status-positive:    209 250 229;
+      --color-status-positive-fg: 6 95 70;
+      --color-highlight:          254 240 138;
+    }
+    :root[data-theme="field"] {
+      --color-brand:              15 23 42;
+      --color-brand-dark:         2 6 23;
+      --color-brand-light:        250 204 21;
+      --color-brand-fg:           255 255 255;
+      --color-accent:             234 88 12;
+      --color-accent-dark:        194 65 12;
+      --color-bg:                 249 250 251;
+      --color-surface:            255 255 255;
+      --color-text:               0 0 0;
+      --color-text-muted:         107 114 128;
+      --color-border:             209 213 219;
+      --color-status-positive:    22 163 74;
+      --color-status-positive-fg: 255 255 255;
+      --color-highlight:          250 204 21;
+    }
+    /* PR #34-ext: navbar logo wordmark. Brand-constant across all themes
+       — same italic Fraunces, same near-black text, same terracotta dot.
+       Theme variation lives in the surrounding navbar (bg-brand) and
+       the chip's --logo-chip-bg variable. The font is loaded above with
+       display=swap, so the wordmark renders in Georgia until Fraunces
+       arrives — visually close enough that the FOUT is unobtrusive. */
+    .mtt-logo {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      background: var(--logo-chip-bg);
+      line-height: 1;
+    }
+    .mtt-wordmark {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: #0a0a0a;
+      letter-spacing: -0.01em;
+    }
+    .mtt-dot { color: #d4502b; }
+    @media (max-width: 480px) {
+      .mtt-wordmark { font-size: 1.125rem; }
+    }
+
+    /* ============================================================
+       PR #35b — Field theme design language.
+       Targets the semantic class hooks PR #36 added. Classic is
+       deliberately untouched; the hooks render with their existing
+       Tailwind utilities under [data-theme="classic"]. Field-specific
+       rules below override only the visual treatment, never the
+       structure or content.
+       ============================================================ */
+
+    /* Field body font — Inter loaded above. Tailwind's default font-family
+       falls back to system-ui, which on most platforms doesn't carry the
+       800 weight; declarations like `font-weight: 800` silently render
+       at 700. Scoping the font-family override to [data-theme="field"]
+       keeps Classic + Editorial on their existing system-font stack
+       (no visible regression there). */
+    :root[data-theme="field"] body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Field wordmark + chip: mockup .fd-wordmark spec is Fraunces italic
+       700 / 20px / -0.02em. Mockup .fd-logo-chip padding is `5px 11px 4px`
+       (asymmetric — wider sides, slightly less bottom). Shared
+       `.mtt-wordmark` stays at the Classic-locked 600 / -0.01em values
+       and `.mtt-logo` keeps its symmetric `0.25rem 0.5rem` padding so
+       Classic remains byte-identical; these Field-scoped overrides
+       re-skin per mockup. */
+    :root[data-theme="field"] .mtt-logo {
+      padding: 5px 11px 4px;
+    }
+    :root[data-theme="field"] .mtt-wordmark {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Page title — mockup .fd-h1 spec is 24px / 800 / #000 / -0.01em. */
+    :root[data-theme="field"] h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #000000;
+      letter-spacing: -0.01em;
+    }
+
+    :root[data-theme="field"] .nav-link {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    :root[data-theme="field"] .nav-link.active {
+      color: #ffffff;
+      border-bottom: 3px solid #EA580C;     /* hi-vis orange brand-constant */
+      padding-bottom: 2px;
+    }
+
+    /* Status + day-type pill — hi-vis road sign treatment.
+       Note: PR #36's class hooks layer this class onto an element that
+       still carries Tailwind status-color utilities (e.g. bg-amber-100,
+       text-amber-800). The rules below win on specificity, so the rendered
+       pill takes the road-sign palette regardless of the per-status hue. */
+    /* `:not(details)` excludes the outer <details> wrapper of the
+       consultant day-type dropdown — the class is present on BOTH the
+       <details> and its inner <summary> (the dropdown wrapper needs the
+       class for the `details.day-type-pill > div` menu-positioning rule
+       below), and a bare `.day-type-pill` selector here matches both,
+       painting the yellow background + 2px border on the wrapper too.
+       That double-paint shows as the "outer rectangle + inner pill"
+       visual bug. `<details>` is the only tag that gets the class as a
+       wrapper — admin/approver views use `<span class="day-type-pill">`
+       and PR #36 added `<summary class="day-type-pill">` for the inner
+       pill body — so `:not(details)` cleanly covers all three callsites. */
+    :root[data-theme="field"] .status-pill,
+    :root[data-theme="field"] .day-type-pill:not(details) {
+      border-radius: 4px;                   /* hard corners */
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #FEF3C7;
+      color: #78350F;
+      border: 2px solid #FACC15;            /* hi-vis yellow brand-constant */
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+
+    /* Field day-row layout — mockup spec is 110px day-meta / 1fr pill / 90px
+       hours. PR #32 had the inner grid as `grid-cols-[minmax(0,1fr)_auto_88px]`
+       (day-meta flexible, pill natural-width, hours fixed), which packed the
+       pill right against the hours input on wide viewports. Override the
+       middle column to 1fr so the pill area has breathing room; pill itself
+       left-aligns within the column via justify-self:start. Specificity
+       beats the Tailwind arbitrary-value utility on the parent grid. */
+    :root[data-theme="field"] .day-row > div.grid {
+      grid-template-columns: 110px minmax(0, 1fr) 90px;
+    }
+    /* Field timesheet edit page caps wider than max-w-3xl so the 1fr
+       middle column doesn't ballooon at wide viewports — mockup spec
+       880px centered. Beats the Tailwind max-w-3xl utility (768px). */
+    :root[data-theme="field"] .timesheet-edit-container {
+      max-width: 880px;
+    }
+    :root[data-theme="field"] .day-row .day-type-pill {
+      justify-self: start;
+    }
+    /* The <details>'s dropdown menu (the day-type option list) is
+       Tailwind-positioned `right-0` so it aligns to the right edge of
+       the trigger. With Field's left-aligned pill, `right-0` would
+       open the menu off-screen to the left. Flip to `left-0` so it
+       opens rightward from the pill's left edge. Specificity 0,2,1
+       beats Tailwind's `.right-0` utility. */
+    :root[data-theme="field"] details.day-type-pill > div {
+      left: 0;
+      right: auto;
+    }
+
+    /* Field day-type icons — decorative ::before pseudo-elements scoped to
+       the parent `.day-row[data-day-type="..."]` attribute (set by the EJS
+       template and kept in sync by applyDayType()). The icon never enters
+       the <option> text or screen-reader-visible content, so the
+       content-identical rule across themes is preserved. Per-type glyphs
+       chosen for the Field crew aesthetic: worker for Worked, plus for
+       Sick, sun for PTO, star for Holiday, open circle for Off.
+       Selector scoped to `summary.day-type-pill::before` (not the bare
+       `.day-type-pill::before`) because the class lives on BOTH the
+       outer <details> wrapper AND the inner <summary> — matching both
+       rendered the icon twice (the duplicate-icon bug reported in
+       post-PR-39 verification). */
+    :root[data-theme="field"] .day-row[data-day-type="worked"]  summary.day-type-pill::before { content: "⚒\00a0"; }
+    :root[data-theme="field"] .day-row[data-day-type="sick"]    summary.day-type-pill::before { content: "✚\00a0"; }
+    :root[data-theme="field"] .day-row[data-day-type="pto"]     summary.day-type-pill::before { content: "☼\00a0"; }
+    :root[data-theme="field"] .day-row[data-day-type="holiday"] summary.day-type-pill::before { content: "★\00a0"; }
+    :root[data-theme="field"] .day-row[data-day-type="off"]     summary.day-type-pill::before { content: "◯\00a0"; }
+
+    :root[data-theme="field"] .day-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: #000000;
+    }
+    :root[data-theme="field"] .day-date {
+      font-size: 11px;
+      color: #6B7280;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Input scoping: NARROW per locked decision. Only the consultant
+       timesheet hours input gets the Field thick-border treatment.
+       Admin / settings / login form inputs keep default Tailwind styling. */
+    :root[data-theme="field"] .input-hours {
+      border: 2px solid #9CA3AF;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #000000;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    /* Primary CTA — base Field aesthetic for ANY .btn-primary.
+       PR #37 originally gave every Field .btn-primary the full-width hi-vis
+       orange slab treatment, which was correct for the SUBMIT TIMESHEET
+       button at the bottom of the consultant timesheet entry page (dominant
+       page CTA) but wrong for admin "+ New X" buttons elsewhere — those
+       rendered as page-spanning orange banners that didn't look like
+       buttons. Classic and Editorial render those admin buttons at inline
+       sizes because their .btn-primary rules don't carry slab properties.
+       This base rule keeps Field's visual identity (orange, caps, bold,
+       hard corners) at a content-sized inline scale; the slab properties
+       (width 100%, larger padding/font/letter-spacing) move to the scoped
+       rule below. */
+    :root[data-theme="field"] .btn-primary {
+      /* Hi-vis orange at orange-700: the white label clears 4.5:1 (5.2:1),
+         which the old #EA580C (3.6:1) did not. Overrides the bg-brand utility. */
+      background: #C2410C !important;
+      color: #FFFFFF;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 8px 18px;
+    }
+    :root[data-theme="field"] .btn-primary:hover {
+      background: #9A3412 !important;
+    }
+    /* Slab modifier — only for .btn-primary inside the consultant timesheet
+       edit container. The SUBMIT TIMESHEET button at the bottom of that
+       page is the dominant page CTA and gets the full-width slab; admin
+       page primaries fall back to the inline base above. */
+    /* Two selectors: the second outranks the shared .btn.btn-primary geometry
+       in public/styles.css, so the slab keeps its padding and type size. */
+    :root[data-theme="field"] .timesheet-edit-container .btn-primary,
+    :root[data-theme="field"] .timesheet-edit-container .btn.btn-primary {
+      width: 100%;
+      padding: 15px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Secondary CTA — preserve existing palette, override shape + case. */
+    :root[data-theme="field"] .btn-secondary {
+      border-radius: 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       PR #35b — Editorial theme design language.
+       ============================================================ */
+
+    :root[data-theme="editorial"] body {
+      background: #FAFAF7;
+    }
+
+    /* Editorial wordmark: mockup .ed-logo spec is Fraunces italic 700,
+       22px, letter-spacing -0.02em on a chip-less surface (the wordmark
+       sits directly on the cream navbar). The shared `.mtt-wordmark`
+       stays at the Classic-locked 600 / -0.01em / 20px so Classic
+       remains byte-identical; this Editorial override re-skins per
+       mockup. Google Fonts URL above now loads italic-700 explicitly
+       so the heavier weight renders rather than being faux-bold-
+       synthesized from 600. */
+    :root[data-theme="editorial"] .mtt-logo {
+      background: transparent;
+      padding: 0;
+    }
+    :root[data-theme="editorial"] .mtt-wordmark {
+      font-weight: 700;
+      font-size: 1.375rem;        /* 22px — mockup ed-logo */
+      letter-spacing: -0.02em;
+    }
+
+    /* Editorial page title — mockup .ed-h1 spec is 24px / 600 / #0A0A0A
+       / margin 0 0 16px 0. Live h1 currently renders via Tailwind
+       text-2xl font-bold = 24px / 700; this rule fixes the weight to
+       600 per mockup. font-size already matches via Tailwind's
+       text-2xl (1.5rem). */
+    :root[data-theme="editorial"] h1 {
+      font-weight: 600;
+      color: #0A0A0A;
+    }
+    /* Paper texture overlay — SVG noise at very low opacity for the
+       physical-print feel. position:fixed so it doesn't reflow on
+       scroll. PR #37 follow-up: z-index changed from 0 to -1 so the
+       overlay sits behind body's children without forcing those
+       children into their own stacking contexts. The previous approach
+       paired z-index:0 on ::before with `body > * { z-index: 1 }`, but
+       that rule made <header> and <main> into sibling stacking contexts
+       at the same level — DOM order then placed main above header, so
+       header dropdowns (Manage menu, user menu) rendered behind any
+       main content extending up to the navbar (Approvals green band,
+       Clients filter row, etc.). With z-index: -1 inside body's own
+       stacking context, the texture sits behind ::before's parent
+       (the body itself) but above body's background-color, and no
+       sibling stacking contexts are forced. The navbar is lifted above
+       <main> explicitly (z-header on <header>), and modals sit above
+       both — see "Layers" in public/styles.css. */
+    :root[data-theme="editorial"] body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04, 0 0 0 0 0.04, 0 0 0 0 0.03, 0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    /* Editorial navbar: override `bg-brand` (near-black in Editorial's
+       palette, used correctly for Submit buttons) with cream + blur.
+       Specificity 0,2,2 beats Tailwind's 0,1,1 .bg-brand. */
+    :root[data-theme="editorial"] header.bg-brand {
+      background: rgba(250, 250, 247, 0.92) !important;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E5E2DC;
+      color: #0A0A0A;
+      box-shadow: none;
+    }
+    /* Navbar interior text under cream — override inherited text-white
+       so user dropdown, tenant name suffix, etc. all read near-black. */
+    :root[data-theme="editorial"] header.bg-brand a,
+    :root[data-theme="editorial"] header.bg-brand button,
+    :root[data-theme="editorial"] header.bg-brand summary,
+    :root[data-theme="editorial"] header.bg-brand .truncate {
+      color: #0A0A0A;
+    }
+    :root[data-theme="editorial"] header.bg-brand .opacity-75,
+    :root[data-theme="editorial"] header.bg-brand .opacity-80 {
+      color: #5A5A5A;
+      opacity: 1;
+    }
+
+    :root[data-theme="editorial"] .nav-link {
+      color: #5A5A5A;
+      font-size: 14px;              /* mockup .ed-nav-links a */
+    }
+    :root[data-theme="editorial"] .nav-link.active {
+      color: #0A0A0A;
+      font-weight: 600;
+      border-bottom: 2px solid #D4502B;     /* terracotta brand-constant */
+      padding-bottom: 2px;
+      background: transparent !important;   /* override bg-chrome/15 */
+    }
+
+    /* Status + day-type pill — soft white-on-cream with beige border.
+       `:not(details)` excludes the consultant day-type-dropdown wrapper
+       (see Field rule above for the full explanation of the double-paint
+       bug); Editorial's pill border is subtler than Field's, so the
+       double-paint was less obvious but still semantically wrong. */
+    :root[data-theme="editorial"] .status-pill,
+    :root[data-theme="editorial"] .day-type-pill:not(details) {
+      border-radius: 999px;
+      font-weight: 500;
+      background: #FFFFFF !important;
+      color: #0A0A0A !important;
+      border: 1px solid #C9C4BB !important;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    :root[data-theme="editorial"] .day-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: #0A0A0A;
+    }
+    :root[data-theme="editorial"] .day-date {
+      font-size: 12px;
+      color: #9A958C;
+    }
+
+    /* Input scoping: NARROW per locked decision. */
+    :root[data-theme="editorial"] .input-hours {
+      border: 1px solid #C9C4BB;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0A0A0A;
+      padding: 7px 6px;
+    }
+
+    /* Primary CTA — near-black rounded-full pill; terracotta on hover. */
+    :root[data-theme="editorial"] .btn-primary {
+      background: #0A0A0A !important;
+      color: #FAFAF7;
+      border-radius: 999px;
+      font-weight: 500;
+      padding: 12px;
+    }
+    :root[data-theme="editorial"] .btn-primary:hover {
+      background: #D4502B !important;
+    }
+
+    /* Secondary CTA — pill shape; preserve existing palette. */
+    :root[data-theme="editorial"] .btn-secondary {
+      border-radius: 999px;
+    }
+
+    /* ============================================================
+       Dark mode — per-user, second axis next to the tenant theme.
+       The variable values come from lib/color-mode.js (inlined in the
+       next <style> block); the rules here re-skin the hard-coded hex
+       in the Field / Editorial sections above. Everything is inside
+       @media screen so a dark-mode user still prints light, and every
+       selector carries [data-mode="dark"], so light mode is untouched.
+       ============================================================ */
+
+    /* Uploaded signatures sit on a constant white chip in both modes
+       (bg-white itself follows the surface color in dark mode). */
+    .light-chip { background-color: #ffffff; }
+
+    .mode-icon-sun { display: none; }
+
+    @media screen {
+      :root[data-mode="dark"] .mode-icon-sun  { display: block; }
+      :root[data-mode="dark"] .mode-icon-moon { display: none; }
+
+      /* Form controls: paint the card surface instead of the UA's dark
+         default. Zero specificity (:where) so any bg-* utility still wins. */
+      :where(:root[data-mode="dark"]) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+        background-color: rgb(var(--m-bg-white));
+      }
+
+      /* Tenant logos are uploaded for a light page — give them a light chip. */
+      :root[data-mode="dark"] .logo-chip {
+        background-color: #fafaf7;
+        padding: 0.375rem 0.625rem;
+        border-radius: 0.5rem;
+      }
+
+      /* Navbar keeps the theme's own brand color; bg-brand elsewhere is
+         lifted for contrast against dark surfaces. */
+      :root[data-mode="dark"] header.bg-brand {
+        background-color: rgb(var(--m-navbar));
+        border-bottom: 1px solid rgb(var(--m-border-gray-200));
+      }
+
+      /* ---- Field ---- */
+      :root[data-mode="dark"][data-theme="field"] h1,
+      :root[data-mode="dark"][data-theme="field"] .day-name,
+      :root[data-mode="dark"][data-theme="field"] .input-hours {
+        color: rgb(var(--m-text-gray-900));
+      }
+      :root[data-mode="dark"][data-theme="field"] .day-date {
+        color: rgb(var(--m-text-gray-500));
+      }
+      :root[data-mode="dark"][data-theme="field"] .status-pill,
+      :root[data-mode="dark"][data-theme="field"] .day-type-pill:not(details) {
+        background: rgb(var(--m-pill-bg));
+        color: rgb(var(--m-pill-fg));
+        border-color: rgb(var(--m-pill-border));
+      }
+
+      /* Field's primary keeps its light-mode orange (orange-700 / 800 on
+         hover) in dark mode — it already clears 4.5:1 under a white label. */
+
+      /* ---- Editorial ---- */
+      :root[data-mode="dark"][data-theme="editorial"] body {
+        background: rgb(var(--m-bg-gray-50));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] body::before {
+        display: none;                      /* paper grain reads as noise on dark */
+      }
+      :root[data-mode="dark"][data-theme="editorial"] .mtt-wordmark,
+      :root[data-mode="dark"][data-theme="editorial"] h1,
+      :root[data-mode="dark"][data-theme="editorial"] .day-name,
+      :root[data-mode="dark"][data-theme="editorial"] .input-hours {
+        color: rgb(var(--m-text-gray-900));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] .input-hours {
+        border-color: rgb(var(--m-border-gray-300));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand {
+        background: rgb(var(--m-navbar) / 0.92) !important;
+        border-bottom: 1px solid rgb(var(--m-border-gray-200));
+        color: rgb(var(--m-text-gray-900));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand a,
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand button,
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand summary,
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand .truncate {
+        color: rgb(var(--m-text-gray-900));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand .opacity-75,
+      :root[data-mode="dark"][data-theme="editorial"] header.bg-brand .opacity-80 {
+        color: rgb(var(--m-text-gray-500));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] .nav-link {
+        color: rgb(var(--m-text-gray-500));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] .nav-link.active {
+        color: rgb(var(--m-text-gray-900));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] .status-pill,
+      :root[data-mode="dark"][data-theme="editorial"] .day-type-pill:not(details) {
+        background: rgb(var(--m-pill-bg)) !important;
+        color: rgb(var(--m-pill-fg)) !important;
+        border-color: rgb(var(--m-pill-border)) !important;
+      }
+      /* Editorial's near-black brand inverts to paper in dark mode, so the
+         label on a brand fill inverts with it — both the .btn-primary pill
+         and the plain "bg-brand text-white" buttons. */
+      :root[data-mode="dark"][data-theme="editorial"] .btn-primary {
+        background: rgb(var(--color-brand)) !important;
+        color: rgb(var(--color-brand-fg));
+      }
+      :root[data-mode="dark"][data-theme="editorial"] .btn-primary:hover {
+        background: #D4502B !important;
+      }
+      :root[data-mode="dark"][data-theme="editorial"] :not(header).bg-brand.text-white {
+        color: rgb(var(--color-brand-fg));
+      }
+    }
+  </style>
+  <style>@media screen{:root[data-mode="dark"]{color-scheme:dark;--m-bg-red-50:53 33 33;--m-bg-red-100:70 36 36;--m-bg-red-500:185 28 28;--m-bg-red-600:185 28 28;--m-bg-red-700:153 27 27;--m-text-red-500:248 113 113;--m-text-red-600:248 113 113;--m-text-red-700:252 165 165;--m-text-red-800:254 202 202;--m-text-red-900:254 226 226;--m-border-red-100:81 38 38;--m-border-red-200:102 42 42;--m-border-red-300:123 46 46;--m-border-red-400:155 52 52;--m-bg-amber-50:54 44 26;--m-bg-amber-100:71 54 25;--m-bg-amber-500:180 83 9;--m-bg-amber-600:180 83 9;--m-bg-amber-700:146 64 14;--m-text-amber-500:251 191 36;--m-text-amber-600:251 191 36;--m-text-amber-700:252 211 77;--m-text-amber-800:253 230 138;--m-text-amber-900:254 243 199;--m-border-amber-100:82 61 24;--m-border-amber-200:104 74 22;--m-border-amber-300:126 87 20;--m-border-amber-400:158 106 18;--m-bg-emerald-50:27 47 40;--m-bg-emerald-100:26 59 48;--m-bg-emerald-500:4 120 87;--m-bg-emerald-600:4 120 87;--m-bg-emerald-700:6 95 70;--m-text-emerald-500:52 211 153;--m-text-emerald-600:52 211 153;--m-text-emerald-700:110 231 183;--m-text-emerald-800:167 243 208;--m-text-emerald-900:209 250 229;--m-border-emerald-100:25 67 53;--m-border-emerald-200:24 83 63;--m-border-emerald-300:23 99 73;--m-border-emerald-400:21 122 89;--m-bg-sky-50:26 44 53;--m-bg-sky-100:25 55 69;--m-bg-sky-500:3 105 161;--m-bg-sky-600:3 105 161;--m-bg-sky-700:7 89 133;--m-text-sky-500:56 189 248;--m-text-sky-600:56 189 248;--m-text-sky-700:125 211 252;--m-text-sky-800:186 230 253;--m-text-sky-900:224 242 254;--m-border-sky-100:25 62 79;--m-border-sky-200:23 76 100;--m-border-sky-300:22 90 120;--m-border-sky-400:20 110 151;--m-bg-blue-50:32 40 54;--m-bg-blue-100:34 48 72;--m-bg-blue-500:29 78 216;--m-bg-blue-600:29 78 216;--m-bg-blue-700:30 64 175;--m-text-blue-500:96 165 250;--m-text-blue-600:96 165 250;--m-text-blue-700:147 197 253;--m-text-blue-800:191 219 254;--m-text-blue-900:219 234 254;--m-border-blue-100:36 54 83;--m-border-blue-200:39 64 104;--m-border-blue-300:42 74 126;--m-border-blue-400:47 89 159;--m-bg-indigo-50:37 37 54;--m-bg-indigo-100:42 43 71;--m-bg-indigo-500:67 56 202;--m-bg-indigo-600:67 56 202;--m-bg-indigo-700:55 48 163;--m-text-indigo-500:129 140 248;--m-text-indigo-600:129 140 248;--m-text-indigo-700:165 180 252;--m-text-indigo-800:199 210 254;--m-text-indigo-900:224 231 255;--m-border-indigo-100:46 47 81;--m-border-indigo-200:53 54 103;--m-border-indigo-300:60 61 124;--m-border-indigo-400:71 72 156;--m-bg-violet-50:41 36 54;--m-bg-violet-100:50 41 72;--m-bg-violet-500:109 40 217;--m-bg-violet-600:109 40 217;--m-bg-violet-700:91 33 182;--m-text-violet-500:167 139 250;--m-text-violet-600:167 139 250;--m-text-violet-700:196 181 253;--m-text-violet-800:221 214 254;--m-text-violet-900:237 233 254;--m-border-violet-100:56 44 83;--m-border-violet-200:67 50 104;--m-border-violet-300:78 57 126;--m-border-violet-400:95 66 159;--m-bg-purple-50:45 35 54;--m-bg-purple-100:56 39 72;--m-bg-purple-500:126 34 206;--m-bg-purple-600:126 34 206;--m-bg-purple-700:107 33 168;--m-text-purple-500:192 132 252;--m-text-purple-600:192 132 252;--m-text-purple-700:216 180 254;--m-text-purple-800:233 213 255;--m-text-purple-900:243 232 255;--m-border-purple-100:63 42 83;--m-border-purple-200:77 48 105;--m-border-purple-300:91 54 127;--m-border-purple-400:112 62 159;--m-bg-rose-50:54 32 36;--m-bg-rose-100:71 35 41;--m-bg-rose-500:190 18 60;--m-bg-rose-600:190 18 60;--m-bg-rose-700:159 18 57;--m-text-rose-500:251 113 133;--m-text-rose-600:251 113 133;--m-text-rose-700:253 164 175;--m-text-rose-800:254 205 211;--m-text-rose-900:255 228 230;--m-border-rose-100:82 37 45;--m-border-rose-200:104 40 51;--m-border-rose-300:125 44 58;--m-border-rose-400:158 49 68}:root[data-mode="dark"],:root[data-mode="dark"][data-theme="editorial"]{--m-bg-white:29 28 26;--m-bg-gray-50:19 18 17;--m-bg-gray-100:40 38 35;--m-bg-gray-200:52 50 47;--m-bg-gray-300:68 66 62;--m-text-gray-300:139 136 131;--m-text-gray-400:159 156 151;--m-text-gray-500:173 170 165;--m-text-gray-600:192 190 186;--m-text-gray-700:210 208 205;--m-text-gray-800:227 226 224;--m-text-gray-900:241 240 239;--m-border-gray-50:40 38 35;--m-border-gray-100:44 42 39;--m-border-gray-200:56 54 51;--m-border-gray-300:113 110 105;--color-brand:236 233 226;--color-brand-dark:255 255 255;--color-brand-fg:18 17 15;--color-brand-light:58 52 30;--color-brand-ink:236 233 226;--m-navbar:18 17 15;--m-pill-bg:40 39 35;--m-pill-fg:236 233 226;--m-pill-border:96 92 84;--color-bg:19 18 17;--color-surface:29 28 26;--color-text:241 240 239;--color-text-muted:173 170 165;--color-border:56 54 51}:root[data-mode="dark"][data-theme="classic"]{--m-bg-white:25 27 32;--m-bg-gray-50:16 17 21;--m-bg-gray-100:33 37 44;--m-bg-gray-200:44 48 57;--m-bg-gray-300:59 64 75;--m-text-gray-300:127 133 147;--m-text-gray-400:148 154 167;--m-text-gray-500:162 168 180;--m-text-gray-600:183 188 199;--m-text-gray-700:203 206 215;--m-text-gray-800:222 225 231;--m-text-gray-900:238 239 243;--m-border-gray-50:33 37 44;--m-border-gray-100:37 41 48;--m-border-gray-200:48 52 62;--m-border-gray-300:101 107 121;--color-brand:37 99 235;--color-brand-dark:29 78 216;--color-brand-fg:255 255 255;--color-brand-light:30 41 82;--color-brand-ink:96 165 250;--m-navbar:30 58 138;--color-bg:16 17 21;--color-surface:25 27 32;--color-text:238 239 243;--color-text-muted:162 168 180;--color-border:48 52 62}:root[data-mode="dark"][data-theme="field"]{--m-bg-white:27 28 29;--m-bg-gray-50:17 18 19;--m-bg-gray-100:37 38 40;--m-bg-gray-200:48 50 52;--m-bg-gray-300:64 66 69;--m-text-gray-300:133 136 140;--m-text-gray-400:154 156 160;--m-text-gray-500:168 170 173;--m-text-gray-600:188 190 193;--m-text-gray-700:206 208 210;--m-text-gray-800:225 226 228;--m-text-gray-900:239 240 241;--m-border-gray-50:37 38 40;--m-border-gray-100:41 42 44;--m-border-gray-200:52 54 57;--m-border-gray-300:107 110 114;--color-brand:51 65 85;--color-brand-dark:71 85 105;--color-brand-fg:255 255 255;--color-brand-light:56 48 20;--color-brand-ink:241 245 249;--m-navbar:15 23 42;--m-pill-bg:66 48 10;--m-pill-fg:253 230 138;--m-pill-border:250 204 21;--color-bg:17 18 19;--color-surface:27 28 29;--color-text:239 240 241;--color-text-muted:168 170 173;--color-border:52 54 57}}</style>
+  <script>
+    // Dark-mode remap (lib/color-mode.js): per-utility overrides for the
+    // gray / white / status palettes plus the brand "ink". Each value falls
+    // back to Tailwind's default, so light mode generates identical colors.
+    var mttModeExtend = {"backgroundColor":{"white":"rgb(var(--m-bg-white, 255 255 255) / <alpha-value>)","gray":{"50":"rgb(var(--m-bg-gray-50, 249 250 251) / <alpha-value>)","100":"rgb(var(--m-bg-gray-100, 243 244 246) / <alpha-value>)","200":"rgb(var(--m-bg-gray-200, 229 231 235) / <alpha-value>)","300":"rgb(var(--m-bg-gray-300, 209 213 219) / <alpha-value>)"},"slate":{"50":"rgb(var(--m-bg-gray-50, 248 250 252) / <alpha-value>)","100":"rgb(var(--m-bg-gray-100, 241 245 249) / <alpha-value>)","200":"rgb(var(--m-bg-gray-200, 226 232 240) / <alpha-value>)","300":"rgb(var(--m-bg-gray-300, 203 213 225) / <alpha-value>)"},"zinc":{"50":"rgb(var(--m-bg-gray-50, 250 250 250) / <alpha-value>)","100":"rgb(var(--m-bg-gray-100, 244 244 245) / <alpha-value>)","200":"rgb(var(--m-bg-gray-200, 228 228 231) / <alpha-value>)","300":"rgb(var(--m-bg-gray-300, 212 212 216) / <alpha-value>)"},"red":{"50":"rgb(var(--m-bg-red-50, 254 242 242) / <alpha-value>)","100":"rgb(var(--m-bg-red-100, 254 226 226) / <alpha-value>)","500":"rgb(var(--m-bg-red-500, 239 68 68) / <alpha-value>)","600":"rgb(var(--m-bg-red-600, 220 38 38) / <alpha-value>)","700":"rgb(var(--m-bg-red-700, 185 28 28) / <alpha-value>)"},"amber":{"50":"rgb(var(--m-bg-amber-50, 255 251 235) / <alpha-value>)","100":"rgb(var(--m-bg-amber-100, 254 243 199) / <alpha-value>)","500":"rgb(var(--m-bg-amber-500, 245 158 11) / <alpha-value>)","600":"rgb(var(--m-bg-amber-600, 180 83 9) / <alpha-value>)","700":"rgb(var(--m-bg-amber-700, 146 64 14) / <alpha-value>)"},"emerald":{"50":"rgb(var(--m-bg-emerald-50, 236 253 245) / <alpha-value>)","100":"rgb(var(--m-bg-emerald-100, 209 250 229) / <alpha-value>)","500":"rgb(var(--m-bg-emerald-500, 16 185 129) / <alpha-value>)","600":"rgb(var(--m-bg-emerald-600, 4 120 87) / <alpha-value>)","700":"rgb(var(--m-bg-emerald-700, 6 95 70) / <alpha-value>)"},"sky":{"50":"rgb(var(--m-bg-sky-50, 240 249 255) / <alpha-value>)","100":"rgb(var(--m-bg-sky-100, 224 242 254) / <alpha-value>)","500":"rgb(var(--m-bg-sky-500, 14 165 233) / <alpha-value>)","600":"rgb(var(--m-bg-sky-600, 2 132 199) / <alpha-value>)","700":"rgb(var(--m-bg-sky-700, 3 105 161) / <alpha-value>)"},"blue":{"50":"rgb(var(--m-bg-blue-50, 239 246 255) / <alpha-value>)","100":"rgb(var(--m-bg-blue-100, 219 234 254) / <alpha-value>)","500":"rgb(var(--m-bg-blue-500, 59 130 246) / <alpha-value>)","600":"rgb(var(--m-bg-blue-600, 37 99 235) / <alpha-value>)","700":"rgb(var(--m-bg-blue-700, 29 78 216) / <alpha-value>)"},"indigo":{"50":"rgb(var(--m-bg-indigo-50, 238 242 255) / <alpha-value>)","100":"rgb(var(--m-bg-indigo-100, 224 231 255) / <alpha-value>)","500":"rgb(var(--m-bg-indigo-500, 99 102 241) / <alpha-value>)","600":"rgb(var(--m-bg-indigo-600, 79 70 229) / <alpha-value>)","700":"rgb(var(--m-bg-indigo-700, 67 56 202) / <alpha-value>)"},"violet":{"50":"rgb(var(--m-bg-violet-50, 245 243 255) / <alpha-value>)","100":"rgb(var(--m-bg-violet-100, 237 233 254) / <alpha-value>)","500":"rgb(var(--m-bg-violet-500, 139 92 246) / <alpha-value>)","600":"rgb(var(--m-bg-violet-600, 124 58 237) / <alpha-value>)","700":"rgb(var(--m-bg-violet-700, 109 40 217) / <alpha-value>)"},"purple":{"50":"rgb(var(--m-bg-purple-50, 250 245 255) / <alpha-value>)","100":"rgb(var(--m-bg-purple-100, 243 232 255) / <alpha-value>)","500":"rgb(var(--m-bg-purple-500, 168 85 247) / <alpha-value>)","600":"rgb(var(--m-bg-purple-600, 147 51 234) / <alpha-value>)","700":"rgb(var(--m-bg-purple-700, 126 34 206) / <alpha-value>)"},"rose":{"50":"rgb(var(--m-bg-rose-50, 255 241 242) / <alpha-value>)","100":"rgb(var(--m-bg-rose-100, 255 228 230) / <alpha-value>)","500":"rgb(var(--m-bg-rose-500, 244 63 94) / <alpha-value>)","600":"rgb(var(--m-bg-rose-600, 225 29 72) / <alpha-value>)","700":"rgb(var(--m-bg-rose-700, 190 18 60) / <alpha-value>)"}},"textColor":{"gray":{"300":"rgb(var(--m-text-gray-300, 209 213 219) / <alpha-value>)","400":"rgb(var(--m-text-gray-400, 107 114 128) / <alpha-value>)","500":"rgb(var(--m-text-gray-500, 107 114 128) / <alpha-value>)","600":"rgb(var(--m-text-gray-600, 75 85 99) / <alpha-value>)","700":"rgb(var(--m-text-gray-700, 55 65 81) / <alpha-value>)","800":"rgb(var(--m-text-gray-800, 31 41 55) / <alpha-value>)","900":"rgb(var(--m-text-gray-900, 17 24 39) / <alpha-value>)"},"slate":{"300":"rgb(var(--m-text-gray-300, 203 213 225) / <alpha-value>)","400":"rgb(var(--m-text-gray-400, 100 116 139) / <alpha-value>)","500":"rgb(var(--m-text-gray-500, 100 116 139) / <alpha-value>)","600":"rgb(var(--m-text-gray-600, 71 85 105) / <alpha-value>)","700":"rgb(var(--m-text-gray-700, 51 65 85) / <alpha-value>)","800":"rgb(var(--m-text-gray-800, 30 41 59) / <alpha-value>)","900":"rgb(var(--m-text-gray-900, 15 23 42) / <alpha-value>)"},"zinc":{"300":"rgb(var(--m-text-gray-300, 212 212 216) / <alpha-value>)","400":"rgb(var(--m-text-gray-400, 113 113 122) / <alpha-value>)","500":"rgb(var(--m-text-gray-500, 113 113 122) / <alpha-value>)","600":"rgb(var(--m-text-gray-600, 82 82 91) / <alpha-value>)","700":"rgb(var(--m-text-gray-700, 63 63 70) / <alpha-value>)","800":"rgb(var(--m-text-gray-800, 39 39 42) / <alpha-value>)","900":"rgb(var(--m-text-gray-900, 24 24 27) / <alpha-value>)"},"red":{"500":"rgb(var(--m-text-red-500, 239 68 68) / <alpha-value>)","600":"rgb(var(--m-text-red-600, 220 38 38) / <alpha-value>)","700":"rgb(var(--m-text-red-700, 185 28 28) / <alpha-value>)","800":"rgb(var(--m-text-red-800, 153 27 27) / <alpha-value>)","900":"rgb(var(--m-text-red-900, 127 29 29) / <alpha-value>)"},"amber":{"500":"rgb(var(--m-text-amber-500, 245 158 11) / <alpha-value>)","600":"rgb(var(--m-text-amber-600, 180 83 9) / <alpha-value>)","700":"rgb(var(--m-text-amber-700, 180 83 9) / <alpha-value>)","800":"rgb(var(--m-text-amber-800, 146 64 14) / <alpha-value>)","900":"rgb(var(--m-text-amber-900, 120 53 15) / <alpha-value>)"},"emerald":{"500":"rgb(var(--m-text-emerald-500, 16 185 129) / <alpha-value>)","600":"rgb(var(--m-text-emerald-600, 4 120 87) / <alpha-value>)","700":"rgb(var(--m-text-emerald-700, 4 120 87) / <alpha-value>)","800":"rgb(var(--m-text-emerald-800, 6 95 70) / <alpha-value>)","900":"rgb(var(--m-text-emerald-900, 6 78 59) / <alpha-value>)"},"sky":{"500":"rgb(var(--m-text-sky-500, 14 165 233) / <alpha-value>)","600":"rgb(var(--m-text-sky-600, 2 132 199) / <alpha-value>)","700":"rgb(var(--m-text-sky-700, 3 105 161) / <alpha-value>)","800":"rgb(var(--m-text-sky-800, 7 89 133) / <alpha-value>)","900":"rgb(var(--m-text-sky-900, 12 74 110) / <alpha-value>)"},"blue":{"500":"rgb(var(--m-text-blue-500, 59 130 246) / <alpha-value>)","600":"rgb(var(--m-text-blue-600, 37 99 235) / <alpha-value>)","700":"rgb(var(--m-text-blue-700, 29 78 216) / <alpha-value>)","800":"rgb(var(--m-text-blue-800, 30 64 175) / <alpha-value>)","900":"rgb(var(--m-text-blue-900, 30 58 138) / <alpha-value>)"},"indigo":{"500":"rgb(var(--m-text-indigo-500, 99 102 241) / <alpha-value>)","600":"rgb(var(--m-text-indigo-600, 79 70 229) / <alpha-value>)","700":"rgb(var(--m-text-indigo-700, 67 56 202) / <alpha-value>)","800":"rgb(var(--m-text-indigo-800, 55 48 163) / <alpha-value>)","900":"rgb(var(--m-text-indigo-900, 49 46 129) / <alpha-value>)"},"violet":{"500":"rgb(var(--m-text-violet-500, 139 92 246) / <alpha-value>)","600":"rgb(var(--m-text-violet-600, 124 58 237) / <alpha-value>)","700":"rgb(var(--m-text-violet-700, 109 40 217) / <alpha-value>)","800":"rgb(var(--m-text-violet-800, 91 33 182) / <alpha-value>)","900":"rgb(var(--m-text-violet-900, 76 29 149) / <alpha-value>)"},"purple":{"500":"rgb(var(--m-text-purple-500, 168 85 247) / <alpha-value>)","600":"rgb(var(--m-text-purple-600, 147 51 234) / <alpha-value>)","700":"rgb(var(--m-text-purple-700, 126 34 206) / <alpha-value>)","800":"rgb(var(--m-text-purple-800, 107 33 168) / <alpha-value>)","900":"rgb(var(--m-text-purple-900, 88 28 135) / <alpha-value>)"},"rose":{"500":"rgb(var(--m-text-rose-500, 244 63 94) / <alpha-value>)","600":"rgb(var(--m-text-rose-600, 225 29 72) / <alpha-value>)","700":"rgb(var(--m-text-rose-700, 190 18 60) / <alpha-value>)","800":"rgb(var(--m-text-rose-800, 159 18 57) / <alpha-value>)","900":"rgb(var(--m-text-rose-900, 136 19 55) / <alpha-value>)"},"brand":{"DEFAULT":"rgb(var(--color-brand-ink, var(--color-brand)) / <alpha-value>)","dark":"rgb(var(--color-brand-ink, var(--color-brand-dark)) / <alpha-value>)"}},"borderColor":{"gray":{"50":"rgb(var(--m-border-gray-50, 249 250 251) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 243 244 246) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 229 231 235) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"slate":{"50":"rgb(var(--m-border-gray-50, 248 250 252) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 241 245 249) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 226 232 240) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"zinc":{"50":"rgb(var(--m-border-gray-50, 250 250 250) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 244 244 245) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 228 228 231) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"red":{"100":"rgb(var(--m-border-red-100, 254 226 226) / <alpha-value>)","200":"rgb(var(--m-border-red-200, 254 202 202) / <alpha-value>)","300":"rgb(var(--m-border-red-300, 252 165 165) / <alpha-value>)","400":"rgb(var(--m-border-red-400, 248 113 113) / <alpha-value>)"},"amber":{"100":"rgb(var(--m-border-amber-100, 254 243 199) / <alpha-value>)","200":"rgb(var(--m-border-amber-200, 253 230 138) / <alpha-value>)","300":"rgb(var(--m-border-amber-300, 252 211 77) / <alpha-value>)","400":"rgb(var(--m-border-amber-400, 251 191 36) / <alpha-value>)"},"emerald":{"100":"rgb(var(--m-border-emerald-100, 209 250 229) / <alpha-value>)","200":"rgb(var(--m-border-emerald-200, 167 243 208) / <alpha-value>)","300":"rgb(var(--m-border-emerald-300, 110 231 183) / <alpha-value>)","400":"rgb(var(--m-border-emerald-400, 52 211 153) / <alpha-value>)"},"sky":{"100":"rgb(var(--m-border-sky-100, 224 242 254) / <alpha-value>)","200":"rgb(var(--m-border-sky-200, 186 230 253) / <alpha-value>)","300":"rgb(var(--m-border-sky-300, 125 211 252) / <alpha-value>)","400":"rgb(var(--m-border-sky-400, 56 189 248) / <alpha-value>)"},"blue":{"100":"rgb(var(--m-border-blue-100, 219 234 254) / <alpha-value>)","200":"rgb(var(--m-border-blue-200, 191 219 254) / <alpha-value>)","300":"rgb(var(--m-border-blue-300, 147 197 253) / <alpha-value>)","400":"rgb(var(--m-border-blue-400, 96 165 250) / <alpha-value>)"},"indigo":{"100":"rgb(var(--m-border-indigo-100, 224 231 255) / <alpha-value>)","200":"rgb(var(--m-border-indigo-200, 199 210 254) / <alpha-value>)","300":"rgb(var(--m-border-indigo-300, 165 180 252) / <alpha-value>)","400":"rgb(var(--m-border-indigo-400, 129 140 248) / <alpha-value>)"},"violet":{"100":"rgb(var(--m-border-violet-100, 237 233 254) / <alpha-value>)","200":"rgb(var(--m-border-violet-200, 221 214 254) / <alpha-value>)","300":"rgb(var(--m-border-violet-300, 196 181 253) / <alpha-value>)","400":"rgb(var(--m-border-violet-400, 167 139 250) / <alpha-value>)"},"purple":{"100":"rgb(var(--m-border-purple-100, 243 232 255) / <alpha-value>)","200":"rgb(var(--m-border-purple-200, 233 213 255) / <alpha-value>)","300":"rgb(var(--m-border-purple-300, 216 180 254) / <alpha-value>)","400":"rgb(var(--m-border-purple-400, 192 132 252) / <alpha-value>)"},"rose":{"100":"rgb(var(--m-border-rose-100, 255 228 230) / <alpha-value>)","200":"rgb(var(--m-border-rose-200, 254 205 211) / <alpha-value>)","300":"rgb(var(--m-border-rose-300, 253 164 175) / <alpha-value>)","400":"rgb(var(--m-border-rose-400, 251 113 133) / <alpha-value>)"},"brand":{"DEFAULT":"rgb(var(--color-brand-ink, var(--color-brand)) / <alpha-value>)"}},"divideColor":{"gray":{"50":"rgb(var(--m-border-gray-50, 249 250 251) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 243 244 246) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 229 231 235) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"slate":{"50":"rgb(var(--m-border-gray-50, 248 250 252) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 241 245 249) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 226 232 240) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"zinc":{"50":"rgb(var(--m-border-gray-50, 250 250 250) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 244 244 245) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 228 228 231) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"red":{"100":"rgb(var(--m-border-red-100, 254 226 226) / <alpha-value>)","200":"rgb(var(--m-border-red-200, 254 202 202) / <alpha-value>)","300":"rgb(var(--m-border-red-300, 252 165 165) / <alpha-value>)","400":"rgb(var(--m-border-red-400, 248 113 113) / <alpha-value>)"},"amber":{"100":"rgb(var(--m-border-amber-100, 254 243 199) / <alpha-value>)","200":"rgb(var(--m-border-amber-200, 253 230 138) / <alpha-value>)","300":"rgb(var(--m-border-amber-300, 252 211 77) / <alpha-value>)","400":"rgb(var(--m-border-amber-400, 251 191 36) / <alpha-value>)"},"emerald":{"100":"rgb(var(--m-border-emerald-100, 209 250 229) / <alpha-value>)","200":"rgb(var(--m-border-emerald-200, 167 243 208) / <alpha-value>)","300":"rgb(var(--m-border-emerald-300, 110 231 183) / <alpha-value>)","400":"rgb(var(--m-border-emerald-400, 52 211 153) / <alpha-value>)"},"sky":{"100":"rgb(var(--m-border-sky-100, 224 242 254) / <alpha-value>)","200":"rgb(var(--m-border-sky-200, 186 230 253) / <alpha-value>)","300":"rgb(var(--m-border-sky-300, 125 211 252) / <alpha-value>)","400":"rgb(var(--m-border-sky-400, 56 189 248) / <alpha-value>)"},"blue":{"100":"rgb(var(--m-border-blue-100, 219 234 254) / <alpha-value>)","200":"rgb(var(--m-border-blue-200, 191 219 254) / <alpha-value>)","300":"rgb(var(--m-border-blue-300, 147 197 253) / <alpha-value>)","400":"rgb(var(--m-border-blue-400, 96 165 250) / <alpha-value>)"},"indigo":{"100":"rgb(var(--m-border-indigo-100, 224 231 255) / <alpha-value>)","200":"rgb(var(--m-border-indigo-200, 199 210 254) / <alpha-value>)","300":"rgb(var(--m-border-indigo-300, 165 180 252) / <alpha-value>)","400":"rgb(var(--m-border-indigo-400, 129 140 248) / <alpha-value>)"},"violet":{"100":"rgb(var(--m-border-violet-100, 237 233 254) / <alpha-value>)","200":"rgb(var(--m-border-violet-200, 221 214 254) / <alpha-value>)","300":"rgb(var(--m-border-violet-300, 196 181 253) / <alpha-value>)","400":"rgb(var(--m-border-violet-400, 167 139 250) / <alpha-value>)"},"purple":{"100":"rgb(var(--m-border-purple-100, 243 232 255) / <alpha-value>)","200":"rgb(var(--m-border-purple-200, 233 213 255) / <alpha-value>)","300":"rgb(var(--m-border-purple-300, 216 180 254) / <alpha-value>)","400":"rgb(var(--m-border-purple-400, 192 132 252) / <alpha-value>)"},"rose":{"100":"rgb(var(--m-border-rose-100, 255 228 230) / <alpha-value>)","200":"rgb(var(--m-border-rose-200, 254 205 211) / <alpha-value>)","300":"rgb(var(--m-border-rose-300, 253 164 175) / <alpha-value>)","400":"rgb(var(--m-border-rose-400, 251 113 133) / <alpha-value>)"},"brand":{"DEFAULT":"rgb(var(--color-brand-ink, var(--color-brand)) / <alpha-value>)"}},"ringColor":{"gray":{"50":"rgb(var(--m-border-gray-50, 249 250 251) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 243 244 246) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 229 231 235) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"slate":{"50":"rgb(var(--m-border-gray-50, 248 250 252) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 241 245 249) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 226 232 240) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"zinc":{"50":"rgb(var(--m-border-gray-50, 250 250 250) / <alpha-value>)","100":"rgb(var(--m-border-gray-100, 244 244 245) / <alpha-value>)","200":"rgb(var(--m-border-gray-200, 228 228 231) / <alpha-value>)","300":"rgb(var(--m-border-gray-300, 138 144 156) / <alpha-value>)"},"red":{"100":"rgb(var(--m-border-red-100, 254 226 226) / <alpha-value>)","200":"rgb(var(--m-border-red-200, 254 202 202) / <alpha-value>)","300":"rgb(var(--m-border-red-300, 252 165 165) / <alpha-value>)","400":"rgb(var(--m-border-red-400, 248 113 113) / <alpha-value>)"},"amber":{"100":"rgb(var(--m-border-amber-100, 254 243 199) / <alpha-value>)","200":"rgb(var(--m-border-amber-200, 253 230 138) / <alpha-value>)","300":"rgb(var(--m-border-amber-300, 252 211 77) / <alpha-value>)","400":"rgb(var(--m-border-amber-400, 251 191 36) / <alpha-value>)"},"emerald":{"100":"rgb(var(--m-border-emerald-100, 209 250 229) / <alpha-value>)","200":"rgb(var(--m-border-emerald-200, 167 243 208) / <alpha-value>)","300":"rgb(var(--m-border-emerald-300, 110 231 183) / <alpha-value>)","400":"rgb(var(--m-border-emerald-400, 52 211 153) / <alpha-value>)"},"sky":{"100":"rgb(var(--m-border-sky-100, 224 242 254) / <alpha-value>)","200":"rgb(var(--m-border-sky-200, 186 230 253) / <alpha-value>)","300":"rgb(var(--m-border-sky-300, 125 211 252) / <alpha-value>)","400":"rgb(var(--m-border-sky-400, 56 189 248) / <alpha-value>)"},"blue":{"100":"rgb(var(--m-border-blue-100, 219 234 254) / <alpha-value>)","200":"rgb(var(--m-border-blue-200, 191 219 254) / <alpha-value>)","300":"rgb(var(--m-border-blue-300, 147 197 253) / <alpha-value>)","400":"rgb(var(--m-border-blue-400, 96 165 250) / <alpha-value>)"},"indigo":{"100":"rgb(var(--m-border-indigo-100, 224 231 255) / <alpha-value>)","200":"rgb(var(--m-border-indigo-200, 199 210 254) / <alpha-value>)","300":"rgb(var(--m-border-indigo-300, 165 180 252) / <alpha-value>)","400":"rgb(var(--m-border-indigo-400, 129 140 248) / <alpha-value>)"},"violet":{"100":"rgb(var(--m-border-violet-100, 237 233 254) / <alpha-value>)","200":"rgb(var(--m-border-violet-200, 221 214 254) / <alpha-value>)","300":"rgb(var(--m-border-violet-300, 196 181 253) / <alpha-value>)","400":"rgb(var(--m-border-violet-400, 167 139 250) / <alpha-value>)"},"purple":{"100":"rgb(var(--m-border-purple-100, 243 232 255) / <alpha-value>)","200":"rgb(var(--m-border-purple-200, 233 213 255) / <alpha-value>)","300":"rgb(var(--m-border-purple-300, 216 180 254) / <alpha-value>)","400":"rgb(var(--m-border-purple-400, 192 132 252) / <alpha-value>)"},"rose":{"100":"rgb(var(--m-border-rose-100, 255 228 230) / <alpha-value>)","200":"rgb(var(--m-border-rose-200, 254 205 211) / <alpha-value>)","300":"rgb(var(--m-border-rose-300, 253 164 175) / <alpha-value>)","400":"rgb(var(--m-border-rose-400, 251 113 133) / <alpha-value>)"},"brand":{"DEFAULT":"rgb(var(--color-brand-ink, var(--color-brand)) / <alpha-value>)"}}};
+    tailwind.config = {
+      theme: {
+        extend: Object.assign({}, mttModeExtend, {
+          // The layer scale (public/styles.css, "Layers") as utilities:
+          // z-popover, z-sticky, z-header, z-dropdown, z-overlay, z-modal,
+          // z-toast. Use these instead of z-10 … z-50.
+          zIndex: {
+            popover:  'var(--z-popover)',
+            sticky:   'var(--z-sticky)',
+            header:   'var(--z-header)',
+            dropdown: 'var(--z-dropdown)',
+            overlay:  'var(--z-overlay)',
+            modal:    'var(--z-modal)',
+            toast:    'var(--z-toast)',
+          },
+          colors: {
+            // Constant white for translucent overlays on the brand navbar
+            // (hover / active washes). bg-white itself is the card surface
+            // and turns dark in dark mode; these must not.
+            chrome: '#ffffff',
+            // PR #33: brand token family converted to CSS-variable indirection
+            // so the inline :root[data-theme="..."] blocks above can swap
+            // appearance per tenant without a template edit. The DEFAULT /
+            // dark / light shorthand structure is preserved so the existing
+            // ~80 `bg-brand`, `bg-brand-dark`, `bg-brand-light` references
+            // resolve unchanged.
+            brand: {
+              DEFAULT: 'rgb(var(--color-brand) / <alpha-value>)',
+              dark:    'rgb(var(--color-brand-dark) / <alpha-value>)',
+              light:   'rgb(var(--color-brand-light) / <alpha-value>)',
+              fg:      'rgb(var(--color-brand-fg) / <alpha-value>)',
+            },
+            accent: {
+              DEFAULT: 'rgb(var(--color-accent) / <alpha-value>)',
+              dark:    'rgb(var(--color-accent-dark) / <alpha-value>)',
+            },
+          }
+        })
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn.btn-primary   { @apply bg-brand text-white border border-transparent hover:bg-brand-dark; }
+      .btn.btn-secondary { @apply bg-white text-gray-800 border border-gray-300 hover:bg-gray-50; }
+      .btn.btn-secondary.btn-quiet { @apply text-gray-500 border-gray-200; }
+      .btn.btn-danger    { @apply bg-white text-rose-700 border border-rose-300 hover:bg-rose-50; }
+      .link-danger       { @apply text-rose-700 hover:underline; }
+    }
+  </style>
+  <meta http-equiv="X-Translated-By" content="Google">
+  <meta http-equiv="X-Translated-To" content="es">
+  <script type="text/javascript" src="https://www.gstatic.com/_/translate_http/_/js/k=translate_http.tr.es.SmOj7ZA1vHs.O/am=EhAAwA/d=1/rs=AN8SPfq96pTDLSAkmQ8JoV3mVqgPeyc-xA/m=corsproxy" data-sourceurl="https://app.getmtt.com/forgot-password"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script type="text/javascript" src="https://www.gstatic.com/_/translate_http/_/js/k=translate_http.tr.es.SmOj7ZA1vHs.O/am=EhAAwA/d=1/exm=corsproxy/ed=1/rs=AN8SPfq96pTDLSAkmQ8JoV3mVqgPeyc-xA/m=phishing_protection" data-phishing-protection-enabled="false" data-forms-warning-enabled="true" data-source-url="https://app.getmtt.com/forgot-password"></script>
+  <meta name="robots" content="none">
+ </head>
+ <body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <script type="text/javascript" src="https://www.gstatic.com/_/translate_http/_/js/k=translate_http.tr.es.SmOj7ZA1vHs.O/am=EhAAwA/d=1/exm=corsproxy,phishing_protection/ed=1/rs=AN8SPfq96pTDLSAkmQ8JoV3mVqgPeyc-xA/m=navigationui" data-environment="prod" data-proxy-url="https://app-getmtt-com.translate.goog" data-proxy-full-url="https://app-getmtt-com.translate.goog/forgot-password?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es&amp;_x_tr_pto=sc" data-source-url="https://app.getmtt.com/forgot-password" data-source-language="en" data-target-language="es" data-display-language="es" data-detected-source-language="" data-is-source-untranslated="false" data-source-untranslated-url="https://translate.google.com/website?sl=en&amp;tl=es&amp;hl=es&amp;prev=search&amp;u=https://app.getmtt.com/forgot-password&amp;anno=2" data-client="search"></script>
+  <div class="fixed top-2 right-2 z-sticky text-gray-600">
+   <button type="button" data-mode-toggle class="inline-flex items-center justify-center w-10 h-10 min-h-[44px] min-w-[44px] rounded-md hover:bg-gray-100" aria-label="Switch to dark mode" title="Switch to dark mode"> 
+    <svg class="mode-icon-moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" />
+    </svg> 
+    <svg class="mode-icon-sun w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+     <circle cx="12" cy="12" r="4" stroke-width="2" /><path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg> 
+   </button>
+  </div>
+  <script>
+  // Light/dark toggle. The first click leaves "System" for an explicit
+  // choice; after that each click flips Light <-> Dark. The choice is kept
+  // in a cookie so the server renders the right data-mode on the next page.
+  (function () {
+    var root = document.documentElement;
+    var COOKIE = "mtt_mode";
+    var DOMAIN = ".getmtt.com";
+    var buttons = document.querySelectorAll('[data-mode-toggle]');
+
+    function apply(mode) {
+      root.setAttribute('data-mode', mode);
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', tc.getAttribute('data-' + mode));
+      var next = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      buttons.forEach(function (b) { b.setAttribute('aria-label', next); b.title = next; });
+    }
+    function stored(mode) {
+      return document.cookie.split(';').some(function (c) { return c.trim() === COOKIE + '=' + mode; });
+    }
+    function store(mode) {
+      var base = COOKIE + '=' + mode + '; Path=/; Max-Age=31536000; SameSite=Lax'
+               + (location.protocol === 'https:' ? '; Secure' : '');
+      try {
+        if (DOMAIN) {
+          // One preference for every subdomain. Clear any host-only copy
+          // first so it can't shadow the base-domain cookie.
+          document.cookie = COOKIE + '=; Path=/; Max-Age=0';
+          document.cookie = base + '; Domain=' + DOMAIN;
+          if (stored(mode)) return;
+          console.warn('[mode] base-domain cookie was not accepted; storing for this host only');
+        }
+        document.cookie = base;
+        if (!stored(mode)) console.warn('[mode] could not store the preference; it will reset on the next page');
+      } catch (e) {
+        console.warn('[mode] could not store the preference:', e);
+      }
+    }
+
+    apply(root.getAttribute('data-mode') === 'dark' ? 'dark' : 'light');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-mode-pref', mode);
+        apply(mode);
+        store(mode);
+      });
+    });
+    // While still on "System", follow OS changes live.
+    try {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (root.getAttribute('data-mode-pref') === 'system') apply(e.matches ? 'dark' : 'light');
+      });
+    } catch (e) {
+      console.warn('[mode] cannot follow system color scheme changes:', e);
+    }
+  })();
+</script>
+  <main class="flex-1 w-full">
+   <div class="max-w-md mx-auto px-4 py-10 sm:py-12">
+    <div class="text-center mb-6">
+     <h1 class="text-2xl font-bold">Forgot your password?</h1>
+     <p class="text-sm text-gray-600 mt-2">Enter your email and we'll send you a link to set a new one.</p>
+    </div>
+    <form method="POST" action="/forgot-password" class="bg-white p-5 sm:p-6 rounded-lg border border-gray-200 space-y-4">
+     <div>
+      <label class="block text-sm font-medium mb-1" for="email">Email</label> <input type="email" name="email" id="email" required autofocus autocomplete="email" inputmode="email" value="" class="w-full text-base px-3 py-3 min-h-[44px] border border-gray-300 rounded-md focus:ring-2 focus:ring-brand focus:border-brand">
+     </div>
+     <div class="pt-2">
+      <button type="submit" class="btn-primary w-full min-h-[48px] bg-brand hover:bg-brand-dark text-brand-fg font-semibold px-6 py-3 rounded-md"> Send reset link </button>
+     </div>
+    </form>
+    <p class="text-center text-sm text-gray-500 mt-6"><a href="https://app-getmtt-com.translate.goog/login?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es&amp;_x_tr_pto=sc" class="text-brand hover:underline">← Back to sign in</a></p>
+    <p class="text-center text-[11px] text-gray-400 mt-6">Powered by MTT</p>
+   </div>
+  </main>
+  <footer class="mt-12 py-6 border-t border-gray-200 text-center text-xs text-gray-500">
+   MTT · <a href="https://translate.google.com/website?sl=en&amp;tl=es&amp;hl=es&amp;prev=search&amp;u=https://getmtt.com" class="hover:underline">getmtt.com</a> · <a href="https://app-getmtt-com.translate.goog/privacy?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es&amp;_x_tr_pto=sc" target="_blank" rel="noopener noreferrer" class="hover:underline">Privacy</a> · <a href="https://app-getmtt-com.translate.goog/terms?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es&amp;_x_tr_pto=sc" target="_blank" rel="noopener noreferrer" class="hover:underline">Terms</a> · <a href="mailto:support@getmtt.com?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es&amp;_x_tr_pto=sc" class="hover:underline">Support</a>
+  </footer>
+  <script>function gtElInit() {var lib = new google.translate.TranslateService();lib.translatePage('en', 'es', function () {});}</script>
+  <script id="google-translate-element-script">
+    (function() {
+      if(!window['_DumpException']) {
+        const _DumpException = window['_DumpException'] || function(e) {
+          throw e;
+        };
+        window['_DumpException'] = _DumpException;
+      }
+
+      var _getCallbackFunction = function(name) {
+        var segments = name.split('.');
+        var w = window;
+        for (var i = 0; i < segments.length; ++i) {
+          if (!(w = w[segments[i]])) {
+            return null;
+          }
+        }
+        return w;
+      };
+
+      var _loadCss = function(url) {
+        var link = document.createElement('link');
+        link.type = 'text/css';
+        link.rel = 'stylesheet';
+        link.charset = 'UTF-8';
+        link.href = url;
+        document.head.appendChild(link);
+      };
+
+      var _loadJs = function(url) {
+        var script = document.createElement('script');
+        script.type = 'text/javascript';
+        script.charset = 'UTF-8';
+        script.src = url;
+        document.head.appendChild(script);
+      };
+
+      var _isPlainObject = function(obj) {
+        return !!obj &&
+            (typeof obj === 'object' || typeof obj === 'function') &&
+            typeof obj.nodeType !== 'number' &&
+            !(window['Node'] && obj instanceof window['Node']);
+      };
+
+      var _setupNS = function(name) {
+        var segments = name.split('.');
+        var w = window;
+        var hasOwn = Object.prototype.hasOwnProperty;
+        for (var i = 0; i < segments.length; ++i) {
+          var segment = segments[i];
+          if (hasOwn.call(w, segment) && _isPlainObject(w[segment])) {
+            w = w[segment];
+          } else {
+            w = w[segment] = {};
+          }
+        }
+        return w;
+      };
+
+      // Create a function so variables do not leak into the global scope
+      var initProtoFlow = function() {
+  var configProto = JSON.parse('\x5b\x22es\x22,\x22gtElInit\x22,\x5b0,1,0,\x5b\x22es_en\x22,\x22en_zh\x22,\x22en_de\x22,\x22en_ja\x22,\x22en_es\x22,\x22de_en\x22\x5d,null,\x5b0,3,100,\x5b\x22en_hi\x22,\x22en_it\x22,\x22en_ar\x22,\x22en_ru\x22,\x22en_de\x22,\x22en_zh-cn\x22,\x22en_es\x22,\x22en_pt\x22,\x22en_fr\x22,\x22en_ko\x22,\x22en_ja\x22,\x22en_id\x22,\x22en_fa\x22,\x22en_pl\x22,\x22en_vi\x22,\x22en_tr\x22,\x22en_th\x22,\x22en_hu\x22,\x22en_ro\x22,\x22en_zh-tw\x22\x5d\x5d,1,1,0,\x5b\x22200%\x22,100\x5d,0\x5d,\x22wt_search\x22,\x22lib\x22,\x22prod\x22,\x22INFO\x22,null,\x22499030.3890531712\x22,\x22translate.googleapis.com\x22,\x22translate-pa.googleapis.com\x22,null,\x22translate.googleapis.com\x22,\x22https:\/\/www.gstatic.com\/_\/translate_http\/_\/ss\/k\\u003dtranslate_http.tr.zZZZhVqDDCw.L.W.O\/am\\u003dEhAAwA\/d\\u003d0\/rs\\u003dAN8SPfoU2VtuulOcca1JOfLD8YQaZSptGQ\/m\\u003del_main_css\x22,\x22translate-pa.googleapis.com\/v1\/supportedLanguages\x22,\x22translate.google.com\x22,0,null,null,null,\x22https:\/\/translate.googleapis.com\/_\/translate_http\/_\/js\/k\\u003dtranslate_http.tr.es.SmOj7ZA1vHs.O\/am\\u003dEhAAwA\/d\\u003d1\/ed\\u003d1\/rs\\u003dAN8SPfq96pTDLSAkmQ8JoV3mVqgPeyc-xA\/m\\u003del_main\x22,\x22TE_20261202\x22\x5d'); var translate = _setupNS('google.translate'); translate['_protoConfig'] = configProto;_loadCss('https:\/\/www.gstatic.com\/_\/translate_http\/_\/ss\/k\x3dtranslate_http.tr.zZZZhVqDDCw.L.W.O\/am\x3dEhAAwA\/d\x3d0\/rs\x3dAN8SPfoU2VtuulOcca1JOfLD8YQaZSptGQ\/m\x3del_main_css'); _loadJs('https:\/\/translate.googleapis.com\/_\/translate_http\/_\/js\/k\x3dtranslate_http.tr.es.SmOj7ZA1vHs.O\/am\x3dEhAAwA\/d\x3d1\/ed\x3d1\/rs\x3dAN8SPfq96pTDLSAkmQ8JoV3mVqgPeyc-xA\/m\x3del_main');
+      };
+
+      initProtoFlow();
+    })();
+  </script>
+ </body>
+</html>

@@ -1,0 +1,2 @@
+import{j as e}from"./precache__react-dom_fs-react-CURr6IY9.js";import{c as n}from"./wallet_gr-21-BI7QR1h1.js";var r=e(),i=()=>(0,r.jsxs)(`div`,{className:`live-tag`,children:[(0,r.jsx)(`div`,{className:`live-tag-icon`,children:(0,r.jsx)(n,{color:`#fff`})}),` `,t(`LIVE`)]});export{i as t};
+//# sourceMappingURL=lobby_LiveTag-UAWL1xUh.js.map

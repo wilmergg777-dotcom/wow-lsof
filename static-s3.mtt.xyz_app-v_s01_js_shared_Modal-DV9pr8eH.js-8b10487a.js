@@ -1,0 +1,2 @@
+import{yt as e}from"./precache__fs-vendor-DCeMHgtA.js";import{fr as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";import{j as r}from"./precache__react-dom_fs-react-CURr6IY9.js";var i=r(),a=e(()=>{let{showVipInterceptModal:e,targetEleRect:r}=n;return e?(0,i.jsx)(`div`,{className:`vip-intercept-toast-game-wrap`,style:{left:r.left,top:r.top,width:r.width},children:(0,i.jsx)(`div`,{className:`vip-intercept-toast-game`,children:(0,i.jsx)(`div`,{children:t(`VIP_UpgradeTitle`)})})}):null});export{a as default};
+//# sourceMappingURL=shared_Modal-DV9pr8eH.js.map

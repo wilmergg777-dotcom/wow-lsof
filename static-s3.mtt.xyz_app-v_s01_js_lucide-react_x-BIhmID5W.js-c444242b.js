@@ -1,0 +1,2 @@
+import{t as e}from"./_lucide-react_createLucideIcon-B64ePknI.js";var t=e(`X`,[[`path`,{d:`M18 6 6 18`,key:`1bl5f8`}],[`path`,{d:`m6 6 12 12`,key:`d8bk6v`}]]);export{t};
+//# sourceMappingURL=_lucide-react_x-BIhmID5W.js.map

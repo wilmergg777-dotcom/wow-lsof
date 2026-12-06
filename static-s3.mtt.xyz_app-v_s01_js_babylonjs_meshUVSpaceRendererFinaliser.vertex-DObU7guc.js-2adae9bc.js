@@ -1,0 +1,3 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({meshUVSpaceRendererFinaliserVertexShader:()=>a}),r=`meshUVSpaceRendererFinaliserVertexShader`,i=`precision highp float;attribute vec3 position;attribute vec2 uv;uniform mat4 worldViewProjection;varying vec2 vUV;void main() {gl_Position=worldViewProjection*vec4(position,1.0);vUV=uv;}
+`;t.ShadersStore[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_meshUVSpaceRendererFinaliser.vertex-DObU7guc.js.map

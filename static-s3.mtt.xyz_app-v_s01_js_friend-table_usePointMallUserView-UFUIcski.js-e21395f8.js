@@ -1,0 +1,2 @@
+import{Oi as e}from"./precache_grpc_fs-grpc-BMnOWQnS.js";import{Ft as t}from"./precache__fs-vendor-DCeMHgtA.js";import{c as n}from"./precache__react-dom_fs-react-CURr6IY9.js";var r=()=>{let[r]=n(),i=r.get(`id`);return t({queryKey:[`getPointMallUserView`],queryFn:async()=>await e.getPointMallUserView({activityId:Number(i)}),refetchInterval:3e4})};export{r as t};
+//# sourceMappingURL=friend-table_usePointMallUserView-UFUIcski.js.map

@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";var n=e(t(),1),r,i=(r=globalThis)!=null&&r.document?n.useLayoutEffect:()=>{};export{i as t};
+//# sourceMappingURL=_@radix-ui_dist-CBYhk2Nf.js.map

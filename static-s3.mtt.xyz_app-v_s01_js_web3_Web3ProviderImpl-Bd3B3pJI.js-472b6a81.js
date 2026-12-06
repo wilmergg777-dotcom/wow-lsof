@@ -1,0 +1,2 @@
+import{j as e}from"./precache__react-dom_fs-react-CURr6IY9.js";import{t}from"./web3_wagmi-CGL6YfGF.js";import{n}from"./_wagmi_context-2XFWcVJ5.js";var r=e(),i=({children:e})=>(0,r.jsx)(n,{config:t.config,children:e});export{i as default};
+//# sourceMappingURL=web3_Web3ProviderImpl-Bd3B3pJI.js.map

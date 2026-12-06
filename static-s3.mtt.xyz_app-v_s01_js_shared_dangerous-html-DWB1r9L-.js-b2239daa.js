@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{t as n}from"./_dompurify_purify.es-DMQhdjeS.js";var r=e(t()),i=e=>({children:t,...i})=>typeof t==`string`?r.createElement(e,{...i,dangerouslySetInnerHTML:{__html:n.sanitize(t)}}):r.createElement(e,i,t),a=new Proxy({},{get(e,t){return e[t]||(e[t]=i(t)),e[t]}});export{a as t};
+//# sourceMappingURL=shared_dangerous-html-DWB1r9L-.js.map

@@ -1,0 +1,2 @@
+import{ha as e,va as n}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var r={[n.TypeFollowing]:t(`social_RecommendToSpectate_MyFollowing`),[n.TypeRecentRoomMate]:t(`social_RecommendToSpectate_PlayTogether`),[n.TypeCurrentPlaying]:t(`social_RecommendToSpectate_Playing`)},i={[e.MatchTypeTournament]:{icon:`icon-events-f`,text:t(`Events`)},[e.MatchTypeEntertain]:{icon:`icon-tables-f`,text:t(`lobby_PokerFun`)},[e.MatchTypePrivate]:{icon:`icon-friend-f`,text:t(`table_FriendsTable`)}};export{r as n,i as t};
+//# sourceMappingURL=lobby_recommendToWatchMaps-tcv8EYu1.js.map

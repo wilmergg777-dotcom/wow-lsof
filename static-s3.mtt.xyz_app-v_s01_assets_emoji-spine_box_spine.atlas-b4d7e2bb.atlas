@@ -1,0 +1,125 @@
+
+box_spine.png
+size: 584,584
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+box00.png
+  rotate: false
+  xy: 2, 515
+  size: 192, 67
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box01.png
+  rotate: false
+  xy: 196, 515
+  size: 192, 67
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box02.png
+  rotate: false
+  xy: 390, 515
+  size: 192, 67
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box03.png
+  rotate: false
+  xy: 2, 446
+  size: 192, 67
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box04.png
+  rotate: false
+  xy: 196, 442
+  size: 192, 71
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box05.png
+  rotate: false
+  xy: 390, 439
+  size: 192, 74
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box06.png
+  rotate: false
+  xy: 2, 365
+  size: 192, 79
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box07.png
+  rotate: false
+  xy: 196, 358
+  size: 192, 82
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box08.png
+  rotate: false
+  xy: 390, 352
+  size: 192, 85
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box09.png
+  rotate: false
+  xy: 195, 268
+  size: 192, 88
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box10.png
+  rotate: false
+  xy: 389, 261
+  size: 192, 89
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box11.png
+  rotate: false
+  xy: 2, 177
+  size: 192, 89
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box12.png
+  rotate: false
+  xy: 196, 170
+  size: 192, 89
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box13.png
+  rotate: false
+  xy: 390, 170
+  size: 192, 89
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box14.png
+  rotate: false
+  xy: 2, 86
+  size: 192, 89
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box15.png
+  rotate: false
+  xy: 196, 79
+  size: 192, 89
+  orig: 200, 96
+  offset: 4, 2
+  index: -1
+box_1.png
+  rotate: false
+  xy: 2, 277
+  size: 191, 86
+  orig: 200, 200
+  offset: 5, 26
+  index: -1

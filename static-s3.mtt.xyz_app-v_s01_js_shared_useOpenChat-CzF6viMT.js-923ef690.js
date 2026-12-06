@@ -1,0 +1,2 @@
+import{ot as e}from"./precache__fs-vendor-DCeMHgtA.js";import{n as t}from"./sociality_message-DvxeJGXK.js";function n(){let{setPcMsgOpen:n,setPcPopoverOpen:r}=t;return e(e=>{t.setIsInListPage(!0),t.createNewChatRecord(e),t.setCurConversationID(e),t.setCurFeedbackId(null),n(!0),r(!1),setTimeout(()=>{let t=document.querySelector(`.portal-msg-window`),n=t==null?void 0:t.querySelector(`[data-cid="${e}"]`);n==null||n.scrollIntoView({behavior:`smooth`})},300)})}export{n as t};
+//# sourceMappingURL=shared_useOpenChat-CzF6viMT.js.map

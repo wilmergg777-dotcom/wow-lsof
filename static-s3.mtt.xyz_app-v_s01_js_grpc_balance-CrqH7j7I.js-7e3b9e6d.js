@@ -1,0 +1,3 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/grpc_balanceMgr-BH_LayaD.js","js/precache_grpc_fs-grpc-BMnOWQnS.js","js/_rolldown-runtime-BcKkbAw3.js","js/precache__antd_fs-antd-context-leaf-CMNFhDag.js","js/precache__fs-vendor-DCeMHgtA.js","js/precache__@babel_fs-tiny-shared-C3tsQ9RG.js","js/precache__react-dom_fs-react-CURr6IY9.js"])))=>i.map(i=>d[i]);
+import{Tv as e,lx as t}from"./precache_grpc_fs-grpc-BMnOWQnS.js";var n=e(async()=>(await t(async()=>{let{balanceMgr:e}=await import(`./grpc_balanceMgr-BH_LayaD.js`);return{balanceMgr:e}},__vite__mapDeps([0,1,2,3,4,5,6]))).balanceMgr);export{n as t};
+//# sourceMappingURL=grpc_balance-CrqH7j7I.js.map

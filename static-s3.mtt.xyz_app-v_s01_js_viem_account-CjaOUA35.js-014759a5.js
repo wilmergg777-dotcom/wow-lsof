@@ -1,0 +1,3 @@
+import{lt as e}from"./_viem_chain-BeJ1bgxa.js";var t=class extends e{constructor({docsPath:e}={}){super([`Could not find an Account to execute with this Action.`,"Please provide an Account with the `account` argument on the Action, or by supplying an `account` to the Client."].join(`
+`),{docsPath:e,docsSlug:`account`,name:`AccountNotFoundError`})}},n=class extends e{constructor({docsPath:e,metaMessages:t,type:n}){super(`Account type "${n}" is not supported.`,{docsPath:e,metaMessages:t,name:`AccountTypeNotSupportedError`})}};export{n,t};
+//# sourceMappingURL=_viem_account-CjaOUA35.js.map

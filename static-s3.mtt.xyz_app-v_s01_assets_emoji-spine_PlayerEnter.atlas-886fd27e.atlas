@@ -1,0 +1,9 @@
+PlayerEnter.png
+size:497,251
+filter:Linear,Linear
+Blast
+bounds:251,5,244,244
+offsets:6,6,256,256
+Flare1
+bounds:2,2,247,247
+offsets:4,5,256,256

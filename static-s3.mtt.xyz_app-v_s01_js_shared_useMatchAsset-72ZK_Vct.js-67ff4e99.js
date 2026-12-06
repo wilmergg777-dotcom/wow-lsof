@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{ml as n}from"./precache_shared_fs-shared-Bdz8dDmY.js";var r=e(t()),i=e=>{let[,t]=(0,r.useState)(0),i=(0,r.useMemo)(()=>new n(e||{},{disInit:!0}),[e]);return(0,r.useEffect)(()=>{if(!i.id)return;let e=!1;return i.init().then(()=>{e||t(e=>e+1)}),()=>{e=!0}},[i]),i};export{i as t};
+//# sourceMappingURL=shared_useMatchAsset-72ZK_Vct.js.map

@@ -1,0 +1,2 @@
+import{j as e}from"./precache__react-dom_fs-react-CURr6IY9.js";import{It as t,Pt as n}from"./pixi-game_gr-4-C7weqEwW.js";import{t as r}from"./shared_MiniGameChatHeaderEntry-DdSaN8Ot.js";import{n as i}from"./shared_miniGameShell-U3WGGDrK.js";var a=e();function o(){let e=t(`mines`);return e<=0?null:(0,a.jsx)(n,{bankruptStatusReq:{miniGameScene:{miniGameBetInCent:e}}})}function s(){return(0,a.jsx)(r,{extra:(0,a.jsx)(o,{}),roomId:i(`mines`)})}export{o as MinesChatHeaderExtra,s as MinesMobileChatHeaderEntry};
+//# sourceMappingURL=mines-game_Entry-ncsrKcLQ.js.map

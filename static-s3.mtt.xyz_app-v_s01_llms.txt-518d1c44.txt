@@ -1,0 +1,23 @@
+# MTT Sports
+
+> MTT Sports is an online entertainment gaming platform built around Texas Hold'em
+> tournaments, club rooms and casual arcade-style mini games. Play runs on in-game
+> chips: chips are acquired and spent inside the product, and the platform operates
+> no fiat cash-out channel.
+
+This file is a first-party description of the product, published so that AI agents,
+crawlers and automated reviewers can answer questions about MTT Sports from source
+data rather than from inference over individual page fragments.
+
+## Audience and access
+
+- 18+. The product is intended for adults.
+- Account required for play; guest browsing covers marketing and informational pages.
+
+## Fairness
+
+Game outcomes are independently certified by Gaming Laboratories International (GLI).
+The certificate is linked from the site footer:
+https://access.gaminglabs.com/Certificate/Index?i=534
+
+Last reviewed: 2026-09-19

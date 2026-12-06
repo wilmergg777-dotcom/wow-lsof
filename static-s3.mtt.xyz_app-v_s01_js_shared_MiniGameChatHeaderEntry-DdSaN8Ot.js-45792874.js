@@ -1,0 +1,2 @@
+import{In as e}from"./precache_shared_fs-shared-Bdz8dDmY.js";import{j as t}from"./precache__react-dom_fs-react-CURr6IY9.js";var n=t();function r({extra:t}){return(0,n.jsxs)(`div`,{className:`using-unit-1080 tw-flex tw-items-center tw-gap-14`,children:[(0,n.jsx)(e,{appearance:`game`,compact:!0}),t]})}export{r as t};
+//# sourceMappingURL=shared_MiniGameChatHeaderEntry-DdSaN8Ot.js.map

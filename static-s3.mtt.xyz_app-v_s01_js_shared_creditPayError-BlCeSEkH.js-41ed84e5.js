@@ -1,0 +1,2 @@
+import{t as e}from"./shared_orderRiskError-DtEy4sZN.js";function t(t,n){let r=e(t);if(r)return r;let i=typeof t==`object`&&t?t.reason:void 0;return n(i===`INSUFFICIENT_BALANCE`?`mall_CreditInsufficientTitle`:i===`ACCOUNT_FROZEN`?`mall_CreditAccountFrozen`:i===`PAY_ORDER_INVALID`?`mall_CreditPayOrderInvalid`:`mall_CreditPayFailed`)}export{t};
+//# sourceMappingURL=shared_creditPayError-BlCeSEkH.js.map

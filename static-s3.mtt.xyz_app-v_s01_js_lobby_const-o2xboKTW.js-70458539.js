@@ -1,0 +1,2 @@
+var e=[{type:1,regexp:/^1[1-9A-HJ-NP-Za-km-z]{25,34}$/,message:`index_P2PKH`},{type:2,regexp:/^3[1-9A-HJ-NP-Za-km-z]{25,34}$/,message:`index_SegWitCompatible`},{type:4,regexp:/^bc1p[ac-hj-np-z02-9]{58}$/,message:`index_Taproot`},{type:3,regexp:/^bc1[ac-hj-np-z02-9]{39,59}$/,message:`index_SegWitNative`}];export{e as t};
+//# sourceMappingURL=lobby_const-o2xboKTW.js.map

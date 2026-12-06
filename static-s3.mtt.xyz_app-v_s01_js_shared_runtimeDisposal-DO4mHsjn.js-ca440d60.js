@@ -1,0 +1,2 @@
+function e(e){return new Promise((t,n)=>{let r=setTimeout(t,12e3);e.then(()=>{clearTimeout(r),t()},e=>{clearTimeout(r),n(e)})})}export{e as t};
+//# sourceMappingURL=shared_runtimeDisposal-DO4mHsjn.js.map

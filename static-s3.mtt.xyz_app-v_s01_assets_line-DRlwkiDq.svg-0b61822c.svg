@@ -1,0 +1,14 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="line logo">
+<g clip-path="url(#clip0_37603_24076)">
+<path id="Vector" d="M0 0H24V24H0" fill="#00B900"/>
+<path id="Vector_2" d="M20.7656 11.8281C20.9062 7.98438 16.875 4.79688 12.0469 4.79688C7.21875 4.79688 3.23438 7.98438 3.23438 11.8281C3.23438 15.25 6.375 18.1562 10.5 18.7188C12.4219 18.9531 10.9219 20.5 11.4375 21.1562C11.9531 21.5781 15.8906 18.8594 18.375 16.6562C19.7812 15.3906 20.6719 13.9375 20.7656 11.8281Z" fill="white"/>
+<path id="Vector_3" d="M8.625 13.5625H6.89062V10.1875M9.98438 10.1875V13.5625M14.1562 10.1875V13.5625L11.625 10.1875V13.5625M17.3906 13.5625H15.7031V10.1875H17.3906M15.7969 11.875H17.3906" stroke="#00B900" stroke-width="0.984375" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_37603_24076">
+<rect width="24" height="24" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

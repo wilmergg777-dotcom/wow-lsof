@@ -1,0 +1,2 @@
+function e(e,t,n){var r;if(!e||!(t!=null&&t.couponProductList.length))return e;let i=(n==null||(r=n.mttItem)==null?void 0:r.channelProductID)||t.originChannelProductId;return!i||i===e.channelProductID?e:{...e,channelProductID:i}}function t(e,t){if(!e)return;let n=t&&t!==e.channelProductID?{...e,channelProductID:t}:e,r=e.originAmountInCent||Math.round(Number(e.originAmount||0)*100);return!Number.isFinite(r)||r<=0?n:{...n,amountInCent:r,uValue:r/100,originAmount:0,originAmountInCent:0}}export{e as n,t};
+//# sourceMappingURL=shared_originalPrice-D0eT9cs7.js.map

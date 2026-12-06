@@ -1,0 +1,2 @@
+import{s as e}from"./_rolldown-runtime-BcKkbAw3.js";import{n as t}from"./precache__antd_fs-antd-context-leaf-CMNFhDag.js";import{Kn as n}from"./precache__@babel_fs-tiny-shared-C3tsQ9RG.js";import{U as r}from"./precache_club-manage_gr-3-HbgVnP66.js";var i=e(t()),a=e(n()),o=`adm-safe-area`,s=e=>r(e,i.createElement(`div`,{className:(0,a.default)(o,`${o}-position-${e.position}`)}));export{s as t};
+//# sourceMappingURL=_antd-mobile_safe-area-CPAneG8a.js.map

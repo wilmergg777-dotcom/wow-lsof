@@ -1,0 +1,2 @@
+var e={name:`777 Slots`,entry:`https://static-s3.mtt.xyz/app-v/s01/assets/entry-2x-BMWalaja.png`,bgMobile:`https://static-s3.mtt.xyz/app-v/s01/assets/bg-mobile-CQRZ_7E7.png`,bgPc:`https://static-s3.mtt.xyz/app-v/s01/assets/bg-pc-DnTc3KBD.png`,logoMobile:`https://static-s3.mtt.xyz/app-v/s01/assets/logo-mobile-DGJ3005l.png`,logoPc:`https://static-s3.mtt.xyz/app-v/s01/assets/logo-pc-C2lFXrDW.png`};export{e as t};
+//# sourceMappingURL=slot-machine_skin-Umnz1hZo.js.map

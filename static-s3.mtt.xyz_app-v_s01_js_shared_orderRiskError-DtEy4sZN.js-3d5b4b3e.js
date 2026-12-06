@@ -1,0 +1,2 @@
+import{Jn as e}from"./precache__fs-vendor-DCeMHgtA.js";function n(n){if(typeof n!=`object`||!n)return;let r=n;if(r.errCode===e.CodeOrderBlacklistBan||r.reason===`CodeOrderBlacklistBan`)return t(`pay_order_restricted`)}export{n as t};
+//# sourceMappingURL=shared_orderRiskError-DtEy4sZN.js.map

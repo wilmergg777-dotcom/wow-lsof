@@ -1,0 +1,2 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";import{t}from"./_@babylonjs_shaderStore-D-XQlhUT.js";var n=e({meshUVSpaceRendererMaskerVertexShader:()=>a}),r=`meshUVSpaceRendererMaskerVertexShader`,i=`attribute vec2 uv;varying vec2 vUV;void main(void) {gl_Position=vec4(vec2(uv.x,uv.y)*2.0-1.0,0.,1.0);vUV=uv;}`;t.ShadersStore[r]=i;var a={name:r,shader:i};export{n,a as t};
+//# sourceMappingURL=_@babylonjs_meshUVSpaceRendererMasker.vertex-D0AIB_Pv.js.map

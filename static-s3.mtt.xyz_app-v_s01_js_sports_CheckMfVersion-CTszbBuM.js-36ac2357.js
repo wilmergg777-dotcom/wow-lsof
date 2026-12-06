@@ -1,0 +1,2 @@
+import"./precache_grpc_fs-grpc-BMnOWQnS.js";import{H as e}from"./precache__fs-vendor-DCeMHgtA.js";function t(){return e(`visibilitychange`,()=>{},{target:document}),null}export{t as CheckMfVersion};
+//# sourceMappingURL=sports_CheckMfVersion-CTszbBuM.js.map

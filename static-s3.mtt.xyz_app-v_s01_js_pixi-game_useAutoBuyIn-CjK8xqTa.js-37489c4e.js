@@ -1,0 +1,2 @@
+import{r as e}from"./_rolldown-runtime-BcKkbAw3.js";var t=e({default:()=>n,setAutoBuyIn:()=>r});function n(e){let t=`${e}-autoBuyIn`;return{isAutoBuyIn:sessionStorage.getItem(t),setAutoBuyIn:e=>{e?sessionStorage.setItem(t,`1`):sessionStorage.removeItem(t)}}}var r=(e,t)=>{let n=`${e}-autoBuyIn`;t?sessionStorage.setItem(n,`1`):sessionStorage.removeItem(n)};export{n,t as r,r as t};
+//# sourceMappingURL=pixi-game_useAutoBuyIn-CjK8xqTa.js.map

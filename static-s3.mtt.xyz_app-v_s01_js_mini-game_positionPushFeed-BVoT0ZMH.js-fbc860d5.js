@@ -1,0 +1,2 @@
+var e=(()=>{let e=new Set,t=[],n=[],r=0,i=0;return{getClosedPositionsAfter:e=>t.filter(t=>t.version>e).map(e=>e.event),getClosedVersion:()=>r,getOpenedPositionsAfter:e=>n.filter(t=>t.version>e).map(e=>e.event),getOpenedVersion:()=>i,publishClosedPosition:n=>{r+=1,t=[...t,{event:n,version:r}].slice(-100),e.forEach(e=>e())},publishOpenedPosition:t=>{i+=1,n=[...n,{event:t,version:i}].slice(-100),e.forEach(e=>e())},subscribe:t=>(e.add(t),()=>{e.delete(t)})}})();export{e as t};
+//# sourceMappingURL=mini-game_positionPushFeed-BVoT0ZMH.js.map

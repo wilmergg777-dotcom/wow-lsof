@@ -1,0 +1,2 @@
+import{H as e,N as t,P as n,V as r}from"./_@reown_ApiController-DC8zQm8u.js";var i=e({message:``,variant:`info`,open:!1}),a=t({state:i,subscribeKey(e,t){return r(i,e,t)},open(e,t){let{debug:r}=n.state,{code:a,displayMessage:o,debugMessage:s}=e;o&&r&&(i.message=o,i.variant=t,i.open=!0)},warn(e,t,n){i.open=!0,i.message=e,i.variant=`warning`},close(){i.open=!1,i.message=``,i.variant=`info`}});export{a as t};
+//# sourceMappingURL=_@reown_AlertController-CA2-QP99.js.map

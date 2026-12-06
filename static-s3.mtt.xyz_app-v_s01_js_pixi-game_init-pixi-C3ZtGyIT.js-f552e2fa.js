@@ -1,0 +1,2 @@
+import{$ as e,D as t,E as n,K as r,N as i,O as a}from"./precache_pixi-game_gr-1-CW6K_fvJ.js";import"./pixi-game_gr-4-C7weqEwW.js";e.add(a),e.add(t),e.add(n);export{i as Application,r as Container};
+//# sourceMappingURL=pixi-game_init-pixi-C3ZtGyIT.js.map
