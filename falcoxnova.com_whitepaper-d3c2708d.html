@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xnova.Games — Whitepaper · FalcoX Universe · TUNG Token</title>
+<meta name="description" content="Xnova.Games whitepaper: a metaverse of playable planets built by FalcoX Universe, with TUNG as the governance currency on BNB Chain.">
+<link rel="canonical" href="https://xnova.games/whitepaper/">
+<link rel="alternate" hreflang="en" href="https://xnova.games/whitepaper/">
+<link rel="alternate" hreflang="es" href="https://xnova.games/whitepaper/es/">
+<link rel="alternate" hreflang="x-default" href="https://xnova.games/whitepaper/">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="fonts.googleapis.com_css2_q_family_Orbitron_wght_500_700_900_family_Inter_wght_400_500_600_700_display_swap-e08070d8.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060914; --bg2:#0b1124; --card:#0f172e; --line:#1e2a4a;
+    --txt:#dbe4ff; --muted:#8fa0c8; --cyan:#22d3ee; --violet:#8b5cf6;
+    --gold:#f5b942; --green:#22c55e; --red:#f43f5e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 Inter,system-ui,sans-serif;
+    background-image:radial-gradient(ellipse at 20% -10%,rgba(139,92,246,.18),transparent 55%),
+      radial-gradient(ellipse at 100% 30%,rgba(34,211,238,.10),transparent 50%);}
+  a{color:var(--cyan);text-decoration:none} a:hover{text-decoration:underline}
+  h1,h2,h3,.orb{font-family:Orbitron,Inter,sans-serif;letter-spacing:.02em}
+  h2{font-size:2rem;margin:0 0 .4rem;line-height:1.2}
+  h3{font-size:1.15rem;margin:1.6rem 0 .5rem;color:#fff}
+  p{margin:.6rem 0}
+  strong{color:#fff}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* Cover */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+    border-bottom:1px solid var(--line)}
+  .cover::before{content:"";position:absolute;inset:0;background:url("falcoxnova.com_whitepaper_img_galaxy.jpg-3fcd121a.jpg") center/cover;opacity:.13;filter:blur(2px)}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,20,.2),var(--bg) 92%)}
+  .cover .wrap{position:relative;z-index:1;padding-top:60px;padding-bottom:60px}
+  .logos{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+  .logos img{width:78px;height:78px;object-fit:cover;border-radius:18px;filter:drop-shadow(0 0 18px rgba(34,211,238,.35))}
+  .kicker{font-family:Orbitron;font-size:.8rem;letter-spacing:.35em;color:var(--cyan);text-transform:uppercase}
+  .cover h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:.6rem 0 1rem;
+    background:linear-gradient(90deg,#fff,#a5b4fc 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cover .lead{font-size:1.25rem;color:#c7d2fe;max-width:760px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .badge{border:1px solid var(--line);background:rgba(15,23,46,.7);padding:6px 14px;border-radius:999px;font-size:.85rem;color:var(--muted)}
+  .badge b{color:var(--gold)}
+  .meta{margin-top:38px;color:var(--muted);font-size:.9rem}
+
+  /* Sections */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .num{font-family:Orbitron;color:var(--violet);font-size:.85rem;letter-spacing:.3em}
+  .sub{color:var(--muted);font-size:1.05rem;max-width:820px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:linear-gradient(180deg,rgba(15,23,46,.95),rgba(11,17,36,.95));border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .card h4{margin:0 0 .35rem;font-size:1rem;color:#fff}
+  .card p{margin:.2rem 0;color:var(--muted);font-size:.95rem}
+  .stat{font-family:Orbitron;font-size:1.6rem;color:var(--gold);line-height:1.1}
+  .stat small{display:block;font-family:Inter;font-size:.8rem;color:var(--muted);margin-top:6px}
+  figure{margin:26px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{padding:10px 16px;font-size:.85rem;color:var(--muted);background:var(--card);border-top:1px solid var(--line)}
+  .quote{border-left:3px solid var(--violet);padding:6px 0 6px 18px;margin:22px 0;font-size:1.15rem;color:#e0e7ff;font-style:italic}
+  ul.clean{padding-left:1.1rem;margin:.4rem 0} ul.clean li{margin:.3rem 0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--cyan);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+  td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+  .live{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.35)}
+  .soon{background:rgba(245,185,66,.12);color:var(--gold);border:1px solid rgba(245,185,66,.35)}
+  .next{background:rgba(139,92,246,.15);color:#c4b5fd;border:1px solid rgba(139,92,246,.35)}
+  .planet{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:start;margin-top:30px}
+  .planet figure{margin:0}
+  .coord{font-family:Orbitron;font-size:.78rem;color:var(--cyan);letter-spacing:.15em}
+  .planet h3{margin-top:.2rem;font-size:1.35rem}
+  .note{background:rgba(245,185,66,.07);border:1px solid rgba(245,185,66,.3);border-radius:12px;padding:14px 18px;color:#fde68a;font-size:.92rem}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:20px 0}
+  .flow .card{flex:1 1 150px;text-align:center}
+  .flow .arrow{align-self:center;color:var(--violet);font-size:1.4rem}
+  .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+  .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+  .toc{columns:2;column-gap:40px;padding:0;list-style:none;counter-reset:t}
+  .toc li{counter-increment:t;break-inside:avoid;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .toc li::before{content:counter(t,decimal-leading-zero) "  ";font-family:Orbitron;color:var(--violet)}
+  .road{position:relative;margin-top:24px;padding-left:28px;border-left:2px solid var(--line)}
+  .road .step{position:relative;margin:0 0 22px}
+  .road .step::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet)}
+  .road .step.done::before{background:var(--green);box-shadow:0 0 12px var(--green)}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:.86rem;word-break:break-all;color:#a5f3fc}
+  footer{padding:50px 0 70px;color:var(--muted);font-size:.88rem}
+  .small{font-size:.85rem;color:var(--muted)}
+  .langsw{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(6,9,20,.85);backdrop-filter:blur(8px);font:700 .75rem Orbitron,Inter,sans-serif;letter-spacing:.1em}
+  .langsw a{padding:5px 12px;border-radius:999px;color:var(--muted)}
+  .langsw a:hover{color:#fff;text-decoration:none}
+  .langsw a.on{background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff}
+
+  @media (max-width:820px){.g2,.g3,.g4,.planet{grid-template-columns:1fr}.toc{columns:1}}
+  @media screen{.cover .wrap{width:100%} .cover h1{font-size:clamp(1.8rem,8.5vw,4.6rem)}}
+  @media (max-width:600px){
+    .wrap{padding:0 16px} section{padding:52px 0} h2{font-size:1.6rem}
+    .cover .lead{font-size:1.08rem} .logos img{width:60px;height:60px}
+    table{font-size:.84rem} th,td{padding:8px 5px} th{font-size:.7rem;letter-spacing:0}
+    td.mono{font-size:.74rem} .tscroll td.mono{word-break:normal;white-space:nowrap} .pill{padding:2px 7px;font-size:.68rem}
+    .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  }
+
+  @media print{
+    .langsw{display:none}
+    @page{size:A4;margin:14mm 12mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{--txt:#1b2237;--muted:#4b5675;--line:#d9def0;--cyan:#0e7490;--violet:#6d28d9;--gold:#b45309;--green:#15803d;
+      background:#fff;color:var(--txt);font-size:10.5pt;line-height:1.55}
+    strong,h3,.card h4,.planet h3{color:#0b1124}
+    .wrap{max-width:none;padding:0}
+    section{padding:0 0 10px;border:0;break-before:page}
+    .card{background:#f5f7fd;border-color:var(--line)}
+    figure{box-shadow:none;margin:14px 0}
+    figcaption{background:#eef1fa}
+    .quote{color:#312e81}
+    .note{background:#fff7e6;color:#7c4a03}
+    .mono{color:#0e7490}
+    .badge{background:rgba(15,23,46,.7)}
+    .planet{grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+    figure,.card,table,.planet,.step,.flow{break-inside:avoid}
+    h2,h3{break-after:avoid}
+    .cover{min-height:auto;height:269mm;border-radius:14px;background:#060914;color:#dbe4ff}
+    .cover .wrap{padding:0 14mm}
+    .cover .lead{color:#c7d2fe} .cover strong{color:#fff} .cover .meta,.cover .badge{color:#8fa0c8} .cover .kicker,.cover a{color:#22d3ee}
+    footer{padding:20px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav class="langsw" aria-label="Language">
+  <a href="https://falcoxnova.com/whitepaper/" hreflang="en" class="on" aria-current="page" onclick="try{localStorage.setItem('falcox-language','en')}catch(e){}">EN</a>
+  <a href="https://falcoxnova.com/whitepaper/es/" hreflang="es" lang="es" onclick="try{localStorage.setItem('falcox-language','es')}catch(e){}">ES</a>
+</nav>
+
+<!-- ===================== COVER ===================== -->
+<header class="cover">
+  <div class="wrap">
+    <div class="logos">
+      <img src="falcoxnova.com_whitepaper_img_xnova-logo.png-82d833ed.png" alt="Xnova">
+      <img src="falcoxnova.com_whitepaper_img_tung-logo.webp-5b22aed3.webp" alt="TUNG">
+    </div>
+    <div class="kicker">Whitepaper · Version 1.0</div>
+    <h1>XNOVA.GAMES<br>A universe built by playing</h1>
+    <p class="lead">The metaverse of playable planets by <strong>FalcoX Universe</strong>, powered by <strong>TUNG</strong>, the governance currency that connects every game, every market and every player on BNB Chain.</p>
+    <div class="badges">
+      <span class="badge">Space strategy MMO</span>
+      <span class="badge"><b>PvP</b> game planets</span>
+      <span class="badge"><b>CEX</b> exchange + <b>P2P</b> market</span>
+      <span class="badge"><b>TUNG</b> token · BNB Chain</span>
+      <span class="badge">New planets <b>every month</b></span>
+    </div>
+    <div class="meta">FalcoX Universe · November 2026 · <a href="https://xnova.games/">xnova.games</a> · <a href="https://tung.xnova.games/">tung.xnova.games</a></div>
+  </div>
+</header>
+
+<!-- ===================== CONTENTS ===================== -->
+<section id="contents">
+  <div class="wrap">
+    <div class="num">CONTENTS</div>
+    <h2>Table of contents</h2>
+    <ol class="toc">
+      <li><a href="#summary">Executive summary</a></li>
+      <li><a href="#vision">Vision: the universe we dream of</a></li>
+      <li><a href="#opportunity">The problem and the opportunity</a></li>
+      <li><a href="#xnova">Xnova: the core game</a></li>
+      <li><a href="#planets">The game planets</a></li>
+      <li><a href="#cex">CEX planet and P2P market</a></li>
+      <li><a href="#economy">Economy: everyone needs everyone</a></li>
+      <li><a href="#tung">The TUNG token</a></li>
+      <li><a href="#security">Security and transparency</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#company">FalcoX Universe</a></li>
+      <li><a href="#risks">Risks and legal notice</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 1. SUMMARY ===================== -->
+<section id="summary">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Executive summary</h2>
+    <p class="sub">Xnova.Games is an online game universe where strategy, competition and a real economy coexist on the same galactic map.</p>
+    <p>At its center is <strong>Xnova</strong>, a massively multiplayer space strategy game: every commander receives a planet, extracts resources, researches technologies, builds fleets, forms alliances and conquers fortresses. Around that core, <strong>FalcoX Universe</strong> is placing <strong>game planets</strong>: worlds inside the galaxy that are complete games in themselves, where players compete for <strong>TUNG</strong>.</p>
+    <p>Already live today are <strong>NovaWar P2P</strong>, <strong>NovaRoyal</strong>, <strong>Battleship</strong>, <strong>Sports Betting</strong>, <strong>Chess Galaxy</strong>, the <strong>Galactic Casino</strong> and a <strong>CEX planet</strong> for trading cryptocurrencies. At least one new planet is added every month.</p>
+    <div class="grid g4" style="margin-top:26px">
+      <div class="card"><div class="stat">7+<small>active planets and services</small></div></div>
+      <div class="card"><div class="stat">21 M<small>fixed total supply of TUNG</small></div></div>
+      <div class="card"><div class="stat">80%<small>of the opponent's stake goes to the winner in PvP duels</small></div></div>
+      <div class="card"><div class="stat">1 / month<small>target pace of new planets</small></div></div>
+    </div>
+    <p style="margin-top:22px">The economy is designed so that <strong>rewards come from real player activity</strong> and not from endless token emission. In almost every player-versus-player game <strong>only the loser pays a fee</strong>, and that fee is split among daily pools, accumulated jackpots, referrals, partners and platform upkeep.</p>
+  </div>
+</section>
+
+<!-- ===================== 2. VISION ===================== -->
+<section id="vision">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Vision: the universe we dream of</h2>
+    <p class="sub">Our inspiration is <em>Ready Player One</em>: the idea of a digital universe people enter to play, meet, trade and build something of their own.</p>
+    <div class="quote">“We don't want to build just another game. We want to build a place: a universe where every planet is a different experience and where every player's time and talent have value.”</div>
+    <p>In the film, the OASIS is a vast world made of thousands of planets, each with its own rules. Xnova follows the same logic, but in a realistic, step-by-step way: <strong>the galaxy already exists</strong>, players already live in it, and on top of it we keep placing game planets, one after another, connected by a single currency: <strong>TUNG</strong>.</p>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><h4>🌌 One map, many worlds</h4><p>Every game lives at real coordinates in the galaxy. To play, you travel to its planet.</p></div>
+      <div class="card"><h4>🪙 One single currency</h4><p>TUNG ties all planets together: what you earn on one you can use on another or trade on the CEX.</p></div>
+      <div class="card"><h4>🧑‍🚀 Persistent identity</h4><p>Your commander, your alliance, your history and your reputation follow you across the universe.</p></div>
+    </div>
+    <p class="small" style="margin-top:18px">Xnova.Games is not affiliated with <em>Ready Player One</em> or its rights holders. The mention is solely a reference of creative inspiration.</p>
+  </div>
+</section>
+
+<!-- ===================== 3. OPPORTUNITY ===================== -->
+<section id="opportunity">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>The problem and the opportunity</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card">
+        <h4 style="color:var(--red)">What went wrong in many projects</h4>
+        <ul class="clean small">
+          <li>“Play-to-earn” games that paid rewards by issuing tokens without limit until their value was exhausted.</li>
+          <li>Tokens with no real use beyond speculation.</li>
+          <li>Closed platforms with a single game and a short life.</li>
+          <li>Promises of returns that were impossible to sustain.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--green)">How we approach it</h4>
+        <ul class="clean small">
+          <li><strong>Rewards funded by activity</strong>: the winner is paid from what the opponent loses, not from a printing press.</li>
+          <li><strong>Daily utility for TUNG</strong>: passes, bets, tournaments, market, academy and exchange.</li>
+          <li><strong>An open, expanding platform</strong>: one core game plus new planets every month.</li>
+          <li><strong>An honest message</strong>: playing involves risk; we do not promise profits.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:20px">The opportunity lies in bringing together two audiences that rarely meet: the <strong>strategy gamer</strong>, who spends months building an empire, and the <strong>crypto user</strong>, who is looking for real utility for their assets. Xnova gives them the same playing field and the same currency.</p>
+  </div>
+</section>
+
+<!-- ===================== 4. XNOVA ===================== -->
+<section id="xnova">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Xnova: the core game</h2>
+    <p class="sub">A browser-based space strategy MMO. It is the backbone of the universe and the source of resources for the entire economy.</p>
+    <figure><img src="falcoxnova.com_whitepaper_img_overview.jpg-eb2865f9.jpg" alt="Xnova overview"><figcaption>Empire overview: resources (metal, crystal, deuterium, energy), TUNG balance, colonies and management menu.</figcaption></figure>
+    <h3>Core mechanics</h3>
+    <div class="grid g3">
+      <div class="card"><h4>🪐 Home planet</h4><p>Every commander starts with a planet of their own. They can colonize more planets, abandon them and build moons.</p></div>
+      <div class="card"><h4>⛏️ Resources</h4><p>Metal, crystal and deuterium are produced non-stop; energy powers the mines. They are the raw material of everything.</p></div>
+      <div class="card"><h4>🏗️ Building and research</h4><p>Buildings, tech tree, shipyard and defenses: every decision changes the course of your empire.</p></div>
+      <div class="card"><h4>🚀 Fleets</h4><p>Explore, transport, attack, spy and defend. A combat simulator helps plan every battle.</p></div>
+      <div class="card"><h4>🛡️ Alliances and fortresses</h4><p>Alliances conquer galactic fortresses and compete for the alliance prize pots.</p></div>
+      <div class="card"><h4>💎 Treasure planets and expeditions</h4><p>Worlds full of loot and exploration missions that reward those who take the risk.</p></div>
+      <div class="card"><h4>🤝 Resource market</h4><p>Resources are bought and sold between players in TUNG: the miner sells, the warrior buys.</p></div>
+      <div class="card"><h4>🤖 NOVA assistant</h4><p>An AI advisor analyzes your account and recommends what to build, research or which fleet to assemble.</p></div>
+      <div class="card"><h4>⭐ VIP Plus</h4><p>Convenience perks for committed players. Every purchase feeds the prize funds.</p></div>
+    </div>
+    <figure><img src="falcoxnova.com_whitepaper_img_galaxy.jpg-3fcd121a.jpg" alt="Galaxy view"><figcaption>The galaxy: every position is a real planet. At the top, shortcuts to the game planets.</figcaption></figure>
+    <figure><img src="falcoxnova.com_whitepaper_img_fortress.jpg-a6278b52.jpg" alt="Galactic fortresses"><figcaption>Galactic fortresses: one per galaxy, controlled by the alliance that conquers it with real fleets.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== 5. PLANETS ===================== -->
+<section id="planets">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>The game planets</h2>
+    <p class="sub">Inside the galaxy there are planets that are not colonies: they are complete games. They are located in <strong>Galaxy 3 · System 250</strong>, and new planets will keep being added to that system.</p>
+    <div class="tscroll"><table>
+      <tr><th>Coordinate</th><th>Planet</th><th>Type</th><th>Status</th></tr>
+      <tr><td class="mono">[3:250:1]</td><td>Chess Galaxy</td><td>Competitive chess</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td class="mono">[3:250:3]</td><td>NovaWar P2P · NovaRoyal</td><td>PvP combat · Battle royale</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td class="mono">[3:250:4]</td><td>Galactic Stadium</td><td>Football sports betting</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td class="mono">[3:250:6]</td><td>Battleship</td><td>PvP duels and tournaments</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td class="mono">[3:250:10]</td><td>Galactic Casino</td><td>Lottery, raffle, slots, dice, roulette</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td class="mono">[3:250:?]</td><td>Next planet</td><td>A new game every month</td><td><span class="pill next">COMING</span></td></tr>
+    </table></div>
+    <div class="note">Common rule in player-versus-player games: <strong>only the loser pays a fee</strong>. The winner gets their own stake back and collects 80% of what the opponent lost. The remaining 20% funds daily prizes, jackpots, referrals and the platform. Prices are set in USD and charged in TUNG at the current price.</div>
+
+    <!-- NovaWar -->
+    <div class="planet">
+      <figure><img src="falcoxnova.com_whitepaper_img_novawar.jpg-d74387f0.jpg" alt="NovaWar P2P"><figcaption>NovaWar P2P: battle pass, daily pool and ranking.</figcaption></figure>
+      <div>
+        <div class="coord">[3:250:3] · PVP 1 VS 1</div>
+        <h3>NovaWar P2P</h3>
+        <p>You buy a battle pass and face another commander in a ship duel.</p>
+        <ul class="clean small">
+          <li><strong>Victory:</strong> you keep your pass and collect 80% of the opponent's pass in TUNG.</li>
+          <li><strong>Draw:</strong> both keep their pass.</li>
+          <li><strong>Daily pool:</strong> 5% of every lost pass is shared each day among the top 5 (40 / 25 / 15 / 12 / 8%).</li>
+          <li><strong>Practice against the AI:</strong> free, no pass used.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NovaRoyal -->
+    <div class="planet">
+      <div>
+        <div class="coord">[3:250:3] · BATTLE ROYALE</div>
+        <h3>NovaRoyal</h3>
+        <p>An open room of up to <strong>20 ships</strong>. Join whenever you want with a pass.</p>
+        <ul class="clean small">
+          <li>Every ship you shoot down pays you <strong>80% of its pass</strong> instantly.</li>
+          <li>Your pass is not consumed while you stay alive: you can chain several kills with a single entry.</li>
+          <li>Shares the ranking and daily pool with NovaWar: every kill counts as a victory.</li>
+        </ul>
+      </div>
+      <figure><img src="falcoxnova.com_whitepaper_img_novaroyal.jpg-45152d47.jpg" alt="NovaRoyal"><figcaption>NovaRoyal: open room, individual passes and a reward per kill.</figcaption></figure>
+    </div>
+
+    <!-- Battleship -->
+    <div class="planet">
+      <figure><img src="falcoxnova.com_whitepaper_img_battleship.jpg-42cf3b4b.jpg" alt="Battleship"><figcaption>Galactic Battleship: duels, tournaments and practice mode.</figcaption></figure>
+      <div>
+        <div class="coord">[3:250:6] · PVP · TUNG</div>
+        <h3>Battleship</h3>
+        <p>Deploy your 6 ships in secret and fire in turns. The first to sink the enemy fleet takes the pot.</p>
+        <ul class="clean small">
+          <li><strong>Bets</strong> from 0.10 to 1,000 USD, paid in TUNG. The winner collects <strong>1.8×</strong> their bet.</li>
+          <li><strong>Knockout tournaments</strong>; any player can host their own and earn 10% as creator, with an optional extra prize.</li>
+          <li><strong>Daily pool</strong> for the top 5 of the day.</li>
+          <li><strong>Training mode</strong> against the AI, free.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sports -->
+    <div class="planet">
+      <div>
+        <div class="coord">[3:250:4] · FOOTBALL · TUNG</div>
+        <h3>Sports Betting — Galactic Stadium</h3>
+        <p>Premier League, LaLiga, Serie A, Bundesliga, Ligue 1 and Champions League. The 90-minute result counts (1 · X · 2).</p>
+        <ul class="clean small">
+          <li><strong>Pool betting model (pari-mutuel):</strong> the house bets against no one; players compete against each other.</li>
+          <li>Winners get their stake back and share 80% of the amount wagered by those who missed, in proportion to what each one bet.</li>
+          <li>If nobody wins, bets are refunded minus 20%.</li>
+        </ul>
+      </div>
+      <figure><img src="falcoxnova.com_whitepaper_img_sports.jpg-6b15b5f5.jpg" alt="Sports betting"><figcaption>Galactic Stadium: matches by league and by day, live odds based on the pot.</figcaption></figure>
+    </div>
+
+    <!-- Chess -->
+    <div class="planet">
+      <figure><img src="falcoxnova.com_whitepaper_img_chess.jpg-fb848e98.jpg" alt="Chess Galaxy"><figcaption>Chess Galaxy: chess connected to Lichess, with duels, tournaments and an academy.</figcaption></figure>
+      <div>
+        <div class="coord">[3:250:1] · CHESS · TUNG</div>
+        <h3>Chess Galaxy</h3>
+        <p>Real chess, played and verified through <strong>Lichess</strong>.</p>
+        <ul class="clean small">
+          <li><strong>Duels with a stake:</strong> the winner collects 1.8× their bet.</li>
+          <li><strong>Official and user-created tournaments</strong> (the creator earns 5%), plus sponsored free-entry tournaments.</li>
+          <li><strong>Bets on games</strong> played by other players.</li>
+          <li><strong>Academy:</strong> masters sell lessons and studies and keep 80% of every sale.</li>
+          <li><strong>Daily pool</strong> for the top 5.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Casino -->
+    <div class="planet">
+      <div>
+        <div class="coord">[3:250:10] · CASINO</div>
+        <h3>Galactic Casino</h3>
+        <p>The entertainment planet. Games of chance paid in TUNG.</p>
+        <ul class="clean small">
+          <li><strong>Lottery:</strong> pick 4 numbers from 1 to 30 and match them to win the accumulated jackpot.</li>
+          <li><strong>Raffle:</strong> tickets for exclusive prizes.</li>
+          <li><strong>Slots:</strong> prizes from 2× to 50×.</li>
+          <li><strong>Roulette:</strong> straight number 36×, dozens 3×, color or odd/even 2×.</li>
+          <li><strong>Dice:</strong> from 2× up to 181×.</li>
+          <li><strong>Cards:</strong> coming soon.</li>
+        </ul>
+        <p class="small">Games of chance have a statistical house edge and may result in losses. Only play with what you are willing to lose.</p>
+      </div>
+      <figure><img src="falcoxnova.com_whitepaper_img_casino.jpg-a1fac72e.jpg" alt="Galactic Casino"><figcaption>Galactic Casino [3:250:10]: lottery with accumulated jackpot, raffle and tables.</figcaption></figure>
+    </div>
+
+    <h3>A new planet every month</h3>
+    <p>System 250 is only the beginning. FalcoX Universe's plan is to <strong>add new game planets on a monthly basis</strong>: new genres, new ways to compete and new ways to earn TUNG. Every launch will be announced with its economic rules published before opening.</p>
+    <p class="small">Which planet arrives and when is, in part, a decision that will be made with the community. The map is open.</p>
+  </div>
+</section>
+
+<!-- ===================== 6. CEX / P2P ===================== -->
+<section id="cex">
+  <div class="wrap">
+    <div class="num">06</div>
+    <h2>CEX planet and P2P market</h2>
+    <p class="sub">The customs office of the universe: where earned TUNG is converted into other cryptocurrencies and where new capital comes in.</p>
+    <figure><img src="falcoxnova.com_whitepaper_img_exchange.jpg-5e754393.jpg" alt="Xnova Exchange"><figcaption>In-game exchange: order book, candlestick chart, limit and market orders on the TUNG/USDT pair.</figcaption></figure>
+    <div class="grid g2">
+      <div class="card">
+        <h4>💱 Exchange (CEX)</h4>
+        <p>Buy and sell cryptocurrencies without leaving Xnova. Real-time order book, interval charts, limit and market orders. It is also the account where rewards from every planet are credited.</p>
+      </div>
+      <div class="card">
+        <h4>🤝 P2P market</h4>
+        <p>Buying and selling TUNG and USDT between users with more than 150 currencies and local payment methods, <strong>escrow</strong> with seller confirmation and KYC verification to publish offers.</p>
+      </div>
+    </div>
+    <figure><img src="falcoxnova.com_whitepaper_img_p2p.jpg-3ad8482c.jpg" alt="P2P market"><figcaption>P2P market: creating offers with escrow, local payment methods and KYC verification.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== 7. ECONOMY ===================== -->
+<section id="economy">
+  <div class="wrap">
+    <div class="num">07</div>
+    <h2>Economy: everyone needs everyone</h2>
+    <p class="sub">A healthy economy is not the one that pays the most, but the one that can keep paying. That is why Xnova is designed as a network of dependencies between players.</p>
+
+    <h3>The value loop</h3>
+    <div class="flow">
+      <div class="card"><h4>Players</h4><p>Buy passes, place bets, play tournaments, trade resources.</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><h4>Match</h4><p>Whoever plays best (or predicts right) wins.</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><h4>Winner</h4><p>Gets their stake back + 80% of what the opponent lost.</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><h4>20% from the loser</h4><p>Daily pools, jackpots, partners, referrals and platform.</p></div>
+    </div>
+
+    <h3>Split of the 20% (example: NovaWar / NovaRoyal)</h3>
+    <table>
+      <tr><th>Destination</th><th class="r">% of the lost pass</th><th>Purpose</th></tr>
+      <tr><td>Winner</td><td class="r">80%</td><td>Direct prize of the match.</td></tr>
+      <tr><td>Daily pool</td><td class="r">5%</td><td>Rewards the top 5 of the ranking every day.</td></tr>
+      <tr><td>Accumulated jackpots</td><td class="r">5%</td><td>Big prizes that grow with the activity of the entire universe.</td></tr>
+      <tr><td>Planet partner</td><td class="r">5%</td><td>Incentivizes whoever operates and grows each planet.</td></tr>
+      <tr><td>Platform</td><td class="r">5%</td><td>Servers, development and security. 20% of this share goes to referrals.</td></tr>
+    </table>
+
+    <h3>Every role needs the others</h3>
+    <div class="grid g3">
+      <div class="card"><h4>⛏️ The miner</h4><p>Produces resources and sells them to the warrior in TUNG.</p></div>
+      <div class="card"><h4>⚔️ The warrior</h4><p>Needs resources for their fleet and opponents to win against.</p></div>
+      <div class="card"><h4>🛡️ The alliance</h4><p>Needs all its members to take and hold a fortress.</p></div>
+      <div class="card"><h4>♟️ The master</h4><p>Teaches at the academy and earns 80% of their lessons; their students compete better.</p></div>
+      <div class="card"><h4>🏆 The organizer</h4><p>Creates tournaments, attracts players and earns as creator.</p></div>
+      <div class="card"><h4>📣 The ambassador</h4><p>Brings in players and receives 20% of the platform share generated by their referrals.</p></div>
+      <div class="card"><h4>💧 The holder</h4><p>Provides liquidity and stability to TUNG; receives reflections and can stake.</p></div>
+      <div class="card"><h4>🏦 The P2P trader</h4><p>Connects local money with the universe: without them, no one gets in or out.</p></div>
+      <div class="card"><h4>🪐 The platform</h4><p>Builds new planets that give more reasons to use TUNG.</p></div>
+    </div>
+
+    <h3>Sustainability principles</h3>
+    <ul class="clean">
+      <li><strong>No reward printing:</strong> PvP prizes come from the money the players themselves put at stake, not from creating new tokens. TUNG has no mint function.</li>
+      <li><strong>Fee only for the loser:</strong> winning never costs anything; the cost falls on the result, not on participation.</li>
+      <li><strong>Stable USD prices:</strong> passes and bets are set in dollars and charged in TUNG at the current price, protecting players from volatility when entering.</li>
+      <li><strong>Spending that returns to the ecosystem:</strong> VIP purchases and trading activity feed four prize funds: explorers, rankings, fortress alliances and destroyers.</li>
+      <li><strong>Utility-driven demand:</strong> every new planet is a new use for TUNG.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 8. TUNG ===================== -->
+<section id="tung">
+  <div class="wrap">
+    <div class="num">08</div>
+    <h2>The TUNG token</h2>
+    <p class="sub">TUNG is the governance currency of Xnova and the Falco-X ecosystem. It was born as a memecoin with its own culture and today it is the currency that moves a game universe.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h4>Token details</h4>
+        <table style="margin:6px 0 0">
+          <tr><td>Network</td><td>BNB Smart Chain (BEP-20)</td></tr>
+          <tr><td>Contract</td><td class="mono">0x09514EcF8270C12101D077B5e8B034B164F71C5f</td></tr>
+          <tr><td>Total supply</td><td>21,000,000 TUNG (fixed, no minting)</td></tr>
+          <tr><td>Decimals</td><td>18</td></tr>
+          <tr><td>Swap</td><td><a href="https://falcoxswap.com/">falcoxswap.com</a></td></tr>
+          <tr><td>Main pair</td><td class="mono">0x5f91d2726c5aec004c2bf8045974fec5413d1a53</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h4>Utility inside the universe</h4>
+        <ul class="clean small">
+          <li>NovaWar and NovaRoyal battle passes.</li>
+          <li>Bets in Battleship, Chess Galaxy and sports.</li>
+          <li>Tournament entry fees and prizes.</li>
+          <li>Buying and selling resources between players.</li>
+          <li>Lessons and studies at the chess academy.</li>
+          <li>Lottery, raffles and casino tables.</li>
+          <li>Daily pools, accumulated jackpots and alliance rewards.</li>
+          <li><strong>Governance:</strong> community participation in key ecosystem decisions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Official distribution (tokenomics)</h3>
+    <div class="grid g2">
+      <div>
+        <div>Locked liquidity — 48%</div><div class="bar"><span style="width:48%"></span></div>
+        <div>Staking rewards — 9.52%</div><div class="bar"><span style="width:9.52%"></span></div>
+        <div>Token burn — 9.52%</div><div class="bar"><span style="width:9.52%"></span></div>
+        <div>Marketing — 9.52%</div><div class="bar"><span style="width:9.52%"></span></div>
+        <div>Development — 9.52%</div><div class="bar"><span style="width:9.52%"></span></div>
+        <div>Team (with vesting) — 4%</div><div class="bar"><span style="width:4%"></span></div>
+        <div>Free circulation (launch and community) — 9.92%</div><div class="bar"><span style="width:9.92%"></span></div>
+        <p class="small">All allocations are publicly verifiable on-chain on BscScan.</p>
+      </div>
+      <div class="card">
+        <h4>Transaction tax</h4>
+        <p>Every buy and sell on a DEX applies a tax that feeds three mechanisms:</p>
+        <ul class="clean small">
+          <li><strong>Reflections to holders:</strong> proportional passive income, with no lock-up or claiming.</li>
+          <li><strong>Marketing and development:</strong> ecosystem growth.</li>
+          <li><strong>Automatic burn:</strong> permanently sent to the dead address.</li>
+        </ul>
+        <p class="small">Current tax of <strong>6%</strong> (3% reflections to holders + 3% marketing, development and burn), with the goal of reducing it to 3% upon reaching milestones (listings, number of holders, ecosystem maturity). The reduction is a goal, not a contractual guarantee.</p>
+      </div>
+    </div>
+
+    <h3>Deflation and staking</h3>
+    <div class="grid g3">
+      <div class="card"><div class="stat">≈ 2.47 M<small>TUNG burned and verifiable on-chain at the time of writing</small></div></div>
+      <div class="card"><div class="stat">≈ 4.1 M<small>TUNG staked on Falco-X Swap at the time of writing</small></div></div>
+      <div class="card"><div class="stat">Variable APR<small>≈ 24–26% at the time of writing; changes with participation</small></div></div>
+    </div>
+    <p class="small" style="margin-top:12px">The figures above are snapshots and change continuously. Always verify them on BscScan and at <a href="https://tung.xnova.games/">tung.xnova.games</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== 9. SECURITY ===================== -->
+<section id="security">
+  <div class="wrap">
+    <div class="num">09</div>
+    <h2>Security and transparency</h2>
+    <p class="sub">Trust is not asked for: it is proven with verifiable data.</p>
+    <div class="grid g2">
+      <div class="card"><h4>🔒 Locked liquidity</h4><p>Liquidity is locked for 2 years on PinkSale (records <a href="https://www.pinksale.finance/pinklock/bsc/record/1629532">#1629532</a> and <a href="https://www.pinksale.finance/pinklock/bsc/record/1644813">#1644813</a>).</p></div>
+      <div class="card"><h4>🔐 Locked development tokens</h4><p>Verifiable on PinkSale (<a href="https://www.pinksale.finance/pinklock/bsc/record/1626870">#1626870</a> and <a href="https://www.pinksale.finance/pinklock/bsc/record/1626872">#1626872</a>). The team is subject to vesting.</p></div>
+      <div class="card"><h4>🧾 Fixed supply</h4><p>No mint function: no more TUNG than the initial 21 million can ever be created.</p></div>
+      <div class="card"><h4>⛓️ Everything on-chain</h4><p>Transfers, burns and locks are public on BscScan.</p></div>
+      <div class="card"><h4>🖥️ Server-side settlement</h4><p>Match results and prizes are calculated on the server, not in the browser, to prevent client-side manipulation.</p></div>
+      <div class="card"><h4>♟️ Verifiable games</h4><p>Chess Galaxy games are played through Lichess, a public and independent platform.</p></div>
+      <div class="card"><h4>🪪 KYC and escrow</h4><p>Identity verification to sell on P2P and funds held in escrow until both parties fulfill their side.</p></div>
+      <div class="card"><h4>🛰️ Platform protection</h4><p>Infrastructure with anti-bot and anti-abuse protection, backups and continuous monitoring.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. ROADMAP ===================== -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="num">10</div>
+    <h2>Roadmap</h2>
+    <p class="sub">Completed phases are facts; the following ones are goals. We publish the path, not impossible dates.</p>
+    <div class="road">
+      <div class="step done"><span class="pill live">COMPLETED</span><h3 style="margin:.4rem 0 .2rem">TUNG launch</h3><p class="small">Token on BNB Chain, locked liquidity, initial burn and community on Telegram, X and Discord.</p></div>
+      <div class="step done"><span class="pill live">LIVE</span><h3 style="margin:.4rem 0 .2rem">Xnova and its galaxy</h3><p class="small">Space strategy MMO with alliances, fortresses, resource market and an AI assistant.</p></div>
+      <div class="step done"><span class="pill live">LIVE</span><h3 style="margin:.4rem 0 .2rem">First game planets</h3><p class="small">NovaWar P2P, NovaRoyal, Battleship, Sports Betting, Chess Galaxy, Galactic Casino, Exchange and P2P.</p></div>
+      <div class="step"><span class="pill soon">NEXT</span><h3 style="margin:.4rem 0 .2rem">A new planet every month</h3><p class="small">New genres and competitions, with economic rules published before opening.</p></div>
+      <div class="step"><span class="pill soon">NEXT</span><h3 style="margin:.4rem 0 .2rem">Campaigns and strategic partnerships</h3><p class="small">Content creators, gaming communities and planet operating partners.</p></div>
+      <div class="step"><span class="pill soon">NEXT</span><h3 style="margin:.4rem 0 .2rem">CEX and DEX listings</h3><p class="small">More liquidity, more visibility and institutional access to TUNG.</p></div>
+      <div class="step"><span class="pill next">HORIZON</span><h3 style="margin:.4rem 0 .2rem">Active governance and Falco-X expansion</h3><p class="small">Community votes on planets, fees and funds; deep integration of the Falco-X ecosystem and multichain expansion.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11. COMPANY ===================== -->
+<section id="company">
+  <div class="wrap">
+    <div class="num">11</div>
+    <h2>FalcoX Universe</h2>
+    <p class="sub">Xnova.Games is developed and operated by FalcoX Universe, the team behind the Falco-X ecosystem on BNB Chain.</p>
+    <div class="grid g3">
+      <div class="card"><h4>🪐 Xnova.Games</h4><p>The game universe and its planets.</p></div>
+      <div class="card"><h4>🔁 Falco-X Swap</h4><p>Decentralized exchange and TUNG staking.</p></div>
+      <div class="card"><h4>🪙 TUNG</h4><p>The governance currency that connects everything.</p></div>
+      <div class="card"><h4>💣 TUNG Minesweeper</h4><p>Web mini-game and Telegram mini app.</p></div>
+      <div class="card"><h4>🤖 Community bots</h4><p>Rewards for referrals and tasks on Telegram.</p></div>
+      <div class="card"><h4>🌐 Global community</h4><p>Spanish-speaking, English-speaking players and more.</p></div>
+    </div>
+    <p style="margin-top:20px">Our way of working is simple: <strong>build first, announce later</strong>. Everything shown in the screenshots of this document is running today at <a href="https://xnova.games/">xnova.games</a>.</p>
+    <h3>Contact and official channels</h3>
+    <ul class="clean">
+      <li>Game website: <a href="https://xnova.games/">xnova.games</a> · Token: <a href="https://tung.xnova.games/">tung.xnova.games</a></li>
+      <li>Email: <a href="https://falcoxnova.com/cdn-cgi/l/email-protection#3f595e535c50475150495e7f58525e5653115c5052"><span class="__cf_email__" data-cfemail="6e080f020d01160001180f2e09030f0702400d0103">[email&#160;protected]</span></a></li>
+      <li>X: <a href="https://x.com/TungeTungSahur">@TungeTungSahur</a> · Telegram: <a href="https://t.me/TrungTungMeme">t.me/TrungTungMeme</a> · Discord: <a href="https://discord.gg/NkZWcsYYp">discord.gg/NkZWcsYYp</a></li>
+    </ul>
+    <p class="small">Be wary of any channel, contract or person not listed in these official links. The team will never ask for your seed phrase or private keys.</p>
+  </div>
+</section>
+
+<!-- ===================== 12. RISKS ===================== -->
+<section id="risks">
+  <div class="wrap">
+    <div class="num">12</div>
+    <h2>Risks and legal notice</h2>
+    <p class="sub">We would rather you stay for what is real than for what sounds good.</p>
+    <div class="grid g2">
+      <div class="card"><h4>📉 Volatility</h4><p>The price of TUNG can rise or fall sharply. You may lose part or all of what you invest.</p></div>
+      <div class="card"><h4>🎲 Gaming risk</h4><p>Games of skill and chance involve possible losses. Profits are not guaranteed. Play responsibly.</p></div>
+      <div class="card"><h4>⚖️ Regulation</h4><p>Rules on crypto-assets and real-money gaming vary by country. Each user is responsible for complying with the law of their jurisdiction.</p></div>
+      <div class="card"><h4>🛠️ Technical risk</h4><p>No system is infallible: there may be bugs, network outages or issues with third-party services (blockchain, Lichess, data providers).</p></div>
+      <div class="card"><h4>🧭 Goals, not promises</h4><p>The roadmap, the tax reduction and new planets are goals subject to market, technical and community conditions.</p></div>
+      <div class="card"><h4>🔞 Legal age</h4><p>Betting features are intended exclusively for adults according to the law of each country.</p></div>
+    </div>
+    <p class="small" style="margin-top:20px">This document is for informational purposes only. It does not constitute financial advice, an investment recommendation or an offer of securities. Market figures are approximate and correspond to the time of writing. Do your own research (DYOR) before making any decision.</p>
+  </div>
+</section>
+
+<!-- ===================== 13. CONCLUSION ===================== -->
+<section id="conclusion">
+  <div class="wrap">
+    <div class="num">13</div>
+    <h2>Conclusion: the map is not complete yet</h2>
+    <p>Today Xnova is already an inhabited galaxy: commanders building empires, alliances fighting over fortresses, duels settled in seconds, chess games, stadiums full of predictions and an exchange where all that value can move.</p>
+    <p>What we don't know yet —and that is the exciting part— is <strong>which planets will appear in system 250 in the coming months</strong>, which alliance will rule the next fortress, or which player will become a ranking legend. That part of the map will be written by the players themselves.</p>
+    <div class="quote">The universe grows one planet at a time. The question is not whether there will be a next world, but who will get there first.</div>
+    <p style="font-family:Orbitron;color:var(--cyan);letter-spacing:.1em">Welcome to Xnova, commander.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 FalcoX Universe · Xnova.Games · TUNG. Whitepaper version 1.0 — November 2026. Screenshots are taken from the production application at xnova.games.
+  </div>
+</footer>
+
+<script data-cfasync="false" src="falcoxnova.com_cdn-cgi_scripts_5c5dd728_cloudflare-static_email-decode.min.js-fe85db2d.js"></script><script type="module" src="static.cloudflareinsights.com_beacon.min.js_vce701823e78c4301a35b7e07294d87301792088814092-41ff9a28.js" data-cf-beacon='{"version":"2024.11.0","token":"17215c0c08ef4a3a97cbebacb0412cc7","r":1,"spa":2}'></script>
+</body>
+</html>

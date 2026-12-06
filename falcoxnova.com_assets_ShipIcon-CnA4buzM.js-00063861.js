@@ -1,0 +1,1 @@
+import{ci as e,pt as t}from"./vendor-react-D2DAmilW.js";import{t as n}from"./GameMedia-XqHsbhSl.js";var r=e();function i({imageUrl:e,name:i,className:a=`w-8 h-8`,iconClassName:o}){return e?(0,r.jsx)(n,{src:e,alt:i||`Ship`,className:`${a} object-contain`,thumb:256}):(0,r.jsx)(t,{className:o||a})}export{i as t};
