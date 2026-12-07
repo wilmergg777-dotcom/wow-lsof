@@ -399,6 +399,60 @@
 }
 #main_header .main_list_right a.bug_direct svg { width: 14px !important; height: 14px !important; }
 
+/* ══ ASTROIO v7.7 — SECTOR DE PLANETAS: cápsula a la izquierda (estilo Nexus) ══ */
+.main_list_left { position: relative !important; display: flex !important; align-items: center !important; margin-right: auto !important; }
+.planet_pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    background: rgba(13, 20, 38, .88) !important;
+    border: 1px solid #2a3a5c !important;
+    border-radius: 12px !important;
+    padding: 6px 14px 6px 9px !important;
+    cursor: pointer !important;
+    font-family: inherit !important;
+    transition: border-color .15s ease, background .15s ease !important;
+}
+.planet_pill:hover { border-color: rgba(0, 240, 255, .55) !important; background: rgba(18, 28, 52, .92) !important; }
+.apball { width: 24px !important; height: 24px !important; flex: 0 0 auto !important; display: block !important; }
+.apball.mini { width: 18px !important; height: 18px !important; }
+.planet_pill_info b { display: block !important; font-size: 12.5px !important; line-height: 1.18 !important; font-weight: 800 !important; color: #e6f0ff !important; white-space: nowrap !important; }
+.planet_pill_info small { display: block !important; color: #7ee9ff !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: .05em !important; }
+.planet_pill_chev { color: #7ee9ff !important; font-size: 11px !important; transition: transform .2s ease !important; }
+.planet_pill.open .planet_pill_chev { transform: rotate(180deg) !important; }
+.planet_menu {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    width: 330px !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    background: rgba(9, 14, 27, .97) !important;
+    border: 1px solid #23345a !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    z-index: 400 !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .55) !important;
+}
+.planet_menu.hidden { display: none !important; }
+#main_header .planet_menu a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 7px 10px !important;
+    border-radius: 9px !important;
+    color: #a8b3cf !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    text-align: left !important;
+    border: 1px solid transparent !important;
+}
+#main_header .planet_menu a:hover { background: rgba(0, 240, 255, .08) !important; color: #e6f0ff !important; border-color: rgba(0, 240, 255, .25) !important; }
+#main_header .planet_menu a.current { background: rgba(0, 240, 255, .12) !important; color: #ffffff !important; border-color: rgba(0, 240, 255, .35) !important; }
+.planet_menu .pl_name { flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+.planet_menu .pl_coord { flex: 0 0 auto !important; color: #7ee9ff !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .04em !important; }
+
 @media screen and (max-width: 768px) {
     #main_header {
         display: flex !important;
@@ -434,10 +488,81 @@
     #main_header.astroio-nav-collapsed .main_list_right { display: none !important; }
 }
 
+
+/* v7.7 — la cápsula de planetas en móvil: compacta y primera */
+@media screen and (max-width: 768px) {
+    #main_header .main_list_left { order: 0 !important; flex: 0 1 auto !important; width: auto !important; float: none !important; text-align: left !important; }
+    .planet_menu { width: min(330px, calc(100vw - 24px)) !important; }
+}
 </style>
 
 <div id="main_header">
-	<div class="main_list_right">
+        {* ══════════════════════════════════════════════════════════════
+           ASTROIO v7.7 (petición del propietario): SECTOR DE PLANETAS
+           arriba a la IZQUIERDA de la barra superior (estilo Nexus
+           Legacy). La tarjeta de planeta SALIÓ del panel izquierdo.
+           El planeta se DIBUJA por código (esfera SVG con degradado
+           según el tipo: desierto/jungla/océano/templado/hielo/gaseoso/
+           luna + continentes + sombra creciente + atmósfera) — CERO
+           emojis y CERO fotos. El menú sale hacia abajo, anclado a la
+           parte izquierda, con una bola dibujada por planeta (paleta
+           según el ID del planeta).
+           ══════════════════════════════════════════════════════════════ *}
+        <div class="main_list_left" id="planet_sel_wrap">
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                <defs>
+                        <radialGradient id="apgg0" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#f2cf9a"/><stop offset="45%" stop-color="#d8a25e"/><stop offset="100%" stop-color="#8a5a2b"/></radialGradient>
+                        <radialGradient id="apgg1" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#a6e8b4"/><stop offset="45%" stop-color="#58b96b"/><stop offset="100%" stop-color="#2a7a44"/></radialGradient>
+                        <radialGradient id="apgg2" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#8fc4ea"/><stop offset="45%" stop-color="#3b82c4"/><stop offset="100%" stop-color="#1f4f7e"/></radialGradient>
+                        <radialGradient id="apgg3" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#aad8f2"/><stop offset="45%" stop-color="#4f9ed9"/><stop offset="100%" stop-color="#2b5f8e"/></radialGradient>
+                        <radialGradient id="apgg4" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#eaf6fc"/><stop offset="45%" stop-color="#b8d8e8"/><stop offset="100%" stop-color="#6f9ab0"/></radialGradient>
+                        <radialGradient id="apgg5" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#f4cf92"/><stop offset="45%" stop-color="#d99a4e"/><stop offset="100%" stop-color="#9c6428"/></radialGradient>
+                        <radialGradient id="apgg6" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#cdd3dc"/><stop offset="45%" stop-color="#9aa0aa"/><stop offset="100%" stop-color="#5c626e"/></radialGradient>
+                        <clipPath id="apgclip"><circle cx="12" cy="12" r="9"/></clipPath>
+                </defs>
+        </svg>
+                {* nombre y coordenadas separados del label "Nombre [g:s:p]" *}
+                {assign var="curLabel" value=$PlanetSelect[$current_pid]}
+                {assign var="brk" value=$curLabel|strrpos:"["}
+                {* paleta del planeta ACTUAL según su imagen (dibujo, no foto) *}
+                {if $image|strstr:"trockenplanet" or $image|strstr:"wuestenplanet"}
+                        {assign var="apal" value=0}
+                {elseif $image|strstr:"dschjungelplanet"}
+                        {assign var="apal" value=1}
+                {elseif $image|strstr:"wasserplanet"}
+                        {assign var="apal" value=2}
+                {elseif $image|strstr:"normaltempplanet"}
+                        {assign var="apal" value=3}
+                {elseif $image|strstr:"eisplanet"}
+                        {assign var="apal" value=4}
+                {elseif $image|strstr:"gasplanet"}
+                        {assign var="apal" value=5}
+                {elseif $image|strstr:"mond"}
+                        {assign var="apal" value=6}
+                {else}
+                        {assign var="apal" value=3}
+                {/if}
+                <button class="planet_pill" id="astroio_planet_btn" type="button" title="Cambiar planeta">
+                        <svg class="apball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="url(#apgg{$apal})"/><g clip-path="url(#apgclip)"><ellipse cx="9.5" cy="10" rx="4.2" ry="2.6" fill="rgba(255,255,255,.16)" transform="rotate(-18 9.5 10)"/><ellipse cx="14.5" cy="14.5" rx="3.4" ry="2" fill="rgba(8,14,28,.22)" transform="rotate(12 14.5 14.5)"/><ellipse cx="13" cy="7.5" rx="2.1" ry="1.2" fill="rgba(8,14,28,.16)" transform="rotate(-8 13 7.5)"/><circle cx="17" cy="12" r="9" fill="rgba(6,11,22,.35)"/></g><circle cx="12" cy="12" r="9.6" fill="none" stroke="rgba(126,233,255,.4)" stroke-width=".8"/></svg>
+                        <span class="planet_pill_info">
+                                <b>{if $brk !== false}{$curLabel|substr:0:$brk|trim}{else}{$curLabel}{/if}</b>
+                                <small>{if $brk !== false}{$curLabel|substr:$brk}{/if}</small>
+                        </span>
+                        <span class="planet_pill_chev">&#9662;</span>
+                </button>
+                <div class="planet_menu hidden" id="astroio_planet_menu">
+                        {foreach $PlanetSelect as $pid => $label}
+                        {assign var="pbrk" value=$label|strrpos:"["}
+                        {assign var="ppal" value=$pid%7}
+                        <a href="?cp={$pid}" class="{if $pid == $current_pid}current{/if}">
+                                <svg class="apball mini" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="url(#apgg{$ppal})"/><g clip-path="url(#apgclip)"><ellipse cx="9.5" cy="10" rx="4.2" ry="2.6" fill="rgba(255,255,255,.16)" transform="rotate(-18 9.5 10)"/><ellipse cx="14.5" cy="14.5" rx="3.4" ry="2" fill="rgba(8,14,28,.22)" transform="rotate(12 14.5 14.5)"/><circle cx="17" cy="12" r="9" fill="rgba(6,11,22,.35)"/></g><circle cx="12" cy="12" r="9.6" fill="none" stroke="rgba(126,233,255,.35)" stroke-width=".8"/></svg>
+                                <span class="pl_name">{if $pbrk !== false}{$label|substr:0:$pbrk|trim}{else}{$label}{/if}</span>
+                                <small class="pl_coord">{if $pbrk !== false}{$label|substr:$pbrk}{/if}</small>
+                        </a>
+                        {/foreach}
+                </div>
+        </div>
+        <div class="main_list_right">
 		<ul>
 			{* ══ v7.5 (petición del propietario): la parte izquierda de la barra
 			   superior queda SOLO con: contador de jugadores online, Reportar Bug,
@@ -654,5 +779,32 @@
         },
         reload: function() { if (!panel.classList.contains('hidden')) load(); }
     };
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   v7.7 — SECTOR DE PLANETAS: la cápsula de la izquierda abre el
+   menú de planetas hacia abajo, anclado a la parte izquierda.
+   ═══════════════════════════════════════════════════════════ */
+(function() {
+    var btn  = document.getElementById('astroio_planet_btn');
+    var menu = document.getElementById('astroio_planet_menu');
+    if (!btn || !menu) return;
+    function closeMenu() {
+        menu.classList.add('hidden');
+        btn.classList.remove('open');
+    }
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        menu.classList.toggle('hidden');
+        btn.classList.toggle('open');
+    });
+    document.addEventListener('click', function(e) {
+        if (menu.classList.contains('hidden')) return;
+        if (menu.contains(e.target) || btn.contains(e.target)) return;
+        closeMenu();
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeMenu();
+    });
 })();
 </script>

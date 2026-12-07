@@ -960,22 +960,11 @@
 			</span>
 		</div>
 
-		{* Nombre y coordenadas separados del label "Nombre [g:s:p]" *}
-		{assign var="curLabel" value=$PlanetSelect[$current_pid]}
-		{assign var="brk" value=$curLabel|strrpos:"["}
-		<button class="planet_card" id="planet_card_btn" type="button" title="Cambiar planeta">
-			<img class="planet_card_img" src="{$dpath}planeten/{$image}.jpg" alt="">
-			<span class="planet_card_info">
-				<b>{if $brk !== false}{$curLabel|substr:0:$brk|trim}{else}{$curLabel}{/if}</b>
-				<small>{if $brk !== false}{$curLabel|substr:$brk}{/if}</small>
-			</span>
-			<span class="planet_card_chev">▾</span>
-		</button>
-		<div class="planet_list hidden" id="planet_list">
-			{foreach $PlanetSelect as $pid => $label}
-			<a href="?cp={$pid}" class="{if $pid == $current_pid}current{/if}">{$label}</a>
-			{/foreach}
-		</div>
+				{* ══ ASTROIO v7.7 (petición del propietario): la tarjeta de planeta
+		   SALIÓ del panel izquierdo — el sector de planetas es ahora la
+		   cápsula "Nombre [g:s:p]" arriba a la IZQUIERDA de la barra superior
+		   (ver main.navigation_header.tpl), con planetas DIBUJADOS por código
+		   (bolas SVG) en vez de fotos. ══ *}
 	</div>
 
 	{* ══ ASTROIO v7.5 (petición del propietario): la pill "Online" y el botón
@@ -1655,9 +1644,10 @@
 	#leftmenu .menu_bottom .msec_body.menu_content_full a[href="./admin.php"] { color: #ffb347 !important; border-color: transparent !important; }
 
 	/* ═══════════════════════════════════════════════════════════════
-	   ASTROIO v4.8 — CABECERA del menú estilo a.png: logo del juego
-	   (icono + nombre) + tarjeta de planeta con imagen/nombre/
-	   coordenadas y lista desplegable al presionar.
+	   ASTROIO v4.8 / v7.7 — CABECERA del menú: logo del juego
+	   (icono + nombre). La tarjeta de planeta SALIÓ del panel en
+	   v7.7: el sector de planetas vive arriba a la izquierda de la
+	   barra superior (main.navigation_header.tpl).
 	   ═══════════════════════════════════════════════════════════════ */
 	#leftmenu .game_logo {
 		display: flex !important;
@@ -1692,72 +1682,6 @@
 		font-weight: 700 !important;
 		letter-spacing: .22em !important;
 		text-transform: uppercase !important;
-	}
-	#leftmenu .planet_card {
-		display: flex !important;
-		align-items: center !important;
-		gap: 9px !important;
-		width: 100% !important;
-		background: #0d1426 !important;
-		border: 1px solid #1e2a44 !important;
-		border-radius: 10px !important;
-		padding: 8px 10px !important;
-		cursor: pointer !important;
-		text-align: left !important;
-		transition: border-color .15s ease !important;
-	}
-	#leftmenu .planet_card:hover { border-color: rgba(0, 240, 255, .4) !important; }
-	#leftmenu .planet_card_img {
-		flex: 0 0 auto !important;
-		width: 36px !important;
-		height: 36px !important;
-		border-radius: 8px !important;
-		object-fit: cover !important;
-		border: 1px solid #2a3a5c !important;
-		background: #101a30 !important;
-	}
-	#leftmenu .planet_card_info { flex: 1 1 auto !important; min-width: 0 !important; }
-	#leftmenu .planet_card_info b {
-		display: block !important;
-		font-size: 12.5px !important;
-		font-weight: 800 !important;
-		color: #e6f0ff !important;
-		white-space: nowrap !important;
-		overflow: hidden !important;
-		text-overflow: ellipsis !important;
-	}
-	#leftmenu .planet_card_info small { color: #7ee9ff !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .06em !important; }
-	#leftmenu .planet_card_chev { color: #7ee9ff !important; font-size: 11px !important; }
-	#leftmenu .planet_list {
-		margin-top: 6px !important;
-		background: #0d1426 !important;
-		border: 1px solid #1e2a44 !important;
-		border-radius: 10px !important;
-		max-height: 220px !important;
-		overflow-y: auto !important;
-		padding: 4px !important;
-		display: flex !important;
-		flex-direction: column !important;
-		gap: 1px !important;
-	}
-	#leftmenu .planet_list.hidden { display: none !important; }
-	#leftmenu .planet_list a {
-		display: block !important;
-		padding: 7px 9px !important;
-		border-radius: 8px !important;
-		color: #a8b3cf !important;
-		font-size: 12px !important;
-		font-weight: 600 !important;
-		text-align: left !important;
-		background: transparent !important;
-		box-shadow: none !important;
-		text-shadow: none !important;
-	}
-	#leftmenu .planet_list a:hover { background: rgba(56, 132, 255, .10) !important; color: #e6f0ff !important; }
-	#leftmenu .planet_list a.current {
-		color: #7ee9ff !important;
-		background: rgba(0, 240, 255, .06) !important;
-		box-shadow: inset 3px 0 0 rgba(0, 240, 255, .55) !important;
 	}
 
 	/* ═══════════════════════════════════════════════════════════════
@@ -2121,20 +2045,5 @@ function astroio_toggleMsec(head) {
 	});
 })();
 
-/* v4.8 — tarjeta de planeta: despliega la lista de planetas */
-(function() {
-	var btn = document.getElementById('planet_card_btn');
-	var list = document.getElementById('planet_list');
-	if (!btn || !list) return;
-	btn.addEventListener('click', function(e) {
-		e.stopPropagation();
-		list.classList.toggle('hidden');
-	});
-	document.addEventListener('click', function(e) {
-		if (!list.classList.contains('hidden') && !list.contains(e.target) && e.target !== btn) {
-			list.classList.add('hidden');
-		}
-	});
-})();
 </script>
 {/literal}
