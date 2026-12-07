@@ -113,6 +113,62 @@ class FactionMissionHelper
         ) ?: null;
     }
 
+    /**
+     * 🆕 v2.4.31 — Conveniencia: registra el progreso en la misión PERSONAL
+     * y en la GLOBAL de la facción a la vez. Antes solo las acciones
+     * deliver_* recibían progreso (ShowFactionPage); las misiones de
+     * acción (destroy_units, send_fleet, expedition, espionage,
+     * destroy_ships_large, destroy_moon, build_ships) NUNCA completaban
+     * porque nadie las llamaba.
+     *
+     * Blindado con try/catch: un fallo aquí NUNCA rompe el flujo de
+     * flotas/combate que la invoca.
+     *
+     * @param int    $userId     Jugador
+     * @param string $actionType destroy_units|send_fleet|expedition|espionage|destroy_ships_large|destroy_moon|build_ships
+     * @param string $targetType 'any' (el catálogo actual usa siempre 'any')
+     * @param int    $targetId   0 (no usado con 'any')
+     * @param int    $amount     Progreso a sumar
+     */
+    public static function addProgress($userId, $actionType, $targetType = 'any', $targetId = 0, $amount = 1)
+    {
+        $userId = (int) $userId;
+        $amount = (int) $amount;
+        if ($userId <= 0 || $amount <= 0) return;
+
+        try {
+            self::addPersonalProgress($userId, $actionType, $targetType, $targetId, $amount);
+        } catch (Throwable $e) {
+            self::logProgressError('personal', $userId, $actionType, $amount, $e);
+        }
+
+        try {
+            self::addGlobalProgress($userId, $actionType, $targetType, $targetId, $amount);
+        } catch (Throwable $e) {
+            self::logProgressError('global', $userId, $actionType, $amount, $e);
+        }
+    }
+
+    /**
+     * 🆕 v2.4.31 — Log silencioso a cache/factionmission_error.log
+     */
+    private static function logProgressError($scope, $userId, $actionType, $amount, $e)
+    {
+        $logDir = (defined('ROOT_PATH') ? ROOT_PATH : dirname(__FILE__) . '/../') . 'cache/';
+        if (!is_dir($logDir)) {
+            @mkdir($logDir, 0755, true);
+        }
+        @file_put_contents(
+            $logDir . 'factionmission_error.log',
+            '[' . date('Y-m-d H:i:s') . '] [' . $scope . '] User=' . $userId
+            . ' Action=' . $actionType . ' Amount=' . $amount
+            . ' ERROR: ' . $e->getMessage()
+            . ' en ' . $e->getFile() . ':' . $e->getLine()
+            . PHP_EOL,
+            FILE_APPEND
+        );
+    }
+
     public static function addPersonalProgress($userId, $actionType, $targetType, $targetId, $amount)
     {
         if ($amount <= 0 || $userId <= 0) return;

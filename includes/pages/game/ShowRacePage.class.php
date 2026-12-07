@@ -125,7 +125,8 @@ class ShowRacePage extends AbstractGamePage
                             RaceTalentHelper::wipe((int)$USER['id']);
                         }
 
-                        $message = '✅ ¡Raza cambiada! Se han descontado '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de Materia Oscura. ⚠️ Tus talentos y puntos vuelven a 0: empieza de nuevo con tus '.(class_exists('RaceTalentHelper') ? RaceTalentHelper::TOTAL_POINTS : 11).' puntos en la nueva raza.';
+                        $raceTotalPts = (class_exists('RaceTalentHelper') ? RaceTalentHelper::TOTAL_POINTS : 11);
+                        $message = '✅ ¡Raza cambiada! Se han descontado '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de Materia Oscura. ⚠️ Se han borrado TODOS tus talentos, puntos y fragmentos: NO empiezas con '.$raceTotalPts.' puntos disponibles, empiezas desde 0 y tienes que ganarlos de nuevo jugando misiones y eventos (cada 50 fragmentos = 1 punto, máximo '.$raceTotalPts.' puntos).';
                         $msgType = 'success';
                     }
                 }

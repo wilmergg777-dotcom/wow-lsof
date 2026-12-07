@@ -468,6 +468,142 @@ class ShowContainersPage extends AbstractGamePage
         }
 
         // ============================================
+        // WAR 3D — CONTENEDORES NUEVOS (estandar/reforzado/temporada)
+        // El sistema de contenedores conserva su mecanica y su vista;
+        // los contenedores nuevos dan premios de guerra (Monedas de
+        // Guerra, cofres WAR y copias de Cartas de Heroe) y salen
+        // tambien como recompensas del Pase de Batalla.
+        // ============================================
+        if (strpos($action, 'open_war_') === 0) {
+            if (!class_exists('WarShopHelper')) {
+                require_once 'includes/classes/WarShopHelper.class.php';
+            }
+            $kind = substr($action, strlen('open_war_'));
+            if (!isset(WarShopHelper::$CONTENEDORES[$kind])) {
+                $message = '❌ Contenedor de guerra desconocido.';
+                $msgType = 'error';
+            } else {
+                $resWar = WarShopHelper::openContenedor($userId, $kind);
+                if (!empty($resWar['ok'])) {
+                    $message = '🎁 ' . $resWar['msg'];
+                    $msgType = 'success';
+                    // Refrescar el contador para la vista
+                    $marketRow = $db->selectSingle(
+                        "SELECT `box_estandar`, `box_reforzado`, `box_temporada` FROM `".$prefix."users_market` WHERE user_id = :uid;",
+                        array(':uid' => $userId)
+                    );
+                } else {
+                    $message = $resWar['msg'];
+                    $msgType = 'error';
+                }
+            }
+        }
+
+        // ============================================
+        // WAR 3D v4.2 — COFRES DE GUERRA (I-VII) AQUÍ, NO EN LA GUERRA
+        // El espacio de batalla ya NO tiene su tab de cofres: los cofres
+        // que ganan en las guerras SOLO se abren desde este sistema de
+        // contenedores, con el estilo 3D (click sobre el cofre).
+        // Loot por tier (tabla oficial del juego):
+        //   I  10K/5K/1K · II 50K/25K/5K · III 200K/100K/20K
+        //   IV 1M/500K/100K · V 5M/2.5M/500K · VI 25M/12M/2.5M
+        //   VII 100M/50M/10M  (metal/cristal/deuterio)
+        // ============================================
+        if (strpos($action, 'open_chest_') === 0) {
+            $tipo = strtoupper(substr($action, strlen('open_chest_')));
+            $tiersValidos = array('I', 'II', 'III', 'IV', 'V', 'VI', 'VII');
+            if (!in_array($tipo, $tiersValidos)) {
+                $message = '❌ Cofre de guerra desconocido.';
+                $msgType = 'error';
+            } else {
+                // Consumir 1 cofre de ese tipo (el más antiguo)
+                $chestRow = $db->selectSingle(
+                    "SELECT id FROM `".$prefix."war_chests`
+                     WHERE user_id = :uid AND tipo = :tipo AND cantidad > 0
+                     ORDER BY id ASC LIMIT 1;",
+                    array(':uid' => $userId, ':tipo' => $tipo)
+                );
+                if (!$chestRow) {
+                    $message = '❌ No tienes Cofres de guerra tipo '.$tipo.' para abrir.';
+                    $msgType = 'error';
+                } else {
+                    // Restar 1 a esa fila (y limpiarla si llega a 0)
+                    $db->update(
+                        "UPDATE `".$prefix."war_chests`
+                         SET cantidad = cantidad - 1 WHERE id = :id;",
+                        array(':id' => (int)$chestRow['id'])
+                    );
+                    $db->delete(
+                        "DELETE FROM `".$prefix."war_chests`
+                         WHERE user_id = :uid AND cantidad <= 0;",
+                        array(':uid' => $userId)
+                    );
+
+                    // Loot oficial por tier
+                    $tierLoot = array(
+                        'I'   => array(10000,    5000,    1000),
+                        'II'  => array(50000,    25000,   5000),
+                        'III' => array(200000,   100000,  20000),
+                        'IV'  => array(1000000,  500000,  100000),
+                        'V'   => array(5000000,  2500000, 500000),
+                        'VI'  => array(25000000, 12000000, 2500000),
+                        'VII' => array(100000000, 50000000, 10000000),
+                    );
+                    $loot = $tierLoot[$tipo];
+
+                    // Guard: sin planeta activo no hay donde meter recursos
+                    if (empty($PLANET) || empty($PLANET['id'])) {
+                        $message = '❌ No puedes abrir cofres sin un planeta activo.';
+                        $msgType = 'error';
+                        // Devolver el cofre consumido
+                        $db->insert(
+                            "INSERT INTO `".$prefix."war_chests` (user_id, tipo, cantidad, rarro, battle_id, fecha)
+                             VALUES (:uid, :tipo, 1, 0, 0, :time);",
+                            array(':uid' => $userId, ':tipo' => $tipo, ':time' => TIMESTAMP)
+                        );
+                    } else {
+                        $db->update(
+                            "UPDATE `".$prefix."planets`
+                             SET metal = metal + :m, crystal = crystal + :c, deuterium = deuterium + :d
+                             WHERE id = :pid;",
+                            array(
+                                ':m' => $loot[0], ':c' => $loot[1], ':d' => $loot[2],
+                                ':pid' => $PLANET['id'],
+                            )
+                        );
+                        $PLANET['metal']     += $loot[0];
+                        $PLANET['crystal']   += $loot[1];
+                        $PLANET['deuterium'] += $loot[2];
+
+                        $db->insert(
+                            "INSERT INTO `".$prefix."container_history`
+                             (user_id, loot_id, loot_value, opened_at)
+                             VALUES (:uid, 0, :val, :time);",
+                            array(
+                                ':uid'  => $userId,
+                                ':val'  => $loot[0],
+                                ':time' => TIMESTAMP,
+                            )
+                        );
+
+                        $reward = array(
+                            'name'   => 'Cofre de Guerra '.$tipo,
+                            'icon'   => '🎁',
+                            'rarity' => ($tipo === 'VII' ? 'legendary' : ($tipo === 'VI' ? 'epic' : ($tipo === 'V' ? 'rare' : 'common'))),
+                            'type'   => 'metal',
+                            'value'  => $loot[0],
+                        );
+
+                        $message = '✅ ¡Cofre de Guerra '.$tipo.' abierto! +'.number_format($loot[0])
+                                 .' metal, +'.number_format($loot[1])
+                                 .' cristal, +'.number_format($loot[2]).' deuterio.';
+                        $msgType = 'success';
+                    }
+                }
+            }
+        }
+
+        // ============================================
         // PROCESAR APERTURA
         // ============================================
 
@@ -771,7 +907,8 @@ class ShowContainersPage extends AbstractGamePage
 
         $marketRow = $db->selectSingle(
             "SELECT box_common, box_rare, box_legendary,
-                    box_climate_minor, box_climate_major, box_climate_dominion
+                    box_climate_minor, box_climate_major, box_climate_dominion,
+                    box_estandar, box_reforzado, box_temporada
              FROM `".$prefix."users_market`
              WHERE user_id = :uid;",
             array(':uid' => $USER['id'])
@@ -781,10 +918,57 @@ class ShowContainersPage extends AbstractGamePage
         $boxRare      = $marketRow ? (int)$marketRow['box_rare']      : 0;
         $boxLegendary = $marketRow ? (int)$marketRow['box_legendary'] : 0;
 
+        // WAR 3D: contadores de los contenedores nuevos + estado de temporada
+        $boxWarEstandar   = (is_array($marketRow) && isset($marketRow['box_estandar']))  ? (int)$marketRow['box_estandar']  : 0;
+        $boxWarReforzado  = (is_array($marketRow) && isset($marketRow['box_reforzado'])) ? (int)$marketRow['box_reforzado'] : 0;
+        $boxWarTemporada  = (is_array($marketRow) && isset($marketRow['box_temporada'])) ? (int)$marketRow['box_temporada'] : 0;
+        if (!class_exists('WarHelper') && file_exists('includes/classes/WarHelper.class.php')) {
+            require_once 'includes/classes/WarHelper.class.php';
+        }
+        $warTemporadaActiva = class_exists('WarHelper') ? WarHelper::seasonActive() : false;
+
         // 🆕 v2.1 — Cofres climáticos
         $boxClimateMinor    = $marketRow ? (int)$marketRow['box_climate_minor']    : 0;
         $boxClimateMajor    = $marketRow ? (int)$marketRow['box_climate_major']    : 0;
         $boxClimateDominion = $marketRow ? (int)$marketRow['box_climate_dominion'] : 0;
+
+        // ============================================
+        // WAR 3D v4.2 — COFRES DE GUERRA (I-VII): se listan y abren aquí
+        // ============================================
+        $warChests = array();
+        try {
+            $chestRows = $db->select(
+                "SELECT `tipo`, SUM(`cantidad`) AS total, MAX(`rarro`) AS tiene_rarro
+                 FROM `".$prefix."war_chests`
+                 WHERE `user_id` = :uid
+                 GROUP BY `tipo`;",
+                array(':uid' => $userId)
+            );
+            $chestMap = array();
+            if (is_array($chestRows)) {
+                foreach ($chestRows as $r) {
+                    $t = isset($r['tipo']) ? (string)$r['tipo'] : '';
+                    if ($t === '') continue;
+                    $chestMap[$t] = array(
+                        'tipo'   => $t,
+                        'total'  => isset($r['total']) ? (int)$r['total'] : 0,
+                        'rarro'  => !empty($r['tiene_rarro']),
+                    );
+                }
+            }
+            foreach (array('I', 'II', 'III', 'IV', 'V', 'VI', 'VII') as $t) {
+                if (isset($chestMap[$t])) {
+                    $warChests[] = $chestMap[$t];
+                } else {
+                    $warChests[] = array('tipo' => $t, 'total' => 0, 'rarro' => false);
+                }
+            }
+        } catch (Exception $e) {
+            // Tabla war_chests aún no creada: lista vacía
+            foreach (array('I', 'II', 'III', 'IV', 'V', 'VI', 'VII') as $t) {
+                $warChests[] = array('tipo' => $t, 'total' => 0, 'rarro' => false);
+            }
+        }
 
         // 🆕 v2.1 — Buff climático activo
         $activeBuff = null;
@@ -835,11 +1019,18 @@ class ShowContainersPage extends AbstractGamePage
             'boxCommon'        => $boxCommon,
             'boxRare'          => $boxRare,
             'boxLegendary'     => $boxLegendary,
+            'boxWarEstandar'   => $boxWarEstandar,
+            'boxWarReforzado'  => $boxWarReforzado,
+            'boxWarTemporada'  => $boxWarTemporada,
+            'warTemporadaActiva' => $warTemporadaActiva,
 
             // 🆕 v2.1 — Cofres climáticos
             'boxClimateMinor'    => $boxClimateMinor,
             'boxClimateMajor'    => $boxClimateMajor,
             'boxClimateDominion' => $boxClimateDominion,
+
+            // WAR 3D v4.2 — Cofres de guerra (I-VII) integrados en contenedores
+            'warChests'        => $warChests,
 
             // 🆕 v2.1 — Buff climático activo
             'activeBuff'           => $activeBuff,

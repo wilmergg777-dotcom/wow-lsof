@@ -282,6 +282,62 @@
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+
+<style>
+/* ==== WAR 3D: capa visual 3D sobre la pagina del jugador + ajustes moviles ==== */
+.astrowar_wrap { position: relative; max-width: 980px; }
+.astrowar_wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px -10px;
+    z-index: 0;
+    border-radius: 22px;
+    background:
+        radial-gradient(900px 420px at 50% -10%, rgba(34,84,140,.30), transparent 70%),
+        radial-gradient(700px 400px at 100% 110%, rgba(110,50,180,.22), transparent 70%),
+        linear-gradient(180deg, #050a14, #081226 55%, #050a14);
+}
+.astrowar_panel {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(18,34,60,.86), rgba(10,20,40,.9)) !important;
+    border: 1px solid rgba(94,180,255,.32) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.astrowar_title { text-shadow: 0 0 14px rgba(80,170,255,.75); }
+.astrowar_tab-active {
+    background: linear-gradient(180deg, rgba(110,60,220,.75), rgba(60,30,130,.85)) !important;
+    box-shadow: 0 0 16px rgba(140,80,255,.5) !important;
+}
+.astrowar_stat {
+    background: linear-gradient(180deg, rgba(22,40,70,.8), rgba(12,22,42,.9)) !important;
+    border-color: rgba(94,180,255,.28) !important;
+    border-radius: 10px;
+}
+.w3d-arena-inline { margin: 10px auto; max-width: 640px; }
+.w3d-emb-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.w3d-emb-pick button {
+    background: none; border: 2px solid transparent; border-radius: 10px;
+    cursor: pointer; padding: 2px;
+}
+.w3d-emb-pick button.sel { border-color: #00e0ff; box-shadow: 0 0 10px rgba(0,224,255,.5); }
+.w3d-emb-pick img { width: 52px; height: auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+
+/* Movil: el panel nunca debe desbordar la pantalla */
+@media (max-width: 768px) {
+    .astrowar_panel { min-width: 0 !important; width: 100% !important; }
+    .astrowar_wrap { padding: 4px 0; }
+    .astrowar_stats { gap: 6px; }
+    .astrowar_stat { min-width: 44%; }
+    .w3d-emb-pick img { width: 36px !important; }
+}
+@media (max-width: 480px) {
+    .astrowar_stat { min-width: 100%; }
+}
+</style>
+
 <div class="astrowar_wrap">
 <div class="astrowar_panel">
 
@@ -305,8 +361,10 @@
            class="astrowar_tab {if $war_tab == 'ranking'}astrowar_tab-active{/if}">🌍 Ranking</a>
         <a href="game.php?page=war&tab=historial"
            class="astrowar_tab {if $war_tab == 'historial'}astrowar_tab-active{/if}">📜 Historial</a>
-        <a href="game.php?page=war&tab=cofres"
-           class="astrowar_tab {if $war_tab == 'cofres'}astrowar_tab-active{/if}">🎁 Cofres</a>
+        {if $war_canje}
+        <a href="game.php?page=war&tab=canje"
+           class="astrowar_tab {if $war_tab == 'canje'}astrowar_tab-active{/if}">💰 Canjear</a>
+        {/if}
     </div>
 
     {* ============================================ *}
@@ -334,6 +392,9 @@
                     <span class="astrowar_badge astrowar_badge-activa">✅ ACTIVA</span>
                 {elseif $war_season.estado == 'activa' && $war_season.pausada}
                     <span class="astrowar_badge astrowar_badge-pausada">⏸️ PAUSADA</span>
+                    {if $war_season.pausada_hasta}
+                        &nbsp;→ reanuda sola: <b>{$war_season.pausada_hasta|date_format:"%d/%m %H:%M"}</b>
+                    {/if}
                 {else}
                     <span class="astrowar_badge astrowar_badge-cerrada">❌ SIN TEMPORADA</span>
                 {/if}
@@ -379,13 +440,21 @@
             <div class="astrowar_section">⚔️ Tu Batalla</div>
 
             {if $war_battle}
+                <div class="w3d-arena w3d-arena-inline">
+                    <div class="w3d-arena-side">
+                        <img class="w3d-emblem" src="{$war_emb_mine}" alt="{$war_ally_name}">
+                        <div class="w3d-name">{if $war_battle.atacante_id == $war_ally_id}{$war_battle.atacante_nombre}{else}{$war_battle.defensor_nombre}{/if}</div>
+                    </div>
+                    <div class="w3d-vs">VS</div>
+                    <div class="w3d-arena-side">
+                        <img class="w3d-emblem" src="{$war_emb_rival}" alt="">
+                        <div class="w3d-name">{if $war_battle.atacante_id == $war_ally_id}{$war_battle.defensor_nombre}{else}{$war_battle.atacante_nombre}{/if}</div>
+                    </div>
+                </div>
                 <div class="astrowar_battle">
-                    🏰 <b>{$war_battle.atacante_nombre}</b> vs 🏰 <b>{$war_battle.defensor_nombre}</b><br>
-                    <span style="font-size:10.5px;">
-                        Inicio: {$war_battle.inicio|date_format:"%d/%m %H:%M"}
-                        &nbsp;|&nbsp;
-                        Fin: {$war_battle.fin|date_format:"%d/%m %H:%M"}
-                    </span><br>
+                    Inicio: {$war_battle.inicio|date_format:"%d/%m %H:%M"}
+                    &nbsp;|&nbsp;
+                    Fin: {$war_battle.fin|date_format:"%d/%m %H:%M"}<br>
                     <span style="font-size:10.5px;color:#ff88aa;">
                         💥 ¡Envía tus flotas desde la pestaña "Enviar"!
                     </span>
@@ -428,10 +497,29 @@
                     <div class="astrowar_stat-value">{$war_my_pts}</div>
                 </div>
                 <div class="astrowar_stat">
+                    <div class="astrowar_stat-label">💰 Monedas de Guerra</div>
+                    <div class="astrowar_stat-value">{$war_my_monedas}</div>
+                </div>
+                <div class="astrowar_stat">
                     <div class="astrowar_stat-label">🏰 Puntos Alianza</div>
                     <div class="astrowar_stat-value">{$war_ally_pts}</div>
                 </div>
             </div>
+
+            {* --- Emblema de la alianza (elige el lider) --- *}
+            {if $war_is_admin && count($war_emb_catalog) > 0}
+                <div class="astrowar_section">🛡️ Emblema de la Alianza (queda fijo hasta el cierre de la temporada)</div>
+                <div class="w3d-emb-pick">
+                    {foreach $war_emb_catalog as $e}
+                    <form method="post" action="game.php?page=war&amp;mode=setEmblema" style="margin:0;">
+                        <input type="hidden" name="emblema_id" value="{$e.emblema_id}">
+                        <button type="submit" class="{if $war_emb_current == $e.emblema_id}sel{/if}">
+                            <img src="{$e.url}" alt="Emblema {$e.emblema_id}">
+                        </button>
+                    </form>
+                    {/foreach}
+                </div>
+            {/if}
 
             {* --- Mini ranking top 5 --- *}
             {if count($war_ranking) > 0}
@@ -498,10 +586,46 @@
         {/if}
 
         {* ============================================ *}
-        {* TAB: COFRES                                   *}
+        {* TAB: COFRES — ELIMINADO (v4.2)               *}
+        {* Los cofres de guerra ya NO se gestionan en el *}
+        {* espacio de batalla: se abren SOLO desde el    *}
+        {* sistema de contenedores (game.php?page=containers) *}
         {* ============================================ *}
-        {if $war_tab == 'cofres'}
-            {include file="page.war.chests.tpl"}
+
+        {* ============================================ *}
+        {* TAB: CANJE (ventana de 3 dias tras la temporada) *}
+        {* ============================================ *}
+        {if $war_tab == 'canje'}
+            <div class="astrowar_section">💰 Canje de Puntos War por NTX-20</div>
+            {if $war_canje}
+                {if $war_canje_claimed}
+                    <div class="astrowar_ok">
+                        ✅ Ya canjeaste tus Puntos War en esta temporada.
+                        El canje es <b>una sola vez</b> por jugador y temporada.
+                    </div>
+                {else}
+                    <div class="astrowar_row">Tus Puntos War acumulados: <b style="color:#ffaa33;">{$war_my_pts}</b></div>
+                    <div class="astrowar_row">Tus Monedas de Guerra (gasto inmediato): <b style="color:#ffaa33;">{$war_my_monedas}</b></div>
+                    <div class="astrowar_row" style="color:#ffcc88;">
+                        ⏳ La ventana de canje cierra en <b id="astrowar_canje_countdown">calculando...</b>
+                    </div>
+                    <div style="text-align:center;padding:12px 0;">
+                        <form method="post" action="game.php?page=war&amp;mode=canjear">
+                            <button type="submit" class="astrowar_tab astrowar_tab-active" style="font-size:13px;padding:10px 22px;">💰 CANJEAR PUNTOS POR NTX-20</button>
+                        </form>
+                    </div>
+                    <div class="astrowar_warn">
+                        El reparto es proporcional a tus Puntos War sobre el pool NTX-20 de la temporada.
+                        El NTX-20 entregado es <b>retirable</b> (disponible en tu Wallet).
+                        Al empezar una temporada nueva el botón de canje desaparece automáticamente.
+                    </div>
+                {/if}
+            {else}
+                <div class="astrowar_empty">
+                    La ventana de canje no está abierta. Se abre al terminar cada temporada
+                    (3 días por defecto, ampliables por el admin) y se cierra sola al empezar otra.
+                </div>
+            {/if}
         {/if}
 
     {/if}
@@ -543,6 +667,34 @@
         txt += (m < 10 ? '0' : '') + m + 'm ';
         txt += (s < 10 ? '0' : '') + s + 's';
         el.innerHTML = txt;
+    }
+    update();
+    setInterval(update, 1000);
+})();
+</script>
+{/if}
+
+{* Cuenta atras de la ventana de canje *}
+{if $war_canje && !$war_canje_claimed && $war_canje_left > 0}
+<script type="text/javascript">
+(function () {
+    var left = {$war_canje_left};
+    var el = document.getElementById('astrowar_canje_countdown');
+    if (!el) return;
+    function update() {
+        if (left <= 0) {
+            el.innerHTML = '<span style="color:#ff4488;">Cerrada</span>';
+            return;
+        }
+        var d = Math.floor(left / 86400);
+        var h = Math.floor((left % 86400) / 3600);
+        var m = Math.floor((left % 3600) / 60);
+        var s = left % 60;
+        var txt = '';
+        if (d > 0) txt += d + 'd ';
+        txt += (h < 10 ? '0' : '') + h + 'h ' + (m < 10 ? '0' : '') + m + 'm ' + (s < 10 ? '0' : '') + s + 's';
+        el.innerHTML = txt;
+        left--;
     }
     update();
     setInterval(update, 1000);

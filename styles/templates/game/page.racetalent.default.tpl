@@ -139,7 +139,7 @@
 .pip { width: 9px; height: 9px; border-radius: 50%; background: rgba(148,163,184,.25); border: 1px solid rgba(148,163,184,.4); }
 .pip.on { background: linear-gradient(135deg, #d99a1b, #fbbf24); border-color: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,.6); }
 
-/* Boton quitar */
+/* Boton quitar (v2.5.8: solo queda el estilo para los botones +1) */
 .rmv {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   margin-top: 5px; padding: 3px 10px; border-radius: 999px; cursor: pointer; font-family: inherit;
@@ -148,6 +148,14 @@
 }
 .rmv:hover { background: rgba(255,153,102,.2); color: #fff; }
 .rmvghost { visibility: hidden; }
+
+/* Barra de fragmentos (v2.5.8) */
+.rtln_fragbar { margin-top: 12px; padding: 10px 13px; border-radius: 10px; background: rgba(0,0,0,.35); border: 1px solid rgba(30,41,59,.9); }
+.rtln_fragbar_lbl { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: #cbd5e1; }
+.rtln_fragbar_lbl b { color: #fbbf24; }
+.rtln_fragbar_hint { font-size: 9px; color: #7d95ab; }
+.rtln_fragbar_track { margin-top: 7px; height: 8px; border-radius: 999px; background: rgba(148,163,184,.15); border: 1px solid rgba(148,163,184,.25); overflow: hidden; }
+.rtln_fragbar_fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #d99a1b, #fbbf24); box-shadow: 0 0 8px rgba(251,191,36,.6); transition: width .3s ease; }
 
 /* Textos */
 .nname { font-size: 10.5px; font-weight: 800; color: #e2e8f0; margin-top: 7px; line-height: 1.25; }
@@ -239,12 +247,16 @@
 
         <div class="rtln_pts">
             <div class="rtln_pt">
-                <div class="lbl">Puntos disponibles</div>
-                <div class="val" style="color:#66ff99;">{$available} / {$total_points}</div>
+                <div class="lbl">Puntos dados</div>
+                <div class="val" style="color:#ffcc44;">{$spent} / {$total_points}</div>
             </div>
             <div class="rtln_pt">
-                <div class="lbl">Puntos invertidos</div>
-                <div class="val" style="color:#ffcc44;">{$spent}</div>
+                <div class="lbl">Disponibles sin gastar</div>
+                <div class="val" style="color:#66ff99;">{$available}</div>
+            </div>
+            <div class="rtln_pt">
+                <div class="lbl">Faltan por dar</div>
+                <div class="val" style="color:#00e0ff;">{$remaining}</div>
             </div>
             <div class="rtln_pt">
                 <div class="lbl">Maximo por talento</div>
@@ -252,10 +264,23 @@
             </div>
         </div>
 
+        {* ASTROIO v2.5.8 — progreso de fragmentos de misiones (50 fragmentos = 1 punto) *}
+        <div class="rtln_fragbar">
+            <div class="rtln_fragbar_lbl">
+                <span><i class="fas fa-puzzle-piece"></i> Fragmentos de misiones: <b>{$fragments} / {$fragments_max}</b></span>
+                <span class="rtln_fragbar_hint">cada {$fragments_max} fragmentos = 1 punto de talento</span>
+            </div>
+            <div class="rtln_fragbar_track"><div class="rtln_fragbar_fill" style="width:{$fragments_pct}%"></div></div>
+        </div>
+
         <div class="rtln_warn">
             <i class="fas fa-exclamation-triangle"></i>
             <b>Si cambias de raza pierdes TODOS los puntos y talentos</b> (los talentos son exclusivos de cada raza).
-            Con tu misma raza puedes quitar y volver a poner puntos libremente.
+            Con tu misma raza <b>no puedes quitar</b> y volver a poner puntos libremente.
+        </div>
+        <div class="rtln_warn" style="margin-top:8px; border-color:rgba(251,191,36,.4); background:rgba(251,191,36,.07); color:#ffe08a;">
+            <i class="fas fa-coins"></i>
+            Los puntos NO salen de regalo: se ganan jugando misiones y eventos (fragmentos). Al dar los {$total_points} puntos ya no puedes dar más, y si cambias de raza todo vuelve a <b>0</b>: tendrás que hacer misiones de nuevo para acumular desde cero.
         </div>
     </div>
 
@@ -265,6 +290,7 @@
         <div class="rtln_subtitle">
             Click en un nodo para poner 1 punto. Fila 2 se desbloquea con {$gate_2} puntos en la Fila 1;
             la Fila 3 con {$gate_3} puntos en la Fila 2. El camino activo se ilumina en <span style="color:#fbbf24;font-weight:800;">DORADO</span>.
+            Los puntos puestos son DEFINITIVOS: no se pueden quitar (solo se añaden).
         </div>
 
         <div class="rtln_tree">
@@ -353,18 +379,13 @@
                                 <div class="nef">{$t.bonus_txt}</div>
                                 <div class="ndesc">{$t.desc}</div>
 
-                                {* Estado y boton quitar *}
+                                {* Estado (v2.5.8: SIN boton Quitar — los puntos son definitivos con la misma raza) *}
                                 {if !$row.unlocked}
                                     <div class="nstate no">BLOQUEADO</div>
                                     <span class="rmv rmvghost">-</span>
                                 {elseif $t.points >= $t.max}
                                     <div class="nstate max">MAXIMO</div>
-                                    {if $t.points > 0}
-                                        <form method="post" action="game.php?page=raceTalent&mode=doRemove" style="margin:5px 0 0;">
-                                            <input type="hidden" name="talent" value="{$t.key}">
-                                            <button type="submit" class="rmv"><i class="fas fa-minus"></i> Quitar</button>
-                                        </form>
-                                    {/if}
+                                    <span class="rmv rmvghost">-</span>
                                 {elseif $t.points > 0}
                                     <div class="nstate ok">{$t.points} / {$t.max} PUNTOS</div>
                                     {if $available > 0}
@@ -372,11 +393,9 @@
                                             <input type="hidden" name="talent" value="{$t.key}">
                                             <button type="submit" class="rmv" style="color:#00e0ff; border-color:rgba(0,224,255,.4); background:rgba(0,224,255,.08);"><i class="fas fa-plus"></i> +1</button>
                                         </form>
+                                    {else}
+                                        <div class="nstate no">PUNTOS DEFINITIVOS</div>
                                     {/if}
-                                    <form method="post" action="game.php?page=raceTalent&mode=doRemove" style="margin:4px 0 0;">
-                                        <input type="hidden" name="talent" value="{$t.key}">
-                                        <button type="submit" class="rmv"><i class="fas fa-minus"></i> Quitar</button>
-                                    </form>
                                 {elseif $nstate == 'available'}
                                     <div class="nstate can">CLICK: +1 PUNTO</div>
                                     <span class="rmv rmvghost">-</span>

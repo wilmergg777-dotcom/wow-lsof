@@ -319,6 +319,16 @@
     </div>
 </div>
 
+		{* ══════════ v6.1 — NAVEGACIÓN ENTRE LAS SECCIONES DE FLOTA ══════════
+		   La misma barra que en el Hangar: desde aquí también se puede
+		   saltar a Hangar, Defensas o Simulador con un click. *}
+		<div class="aui_tabs">
+			<a href="game.php?page=shipyard" class="aui_tab"><i class="fas fa-rocket"></i> Hangar</a>
+			<a href="game.php?page=shipyard&amp;mode=defense" class="aui_tab"><i class="fas fa-shield-alt"></i> Defensas</a>
+			<a href="game.php?page=fleetTable" class="aui_tab active"><i class="fas fa-anchor"></i> Base de flotas</a>
+			<a href="game.php?page=battleSimulator" class="aui_tab"><i class="fas fa-crosshairs"></i> Simulador</a>
+		</div>
+
 		<div class="astroftbl_counters">
 			<div class="astroftbl_counter">🚀 {$LNG.fl_fleets} <b>{$activeFleetSlots} / {$maxFleetSlots}</b></div>
 			<div class="astroftbl_counter astroftbl_exp">🔭 {$LNG.fl_expeditions} <b>{$activeExpedition} / {$maxExpedition}</b></div>

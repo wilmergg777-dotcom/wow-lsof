@@ -47,32 +47,41 @@ class ResourceTraderHelper
      *  - deuterium -> metal : 4/1 = 4.0
      *  - deuterium -> crystal: 4/2 = 2.0
      *
-     * 🆕 v2.6 — Norium (932) y Germanium (933): tasas asimétricas del plan
-     * v2.4.0 (comprar SIEMPRE más caro que vender, regla del mercader original):
-     *  - metal    -> norium   : 4.000 metal por Norium   (0.00025)
-     *  - crystal  -> norium   : 2.000 cristal por Norium (0.0005)
-     *  - norium   -> metal    : 1 Norium devuelve 1.000 metal   (1000)
-     *  - norium   -> crystal  : 1 Norium devuelve 500 cristal   (500)
-     *  - metal    -> germanium: 6.000 metal por Germanium (1/6000)
-     *  - crystal  -> germanium: 3.000 cristal por Germanium (1/3000)
-     *  - germanium-> metal    : 1 Germanium devuelve 1.500 metal  (1500)
-     *  - germanium-> crystal  : 1 Germanium devuelve 800 cristal  (800)
+     * 🆕 v2.4.31 — REBAJA GENERAL + CAMBIO CRUZADO CONSISTENTE:
+     *
+     * 1) El cambio contra los recursos clásicos estaba DEMASIADO alto
+     *    ("demandado demasiado"). Se rebaja:
+     *  - norium   -> metal    : 1 Norio devuelve 500 metal   (antes 1.000)
+     *  - norium   -> crystal  : 1 Norio devuelve 250 cristal (antes 500)
+     *  - germanium-> metal    : 1 Germanio devuelve 750 metal   (antes 1.500)
+     *  - germanium-> crystal  : 1 Germanio devuelve 400 cristal (antes 800)
+     *  - metal    -> norium   : 5.000 metal por Norio   (antes 4.000)  (0.0002)
+     *  - crystal  -> norium   : 2.500 cristal por Norio (antes 2.000)  (0.0004)
+     *  - metal    -> germanium: 7.500 metal por Germanio (antes 6.000)  (0.00013333)
+     *  - crystal  -> germanium: 3.750 cristal por Germanio (antes 3.000) (0.00026667)
+     *
+     * 2) NUEVO par cruzado norio <-> germanio ANTES inconsistente
+     *    (por un lado 1 germanio = 1 norio y por otro 2 norio = 1 germanio).
+     *    Ahora es SIMÉTRICO en ambos sentidos: 2 Norio = 1 Germanio.
+     *  - norium   -> germanium : tasa 0.5  (2 Norio = 1 Germanio)
+     *  - germanium-> norium    : tasa 2.0  (1 Germanio = 2 Norio)
      */
     private static $TASAS = [
         'metal'     => ['crystal'   => 0.5,    'deuterium' => 0.25],
         'crystal'   => ['metal'     => 2.0,    'deuterium' => 0.5],
         'deuterium' => ['metal'     => 4.0,    'crystal'   => 2.0],
-        'norium'    => ['metal'     => 1000.0, 'crystal'   => 500.0],
-        'germanium' => ['metal'     => 1500.0, 'crystal'   => 800.0],
+        'norium'    => ['metal'     => 500.0,  'crystal'   => 250.0, 'germanium' => 0.5],
+        'germanium' => ['metal'     => 750.0,  'crystal'   => 400.0, 'norium'    => 2.0],
     ];
 
     /**
      * 🆕 v2.6 — Pares de compra contra los recursos nuevos
      * (metal/crystal -> norium/germanium) con su tasa inversa.
+     * 🆕 v2.4.31 — Comprar está MÁS CARO (recursos nuevos menos accesibles).
      */
     private static $TASAS_COMPRA = [
-        'metal'     => ['norium'   => 0.00025,  'germanium' => 0.0001667],
-        'crystal'   => ['norium'   => 0.0005,   'germanium' => 0.0003333],
+        'metal'     => ['norium'   => 0.0002,     'germanium' => 0.00013333],
+        'crystal'   => ['norium'   => 0.0004,     'germanium' => 0.00026667],
     ];
 
     private static $NOMBRES = [

@@ -2,13 +2,16 @@
 {block name="content"}
 
 {* ============================================================
-   ASTROIO TECHTREE v3.7 — Estilo Xnova (glassmorphism)
-   Prefijo CSS: .astrotech_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
-   FIX v3.7:
-     - Se restauró Dialog.info() para mostrar las tablas de estadísticas.
-     - El modal ahora acepta el contenido AJAX original (edificios, naves, defensas).
-     - Se añadieron reglas CSS para que las tablas dentro del modal se vean oscuras.
+   ASTROIO TECHTREE v6.2 — Estilo "requirements" (foto):
+   pestañas Edificios / Investigación / Flota / Defensa,
+   categorías (Recursos, Almacenamiento, Instalaciones...),
+   filas CERRADAS por defecto; el usuario da click y ve los
+   requisitos con ✗/✓ y niveles (Nivel 0/1, Nivel 5/5...).
+   El activo se marca y la derecha muestra ✗ Bloqueado /
+   ✓ Desbloqueado / Sin requisitos.
+   Recursos incluye Mina de Norio y Mina de Germanio;
+   Almacenamiento incluye Almacén de Norio y de Germanio.
+   FIX v3.7 conservado: Dialog.info() para las estadísticas.
    ============================================================ *}
 
 <style>
@@ -37,7 +40,7 @@
     box-sizing: border-box;
 }
 
-/* ====== Panel principal (glassmorphism) ====== */
+/* ====== Panel principal (ancho completo, como en la foto) ====== */
 .astrotech_panel {
     background: var(--bg-card);
     backdrop-filter: blur(6px);
@@ -45,171 +48,98 @@
     border: 1px solid var(--border-color);
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    padding: 15px;
+    padding: 16px 18px;
     color: var(--text-main);
-    max-width: 900px;
     margin: 0 auto;
 }
 
-/* ====== Título de sección (acento púrpura) ====== */
-.astrotech_section_title {
-    color: #aa44ff;
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    border-bottom: 1px solid rgba(170, 68, 255, 0.25);
-    padding-bottom: 4px;
-    margin-bottom: 10px;
-    display: block;
-    text-shadow: 0 0 8px rgba(170, 68, 255, 0.35);
-}
+/* ═══════════ v6.2 — FILAS estilo requirements ═══════════ */
+.astrotech_tabblock { display: none; }
+.astrotech_tabblock.active { display: block; }
 
-/* ====== Contenedor de la tabla ====== */
-#result_search {
-    overflow-x: auto;
+.astrotech_sec_name {
+    color: #58b6ff;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .2px;
+    margin: 16px 2px 8px;
+}
+.astrotech_tabblock > .astrotech_sec_name:first-child { margin-top: 2px; }
+
+.astrotech_row {
+    background: rgba(16, 26, 48, 0.85);
+    border: 1px solid #1e2a44;
     border-radius: 10px;
-    border: 1px solid rgba(170, 68, 255, 0.15);
-    background: rgba(0, 0, 0, 0.3);
-    text-align: left !important;
-    transition: 0.2s ease;
+    margin-bottom: 7px;
+    overflow: hidden;
+    transition: border-color .15s ease;
 }
-#result_search:hover {
-    border-color: rgba(170, 68, 255, 0.3);
-}
+.astrotech_row:hover { border-color: rgba(0, 240, 255, .35); }
 
-/* ====== Tabla ====== */
-.astrotech_table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    font-size: 10.5px;
+.astrotech_row_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    user-select: none;
 }
-
-/* ====== Cabeceras de categoría (Recursos, Edificios, etc.) ====== */
-.astrotech_table tr.astrotech_cat {
-    background: linear-gradient(135deg, rgba(76, 29, 149, 0.85), rgba(109, 40, 217, 0.85));
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-}
-.astrotech_table tr.astrotech_cat th {
-    padding: 6px 10px;
-    font-weight: 700;
-    font-size: 10.5px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    text-align: center;
-    color: #ffffff;
-    border-top: 2px solid var(--accent-purple);
-    border-bottom: 1px solid var(--accent-purple);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-.astrotech_table tr.astrotech_cat th:first-child {
-    text-align: left;
-    padding-left: 12px;
-    color: #cc88ff;
-}
-.astrotech_table tr.astrotech_cat th:last-child {
-    text-align: left;
-    padding-left: 12px;
-}
-
-/* ====== Filas de tecnologías ====== */
-.astrotech_table tbody tr {
-    background: rgba(0, 0, 0, 0.2);
-    border-bottom: 1px solid rgba(170, 68, 255, 0.06);
-    transition: 0.15s ease;
-}
-.astrotech_table tbody tr:hover {
-    background: rgba(170, 68, 255, 0.07);
-}
-.astrotech_table tbody td {
-    padding: 5px 8px;
-    color: var(--text-main);
-    vertical-align: middle;
-    line-height: 1.3;
-    word-break: break-word;
-}
-
-/* Columna imagen */
-.astrotech_table tbody td:first-child {
-    width: 55px;
-    text-align: center;
-}
-
-/* Columna nombre */
-.astrotech_table tbody td:nth-child(2) {
-    width: 28%;
-}
-
-/* Columna requisitos */
-.astrotech_table tbody td:nth-child(3) {
-    width: auto;
-    text-align: left;
-    padding-left: 12px;
-}
-
-/* ====== Imagen del elemento ====== */
-.astrotech_table tbody td:first-child a {
-    display: inline-block;
-}
-.astrotech_table tbody td:first-child img {
-    width: 40px;
-    height: 40px;
-    border-radius: 6px;
-    border: 1px solid rgba(170, 68, 255, 0.3);
-    transition: 0.25s ease;
-    display: block;
-}
-.astrotech_table tbody td:first-child a:hover img {
-    border-color: #aa44ff;
-    box-shadow: 0 0 12px rgba(170, 68, 255, 0.55);
-    transform: scale(1.08);
-}
-
-/* ====== Nombre del elemento ====== */
-.astrotech_table tbody td:nth-child(2) a {
-    color: #aa44ff;
-    text-decoration: none;
-    font-weight: 700;
+.astrotech_chev {
+    flex: 0 0 auto;
+    color: #7ee9ff;
     font-size: 11px;
-    transition: 0.15s ease;
+    transition: transform .18s ease;
 }
-.astrotech_table tbody td:nth-child(2) a:hover {
-    color: #ffffff;
-    text-shadow: 0 0 8px rgba(170, 68, 255, 0.95);
-}
+.astrotech_row.open .astrotech_chev { transform: rotate(90deg); }
 
-/* ====== Requisitos ====== */
-.astrotech_table tbody td:nth-child(3) a {
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.15s ease;
-    display: inline-block;
-}
-.astrotech_table tbody td:nth-child(3) a span {
-    font-family: 'Courier New', monospace;
+.astrotech_row_name {
+    color: #e6f0ff;
     font-weight: 700;
-    font-size: 10px;
+    font-size: 12.5px;
+    text-decoration: none;
 }
-.astrotech_table tbody td:nth-child(3) a:hover {
-    color: #ffffff;
-    text-shadow: 0 0 6px rgba(0, 224, 255, 0.9);
+.astrotech_row_name:hover { color: #7ee9ff; text-decoration: none; }
+
+.astrotech_row_status {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 11.5px;
+    white-space: nowrap;
 }
+.astrotech_row_status.st_locked { color: #ff5c7a; }
+.astrotech_row_status.st_ok    { color: #4aff88; }
+.astrotech_row_status.st_free  { color: #8fa3c8; font-weight: 600; }
+
+/* Requisitos: ocultos por defecto (cerrado por defecto) */
+.astrotech_reqs { display: none; }
+.astrotech_row.open .astrotech_reqs { display: block; }
+
+.astrotech_req {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 44px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.22);
+    border-top: 1px solid rgba(30, 42, 68, 0.65);
+}
+.astrotech_req .astrotech_req_mark { flex: 0 0 auto; font-weight: 900; }
+.astrotech_req.req_met    { color: #66ff99; }
+.astrotech_req.req_met .astrotech_req_mark { color: #66ff99; }
+.astrotech_req.req_locked { color: #ff4488; }
+.astrotech_req.req_locked .astrotech_req_mark { color: #ff4488; }
 
 /* ====== Responsive ====== */
 @media (max-width: 720px) {
     .astrotech_wrap { padding: 10px; }
-    .astrotech_panel { padding: 12px; max-width: 100%; }
-    .astrotech_table { font-size: 10px; }
-    .astrotech_table tbody td { padding: 4px 5px; }
-    .astrotech_table tbody td:first-child { width: 45px; }
-    .astrotech_table tbody td:first-child img { width: 32px; height: 32px; }
-    .astrotech_table tr.astrotech_cat th { padding: 5px 8px; font-size: 10px; }
+    .astrotech_panel { padding: 12px; }
+    .astrotech_row_head { padding: 9px 10px; }
+    .astrotech_req { padding-left: 34px; }
 }
 
 /* ============================================================
-   ASTROIO v3.7 — ESTILO MODAL NATIVO (AJAX)
+   ASTROIO v3.7 — ESTILO MODAL NATIVO (AJAX) — conservado
    ============================================================ */
 .ui-dialog {
     background: rgba(15, 23, 42, 0.95) !important;
@@ -282,45 +212,91 @@
 
 <div class="astrotech_wrap">
 
+    {* ================== CAMBIO DE SECCIÓN: INVESTIGACIÓN / ÁRBOL (v6.0) ================== *}
+    <style>
+    .astrotech_wrap .aui_tab { text-decoration: none; }
+    </style>
+    <div class="aui_tabs" style="margin-bottom:4px;">
+        <a class="aui_tab" href="game.php?page=research"><i class="fas fa-flask"></i> Investigación</a>
+        <a class="aui_tab active" href="game.php?page=techtree"><i class="fas fa-sitemap"></i> Árbol tecnológico</a>
+    </div>
+
+    {* ================== PESTAÑAS DEL ÁRBOL (foto: Edificios / Investigación / Flota / Defensa) ================== *}
+    <div class="aui_tabs" id="astrotech_tabs" style="margin-bottom:10px;">
+        {foreach $TechGroups as $tabKey => $tab}
+        <div class="aui_tab {if $tab@first}active{/if}" data-ttfilter="{$tabKey}"><i class="fas fa-{if $tabKey == 'build'}city{elseif $tabKey == 'tech'}flask{elseif $tabKey == 'fleet'}rocket{else}shield-alt{/if}"></i> {$tab.name}</div>
+        {/foreach}
+    </div>
+
 	<div class="astrotech_panel">
 
-		<span class="astrotech_section_title">🧪 {$LNG.lm_technology}</span>
+		{* ============ GRUPOS POR CATEGORÍA (cerrados por defecto) ============ *}
+		{foreach $TechGroups as $tabKey => $tab}
+		<div class="astrotech_tabblock {if $tab@first}active{/if}" data-ttblock="{$tabKey}">
+			{foreach $tab.sections as $sec}
+			<div class="astrotech_sec_name">{$sec.name}</div>
 
-		<div id="result_search">
-			<table class="astrotech_table">
-				<tbody>
-				{foreach $TechTreeList as $elementID => $requireList}
-					{if !is_array($requireList)}
-					<tr class="astrotech_cat">
-						<th colspan="2">{$LNG.tech.$requireList}</th>
-						<th>{$LNG.tt_requirements}</th>
-					</tr>
-					{else}
-					<tr>
-						<td>
-							<a href="#" onclick="return Dialog.info({$elementID})">
-								<img src="{$dpath}gebaeude/{$elementID}.{if $elementID >=600 && $elementID <= 699}jpg{else}gif{/if}" alt="">
-							</a>
-						</td>
-						<td>
-							<a href="#" onclick="return Dialog.info({$elementID})">{$LNG.tech.$elementID}</a>
-						</td>
-						<td>
-							{if $requireList}
-								{foreach $requireList as $requireID => $NeedLevel}
-									<a href="#" onclick="return Dialog.info({$elementID})"><span style="color:{if $NeedLevel.own < $NeedLevel.count}#ff4488{else}#66ff99{/if};">{$LNG.tech.$requireID} ({$LNG.tt_lvl} {min($NeedLevel.count, $NeedLevel.own)}/{$NeedLevel.count})</span></a>{if !$NeedLevel@last}<br>{/if}
-								{/foreach}
-							{/if}
-						</td>
-					</tr>
-					{/if}
-				{/foreach}
-				</tbody>
-			</table>
+			{foreach $sec.items as $item}
+			<div class="astrotech_row">
+				<div class="astrotech_row_head" onclick="astrotech_toggleRow(this)">
+					<span class="astrotech_chev">▶</span>
+					<a href="#" class="astrotech_row_name" onclick="event.stopPropagation(); return Dialog.info({$item.id})">{$item.name}</a>
+					<span class="astrotech_row_status st_{$item.status}">
+						{if $item.status == 'locked'}✗ Bloqueado{elseif $item.status == 'ok'}✓ Desbloqueado{else}Sin requisitos{/if}
+					</span>
+				</div>
+				{if $item.reqs}
+				<div class="astrotech_reqs">
+					{foreach $item.reqs as $req}
+					<div class="astrotech_req {if $req.met}req_met{else}req_locked{/if}">
+						<span class="astrotech_req_mark">{if $req.met}✓{else}✗{/if}</span>
+						<span>{$req.name} ({$LNG.tt_lvl} {$req.own}/{$req.count})</span>
+					</div>
+					{/foreach}
+				</div>
+				{/if}
+			</div>
+			{/foreach}
+			{/foreach}
 		</div>
+		{/foreach}
 
 	</div>
 
 </div>
+
+{* ================== JAVASCRIPT: pestañas + filas plegables ================== *}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var TAB_KEY = 'astroio_tab_techtree';
+
+    // ---- Pestañas Edificios / Investigación / Flota / Defensa ----
+    var tabs    = document.querySelectorAll('#astrotech_tabs .aui_tab');
+    var blocks  = document.querySelectorAll('.astrotech_tabblock');
+
+    function activateTab(key) {
+        tabs.forEach(function(t) { t.classList.toggle('active', t.getAttribute('data-ttfilter') === key); });
+        blocks.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-ttblock') === key); });
+    }
+
+    tabs.forEach(function(t) {
+        t.addEventListener('click', function() {
+            var key = this.getAttribute('data-ttfilter');
+            try { localStorage.setItem(TAB_KEY, key); } catch (e) {}
+            activateTab(key);
+        });
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem(TAB_KEY); } catch (e) {}
+    var valid = Array.from(tabs).some(function(t) { return t.getAttribute('data-ttfilter') === saved; });
+    activateTab(valid ? saved : (tabs.length ? tabs[0].getAttribute('data-ttfilter') : null));
+});
+
+/* ---- Abrir/cerrar una fila (requisitos) ---- */
+function astrotech_toggleRow(head) {
+    head.parentNode.classList.toggle('open');
+}
+</script>
 
 {/block}

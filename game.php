@@ -48,9 +48,26 @@ if (isset($customPages[$page])) {
 	$path		= 'includes/pages/game/'.$pageClass.'.class.php';
 }
 
-if(!file_exists($path)) {
-	ShowErrorPage::printError($LNG['page_doesnt_exist']);
-}
+	if(!file_exists($path)) {
+		// ASTROIO v4.3: resolución tolerante a mayúsculas/minúsculas.
+		// En Linux el archivo se llama ShowWarShopPage pero la URL usa
+		// page=warshop (ucwords da Warshop). Si el nombre exacto no
+		// existe, buscamos el mismo archivo ignorando el caso. Esto
+		// arregla de golpe warshop, warcards, warmerchant, fleetstep1..3,
+		// resourcetrader (minúsculas), battlesimulator, etc.
+		$__dir = dirname($path);
+		$__base = basename($path);
+		foreach (scandir($__dir) as $__f) {
+			if (strcasecmp($__f, $__base) === 0) {
+				$path = $__dir . '/' . $__f;
+				break;
+			}
+		}
+	}
+
+	if(!file_exists($path)) {
+		ShowErrorPage::printError($LNG['page_doesnt_exist']);
+	}
 
 // Added Autoload in feature Versions
 require $path;

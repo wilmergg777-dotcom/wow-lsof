@@ -173,6 +173,87 @@
 }
 </style>
 
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ASTROIO v4.3 — MÓDULOS en tema CLARO (arreglo):
+   el panel admin es blanco y el estilo oscuro viejo dejaba los
+   nombres de módulos en blanco sobre blanco (invisibles). Ahora:
+   fondo blanco, texto oscuro, estados legibles y los botones
+   ACTIVADO / DESACTIVAR más grandes y estirados.
+   ═══════════════════════════════════════════════════════════════ */
+.astromod_wrap { color: #334155 !important; }
+.astromod_panel {
+	background: #ffffff !important;
+	border: 1px solid #e3e6f0 !important;
+	box-shadow: 0 4px 18px rgba(30, 41, 89, 0.08) !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+.astromod_table { background: #ffffff !important; }
+.astromod_table tr > td {
+	color: #334155 !important;
+	background: #ffffff !important;
+	padding: 10px 14px !important;
+	border-bottom: 1px solid #e8edf5 !important;
+}
+.astromod_table tr > td:first-child {
+	color: #1e293b !important;
+	font-weight: 700 !important;
+	font-size: 12.5px !important;
+	text-align: left !important;
+}
+.astromod_table tr:hover td { background: #f6f9ff !important; }
+.astromod_info {
+	color: #64748b !important;
+	background: #f1f5f9 !important;
+	border-bottom: 1px solid #e8edf5 !important;
+}
+.astromod_state.active {
+	color: #15803d !important;
+	background: #dcfce7 !important;
+	border: 1px solid #86efac !important;
+	text-shadow: none !important;
+	padding: 5px 12px !important;
+	font-size: 11px !important;
+}
+.astromod_state.inactive {
+	color: #b91c1c !important;
+	background: #fee2e2 !important;
+	border: 1px solid #fca5a5 !important;
+	text-shadow: none !important;
+	padding: 5px 12px !important;
+	font-size: 11px !important;
+}
+/* Botones de acción: más GRANDES y ESTIRADOS */
+.astromod_table tr > td a {
+	display: inline-block !important;
+	min-width: 150px !important;
+	text-align: center !important;
+	padding: 9px 22px !important;
+	font-size: 12px !important;
+	font-weight: 800 !important;
+	letter-spacing: .5px !important;
+	border-radius: 8px !important;
+	text-decoration: none !important;
+	text-transform: uppercase !important;
+	color: #ffffff !important;
+	background: linear-gradient(180deg, #4e73df, #3a5ccc) !important;
+	border: none !important;
+	box-shadow: 0 2px 0 #2c459f, 0 4px 10px rgba(78, 115, 223, 0.35) !important;
+	text-shadow: none !important;
+	transition: .15s ease !important;
+}
+.astromod_table tr > td a:hover {
+	background: linear-gradient(180deg, #5b82ea, #4e73df) !important;
+	color: #ffffff !important;
+	transform: translateY(-1px) !important;
+	box-shadow: 0 3px 0 #2c459f, 0 6px 14px rgba(78, 115, 223, 0.45) !important;
+}
+@media (max-width: 720px) {
+	.astromod_table tr > td a { min-width: 120px !important; padding: 8px 14px !important; }
+}
+</style>
+
 <div class="astromod_wrap">
 <div class="astromod_panel">
 <table class="astromod_table" width="500">

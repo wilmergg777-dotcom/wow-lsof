@@ -1,0 +1,43 @@
+# Cambios v6.7 — Selector solo en el menú, iconos SVG y barras al 0%
+Fecha: 2026-12-07 (rama testeo, tras 707f987)
+
+## 1. Selector de planeta (marcas roja y amarilla de tu foto)
+   - ELIMINADO el selector de la barra superior por completo
+     (flechas ‹ › + píldora selectora): main.navigation_header.tpl.
+   - La TARJETA DE PLANETA del menú lateral (marca amarilla) queda
+     como ÚNICO selector: imagen + nombre [G:S:P] + desplegable con
+     todos tus planetas (ya funcionaba así; ahora sin duplicado).
+   - "Vista principal" quitada del menú (el item resaltado que
+     corrió hacia arriba, como pediste).
+
+## 2. Recursos de norio y germanio
+   - Los barras ya NO salen llenas a 100% con almacén 0:
+     ahora se llenan desde 0 igual que los demás, progresivamente
+     conforme crece el almacén (fix en scripts/game/topnav.js).
+   - Los chips quedan apretados como los demás (regla defensiva
+     margin-left:0 en la producción).
+
+## 3. Submenús con iconos por código (estilo XNOVA Ecosystem)
+   - TODOS los iconos del menú y submenús pasaron de emojis a SVG
+     de línea dibujados por código (stroke, como la referencia):
+     Mi planeta (globo), Edificios, Producción (gráfico),
+     Tecnología (matraz), Investigación, Árbol tecnológico,
+     Flotas y defensa (cohete), Hangar (llave), Defensas (escudo),
+     Flota (ancla), Simulador (diana), Galaxia, Alianza (personas),
+     Oficiales (medalla), Comercio (flechas), Soporte (?), Reglas,
+     Raza (ADN), Facción (bandera), MOP y eventos (calendario),
+     Contenedores (caja), Eventos (estrella), Tareas, Mini Torneos
+     (copa), Cueva Pirata (cráneo), Banco, Rifas (dado),
+     Lotería (boleto), Golpea al Topo (martillo), Memoria Navideña
+     (regalo), PvE/PvP (espadas), Guerra (llama), Reportar Bug,
+     Servicios/Mercado/Tienda (carrito), Referidos (cadena),
+     Admin Wallet y Cerrar sesión (salida).
+
+## Archivos modificados (v6.7)
+1. styles/templates/game/main.navigation_header.tpl
+2. styles/templates/game/main.navigation.tpl
+3. styles/templates/game/main.topnav.tpl
+4. scripts/game/topnav.js
+
+## ⚠️ INSTALACIÓN — subir TODOS los archivos del zip a sus rutas,
+vaciar caché de Smarty y recargar el juego con Ctrl+F5.

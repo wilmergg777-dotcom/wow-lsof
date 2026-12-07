@@ -1,0 +1,110 @@
+════════════════════════════════════════════════════════════════
+  ASTROIO v2.4.31 — ACTUALIZACIÓN (entrega completa)
+  (Minijuego 35s · Taladrador · Plasma Pesado · Comerciante ·
+   contenedores · misiones · clásica/3D
+   + UNIVERSO 2 APAREJADO · INSTALADOR DESDE 0 · TRANSPORTE
+   de Germanio y Norio arreglado)
+════════════════════════════════════════════════════════════════
+
+QUÉ TRAE (todo, en una sola entrega)
+------------------------------------
+🕹️ Minijuego "Memoria Navideña": 60s → 35s (migración 20).
+⛏️ Taladrador de Norio: como el Satélite Solar (fijo, no vuela,
+   máx. 4 por planeta y cae primero en combate).
+📐 Cañón de Plasma Pesado: solo por EXPEDICIÓN (planos 2%) y
+   exige Tecnología de Plasma nivel 12.
+💱 Comerciante: norio↔germanio simétrico (2 Norio = 1 Germanio)
+   y cambio con metal/cristal rebajado.
+🌌 Vista clásica: botón "Reciclar escombros (automático)"
+   arreglado. Vistas 3D, móvil y PC NO tocadas.
+🔍 Vista 3D: botones revisados + 2 mejoras.
+📦 Contenedores: 1h–2h de producción × cofre; drop expedición
+   25% → 10%.
+🎯 Misiones de acciones arregladas.
+🗄️ UNIVERSO 2 APAREJADO (NUEVO): comparé tu respaldo uni1 vs uni2
+   y generé fix_universo2_v2.4.31.sql con TODO lo que le faltaba:
+   • 3 tablas (sugerencias_comentarios, events_backup_v1/v12).
+   • 7 columnas de users (avatar, Norio, Germanio, techs de
+     procesado, talentos de raza) + country ampliado.
+   • planets.norium/norium_max sin UNSIGNED (como uni1).
+   • Rifas con monedas norio/germanium.
+   • 5 claves foráneas (nombres únicos fk_u2_).
+   • 7 noticias + 5 rifas + 5 premios + 30 rotaciones de facción.
+   • dbVersion 1 → 4 (sin esto uni2 te tiraba al instalador).
+   • heavy_plasma_unlocked + requisito Plasma 12 + rapidfire del
+     Taladrador + navidad 35s + versión 2.4.31 (migration_20
+     aplicada a uni2).
+📦 INSTALADOR DESDE 0 COMPLETO (NUEVO): install/xnova_db.sql
+   parchado. Si reinstalas desde cero no falta NADA:
+   • 34 tablas que el instalador no creaba.
+   • 117 columnas (Norio/Germanio, 12 naves nuevas, defensas,
+     QVapay, wallets, clima...).
+   • Tipos iguales a uni1 (enums de rifas, emojis en noticias,
+     mediumtext, acentos bien codificados).
+   • Semillas EXACTAS de uni1: 133 vars con TODAS las naves
+     nuevas, requisitos (incl. Plasma 12 del 416), rapidfire
+     (incl. el del Taladrador), 10 cronjobs reales (incl.
+     FleetCronjob), loot de contenedores (46), climas (14),
+     6 razas y 6 facciones CON imagen, catálogos completos,
+     monedas QVapay, navidad 35s y dbVersion=4.
+🚚 TRANSPORTE DE RECURSOS (NUEVO): al darle a transportar, los
+   recursos nuevos (Germanio y Norio) NO se montaban en las naves
+   salvo a mano. Causa: la bodega se llenaba en orden (metal →
+   cristal → deuterio → norio → germanio) y los minerales viejos
+   siempre la llenaban entera. Ahora el botón "todos los recursos"
+   reparte la bodega PROPORCIONALMENTE entre los 5 recursos según
+   el stock del planeta (si alcanza, carga todo de todo; probado
+   con 4 tests automáticos, todos PASS). El mensaje de entrega
+   también informa el Norio/Germanio que llegó.
+
+════════════════════════════════════════════════════════════════
+  PASOS DE INSTALACIÓN (3 pasos)
+════════════════════════════════════════════════════════════════
+
+PASO 1 — Copiar archivos
+------------------------
+Copia el contenido del ZIP sobre la RAÍZ del juego (fusiona,
+no borra nada). Si ya instalaste el ZIP anterior de v2.4.31,
+este los reemplaza con TODO incluido (no se pierde nada).
+
+PASO 2 — Ejecutar 2 SQL en phpMyAdmin (base xnova_db)
+-----------------------------------------------------
+2a) Pestaña SQL → pega TODO el contenido de:
+      install/migrations/migration_20.sql
+    (navidad 35s + heavy_plasma_unlocked + requisito Plasma 12 +
+     rapidfire del Taladrador en uni1..uni5. Idempotente.)
+
+2b) Pestaña Importar → sube el archivo:
+      fix_universo2_v2.4.31.sql
+    (deja el universo 2 igualito al universo 1, sin tocar
+     jugadores. Idempotente.)
+
+PASO 3 — Vaciar caché y comprobar
+---------------------------------
+Borra TODO lo que hay dentro de cache/templates/ (y si quieres
+forzar, también cache/cache.vars.php). Luego comprueba:
+
+  • Universo 2 (index.php?uni=2): abre sin errores y sin
+    redirigir al instalador.
+  • Minijuego → Iniciar → contador en 35s.
+  • Astillero → Taladrador: máx. 4 por planeta y no vuela.
+  • Astillero → Cañón de Plasma Pesado solo con planos (2% en
+    expedición) y Tecnología de Plasma 12.
+  • Comerciante → "2 Norio = 1 Germanio" en ambos sentidos.
+  • Vista clásica → icono ♻️ de escombros envía recicladores.
+  • Contenedores → 1h–2h de producción × cofre.
+  • Transporte → "todos los recursos": la carga se reparte
+    incluyendo Norio y Germanio, y el mensaje de llegada los
+    muestra.
+
+NOTAS
+-----
+• Regla de versiones: solo sube el número cuando pasa más de un
+  día; los arreglos del mismo día entran en la misma versión.
+  Todo esto sigue siendo v2.4.31.
+• El .sql del universo 2 NO contiene datos de jugadores: solo
+  estructura + configuración del sistema. Respaldar antes es
+  siempre buena costumbre.
+• Si reinstalas desde 0 con este ZIP: el instalador crea las 217
+  tablas de uni1 con sus datos de config exactos (ya incluye la
+  migration 20 y el fix del instalador en xnova_db.sql).

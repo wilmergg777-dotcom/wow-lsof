@@ -415,6 +415,33 @@ class EventHelper
             
             if ($userId <= 0 || $amount <= 0) return false;
 
+            // ============================================
+            // 🆕 v2.4.31 — ESPEJO A MISIONES DE FACCIÓN
+            // Las misiones de facción (personal + global) con acciones
+            // destroy_units / expedition / build_ships NUNCA recibían
+            // progreso: solo deliver_* tenía hooks. Ahora cualquier llamada
+            // a updateProgress con estos tipos se refleja en FactionMissionHelper.
+            // Se ejecuta ANTES del early-return de "no hay eventos activos",
+            // porque las misiones de facción son independientes de uni1_events.
+            // Blindado: si falla, el sistema de eventos sigue normal.
+            // ============================================
+            $facMap = array(
+                'destroy_units' => 'destroy_units',
+                'expeditions'   => 'expedition',
+                'build_ships'   => 'build_ships',
+            );
+            if (isset($facMap[$eventType])) {
+                try {
+                    // No hay autoloader: cargar el helper si no está en memoria
+                    if (!class_exists('FactionMissionHelper') && defined('ROOT_PATH')) {
+                        @require_once ROOT_PATH.'includes/classes/FactionMissionHelper.class.php';
+                    }
+                    if (class_exists('FactionMissionHelper')) {
+                        FactionMissionHelper::addProgress($userId, $facMap[$eventType], 'any', 0, $amount);
+                    }
+                } catch (Throwable $eFac) { /* silencioso */ }
+            }
+
             $db     = Database::get();
             $prefix = self::getPrefix();
 
@@ -483,6 +510,44 @@ class EventHelper
             );
             return false;
         }
+    }
+
+    /**
+     * 🆕 v2.4.31 — Progreso de COMBATE (destruir unidades enemigas).
+     * Actualiza:
+     *   1. Eventos del jugador ("Destruye N unidades enemigas")
+     *      → y con el espejo de arriba, las misiones de facción destroy_units.
+     *   2. Misiones de facción destroy_ships_large ("Destruye N naves grandes")
+     *      con las naves grandes destruidas (se calculan en las clases de misión).
+     *
+     * @param int $userId       Id del jugador que destruye
+     * @param int $unitsDestroyed  Total de unidades enemigas destruidas
+     * @param int $largeDestroyed  Naves grandes enemigas destruidas (opcional)
+     */
+    public static function updateCombatProgress($userId, $unitsDestroyed, $largeDestroyed = 0)
+    {
+        $userId = (int)$userId;
+        if ($userId <= 0) return false;
+
+        $units = (int)$unitsDestroyed;
+        $large = (int)$largeDestroyed;
+
+        if ($units > 0) {
+            self::updateProgress($userId, 'destroy_units', $units);
+        }
+
+        if ($large > 0) {
+            try {
+                if (!class_exists('FactionMissionHelper')) {
+                    @require_once ROOT_PATH.'includes/classes/FactionMissionHelper.class.php';
+                }
+                if (class_exists('FactionMissionHelper')) {
+                    FactionMissionHelper::addProgress($userId, 'destroy_ships_large', 'any', 0, $large);
+                }
+            } catch (Throwable $e) { /* silencioso */ }
+        }
+
+        return true;
     }
 
     public static function getUserEvents($userId, $filter = 'all')

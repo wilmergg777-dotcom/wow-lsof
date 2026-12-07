@@ -201,6 +201,25 @@
 .nexus-btn-demolish.disabled { opacity: 0.5; cursor: not-allowed; }
 
 
+/* ====== v6.0 — Re-encolar desde la cola (un click sobre el item) ====== */
+.queue-item-name { cursor: pointer; }
+.queue-item-name:hover { color: var(--nexus-blue-h); text-decoration: underline; }
+.queue-requeue { margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.queue-requeue-form { display: none; }
+.queue-requeue-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #00e0ff;
+    cursor: pointer;
+    background: rgba(0, 224, 255, 0.08);
+    border: 1px solid rgba(0, 224, 255, 0.3);
+    border-radius: 6px;
+    padding: 3px 10px;
+    transition: background 0.2s, color 0.2s;
+}
+.queue-requeue-link:hover { background: rgba(0, 224, 255, 0.18); color: #ffffff; }
+
 /* ====== MÓVIL: 2 COLUMNAS EXACTAS ====== */
 @media (max-width: 768px) {
     .nexus-grid {
@@ -233,8 +252,18 @@
         </div>
     </div>
         
+    {* ================== CAMBIO DE SECCIÓN: EDIFICIO / RECURSOS (v6.0) ==================
+       Par de botones pedido por el propietario: "Edificio" y "Recursos".
+       - En EDIFICIOS el activo es "Edificio".
+       - "Recursos" manda directo a la página de recursos,
+         donde salen estos mismos dos botones con "Recursos" activo. *}
+    <div class="aui_tabs" style="margin-bottom:4px;">
+        <a class="aui_tab active" href="game.php?page=buildings"><i class="fas fa-cubes"></i> Edificio</a>
+        <a class="aui_tab" href="game.php?page=resources"><i class="fas fa-bolt"></i> Recursos</a>
+    </div>
+
     {* ================== BARRA DE FILTROS (estilo Banco v2.4.3) ================== *}
-    <div class="aui_tabs">
+    <div class="aui_tabs" id="building-tabs">
         <div class="aui_tab active" data-filter="resource"><i class="fas fa-bolt"></i> Resource</div>
         <div class="aui_tab" data-filter="utility"><i class="fas fa-wrench"></i> Utility</div>
         <div class="aui_tab" data-filter="military"><i class="fas fa-fighter-jet"></i> Military</div>
@@ -249,9 +278,22 @@
             {$ID = $List.element}
             <tr>
                 <td style="width:70%;">
-                    <b>{$List@iteration}. {$LNG.tech.{$ID}} {$List.level}</b>
+                    <b class="queue-item-name" {if $CanBuildElement && $RoomIsOk}data-requeue="requeue-{$List@iteration}"{/if} title="Click para encolar otro nivel de {$LNG.tech.{$ID}} sin buscarlo en la lista">{$List@iteration}. {$LNG.tech.{$ID}} {$List.level}</b>
                     {if $List@first}
                     <div id="progressbar" data-time="{$List.resttime}"></div>
+                    {/if}
+                    {* v6.0 — Re-encolar: un click en la cola pone OTRO nivel del mismo
+                       edificio en cola, sin buscar la tarjeta ni darle a Mejorar *}
+                    {if $CanBuildElement && $RoomIsOk}
+                    <div class="queue-requeue">
+                        <form action="game.php?page=buildings" method="post" id="requeue-{$List@iteration}" class="queue-requeue-form">
+                            <input type="hidden" name="cmd" value="insert">
+                            <input type="hidden" name="building" value="{$ID}">
+                        </form>
+                        <span class="queue-requeue-link" data-requeue="requeue-{$List@iteration}">
+                            <i class="fas fa-plus-circle"></i> Encolar otro {$LNG.tech.{$ID}}
+                        </span>
+                    </div>
                     {/if}
                 </td>
                 <td style="text-align:right;">
@@ -385,11 +427,20 @@
     </div>
 </div>
 
-{* ================== JAVASCRIPT DE FILTRADO ================== *}
+{* ================== JAVASCRIPT DE FILTRADO (v6.0) ==================
+   v6.0:
+   - La pestaña activa (Resource/Utility/Military) se guarda en
+     localStorage. Al encolar el juego recarga la página y el usuario
+     se QUEDA en la pestaña donde estaba (ej: Military), sin que salte
+     automáticamente a Recursos.
+   - Click en cualquier item de la cola = encolar otro nivel del mismo
+     edificio (atajo para no buscar la tarjeta y darle a Mejorar).
+=*}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const filterBtns = document.querySelectorAll('.aui_tab');
-    const cards = document.querySelectorAll('.nexus-card');
+    var TAB_KEY = 'astroio_tab_buildings';
+    var filterBtns = document.querySelectorAll('#building-tabs .aui_tab');
+    var cards = document.querySelectorAll('.nexus-card');
 
     function filterCards(filter) {
         cards.forEach(card => {
@@ -401,20 +452,43 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    function activateTab(filter) {
+        filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === filter));
+        filterCards(filter);
+    }
+
     filterBtns.forEach(btn => {
         btn.addEventListener('click', function() {
-            // Remover clase active de todos
-            filterBtns.forEach(b => b.classList.remove('active'));
-            // Agregar al clickeado
-            this.classList.add('active');
-            // Filtrar
             const filter = this.getAttribute('data-filter');
-            filterCards(filter);
+            try { localStorage.setItem(TAB_KEY, filter); } catch (e) {}
+            activateTab(filter);
         });
     });
 
-    // Mostrar "Resource" por defecto al cargar
-    filterCards('resource');
+    // Restaurar la última pestaña usada (evita el salto a "Resource" tras encolar)
+    let savedTab = null;
+    try { savedTab = localStorage.getItem(TAB_KEY); } catch (e) {}
+    const validTab = Array.from(filterBtns).some(t => t.getAttribute('data-filter') === savedTab);
+    activateTab(validTab ? savedTab : 'resource');
+
+    // Guardar la pestaña activa antes de enviar CUALQUIER formulario
+    // (insert / cancel / remove / demoler) para conservarla tras el reload
+    document.querySelectorAll('form').forEach(f => {
+        f.addEventListener('submit', function() {
+            const active = document.querySelector('#building-tabs .aui_tab.active');
+            if (active) {
+                try { localStorage.setItem(TAB_KEY, active.getAttribute('data-filter')); } catch (e) {}
+            }
+        });
+    });
+
+    // v6.0 — Re-encolar con un click sobre el item de la cola
+    document.querySelectorAll('[data-requeue]').forEach(el => {
+        el.addEventListener('click', function() {
+            const form = document.getElementById(this.getAttribute('data-requeue'));
+            if (form) form.submit();
+        });
+    });
 });
 </script>
 

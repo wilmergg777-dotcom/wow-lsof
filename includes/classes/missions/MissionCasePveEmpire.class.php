@@ -313,6 +313,41 @@ class MissionCasePveEmpire extends MissionFunctions implements Mission
             $this->updateGhostPlanetUnits($ghostPlanetId, $survivingEmpireUnits);
         }
 
+        // ============================================
+        // 🆕 v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
+        // Atacar el Imperio Caído destruye unidades NPC: ahora CUENTAN para
+        // los eventos "Destruye N unidades" y las misiones de facción
+        // destroy_units / destroy_ships_large (antes nunca progresaban).
+        // ============================================
+        try {
+            $__unitsKilled = (int) $combatResult['unitLost']['defender'];
+            if ($__unitsKilled > 0) {
+                $__LARGE_IDS = array(207, 211, 213, 214, 215, 216, 217, 218, 219, 220, 226);
+                $__rounds  = isset($combatResult['rw']) && is_array($combatResult['rw']) ? $combatResult['rw'] : array();
+                $__initNpc = (!empty($__rounds[0]) && isset($__rounds[0]['defenders']) && is_array($__rounds[0]['defenders'])) ? $__rounds[0]['defenders'] : array();
+                $__initLarge = 0; $__initTotal = 0;
+                foreach ($__initNpc as $__npcFleet) {
+                    if (!is_array($__npcFleet) || !isset($__npcFleet['unit']) || !is_array($__npcFleet['unit'])) continue;
+                    foreach ($__npcFleet['unit'] as $__sid => $__cnt) {
+                        $__cnt = (int) $__cnt; if ($__cnt <= 0) continue;
+                        $__initTotal += $__cnt;
+                        if (in_array((int) $__sid, $__LARGE_IDS)) $__initLarge += $__cnt;
+                    }
+                }
+                $__largeKilled = ($__initLarge > 0 && $__initTotal > 0)
+                    ? (int) floor($__initLarge * min(1, $__unitsKilled / $__initTotal)) : 0;
+
+                if (!class_exists('EventHelper') && defined('ROOT_PATH')) {
+                    @require_once ROOT_PATH.'includes/classes/EventHelper.class.php';
+                }
+                if (class_exists('EventHelper')) {
+                    foreach ($allFleets as $__af) {
+                        EventHelper::updateCombatProgress((int) $__af['fleet_owner'], $__unitsKilled, $__largeKilled);
+                    }
+                }
+            }
+        } catch (Throwable $e) { /* nunca romper el combate PvE */ }
+
         // ─── 8) Calcular daño al imperio (por valor de unidades destruidas) ───
         $damageToEmpire = $this->calculateDamageFromLosses($initialEmpireUnits, $survivingEmpireUnits);
 

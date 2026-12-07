@@ -706,6 +706,7 @@ CREATE TABLE `%PREFIX%users` (
   `country` char(2) NOT NULL DEFAULT '',
   `authattack` tinyint(1) NOT NULL DEFAULT '0',
   `authlevel` tinyint(1) NOT NULL DEFAULT '0',
+  `heavy_plasma_unlocked` tinyint(1) NOT NULL DEFAULT '0',
   `rights` text,
   `id_planet` int(11) unsigned NOT NULL DEFAULT '0',
   `universe` tinyint(3) unsigned NOT NULL,
@@ -3775,6 +3776,32 @@ INSERT INTO `%PREFIX%vars_rapidfire` (`elementID`, `rapidfireID`, `shoots`) VALU
 (414, 218, 2),
 (414, 221, 2),
 (414, 222, 2);
+
+-- 🆕 v2.4.31 — Taladrador de Norio (234): mismo fuego rápido que el
+-- Satélite Solar (212). En combate la flota enemiga lo destruye primero,
+-- con los mismos multiplicadores que contra el satélite.
+INSERT INTO `%PREFIX%vars_rapidfire` (`elementID`, `rapidfireID`, `shoots`) VALUES
+(202, 234, 5),
+(203, 234, 5),
+(204, 234, 5),
+(205, 234, 5),
+(206, 234, 5),
+(207, 234, 5),
+(208, 234, 5),
+(209, 234, 5),
+(211, 234, 5),
+(213, 234, 5),
+(214, 234, 1250),
+(215, 234, 5),
+(216, 234, 1250),
+(217, 234, 5),
+(218, 234, 1250),
+(219, 234, 5),
+(220, 234, 5),
+(221, 234, 2500),
+(222, 234, 1250),
+(223, 234, 6),
+(224, 234, 6);
 -- deflector_shield (415): sin fuego rÃ¡pido
 -- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 -- ASTROIO v3.2 â€” 04 WAR (Guerra entre Alianzas)

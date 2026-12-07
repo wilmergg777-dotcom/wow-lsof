@@ -803,6 +803,8 @@ class BattlePassHelper
         $row['levels_data']    = json_decode($row['levels_data'], true);
         $row['claimed_normal'] = json_decode($row['claimed_normal'], true);
         $row['claimed_vip']    = json_decode($row['claimed_vip'], true);
+        // WAR 3D: riel WAR de reclamaciones
+        $row['claimed_war'] = isset($row['claimed_war']) ? json_decode($row['claimed_war'], true) : null;
 
         $levelsOk = is_array($row['levels_data']) 
                  && count($row['levels_data']) === self::NUM_NIVELES;
@@ -838,19 +840,59 @@ class BattlePassHelper
             );
         }
 
-        $cvOk = is_array($row['claimed_vip']) 
+        $cvOk = is_array($row['claimed_vip'])
              && count($row['claimed_vip']) === self::NUM_NIVELES;
 
         if (!$cvOk) {
-            error_log('[AstroIO BP] REGENERANDO claimed_vip para user_id=' 
+            error_log('[AstroIO BP] REGENERANDO claimed_vip para user_id='
                       . $userId);
             $row['claimed_vip'] = array_fill(0, self::NUM_NIVELES, false);
             $db->update(
-                "UPDATE ".$prefix."bp_users 
-                 SET claimed_vip = :cv 
+                "UPDATE ".$prefix."bp_users
+                 SET claimed_vip = :cv
                  WHERE user_id = :uid",
                 [':cv' => json_encode($row['claimed_vip']), ':uid' => $userId]
             );
+        }
+
+        // Riel WAR:claimed_war debe existir siempre (columna nueva)
+        $cwOk = is_array($row['claimed_war'])
+             && count($row['claimed_war']) === self::NUM_NIVELES;
+        if (!$cwOk) {
+            $row['claimed_war'] = array_fill(0, self::NUM_NIVELES, false);
+            $db->update(
+                "UPDATE ".$prefix."bp_users
+                 SET claimed_war = :cw
+                 WHERE user_id = :uid",
+                [':cw' => json_encode($row['claimed_war']), ':uid' => $userId]
+            );
+        }
+
+        // WAR 3D: sincronizar el riel WAR con el estado de la temporada.
+        // Solo se regeneran las recompensas WAR (normal/vip/monedas/nivel
+        // quedan intactos) y se limpian las reclamaciones WAR viejas.
+        if (class_exists('WarHelper')) {
+            $warActiva = WarHelper::seasonActive();
+            $tieneWar  = isset($row['levels_data'][1]['war_reward'])
+                      && $row['levels_data'][1]['war_reward'] !== null;
+            if ($warActiva !== $tieneWar) {
+                foreach ($row['levels_data'] as $n => $d) {
+                    $row['levels_data'][$n]['war_reward'] = $warActiva
+                        ? self::generarRecompensaWar((int)$n)
+                        : null;
+                }
+                $db->update(
+                    "UPDATE ".$prefix."bp_users
+                     SET levels_data = :ld, claimed_war = :cw
+                     WHERE user_id = :uid",
+                    [
+                        ':ld' => json_encode($row['levels_data']),
+                        ':cw' => json_encode(array_fill(0, self::NUM_NIVELES, false)),
+                        ':uid' => $userId
+                    ]
+                );
+                $row['claimed_war'] = array_fill(0, self::NUM_NIVELES, false);
+            }
         }
 
         return $row;
@@ -863,11 +905,23 @@ class BattlePassHelper
     {
         $niveles = [];
 
+        // WAR 3D: con una temporada de guerra activa, cada nivel tiene
+        // ademas una recompensa del riel WAR (Monedas de Guerra, cofres
+        // WAR, contenedores nuevos y copias de Cartas de Heroe).
+        $warActiva = false;
+        if (!class_exists('WarHelper') && file_exists(__DIR__ . '/WarHelper.class.php')) {
+            require_once __DIR__ . '/WarHelper.class.php';
+        }
+        if (class_exists('WarHelper')) {
+            $warActiva = WarHelper::seasonActive();
+        }
+
         for ($n = 1; $n <= self::NUM_NIVELES; $n++) {
             $niveles[$n] = [
                 'nivel'              => $n,
                 'normal_reward'      => self::generarRecompensaNormal($n),
                 'vip_reward'         => self::generarRecompensaVip($n),
+                'war_reward'         => $warActiva ? self::generarRecompensaWar($n) : null,
                 'es_cofre_normal'    => false,
                 'es_cofre_vip'       => false
             ];
@@ -982,6 +1036,35 @@ class BattlePassHelper
     }
 
     /* ============================================================
+     * WAR 3D — RECOMPENSA DEL RIEL WAR (solo con temporada activa)
+     * Economia de guerra, nunca naves: Monedas de Guerra, cofres WAR,
+     * contenedores nuevos y copias de Cartas de Heroe.
+     * ============================================================ */
+    private static function generarRecompensaWar($nivel)
+    {
+        $roll = rand(1, 100);
+
+        if ($roll <= 40) {
+            // Monedas de Guerra (gasto inmediato en la Tienda de Guerra)
+            $min = 80 + $nivel * 4;
+            $max = 150 + $nivel * 6;
+            return ['tipo' => 'war_coin', 'cantidad' => rand($min, $max)];
+        } elseif ($roll <= 65) {
+            // Cofre de guerra (war_chests, tipo II-IV)
+            $tipos = ['II', 'III', 'IV'];
+            return ['tipo' => 'war_chest', 'cofre' => $tipos[array_rand($tipos)]];
+        } elseif ($roll <= 85) {
+            // Contenedores nuevos (los de temporada solo en niveles altos)
+            $k = $nivel >= 40 ? 'temporada' : (rand(1, 100) <= 60 ? 'estandar' : 'reforzado');
+            return ['tipo' => 'war_container', 'contenedor' => $k];
+        }
+
+        // Copia de Carta de Heroe (rango segun nivel)
+        $rango = $nivel >= 45 ? 3 : ($nivel >= 25 ? 2 : 1);
+        return ['tipo' => 'war_card', 'rango' => $rango];
+    }
+
+    /* ============================================================
      * AÑADIR MONEDAS AL JUGADOR
      * ============================================================ */
     public static function addCoins($userId, $cantidad, $source = 'evento')
@@ -1047,11 +1130,22 @@ class BattlePassHelper
         $db = self::db();
         $userId = (int)$userId;
         $nivel  = (int)$nivel;
-        $carril = $carril === 'vip' ? 'vip' : 'normal';
+        // WAR 3D: carril 'war' adicional a 'normal' y 'vip'
+        $carril = $carril === 'vip' ? 'vip' : ($carril === 'war' ? 'war' : 'normal');
         $prefix = self::prefix();
 
         if ($nivel < 1 || $nivel > self::NUM_NIVELES) {
             return ['success' => false, 'message' => 'Nivel invalido.'];
+        }
+
+        // El riel WAR solo existe con una temporada de guerra activa
+        if ($carril === 'war') {
+            if (!class_exists('WarHelper') && file_exists(__DIR__ . '/WarHelper.class.php')) {
+                require_once __DIR__ . '/WarHelper.class.php';
+            }
+            if (!class_exists('WarHelper') || !WarHelper::seasonActive()) {
+                return ['success' => false, 'message' => 'El riel WAR solo esta activo con una temporada de guerra WAR activa.'];
+            }
         }
 
         $user = self::getUsuario($userId);
@@ -1064,7 +1158,7 @@ class BattlePassHelper
             return ['success' => false, 'message' => 'Necesitas VIP activo para reclamar este carril.'];
         }
 
-        $claimedKey = $carril === 'vip' ? 'claimed_vip' : 'claimed_normal';
+        $claimedKey = $carril === 'vip' ? 'claimed_vip' : ($carril === 'war' ? 'claimed_war' : 'claimed_normal');
         if (!empty($user[$claimedKey][$nivel - 1])) {
             return ['success' => false, 'message' => 'Ya reclamaste esta recompensa.'];
         }
@@ -1075,11 +1169,11 @@ class BattlePassHelper
         }
 
         $nivelData = $niveles[$nivel];
-        $esCofre   = $carril === 'vip' ? $nivelData['es_cofre_vip'] : $nivelData['es_cofre_normal'];
-
-        if ($esCofre) {
-            $recompensa = self::generarRecompensaCofre($carril, $nivel);
+        if ($carril === 'war') {
+            $esCofre    = false;
+            $recompensa = isset($nivelData['war_reward']) ? $nivelData['war_reward'] : null;
         } else {
+            $esCofre   = $carril === 'vip' ? $nivelData['es_cofre_vip'] : $nivelData['es_cofre_normal'];
             $recompensa = $carril === 'vip' ? $nivelData['vip_reward'] : $nivelData['normal_reward'];
         }
 
@@ -1177,14 +1271,20 @@ class BattlePassHelper
         $userId = (int)$userId;
         $prefix = self::prefix();
 
+        $tipo = isset($recompensa['tipo']) ? $recompensa['tipo'] : '';
+
+        // WAR 3D: las recompensas del riel WAR son economia de guerra y no
+        // dependen del planeta activo.
+        if (strpos($tipo, 'war_') === 0) {
+            return self::entregarRecompensaWar($userId, $recompensa);
+        }
+
         // v1.8/v1.9.1: usar el planeta donde está el jugador, no el principal
         $planetaId = self::getPlanetaActivo($userId);
 
         if ($planetaId === 0) {
             return ['success' => false, 'message' => 'No tienes planeta activo.'];
         }
-
-        $tipo = $recompensa['tipo'] ?? '';
 
         // v1.9: Detectar método de pago y moneda
         $method = self::getPlayerMethod($userId);
@@ -1257,6 +1357,62 @@ class BattlePassHelper
         }
 
         return ['success' => false, 'message' => 'Tipo de recompensa desconocido.'];
+    }
+
+    /* ============================================================
+     * WAR 3D — ENTREGAR RECOMPENSA DEL RIEL WAR
+     * ============================================================ */
+    private static function entregarRecompensaWar($userId, $recompensa)
+    {
+        $userId = (int)$userId;
+        $tipo   = isset($recompensa['tipo']) ? $recompensa['tipo'] : '';
+
+        if (!class_exists('WarShopHelper') && file_exists(__DIR__ . '/WarShopHelper.class.php')) {
+            require_once __DIR__ . '/WarShopHelper.class.php';
+        }
+        if (!class_exists('WarShopHelper')) {
+            return ['success' => false, 'message' => 'Sistema WAR no disponible.'];
+        }
+
+        switch ($tipo) {
+            case 'war_coin':
+                $cant = (int)$recompensa['cantidad'];
+                if ($cant <= 0) {
+                    return ['success' => false, 'message' => 'Cantidad invalida.'];
+                }
+                WarShopHelper::addMonedas($userId, $cant);
+                self::logEntrega($userId, 'entrega_war_monedas', $cant);
+                return ['success' => true, 'message' => '+' . number_format($cant) . ' Monedas de Guerra'];
+
+            case 'war_chest':
+                $t = isset($recompensa['cofre']) ? (string)$recompensa['cofre'] : 'II';
+                WarShopHelper::addCofre($userId, $t, 0);
+                self::logEntrega($userId, 'entrega_war_cofre', $t);
+                return ['success' => true, 'message' => '+Cofre de guerra tipo ' . $t . ' (pestana COFRES)'];
+
+            case 'war_container':
+                $k = isset($recompensa['contenedor']) ? (string)$recompensa['contenedor'] : 'estandar';
+                WarShopHelper::addContenedor($userId, $k, 1);
+                self::logEntrega($userId, 'entrega_war_contenedor', $k);
+                $nombres = ['estandar' => 'estándar', 'reforzado' => 'reforzado', 'temporada' => 'de temporada'];
+                return ['success' => true, 'message' => '+Contenedor ' . (isset($nombres[$k]) ? $nombres[$k] : $k) . ' (pestana CONTENEDORES)'];
+
+            case 'war_card':
+                if (!class_exists('WarCardsHelper') && file_exists(__DIR__ . '/WarCardsHelper.class.php')) {
+                    require_once __DIR__ . '/WarCardsHelper.class.php';
+                }
+                if (!class_exists('WarCardsHelper')) {
+                    return ['success' => false, 'message' => 'Cartas no disponibles.'];
+                }
+                $rango = isset($recompensa['rango']) ? (int)$recompensa['rango'] : 0;
+                $carta = WarCardsHelper::grantRandom($userId, $rango);
+                if (empty($carta)) {
+                    return ['success' => false, 'message' => 'No se pudo generar la carta.'];
+                }
+                return ['success' => true, 'message' => '+1 copia de ' . $carta['nombre'] . ' (' . $carta['codigo'] . ')'];
+        }
+
+        return ['success' => false, 'message' => 'Recompensa WAR desconocida.'];
     }
 
     /* ============================================================

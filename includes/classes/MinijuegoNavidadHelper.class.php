@@ -11,7 +11,10 @@
 class MinijuegoNavidadHelper
 {
     const GAME_TYPE = 2; // 2 = Navidad
-    const MIN_GAME_DURATION = 25;
+    // ASTROIO v2.5.7 — con la duración de 35s, un jugador rápido puede
+    // terminar en ~10s; el mínimo anti-trampa baja de 25 a 10 para que
+    // ninguna partida legítima se rechace con error "too_fast".
+    const MIN_GAME_DURATION = 10;
     const MAX_GAME_DURATION = 300;
     const TOKEN_CLEANUP_DAYS = 1;
 

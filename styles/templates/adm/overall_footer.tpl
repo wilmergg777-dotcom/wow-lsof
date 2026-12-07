@@ -1,24 +1,25 @@
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/adm/overall_footer.tpl === *}
 {literal}
 <style>
-/* === ASTROIO v3.0 === */
-h1, h2, h3, h4 { color:#fff; letter-spacing:.5px; text-shadow:0 1px 3px rgba(0,0,0,.5) }
-a { color:#00e0ff; text-decoration:none; transition:.2s ease }
-a:hover { color:#fff; text-shadow:0 0 10px rgba(0,224,255,.7) }
-table { background:rgba(15,23,42,.55); border:1px solid #1e293b; border-radius:10px; border-collapse:collapse; overflow:hidden }
-table th { background:linear-gradient(135deg,rgba(0,68,136,.85),rgba(0,119,204,.85)); border-bottom:1px solid rgba(0,224,255,.5); color:#fff; padding:6px 9px; text-align:left; text-transform:uppercase; font-size:10px; letter-spacing:.5px; text-shadow:0 1px 2px rgba(0,0,0,.4) }
-table td { padding:6px 9px; border-bottom:1px solid rgba(30,41,59,.7); color:#cbd5e1 }
-table tr:hover td { background:rgba(0,224,255,.04) }
-input[type=text], input[type=password], input[type=email], input[type=number], input[type=date], select, textarea { background:rgba(0,0,0,.5); color:#fff; border:1px solid rgba(0,204,255,.35); border-radius:8px; padding:5px 9px; font-size:12px; font-family:inherit; box-sizing:border-box; max-width:100%; transition:.25s ease }
-input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, input[type=number]:focus, select:focus, textarea:focus { outline:none; border-color:#00e0ff; box-shadow:0 0 12px rgba(0,224,255,.5); background:rgba(0,0,0,.65) }
+/* === ASTROIO v4.0 — tema SB Admin 2 (claro) === */
+h1, h2, h3, h4 { color:#5a5c69; letter-spacing:.3px; text-shadow:none }
+a { color:#4e73df; text-decoration:none; transition:.2s ease }
+a:hover { color:#2e59d9; text-shadow:none }
+table { background:#ffffff; border:1px solid #e3e6f0; border-radius:.35rem; border-collapse:collapse; overflow:hidden; box-shadow:0 0.15rem 1.75rem 0 rgba(58,59,69,.12) }
+table th { background:#f8f9fc; border-bottom:1px solid #e3e6f0; color:#5a5c69; padding:8px 10px; text-align:left; text-transform:uppercase; font-size:10px; letter-spacing:.5px; text-shadow:none }
+table td { padding:8px 10px; border-bottom:1px solid #e3e6f0; color:#3d4350 }
+table tr:hover td { background:#f8f9fc }
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=date], select, textarea { background:#ffffff; color:#6e707e; border:1px solid #d1d3e2; border-radius:.35rem; padding:6px 10px; font-size:13px; font-family:inherit; box-sizing:border-box; max-width:100%; transition:.2s ease }
+input[type=text]:focus, input[type=password]:focus, input[type=email]:focus, input[type=number]:focus, input[type=date]:focus, select:focus, textarea:focus { outline:none; border-color:#bac8f3; box-shadow:0 0 0 0.2rem rgba(78,115,223,.25); background:#ffffff }
 textarea { width:100%; resize:vertical; font-family:inherit }
-button, input[type=submit], input[type=button] { background:linear-gradient(180deg,#0066cc,#0099ff); color:#fff; border:1px solid #00e0ff; border-radius:8px; padding:5px 16px; font-size:11.5px; font-weight:600; font-family:inherit; cursor:pointer; transition:.25s ease; text-transform:uppercase; letter-spacing:.5px; text-shadow:0 1px 2px rgba(0,0,0,.4) }
-button:hover, input[type=submit]:hover, input[type=button]:hover { box-shadow:0 0 18px rgba(0,224,255,.5); transform:translateY(-2px) }
-button:active, input[type=submit]:active, input[type=button]:active { transform:translateY(0) }
-input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
-select option { background:#0f172a; color:#cbd5e1 }
-.globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-@media (max-width:760px) { { padding:6px; overflow-x:auto } table { font-size:11px } table th, table td { padding:5px 7px } }
+button, input[type=submit], input[type=button] { background:#4e73df; color:#fff; border:1px solid #4e73df; border-radius:.35rem; padding:.375rem .75rem; font-size:.875rem; line-height:1.5; font-weight:400; font-family:inherit; cursor:pointer; transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out; text-transform:none; letter-spacing:0; text-shadow:none }
+button:hover, input[type=submit]:hover, input[type=button]:hover { background:#2e59d9; border-color:#2653d4; color:#fff; transform:none; box-shadow:none }
+button:focus, input[type=submit]:focus, input[type=button]:focus { box-shadow:0 0 0 0.2rem rgba(105,136,228,.5) }
+button:active, input[type=submit]:active, input[type=button]:active { transform:none }
+input[type=reset] { background:#858796; border-color:#858796 }
+select option { background:#ffffff; color:#6e707e }
+.globalWarning { background:rgba(231,74,59,.08); border:1px solid rgba(231,74,59,.4); color:#b52e22; border-radius:.35rem; padding:8px 14px; text-align:center }
+@media (max-width:760px) { div { padding:6px; overflow-x:auto } table { font-size:11px } table th, table td { padding:5px 7px } }
 </style>
 {/literal}
 

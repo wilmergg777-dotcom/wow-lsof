@@ -836,4 +836,37 @@
 })();
 </script>
 
+
+{* ===== WAR 3D: capa visual 3D del sistema VIP (solo estilo, sin tocar mecanica) ===== *}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+{literal}
+<style>
+#content .astrovip_panel,
+#content .astrovip_wrap > div,
+#content .aui_hero {
+    border: 1px solid rgba(160,110,255,.35) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(180deg, rgba(30,20,60,.85), rgba(14,10,30,.9)) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#content .astrovip_wrap {
+    position: relative;
+    background:
+        radial-gradient(900px 420px at 50% -10%, rgba(80,40,160,.25), transparent 70%),
+        radial-gradient(700px 400px at 90% 110%, rgba(30,60,140,.2), transparent 70%),
+        transparent !important;
+    border-radius: 18px;
+}
+#content .astrovip_wrap button,
+#content .astrovip_wrap .btn,
+#content .astrovip_wrap input[type=submit] {
+    border-radius: 10px !important;
+    box-shadow: 0 0 12px rgba(140,80,255,.35) !important;
+}
+@media (max-width: 768px) {
+    #content .astrovip_panel, #content .astrovip_wrap > div, #content .aui_hero { border-radius: 12px !important; }
+}
+</style>
+{/literal}
+
 {/block}

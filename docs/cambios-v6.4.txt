@@ -1,0 +1,48 @@
+# Cambios v6.4 — Arreglos sobre v6.3 (revisados con captura real del juego)
+
+Fecha: 2026-12-07 (rama testeo)
+
+## Problemas vistos en la captura real (astroio.duckdns.org)
+
+1. Los recursos salían como cajas grandes con barras gigantes (turquesa/rosa):
+   el CSS viejo de las tarjetas seguía dentro de main.topnav.tpl y competía
+   con el nuevo; en el servidor además quedaba la versión anterior del header.
+2. El selector de planeta salía cortado ("Planeta Princ...") porque
+   styles/theme/gow/ingame.css le fijaba width:145px.
+3. La barra superior no aparecía (servidor con navigation_header anterior) y
+   los botones no estaban pegados al borde derecho.
+4. El ticker de recursos escribía "(0%)" / "(100%)" junto al valor, texto que
+   NO está en la foto de referencia.
+
+## Arreglos
+
+1. **main.topnav.tpl**: ELIMINADO todo el CSS viejo de recursos (tarjetas de
+   metal/cristal/deuterio, NTX, contenedores, materia oscura, y sus reglas en
+   los media queries de tablet y móvil). Ahora el único estilo es el de los
+   chips v6.4: icono + valor + producción/h + barra fina de color, grid
+   compacto alineado a la izquierda (5 columnas en escritorio, 3 en tablet,
+   2 en móvil con barra reducida).
+2. **styles/theme/gow/ingame.css**: selector de planeta width:145px → auto
+   (se muestra COMPLETO, máximo 320px).
+3. **main.navigation_header.tpl** (bloque v6.4):
+   - Grupo izquierdo forzado a su sitio (flechas + selector con order:-1,
+     float:none) — nunca más se van al otro extremo.
+   - .main_list_right con margin-left:auto: conectados + bug + campanita +
+     avatar PEGADOS al borde derecho, compactos (botones 30x30 redondeados,
+     pill Online compacta, avatar píldora pequeña, badge de la campanita
+     anclado a la esquina).
+   - Quitado el max-width:250px del selector.
+4. **scripts/game/topnav.js**: el ticker ya no escribe el porcentaje como
+   texto (el % se ve solo en la barra de progreso), igual que la foto.
+
+## Archivos modificados
+
+1. styles/templates/game/main.topnav.tpl
+2. styles/templates/game/main.navigation_header.tpl
+3. styles/theme/gow/ingame.css
+4. scripts/game/topnav.js
+
+## Nota para instalar
+
+Si tras subir los archivos el navegador sigue mostrando la versión vieja,
+recargar con Ctrl+F5 (los CSS llevan ?v=REV y el navegador los cachea).

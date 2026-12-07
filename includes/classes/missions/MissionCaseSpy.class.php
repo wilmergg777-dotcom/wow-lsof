@@ -299,6 +299,21 @@ class MissionCaseSpy extends MissionFunctions implements Mission
 
                 PlayerUtil::sendMessage($this->_fleet['fleet_owner'], 0, $LNG['sys_mess_qg'], 0, $LNG['sys_mess_spy_report'],
                         $spyReport, $this->_fleet['fleet_start_time'], NULL, 1, $this->_fleet['fleet_universe']);
+
+                // ============================================
+                // 🆕 v2.4.31 — Misiones de facción: espionage
+                // ("Ojo de Halcón: Espía 3 planetas", "Sabueso: Espía 10 planetas").
+                // Antes el espionaje nunca recibía progreso. Cada informe de
+                // espionaje generado cuenta como 1 espionaje del propietario.
+                // ============================================
+                try {
+                        if (!class_exists('FactionMissionHelper') && defined('ROOT_PATH')) {
+                                @require_once ROOT_PATH.'includes/classes/FactionMissionHelper.class.php';
+                        }
+                        if (class_exists('FactionMissionHelper')) {
+                                FactionMissionHelper::addProgress($this->_fleet['fleet_owner'], 'espionage', 'any', 0, 1);
+                        }
+                } catch (Throwable $e) { /* silencioso */ }
                 
                 $LNG                    = $this->getLanguage($targetUser['lang']);
                 $targetMessage  = $LNG['sys_mess_spy_ennemyfleet'] ." ". $senderPlanetName;
@@ -413,6 +428,18 @@ class MissionCaseSpy extends MissionFunctions implements Mission
 
                 PlayerUtil::sendMessage($this->_fleet['fleet_owner'], 0, $LNG['sys_mess_qg'], 0, $LNG['sys_mess_spy_report'],
                         $spyReport, $this->_fleet['fleet_start_time'], NULL, 1, $this->_fleet['fleet_universe']);
+
+                // 🆕 v2.4.31 — Sondear posiciones libres TAMBIÉN cuenta como
+                // espionaje para las misiones de facción (misma mecánica que
+                // el informe normal). Blindado: nunca rompe el informe.
+                try {
+                        if (!class_exists('FactionMissionHelper') && defined('ROOT_PATH')) {
+                                @require_once ROOT_PATH.'includes/classes/FactionMissionHelper.class.php';
+                        }
+                        if (class_exists('FactionMissionHelper')) {
+                                FactionMissionHelper::addProgress($this->_fleet['fleet_owner'], 'espionage', 'any', 0, 1);
+                        }
+                } catch (Throwable $e) { /* silencioso */ }
 
                 // Sin nadie que detecte: la sonda SIEMPRE vuelve a casa
                 $this->setState(FLEET_RETURN);

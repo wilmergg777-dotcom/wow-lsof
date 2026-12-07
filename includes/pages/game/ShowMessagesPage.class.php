@@ -19,9 +19,79 @@ class ShowMessagesPage extends AbstractGamePage
 {
     public static $requireModule = MODULE_MESSAGES;
 
+    /** v2.4.31: la tabla de bloqueados solo se crea una vez por peticion */
+    private static $blockedTableReady = false;
+
     function __construct()
     {
         parent::__construct();
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       v2.4.31 — REMITENTES BLOQUEADOS
+       La tabla <prefix>msg_blocked se crea sola la primera vez que
+       se usa (igual que hace astroio_ensureAvatarColumn con la
+       columna del avatar). asi el zip funciona sin SQL manual.
+       ═══════════════════════════════════════════════════════════ */
+    private function ensureBlockedTable()
+    {
+        if (self::$blockedTableReady) return;
+        $table = DB_PREFIX.'msg_blocked';
+        Database::get()->nativeQuery("CREATE TABLE IF NOT EXISTS ".$table." (
+            blocked_id INT AUTO_INCREMENT PRIMARY KEY,
+            blocked_uid INT NOT NULL,
+            blocked_name VARCHAR(64) NOT NULL,
+            blocked_time INT NOT NULL DEFAULT 0,
+            UNIQUE KEY uniq_blocked (blocked_uid, blocked_name)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;");
+        self::$blockedTableReady = true;
+    }
+
+    /** Nombres bloqueados por el jugador (sanizados al insertar) */
+    private function getBlockedNames()
+    {
+        global $USER;
+        $this->ensureBlockedTable();
+        $rows = Database::get()->select("SELECT blocked_name FROM %%MSG_BLOCKED%% WHERE blocked_uid = :uid;", array(':uid' => $USER['id']));
+        $out  = array();
+        if ($rows) {
+            foreach ($rows as $r) {
+                $n = trim((string)$r['blocked_name']);
+                if ($n !== '') $out[] = $n;
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Fragmento SQL que oculta los mensajes tipo JUGADOR (type 1)
+     * enviados por remitentes bloqueados. Se aplica SOLO a la bandeja
+     * de recibidos (las noticias publicas y la bandeja de salida no
+     * se tocan). Los nombres van inline porque ya se sanea el regex
+     * al insertar y PDO castearia a INT los params junto a :offset.
+     */
+    private function blockedFilterSql()
+    {
+        $names = $this->getBlockedNames();
+        if (empty($names)) return '';
+        $conds = array();
+        foreach ($names as $n) {
+            $e = addslashes($n);
+            $conds[] = "(message_from <> '".$e."' AND message_from NOT LIKE '".$e." [%' AND message_from NOT LIKE '".$e."[%')";
+        }
+        return " AND (message_type <> 1 OR (".implode(" AND ", $conds).")) ";
+    }
+
+    /** Fecha relativa estilo 'hace 14 horas' (panel de notificaciones y bloqueos) */
+    private function relTime($ts)
+    {
+        $ts = (int)$ts;
+        $d  = TIMESTAMP - $ts;
+        if ($d < 60)     return 'hace un momento';
+        if ($d < 3600)   return 'hace '.floor($d / 60).' minutos';
+        if ($d < 86400)  return 'hace '.floor($d / 3600).' horas';
+        if ($d < 604800) return 'hace '.floor($d / 86400).' días';
+        return _date('d.m.Y', $ts);
     }
 
     function view()
@@ -53,39 +123,41 @@ class ShowMessagesPage extends AbstractGamePage
         }
         else
         {
+            $blockedFrag = $this->blockedFilterSql();
+
             if ($MessCategory == 100)
             {
-                $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%% WHERE message_owner = :userId AND message_deleted IS NULL;";
+                $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%% WHERE message_owner = :userId AND message_deleted IS NULL".$blockedFrag.";";
                 $MessageCount = $db->selectSingle($sql, array(':userId' => $USER['id']), 'state');
                 $maxPage    = max(1, ceil($MessageCount / MESSAGES_PER_PAGE));
                 $page       = max(1, min($page, $maxPage));
 
                 $sql = "SELECT message_id, message_time, message_from, message_subject, message_sender, message_type, message_unread, message_text
-                           FROM %%MESSAGES%% WHERE message_owner = :userId AND message_deleted IS NULL
+                           FROM %%MESSAGES%% WHERE message_owner = :userId AND message_deleted IS NULL".$blockedFrag."
                            ORDER BY message_time DESC LIMIT :offset, :limit";
 
                 $MessageResult = $db->select($sql, array(':userId' => $USER['id'], ':offset' => (($page - 1) * MESSAGES_PER_PAGE), ':limit' => MESSAGES_PER_PAGE));
             }
             elseif ($MessCategory == 101)
             {
-                $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%% WHERE message_owner = :userId AND message_unread = 1 AND message_deleted IS NULL;";
+                $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%% WHERE message_owner = :userId AND message_unread = 1 AND message_deleted IS NULL".$blockedFrag.";";
                 $MessageCount = $db->selectSingle($sql, array(':userId' => $USER['id']), 'state');
                 $maxPage    = max(1, ceil($MessageCount / MESSAGES_PER_PAGE));
                 $page       = max(1, min($page, $maxPage));
 
                 $sql = "SELECT message_id, message_time, message_from, message_subject, message_sender, message_type, message_unread, message_text
-                           FROM %%MESSAGES%% WHERE message_owner = :userId AND message_unread = 1 AND message_deleted IS NULL
+                           FROM %%MESSAGES%% WHERE message_owner = :userId AND message_unread = 1 AND message_deleted IS NULL".$blockedFrag."
                            ORDER BY message_time DESC LIMIT :offset, :limit";
 
                 $MessageResult = $db->select($sql, array(':userId' => $USER['id'], ':offset' => (($page - 1) * MESSAGES_PER_PAGE), ':limit' => MESSAGES_PER_PAGE));
             }
             else
             {
-                $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%% WHERE message_owner = :userId AND message_type = :messCategory AND message_deleted IS NULL;";
+                $sql = "SELECT COUNT(*) as state FROM %%MESSAGES%% WHERE message_owner = :userId AND message_type = :messCategory AND message_deleted IS NULL".$blockedFrag.";";
                 $MessageCount = $db->selectSingle($sql, array(':userId' => $USER['id'], ':messCategory' => $MessCategory), 'state');
 
                 $sql = "SELECT message_id, message_time, message_from, message_subject, message_sender, message_type, message_unread, message_text
-                           FROM %%MESSAGES%% WHERE message_owner = :userId AND message_type = :messCategory AND message_deleted IS NULL
+                           FROM %%MESSAGES%% WHERE message_owner = :userId AND message_type = :messCategory AND message_deleted IS NULL".$blockedFrag."
                            ORDER BY message_time DESC LIMIT :offset, :limit";
 
                 $maxPage    = max(1, ceil($MessageCount / MESSAGES_PER_PAGE));
@@ -101,6 +173,7 @@ class ShowMessagesPage extends AbstractGamePage
             $MessageList[]  = array(
                 'id'        => $MessageRow['message_id'],
                 'time'      => _date($LNG['php_tdformat'], $MessageRow['message_time'], $USER['timezone']),
+                'timestamp' => (int)$MessageRow['message_time'],
                 'from'      => $MessageRow['message_from'],
                 'subject'   => $MessageRow['message_subject'],
                 'sender'    => $MessageRow['message_sender'],
@@ -145,14 +218,16 @@ class ShowMessagesPage extends AbstractGamePage
         global $USER;
         $db = Database::get();
 
-        $unread = array(100 => 0, 101 => 0, 1 => 0, 2 => 0, 3 => 0, 4 => 0, 0 => 0, 15 => 0);
+        $blockedFrag = $this->blockedFilterSql();
 
-        $row = $db->selectSingle("SELECT COUNT(*) AS total FROM %%MESSAGES%% WHERE message_owner = :uid AND message_unread = 1 AND message_deleted IS NULL", array(':uid' => $USER['id']));
+        $unread = array(100 => 0, 101 => 0, 1 => 0, 2 => 0, 3 => 0, 4 => 0, 0 => 0, 15 => 0, 50 => 0);
+
+        $row = $db->selectSingle("SELECT COUNT(*) AS total FROM %%MESSAGES%% WHERE message_owner = :uid AND message_unread = 1 AND message_deleted IS NULL".$blockedFrag, array(':uid' => $USER['id']));
         $total = (int)($row['total'] ?? 0);
         $unread[100] = $total;
         $unread[101] = $total;
 
-        $rows = $db->select("SELECT message_type, SUM(message_unread) AS unread FROM %%MESSAGES%% WHERE message_owner = :uid AND message_deleted IS NULL GROUP BY message_type", array(':uid' => $USER['id']));
+        $rows = $db->select("SELECT message_type, SUM(message_unread) AS unread FROM %%MESSAGES%% WHERE message_owner = :uid AND message_deleted IS NULL".$blockedFrag." GROUP BY message_type", array(':uid' => $USER['id']));
         if ($rows) {
             foreach ($rows as $r) {
                 $t = (int)$r['message_type'];
@@ -160,6 +235,92 @@ class ShowMessagesPage extends AbstractGamePage
             }
         }
         $this->sendJSON($unread);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       v2.4.31 — MODOS AJAX NUEVOS
+       getBlocked / blockSender / unblockSender / getRecent / deleteOne
+       ═══════════════════════════════════════════════════════════ */
+
+    function getBlocked()
+    {
+        global $USER;
+        $this->ensureBlockedTable();
+        $rows = Database::get()->select("SELECT blocked_id, blocked_name, blocked_time FROM %%MSG_BLOCKED%% WHERE blocked_uid = :uid ORDER BY blocked_name ASC;", array(':uid' => $USER['id']));
+        $out = array();
+        if ($rows) {
+            foreach ($rows as $r) {
+                $out[] = array('id' => (int)$r['blocked_id'], 'name' => $r['blocked_name'], 'time' => $this->relTime((int)$r['blocked_time']));
+            }
+        }
+        $this->sendJSON($out);
+    }
+
+    function blockSender()
+    {
+        global $USER;
+        $name = trim(HTTP::_GP('name', '', true));
+        $name = preg_replace('/[^A-Za-z0-9_ .\-]/', '', $name);
+        if ($name === '' || strlen($name) < 2 || strlen($name) > 64) {
+            $this->sendJSON('Error: nombre de remitente invalido.');
+        }
+        if (strcasecmp($name, $USER['username']) === 0) {
+            $this->sendJSON('Error: no puedes bloquearte a ti mismo.');
+        }
+        $this->ensureBlockedTable();
+        Database::get()->insert("INSERT IGNORE INTO %%MSG_BLOCKED%% (blocked_uid, blocked_name, blocked_time) VALUES (:uid, :name, :ts);", array(':uid' => $USER['id'], ':name' => $name, ':ts' => TIMESTAMP));
+        $this->sendJSON('ok');
+    }
+
+    function unblockSender()
+    {
+        global $USER;
+        $name = trim(HTTP::_GP('name', '', true));
+        $name = preg_replace('/[^A-Za-z0-9_ .\-]/', '', $name);
+        if ($name === '') $this->sendJSON('Error: nombre invalido.');
+        $this->ensureBlockedTable();
+        Database::get()->delete("DELETE FROM %%MSG_BLOCKED%% WHERE blocked_uid = :uid AND blocked_name = :name;", array(':uid' => $USER['id'], ':name' => $name));
+        $this->sendJSON('ok');
+    }
+
+    /** Ultimos recibidos para el panel de notificaciones de la campana */
+    function getRecent()
+    {
+        global $USER;
+        $db = Database::get();
+        $blockedFrag = $this->blockedFilterSql();
+        $rows = $db->select("SELECT message_id, message_time, message_from, message_subject, message_type, message_unread
+                     FROM %%MESSAGES%% WHERE message_owner = :uid AND message_deleted IS NULL".$blockedFrag."
+                     ORDER BY message_time DESC LIMIT 8;", array(':uid' => $USER['id']));
+        $out = array();
+        if ($rows) {
+            foreach ($rows as $r) {
+                $out[] = array(
+                    'id'     => (int)$r['message_id'],
+                    'from'   => $r['message_from'],
+                    'subject'=> $r['message_subject'],
+                    'type'   => (int)$r['message_type'],
+                    'unread' => (int)$r['message_unread'],
+                    'time'   => $this->relTime((int)$r['message_time']),
+                );
+            }
+        }
+        $this->sendJSON($out);
+    }
+
+    /** Borrar UN mensaje por AJAX (el lector ya no recarga la pagina entera) */
+    function deleteOne()
+    {
+        global $USER;
+        $id = (int) HTTP::_GP('id', 0);
+        if ($id <= 0) $this->sendJSON('error');
+        $db = Database::get();
+        if (Config::get()->message_delete_behavior == 1) {
+            $db->update("UPDATE %%MESSAGES%% SET message_deleted = :ts WHERE message_id = :id AND message_owner = :uid;", array(':ts' => TIMESTAMP, ':id' => $id, ':uid' => $USER['id']));
+        } else {
+            $db->delete("DELETE FROM %%MESSAGES%% WHERE message_id = :id AND message_owner = :uid;", array(':id' => $id, ':uid' => $USER['id']));
+        }
+        $this->sendJSON('ok');
     }
 
     function action()
@@ -264,8 +425,28 @@ class ShowMessagesPage extends AbstractGamePage
             $this->sendJSON('Error: El jugador no existe o el mensaje está vacío.');
         }
 
+        // v2.4.31: si el receptor tiene bloqueado al remitente, no se puede escribir
+        $blockNames = $this->getBlockedNamesForUser($receiverID);
+        foreach ($blockNames as $bn) {
+            if (strcasecmp($bn, $USER['username']) === 0) {
+                $this->sendJSON('Error: Ese jugador te tiene bloqueado y no puede recibir tus mensajes.');
+            }
+        }
+
         PlayerUtil::sendMessage($receiverID, $USER['id'], $senderName, 1, $subject, $text, TIMESTAMP);
         $this->sendJSON('Mensaje enviado correctamente.');
+    }
+
+    /** Nombres bloqueados por OTRO jugador (para comprobar si te tiene bloqueado antes de enviar) */
+    private function getBlockedNamesForUser($uid)
+    {
+        $this->ensureBlockedTable();
+        $rows = Database::get()->select("SELECT blocked_name FROM %%MSG_BLOCKED%% WHERE blocked_uid = :uid;", array(':uid' => (int)$uid));
+        $out = array();
+        if ($rows) {
+            foreach ($rows as $r) $out[] = (string)$r['blocked_name'];
+        }
+        return $out;
     }
 
     function write()
@@ -309,7 +490,7 @@ class ShowMessagesPage extends AbstractGamePage
             $OperatorList[$OperatorRow['username']] = $OperatorRow['email'];
         }
 
-        $CategoryResult = $db->select("SELECT message_type, SUM(message_unread) as message_unread, COUNT(*) as count FROM %%MESSAGES%% WHERE message_owner = :userID AND message_deleted IS NULL GROUP BY message_type;", array(':userID' => $USER['id']));
+        $CategoryResult = $db->select("SELECT message_type, SUM(message_unread) as message_unread, COUNT(*) as count FROM %%MESSAGES%% WHERE message_owner = :userID AND message_deleted IS NULL".$this->blockedFilterSql()." GROUP BY message_type;", array(':userID' => $USER['id']));
 
         foreach ($CategoryResult as $CategoryRow) {
             $UnRead[$CategoryRow['message_type']] = $CategoryRow['message_unread'];

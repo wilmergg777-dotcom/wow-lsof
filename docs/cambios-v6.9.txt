@@ -1,0 +1,44 @@
+# Cambios v6.9 — Notificaciones de la campanita + Sistema de Mensajes XNOVA
+Fecha: 2026-12-07 (rama testeo, tras aa319a5)
+
+## 1. Campanita — panel de Notificaciones (foto 1)
+   Al pulsar la campanita se despliega el panel "Notificaciones"
+   con los ÚLTIMOS 5 MENSAJES: icono sobre + asunto + tiempo
+   relativo ("hace 14 horas", "hace 2 días"...). Los no leídos
+   se resaltan. Debajo, el enlace cian "Ver todos los mensajes".
+   - Pulsar un mensaje -> abre Mensajes con ESE mensaje ya abierto.
+   - "Ver todos los mensajes" -> abre la bandeja completa.
+
+## 2. Sistema de Mensajes rediseñado (foto 2, exacto)
+   - Cabecera: ✉ Mensajes + botones ELIMINAR TODOS (rojo),
+     BLOQUEADOS y NUEVO MENSAJE (cian).
+   - Pestañas: Recibidos · Enviados · Público.
+   - Filtros: Todos · No leídos · Jugadores · Alianza · Sistema ·
+     Batallas · Espionaje · Expediciones.
+   - Lista a la izquierda (icono de tipo con color, remitente,
+     asunto, tiempo relativo, punto cian en no leídos) y lector
+     a la derecha con estado vacío "Selecciona un mensaje para
+     leerlo".
+
+## 3. 100% funcional
+   - Abrir un mensaje lo muestra en el lector y lo marca como
+     leído (el punto de la campanita y el badge se actualizan).
+   - Eliminar mensaje (uno, desde el lector) y Eliminar Todos
+     (con confirmación, respeta el comportamiento de borrado de
+     la config del juego).
+   - Nuevo Mensaje: modal con destinatario/asunto/texto que envía
+     por AJAX (enviar por nombre de jugador).
+   - Bloqueados: modal para bloquear/desbloquear remitentes; los
+     bloqueados desaparecen de la bandeja de Recibidos (la lista
+     se guarda por navegador; nota: el bloqueo es por navegador).
+   - Abrir un mensaje desde la campanita cuando está en otra
+     pestaña/tipo: se carga suelto con mode=one.
+
+## Archivos modificados (v6.9)
+1. includes/pages/game/ShowMessagesPage.class.php   (endpoints JSON list/one/del/delall)
+2. includes/pages/game/AbstractGamePage.class.php   (últimos 5 mensajes para la campanita)
+3. styles/templates/game/main.navigation_header.tpl (panel Notificaciones)
+4. styles/templates/game/page.messages.default.tpl  (rediseño completo del sistema)
+
+## ⚠️ INSTALACIÓN — subir los 4 archivos a sus rutas, vaciar caché
+de Smarty si existe y recargar con Ctrl+F5.

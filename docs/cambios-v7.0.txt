@@ -1,0 +1,63 @@
+# Cambios v7.0 — Menú izquierdo reorganizado por indicación del propietario (rama testeo)
+
+Fecha: 2026-12-07
+
+Archivo afectado: `styles/templates/game/main.navigation.tpl` (única modificación).
+
+## Nuevo orden del menú
+
+1. 🖥️ **Centro de Mando** — acceso directo a la vista principal
+   (game.php?page=overview), arriba de "Mi planeta". Antes se llamaba
+   "Vista principal".
+2. 🌍 **Mi planeta** (grupo) — sin cambios: Edificios, Producción y almacenes.
+3. ⚗️ **Tecnología** (grupo) — sin cambios.
+4. 🚀 **Flotas y defensa** (grupo) — sin cambios.
+5. 🪐 **Galaxia** (grupo NUEVO, antes era enlace directo) — contiene:
+   - 🗺️ **Mapa** → game.php?page=galaxy
+   - ⚔️ **Eventos PvE** → game.php?page=pve (movido desde "MOP y eventos",
+     con su contador/regresiva y data-attrs intactos)
+   - ⚔️ **PvP** → game.php?page=pvp (movido desde "MOP y eventos", con su
+     badge de arenas/torneos intacto)
+6. 🏰 Alianza y 🎖️ Oficiales — accesos directos, sin cambios.
+7. 🏪 Comercio (grupo) — sin cambios.
+8. 🏆 **Competencia** (grupo NUEVO, sustituye a "Soporte y reglas") — contiene:
+   - 📊 **Puntuación** → game.php?page=statistics
+   - 🏅 **Salón de la Fama** → game.php?page=battleHall
+   - 🥇 **Récords** → game.php?page=records
+   - ⚔️ **Top de Batalla** → game.php?page=battleHall&order=units&sort=DESC
+     (el Top 100 de batallas ordenado por unidades)
+   El grupo "Soporte y reglas" (Centro de Soporte / Reglas / Notas) se quitó
+   del menú: las Notas siguen en el menú del avatar, "Reportar Bug" sigue en
+   MOP y eventos y el Centro de Soporte sigue accesible por ahí y por el
+   icono del header.
+9. 🧬 Raza y facción (grupo) — sin cambios.
+10. 🛸 **MOP y eventos** (grupo) — pierde Contenedores, Banco, Eventos PvE y
+    PvP (movidos a otros menús, sin duplicados) y **gana** 🏆 **Pase de
+    Batalla** (antes en Servicios). Queda con: Eventos, Pase de Batalla,
+    Tareas, Mini Torneos, La Cueva Pirata, Rifas, Lotería, Golpea al Topo,
+    Memoria Navideña, Guerra WAR, Reportar Bug.
+
+## Barra inferior fija (menu_bottom)
+
+- 🛒 **Mercado** (grupo, antes "Servicios", con rótulo CSS MERCADO) —
+  contiene: 🛒 Mercado, 🛍️ Tienda NTX-20, 🏛️ **Banco** (movido desde
+  "MOP y eventos"), 🌟 VIP Prime.
+- Debajo, botones propios en este orden:
+  💼 Admin Wallet (solo authlevel>=2) · ⚙️ Administración ·
+  📦 **Contenedores** (movido desde "MOP y eventos") ·
+  🔗 **Referidos** (movido desde Servicios; entre Administración y Ayuda) ·
+  ❓ **Ayuda** → game.php?page=questions (FAQ "Preg. Frecuentes").
+
+## Detalles técnicos
+
+- Todos los href, condiciones isModuleAvailable(), IDs de JS
+  (pve_mop_link, pvp_mop_link, adminwallet_btn_link) y clases de estilo
+  se conservan; los bloques PvE/PvP se movieron textualmente para no romper
+  las regresivas.
+- Se ampliaron los selectores CSS de .referral_btn / .battlepass_btn /
+  .adminwallet_btn para que sigan viéndose igual fuera de .menu_content_full.
+- `data-navpage` añadido a los botones nuevos para que el resaltado de
+  página activa (.nav_active) los marque.
+- Verificado: render con Smarty 4.3.4 del juego (compila sin errores),
+  acordeón funcional, contadores PvE/PvP activos, 34 elementos presentes,
+  ids únicos, {if}/{/if} y <div> balanceados.

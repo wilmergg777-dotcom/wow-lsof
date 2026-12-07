@@ -747,9 +747,23 @@ class ResourceUpdate
                                 // ============================================
                                 // ASTROIO - Actualizar progreso del evento
                                 // (solo para naves: 'build_ships')
+                                // 🆕 v2.4.31 — FIX: EventHelper casi NUNCA estaba
+                                // cargado aquí (no hay autoloader y solo lo cargan
+                                // Recycling/Expedition/EventsPage), por lo que el
+                                // progreso de "construye N naves" casi nunca se
+                                // registraba. Ahora se carga si falta.
+                                // El espejo a Misiones de Facción (build_ships)
+                                // va DENTRO de EventHelper::updateProgress.
                                 // ============================================
-                                if ($eventName !== NULL && class_exists('EventHelper') && in_array($Element, $allowedElements)) {
-                                        EventHelper::updateProgress($this->USER['id'], $eventName, $Build);
+                                if ($eventName !== NULL && in_array($Element, $allowedElements)) {
+                                        try {
+                                                if (!class_exists('EventHelper') && defined('ROOT_PATH')) {
+                                                        @require_once ROOT_PATH.'includes/classes/EventHelper.class.php';
+                                                }
+                                                if (class_exists('EventHelper')) {
+                                                        EventHelper::updateProgress($this->USER['id'], $eventName, $Build);
+                                                }
+                                        } catch (Throwable $e) { /* silencioso */ }
                                 }
                                 // ============================================
 

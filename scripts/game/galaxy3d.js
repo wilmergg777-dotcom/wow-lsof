@@ -686,8 +686,12 @@
                 }
                 var col = colorDe(f);
                 var mini = DPATH + 'planeten/small/s_' + f.img + '.jpg';
+                // v2.4.31 — el icono ♻️ de la tabla HUD solo se muestra si la
+                // misión 8 (reciclaje) está permitida (igual que el botón del
+                // panel de detalle). Si f.ms no viene, se mantiene como antes.
+                var debOk = (f.deb && (!f.ms || f.ms.indexOf(8) !== -1));
                 var icos = (f.luna ? '<span class="ico" title="Luna">🌙</span>' : '') +
-                        (f.deb ? '<span class="ico" title="Reciclar escombros" style="cursor:pointer" onclick="event.stopPropagation(); doit(8,' + f.pid + ');">♻️</span>' : '') +
+                        (debOk ? '<span class="ico" title="Reciclar escombros" style="cursor:pointer" onclick="event.stopPropagation(); doit(8,' + f.pid + ');">♻️</span>' : '') +
                         (f.ast && !pveBloquea(f) ? '<span class="ico" title="Reciclar asteroide" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">☄️</span>' : (f.ast ? '<span class="ico" title="Asteroide (reciclaje bloqueado: NPC vivo)">🔒</span>' : '')) +
                         (f.giant ? '<span class="ico" title="Asteroide GIGANTE (reciclable)" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">⭐</span>' : '') +
                         (f.pve ? pveIco(f) : '') +
@@ -929,7 +933,12 @@
                                 var k = b.dataset.dlg;
                                 if (k === 'pm' && window.Dialog && Dialog.PM) Dialog.PM(uid);
                                 else if (k === 'buddy' && window.Dialog && Dialog.Buddy) Dialog.Buddy(uid);
-                                else if (k === 'pc' && window.Dialog && Dialog.Playercard) Dialog.Playercard(uid);
+                                else if (k === 'pc' && window.Dialog && Dialog.Playercard) {
+                                        // v2.4.31 — feedback si el módulo de ficha del
+                                        // jugador está desactivado (antes: clic muerto).
+                                        var ok = Dialog.Playercard(uid);
+                                        if (ok === false) toast('La ficha del jugador no está disponible en este servidor', false);
+                                }
                                 else toast('Diálogo no disponible en este tema', false);
                         });
                 });

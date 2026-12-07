@@ -198,7 +198,14 @@ class VarsBuildCache implements BuildCache
                 
                 $req    = $db->nativeQuery('SELECT COUNT(*) AS rc, COALESCE(SUM(requireLevel),0) AS rl FROM %%VARS_REQUIRE%%;');
                 $req    = $req[0];
+
+                // 🆕 v2.4.31 — incluir vars_rapidfire en la firma: si se añaden
+                // filas de fuego rápido (ej. Taladrador de Norio 234 con las
+                // mismas entradas que el Satélite Solar 212), la caché debe
+                // regenerarse sola o el combate seguiría usando los 'sd' viejos.
+                $rf     = $db->nativeQuery('SELECT COUNT(*) AS fc, COALESCE(SUM(shoots),0) AS fs FROM %%VARS_RAPIDFIRE%%;');
+                $rf     = $rf[0];
                 
-                return $row['cnt'].':'.$row['mx'].':'.$row['ml'].':'.$row['mo'].':'.$req['rc'].':'.$req['rl'];
+                return $row['cnt'].':'.$row['mx'].':'.$row['ml'].':'.$row['mo'].':'.$req['rc'].':'.$req['rl'].':'.$rf['fc'].':'.$rf['fs'];
         }
 }

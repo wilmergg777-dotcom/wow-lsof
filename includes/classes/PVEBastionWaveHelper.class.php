@@ -395,6 +395,19 @@ class PVEBastionWaveHelper
         $piratesSurvived  = (int) $combat['attacker_survived'];
         $defendersLost    = (int) $combat['defender_lost'];
 
+        // ═══════════════════════════════════════════════════════════
+        // ASTROIO v2.4.31 — MISIONES DE FACCIONES / EVENTOS
+        // El dueño del bastión destruye piratas: cada pirata muerto
+        // suma progreso a "Destruye X unidades". Silencioso.
+        // ═══════════════════════════════════════════════════════════
+        if ($piratesKilled > 0
+            && !empty($ghost['ghost_user_id'])
+            && class_exists('EventHelper') && method_exists('EventHelper', 'updateProgress')) {
+            try {
+                EventHelper::updateProgress((int) $ghost['ghost_user_id'], 'destroy_units', $piratesKilled);
+            } catch (Throwable $e) { /* silencioso */ }
+        }
+
         // Daño al HP del Bastión = coste de piratas supervivientes × 0.5
         $damageToBastion = self::calculateDamageToBastion($pirateFleet, $combat['attacker_survivor_units']);
 

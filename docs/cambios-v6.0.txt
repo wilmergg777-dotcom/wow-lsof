@@ -1,0 +1,65 @@
+# Cambios v6.0 — Colas, pestañas y secciones (rama testeo)
+
+Fecha: 2026-12-07
+
+## 1. Re-encolar con un click desde la cola (edificios + investigaciones)
+
+- En la **Cola de Construcción** (game.php?page=buildings) cada item ahora es
+  clicable: click sobre el nombre o sobre el botón "➕ Encolar otro {edificio}"
+  pone en cola OTRO nivel de ese mismo edificio, sin buscar la tarjeta en el
+  listado ni darle al botón de subir de nivel.
+- Lo mismo en la **Cola de Investigación** (game.php?page=research): click en el
+  item o en "➕ Encolar otra de {investigación}".
+- El botón aparece solo si hay sitio en la cola y campos libres
+  (buildings: $CanBuildElement && $RoomIsOk; research: !$IsFullQueue &&
+  !$IsLabinBuild). El servidor sigue validando todo (niveles máximos, costes).
+
+## 2. La pestaña activa ya no se pierde al encolar
+
+- Antes: al encolar (POST → redirectTo) la página recargaba y el filtro saltaba
+  a "Resource"/"Básica" por defecto.
+- Ahora la pestaña activa (Resource/Utility/Military y Básica/Propulsión/
+  Combate/Avanzada) se guarda en localStorage al hacer click y antes de enviar
+  cualquier formulario, y se restaura al cargar. Si estabas en "Military" o en
+  "Combate", te quedas ahí para poder seguir encolando sin clicks de más.
+
+## 3. Botones de sección "Edificio | Recursos" (edificios ↔ recursos)
+
+- En **Edificios**: encima de la barra de filtros aparece el par de botones
+  "Edificio" (activo) y "Recursos". "Recursos" manda directo a
+  game.php?page=resources.
+- En **Recursos**: el mismo par aparece arriba con "Recursos" activo;
+  "Edificio" vuelve a game.php?page=buildings.
+
+## 4. Interfaz de Recursos rediseñada (v4.0 "Mi planeta")
+
+- Cabecera "Mi planeta — Edificios, producción y almacenamiento" con chip de
+  energía disponible.
+- Tabla "Producción por Instalación": Instalación (icono + nombre), Nv,
+  selector %, ⚡ Energía, Hora, Día y Semana. Los productores de energía pura
+  (Planta Solar, Satélite) muestran guiones en Hora/Día/Semana.
+- Botones rápidos "✓ 100%", "0%" y "Reset" para cambiar todos los porcentajes
+  de una vez.
+- Chips de totales por hora: Metal, Cristal, Deuterio y Energía.
+- Barra lateral: **Balance Energético** (Producción/Consumo/Disponible),
+  **Capacidad de Almacenes** (barras Metal/Cristal/Deuterio con % y
+  actual/máximo) y **Bonificaciones de Oficiales** (nivel o "Sin oficial").
+- El formulario y los campos (mode=send, prod[...]) quedan intactos: guardar
+  porcentajes funciona igual que antes. Responsive (la tabla hace scroll
+  horizontal en móvil y las columnas colapsan).
+
+## 5. Botones "Investigación | Árbol tecnológico" (estilo píldora, foto 4)
+
+- En **Investigaciones**: par de botones arriba ("Investigación" activo).
+- En **Árbol tecnológico** (game.php?page=techtree): el mismo par con
+  "Árbol tecnológico" activo, para volver sin buscar el menú.
+
+## Archivos modificados
+
+1. styles/templates/game/page.buildings.default.tpl
+2. styles/templates/game/page.research.default.tpl
+3. styles/templates/game/page.resources.default.tpl
+4. styles/templates/game/page.techTree.default.tpl
+5. includes/pages/game/ShowResourcesPage.class.php (solo datos nuevos para la
+   vista: almacenamiento actual/máximo, % llenado, balance de energía,
+   recurso principal por instalación y oficiales; sin cambios de lógica)

@@ -1117,6 +1117,26 @@ class FleetFunctions
                         ':timestamp'                            => TIMESTAMP,
                         ':universe'                                     => Universe::current(),
                 ), $newResParams));
+
+                // ============================================
+                // 🆕 v2.4.31 — Misiones de facción: send_fleet
+                // ("Viento en Popa: Envía 3 flotas", "Rápido como el Rayo:
+                // Envía 10 flotas", "Huracán/Torbellino"). Antes enviar flotas
+                // nunca recibía progreso. Cuenta toda flota ENVIADA excepto
+                // espionaje (6) y expedición (15), que tienen su propia acción
+                // en el catálogo de misiones de facción.
+                // Blindado: un fallo aquí nunca impide el envío de la flota.
+                // ============================================
+                if ($fleetMission != 6 && $fleetMission != 15 && (int) $fleetStartOwner > 0) {
+                        try {
+                                if (!class_exists('FactionMissionHelper') && defined('ROOT_PATH')) {
+                                        @require_once ROOT_PATH.'includes/classes/FactionMissionHelper.class.php';
+                                }
+                                if (class_exists('FactionMissionHelper')) {
+                                        FactionMissionHelper::addProgress((int) $fleetStartOwner, 'send_fleet', 'any', 0, 1);
+                                }
+                        } catch (Throwable $e) { /* silencioso */ }
+                }
         }
 }
 ?>

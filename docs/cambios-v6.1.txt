@@ -1,0 +1,69 @@
+# Cambios v6.1 — Menú reorganizado + navegación de flota (rama testeo)
+
+Fecha: 2026-12-07
+
+## 1. Menú izquierdo reorganizado (estilo fotos XNOVA ECOSYSTEM)
+
+Nuevo orden, con el MISMO sistema de acordeón (.msec) y el mismo estilo:
+
+1. 🖥️ **Vista principal** — acceso directo (primer botón; antes se llamaba
+   "Centro de mando" y no existía en el menú). Manda a game.php?page=overview.
+2. 🌍 **Mi planeta** (grupo) — al abrirlo muestra: 🏗️ Edificios,
+   💎 Producción y almacenes.
+3. ⚗️ **Tecnología** (grupo) — al abrirlo muestra: 🔬 Investigación,
+   🌳 Árbol tecnológico.
+4. 🚀 **Flotas y defensa** (grupo) — al abrirlo muestra: 🔧 Hangar,
+   🛡️ Defensas, ⚓ Base de la Flota, 🎯 Simulador de batalla.
+5. 🪐 **Galaxia** — acceso directo a la galaxia.
+6. 🏰 **Alianza** — acceso directo.
+7. 🎖️ **Oficiales** — acceso directo (antes vivía dentro de Tecnología).
+
+Grupos extra que se conservan, debajo y también cerrados por defecto:
+🏪 Comercio (comerciante de flotas y de recursos), 🛠️ Soporte y reglas
+(soporte, reglas, notas), 🧬 Raza y facción, 🛸 MOP y eventos y la barra
+inferior 🛒 Servicios.
+
+REGLA DEL PROPIETARIO CUMPLIDA: TODOS los grupos nacen CERRADOS por defecto;
+el usuario los abre con click (se quitó la clase "open" de todos, incluida
+la barra de Servicios). Hangar/Defensas salieron de "Mi planeta" y el
+Simulador salió de "Tecnología", como en las fotos.
+
+## 2. Sección activa marcada (.nav_active)
+
+- La página actual se marca en el menú: el sub-item activo se pinta con la
+  píldora cian (igual que en las fotos) y la cabeza de su grupo o el acceso
+  directo con borde/texto cian. Los grupos NO se abren solos (siguen la
+  regla de cerrados por defecto).
+- En el Hangar se distingue mode=fleet (Hangar) de mode=defense (Defensas).
+
+## 3. Barra de navegación entre las 4 secciones de flota
+
+La misma barra de pestañas que hicimos en Edificios/Recursos, ahora en las
+4 páginas, para poder navegar entre ellas desde cualquiera:
+
+    [ 🚀 Hangar ] [ 🛡️ Defensas ] [ ⚓ Base de flotas ] [ 🎯 Simulador ]
+
+- En el Hangar/Defensas (page.shipyard.default.tpl): la barra anterior de
+  2 botones pasa a tener los 4; el activo depende de $mode.
+- En la Base de flotas (page.fleetTable.default.tpl): barra insertada justo
+  después del héroe del radar táctico, con "Base de flotas" activo.
+- En el Simulador (page.battleSimulator.default.tpl): barra encima del
+  panel, con "Simulador" activo.
+
+## 4. Hangar: la pestaña elegida ya no se pierde al encolar
+
+- Igual que en edificios/investigaciones: la pestaña activa del hangar
+  (Naves Civiles / Naves de Combate) se guarda en localStorage al hacer
+  click y antes de enviar cualquier formulario, y se restaura al recargar.
+- Si marcas "Naves de Combate" y creas una nave de combate, al ponerse en
+  cola la página recarga y SIGUES en "Naves de Combate" (antes te mandaba
+  a "Naves Civiles").
+
+## Archivos modificados
+
+1. styles/templates/game/main.navigation.tpl (menú v5.0 + CSS .msec_direct
+   y .nav_active + JS de sección activa; grupos cerrados por defecto)
+2. styles/templates/game/page.shipyard.default.tpl (barra de 4 botones +
+   persistencia de pestaña del hangar)
+3. styles/templates/game/page.fleetTable.default.tpl (barra de 4 botones)
+4. styles/templates/game/page.battleSimulator.default.tpl (barra de 4 botones)

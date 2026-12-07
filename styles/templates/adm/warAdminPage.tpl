@@ -296,6 +296,12 @@ select option { background:#0f172a; color:#cbd5e1 }
 
     <div class="astrowara_title">⚔️ Gestión de Guerra WAR</div>
 
+    <div style="text-align:center;padding:4px 0 8px;">
+        <a href="admin.php?page=warconfig" class="astrowara_tab" style="display:inline-block;padding:6px 14px;border:1px solid rgba(0,224,255,.4);border-radius:6px;color:#00e0ff;text-decoration:none;font-weight:700;">
+            ⚙️ Configuración completa WAR (canje, reglas, inscripción, tienda, emblemas)
+        </a>
+    </div>
+
     {if $war_msg}
         <div class="astrowara_msg">✅ {$war_msg}</div>
     {/if}

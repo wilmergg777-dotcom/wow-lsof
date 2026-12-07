@@ -393,6 +393,23 @@ class MissionCasePveBossTournament extends MissionFunctions implements Mission
         );
 
         // ═══════════════════════════════════════════════════════════
+        // ASTROIO v2.4.31 — MISIONES DE FACCIONES / EVENTOS
+        // Aquí el JUGADOR ataca al boss: las unidades NPC destruidas
+        // son unitLost['defender']. Cada atacante recibe progreso de
+        // "Destruye X unidades". Silencioso: nunca rompe el torneo.
+        // ═══════════════════════════════════════════════════════════
+        if ((int) $combatResult['unitLost']['defender'] > 0
+            && class_exists('EventHelper') && method_exists('EventHelper', 'updateProgress')) {
+            foreach ($fleetAttack as $fleetId => $fleetDetail) {
+                $astroioAttackerId = (int) (isset($fleetDetail['player']['id']) ? $fleetDetail['player']['id'] : 0);
+                if ($astroioAttackerId <= 0) continue;
+                try {
+                    EventHelper::updateProgress($astroioAttackerId, 'destroy_units', (int) $combatResult['unitLost']['defender']);
+                } catch (Throwable $e) { /* silencioso */ }
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════
         // 9) Supervivientes del fantasma
         // ═══════════════════════════════════════════════════════════
         $survivingGhostUnits = isset($fleetDefend[$ghostUserId]['unit'])

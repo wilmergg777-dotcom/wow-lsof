@@ -1,0 +1,46 @@
+# Cambios v6.3 — Barra de recursos estilo foto + header limpio
+
+Fecha: 2026-12-07 (rama testeo)
+
+## 1. Barra de recursos del header — idéntica a la foto marcada en rojo
+
+Chips planos (sin caja, contenido directo sobre la barra) en 2 filas,
+cada uno: icono + valor + producción/h + mini barra de progreso de color:
+
+- Fila 1: 🔩 Metal (+/h, barra amarilla), 💎 Cristal (púrpura),
+  ⚗️ Deuterio (cian), 💠 Norio (teal), 🧱 Germanio (rosa).
+- Fila 2: ⚡ Energía como en la foto (valor / capacidad 10866/11592 con
+  barra azul), 🌌 Materia oscura, 💵 NTX-20 y 🎁 Contenedores (mismo
+  estilo de chip).
+- El nombre del recurso se ve al pasar el mouse (tooltip).
+- Sin botón de comerciar en los chips (como la foto); el comercio sigue
+  disponible en su página.
+- La barra se llena con el % del almacén (mismo JS del ticker, IDs
+  current_* y bar_* intactos).
+- Responsive: 3 columnas en tablet, 2 en teléfono.
+
+## 2. Header reorganizado como la foto
+
+- **Izquierda**: selector de planeta en píldora estilo foto (icono de
+  planeta redondo + "Planeta Principal [2:58:4]" + chevron) con las
+  flechas prev/next. Al elegir un planeta del desplegable se cambia
+  (JS existente en base.js).
+- **Derecha**: contador de personas conectadas ahora (pill verde
+  "N Online"), botón de reporte de bugs (se mantiene), campanita de
+  notificaciones y avatar (con su menú).
+- **Se quitaron los demás botones del header**: versión, inicio,
+  imperio, estadísticas, salón de la fama, records, búsqueda, sobre de
+  mensajes, mini torneos, PvP, árbol tecnológico, amigos, banlist, chat,
+  preguntas, ajustes, descargas y el icono de cerrar sesión.
+  Todo eso sigue disponible en el menú lateral, en las pestañas de cada
+  página o en el menú del avatar (cerrar sesión es el último botón ahí).
+- Se retiró también el JS del countdown PvP del header (su botón ya no
+  existe).
+
+## Archivos modificados
+
+1. styles/templates/game/main.topnav.tpl (chips de recursos v6.3 + CSS
+   grid de 2 filas + aplanado de materia oscura/NTX/contenedores)
+2. styles/templates/game/main.navigation_header.tpl (header limpio:
+   solo selector de planeta a la izquierda y conectados + bug +
+   campanita + avatar a la derecha; estilo píldora del selector)

@@ -20,34 +20,30 @@
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<!-- ✅ FIX ASTROIO - responsive móvil -->
-	<style>
-	@media screen and (max-width: 1024px) {
-		html, body {
-			background-color: #1a0a00 !important;
-			background-image: url('./styles/theme/gow/img/bkd_page.jpg') !important;
-			background-size: cover !important;
-			background-repeat: no-repeat !important;
-			background-attachment: fixed !important;
-			background-position: center top !important;
-			min-height: 100vh !important;
-			height: auto !important;
-		}
-		#content, .content, #page, .page, #wrapper, .wrapper, #container, .container {
-			background: transparent !important;
-			background-color: transparent !important;
-		}
-		#menu, .menu, #left, .left, #left_menu, .left_menu, .sidebar {
-			height: fit-content !important;
-			min-height: 0 !important;
-			background: transparent !important;
-			background-color: transparent !important;
-			padding-bottom: 0 !important;
-			margin-bottom: 0 !important;
-		}
+	<!-- ✅ ASTROIO v4.0 - responsive móvil (tema claro SB Admin 2) -->
+<style>
+@media screen and (max-width: 1024px) {
+	html, body {
+		background-color: #f8f9fc !important;
+		background-image: none !important;
+		min-height: 100vh !important;
+		height: auto !important;
 	}
-	</style>
-	<!-- ✅ FIN FIX ASTROIO -->
+	#content, .content, #page, .page, #wrapper, .wrapper, #container, .container {
+		background: transparent !important;
+		background-color: transparent !important;
+	}
+	#menu, .menu, #left, .left, #left_menu, .left_menu, .sidebar {
+		height: fit-content !important;
+		min-height: 0 !important;
+		background: transparent !important;
+		background-color: transparent !important;
+		padding-bottom: 0 !important;
+		margin-bottom: 0 !important;
+	}
+}
+</style>
+<!-- ✅ FIN FIX ASTROIO -->
 
 	<!-- CSS individuales (optimización de CSS combinado eliminada) -->
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
@@ -59,347 +55,317 @@
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/jquery.fancybox.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/validationEngine.jquery.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="./styles/theme/gow/ingame.css?v={$REV}">
+	<!-- SB Admin 2 (estilo XG-Proyect 3.5.0): Nunito + Font Awesome -->
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 	<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
 
-	<!-- ══════════════════════════════════════════════════════════════
-	     ASTROIO ADMIN v3.0.1 — Estilos globales del panel admin
-	     Prefijo: .astroadm_
-	     Acento: 🔷 Cyan (#00e0ff)
-	     FIX v3.0.1:
-	       - Overlay oscuro sobre la imagen del fondo (mejor contraste)
-	       - Contenedores con backdrop semitransparente (legibilidad)
-	       - Inputs, botones y enlaces con reglas GLOBALES
-	       - Text-shadow global para mejor lectura
-	     - Preserva 100% los IDs, clases y JS originales
-	     ══════════════════════════════════════════════════════════════ -->
-	<style>
-	/* ====== Variables globales ====== */
-	:root {
-		--bg-dark:       rgba(11, 16, 30, 0.55);
-		--bg-card:       rgba(15, 23, 42, 0.85);
-		--bg-card-solid: rgba(15, 23, 42, 0.92);
-		--bg-inner:      rgba(0, 0, 0, 0.45);
-		--border-color:  #1e293b;
-		--text-main:     #cbd5e1;
-		--text-muted:    #94a3b8;
-		--text-title:    #ffffff;
-		--accent-blue:   #3b82f6;
-		--accent-cyan:   #00e0ff;
-		--accent-purple: #8b5cf6;
-		--accent-gold:   #fbbf24;
-		--accent-green:  #4aff88;
-		--accent-red:    #ef4444;
-	}
+	<!-- ════════════════════════════════════════════════════════════════
+     ASTROIO ADMIN v4.0 — Tema SB Admin 2 (estilo XG-Proyect 3.5.0)
+     ================================================================
+     · Fondo #f8f9fc, tarjetas blancas, sombra suave y bordes #e3e6f0
+     · Botones/primario #4e73df (btn-primary de SB Admin 2)
+     · Tipografía Nunito; títulos #5a5c69
+     · Preserva 100% los IDs, clases y JS originales
+     ════════════════════════════════════════════════════════════════ -->
+<style>
+/* ====== Variables SB Admin 2 ====== */
+:root {
+	--ast-bg:        #f8f9fc;
+	--ast-card:      #ffffff;
+	--ast-border:    #e3e6f0;
+	--ast-heading:   #5a5c69;
+	--ast-text:      #3d4350;
+	--ast-muted:     #858796;
+	--ast-primary:   #4e73df;
+	--ast-primary-h: #2e59d9;
+	--ast-danger:    #e74a3b;
+	--ast-success:   #1cc88a;
+	--ast-warning:   #f6c23e;
+}
 
-	/* ====== Fondo general del admin ======
-	   La imagen se mantiene visible pero con un OVERLAY OSCURO encima
-	   para que el contenido sea perfectamente legible. */
-	html, body {
-		background-color: #060a14 !important;
-		background-image:
-			linear-gradient(180deg, rgba(6, 10, 20, 0.72), rgba(6, 10, 20, 0.88)),
-			url('./styles/theme/gow/img/bkd_page.jpg') !important;
-		background-size: cover, cover !important;
-		background-repeat: no-repeat, no-repeat !important;
-		background-attachment: fixed, fixed !important;
-		background-position: center top, center top !important;
-		min-height: 100vh;
-		color: var(--text-main);
-		font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
-	}
+/* ====== Fondo general del admin (claro) ====== */
+html, body {
+	background-color: var(--ast-bg) !important;
+	background-image: none !important;
+	min-height: 100vh;
+	color: var(--ast-text);
+	font-family: 'Nunito', -apple-system, 'Segoe UI', Tahoma, Verdana, sans-serif;
+}
 
-	/* ====== Wrapper principal del contenido admin ======
-	   Fondo semitransparente + blur para que todo
-	   el contenido se lea bien sobre la imagen. */
-	body > div:not(#tooltip),
-	body > form,
-	body > table,
-	#content,
-	.content,
-	#page,
-	.page,
-	#wrapper,
-	.wrapper,
-	#container,
-	.container {
-		background: rgba(15, 23, 42, 0.55);
-		backdrop-filter: blur(4px);
-		-webkit-backdrop-filter: blur(4px);
-	}
+/* ====== Wrapper principal del contenido (transparente sobre fondo claro) ====== */
+body > div:not(#tooltip),
+body > form,
+body > table,
+#content,
+.content,
+#page,
+.page,
+#wrapper,
+.wrapper,
+#container,
+.container {
+	background: transparent;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
 
-	/* ====== Tablas admin (genérico) ====== */
-	table.table,
-	table.tablebg,
-	table.admin_table,
-	table.list,
-	table.tablesorter {
-		background: var(--bg-card);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
-		border: 1px solid var(--border-color);
-		border-radius: 12px;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-		overflow: hidden;
-	}
+/* ====== Tablas admin (tarjetas blancas SB) ====== */
+table.table,
+table.tablebg,
+table.admin_table,
+table.list,
+table.tablesorter {
+	background: var(--ast-card);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border: 1px solid var(--ast-border);
+	border-radius: 0.35rem;
+	box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+	overflow: hidden;
+}
 
-	table.table tr th,
-	table.tablebg tr th,
-	table.admin_table tr th,
-	table.list tr th,
-	table.tablesorter thead tr th {
-		background: linear-gradient(135deg, rgba(0, 68, 136, 0.9), rgba(0, 119, 204, 0.9)) !important;
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
-		color: #ffffff !important;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.8px;
-		border-bottom: 1px solid var(--accent-cyan);
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-	}
+table.table tr th,
+table.tablebg tr th,
+table.admin_table tr th,
+table.list tr th,
+table.tablesorter thead tr th {
+	background: var(--ast-bg) !important;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	color: var(--ast-heading) !important;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	border-bottom: 1px solid var(--ast-border);
+	text-shadow: none;
+}
 
-	table.table tr td,
-	table.tablebg tr td,
-	table.admin_table tr td,
-	table.list tr td {
-		border-bottom: 1px solid rgba(30, 41, 59, 0.6);
-		color: var(--text-main);
-	}
+table.table tr td,
+table.tablebg tr td,
+table.admin_table tr td,
+table.list tr td {
+	border-bottom: 1px solid var(--ast-border);
+	color: var(--ast-text);
+}
 
-	table.table tr:hover td,
-	table.tablebg tr:hover td,
-	table.admin_table tr:hover td,
-	table.list tr:hover td,
-	table.tablesorter tbody tr:hover td {
-		background: rgba(0, 204, 255, 0.08) !important;
-	}
+table.table tr:hover td,
+table.tablebg tr:hover td,
+table.admin_table tr:hover td,
+table.list tr:hover td,
+table.tablesorter tbody tr:hover td {
+	background: var(--ast-bg) !important;
+}
 
-	/* ====== Inputs, textarea y select admin (GLOBAL) ====== */
-	input[type="text"],
-	input[type="number"],
-	input[type="password"],
-	input[type="email"],
-	textarea,
-	select {
-		background: rgba(0, 0, 0, 0.55) !important;
-		border: 1px solid rgba(0, 224, 255, 0.3) !important;
-		border-radius: 6px !important;
-		color: #ffffff !important;
-		padding: 6px 10px !important;
-		font-family: inherit !important;
-		outline: none !important;
-		transition: 0.25s ease !important;
-	}
+/* ====== Inputs, textarea y select admin (GLOBAL, estilo SB) ====== */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+textarea,
+select {
+	background: #ffffff !important;
+	border: 1px solid #d1d3e2 !important;
+	border-radius: 0.35rem !important;
+	color: #6e707e !important;
+	padding: 6px 10px !important;
+	font-family: inherit !important;
+	outline: none !important;
+	transition: 0.2s ease !important;
+}
 
-	input[type="text"]:focus,
-	input[type="number"]:focus,
-	input[type="password"]:focus,
-	input[type="email"]:focus,
-	textarea:focus,
-	select:focus {
-		border-color: var(--accent-cyan) !important;
-		box-shadow: 0 0 12px rgba(0, 224, 255, 0.5) !important;
-		background: rgba(0, 0, 0, 0.75) !important;
-	}
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+	border-color: #bac8f3 !important;
+	box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25) !important;
+	background: #ffffff !important;
+}
 
-	/* ====== Botones admin (GLOBAL) ====== */
-	input[type="submit"],
-	input[type="button"],
-	button {
-		background: linear-gradient(135deg, rgba(0, 68, 136, 0.95), rgba(0, 153, 255, 0.95)) !important;
-		border: 1px solid rgba(0, 224, 255, 0.5) !important;
-		border-radius: 8px !important;
-		color: #ffffff !important;
-		padding: 7px 16px !important;
-		font-weight: 700 !important;
-		font-size: 11px !important;
-		text-transform: uppercase !important;
-		letter-spacing: 0.6px !important;
-		cursor: pointer !important;
-		transition: 0.25s ease !important;
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-	}
+/* ====== Botones admin (GLOBAL, btn-primary SB) ====== */
+/* .btn EXACTO de SB Admin 2 (Bootstrap 4): weight 400, 1rem,
+   padding .375rem .75rem, line-height 1.5, radius .35rem */
+input[type="submit"],
+input[type="button"],
+button {
+	background: var(--ast-primary) !important;
+	border: 1px solid var(--ast-primary) !important;
+	border-radius: 0.35rem !important;
+	color: #ffffff !important;
+	padding: 0.375rem 0.75rem !important;
+	font-weight: 400 !important;
+	font-size: 0.875rem !important;
+	line-height: 1.5 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	cursor: pointer !important;
+	transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !important;
+	text-shadow: none;
+}
 
-	input[type="submit"]:hover,
-	input[type="button"]:hover,
-	button:hover {
-		background: linear-gradient(135deg, rgba(0, 102, 204, 0.98), rgba(0, 224, 255, 0.98)) !important;
-		box-shadow: 0 0 16px rgba(0, 224, 255, 0.6) !important;
-		transform: translateY(-2px);
-	}
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:hover {
+	background: #2e59d9 !important;
+	border-color: #2653d4 !important;
+	color: #ffffff !important;
+	transform: none;
+	box-shadow: none !important;
+}
 
-	/* ====== Enlaces admin ====== */
-	#content a,
-	.content a,
-	#page a,
-	.page a {
-		color: var(--accent-cyan);
-		text-decoration: none;
-		transition: 0.2s ease;
-	}
+input[type="submit"]:focus,
+input[type="button"]:focus,
+button:focus {
+	box-shadow: 0 0 0 0.2rem rgba(105, 136, 228, 0.5) !important;
+}
 
-	#content a:hover,
-	.content a:hover,
-	#page a:hover,
-	.page a:hover {
-		color: #ffffff;
-		text-shadow: 0 0 8px rgba(0, 224, 255, 0.6);
-	}
+input[type="submit"]:active,
+input[type="button"]:active,
+button:active { transform: none; }
 
-	/* ====== Títulos admin ====== */
-	h1, h2, h3 {
-		color: var(--text-title);
-		text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(0, 224, 255, 0.3);
-		letter-spacing: 0.5px;
-	}
+/* ====== Enlaces admin ====== */
+#content a,
+.content a,
+#page a,
+.page a {
+	color: var(--ast-primary);
+	text-decoration: none;
+	transition: 0.2s ease;
+}
 
-	/* ====== Texto general admin (mejor legibilidad sobre imagen) ====== */
-	body, p, span, div, td, th, label, b, strong, i, em {
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-	}
+#content a:hover,
+.content a:hover,
+#page a:hover,
+.page a:hover {
+	color: var(--ast-primary-h);
+	text-shadow: none;
+}
 
-	/* ====== Cajas de info/error/éxito ====== */
-	.alert,
-	.message,
-	.info,
-	.error,
-	.success {
-		background: rgba(15, 23, 42, 0.85) !important;
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
-		border: 1px solid var(--border-color);
-		border-radius: 10px;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-		color: var(--text-main);
-	}
+/* ====== Títulos admin (SB heading) ====== */
+h1, h2, h3 {
+	color: var(--ast-heading);
+	text-shadow: none;
+	letter-spacing: 0.3px;
+}
 
-	/* ====== jQuery UI dialogs admin ====== */
-	.ui-dialog {
-		background: rgba(15, 23, 42, 0.95) !important;
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		border: 1px solid rgba(0, 224, 255, 0.4) !important;
-		border-radius: 12px !important;
-		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7) !important;
-	}
-	.ui-dialog .ui-dialog-titlebar {
-		background: linear-gradient(135deg, rgba(0, 68, 136, 0.95), rgba(0, 119, 204, 0.95)) !important;
-		border: none !important;
-		border-bottom: 1px solid var(--accent-cyan) !important;
-		border-radius: 12px 12px 0 0 !important;
-		color: #ffffff !important;
-	}
-	.ui-dialog .ui-dialog-content {
-		color: var(--text-main) !important;
-		background: transparent !important;
-	}
-	.ui-dialog .ui-dialog-buttonpane {
-		background: rgba(0, 0, 0, 0.35) !important;
-		border-top: 1px solid rgba(30, 41, 59, 0.6) !important;
-	}
+/* ====== Texto general admin (sin sombras) ====== */
+body, p, span, div, td, th, label, b, strong, i, em {
+	text-shadow: none;
+}
 
-	/* ====== Tooltip ====== */
-	#tooltip.tip,
-	.tip {
-		background: rgba(15, 23, 42, 0.98) !important;
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
-		border: 1px solid rgba(0, 224, 255, 0.4) !important;
-		border-radius: 8px !important;
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
-		color: var(--text-main) !important;
-	}
+/* ====== Cajas de info/error/éxito ====== */
+.alert,
+.message,
+.info,
+.error,
+.success {
+	background: var(--ast-card) !important;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border: 1px solid var(--ast-border);
+	border-radius: 0.35rem;
+	box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+	color: var(--ast-text);
+}
 
-	/* ====== Scrollbar admin ====== */
-	::-webkit-scrollbar {
-		width: 10px;
-		height: 10px;
-	}
-	::-webkit-scrollbar-track {
-		background: rgba(0, 0, 0, 0.3);
-	}
-	::-webkit-scrollbar-thumb {
-		background: linear-gradient(180deg, rgba(0, 102, 204, 0.8), rgba(0, 224, 255, 0.6));
-		border-radius: 6px;
-		border: 2px solid rgba(0, 0, 0, 0.3);
-	}
-	::-webkit-scrollbar-thumb:hover {
-		background: linear-gradient(180deg, rgba(0, 153, 255, 0.95), rgba(0, 224, 255, 0.9));
-	}
+/* ====== jQuery UI dialogs admin ====== */
+.ui-dialog {
+	background: var(--ast-card) !important;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border: 1px solid var(--ast-border) !important;
+	border-radius: 0.35rem !important;
+	box-shadow: 0 0.5rem 2rem rgba(58, 59, 69, 0.3) !important;
+}
+.ui-dialog .ui-dialog-titlebar {
+	background: var(--ast-bg) !important;
+	border: none !important;
+	border-bottom: 1px solid var(--ast-border) !important;
+	border-radius: 0.35rem 0.35rem 0 0 !important;
+	color: var(--ast-heading) !important;
+}
+.ui-dialog .ui-dialog-content {
+	color: var(--ast-text) !important;
+	background: transparent !important;
+}
+.ui-dialog .ui-dialog-buttonpane {
+	background: var(--ast-bg) !important;
+	border-top: 1px solid var(--ast-border) !important;
+}
 
-	/* ====== Preservar TinyMCE intacto ====== */
-	.mce-tinymce,
-	.mce-panel,
-	.mce-toolbar-grp,
-	.mce-edit-area {
-		background: inherit !important;
-	}
+/* ====== Tooltip ====== */
+#tooltip.tip,
+.tip {
+	background: var(--ast-card) !important;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border: 1px solid var(--ast-border) !important;
+	border-radius: 0.35rem !important;
+	box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.25) !important;
+	color: var(--ast-text) !important;
+}
 
-	/* ====== Preservar tablesorter ====== */
-	.tablesorter thead tr th {
-		cursor: pointer;
-	}
-	.tablesorter thead tr th:hover {
-		background: linear-gradient(135deg, rgba(0, 102, 204, 0.98), rgba(0, 153, 255, 0.98)) !important;
-	}
+/* ====== Scrollbar admin (claro) ====== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #eef0f6; }
+::-webkit-scrollbar-thumb { background: #c5cadb; border-radius: 6px; border: 2px solid #eef0f6; }
+::-webkit-scrollbar-thumb:hover { background: #4e73df; }
 
-	/* ====== Responsive admin (v3.3) ======
-	   Antes: solo radios y botones a 10px (inutilizables en móvil).
-	   Ahora: tablas desplazables, inputs a 16px (evita el zoom de iOS),
-	   botones táctiles de 40px y diálogos que caben en pantalla. */
-	@media (max-width: 768px) {
-		table.table,
-		table.tablebg,
-		table.admin_table,
-		table.list {
-			border-radius: 8px;
-		}
-		#content, .content, #page, .page {
-			width: 100% !important;
-			padding: 6px !important;
-			box-sizing: border-box !important;
-		}
-		table.table, table.tablebg, table.admin_table, table.list {
-			display: block !important;
-			width: 100% !important;
-			overflow-x: auto !important;
-			-webkit-overflow-scrolling: touch !important;
-		}
-		input[type="text"], input[type="password"], input[type="number"],
-		input[type="email"], input[type="date"], input[type="time"], input[type="url"] {
-			width: 100% !important;
-			max-width: 100% !important;
-			box-sizing: border-box !important;
-			font-size: 16px !important;
-			min-height: 38px !important;
-		}
-		select, textarea {
-			max-width: 100% !important;
-			font-size: 16px !important;
-		}
-		input[type="submit"],
-		input[type="button"],
-		button {
-			padding: 9px 14px !important;
-			font-size: 13px !important;
-			min-height: 40px !important;
-		}
-		.ui-dialog {
-			max-width: 94vw !important;
-		}
-		.astroadmtn_title { font-size: 15px !important; letter-spacing: 1px !important; }
-	}
+/* ====== Preservar TinyMCE intacto ====== */
+.mce-tinymce,
+.mce-panel,
+.mce-toolbar-grp,
+.mce-edit-area {
+	background: inherit !important;
+}
 
-	/* ====== Fix responsive móvil (no pisar el original) ====== */
-	@media screen and (max-width: 1024px) {
-		html, body {
-			background-image: url('./styles/theme/gow/img/bkd_page.jpg') !important;
-			background-size: cover !important;
-			background-color: #1a0a00 !important;
-		}
+/* ====== Preservar tablesorter ====== */
+.tablesorter thead tr th { cursor: pointer; }
+.tablesorter thead tr th:hover { background: #eef0f6 !important; }
+
+/* ====== Responsive admin (v4.0) ======
+   Tablas desplazables, inputs a 16px (evita el zoom de iOS),
+   botones táctiles de 40px y diálogos que caben en pantalla. */
+@media (max-width: 768px) {
+	table.table, table.tablebg, table.admin_table, table.list {
+		border-radius: 0.35rem;
 	}
-	</style>
-	<!-- ✅ FIN ASTROIO ADMIN v3.0.1 -->
+	#content, .content, #page, .page {
+		width: 100% !important;
+		padding: 6px !important;
+		box-sizing: border-box !important;
+	}
+	table.table, table.tablebg, table.admin_table, table.list {
+		display: block !important;
+		width: 100% !important;
+		overflow-x: auto !important;
+		-webkit-overflow-scrolling: touch !important;
+	}
+	input[type="text"], input[type="password"], input[type="number"],
+	input[type="email"], input[type="date"], input[type="time"], input[type="url"] {
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+		font-size: 16px !important;
+		min-height: 38px !important;
+	}
+	select, textarea {
+		max-width: 100% !important;
+		font-size: 16px !important;
+	}
+	input[type="submit"], input[type="button"], button {
+		padding: 9px 14px !important;
+		font-size: 13px !important;
+		min-height: 40px !important;
+	}
+	.ui-dialog { max-width: 94vw !important; }
+	.astroadmtn_title { font-size: 15px !important; letter-spacing: 1px !important; }
+}
+</style>
+<!-- ✅ FIN ASTROIO ADMIN v4.0 -->
 
 	<script type="text/javascript">
 	var ServerTimezoneOffset = {$Offset};

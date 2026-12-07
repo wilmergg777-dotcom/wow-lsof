@@ -63,7 +63,7 @@ if (!class_exists('MisticHelper')) {
 class BuildFunctions
 {
 
-    static $bonusList	= array(
+    static $bonusList   = array(
         'Attack',
         'Defensive',
         'Shield',
@@ -142,13 +142,13 @@ class BuildFunctions
         global $resource;
 
         if(!isset($elementPrice)) {
-            $elementPrice	= self::getElementPrice($USER, $PLANET, $Element);
+            $elementPrice       = self::getElementPrice($USER, $PLANET, $Element);
         }
 
-        $overflow	= array();
+        $overflow       = array();
 
         foreach ($elementPrice as $resType => $resPrice) {
-            $available			= isset($PLANET[$resource[$resType]]) ? $PLANET[$resource[$resType]] : $USER[$resource[$resType]];
+            $available                  = isset($PLANET[$resource[$resType]]) ? $PLANET[$resource[$resType]] : $USER[$resource[$resType]];
             $overflow[$resType] = max($resPrice - floor($available), 0);
         }
 
@@ -226,44 +226,60 @@ class BuildFunctions
         // }
         // ============================================
 
-        $price	= array();
+        $price  = array();
         foreach ($reslist['ressources'] as $resType)
         {
             if (!isset($pricelist[$Element]['cost'][$resType])) {
                 continue;
             }
-            $ressourceAmount	= $pricelist[$Element]['cost'][$resType];
+            $ressourceAmount    = $pricelist[$Element]['cost'][$resType];
 
             if ($ressourceAmount == 0) {
                 continue;
             }
 
-            $price[$resType]	= $ressourceAmount;
+            $price[$resType]    = $ressourceAmount;
 
             // ============================================
             // ASTROIO - Aplicar factor (oficiales o BD)
             // ============================================
             if(isset($pricelist[$Element]['factor']) && $pricelist[$Element]['factor'] != 0 && $pricelist[$Element]['factor'] != 1) {
-                $price[$resType]	*= pow($pricelist[$Element]['factor'], $elementLevel);
+                $price[$resType]        *= pow($pricelist[$Element]['factor'], $elementLevel);
             }
             // ============================================
 
             if($forLevel && (in_array($Element, $reslist['fleet']) || in_array($Element, $reslist['defense']) || in_array($Element, $reslist['missile']))) {
-                $price[$resType]	*= $elementLevel;
+                $price[$resType]        *= $elementLevel;
             }
 
             if($forDestroy === true) {
-                $price[$resType]	/= 2;
+                $price[$resType]        /= 2;
             }
 
             // ============================================
             // ASTROIO - Aplicar bono de coste (razas/facciones + místicos)
             // ============================================
             if ($totalCostBonus != 0) {
-                $price[$resType]	= $price[$resType] * (1 + $totalCostBonus);
-                $price[$resType]	= max(0, round($price[$resType]));
+                $price[$resType]        = $price[$resType] * (1 + $totalCostBonus);
+                $price[$resType]        = max(0, round($price[$resType]));
             }
             // ============================================
+        }
+
+        // ============================================
+        // 🆕 AstroIO v2.5.6 — Fábrica de Robots (14): el recurso premium
+        // (Germanium 933) SOLO entra a partir de la mejora al nivel 5.
+        // Los niveles 1 al 4 cuestan únicamente metal (901), cristal (902)
+        // y deuterio (903), tal como pidió el usuario.
+        // Nota de niveles: al MEJORAR, ShowBuildingsPage pasa como $forLevel
+        // el nivel DESTINO (nivel actual + 1), así que $elementLevel = nivel
+        // destino: 1..4 sin premium, 5+ con premium. Al DEMOLER no se pasa
+        // $forLevel y $elementLevel = nivel actual del edificio, de modo que
+        // demoler una fábrica de nivel 1-4 tampoco devuelve premium (nunca
+        // se pagó), y demoler desde el nivel 5 sí lo devuelve a la mitad.
+        // ============================================
+        if ($Element == 14 && isset($price[933]) && $elementLevel <= 4) {
+            unset($price[933]);
         }
 
         return $price;
@@ -292,31 +308,31 @@ class BuildFunctions
     {
         global $resource, $reslist, $requeriments;
 
-        $config	= Config::get($USER['universe']);
+        $config = Config::get($USER['universe']);
 
         $time   = 0;
 
         if(!isset($elementPrice)) {
-            $elementPrice	= self::getElementPrice($USER, $PLANET, $Element, $forDestroy, $forLevel);
+            $elementPrice       = self::getElementPrice($USER, $PLANET, $Element, $forDestroy, $forLevel);
         }
 
-        $elementCost	= 0;
+        $elementCost    = 0;
 
         if(isset($elementPrice[901])) {
-            $elementCost	+= $elementPrice[901];
+            $elementCost        += $elementPrice[901];
         }
 
         if(isset($elementPrice[902])) {
-            $elementCost	+= $elementPrice[902];
+            $elementCost        += $elementPrice[902];
         }
 
         // 🆕 v2.4.0 — el tiempo de construcción pondera también Norium (932)
         // y Germanium (933) con el factor equivalente ×2.5 (mismo criterio atk/k).
         if(isset($elementPrice[932])) {
-            $elementCost	+= $elementPrice[932] * 2.5;
+            $elementCost        += $elementPrice[932] * 2.5;
         }
         if(isset($elementPrice[933])) {
-            $elementCost	+= $elementPrice[933] * 2.5;
+            $elementCost        += $elementPrice[933] * 2.5;
         }
 
         // ============================================
@@ -402,17 +418,17 @@ class BuildFunctions
             }
         }
         // ============================================
-		
-        if	   (in_array($Element, $reslist['build'])) {
-            $time	= $elementCost / ($config->game_speed * (1 + $PLANET[$resource[14]])) * pow(0.5, $PLANET[$resource[15]]) * (1 + $USER['factor']['BuildTime']);
+                
+        if         (in_array($Element, $reslist['build'])) {
+            $time       = $elementCost / ($config->game_speed * (1 + $PLANET[$resource[14]])) * pow(0.5, $PLANET[$resource[15]]) * (1 + $USER['factor']['BuildTime']);
         } elseif (in_array($Element, $reslist['fleet'])) {
-            $time	= $elementCost / ($config->game_speed * (1 + $PLANET[$resource[21]])) * pow(0.5, $PLANET[$resource[15]]) * (1 + $USER['factor']['ShipTime']);
+            $time       = $elementCost / ($config->game_speed * (1 + $PLANET[$resource[21]])) * pow(0.5, $PLANET[$resource[15]]) * (1 + $USER['factor']['ShipTime']);
         } elseif (in_array($Element, $reslist['defense'])) {
-            $time	= $elementCost / ($config->game_speed * (1 + $PLANET[$resource[21]])) * pow(0.5, $PLANET[$resource[15]]) * (1 + $USER['factor']['DefensiveTime']);
+            $time       = $elementCost / ($config->game_speed * (1 + $PLANET[$resource[21]])) * pow(0.5, $PLANET[$resource[15]]) * (1 + $USER['factor']['DefensiveTime']);
         } elseif (in_array($Element, $reslist['tech'])) {
             if(is_numeric($PLANET[$resource[31].'_inter']))
             {
-                $Level	= $PLANET[$resource[31]];
+                $Level  = $PLANET[$resource[31]];
             } else {
                 $Level = 0;
                 foreach($PLANET[$resource[31].'_inter'] as $Levels)
@@ -422,7 +438,7 @@ class BuildFunctions
                 }
             }
 
-            $time	= $elementCost / (1000 * (1 + $Level)) / ($config->game_speed / 2500) * pow(1 - $config->factor_university / 100, $PLANET[$resource[6]]) * (1 + $USER['factor']['ResearchTime']);
+            $time       = $elementCost / (1000 * (1 + $Level)) / ($config->game_speed / 2500) * pow(1 - $config->factor_university / 100, $PLANET[$resource[6]]) * (1 + $USER['factor']['ResearchTime']);
         }
 
         // ============================================
@@ -430,7 +446,7 @@ class BuildFunctions
         // Si el bono es -10%, multiplicamos por 0.9
         // ============================================
         if ($timeBonus != 0 && $time > 0) {
-            $time	= $time * (1 + $timeBonus);
+            $time       = $time * (1 + $timeBonus);
         }
         // ============================================
 
@@ -440,7 +456,7 @@ class BuildFunctions
         // Se aplica SOLO a edificios e investigaciones.
         // ============================================
         if ($vipTimeBonus != 0 && $time > 0) {
-            $time	= $time * (1 + $vipTimeBonus);
+            $time       = $time * (1 + $vipTimeBonus);
         }
         // ============================================
 
@@ -450,7 +466,7 @@ class BuildFunctions
         // Se aplica SOLO a naves (reslist['fleet']).
         // ============================================
         if ($hangarTimeBonus != 0 && $time > 0) {
-            $time	= $time * (1 + $hangarTimeBonus);
+            $time       = $time * (1 + $hangarTimeBonus);
         }
         // ============================================
 
@@ -458,7 +474,7 @@ class BuildFunctions
         // ASTROIO v3.8 - Aplicar bono de tiempo (Místicos)
         // ============================================
         if ($misticTimeBonus != 0 && $time > 0) {
-            $time	= $time * (1 + $misticTimeBonus);
+            $time       = $time * (1 + $misticTimeBonus);
             //$time   = max(1, $time); // Asegurar que no quede en 0 o negativo
         }
         // ============================================
@@ -473,17 +489,17 @@ class BuildFunctions
         // ============================================
         if (!$forDestroy && $time > 0
             && in_array($Element, array(SHIP_ASSAULT_CORVETTE, SHIP_SIEGE_BATTLESHIP, SHIP_SUPER_CARGO))) {
-            $supNivel	= isset($USER['rpg_supervisor']) ? min(5, max(0, (int) $USER['rpg_supervisor'])) : 0;
+            $supNivel   = isset($USER['rpg_supervisor']) ? min(5, max(0, (int) $USER['rpg_supervisor'])) : 0;
             if ($supNivel > 0) {
-                $time	= $time * (1 - ($supNivel * 0.04));
+                $time   = $time * (1 - ($supNivel * 0.04));
             }
         }
         // ============================================
 
         if($forDestroy) {
-            $time	= floor($time * 1300);
+            $time       = floor($time * 1300);
         } else {
-            $time	= floor($time * 3600);
+            $time       = floor($time * 3600);
         }
 
         return max($time, $config->min_build_time);
@@ -491,7 +507,7 @@ class BuildFunctions
 
     public static function isElementBuyable($USER, $PLANET, $Element, $elementPrice = NULL, $forDestroy = false, $forLevel = NULL)
     {
-        $rest	= self::getRestPrice($USER, $PLANET, $Element, $elementPrice);
+        $rest   = self::getRestPrice($USER, $PLANET, $Element, $elementPrice);
         return count(array_filter($rest)) === 0;
     }
 
@@ -500,20 +516,20 @@ class BuildFunctions
         global $resource, $reslist;
 
         if(!isset($elementPrice)) {
-            $elementPrice	= self::getElementPrice($USER, $PLANET, $Element);
+            $elementPrice       = self::getElementPrice($USER, $PLANET, $Element);
         }
 
-        $maxElement	= array();
+        $maxElement     = array();
 
         foreach($elementPrice as $resourceID => $price)
         {
             if(isset($PLANET[$resource[$resourceID]]))
             {
-                $maxElement[]	= floor($PLANET[$resource[$resourceID]] / $price);
+                $maxElement[]   = floor($PLANET[$resource[$resourceID]] / $price);
             }
             elseif(isset($USER[$resource[$resourceID]]))
             {
-                $maxElement[]	= floor($USER[$resource[$resourceID]] / $price);
+                $maxElement[]   = floor($USER[$resource[$resourceID]] / $price);
             }
             else
             {
@@ -522,7 +538,7 @@ class BuildFunctions
         }
 
         if(in_array($Element, $reslist['one'])) {
-            $maxElement[]	= 1;
+            $maxElement[]       = 1;
         }
 
         return min($maxElement);
@@ -534,16 +550,16 @@ class BuildFunctions
 
         if(!isset($Missiles))
         {
-            $Missiles	= array();
+            $Missiles   = array();
 
             foreach($reslist['missile'] as $elementID)
             {
-                $Missiles[$elementID]	= $PLANET[$resource[$elementID]];
+                $Missiles[$elementID]   = $PLANET[$resource[$elementID]];
             }
         }
 
-        $BuildArray  	  	= !empty($PLANET['b_hangar_id']) ? unserialize($PLANET['b_hangar_id']) : array();
-        $MaxMissiles   		= $PLANET[$resource[44]] * 10 * max(Config::get()->silo_factor, 1);
+        $BuildArray             = !empty($PLANET['b_hangar_id']) ? unserialize($PLANET['b_hangar_id']) : array();
+        $MaxMissiles            = $PLANET[$resource[44]] * 10 * max(Config::get()->silo_factor, 1);
 
         foreach($BuildArray as $ElementArray) {
             if(isset($Missiles[$ElementArray[0]]))
@@ -554,8 +570,8 @@ class BuildFunctions
         $MissilesSpace = max(0, $MaxMissiles - $ActuMissiles);
 
         return array(
-            502	=> $MissilesSpace,
-            503	=> floor($MissilesSpace / 2),
+            502 => $MissilesSpace,
+            503 => floor($MissilesSpace / 2),
         );
     }
 
@@ -563,17 +579,17 @@ class BuildFunctions
     {
         global $pricelist;
 
-        $elementBonus	= array();
+        $elementBonus   = array();
 
         foreach(self::$bonusList as $bonus)
         {
-            $temp	= (float) $pricelist[$Element]['bonus'][$bonus][0];
+            $temp       = (float) $pricelist[$Element]['bonus'][$bonus][0];
             if(empty($temp))
             {
                 continue;
             }
 
-            $elementBonus[$bonus]	= $pricelist[$Element]['bonus'][$bonus];
+            $elementBonus[$bonus]       = $pricelist[$Element]['bonus'][$bonus];
         }
 
         return $elementBonus;

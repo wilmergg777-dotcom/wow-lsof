@@ -1,0 +1,29 @@
+# Cambios v6.8 — Menú del avatar exacto, Servicios como submenú y Ayuda con FAQ
+Fecha: 2026-12-07 (rama testeo, tras 773ab63)
+
+## 1. Submenú del avatar (mismo estilo, lista exacta)
+   Imperio · Estadísticas · Top de batalla (antes Salón de la Fama) ·
+   Record · Lista de compañeros (antes Amigos) · Configuración
+   (antes Ajustes) · Cerrar sesión. Se quitó "Bloque de notas"
+   (ya está en Soporte y reglas). Ancho fijo para que no se apriete.
+
+## 2. Menú lateral
+   - "Cerrar sesión" del pie del menú: ELIMINADO (el cierre de sesión
+     queda únicamente en el menú del avatar, como en tu lista).
+   - Servicios: pasa a ser un submenú NORMAL del acordeón, justo
+     debajo de "MOP y eventos" (ya no vive pegado abajo).
+
+## 3. Zona inferior fija del panel (donde estaba Servicios)
+   - Admin Wallet (solo admins, con su aviso ⚠ si faltan datos bancarios)
+   - Administración (solo admins) — AHORA CON ICONO de engranaje SVG
+   - Ayuda (para todos) — botón que abre un modal de PREGUNTAS
+     FRECUENTES con acordeón: cambiar de planeta, producción negativa,
+     NTX-20, contenedores, reportar bug, alianza, imperio/estadísticas
+     y Banco. Se cierra con ✕, clic fuera o ESC.
+
+## Archivos modificados (v6.8)
+1. styles/templates/game/main.navigation_header.tpl  (menú del avatar)
+2. styles/templates/game/main.navigation.tpl         (menú, zona inferior y modal)
+
+## ⚠️ INSTALACIÓN — subir los 2 archivos a sus rutas, vaciar caché de
+Smarty si existe y recargar con Ctrl+F5.

@@ -86,7 +86,71 @@ class WarHelper
                 "SELECT * FROM `" . $p . "war_seasons` WHERE `id` = 1 LIMIT 1"
             );
         }
+
+        // Estado automatico: pausa vencida se reanuda sola y la temporada
+        // vencida se cierra sola abriendo la ventana de canje (3 dias).
+        if (!empty($row)) {
+            $row = self::autoEstado($row);
+        }
         return $row ? $row : array();
+    }
+
+    /**
+     * Estado automatico de la temporada (idempotente y barato):
+     *  - Pausa vencida -> reanuda sola y desplaza la fecha de fin para no
+     *    perder tiempo de temporada.
+     *  - Temporada vencida -> se cierra sola y abre la ventana de canje
+     *    (canje_dias, default 3) para canjear los Puntos War por NTX-20.
+     */
+    private static function autoEstado($s)
+    {
+        $p   = self::prefix();
+        $now = (int)TIMESTAMP;
+
+        // 1) Pausa con fecha de reanudacion vencida
+        if (!empty($s['pausada']) && !empty($s['pausada_hasta']) && $now >= (int)$s['pausada_hasta']) {
+            $extra = 0;
+            if (!empty($s['pausa_inicio'])) {
+                $extra = max(0, (int)$s['pausada_hasta'] - (int)$s['pausa_inicio']);
+            }
+            $sql = "UPDATE `" . $p . "war_seasons` SET `pausada` = 0, `pausa_inicio` = NULL, `pausada_hasta` = NULL, `updated_at` = " . $now;
+            if ($extra > 0 && !empty($s['fecha_fin']) && isset($s['estado']) && $s['estado'] === 'activa') {
+                $sql .= ", `fecha_fin` = `fecha_fin` + " . $extra;
+                $s['fecha_fin'] = (int)$s['fecha_fin'] + $extra;
+            }
+            $sql .= " WHERE `id` = 1";
+            self::db()->query($sql);
+            $s['pausada'] = 0;
+            $s['pausada_hasta'] = null;
+            self::log(0, 'season_auto_resumed', 'Temporada reanudada automaticamente (pausa de ' . $extra . ' s)');
+        }
+
+        // 2) Temporada vencida -> cierre automatico + ventana de canje
+        if (isset($s['estado']) && $s['estado'] === 'activa'
+            && empty($s['pausada'])
+            && !empty($s['fecha_fin']) && $now >= (int)$s['fecha_fin']) {
+
+            $canjeDias = isset($s['canje_dias']) ? max(1, (int)$s['canje_dias']) : 3;
+            $canjeFin  = (int)$s['fecha_fin'] + ($canjeDias * 86400);
+            $nombre    = self::esc(isset($s['nombre_temporada']) ? $s['nombre_temporada'] : '');
+            $inicio    = (int)(isset($s['fecha_inicio']) ? $s['fecha_inicio'] : $now);
+
+            self::db()->query(
+                "INSERT INTO `" . $p . "war_history` (`nombre`, `inicio`, `fin`, `estado_final`, `created_at`)
+                 VALUES ('" . $nombre . "', " . $inicio . ", " . (int)$s['fecha_fin'] . ", 'cerrada_automatica', " . $now . ")"
+            );
+            self::db()->query(
+                "UPDATE `" . $p . "war_seasons`
+                 SET `estado` = 'sin_temporada', `retiros_habilitados` = 1, `canje_fin` = " . $canjeFin . ", `updated_at` = " . $now . "
+                 WHERE `id` = 1"
+            );
+            $s['estado'] = 'sin_temporada';
+            $s['retiros_habilitados'] = 1;
+            $s['canje_fin'] = $canjeFin;
+            self::log(0, 'season_auto_closed', 'Temporada cerrada automaticamente; canje abierto hasta ' . $canjeFin);
+        }
+
+        return $s;
     }
 
     public static function seasonActive()
@@ -147,12 +211,26 @@ class WarHelper
         );
     }
 
-    public static function pauseSeason()
+    /**
+     * Pausa la temporada. Con $hasta (> ahora) se reanuda sola en ese
+     * momento; al reanudarse la fecha de fin se desplaza para no perder
+     * tiempo de temporada.
+     *
+     * @param int $hasta Timestamp de reanudacion automatica (0 = indefinida)
+     */
+    public static function pauseSeason($hasta = 0)
     {
-        $p   = self::prefix();
-        $now = (int)TIMESTAMP;
+        $p     = self::prefix();
+        $now   = (int)TIMESTAMP;
+        $hasta = (int)$hasta;
+
+        if ($hasta > $now) {
+            return (bool)self::db()->query(
+                "UPDATE `" . $p . "war_seasons` SET `pausada` = 1, `pausa_inicio` = " . $now . ", `pausada_hasta` = " . $hasta . ", `updated_at` = " . $now . " WHERE `id` = 1"
+            );
+        }
         return (bool)self::db()->query(
-            "UPDATE `" . $p . "war_seasons` SET `pausada` = 1, `updated_at` = " . $now . " WHERE `id` = 1"
+            "UPDATE `" . $p . "war_seasons` SET `pausada` = 1, `pausa_inicio` = " . $now . ", `pausada_hasta` = NULL, `updated_at` = " . $now . " WHERE `id` = 1"
         );
     }
 
@@ -160,8 +238,79 @@ class WarHelper
     {
         $p   = self::prefix();
         $now = (int)TIMESTAMP;
+
+        // El tiempo pausado se compensa desplazando la fecha de fin
+        $s = self::db()->selectSingle(
+            "SELECT `estado`, `fecha_fin`, `pausa_inicio` FROM `" . $p . "war_seasons` WHERE `id` = 1 LIMIT 1"
+        );
+        $extra = 0;
+        if (!empty($s) && !empty($s['pausa_inicio'])) {
+            $extra = max(0, $now - (int)$s['pausa_inicio']);
+        }
+
+        $sql = "UPDATE `" . $p . "war_seasons` SET `pausada` = 0, `pausa_inicio` = NULL, `pausada_hasta` = NULL";
+        if ($extra > 0 && !empty($s['fecha_fin']) && isset($s['estado']) && $s['estado'] === 'activa') {
+            $sql .= ", `fecha_fin` = `fecha_fin` + " . $extra;
+        }
+        $sql .= ", `updated_at` = " . $now . " WHERE `id` = 1";
+
+        return (bool)self::db()->query($sql);
+    }
+
+    // ============================================================
+    // VENTANA DE CANJE (Puntos War -> NTX-20)
+    // ============================================================
+
+    /**
+     * La ventana de canje esta abierta: temporada terminada (o cerrada por
+     * el admin) y aun dentro de los canje_dias (default 3, ampliables por
+     * el admin). Al empezar una temporada nueva el boton desaparece solo.
+     */
+    public static function canjeDisponible()
+    {
+        $s = self::getSeason();
+        if (empty($s))                              return false;
+        if (self::seasonActive())                   return false;
+        if (empty($s['retiros_habilitados']))       return false;
+        if (empty($s['canje_fin']))                 return false;
+        return TIMESTAMP <= (int)$s['canje_fin'];
+    }
+
+    /** Segundos que le quedan a la ventana de canje (0 = cerrada). */
+    public static function canjeTimeLeft()
+    {
+        $s = self::getSeason();
+        if (empty($s['canje_fin'])) return 0;
+        return max(0, (int)$s['canje_fin'] - (int)TIMESTAMP);
+    }
+
+    /** El admin amplia (o reabre) la ventana de canje N dias mas. */
+    public static function extendCanje($dias)
+    {
+        $dias = (int)$dias;
+        if ($dias <= 0)  $dias = 1;
+        if ($dias > 30)  $dias = 30;
+
+        $s    = self::getSeason();
+        $base = !empty($s['canje_fin']) ? (int)$s['canje_fin'] : (int)TIMESTAMP;
+        if ($base < (int)TIMESTAMP) $base = (int)TIMESTAMP; // si ya vencio, reabre desde ahora
+
+        $p   = self::prefix();
+        $now = (int)TIMESTAMP;
+        $nuevo = $base + ($dias * 86400);
+
         return (bool)self::db()->query(
-            "UPDATE `" . $p . "war_seasons` SET `pausada` = 0, `updated_at` = " . $now . " WHERE `id` = 1"
+            "UPDATE `" . $p . "war_seasons` SET `retiros_habilitados` = 1, `canje_fin` = " . $nuevo . ", `updated_at` = " . $now . " WHERE `id` = 1"
+        );
+    }
+
+    /** Cierra la ventana de canje de inmediato (boton del admin). */
+    public static function cerrarCanje()
+    {
+        $p   = self::prefix();
+        $now = (int)TIMESTAMP;
+        return (bool)self::db()->query(
+            "UPDATE `" . $p . "war_seasons` SET `retiros_habilitados` = 0, `canje_fin` = " . $now . ", `updated_at` = " . $now . " WHERE `id` = 1"
         );
     }
 
@@ -388,6 +537,9 @@ class WarHelper
                 $canDecl = self::canAllyDeclare($rid);
                 if (empty($canDecl['ok'])) continue;
 
+                // Los escudos de la Tienda de Guerra protegen al objetivo
+                if (class_exists('WarShopHelper') && WarShopHelper::isEscudado($rid)) continue;
+
                 $r['damage']   = $dmg;
                 $r['diff']     = abs($dmg - $myDamage);
                 $r['diff_pct'] = ($myDamage > 0)
@@ -416,6 +568,9 @@ class WarHelper
 
                 $canDecl = self::canAllyDeclare($rid);
                 if (empty($canDecl['ok'])) continue;
+
+                // Los escudos de la Tienda de Guerra protegen al objetivo
+                if (class_exists('WarShopHelper') && WarShopHelper::isEscudado($rid)) continue;
 
                 $dmg = self::getAllyDamage($rid);
                 $r['damage']   = $dmg;

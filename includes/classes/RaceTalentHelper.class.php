@@ -380,6 +380,10 @@ class RaceTalentHelper
             return null;
         }
 
+        // ASTROIO v2.5.8 (pedido del dueño): con la MISMA raza NO se pueden
+        // quitar puntos. Solo se añaden. La única forma de rehacer el arbol
+        // es cambiar de raza (wipe total: talentos, puntos y fragmentos a 0).
+
         $choices = self::getChoices($userId);
         $spent   = self::getTotalSpent($choices);
         
@@ -398,7 +402,8 @@ class RaceTalentHelper
                 $pts = isset($choices[$key]) ? (int)$choices[$key] : 0;
 
                 $canAdd = $unlocked && ($available > 0) && ($pts < self::MAX_PER_TALENT);
-                $canRemove = $pts > 0;
+                // v2.5.8: quitar puntos con la misma raza queda PROHIBIDO siempre
+                $canRemove = false;
 
                 $bonusTxt = array();
                 foreach ($def['bonus'] as $col => $val) {
@@ -436,8 +441,11 @@ class RaceTalentHelper
             'rows'      => $rows,
             'spent'     => $spent,
             'available' => $available,       // Puntos para gastar
+            // v2.5.8: cuántos puntos le FALTAN al jugador para llegar a los 11 dados
+            'remaining' => max(0, self::TOTAL_POINTS - $spent),
             'fragments' => $currentFragments, // Fragmentos actuales (ej. 15)
             'fragments_max' => self::FRAGMENTS_PER_POINT, // (ej. 50)
+            'fragments_pct' => ($currentFragments >= self::FRAGMENTS_PER_POINT) ? 100 : round($currentFragments / self::FRAGMENTS_PER_POINT * 100), // v2.5.8: % precalculado (el Smarty del servidor no soporta {math} con funciones)
             'total'     => self::TOTAL_POINTS,
             'max_per'   => self::MAX_PER_TALENT,
             'gate_2'    => self::ROW_GATE[2],
@@ -546,28 +554,18 @@ class RaceTalentHelper
             return array('ok' => true, 'msg' => $found['name'].': '.($pts + 1).'/'.self::MAX_PER_TALENT.' puntos.');
         }
 
-        // remove
-        if ($pts <= 0) {
-            return array('ok' => false, 'msg' => 'Ese talento no tiene puntos que quitar.');
-        }
-
-        self::db()->query(
-            "UPDATE `".$p."user_race_talents`
-             SET `points` = GREATEST(`points` - 1, 0), `updated_at` = '".TIMESTAMP."'
-             WHERE `user_id` = '".$userId."' AND `talent_key` = '".addslashes($talentKey)."' LIMIT 1;"
+        // =========================================================
+        // ASTROIO v2.5.8 — QUITAR PUNTOS QUEDA PROHIBIDO (pedido del dueño):
+        // "Con tu misma raza no puedes quitar y volver a poner puntos
+        // libremente". Los puntos dados son DEFINITIVOS. La única forma de
+        // rehacer el arbol es cambiar de raza: eso borra TODOS los puntos,
+        // talentos y fragmentos (wipe) y hay que ganarlos de nuevo con
+        // misiones desde 0.
+        // =========================================================
+        return array(
+            'ok' => false,
+            'msg' => '⛔ Los puntos puestos son DEFINITIVOS: con tu misma raza no puedes quitar ni rehacer puntos. Solo puedes AÑADIR puntos nuevos. Si quieres rehacer todo el arbol, cambia de raza (perderas TODOS los puntos y talentos y empezarás desde 0 ganándolos de nuevo con misiones).'
         );
-
-        self::db()->query(
-            "UPDATE `".$p."user_race_talent_points`
-             SET `available_points` = `available_points` + 1, `updated_at` = '".TIMESTAMP."'
-             WHERE `user_id` = '".$userId."';"
-        );
-
-        if (class_exists('RaceFactionHelper')) {
-            RaceFactionHelper::clearCache($userId);
-        }
-
-        return array('ok' => true, 'msg' => $found['name'].': '.($pts - 1).'/'.self::MAX_PER_TALENT.' puntos.');
     }
 
     /**

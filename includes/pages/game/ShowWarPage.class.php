@@ -10,6 +10,8 @@ if (!defined('MODE')) { die('Hacking attempt'); }
 
 require_once 'includes/classes/WarHelper.class.php';
 require_once 'includes/classes/WarClimatesHelper.class.php';
+require_once 'includes/classes/WarShopHelper.class.php';
+require_once 'includes/classes/WarEmblemHelper.class.php';
 
 class ShowWarPage extends AbstractGamePage
 {
@@ -44,6 +46,7 @@ class ShowWarPage extends AbstractGamePage
         switch ($ok) {
             case 'declared': $feedbackOk = 'Guerra declarada correctamente.'; break;
             case 'sent':     $feedbackOk = 'Flotas enviadas a la guerra.'; break;
+            case 'emblema':  $feedbackOk = 'Emblema de la alianza actualizado.'; break;
         }
         switch ($err) {
             case 'no_admin':    $feedbackErr = 'No eres administrador de tu alianza.'; break;
@@ -52,6 +55,12 @@ class ShowWarPage extends AbstractGamePage
             case 'create_fail': $feedbackErr = 'No se pudo crear la batalla.'; break;
             case 'empty':       $feedbackErr = 'No seleccionaste ninguna nave ni defensa.'; break;
             case 'no_battle':   $feedbackErr = 'Tu alianza no tiene una guerra activa.'; break;
+            case 'escudo':      $feedbackErr = 'La alianza objetivo tiene un escudo activo de la Tienda de Guerra.'; break;
+            case 'inscripcion': $feedbackErr = 'No se pudo pagar la inscripcion de la temporada (revisa tus recursos o NTX-20).'; break;
+            case 'canje_cerrado':  $feedbackErr = 'La ventana de canje no esta abierta.'; break;
+            case 'canje_sin_puntos': $feedbackErr = 'No tienes Puntos War para canjear.'; break;
+            case 'canje_ya':       $feedbackErr = 'Ya canjeaste en esta temporada.'; break;
+            case 'canje_pool':     $feedbackErr = 'El pool de canje de la temporada no tiene NTX-20 disponible.'; break;
         }
 
         // Sin alianza: mostrar mensaje
@@ -87,6 +96,14 @@ class ShowWarPage extends AbstractGamePage
                 'war_rank_pagination' => array(),
                 'war_chests'      => array(),
                 'war_chests_total'=> 0,
+                'war_my_monedas'  => 0,
+                'war_canje'       => false,
+                'war_canje_left'  => 0,
+                'war_canje_claimed' => false,
+                'war_emb_mine'    => WarEmblemHelper::urlForAlly(0),
+                'war_emb_rival'   => '',
+                'war_emb_catalog' => array(),
+                'war_emb_current' => 1,
                 'war_feedback'    => array('ok' => $feedbackOk, 'err' => $feedbackErr),
             ));
             $this->display('page.war.default.tpl');
@@ -120,6 +137,40 @@ class ShowWarPage extends AbstractGamePage
 
         // Es admin de la alianza?
         $isAllyAdmin = WarHelper::isAllyAdmin($userId, $allyId);
+
+        // ============================================
+        // WAR 3D: monedas, canje, emblemas
+        // ============================================
+        $myMonedas = WarShopHelper::getSaldo($userId);
+
+        $canjeDisponible = WarHelper::canjeDisponible();
+        $canjeLeft       = WarHelper::canjeTimeLeft();
+
+        // Ya canjeo en esta temporada?
+        $canjeClaimed = false;
+        if ($canjeDisponible) {
+            $rowCanje = Database::get()->selectSingle(
+                "SELECT `id` FROM `" . DB_PREFIX . "war_canjes` WHERE `user_id` = " . $userId . " LIMIT 1"
+            );
+            $canjeClaimed = !empty($rowCanje);
+        }
+
+        // Emblemas: mi alianza y el rival de la batalla activa
+        $embMine  = WarEmblemHelper::urlForAlly($allyId);
+        $embRival = '';
+        if (!empty($battle)) {
+            $rivalId = ((int)$battle['atacante_id'] === $allyId)
+                ? (int)$battle['defensor_id']
+                : (int)$battle['atacante_id'];
+            $embRival = WarEmblemHelper::urlForAlly($rivalId);
+        }
+
+        // Catalogo de emblemas para el lider (elige al inicio de temporada)
+        $embCatalog = array();
+        if ($isAllyAdmin) {
+            $embCatalog = WarEmblemHelper::getCatalog();
+        }
+        $embCurrent = WarEmblemHelper::getForAlly($allyId);
 
         // Ranking (top 10) — mini
         $ranking = WarHelper::getRanking(10);
@@ -171,14 +222,12 @@ class ShowWarPage extends AbstractGamePage
             $rankPagination = $rankData['pagination'];
         }
 
-        // Cofres del jugador (solo si tab cofres)
-        $chests      = array();
-        $chestsTotal = 0;
+        // WAR 3D v4.2 — Tab "cofres" ELIMINADA del espacio de batalla.
+        // Los cofres de guerra se abren SOLO desde el sistema de
+        // contenedores (game.php?page=containers). Si alguien entra con
+        // tab=cofres (enlace antiguo), cae a la tab por defecto.
         if ($tab === 'cofres') {
-            $chests      = self::getUserChests($userId);
-            foreach ($chests as $c) {
-                $chestsTotal += (int)$c['total'];
-            }
+            $tab = 'temporada';
         }
 
         // Asignar variables al template
@@ -211,8 +260,16 @@ class ShowWarPage extends AbstractGamePage
             'war_rank_total'  => $rankTotal,
             'war_rank_shown'  => $rankShown,
             'war_rank_pagination' => $rankPagination,
-            'war_chests'      => $chests,
-            'war_chests_total'=> $chestsTotal,
+            'war_chests'      => array(),
+            'war_chests_total'=> 0,
+            'war_my_monedas'  => $myMonedas,
+            'war_canje'       => $canjeDisponible,
+            'war_canje_left'  => $canjeLeft,
+            'war_canje_claimed' => $canjeClaimed,
+            'war_emb_mine'    => $embMine,
+            'war_emb_rival'   => $embRival,
+            'war_emb_catalog' => $embCatalog,
+            'war_emb_current' => $embCurrent,
             'war_feedback'    => array(
                 'ok'  => $feedbackOk,
                 'err' => $feedbackErr,
@@ -253,6 +310,20 @@ class ShowWarPage extends AbstractGamePage
             return;
         }
 
+        // El objetivo no puede tener un escudo de tienda activo
+        if (WarShopHelper::isEscudado($targetId)) {
+            HTTP::redirectTo('game.php?page=war&err=escudo');
+            return;
+        }
+
+        // Inscripcion de la temporada (gratis por defecto, D6: el admin la
+        // fija antes de abrir la temporada)
+        $insc = WarShopHelper::cobrarInscripcion($userId);
+        if (empty($insc['ok'])) {
+            HTTP::redirectTo('game.php?page=war&err=inscripcion');
+            return;
+        }
+
         // Validar que el rival este en la lista sugerida
         $rivals = WarHelper::getRivals($allyId);
         if (!is_array($rivals) || !isset($rivals[$targetId])) {
@@ -266,6 +337,9 @@ class ShowWarPage extends AbstractGamePage
             HTTP::redirectTo('game.php?page=war&err=create_fail');
             return;
         }
+
+        // La alianza protegida que declara primero pierde su escudo
+        WarShopHelper::romperEscudo($allyId);
 
         // Notificar a ambas alianzas
         $myName     = WarHelper::getAllyName($allyId);
@@ -397,6 +471,103 @@ class ShowWarPage extends AbstractGamePage
             (int)$battle['id']);
 
         HTTP::redirectTo('game.php?page=war&tab=temporada&ok=sent');
+    }
+
+    /**
+     * POST: elegir el emblema de la alianza para la temporada (solo lider).
+     * El emblema queda fijo hasta el cierre de la temporada.
+     */
+    public function setEmblema()
+    {
+        global $USER;
+
+        $userId = (int)$USER['id'];
+        $allyId = isset($USER['ally_id']) ? (int)$USER['ally_id'] : 0;
+
+        if ($allyId <= 0 || !WarHelper::isAllyAdmin($userId, $allyId)) {
+            HTTP::redirectTo('game.php?page=war&err=no_admin');
+            return;
+        }
+
+        $emblemaId = (int)HTTP::_GP('emblema_id', 0);
+        $res = WarEmblemHelper::setForAlly($allyId, $emblemaId);
+        if (!empty($res['ok'])) {
+            WarHelper::log($userId, 'emblem_set', 'Emblema ' . $emblemaId . ' para alianza ' . $allyId);
+        }
+        HTTP::redirectTo('game.php?page=war&tab=temporada&ok=emblema');
+    }
+
+    /**
+     * POST: canjear los Puntos War por NTX-20 (solo con la ventana de canje
+     * abierta: temporada terminada y dentro de los canje_dias).
+     * El reparto es proporcional a los Puntos War de cada jugador sobre el
+     * pool NTX-20 de la temporada, y el token entregado es RETIRABLE (D4).
+     * Solo un canje por jugador y temporada; al abrir una temporada nueva
+     * el boton desaparece solo (activateSeason desactiva retiros).
+     */
+    public function canjear()
+    {
+        global $USER;
+
+        $userId = (int)$USER['id'];
+
+        if (!WarHelper::canjeDisponible()) {
+            HTTP::redirectTo('game.php?page=war&tab=canje&err=canje_cerrado');
+            return;
+        }
+
+        $pts = WarHelper::getUserPoints($userId);
+        $misPuntos = (int)(isset($pts['puntos']) ? $pts['puntos'] : 0);
+        if ($misPuntos <= 0) {
+            HTTP::redirectTo('game.php?page=war&tab=canje&err=canje_sin_puntos');
+            return;
+        }
+
+        $db = Database::get();
+        $p  = DB_PREFIX;
+
+        $row = $db->selectSingle(
+            "SELECT `id` FROM `" . $p . "war_canjes` WHERE `user_id` = " . $userId . " LIMIT 1"
+        );
+        if (!empty($row)) {
+            HTTP::redirectTo('game.php?page=war&tab=canje&err=canje_ya');
+            return;
+        }
+
+        $s    = WarHelper::getSeason();
+        $pool = (int)(isset($s['pool_ntx20']) ? $s['pool_ntx20'] : 0);
+        if ($pool <= 0) {
+            HTTP::redirectTo('game.php?page=war&tab=canje&err=canje_pool');
+            return;
+        }
+
+        $rowT = $db->selectSingle(
+            "SELECT COALESCE(SUM(`puntos`), 0) AS t FROM `" . $p . "war_points`"
+        );
+        $total = !empty($rowT) ? (int)$rowT['t'] : 0;
+        if ($total <= 0) {
+            HTTP::redirectTo('game.php?page=war&tab=canje&err=canje_pool');
+            return;
+        }
+
+        $ntx = (int)floor($pool * $misPuntos / $total);
+        if ($ntx <= 0) {
+            HTTP::redirectTo('game.php?page=war&tab=canje&err=canje_pool');
+            return;
+        }
+
+        // Entregar el NTX-20 como RETIRABLE (addNxt20Retirable, D4)
+        require_once 'includes/classes/WalletHelper.class.php';
+        WalletHelper::addNxt20Retirable($userId, $ntx, 'canje_war', 'Canje de Puntos War por NTX-20');
+
+        $now = (int)TIMESTAMP;
+        $db->query(
+            "INSERT INTO `" . $p . "war_canjes` (`user_id`, `temporada_id`, `puntos_canjeados`, `ntx_entregado`, `fecha`)
+             VALUES (" . $userId . ", 1, " . $misPuntos . ", " . $ntx . ", " . $now . ")"
+        );
+        WarHelper::log($userId, 'canje_war', 'Canjeo ' . $misPuntos . ' puntos por ' . $ntx . ' NTX-20');
+
+        HTTP::redirectTo('game.php?page=war&tab=canje&ntx=' . $ntx . '&ok=canje_ok');
     }
 
     /**

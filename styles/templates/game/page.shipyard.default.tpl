@@ -359,15 +359,20 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
         </div>
     </div>
 
-    {* ================== BOTONES SUPERIORES (estilo Banco v2.4.3) ================== *}
+    {* ================== BOTONES SUPERIORES (estilo Banco v2.4.3) ==================
+       v6.1 — Barra de navegación entre las 4 secciones de flota:
+       desde cualquiera (Hangar, Defensas, Base de flotas, Simulador)
+       se puede navegar entre todas, igual que Edificio/Recursos. *}
     <div class="aui_tabs">
         <a href="game.php?page=shipyard" class="aui_tab {if $mode != 'defense'}active{/if}"><i class="fas fa-rocket"></i> Hangar</a>
         <a href="game.php?page=shipyard&amp;mode=defense" class="aui_tab {if $mode == 'defense'}active{/if}"><i class="fas fa-shield-alt"></i> Defensas</a>
+        <a href="game.php?page=fleetTable" class="aui_tab"><i class="fas fa-anchor"></i> Base de flotas</a>
+        <a href="game.php?page=battleSimulator" class="aui_tab"><i class="fas fa-crosshairs"></i> Simulador</a>
     </div>
 
     {* ================== SUB-BOTONES (SOLO EN HANGAR) ================== *}
     {if $mode != 'defense'}
-    <div class="aui_tabs">
+    <div class="aui_tabs" id="shipyard-tabs">
         <div class="aui_tab active" data-filter="civil"><i class="fas fa-space-shuttle"></i> Naves Civiles</div>
         <div class="aui_tab" data-filter="combat"><i class="fas fa-fighter-jet"></i> Naves de Combate</div>
     </div>
@@ -498,11 +503,17 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 
 </div>
 
-{* ================== JAVASCRIPT DE FILTRADO ================== *}
+{* ================== JAVASCRIPT DE FILTRADO (v6.1) ==================
+   v6.1 — La pestaña activa (Naves Civiles / Naves de Combate) se
+   guarda en localStorage al hacer click y antes de enviar cualquier
+   formulario. Al encolar naves la página recarga y el usuario se
+   QUEDA en la pestaña donde estaba: si marcó "Naves de Combate" y
+   crea una nave de combate, NO vuelve a "Naves Civiles". *}
 {if $mode != 'defense'}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const filterBtns = document.querySelectorAll('.aui_tab[data-filter]');
+    var TAB_KEY = 'astroio_tab_shipyard_fleet';
+    const filterBtns = document.querySelectorAll('#shipyard-tabs .aui_tab[data-filter]');
     const cards = document.querySelectorAll('.nexus-card');
 
     function filterCards(filter) {
@@ -515,17 +526,35 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    function activateTab(filter) {
+        filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === filter));
+        filterCards(filter);
+    }
+
     filterBtns.forEach(btn => {
         btn.addEventListener('click', function() {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
             const filter = this.getAttribute('data-filter');
-            filterCards(filter);
+            try { localStorage.setItem(TAB_KEY, filter); } catch (e) {}
+            activateTab(filter);
         });
     });
 
-    // Mostrar "Naves Civiles" por defecto
-    filterCards('civil');
+    // Restaurar la última pestaña usada (evita el salto a "Naves Civiles" tras encolar)
+    let savedTab = null;
+    try { savedTab = localStorage.getItem(TAB_KEY); } catch (e) {}
+    const validTab = Array.from(filterBtns).some(t => t.getAttribute('data-filter') === savedTab);
+    activateTab(validTab ? savedTab : 'civil');
+
+    // Guardar la pestaña activa antes de enviar CUALQUIER formulario
+    // (construir naves / cancelar cola) para conservarla tras el reload
+    document.querySelectorAll('form').forEach(f => {
+        f.addEventListener('submit', function() {
+            const active = document.querySelector('#shipyard-tabs .aui_tab.active');
+            if (active) {
+                try { localStorage.setItem(TAB_KEY, active.getAttribute('data-filter')); } catch (e) {}
+            }
+        });
+    });
 });
 </script>
 {/if}

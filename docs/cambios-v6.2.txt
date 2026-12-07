@@ -1,0 +1,86 @@
+# Cambios v6.2 — Árbol tecnológico nuevo + pantalla de carga + menú del avatar
+
+Fecha: 2026-12-07 (rama testeo)
+
+## 1. Árbol tecnológico restyleado idéntico a la foto de /game/requirements
+
+- **Pestañas** (píldoras): Edificios / Investigación / Flota / Defensa.
+  La elegida se recuerda en localStorage y por defecto entra a Edificios.
+- **Categorías** en cian dentro de cada pestaña, igual que la foto:
+  - Edificios → Recursos, Almacenamiento, Instalaciones, Construcciones Lunares
+  - Investigación → Básico, Propulsión, Combate, Avanzada
+  - Flota → Flota Civil, Flota de Combate
+  - Defensa → Sistemas de defensa, Misiles
+- **Filas CERRADAS por defecto** (chevron ▶). El usuario da click y se
+  expanden mostrando lo que necesita para desarrollar: una línea por
+  requisito con ✗ (rojo) o ✓ (verde) y el nivel "(Nivel 0/1)" / "(Nivel 5/5)".
+- **Estado a la derecha** de cada fila: "✗ Bloqueado" (rojo),
+  "✓ Desbloqueado" (verde) o "Sin requisitos".
+- Click en el nombre abre el modal de información (Dialog.info, se conservó).
+- Se quitó la tabla vieja de estilo púrpura que mostraba todo a la vista.
+
+## 2. Norio y Germanio en el árbol (lo que faltaba)
+
+- **Recursos**: Mina de metal, Mina de cristal, Sintetizador de deuterio,
+  Planta de energía solar, **Mina de Norio (ID 7)**, Planta de fusión y
+  **Mina de Germanio (ID 17)**.
+- **Almacenamiento**: Almacén de Metal, de Cristal, Contenedor de deuterio,
+  **Almacén de Norio (ID 25)** y **Almacén de Germanio (ID 26)**.
+- La agrupación es dinámica: cualquier edificio/nave/investigación nuevo
+  que no esté en los mapas cae en la sección de reserva de su pestaña
+  (Instalaciones / Avanzada / Flota de Combate / Sistemas de defensa),
+  así no se pierde nada en el futuro.
+
+## 3. Pantalla de carga global (foto del logo X brillante)
+
+- Nueva pantalla de carga en TODAS las páginas del juego y también en el
+  login: fondo oscuro, logo X de 4 puntas brillante (SVG con glow y pulso
+  suave), texto de lo que está cargando y barra de progreso con relleno
+  cian — igual a la foto de referencia.
+- Sale en 3 casos:
+  1. **Al logear**: al enviar el formulario de login ("Iniciando
+     sesión...") y mientras carga la vista principal.
+  2. **En cada click** en un enlace interno del juego: la pantalla aparece
+     desde YA (mientras el servidor responde) con el texto según la
+     página destino: "Cargando naves del hangar...", "Cargando
+     defensas...", "Cargando investigaciones...", "Cargando oficiales...",
+     "Cargando vista principal...", etc. El resto de páginas usa
+     "Verificando conexión con el servidor...".
+  3. Al llegar la página nueva, la pantalla sigue visible hasta que la
+     página termina de cargar: la barra llega al final (100%) y pasa a
+     donde iba. Así el usuario sabe que está cargando y no da clicks
+     innecesarios en el navegador.
+- Failsafes: si algo se cuelga, a los 20 segundos se quita sola; el
+  estado se guarda en sessionStorage y se limpia al terminar.
+
+## 4. Menú del avatar (al apretar el avatar, estilo de la foto)
+
+Ahora el desplegable del avatar muestra, con el mismo estilo del menú:
+
+- Cabecera: foto, nombre, rango y puntos del jugador.
+- **💠 Billetera NTX-20** con el saldo disponible del jugador (fila
+  resaltada en cian).
+- **📧 Correo** del jugador.
+- **📍 Posición** actual en el juego [Galaxia:Sistema:Planeta] (se añadió
+  la variable `planetCoords` en AbstractGamePage).
+- Botones: **⚙️ Ajustes**, **👥 Amigos** (buddylist), **📊 Estadísticas**,
+  **🏰 Imperio** (imperium), **🏆 Salón de la Fama** (battleHall),
+  **📈 Records**, **📝 Bloque de notas** (popup).
+- **🚪 Cerrar sesión** — SIEMPRE el último botón, en rojo.
+
+Nota: en este juego "Top de batallas" es el mismo módulo que el Salón de
+la Fama (battleHall), por eso no se duplicó el botón. Los enlaces
+respetan isModuleAvailable (si un módulo está desactivado no sale).
+
+## Archivos modificados
+
+1. includes/pages/game/ShowTechtreePage.class.php (rewritten: agrupación
+   por pestañas/categorías + estado ✗/✓ de cada elemento)
+2. styles/templates/game/page.techTree.default.tpl (rewritten: estilo
+   requirements de la foto, filas plegables cerradas por defecto)
+3. styles/templates/game/main.header.tpl (pantalla de carga global)
+4. styles/templates/login/main.header.tpl (pantalla de carga en el login)
+5. styles/templates/game/main.navigation_header.tpl (menú del avatar v6.2)
+6. styles/templates/game/main.navigation.tpl (CSS de las filas de datos
+   del avatar: billetera/correo/posición)
+7. includes/pages/game/AbstractGamePage.class.php (variable planetCoords)

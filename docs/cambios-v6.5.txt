@@ -1,0 +1,42 @@
+# Cambios v6.5 — Chips EXACTOS a la foto Nexus Legacy + barra superior mínima
+Fecha: 2026-12-07 (rama testeo, tras af20069)
+
+## Qué cambió
+
+1. **Recursos EXACTOS a la foto de referencia (Nexus Legacy)**:
+   chip en UNA línea: icono + valor en negrita + producción (+X/h gris,
+   rojo si es negativa) + barra fina de 48px de color por recurso con brillo.
+   Sin cajas, sin bordes, sin porcentaje en texto: fondo transparente sobre
+   la barra. Grid compacto pegado a la izquierda (5 col escritorio,
+   3 tablet, 2 móvil).
+2. **Barra superior mínima**: se quitó la campanita de notificaciones y el
+   avatar con su menú. Solo quedan: pill de conectados + botón de reporte
+   de bugs, compactos y pegados al borde derecho (ahorro de espacio).
+3. **Cierre de sesión**: como el menú del avatar era el único acceso a
+   logout, se añadió "Cerrar sesión" al PIE del menú lateral (botón rojo,
+   igual que el Logout de la foto de referencia).
+
+## Archivos modificados (v6.5)
+1. styles/templates/game/main.topnav.tpl
+2. styles/templates/game/main.navigation_header.tpl
+3. styles/templates/game/main.navigation.tpl
+4. styles/theme/gow/ingame.css            (de v6.4, sigue incluido)
+5. scripts/game/topnav.js                 (de v6.4, sigue incluido)
+
+## ⚠️ INSTALACIÓN — LEER COMPLETA (por la v6.4 se aplicó a medias)
+
+Tu captura muestra que la v6.4 llegó incompleta al servidor: el header nuevo
+sí se aplicó, pero el main.topnav.tpl y el topnav.js siguieron siendo los
+viejos (por eso viste cajas grandes y el texto "(0%)").
+
+1. Sube TODOS los archivos del zip respetando las rutas exactas:
+   - styles/templates/game/main.topnav.tpl
+   - styles/templates/game/main.navigation_header.tpl
+   - styles/templates/game/main.navigation.tpl
+   - styles/theme/gow/ingame.css
+   - scripts/game/topnav.js
+2. Vacía el cache de plantillas de Smarty si tu servidor lo usa
+   (carpeta cache/ o compile del juego) para forzar el recompilado.
+3. Recarga el juego con Ctrl+F5 (los CSS/JS están cacheados por el navegador).
+4. Comprueba: los recursos deben verse como la foto (una línea con barra
+   fina de color) y arriba solo "N Online" + el botón de bug.

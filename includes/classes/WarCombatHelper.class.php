@@ -26,6 +26,8 @@ if (!defined('MODE')) { die('Hacking attempt'); }
 require_once 'includes/classes/WarHelper.class.php';
 require_once 'includes/classes/WarClimatesHelper.class.php';
 require_once 'includes/classes/AllianceBankHelper.class.php';
+require_once 'includes/classes/WarShopHelper.class.php';
+require_once 'includes/classes/WarCardsHelper.class.php';
 
 class WarCombatHelper
 {
@@ -49,7 +51,7 @@ class WarCombatHelper
      *
      * @return array
      */
-    public static function simulate($navesA, $defA, $navesD, $defD, $climaKey, $allyIdA, $allyIdD)
+    public static function simulate($navesA, $defA, $navesD, $defD, $climaKey, $allyIdA, $allyIdD, $battleId = 0)
     {
         // ------------------------------------------------------
         // 1) Cargar bonuses del BANCO DE ALIANZA
@@ -61,6 +63,25 @@ class WarCombatHelper
         $defBonusA = $bonusA['defense'];
         $atkBonusD = $bonusD['attack'];
         $defBonusD = $bonusD['defense'];
+
+        // ------------------------------------------------------
+        // 1b) Bonos WAR: cartas equipadas + potenciadores +
+        //     Cofre de Alianza (tope total configurable, D7)
+        // ------------------------------------------------------
+        $dobleChanceA = 0;
+        $dobleChanceD = 0;
+        $warA = array('ataque' => 0, 'defensa' => 0, 'blindaje' => 0, 'doble_prob' => 0, 'tope' => 0);
+        $warD = $warA;
+        if ($battleId > 0) {
+            $warA = self::getWarBonuses($allyIdA, $battleId);
+            $warD = self::getWarBonuses($allyIdD, $battleId);
+            $atkBonusA += $warA['ataque'];
+            $defBonusA += ($warA['defensa'] + $warA['blindaje']);
+            $atkBonusD += $warD['ataque'];
+            $defBonusD += ($warD['defensa'] + $warD['blindaje']);
+            $dobleChanceA = (int)$warA['doble_prob'];
+            $dobleChanceD = (int)$warD['doble_prob'];
+        }
 
         // Convertir porcentaje -> multiplicador (13 -> 1.13)
         $multAtkA = 1 + ($atkBonusA / 100);
@@ -112,6 +133,20 @@ class WarCombatHelper
                 $multAtkD * $climaAtk,
                 $multDefD * $climaDef
             );
+
+            // --- Doble ataque (carta equipada, probabilidad limitada al 10%) ---
+            $dobleAUsado = false;
+            $dobleDUsado = false;
+            if ($ronda === 1) {
+                if ($dobleChanceA > 0 && rand(1, 100) <= $dobleChanceA) {
+                    $poderA *= 2;
+                    $dobleAUsado = true;
+                }
+                if ($dobleChanceD > 0 && rand(1, 100) <= $dobleChanceD) {
+                    $poderD *= 2;
+                    $dobleDUsado = true;
+                }
+            }
 
             $totalA = self::totalUnidades($navesA, $defA);
             $totalD = self::totalUnidades($navesD, $defD);
@@ -175,6 +210,8 @@ class WarCombatHelper
                 'bajasD'     => array_merge($bajasDNaves, $bajasDDef),
                 'totalA'     => $totalA,
                 'totalD'     => $totalD,
+                'dobleA'     => $dobleAUsado,
+                'dobleD'     => $dobleDUsado,
             );
 
             // Aplicar bajas
@@ -236,6 +273,12 @@ class WarCombatHelper
                     'attack'  => $atkBonusD,
                     'defense' => $defBonusD,
                 ),
+                'war' => array(
+                    'atacante' => $warA,
+                    'defensor' => $warD,
+                    'dobleA'   => $dobleChanceA,
+                    'dobleD'   => $dobleChanceD,
+                ),
             ),
         );
     }
@@ -269,6 +312,64 @@ class WarCombatHelper
             );
         } catch (Exception $e) {
             return array('attack' => 0, 'defense' => 0);
+        }
+    }
+
+    /**
+     * Bonos WAR de un bando en una batalla concreta:
+     * suma de las cartas equipadas y los potenciadores de cada participante,
+     * mas el Cofre de Alianza, con tope total (tope_bonos, default 15% — D7).
+     * 'doble_prob' es la mejor probabilidad de doble ataque del bando (max 10%).
+     */
+    public static function getWarBonuses($allyId, $battleId)
+    {
+        $out = array('ataque' => 0, 'defensa' => 0, 'blindaje' => 0, 'doble_prob' => 0, 'tope' => 0);
+        $allyId   = (int)$allyId;
+        $battleId = (int)$battleId;
+        if ($allyId <= 0 || $battleId <= 0) return $out;
+
+        try {
+            $tope = 15;
+            $s = WarHelper::getSeason();
+            if (!empty($s['tope_bonos'])) {
+                $tope = max(0, min(100, (int)$s['tope_bonos']));
+            }
+            $out['tope'] = $tope;
+
+            $p = DB_PREFIX;
+            $rows = Database::get()->select(
+                "SELECT `user_id` FROM `{$p}war_participants`
+                 WHERE `battle_id` = {$battleId} AND `alliance_id` = {$allyId}"
+            );
+            if (!$rows) return $out;
+
+            $atk = 0; $def = 0; $blind = 0; $doble = 0;
+            foreach ($rows as $r) {
+                $uid = (int)$r['user_id'];
+                if ($uid <= 0) continue;
+
+                if (class_exists('WarCardsHelper')) {
+                    $b = WarCardsHelper::getBonosEquipados($uid);
+                    $atk   += (int)$b['ataque'];
+                    $def   += (int)$b['defensa'];
+                    $blind += (int)$b['blindaje'];
+                    $doble  = max($doble, (int)$b['doble_prob']);
+                }
+                if (class_exists('WarShopHelper')) {
+                    $atk += WarShopHelper::getBonoUser($uid);
+                }
+            }
+            if (class_exists('WarShopHelper')) {
+                $atk += WarShopHelper::getBonoAlly($allyId);
+            }
+
+            $out['ataque']     = min($tope, $atk);
+            $out['defensa']    = min($tope, $def);
+            $out['blindaje']   = min($tope, $blind);
+            $out['doble_prob'] = min(10, $doble);
+            return $out;
+        } catch (Exception $e) {
+            return array('ataque' => 0, 'defensa' => 0, 'blindaje' => 0, 'doble_prob' => 0, 'tope' => 0);
         }
     }
 

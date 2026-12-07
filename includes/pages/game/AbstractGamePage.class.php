@@ -964,6 +964,23 @@ abstract class AbstractGamePage
 
                 $themeSettings  = $THEME->getStyleSettings();
 
+                // ═══ FIX v2.4.31 campana de notificaciones ═══
+                // El contador vivía en $USER['messages'], que NADIE actualizaba en
+                // este proyecto (PlayerUtil::sendMessage no toca esa columna y el
+                // login tampoco la recalcula): la campana se quedaba con el valor
+                // viejo (0 o 1) aunque hubiera 5 mensajes sin leer. Ahora se cuenta
+                // EN VIVO en cada render de la cabecera.
+                $astroioUnreadMessages = 0;
+                try {
+                        $astroioUnreadMessages = (int) $db->selectSingle(
+                                "SELECT COUNT(*) AS c FROM %%MESSAGES%% WHERE message_owner = :uid AND message_unread = 1 AND message_deleted IS NULL;",
+                                array(':uid' => $USER['id']),
+                                'c'
+                        );
+                } catch (Exception $e) {
+                        $astroioUnreadMessages = (int) (isset($USER['messages']) ? $USER['messages'] : 0);
+                }
+
                 // ═══ AstroIO: datos del submenú del avatar (foto 1: datos, puntos, billetera, idioma) ═══
                 self::astroio_ensureAvatarColumn();
                 $UserPoints = 0;
@@ -980,7 +997,7 @@ abstract class AbstractGamePage
                         'userLangs'                     => $LNG->getAllowedLangs(false),
                         'userLang'                      => isset($USER['lang']) ? $USER['lang'] : $LNG->getLanguage(),
                         'PlanetSelect'          => $PlanetSelect,
-                        'new_message'           => $USER['messages'],
+                        'new_message'           => $astroioUnreadMessages,
                         'vacation'                      => $USER['urlaubs_modus'] ? _date($LNG['php_tdformat'], $USER['urlaubs_until'], $USER['timezone']) : false,
                         'delete'                        => $USER['db_deaktjava'] ? sprintf($LNG['tn_delete_mode'], _date($LNG['php_tdformat'], $USER['db_deaktjava'] + ($config->del_user_manually * 86400)), $USER['timezone']) : false,
                         'darkmatter'            => $USER['darkmatter'],
@@ -1003,6 +1020,8 @@ abstract class AbstractGamePage
                         'onlineNow'                     => $onlineNow,
                         'totalCount'            => $totalCount,
                         'ntx20'                         => isset($USER['ntx20']) ? (int)$USER['ntx20'] : 0,
+                        // v6.2 — Posición actual del jugador para el menú del avatar
+                        'planetCoords'          => '[' . (int)$PLANET['galaxy'] . ':' . (int)$PLANET['system'] . ':' . (int)$PLANET['planet'] . ']',
                         // ✅ AstroIO v1.6 — Total de contenedores (genérico + común + raro + legendario)
                         'containers'            => $totalContainers,
                         // 🆕 AstroIO — Doble Riel (Nacional / Internacional)

@@ -1,0 +1,38 @@
+# Cambios v6.6 — EL CULPABLE REAL de los recursos rotos + campanita y avatar devueltos
+Fecha: 2026-12-07 (rama testeo, tras 3934ef4)
+
+## El bug real (por eso nunca viste los recursos como la foto)
+
+El archivo styles/templates/game/main.navigation.tpl (el menú lateral)
+tenía un bloque de estilos viejo "ASTROIO v4.6 — TOPBAR estilo XNOVA" que
+pisaba los chips del topnav, porque el menú lateral se carga DESPUÉS de la
+barra de recursos en la página:
+
+   #header .res-box { flex-direction: column !important; ... }
+   #header .res-box .res-bar { width: 100% !important; ... }
+
+Eso convertía los chips en columnas apiladas y estiraba la barra de
+almacén a todo lo ancho (las cajas turquesa/rosa gigantes de tu captura).
+EL BLOQUE ESTÁ ELIMINADO.
+
+## Además
+
+1. La campanita y el avatar VUELVEN a la barra superior (no debieron
+   quitarse: malentendido de la v6.5). Derecha = Online + bug + campanita
+   + avatar, compactos pegados al borde.
+2. Se conserva "Cerrar sesión" al pie del menú lateral (también estaba en
+   el menú del avatar).
+
+## Archivos modificados (v6.6)
+1. styles/templates/game/main.navigation.tpl   ← EL CULPABLE REAL
+2. styles/templates/game/main.navigation_header.tpl  (campanita + avatar restaurados)
+
+## ⚠️ INSTALACIÓN — subir TODOS los archivos de este zip
+   - styles/templates/game/main.topnav.tpl          (v6.5, sin cambios ahora)
+   - styles/templates/game/main.navigation_header.tpl
+   - styles/templates/game/main.navigation.tpl
+   - styles/theme/gow/ingame.css
+   - scripts/game/topnav.js
+   Vacía el caché de Smarty si existe, y recarga el juego con Ctrl+F5.
+   Importante: tu captura mostraba que en el servidor el main.topnav.tpl
+   seguía siendo el viejo. Sube TODOS los archivos, no solo algunos.

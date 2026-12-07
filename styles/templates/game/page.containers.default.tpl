@@ -759,69 +759,267 @@
         </div>
     {/if}
 
-    {* ============ 4 CAJAS DE APERTURA ============ *}
-    <div class="cn_boxes_grid">
+    {* ═══════════════════════════════════════════════════════════════
+       WAR 3D v4.2 — CAJAS EN 3D (mockup WAR estilo 3D v4)
+       El arte isométrico ES el botón: dale click al contenedor para
+       abrirlo. Ya no hay botones de texto "Abrir".
+       ═══════════════════════════════════════════════════════════════ *}
+    <h3 class="iso_sec_title">📦 Contenedores del juego</h3>
+    <div class="iso_grid">
 
-        {* ─────── CAJA 1: CONTENEDOR GENÉRICO ─────── *}
-        <div class="cn_box_container type-generic">
-            <span class="cn_box_icon{if $containersCount <= 0} disabled{/if}">📦</span>
-            <div class="cn_box_title">Contenedor Genérico</div>
-            <div class="cn_box_mult">Multiplicador x1</div>
-            <div class="cn_box_count">{$containersCount}</div>
+        {* ─────── CONTENEDOR GENÉRICO ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-com">
+            <input type="hidden" name="action" value="open">
+            <button type="submit" class="iso_art" {if $containersCount <= 0}disabled{/if} title="Abrir Contenedor">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#155e8a"/><stop offset="1" stop-color="#081a2c"/></linearGradient>
+                        <linearGradient id="cbAt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22a7d8"/><stop offset="1" stop-color="#155e8a"/></linearGradient>
+                        <radialGradient id="cbAg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(125,211,252,.5)"/><stop offset="1" stop-color="rgba(125,211,252,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#06101d"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbAg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbA)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbAt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#0a2033"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#0e2a40"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(125,211,252,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#7dd3fc"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#06101d"/>
+                </svg>
+                <span class="iso_code">CG-00</span>
+                <span class="iso_cnt">x{$containersCount}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Contenedor</span>
+                <span class="nm">Multiplicador x1</span>
+                <span class="fg">Recursos según tu producción por hora</span>
+            </div>
+        </form>
 
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="open">
-                <button type="submit" class="cn_open_btn" {if $containersCount <= 0}disabled{/if}>
-                    🎁 Abrir Contenedor
-                </button>
-            </form>
-        </div>
+        {* ─────── COFRE COMÚN ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-com">
+            <input type="hidden" name="action" value="open_common">
+            <button type="submit" class="iso_art" {if $boxCommon <= 0}disabled{/if} title="Abrir Cofre Común">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a5c"/><stop offset="1" stop-color="#081a2c"/></linearGradient>
+                        <linearGradient id="cbBt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38b6ff"/><stop offset="1" stop-color="#0f3a5c"/></linearGradient>
+                        <radialGradient id="cbBg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(56,182,255,.5)"/><stop offset="1" stop-color="rgba(56,182,255,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#08101d"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbBg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbB)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbBt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#0d2537"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#12314a"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(125,211,252,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#7dd3fc"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#08101d"/>
+                </svg>
+                <span class="iso_code">CG-01</span>
+                <span class="iso_cnt">x{$boxCommon}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Cofre común</span>
+                <span class="nm">Multiplicador x2</span>
+                <span class="fg">20–40% de tu producción por hora</span>
+            </div>
+        </form>
 
-        {* ─────── CAJA 2: COFRE COMÚN ─────── *}
-        <div class="cn_box_container type-common">
-            <span class="cn_box_icon{if $boxCommon <= 0} disabled{/if}">📦</span>
-            <div class="cn_box_title">Cofre Común</div>
-            <div class="cn_box_mult">Multiplicador x2</div>
-            <div class="cn_box_count">{$boxCommon}</div>
+        {* ─────── COFRE RARO ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-rar">
+            <input type="hidden" name="action" value="open_rare">
+            <button type="submit" class="iso_art" {if $boxRare <= 0}disabled{/if} title="Abrir Cofre Raro">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a6e"/><stop offset="1" stop-color="#0a0f2e"/></linearGradient>
+                        <linearGradient id="cbCt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f9dff"/><stop offset="1" stop-color="#1c2a6e"/></linearGradient>
+                        <radialGradient id="cbCg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(143,157,255,.5)"/><stop offset="1" stop-color="rgba(143,157,255,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#0a0d24"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbCg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbC)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbCt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#131c44"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#1a2456"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(143,157,255,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#8f9dff"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#0a0d24"/>
+                </svg>
+                <span class="iso_code">CG-02</span>
+                <span class="iso_cnt">x{$boxRare}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Cofre raro</span>
+                <span class="nm">Multiplicador x5</span>
+                <span class="fg">40–60% de tu producción por hora</span>
+            </div>
+        </form>
 
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="open_common">
-                <button type="submit" class="cn_open_btn" {if $boxCommon <= 0}disabled{/if}>
-                    📦 Abrir Cofre Común
-                </button>
-            </form>
-        </div>
+        {* ─────── COFRE LEGENDARIO ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-leg">
+            <input type="hidden" name="action" value="open_legendary">
+            <button type="submit" class="iso_art" {if $boxLegendary <= 0}disabled{/if} title="Abrir Cofre Legendario">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3406"/><stop offset="1" stop-color="#1c1202"/></linearGradient>
+                        <linearGradient id="cbDt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient>
+                        <radialGradient id="cbDg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,209,102,.5)"/><stop offset="1" stop-color="rgba(255,209,102,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#120c03"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbDg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbD)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbDt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#241703"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#3a2608"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(255,209,102,.65)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#ffd166"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#120c03"/>
+                </svg>
+                <span class="iso_code">CG-03</span>
+                <span class="iso_cnt">x{$boxLegendary}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Cofre legendario</span>
+                <span class="nm">Multiplicador x7</span>
+                <span class="fg">80–100% de tu producción por hora</span>
+            </div>
+        </form>
 
-        {* ─────── CAJA 3: COFRE RARO ─────── *}
-        <div class="cn_box_container type-rare">
-            <span class="cn_box_icon{if $boxRare <= 0} disabled{/if}">💎</span>
-            <div class="cn_box_title">Cofre Raro</div>
-            <div class="cn_box_mult">Multiplicador x5</div>
-            <div class="cn_box_count">{$boxRare}</div>
+    </div>
 
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="open_rare">
-                <button type="submit" class="cn_open_btn" {if $boxRare <= 0}disabled{/if}>
-                    💎 Abrir Cofre Raro
-                </button>
-            </form>
-        </div>
+    <h3 class="iso_sec_title">⚔️ Contenedores de Guerra WAR</h3>
+    <div class="iso_grid">
 
-        {* ─────── CAJA 4: COFRE LEGENDARIO ─────── *}
-        <div class="cn_box_container type-legendary">
-            <span class="cn_box_icon{if $boxLegendary <= 0} disabled{/if}">👑</span>
-            <div class="cn_box_title">Cofre Legendario</div>
-            <div class="cn_box_mult">Multiplicador x7</div>
-            <div class="cn_box_count">{$boxLegendary}</div>
+        {* ─────── WAR: CONTENEDOR ESTÁNDAR ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-com">
+            <input type="hidden" name="action" value="open_war_estandar">
+            <button type="submit" class="iso_art" {if $boxWarEstandar <= 0}disabled{/if} title="Abrir Contenedor Estándar">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3a5c"/><stop offset="1" stop-color="#081a2c"/></linearGradient>
+                        <linearGradient id="cbEt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0f3a5c"/></linearGradient>
+                        <radialGradient id="cbEg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(125,211,252,.5)"/><stop offset="1" stop-color="rgba(125,211,252,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#08101d"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbEg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbE)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbEt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#0d2537"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#12314a"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(125,211,252,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#7dd3fc"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#08101d"/>
+                </svg>
+                <span class="iso_code">CT-01</span>
+                <span class="iso_cnt">x{$boxWarEstandar}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Contenedor estándar</span>
+                <span class="nm">Caja de suministros</span>
+                <span class="fg">Monedas de Guerra · cofres WAR · cartas</span>
+            </div>
+        </form>
 
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="open_legendary">
-                <button type="submit" class="cn_open_btn" {if $boxLegendary <= 0}disabled{/if}>
-                    👑 Abrir Cofre Legendario
-                </button>
-            </form>
-        </div>
+        {* ─────── WAR: CONTENEDOR REFORZADO ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-epi">
+            <input type="hidden" name="action" value="open_war_reforzado">
+            <button type="submit" class="iso_art" {if $boxWarReforzado <= 0}disabled{/if} title="Abrir Contenedor Reforzado">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2470"/><stop offset="1" stop-color="#150a2e"/></linearGradient>
+                        <linearGradient id="cbFt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b2470"/></linearGradient>
+                        <radialGradient id="cbFg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(192,132,252,.5)"/><stop offset="1" stop-color="rgba(192,132,252,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#0c0720"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbFg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbF)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbFt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#1a0f3a"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#241452"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(192,132,252,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#c084fc"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#0c0720"/>
+                </svg>
+                <span class="iso_code">CT-02</span>
+                <span class="iso_cnt">x{$boxWarReforzado}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Contenedor reforzado</span>
+                <span class="nm">Caja sellada</span>
+                <span class="fg">Premios de guerra mejorados</span>
+            </div>
+        </form>
 
+        {* ─────── WAR: CONTENEDOR DE TEMPORADA (solo con temporada activa) ─────── *}
+        <form method="post" action="game.php?page=containers" class="iso_card k-leg">
+            <input type="hidden" name="action" value="open_war_temporada">
+            <button type="submit" class="iso_art" {if $boxWarTemporada <= 0 || !$warTemporadaActiva}disabled{/if} title="Abrir Contenedor de Temporada">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3406"/><stop offset="1" stop-color="#1c1202"/></linearGradient>
+                        <linearGradient id="cbGt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient>
+                        <radialGradient id="cbGg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(255,209,102,.5)"/><stop offset="1" stop-color="rgba(255,209,102,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#120c03"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbGg)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbG)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbGt)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#241703"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#3a2608"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(255,209,102,.65)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#ffd166"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#120c03"/>
+                </svg>
+                <span class="iso_code">CT-03</span>
+                <span class="iso_cnt">x{$boxWarTemporada}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Contenedor de temporada</span>
+                <span class="nm">Caja de guerra</span>
+                <span class="fg">{if $warTemporadaActiva}Temporada activa: premios mejorados{else}Se abre solo con temporada WAR activa{/if}</span>
+            </div>
+        </form>
+
+    </div>
+
+    {* ═══════════════════════════════════════════════════════════════
+       WAR 3D v4.2 — COFRES DE GUERRA (I-VII)
+       Antes vivían en el espacio de batalla (tab cofres de la WAR);
+       ahora SOLO se abren aquí, con el mismo estilo 3D y click.
+       ═══════════════════════════════════════════════════════════════ *}
+    <h3 class="iso_sec_title">🎁 Cofres de Guerra <small class="iso_sec_sub">(ganados en las guerras · click para abrir)</small></h3>
+    <div class="iso_grid">
+        {foreach $warChests as $c}
+        <form method="post" action="game.php?page=containers" class="iso_card {if $c.tipo == 'VII'}k-leg{elseif $c.tipo == 'VI'}k-mit{elseif $c.tipo == 'V'}k-epi{elseif $c.tipo == 'IV'}k-rar{else}k-com{/if}">
+            <input type="hidden" name="action" value="open_chest_{$c.tipo}">
+            <button type="submit" class="iso_art" {if $c.total <= 0}disabled{/if} title="Abrir Cofre de Guerra {$c.tipo}">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbH{$c@index}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{if $c.tipo == 'VII'}#4a3406{elseif $c.tipo == 'VI'}#5c1a24{elseif $c.tipo == 'V'}#3b2470{elseif $c.tipo == 'IV'}#1c2a6e{else}#0f3a5c{/if}"/><stop offset="1" stop-color="{if $c.tipo == 'VII'}#1c1202{elseif $c.tipo == 'VI'}#1c060c{elseif $c.tipo == 'V'}#150a2e{elseif $c.tipo == 'IV'}#0a0f2e{else}#081a2c{/if}"/></linearGradient>
+                        <linearGradient id="cbHt{$c@index}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{if $c.tipo == 'VII'}#ffd166{elseif $c.tipo == 'VI'}#fb7185{elseif $c.tipo == 'V'}#c084fc{elseif $c.tipo == 'IV'}#8f9dff{else}#7dd3fc{/if}"/><stop offset="1" stop-color="{if $c.tipo == 'VII'}#8a5c10{elseif $c.tipo == 'VI'}#5c1a24{elseif $c.tipo == 'V'}#3b2470{elseif $c.tipo == 'IV'}#1c2a6e{else}#0f3a5c{/if}"/></linearGradient>
+                        <radialGradient id="cbHg{$c@index}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba({if $c.tipo == 'VII'}255,209,102{elseif $c.tipo == 'VI'}251,113,133{elseif $c.tipo == 'V'}192,132,252{elseif $c.tipo == 'IV'}143,157,255{else}125,211,252{/if},.5)"/><stop offset="1" stop-color="rgba({if $c.tipo == 'VII'}255,209,102{elseif $c.tipo == 'VI'}251,113,133{elseif $c.tipo == 'V'}192,132,252{elseif $c.tipo == 'IV'}143,157,255{else}125,211,252{/if},0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#0a0e1c"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbHg{$c@index})"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbH{$c@index})"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbHt{$c@index})"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#0a1426"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#0f1b31"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba({if $c.tipo == 'VII'}255,209,102{elseif $c.tipo == 'VI'}251,113,133{elseif $c.tipo == 'V'}192,132,252{elseif $c.tipo == 'IV'}143,157,255{else}125,211,252{/if},.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="{if $c.tipo == 'VII'}#ffd166{elseif $c.tipo == 'VI'}#fb7185{elseif $c.tipo == 'V'}#c084fc{elseif $c.tipo == 'IV'}#8f9dff{else}#7dd3fc{/if}"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#0a0e1c"/>
+                </svg>
+                <span class="iso_code">WAR-{$c.tipo}{if $c.rarro} ⭐{/if}</span>
+                <span class="iso_cnt">x{$c.total}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Cofre {$c.tipo}</span>
+                <span class="nm">{if $c.tipo == 'VII'}Legendario{elseif $c.tipo == 'VI'}Épico{elseif $c.tipo == 'V'}Raro{elseif $c.tipo == 'IV'}Poco común{else}Común{/if}</span>
+                <span class="fg">Metal · cristal · deuterio según su tier</span>
+            </div>
+        </form>
+        {/foreach}
+    </div>
+
+    <div class="cn_info_box" style="margin-top:10px;">
+        <span class="info_title">📋 Contenido estimado por tier (metal / cristal / deuterio)</span>
+        Cofre I: 10K / 5K / 1K · Cofre II: 50K / 25K / 5K · Cofre III: 200K / 100K / 20K ·
+        Cofre IV: 1M / 500K / 100K · Cofre V: 5M / 2.5M / 500K · Cofre VI: 25M / 12M / 2.5M ·
+        Cofre VII: 100M / 50M / 10M.
     </div>
 
     {* ============ v5.0 — COFRES CLIMÁTICOS ============ *}
@@ -834,58 +1032,94 @@
         <strong>El buff se fija al lanzar la flota</strong> (si expira en vuelo, se sigue aplicando).
     </div>
 
-    <div class="cn_climate_grid">
+    <div class="iso_grid iso_grid_clima">
 
         {* ─────── COFRE CLIMÁTICO MENOR ─────── *}
-        <div class="cn_climate_container type-minor">
-            <span class="cn_climate_icon{if $boxClimateMinor <= 0} disabled{/if}">🌤️</span>
-            <div class="cn_box_title">Estabilizador Menor</div>
-            <div class="cn_climate_effect">
-                Reduce a la mitad los <strong>factores negativos</strong> del clima.
+        <form method="post" action="game.php?page=containers" class="iso_card k-ver">
+            <input type="hidden" name="action" value="activate_climate_minor">
+            <button type="submit" class="iso_art" {if $boxClimateMinor <= 0}disabled{/if} title="Activar Estabilizador Menor">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbK1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3a26"/><stop offset="1" stop-color="#06160f"/></linearGradient>
+                        <linearGradient id="cbK1t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0d3a26"/></linearGradient>
+                        <radialGradient id="cbK1g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(74,255,136,.5)"/><stop offset="1" stop-color="rgba(74,255,136,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#071510"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbK1g)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbK1)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbK1t)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#0a2a1c"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#0e3325"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(74,255,136,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#4aff88"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#071510"/>
+                </svg>
+                <span class="iso_code">CL-01</span>
+                <span class="iso_cnt">x{$boxClimateMinor}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Estabilizador menor</span>
+                <span class="nm">Reduce factores negativos a la mitad</span>
+                <span class="fg">Buff de 24 h · click para activar</span>
             </div>
-            <div class="cn_climate_count">{$boxClimateMinor}</div>
-
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="activate_climate_minor">
-                <button type="submit" class="cn_climate_btn" {if $boxClimateMinor <= 0}disabled{/if}>
-                    🌤️ Activar
-                </button>
-            </form>
-        </div>
+        </form>
 
         {* ─────── COFRE CLIMÁTICO MAYOR ─────── *}
-        <div class="cn_climate_container type-major">
-            <span class="cn_climate_icon{if $boxClimateMajor <= 0} disabled{/if}">🌈</span>
-            <div class="cn_box_title">Estabilizador Mayor</div>
-            <div class="cn_climate_effect">
-                <strong>Neutraliza</strong> todos los factores negativos del clima.
+        <form method="post" action="game.php?page=containers" class="iso_card k-cya">
+            <input type="hidden" name="action" value="activate_climate_major">
+            <button type="submit" class="iso_art" {if $boxClimateMajor <= 0}disabled{/if} title="Activar Estabilizador Mayor">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbK2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#061620"/></linearGradient>
+                        <linearGradient id="cbK2t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+                        <radialGradient id="cbK2g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(34,211,238,.5)"/><stop offset="1" stop-color="rgba(34,211,238,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#061620"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbK2g)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbK2)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbK2t)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#0a2430"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#0e2f3f"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(34,211,238,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#22d3ee"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#061620"/>
+                </svg>
+                <span class="iso_code">CL-02</span>
+                <span class="iso_cnt">x{$boxClimateMajor}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Estabilizador mayor</span>
+                <span class="nm">Neutraliza TODOS los factores negativos</span>
+                <span class="fg">Buff de 24 h · click para activar</span>
             </div>
-            <div class="cn_climate_count">{$boxClimateMajor}</div>
-
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="activate_climate_major">
-                <button type="submit" class="cn_climate_btn" {if $boxClimateMajor <= 0}disabled{/if}>
-                    🌈 Activar
-                </button>
-            </form>
-        </div>
+        </form>
 
         {* ─────── COFRE CLIMÁTICO DOMINIO ─────── *}
-        <div class="cn_climate_container type-dominion">
-            <span class="cn_climate_icon{if $boxClimateDominion <= 0} disabled{/if}">⚡</span>
-            <div class="cn_box_title">Dominio Climático</div>
-            <div class="cn_climate_effect">
-                <strong>Convierte</strong> los negativos en positivos (+15%).
+        <form method="post" action="game.php?page=containers" class="iso_card k-vio">
+            <input type="hidden" name="action" value="activate_climate_dominion">
+            <button type="submit" class="iso_art" {if $boxClimateDominion <= 0}disabled{/if} title="Activar Dominio Climático">
+                <svg viewBox="0 0 100 78" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="cbK3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a8a"/><stop offset="1" stop-color="#12081f"/></linearGradient>
+                        <linearGradient id="cbK3t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4a2a8a"/></linearGradient>
+                        <radialGradient id="cbK3g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(167,139,250,.5)"/><stop offset="1" stop-color="rgba(167,139,250,0)"/></radialGradient>
+                    </defs>
+                    <rect width="100" height="78" fill="#0e0722"/>
+                    <ellipse cx="50" cy="66" rx="34" ry="8" fill="url(#cbK3g)"/>
+                    <path d="M50 22 L78 34 L78 58 L50 70 L22 58 L22 34 Z" fill="url(#cbK3)"/>
+                    <path d="M50 22 L78 34 L50 46 L22 34 Z" fill="url(#cbK3t)"/>
+                    <path d="M22 34 L50 46 L50 70 L22 58 Z" fill="#1c1035"/>
+                    <path d="M50 46 L78 34 L78 58 L50 70 Z" fill="#26154a"/>
+                    <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba(167,139,250,.6)" stroke-width="1.6" fill="none"/>
+                    <rect x="43" y="38" width="14" height="10" rx="2" fill="#a78bfa"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#0e0722"/>
+                </svg>
+                <span class="iso_code">CL-03</span>
+                <span class="iso_cnt">x{$boxClimateDominion}</span>
+            </button>
+            <div class="iso_body">
+                <span class="lv">Dominio climático</span>
+                <span class="nm">Convierte los negativos en positivos (+15%)</span>
+                <span class="fg">Buff de 24 h · click para activar</span>
             </div>
-            <div class="cn_climate_count">{$boxClimateDominion}</div>
-
-            <form method="post" action="game.php?page=containers" style="display:block;width:100%;">
-                <input type="hidden" name="action" value="activate_climate_dominion">
-                <button type="submit" class="cn_climate_btn" {if $boxClimateDominion <= 0}disabled{/if}>
-                    ⚡ Activar
-                </button>
-            </form>
-        </div>
+        </form>
 
     </div>
 
@@ -989,5 +1223,139 @@
     setInterval(updateTimer, 1000);
 })();
 </script>
+
+{* ===== WAR 3D: capa visual 3D del sistema de contenedores ===== *}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+{literal}
+<style>
+/* Contenedores con acabado 3D (paneles de cristal + neon) */
+#content .cn_box_container {
+    border: 1px solid rgba(94,180,255,.3) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(180deg, rgba(22,40,70,.85), rgba(12,22,42,.92)) !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+#content .cn_box_container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 18px rgba(80,180,255,.35), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+#content .cn_box_container .cn_box_icon {
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.55));
+    font-size: 40px;
+}
+/* Contenedores nuevos WAR: acento dorado */
+#content .cn_box_container.cn_war_box {
+    border-color: rgba(255,215,110,.55) !important;
+    background: linear-gradient(180deg, rgba(70,55,15,.55), rgba(30,22,8,.85)) !important;
+}
+#content .cn_box_container.cn_war_box .cn_open_btn {
+    border-color: rgba(255,215,110,.7);
+    background: linear-gradient(180deg, rgba(190,140,30,.6), rgba(120,80,15,.7));
+    box-shadow: 0 0 12px rgba(255,190,60,.4);
+}
+#content .cn_box_container.cn_war_box .cn_open_btn:disabled {
+    filter: grayscale(.6);
+    opacity: .5;
+}
+@media (max-width: 768px) {
+    #content .cn_box_container .cn_box_icon { font-size: 32px; }
+    #content .cn_box_container { border-radius: 12px !important; }
+}
+</style>
+{/literal}
+
+{* ═══════════════════════════════════════════════════════════════
+   WAR 3D v4.2 — CSS de las tarjetas isométricas (mockup WAR v4)
+   El ARTE es el botón: click en el contenedor = abrir. Sin botones.
+   ═══════════════════════════════════════════════════════════════ *}
+{literal}
+<style>
+.iso_sec_title {
+    color: #eaf2ff; text-transform: uppercase; letter-spacing: .18em;
+    font-weight: 900; font-size: 14px; margin: 26px 0 12px 0;
+    display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(90deg, #00f0ff, #8b5cf6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.iso_sec_title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(0,240,255,.35), transparent); }
+.iso_sec_sub { font-size: 10.5px; letter-spacing: .05em; text-transform: none; color: #8fa3c8; -webkit-text-fill-color: #8fa3c8; }
+
+.iso_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 14px;
+}
+.iso_grid_clima { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.iso_card {
+    border-radius: 16px; padding: 10px;
+    background: linear-gradient(160deg, #161b3a, #0c1026);
+    border: 2px solid; display: flex; flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
+    transform-style: preserve-3d;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, .55);
+}
+.iso_card:hover { transform: rotateX(-5deg) rotateY(6deg) translateY(-3px); box-shadow: 0 22px 40px rgba(0,0,0,.6); }
+
+/* El ARTE es el botón de apertura */
+button.iso_art {
+    position: relative; border-radius: 10px; overflow: hidden;
+    height: 118px; padding: 0 !important; border: 0 !important;
+    background: none !important; cursor: pointer; display: block; width: 100%;
+    transition: transform .2s ease, filter .2s ease;
+}
+button.iso_art svg { width: 100%; height: 100%; display: block; }
+button.iso_art:after {
+    content: ""; position: absolute; inset: 0; border-radius: 10px;
+    background: radial-gradient(120% 100% at 50% 38%, transparent 52%, rgba(0,0,0,.55) 100%);
+}
+button.iso_art:hover:not(:disabled) { transform: scale(1.03); }
+button.iso_art:focus-visible { outline: 2px solid #00f0ff; outline-offset: 2px; }
+button.iso_art:disabled { cursor: not-allowed; filter: grayscale(.65); opacity: .55; transform: none !important; }
+.iso_card.k-leg button.iso_art:not(:disabled):before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,235,180,.22) 45%, transparent 60%);
+}
+
+.iso_code {
+    position: absolute; top: 6px; left: 6px; z-index: 2;
+    font-size: 10px; font-weight: 900; letter-spacing: .08em;
+    background: rgba(5,8,20,.8); color: #bfe9ff;
+    padding: 2px 7px; border-radius: 6px; font-variant-numeric: tabular-nums;
+}
+.iso_cnt {
+    position: absolute; top: 6px; right: 6px; z-index: 2;
+    font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums;
+    background: linear-gradient(90deg, #00f0ff, #57e6ff); color: #031018;
+    padding: 2px 8px; border-radius: 999px;
+}
+.iso_card button.iso_art:disabled ~ .iso_body .iso_none,
+.iso_card .iso_body .fg { color: #8fa3c8; }
+
+.iso_body { padding: 8px 4px 2px; display: flex; flex-direction: column; gap: 3px; }
+.iso_body .lv { font-size: 10.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: inherit; }
+.iso_body .nm { font-weight: 800; font-size: clamp(12.5px, 2.9vw, 14px); color: #eaf2ff; }
+.iso_body .fg { font-size: clamp(10.5px, 2.4vw, 11.5px); color: #8fa3c8; }
+
+/* Colores por rareza (mockup WAR v4) */
+.iso_card.k-com { border-color: #7dd3fc; } .iso_card.k-com .lv { color: #7dd3fc; }
+.iso_card.k-rar { border-color: #8f9dff; } .iso_card.k-rar .lv { color: #8f9dff; }
+.iso_card.k-epi { border-color: #c084fc; } .iso_card.k-epi .lv { color: #c084fc; text-shadow: 0 0 12px rgba(192,132,252,.5); }
+.iso_card.k-leg { border-color: #ffd166; } .iso_card.k-leg .lv { color: #ffd166; text-shadow: 0 0 12px rgba(255,209,102,.5); }
+.iso_card.k-mit { border-color: #fb7185; } .iso_card.k-mit .lv { color: #fb7185; text-shadow: 0 0 12px rgba(251,113,133,.5); }
+.iso_card.k-ver { border-color: #4aff88; } .iso_card.k-ver .lv { color: #4aff88; }
+.iso_card.k-cya { border-color: #22d3ee; } .iso_card.k-cya .lv { color: #22d3ee; }
+.iso_card.k-vio { border-color: #a78bfa; } .iso_card.k-vio .lv { color: #a78bfa; }
+
+@media (max-width: 520px) {
+    .iso_grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    button.iso_art { height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .iso_card:hover { transform: none; }
+}
+</style>
+{/literal}
 
 {/block}

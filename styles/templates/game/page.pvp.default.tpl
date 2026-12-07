@@ -621,4 +621,133 @@
     </p>
 </div>
 
+{literal}
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ASTROIO v4.3 — PIEL "WAR 3D" PARA EL SISTEMA PvP (hub)
+   Mismo lenguaje visual que la Tienda de Guerra y los Contenedores
+   (mockup WAR estilo 3D v4): tarjetas glass con tilt 3D, chips,
+   botones cian/naranja con base 3D, títulos con degradado neón.
+   Append-only: los IDs, forms y JS quedan intactos.
+   ═══════════════════════════════════════════════════════════════ */
+.astropvp_wrap { background: transparent !important; box-shadow: none !important; border: none !important; }
+
+/* Título del hero con degradado neón */
+.aui_hero_title h2 {
+	background: linear-gradient(90deg, #fff, #00f0ff 55%, #8b5cf6);
+	-webkit-background-clip: text; background-clip: text; color: transparent;
+	text-shadow: none !important; font-weight: 900;
+}
+
+/* Badge de saldo → chip cian */
+.astropvp_balance_badge {
+	background: rgba(10,16,32,.6) !important;
+	border: 1px solid rgba(0,240,255,.4) !important;
+	border-radius: 999px !important;
+	color: #7ee9ff !important;
+	box-shadow: 0 0 14px rgba(0,240,255,.25) !important;
+}
+.astropvp_balance_badge .moneda { color: #ffd166 !important; font-weight: 900; }
+
+/* Pestañas → chips del mockup */
+.astropvp_tabs { gap: 8px !important; background: transparent !important; border: none !important; padding: 6px 0 !important; }
+.astropvp_tab {
+	background: rgba(10,16,32,.6) !important;
+	border: 1px solid rgba(143,163,200,.35) !important;
+	color: #8fa3c8 !important;
+	border-radius: 999px !important;
+	padding: 7px 15px !important;
+	font-weight: 700 !important;
+	text-shadow: none !important;
+	box-shadow: none !important;
+	transition: .2s;
+}
+.astropvp_tab:hover { color: #eaf2ff !important; border-color: rgba(0,240,255,.45) !important; }
+.astropvp_tab.main {
+	color: #031018 !important;
+	background: linear-gradient(90deg,#00f0ff,#57e6ff) !important;
+	border-color: transparent !important;
+	box-shadow: 0 0 14px rgba(0,240,255,.5) !important;
+}
+
+/* Tarjetas de resumen → .prod del mockup (tilt 3D) */
+.astropvp_cards_grid { gap: 14px !important; }
+.astropvp_card {
+	display: flex; flex-direction: column;
+	background: linear-gradient(160deg, #161b3a, #0c1026) !important;
+	border: 2px solid rgba(143,163,200,.3) !important;
+	border-radius: 16px !important;
+	box-shadow: 0 16px 30px rgba(0,0,0,.55) !important;
+	transition: transform .25s ease, box-shadow .25s ease !important;
+	transform-style: preserve-3d;
+	backdrop-filter: none !important;
+}
+.astropvp_card:hover { transform: rotateX(-4deg) rotateY(5deg) translateY(-4px) !important; box-shadow: 0 22px 40px rgba(0,0,0,.6) !important; }
+.astropvp_card.arenas      { border-color: #7dd3fc !important; }
+.astropvp_card.tournaments { border-color: #ffd166 !important; }
+.astropvp_card.myarena     { border-color: #fb7185 !important; }
+.astropvp_card.achievements{ border-color: #c084fc !important; }
+.astropvp_card_title {
+	color: #eaf2ff !important;
+	font-weight: 900 !important;
+	letter-spacing: .14em !important;
+	text-transform: uppercase !important;
+	text-shadow: none !important;
+}
+.astropvp_card.arenas .astropvp_card_title       { color: #7dd3fc !important; }
+.astropvp_card.tournaments .astropvp_card_title  { color: #ffd166 !important; }
+.astropvp_card.myarena .astropvp_card_title      { color: #fb7185 !important; }
+.astropvp_card.achievements .astropvp_card_title { color: #c084fc !important; }
+.astropvp_card_body { color: #a8b3cf !important; }
+.astropvp_card_body b { color: #eaf2ff !important; }
+.hi-gold { color: #ffd166 !important; }
+.hi-blue { color: #7dd3fc !important; }
+.hi-green { color: #4aff88 !important; }
+.hi-purple { color: #c084fc !important; }
+.hi-red { color: #fb7185 !important; }
+.astropvp_card_icon { font-size: 26px !important; text-shadow: 0 0 18px rgba(0,240,255,.4) !important; }
+
+/* Botones de las tarjetas → .btn del mockup (base 3D) */
+.astropvp_btn {
+	display: inline-block; text-align: center;
+	font-weight: 900 !important; font-size: 12.5px !important;
+	color: #031018 !important; border-radius: 10px !important;
+	padding: 9px 10px !important; text-decoration: none !important;
+	background: linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8) !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 5px 0 #0b7290, 0 9px 20px rgba(0,240,255,.35) !important;
+	text-shadow: none !important; border: none !important; transition: .15s;
+}
+.astropvp_btn:hover { filter: brightness(1.08); }
+.astropvp_btn.tournaments, .astropvp_btn.myarena, .astropvp_btn.achievements {
+	color: #fff !important;
+	background: linear-gradient(180deg,#ffb26b,#ff7a18 55%,#d95f0a) !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 5px 0 #8a3c07, 0 9px 20px rgba(255,122,24,.35) !important;
+}
+
+/* Panel de estadísticas → panel glass del WAR */
+.astropvp_stats_box {
+	background: rgba(10,16,32,.6) !important;
+	border: 1px solid rgba(0,240,255,.35) !important;
+	border-radius: 16px !important;
+	backdrop-filter: blur(10px) !important;
+	-webkit-backdrop-filter: blur(10px) !important;
+	box-shadow: 0 22px 44px rgba(0,0,0,.55) !important;
+}
+.astropvp_stats_box_title {
+	background: linear-gradient(90deg, #7ee9ff, #8b5cf6);
+	-webkit-background-clip: text; background-clip: text; color: transparent;
+	text-shadow: none !important;
+}
+.astropvp_stat {
+	background: #101a30 !important;
+	border: 1px solid #1e2a44 !important;
+	border-radius: 10px !important;
+}
+.astropvp_stat_value { color: #7ee9ff !important; font-weight: 900 !important; font-variant-numeric: tabular-nums; text-shadow: none !important; }
+.astropvp_stat_label { color: #8fa3c8 !important; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.astropvp_subtitle { color: #8fa3c8 !important; text-shadow: none !important; }
+.astropvp_footer { color: #556677 !important; text-shadow: none !important; }
+</style>
+{/literal}
+
 {/block}

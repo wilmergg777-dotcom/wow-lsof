@@ -1,0 +1,73 @@
+══════════════════════════════════════════════════════════════════
+  ASTROIO v7.2 — PANEL: CERO EMOJIS + ORGANIZACIÓN DE BOTONES
+  (indicación del propietario — lista para PROBAR)
+══════════════════════════════════════════════════════════════════
+
+1) CERO EMOJIS EN TODO EL PANEL (iconos dibujados por código)
+   • Todos los iconos del menú lateral son ahora SVG dibujados en
+     código (clase .mico), igual que los del sistema de Mensajes.
+   • También la cabecera: los iconos que se veían VACÍOS (Font
+     Awesome apuntaba a un CSS borrado) ahora son SVG propios.
+   • Incluye: alertas de Ataque/Espionaje/Transporte, icono PvP de
+     la cabecera, menú del avatar (Billetera, Correo, Posición,
+     Ajustes, Amigos, Estadísticas, Imperio, Salón de la Fama,
+     Records, Notas, Cerrar sesión), punto verde/gris de los
+     miembros de la alianza (ahora círculo CSS) y badges de
+     cuenta regresiva PvE/PvP (quedaron solo texto, el color lo
+     pone el estado).
+   • Verificado con escáner automático: 0 caracteres emoji en
+     main.navigation.tpl y main.navigation_header.tpl.
+
+2) ALIANZA: AHORA ES UN SUBMENÚ
+   Antes: botón suelto "Alianza" en el menú.
+   Ahora: grupo plegable "Alianza" ▾
+            └ Alianza        (game.php?page=alliance)
+   El submenú se llama "Alianza", igual que el botón que guarda.
+   Al estar en la página de la alianza, el grupo se marca en cyan.
+
+3) EL SUBMENÚ "RAZA Y Facción" AHORA SE LLAMA "OFICIALES"
+   Antes: grupo "Raza y facción" con Raza y Facción, y el botón
+          Oficiales suelto más arriba.
+   Ahora: grupo "Oficiales" ▾
+            └ Oficiales      (game.php?page=officier)
+            └ Raza           (game.php?page=race)
+            └ Facción        (game.php?page=faction)
+   El botón suelto de Oficiales desaparece (vive dentro del grupo).
+
+4) ORDEN COMPLETO DEL MENÚ LATERAL (como queda en v7.2)
+   ├ Centro de Mando          (vista principal)
+   ├ Mi planeta ▾             Edificios · Producción y almacenes
+   ├ Tecnología ▾             Investigación · Árbol tecnológico
+   ├ Flotas y defensa ▾       Hangar · Defensas · Base de flotas · Simulador
+   ├ Galaxia ▾                Mapa · Eventos PvE · PvP
+   ├ Alianza ▾                Alianza                    ← NUEVO submenú
+   ├ Comercio ▾               Comerciantes de flotas · Comerciante
+   ├ Competencia ▾            Puntuación · Salón de la Fama · Récords · Top de Batalla
+   ├ Oficiales ▾              Oficiales · Raza · Facción  ← renombrado
+   ├ MOP y eventos ▾          Eventos · Pase de Batalla · Tareas · Mini Torneos ·
+   │                          La Cueva Pirata · Rifas · Lotería · Golpea al Topo ·
+   │                          Memoria Navideña · Guerra WAR · Reportar Bug
+   ├ [lista de miembros de la alianza, si tienes]
+   └ MERCADO ▾                Mercado · Tienda NTX-20 · Banco · VIP Prime
+     Admin Wallet (solo admins con $)
+     Administración (admins) · Contenedores · Referidos · Ayuda
+
+5) CABECERA (barra superior) — iconos que vuelven a verse
+   Inicio · Imperio · Puntuación · Salón de la Fama · Récords ·
+   Bugs · Búsqueda · Mensajes (con badge) · Mini Torneos ·
+   ◄ planeta ► selector · PvP (swords) · Árbol · Amigos ·
+   Sancionados · Chat · Ayuda · Ajustes · Descargas ·
+   N Online · Campana (con badge de no leídos + panel) · Avatar.
+
+CÓMO PROBAR
+   1. Refresca el juego con Ctrl+F5 (los .tpl van con ?v=REV).
+   2. Mira el menú: NO debe verse NINGÚN emoji; todo son iconos
+      de línea dibujados por código.
+   3. Abre el grupo "Alianza": dentro está el botón Alianza.
+   4. Abre el grupo "Oficiales": dentro están Oficiales, Raza y
+      Facción; comprueba que las 3 páginas abren bien.
+   5. Mira la barra superior: todos los iconos deben verse (antes
+      varios salían vacíos). Pulsa la campana: el panel de
+      notificaciones sigue igual (SVG, sin emojis).
+   6. Móvil: el botón de desplegar la barra usa chevron SVG.
+══════════════════════════════════════════════════════════════════

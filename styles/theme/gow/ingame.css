@@ -127,13 +127,15 @@ select {
         padding: 5px;
 }
 
+/* v6.4: sin ancho fijo — el selector de planeta se muestra COMPLETO */
 #planetSelectorWrapper {
-        width:145px;
+        width: auto;
 }
 
 #planetSelector {
         margin: 4px 0px;
-        width:145px;
+        width: auto;
+        max-width: 320px;
 }
 
 /* Resources */

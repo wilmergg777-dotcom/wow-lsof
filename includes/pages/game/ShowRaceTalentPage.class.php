@@ -109,10 +109,15 @@ class ShowRaceTalentPage extends AbstractGamePage
             'rows'            => $structure['rows'],
             'spent'           => $structure['spent'],
             'available'       => $structure['available'],
+            'remaining'       => $structure['remaining'],
             'total_points'    => $structure['total'],
             'max_per'         => $structure['max_per'],
             'gate_2'          => $structure['gate_2'],
             'gate_3'          => $structure['gate_3'],
+            // v2.5.8: fragmentos de misiones visibles en la página
+            'fragments'       => $structure['fragments'],
+            'fragments_max'   => $structure['fragments_max'],
+            'fragments_pct'   => $structure['fragments_pct'],
 
             // Bonus
             'talent_bonus'    => $bonusList,

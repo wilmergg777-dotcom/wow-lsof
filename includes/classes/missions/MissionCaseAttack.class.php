@@ -920,10 +920,49 @@ HTML;
 
         $destroyedUnits = (int)$combatResult['unitLost']['defender'];
 
+        // ============================================
+        // 🆕 v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
+        // Reemplaza el hook antiguo que solo llamaba a safeUpdateEventProgress:
+        // ahora updateCombatProgress alimenta TAMBIÉN las misiones de facción
+        // (destroy_units personal/global) y cuenta las NAVES GRANDES destruidas
+        // para destroy_ships_large ("Cazador de Flotas", "Devastador", etc.).
+        // Las naves grandes se estiman con la composición inicial del defensor
+        // (ronda 0) multiplicada por la proporción de bajas totales del defensor.
+        // ============================================
+        $largeUnitsDestroyed = 0;
+        try {
+                $__LARGE_IDS = array(207, 211, 213, 214, 215, 216, 217, 218, 219, 220, 226);
+                $__rounds    = isset($combatResult['rw']) && is_array($combatResult['rw']) ? $combatResult['rw'] : array();
+                $__initDef   = (!empty($__rounds[0]) && isset($__rounds[0]['defenders']) && is_array($__rounds[0]['defenders'])) ? $__rounds[0]['defenders'] : array();
+                $__initLarge = 0;
+                $__initTotal = 0;
+                foreach ($__initDef as $__defFleet) {
+                        if (!is_array($__defFleet) || !isset($__defFleet['unit']) || !is_array($__defFleet['unit'])) continue;
+                        foreach ($__defFleet['unit'] as $__sid => $__cnt) {
+                                $__cnt = (int) $__cnt;
+                                if ($__cnt <= 0) continue;
+                                $__initTotal += $__cnt;
+                                if (in_array((int) $__sid, $__LARGE_IDS)) $__initLarge += $__cnt;
+                        }
+                }
+                if ($__initLarge > 0 && $__initTotal > 0) {
+                        $largeUnitsDestroyed = (int) floor($__initLarge * min(1, $destroyedUnits / $__initTotal));
+                }
+        } catch (Throwable $e) {
+                $largeUnitsDestroyed = 0;
+        }
+
         if ($destroyedUnits > 0) {
-            foreach (array_keys($userAttack) as $attackerId) {
-                $this->safeUpdateEventProgress($attackerId, 'destroy_units', $destroyedUnits);
-            }
+                foreach (array_keys($userAttack) as $attackerId) {
+                        try {
+                                if (!class_exists('EventHelper') && defined('ROOT_PATH')) {
+                                        @require_once ROOT_PATH.'includes/classes/EventHelper.class.php';
+                                }
+                                if (class_exists('EventHelper')) {
+                                        EventHelper::updateCombatProgress($attackerId, $destroyedUnits, $largeUnitsDestroyed);
+                                }
+                        } catch (Throwable $e) { /* nunca romper el combate */ }
+                }
         }
 
         // ============================================

@@ -58,6 +58,7 @@ $dbTableNames   = array(
         'NEWS'                          => DB_PREFIX.'news',
         'NOTES'                         => DB_PREFIX.'notes',
         'MESSAGES'                      => DB_PREFIX.'messages',
+        'MSG_BLOCKED'                   => DB_PREFIX.'msg_blocked',
         'MULTI'                         => DB_PREFIX.'multi',
         'PLANETS'                       => DB_PREFIX.'planets',
         'RW'                            => DB_PREFIX.'raports',

@@ -831,4 +831,45 @@
 })();
 </script>
 
+
+{* ===== WAR 3D: capa visual 3D de la tienda NTX-20 (solo estilo, sin tocar la compra) ===== *}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+{literal}
+<style>
+#content .astroshop_wrap {
+    position: relative;
+    border-radius: 18px;
+    background:
+        radial-gradient(900px 420px at 50% -10%, rgba(34,84,140,.28), transparent 70%),
+        radial-gradient(700px 400px at 90% 110%, rgba(110,50,180,.2), transparent 70%),
+        transparent !important;
+}
+#content .astroshop_wrap .card,
+#content .astroshop_wrap .shop-card,
+#content .astroshop_wrap .offer-card,
+#content .astroshop_panel {
+    border: 1px solid rgba(94,180,255,.3) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(180deg, rgba(22,40,70,.85), rgba(12,22,42,.92)) !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+#content .astroshop_wrap .card:hover,
+#content .astroshop_wrap .shop-card:hover,
+#content .astroshop_wrap .offer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 18px rgba(80,180,255,.35) !important;
+}
+#content .astroshop_wrap button,
+#content .astroshop_wrap input[type=submit] {
+    border-radius: 10px !important;
+    box-shadow: 0 0 12px rgba(80,180,255,.35) !important;
+}
+@media (max-width: 768px) {
+    #content .astroshop_wrap .card, #content .astroshop_wrap .shop-card,
+    #content .astroshop_wrap .offer-card, #content .astroshop_panel { border-radius: 12px !important; }
+}
+</style>
+{/literal}
+
 {/block}

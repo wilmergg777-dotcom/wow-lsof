@@ -66,6 +66,10 @@ class ShowBattlepassPage extends AbstractGamePage
         // 🆕 v1.5: Detectar método de pago del jugador
         $method = BattlePassHelper::getPlayerMethod($userId);
 
+        // WAR 3D: el riel WAR solo esta activo con temporada de guerra activa
+        require_once ROOT_PATH . 'includes/classes/WarHelper.class.php';
+        $warActivo = WarHelper::seasonActive();
+
         // Preparar niveles para el template
         $niveles = [];
         foreach ($user['levels_data'] as $n => $data) {
@@ -89,6 +93,22 @@ class ShowBattlepassPage extends AbstractGamePage
                 $estadoVip = 'disponible';
             } else {
                 $estadoVip = 'bloqueado';
+            }
+
+            // Estado carril WAR (WAR 3D)
+            $estadoWar     = 'off';
+            $recompensaWar = null;
+            if ($warActivo) {
+                if (!empty($user['claimed_war'][$nivel - 1])) {
+                    $estadoWar = 'reclamado';
+                } elseif ($nivel <= (int)$user['current_level']) {
+                    $estadoWar = 'disponible';
+                } else {
+                    $estadoWar = 'bloqueado';
+                }
+                $recompensaWar = isset($data['war_reward'])
+                    ? $this->formatearRecompensaWar($data['war_reward'])
+                    : null;
             }
 
             // Preparar datos de recompensa normal
@@ -122,8 +142,10 @@ class ShowBattlepassPage extends AbstractGamePage
                 'coste'             => BattlePassHelper::getCoste($nivel),
                 'estado_normal'     => $estadoNormal,
                 'estado_vip'        => $estadoVip,
+                'estado_war'        => $estadoWar,
                 'recompensa_normal' => $recompensaNormal,
                 'recompensa_vip'    => $recompensaVip,
+                'recompensa_war'    => $recompensaWar,
                 'es_cofre_normal'   => $data['es_cofre_normal'],
                 'es_cofre_vip'      => $data['es_cofre_vip'],
             ];
@@ -144,9 +166,11 @@ class ShowBattlepassPage extends AbstractGamePage
         // Contar recompensas disponibles para reclamar
         $reclamablesNormal = 0;
         $reclamablesVip    = 0;
+        $reclamablesWar    = 0;
         for ($i = 0; $i < $nivelActual; $i++) {
             if (empty($user['claimed_normal'][$i])) $reclamablesNormal++;
             if ($vipActivo && empty($user['claimed_vip'][$i])) $reclamablesVip++;
+            if ($warActivo && empty($user['claimed_war'][$i])) $reclamablesWar++;
         }
 
         // Asignar variables al template
@@ -161,9 +185,11 @@ class ShowBattlepassPage extends AbstractGamePage
             'costeSiguiente'    => $costeSig,
             'porcentaje'        => $porcentaje,
             'vipActivo'         => $vipActivo,
+            'warActivo'         => $warActivo,
             'niveles'           => $niveles,
             'reclamablesNormal' => $reclamablesNormal,
             'reclamablesVip'    => $reclamablesVip,
+            'reclamablesWar'    => $reclamablesWar,
             'msgSuccess'        => $this->getMsgSuccess(),
             'msgError'          => $this->getMsgError(),
             'esAlternativa'     => $this->esAlternativa(),
@@ -252,6 +278,23 @@ class ShowBattlepassPage extends AbstractGamePage
                     if ($this->esMensajeAlternativa($r['message'] ?? '')) {
                         $alternativas++;
                     }
+                } else {
+                    $msg = isset($r['message']) ? $r['message'] : '';
+                    if (strpos($msg, 'Ya reclamaste') === false) {
+                        $errores++;
+                    }
+                }
+            }
+        }
+
+        // Carril WAR (solo con una temporada de guerra WAR activa)
+        require_once ROOT_PATH . 'includes/classes/WarHelper.class.php';
+        if (WarHelper::seasonActive()) {
+            for ($i = 0; $i < $nivelActual; $i++) {
+                $r = BattlePassHelper::reclamar($userId, $i + 1, 'war');
+
+                if (!empty($r['success'])) {
+                    $reclamadas++;
                 } else {
                     $msg = isset($r['message']) ? $r['message'] : '';
                     if (strpos($msg, 'Ya reclamaste') === false) {
@@ -390,6 +433,59 @@ class ShowBattlepassPage extends AbstractGamePage
             'texto'    => 'Premio',
             'cantidad' => 0,
             'nombre'   => 'Premio'
+        ];
+    }
+
+    /* ============================================================
+     * WAR 3D — FORMATEAR RECOMPENSA DEL RIEL WAR
+     * ============================================================ */
+    private function formatearRecompensaWar($recompensa)
+    {
+        if (!$recompensa) {
+            return null;
+        }
+
+        $tipo = isset($recompensa['tipo']) ? $recompensa['tipo'] : '';
+        switch ($tipo) {
+            case 'war_coin':
+                $cant = (int)$recompensa['cantidad'];
+                return [
+                    'icono'    => '💰',
+                    'texto'    => '+' . $this->abreviarNumero($cant) . ' Monedas de Guerra',
+                    'cantidad' => $cant,
+                    'nombre'   => 'Monedas de Guerra'
+                ];
+            case 'war_chest':
+                return [
+                    'icono'    => '🎁',
+                    'texto'    => 'Cofre de guerra tipo ' . $recompensa['cofre'],
+                    'cantidad' => 1,
+                    'nombre'   => 'Cofre de guerra'
+                ];
+            case 'war_container':
+                $nombres = ['estandar' => 'estándar', 'reforzado' => 'reforzado', 'temporada' => 'de temporada'];
+                $k = isset($nombres[$recompensa['contenedor']]) ? $nombres[$recompensa['contenedor']] : $recompensa['contenedor'];
+                return [
+                    'icono'    => '📦',
+                    'texto'    => 'Contenedor ' . $k,
+                    'cantidad' => 1,
+                    'nombre'   => 'Contenedor nuevo'
+                ];
+            case 'war_card':
+                $rango = (int)$recompensa['rango'];
+                return [
+                    'icono'    => '🃏',
+                    'texto'    => 'Copia de Carta (rango ' . $rango . ')',
+                    'cantidad' => 1,
+                    'nombre'   => 'Carta de Héroe'
+                ];
+        }
+
+        return [
+            'icono'    => '⚔️',
+            'texto'    => 'Premio de guerra',
+            'cantidad' => 0,
+            'nombre'   => 'Premio WAR'
         ];
     }
 

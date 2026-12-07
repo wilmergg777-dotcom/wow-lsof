@@ -235,6 +235,10 @@ switch($page)
                 include_once('includes/pages/adm/ShowWarAdminPage.php');
                 ShowWarAdmin();
         break;
+        case 'warconfig':
+                include_once('includes/pages/adm/ShowWarConfigAdminPage.php');
+                ShowWarConfigAdmin();
+        break;
         case 'autocomplete':
                 include_once('includes/pages/adm/ShowAutoCompletePage.php');
                 ShowAutoCompletePage();

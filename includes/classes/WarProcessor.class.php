@@ -12,6 +12,8 @@ if (!defined('MODE')) { die('Hacking attempt'); }
 require_once 'includes/classes/WarHelper.class.php';
 require_once 'includes/classes/WarCombatHelper.class.php';
 require_once 'includes/classes/WarClimatesHelper.class.php';
+require_once 'includes/classes/WarShopHelper.class.php';
+require_once 'includes/classes/WarCardsHelper.class.php';
 
 class WarProcessor
 {
@@ -97,12 +99,14 @@ class WarProcessor
             }
         }
 
-        // 2) Simular
+        // 2) Simular (con el ID de batalla para aplicar los bonos WAR:
+        //    cartas equipadas, potenciadores y Cofre de Alianza)
         $result = WarCombatHelper::simulate(
             $navesA, $defA,
             $navesD, $defD,
             $battle['clima_key'],
-            $atkId, $defId
+            $atkId, $defId,
+            $warId
         );
 
         // 3) Guardar resultado
@@ -124,6 +128,21 @@ class WarProcessor
         // 4) Repartir puntos a los participantes
         self::repartirPuntos($result, $participantes, $atkId, $defId, $warId);
 
+        // 4b) Cofres de guerra: la alianza vencedora para todos y la
+        //     perdedora solo a los 2 mayores aportes (war_chests)
+        self::repartirCofres($result, $participantes, $atkId, $defId, $warId);
+
+        // 4c) Cartas de Heroe: probabilidad configurable de la temporada
+        //     (solo con temporada activa, lo valida WarCardsHelper)
+        self::repartirCartas($participantes, $warId);
+
+        // 4d) Potenciadores y Cofre de Alianza: se consumen en esta guerra
+        WarShopHelper::marcarBonosUsados(
+            $warId,
+            array_keys($participantes),
+            array($atkId, $defId)
+        );
+
         // 5) Devolver supervivientes a cada jugador
         self::devolverSupervivientes($result, $participantes, $atkId, $defId);
 
@@ -135,82 +154,229 @@ class WarProcessor
     }
 
     // ============================================================
-    // REPARTIR PUNTOS (max 20 por jugador, top 2 por bando)
+    // REPARTIR PUNTOS (D1: un mismo reparto alimenta las dos monedas)
     // ============================================================
 
     private static function repartirPuntos($result, $participantes, $atkId, $defId, $warId)
     {
         $res = $result['resultado'];
 
-        // Calcular puntos por bajas infligidas al enemigo
-        $bajasA = $result['bajas_totales_atacante']; // Bajas QUE SUFRIO el atacante
-        $bajasD = $result['bajas_totales_defensor'];
+        // Config de la temporada (editables en el panel admin WAR)
+        $s = WarHelper::getSeason();
+        $multVictoria  = isset($s['multiplicador_victoria']) ? (int)$s['multiplicador_victoria'] : 100;
+        $multEmpate    = isset($s['multiplicador_empate'])   ? (int)$s['multiplicador_empate']   : 50;
+        $multDerrota   = isset($s['multiplicador_derrota'])  ? (int)$s['multiplicador_derrota']  : 25;
+        $factorMonedas = isset($s['factor_monedas'])        ? (int)$s['factor_monedas']         : 50;
+        $basePart      = isset($s['base_participacion'])    ? (int)$s['base_participacion']     : 2;
+        $maxPts        = isset($s['max_puntos_guerra'])     ? (int)$s['max_puntos_guerra']      : 20;
 
-        // Puntos del atacante = daño causado al defensor
+        // Puntos de cada bando por bajas infligidas al enemigo
+        $bajasA = $result['bajas_totales_atacante']; // bajas QUE SUFRIO el atacante
+        $bajasD = $result['bajas_totales_defensor'];
         $ptsAtacante = self::calcularPuntosBajas($bajasD);
         $ptsDefensor = self::calcularPuntosBajas($bajasA);
 
-        // Si victoria atacante, +5 al atacante
+        // Bonificacion por victoria (+5 al bando ganador)
         if ($res === 'victoria_atacante') {
             $ptsAtacante += 5;
         } elseif ($res === 'victoria_defensor') {
             $ptsDefensor += 5;
         }
 
-        // Cap a 20
-        $ptsAtacante = min(20, $ptsAtacante);
-        $ptsDefensor = min(20, $ptsDefensor);
+        // Resultado escalonado: victoria 100%, empate 50%, derrota 25%
+        if ($res === 'victoria_atacante') {
+            $ptsAtacante = (int)floor($ptsAtacante * $multVictoria / 100);
+            $ptsDefensor = (int)floor($ptsDefensor * $multDerrota / 100);
+        } elseif ($res === 'victoria_defensor') {
+            $ptsDefensor = (int)floor($ptsDefensor * $multVictoria / 100);
+            $ptsAtacante = (int)floor($ptsAtacante * $multDerrota / 100);
+        } else {
+            $ptsAtacante = (int)floor($ptsAtacante * $multEmpate / 100);
+            $ptsDefensor = (int)floor($ptsDefensor * $multEmpate / 100);
+        }
 
-        // Separar participantes por bando y ordenar por naves enviadas
+        // Peso de aporte de cada participante (naves + defensas segun pesos WAR)
         $bandA = array();
         $bandD = array();
         foreach ($participantes as $uid => $data) {
-            $totalNaves = array_sum($data['naves']) + array_sum($data['defensas']);
+            $peso = 0;
+            foreach ($data['naves'] as $col => $c) {
+                if (isset(WarHelper::$PESOS_NAVES[$col])) {
+                    $peso += WarHelper::$PESOS_NAVES[$col] * (int)$c;
+                } elseif (isset(WarHelper::$PESOS_DEFENSAS[$col])) {
+                    $peso += WarHelper::$PESOS_DEFENSAS[$col] * (int)$c;
+                }
+            }
+            foreach ($data['defensas'] as $col => $c) {
+                if (isset(WarHelper::$PESOS_DEFENSAS[$col])) {
+                    $peso += WarHelper::$PESOS_DEFENSAS[$col] * (int)$c;
+                } elseif (isset(WarHelper::$PESOS_NAVES[$col])) {
+                    $peso += WarHelper::$PESOS_NAVES[$col] * (int)$c;
+                }
+            }
+            $fila = array('uid' => (int)$uid, 'peso' => $peso);
             if ($data['alliance'] === $atkId) {
-                $bandA[] = array('uid' => $uid, 'naves' => $totalNaves);
+                $bandA[] = $fila;
             } elseif ($data['alliance'] === $defId) {
-                $bandD[] = array('uid' => $uid, 'naves' => $totalNaves);
+                $bandD[] = $fila;
             }
         }
 
-        // Ordenar descendente por naves
-        usort($bandA, function($a, $b) { return $b['naves'] - $a['naves']; });
-        usort($bandD, function($a, $b) { return $b['naves'] - $a['naves']; });
+        self::asignarReparto($bandA, $ptsAtacante, $warId, $basePart, $maxPts, $factorMonedas, $atkId);
+        self::asignarReparto($bandD, $ptsDefensor, $warId, $basePart, $maxPts, $factorMonedas, $defId);
+    }
 
-        // Ganador: TODOS cobran
-        // Perdedor: solo top 2 cobran
-        // Empate: solo top 2 de cada bando
+    /**
+     * D1: reparto ponderado por el aporte real de cada jugador.
+     * - Todo participante que envio algo cobra la base (base_participacion).
+     * - El resto del premio del bando se reparte proporcional al peso
+     *   enviado: quien mas naves envia y mas destruye (via pesos) gana mas.
+     * - Un mismo reparto alimenta las dos monedas: por cada Punto War se
+     *   generan factor_monedas% en Monedas de Guerra (default 50%).
+     */
+    private static function asignarReparto($band, $ptsEquipo, $warId, $basePart, $maxPts, $factorMonedas, $allianceId = 0)
+    {
+        if (empty($band)) return;
 
-        if ($res === 'victoria_atacante') {
-            // Atacante: todos
-            self::asignarPuntosEquipo($bandA, $ptsAtacante, $warId, 999);
-            // Defensor: top 2
-            self::asignarPuntosEquipo($bandD, $ptsDefensor, $warId, 2);
-        } elseif ($res === 'victoria_defensor') {
-            self::asignarPuntosEquipo($bandD, $ptsDefensor, $warId, 999);
-            self::asignarPuntosEquipo($bandA, $ptsAtacante, $warId, 2);
-        } else {
-            // Empate: top 2 de cada bando
-            self::asignarPuntosEquipo($bandA, $ptsAtacante, $warId, 2);
-            self::asignarPuntosEquipo($bandD, $ptsDefensor, $warId, 2);
+        $sumaPesos = 0;
+        foreach ($band as $b) $sumaPesos += (int)$b['peso'];
+
+        foreach ($band as $b) {
+            $uid  = (int)$b['uid'];
+            $peso = (int)$b['peso'];
+
+            if ($sumaPesos > 0 && $ptsEquipo > $basePart) {
+                $extra = (int)floor((($ptsEquipo - $basePart) * $peso) / $sumaPesos);
+            } else {
+                $extra = 0;
+            }
+
+            $puntos = $basePart + $extra;
+            if ($puntos > $maxPts) $puntos = $maxPts;
+            $monedas = (int)floor($puntos * $factorMonedas / 100);
+
+            if ($puntos > 0)  WarHelper::addPoints($uid, $puntos);
+            if ($monedas > 0) WarShopHelper::addMonedas($uid, $monedas);
+            if ($peso > 0)    self::setPesoAporte($uid, $peso);
+
+            // Resultado individual de la batalla (Reporte 3D, tabla general)
+            self::registrarResultado($warId, $uid, $allianceId, $peso, $puntos, $monedas);
+
+            WarHelper::log($uid, 'war_points_earned',
+                "Gano {$puntos} pts y {$monedas} monedas en batalla #{$warId} (peso {$peso})", $warId);
         }
     }
 
-    private static function asignarPuntosEquipo($band, $ptsTotal, $warId, $maxCobran)
+    /** Guarda el resultado individual de la batalla (idempotente). */
+    private static function registrarResultado($battleId, $userId, $allianceId, $peso, $puntos, $monedas)
     {
-        if (empty($band) || $ptsTotal <= 0) return;
+        $p = self::prefix();
+        $allianceId = (int)$allianceId;
+        self::db()->query(
+            "INSERT INTO `{$p}war_battle_results`
+                (`battle_id`, `user_id`, `alliance_id`, `peso`, `puntos`, `monedas`, `cofres`, `carta`)
+             VALUES
+                ({$battleId}, {$userId}, {$allianceId}, {$peso}, {$puntos}, {$monedas}, 0, '')
+             ON DUPLICATE KEY UPDATE
+                `peso` = VALUES(`peso`), `puntos` = VALUES(`puntos`), `monedas` = VALUES(`monedas`)"
+        );
+    }
 
-        $cantidad = min($maxCobran, count($band));
-        if ($cantidad <= 0) return;
+    /** Acumula el peso de aporte del jugador en war_points (para el ranking). */
+    private static function setPesoAporte($userId, $peso)
+    {
+        $p   = self::prefix();
+        $now = (int)TIMESTAMP;
+        WarHelper::getUserPoints($userId);
+        self::db()->query(
+            "UPDATE `{$p}war_points`
+             SET `peso_aporte` = `peso_aporte` + {$peso}, `updated_at` = {$now}
+             WHERE `user_id` = {$userId}"
+        );
+    }
 
-        $ptsCadaUno = (int)floor($ptsTotal / $cantidad);
-        if ($ptsCadaUno <= 0) $ptsCadaUno = 1;
+    // ============================================================
+    // COFRES DE GUERRA AL FINALIZAR (war_chests tipos I-VII)
+    // ============================================================
 
-        for ($i = 0; $i < $cantidad; $i++) {
-            $uid = (int)$band[$i]['uid'];
-            WarHelper::addPoints($uid, $ptsCadaUno);
-            WarHelper::log($uid, 'war_points_earned',
-                "Gano {$ptsCadaUno} pts en batalla #{$warId}", $warId);
+    private static function repartirCofres($result, $participantes, $atkId, $defId, $warId)
+    {
+        if (!class_exists('WarShopHelper')) return;
+        $res = $result['resultado'];
+
+        $ganador  = 0;
+        $perdedor = 0;
+        if ($res === 'victoria_atacante') {
+            $ganador  = $atkId;
+            $perdedor = $defId;
+        } elseif ($res === 'victoria_defensor') {
+            $ganador  = $defId;
+            $perdedor = $atkId;
+        }
+
+        // La alianza vencedora: cofre (tipo II-IV) para todos sus participantes
+        $tiposGanador = array('II', 'III', 'IV');
+        foreach ($participantes as $uid => $data) {
+            if ($ganador > 0 && (int)$data['alliance'] === $ganador) {
+                $tipo = $tiposGanador[array_rand($tiposGanador)];
+                WarShopHelper::addCofre((int)$uid, $tipo, $warId);
+                self::sumarResultado($warId, (int)$uid, 1);
+            }
+        }
+
+        // El bando perdedor: cofre tipo I a los 2 mayores aportes
+        if ($perdedor > 0) {
+            $band = array();
+            foreach ($participantes as $uid => $data) {
+                if ((int)$data['alliance'] !== $perdedor) continue;
+                $total = array_sum($data['naves']) + array_sum($data['defensas']);
+                $band[] = array('uid' => (int)$uid, 'naves' => $total);
+            }
+            usort($band, function($a, $b) { return $b['naves'] - $a['naves']; });
+            $cuenta = 0;
+            foreach ($band as $b) {
+                if ($cuenta >= 2 || $b['naves'] <= 0) break;
+                WarShopHelper::addCofre($b['uid'], 'I', $warId);
+                self::sumarResultado($warId, $b['uid'], 1);
+                $cuenta++;
+            }
+        }
+    }
+
+    /** Suma una cantidad (cofres) en el resultado individual de la batalla. */
+    private static function sumarResultado($battleId, $userId, $cantidad)
+    {
+        $p = self::prefix();
+        self::db()->query(
+            "UPDATE `{$p}war_battle_results` SET `cofres` = `cofres` + " . (int)$cantidad . "
+             WHERE `battle_id` = " . (int)$battleId . " AND `user_id` = " . (int)$userId
+        );
+    }
+
+    // ============================================================
+    // CARTAS DE HEROE AL FINALIZAR (probabilidad de la temporada)
+    // ============================================================
+
+    private static function repartirCartas($participantes, $warId)
+    {
+        if (!class_exists('WarCardsHelper')) return;
+        if (!WarHelper::seasonActive()) return;
+
+        $s = WarHelper::getSeason();
+        $prob = isset($s['prob_cartas']) ? max(0, min(100, (int)$s['prob_cartas'])) : 10;
+        if ($prob <= 0) return;
+
+        foreach ($participantes as $uid => $data) {
+            $carta = WarCardsHelper::maybeGrantRandom((int)$uid, $prob);
+            if (!empty($carta)) {
+                // Registrar la carta en el resultado individual (Reporte 3D)
+                $p      = self::prefix();
+                $codigo = addslashes((string)$carta['codigo']);
+                self::db()->query(
+                    "UPDATE `{$p}war_battle_results` SET `carta` = '{$codigo}'
+                     WHERE `battle_id` = " . (int)$warId . " AND `user_id` = " . (int)$uid
+                );
+            }
         }
     }
 

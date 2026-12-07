@@ -294,7 +294,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
     <!-- ══════════ CABECERA ══════════ -->
     <div class="astrosupa_header">
         <div class="astrosupa_header_left">
-            <div class="astrosupa_icon">🛟</div>
+            <div class="astrosupa_icon">🛠️</div>
             <div>
                 <h1 class="astrosupa_title">Centro de Soporte — Gestión Unificada</h1>
                 <div class="astrosupa_subtitle">Tickets · Reportes de Bug · Sugerencias, todo junto en un solo panel</div>

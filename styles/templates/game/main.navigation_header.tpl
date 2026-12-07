@@ -156,7 +156,105 @@
         50% { transform: scale(1.1); }
 }
 
-/* ===== 🆕 ICONO PVP EN HEADER ===== */
+/* ===== v2.4.31 PANEL DE NOTIFICACIONES DE LA CAMPANA ===== */
+.astroio_bell_wrap { position: relative !important; }
+.astroio_bell_panel {
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        right: 0 !important;
+        width: 300px !important;
+        max-width: 86vw !important;
+        background: rgba(13, 18, 36, 0.97) !important;
+        border: 1px solid rgba(0, 224, 255, 0.25) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6) !important;
+        z-index: 999 !important;
+        overflow: hidden !important;
+        color: #cbd5e1 !important;
+        font-family: 'Inter', 'Segoe UI', sans-serif !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+}
+.astroio_bell_panel.hidden { display: none !important; }
+.bell_panel_head {
+        text-align: center !important;
+        font-weight: 800 !important;
+        font-size: 12.5px !important;
+        color: #fff !important;
+        padding: 10px 12px 8px 12px !important;
+        border-bottom: 1px solid rgba(0, 224, 255, 0.15) !important;
+        letter-spacing: .4px;
+}
+.bell_panel_list { max-height: 320px !important; overflow-y: auto !important; }
+.bell_panel_list::-webkit-scrollbar { width: 6px !important; }
+.bell_panel_list::-webkit-scrollbar-thumb { background: #334155 !important; border-radius: 3px !important; }
+.bell_panel_item {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 9px 14px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        text-decoration: none !important;
+        color: #cbd5e1 !important;
+        transition: background .2s ease !important;
+        position: relative !important;
+}
+.bell_panel_item:hover { background: rgba(0, 212, 255, 0.07) !important; text-decoration: none !important; }
+.bell_panel_item .bp_ico {
+        width: 30px !important; height: 30px !important;
+        border-radius: 8px !important;
+        background: #16203a !important;
+        border: 1px solid rgba(0, 212, 255, 0.3) !important;
+        color: #00d4ff !important;
+        display: flex !important; align-items: center !important; justify-content: center !important;
+        flex-shrink: 0 !important;
+}
+.bell_panel_item .bp_ico svg { width: 14px !important; height: 14px !important; }
+.bell_panel_item .bp_txt { min-width: 0 !important; flex: 1 !important; }
+.bell_panel_item .bp_txt b {
+        display: block !important;
+        font-size: 11.5px !important;
+        color: #e2e8f0 !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+}
+.bell_panel_item .bp_txt span {
+        display: block !important;
+        font-size: 10.5px !important;
+        color: #00d4ff !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        margin-top: 1px !important;
+}
+.bell_panel_item .bp_time { font-size: 9.5px !important; color: #64748b !important; flex-shrink: 0 !important; }
+.bell_panel_item.unread .bp_txt b { color: #fff !important; }
+.bell_panel_item.unread::after {
+        content: '' !important;
+        position: absolute !important;
+        left: 4px !important; top: 50% !important; transform: translateY(-50%) !important;
+        width: 5px !important; height: 5px !important;
+        border-radius: 50% !important;
+        background: #00d4ff !important;
+        box-shadow: 0 0 6px rgba(0, 212, 255, .9) !important;
+}
+.bell_panel_empty { font-size: 11.5px !important; color: #64748b !important; text-align: center !important; padding: 18px 12px !important; }
+.bell_panel_all {
+        display: block !important;
+        text-align: center !important;
+        font-size: 11.5px !important;
+        font-weight: 800 !important;
+        color: #00d4ff !important;
+        padding: 10px 12px !important;
+        border-top: 1px solid rgba(0, 224, 255, 0.15) !important;
+        text-decoration: none !important;
+        transition: background .2s ease !important;
+}
+.bell_panel_all:hover { background: rgba(0, 212, 255, 0.08) !important; color: #fff !important; text-decoration: none !important; }
+
+/* ===== ICONO PVP EN HEADER ===== */
 #main_header .header_pvp_icon {
         color: #ff4444 !important;
         position: relative !important;
@@ -253,7 +351,7 @@
 }
 
 /* ============================================================
-   🆕 ASTROIO — Botón de Descargas en el Header
+   ASTROIO — Botón de Descargas en el Header
    ============================================================ */
 #main_header .header_download_icon {
         color: #00e0ff !important;
@@ -277,6 +375,29 @@
    ASTROIO — Botón MENÚ RÁPIDO + responsive móvil
    ═══════════════════════════════════════════════════════════ */
 #astroio-nav-toggle-wrap { display: none !important; }
+
+/* ===== v7.6 — parte DERECHA de la barra: Online + Bug + Campana + Avatar ===== */
+#main_header .main_list_right { margin-left: auto !important; }
+#main_header .main_list_right li.online_wrap { display: flex !important; align-items: center !important; }
+#main_header .main_list_right a.bug_direct {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        background: #101a30 !important;
+        border: 1px solid rgba(0, 204, 255, 0.4) !important;
+        border-radius: 999px !important;
+        padding: 5px 12px !important;
+        color: #7fdcff !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+}
+#main_header .main_list_right a.bug_direct:hover {
+        background: rgba(0, 204, 255, 0.12) !important;
+        color: #ffffff !important;
+        border-color: #00e0ff !important;
+}
+#main_header .main_list_right a.bug_direct svg { width: 14px !important; height: 14px !important; }
 
 @media screen and (max-width: 768px) {
     #main_header {
@@ -316,115 +437,72 @@
 </style>
 
 <div id="main_header">
-        <div id="astroio-nav-toggle-wrap">
-                <button id="astroio-nav-toggle" type="button" aria-label="Mostrar u ocultar menú rápido">
-                        <span class="astroio-nav-icon">▼</span>
-                </button>
-                {if $new_message > 0}
-                        <span class="astroio-nav-badge">{$new_message}</span>
-                {/if}
-        </div>
-        
-        <div class="main_list_left">
-                <ul>
-                        {* ✅ FIX: Aquí ahora lee la versión dinámica *}
-                        <li><a href="game.php?page=changelog" style="color: lime; font-weight: bold;">v{$gameVersion}</a></li>
-                        <li><a href="game.php?page=overview"><i class="fas fa-home"></i></a></li>
-                        {if isModuleAvailable($smarty.const.MODULE_IMPERIUM)}<li><a href="game.php?page=imperium"><i class="fas fa-globe"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_STATISTICS)}<li><a href="game.php?page=statistics"><i class="fas fa-chart-pie"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_BATTLEHALL)}<li><a href="game.php?page=battleHall"><i class="fas fa-crosshairs"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_RECORDS)}<li><a href="game.php?page=records"><i class="fas fa-chess-queen"></i></a></li>{/if}
-                        <li><a href="game.php?page=soporte&tab=bugs"><i class="fas fa-bug"></i></a></li>
-                        {if isModuleAvailable($smarty.const.MODULE_SEARCH)}<li><a href="game.php?page=search"><i class="fas fa-search"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_MESSAGES)}<li><a href="game.php?page=messages"><i class="fas fa-envelope"></i>{nocache}{if $new_message > 0}<span id="newmes"> <span id="newmesnum">{if $new_message > 99}99+{else}{$new_message}{/if}</span></span>{/if}{/nocache}</a></li>{/if}
-
-                        {if isModuleAvailable($smarty.const.MODULE_TOURNEY)}
-                        <li>
-                                <a href="game.php?page=tourney" class="header_tourney_icon" title="Mini Torneos">
-                                        <i class="fas fa-trophy"></i>
+	<div class="main_list_right">
+		<ul>
+			{* ══ v7.5 (petición del propietario): la parte izquierda de la barra
+			   superior queda SOLO con: contador de jugadores online, Reportar Bug,
+			   campana de notificaciones y avatar (con su menú). Todos los demás
+			   botones de la parte de arriba se retiran. CERO emojis. ══ *}
+			<li class="online_wrap" title="Jugadores conectados ahora">
+				<span class="astroio_online_pill"><span class="online_dot"></span><b>{$onlineCount}</b>&nbsp;Online</span>
+			</li>
+			{if isModuleAvailable($smarty.const.MODULE_BUGREPORT)}
+			<li><a class="bug_direct" href="game.php?page=soporte&tab=bugs&mode=bugNuevo" title="Reportar Bug"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="5" ry="6.5"/><line x1="12" y1="6.5" x2="12" y2="4"/><path d="M7 9L4.5 7M17 9l2.5-2M6.5 13H3.5M20.5 13h-3M7 17l-2.5 2M17 17l2.5 2"/><path d="M9 6.5a3 3 0 0 1 6 0"/></svg> Reportar Bug</a></li>
+			{/if}
+			{* v7.5: la CAMPANA muda del lado derecho a la parte izquierda *}
+                        <!-- ═══ v4.6 campanita / v2.4.31 panel de notificaciones ═══ -->
+                        <li class="astroio_bell_wrap">
+                                <a href="game.php?page=messages" title="Notificaciones" class="astroio_bell" id="astroio_bell_btn">
+                                        <svg class="mico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                                        {nocache}{if $new_message > 0}<span class="bell_badge">{if $new_message > 99}99+{else}{$new_message}{/if}</span>{/if}{/nocache}
                                 </a>
+                                <!-- Panel de notificaciones (recientes + enlace a todos) -->
+                                <div id="astroio_bell_panel" class="astroio_bell_panel hidden">
+                                        <div class="bell_panel_head">Notificaciones</div>
+                                        <div class="bell_panel_list" id="bell_panel_list">
+                                                <div class="bell_panel_empty">Cargando...</div>
+                                        </div>
+                                        <a class="bell_panel_all" href="game.php?page=messages">Ver todos los mensajes</a>
+                                </div>
                         </li>
-                        {/if}
-                        
-                </ul>
-        </div>
+			{* v7.5: el AVATAR muda del lado derecho a la parte izquierda *}
 
-        <a href="?cp={$previousPlanet}"><i class="fas fa-caret-left" style="font-size: 20px; margin: 5px; vertical-align: sub;"></i></a>
-        <span id="planetSelectorWrapper">
-        <label for="planetSelector"></label>
-                <select id="planetSelector">
-                        {html_options options=$PlanetSelect selected=$current_pid}
-                </select>
-        </span>
-        <a href="?cp={$nextPlanet}"><i class="fas fa-caret-right" style="font-size: 20px; margin: 5px; vertical-align: sub;"></i></a>
-
-        <div class="main_list_right">
-                <ul>
-                        {if isModuleAvailable($smarty.const.MODULE_PVP)}
-                                {assign var="pvpHArenaActive"      value=0}
-                                {assign var="pvpHArenaWaiting"     value=0}
-                                {assign var="pvpHTournamentActive" value=0}
-                                {assign var="pvpHTournamentStatus" value=''}
-                                {assign var="pvpHTournamentTime"   value=0}
-                                {if isset($pvp) && is_array($pvp)}
-                                        {if isset($pvp.arenas_active)}{assign var="pvpHArenaActive"  value=$pvp.arenas_active}{/if}
-                                        {if isset($pvp.arenas_waiting)}{assign var="pvpHArenaWaiting" value=$pvp.arenas_waiting}{/if}
-                                        {if isset($pvp.tournament_active)}{assign var="pvpHTournamentActive" value=$pvp.tournament_active}{/if}
-                                        {if isset($pvp.tournament_status)}{assign var="pvpHTournamentStatus" value=$pvp.tournament_status}{/if}
-                                        {if isset($pvp.tournament_time)}{assign var="pvpHTournamentTime"   value=$pvp.tournament_time}{/if}
-                                {/if}
-                                <li>
-                                        <a href="game.php?page=pvp"
-                                           class="header_pvp_icon"
-                                           id="header_pvp_link"
-                                           title="Sistema PvP"
-                                           data-arena-active="{$pvpHArenaActive}"
-                                           data-arena-waiting="{$pvpHArenaWaiting}"
-                                           data-tournament-active="{$pvpHTournamentActive}"
-                                           data-tournament-status="{$pvpHTournamentStatus}"
-                                           data-tournament-time="{$pvpHTournamentTime}">
-                                                <span style="font-size:14px;">⚔️</span>
-                                                <span class="header_pvp_badge state-off" id="header_pvp_badge"></span>
-                                        </a>
-                                </li>
-                        {/if}
-                        {if isModuleAvailable($smarty.const.MODULE_TECHTREE)}<li><a href="game.php?page=techtree"><i class="fas fa-flask"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_BUDDYLIST)}<li><a href="game.php?page=buddyList"><i class="fas fa-user-circle"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_BANLIST)}<li><a href="game.php?page=banList"><i class="fas fa-user-times"></i></a></li>{/if}
-                        {if isModuleAvailable($smarty.const.MODULE_CHAT)}<li><a href="game.php?page=chat"><i class="fas fa-comments"></i></a></li>{/if}
-                        <li><a href="game.php?page=questions"><i class="fas fa-book"></i></a></li>
-                        <li><a href="game.php?page=settings"><i class="fas fa-wrench"></i></a></li>
-                        
-                        <!-- ✅ BOTÓN DE DESCARGAS EN EL HEADER (mismo estilo que los demás iconos, como el de mensajes) -->
-                        <li>
-                                <a href="descargas.php" title="Descargar Cliente (PC / APK)">
-                                        <i class="fas fa-download"></i>
-                                </a>
+                        <!-- ═══ v4.6: avatar + submenú con los ajustes ═══ -->
+                        <li class="avatar_wrap">
+                                <button id="astroio_avatar_btn" type="button" title="Tu cuenta">
+                                        <img class="avatar_img" src="{$userAvatar}" alt="">
+                                        <span class="avatar_name">{$username}</span>
+                                        <span class="avatar_chev">▾</span>
+                                </button>
+                                <div id="astroio_avatar_menu" class="hidden">
+                                        <div class="avatar_menu_head">
+                                                <img src="{$userAvatar}" alt="">
+                                                <div><b>{$username}</b><small>{$userRankName|default:'Comandante'} &middot; {$userPoints|number} pts</small></div>
+                                        </div>
+                                        {* ═══ v6.2: datos del jugador (foto): billetera NTX-20, correo y posición ═══ *}
+                                        <div class="avatar_menu_info">
+                                                <div class="avatar_info_row wallet"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="2"/><line x1="16" y1="12" x2="21.5" y2="12"/><line x1="2.5" y1="9.5" x2="21.5" y2="9.5"/></svg> Billetera NTX-20</span><b>{$ntx20|number}</b></div>
+                                                <div class="avatar_info_row"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 7l9.5 6 9.5-6"/></svg> Correo</span><b>{$userEmail}</b></div>
+                                                <div class="avatar_info_row"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Posici&oacute;n</span><b>{$planetCoords}</b></div>
+                                        </div>
+                                        <a href="game.php?page=settings"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Ajustes</a>
+                                        {if isModuleAvailable($smarty.const.MODULE_BUDDYLIST)}<a href="game.php?page=buddylist"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg> Amigos</a>{/if}
+                                        {if isModuleAvailable($smarty.const.MODULE_STATISTICS)}<a href="game.php?page=statistics"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg> Estad&iacute;sticas</a>{/if}
+                                        {if isModuleAvailable($smarty.const.MODULE_IMPERIUM)}<a href="game.php?page=imperium"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l2-2V4h3v2h4V4h3v2l2 2v13"/><line x1="10" y1="21" x2="10" y2="15"/><line x1="14" y1="21" x2="14" y2="15"/></svg> Imperio</a>{/if}
+                                        {if isModuleAvailable($smarty.const.MODULE_BATTLEHALL)}<a href="game.php?page=battleHall"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><rect x="4" y="13" width="4.5" height="8"/><rect x="9.75" y="8" width="4.5" height="13"/><rect x="15.5" y="10.5" width="4.5" height="10.5"/></svg> Sal&oacute;n de la Fama</a>{/if}
+                                        {if isModuleAvailable($smarty.const.MODULE_RECORDS)}<a href="game.php?page=records"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M5 18L3.5 8l4.5 3L12 5l4 6 4.5-3L19 18"/></svg> Records</a>{/if}
+                                        {if isModuleAvailable($smarty.const.MODULE_NOTICE)}<a href="javascript:OpenPopup('?page=notes', 'notes', 720, 300);"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Bloque de notas</a>{/if}
+                                        <a href="game.php?page=logout" class="salir"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="18" rx="1"/><line x1="13" y1="12" x2="13.01" y2="12"/><path d="M16 21h4"/></svg> Cerrar sesi&oacute;n</a>
+                                </div>
                         </li>
-                        
-                        <li><a href="game.php?page=logout" style="color: red;"><i class="fas fa-power-off"></i></a></li>
-                </ul>
-        </div>
+		</ul>
+	</div>
+
+
         <div class="clear"></div>
 </div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════
-   Toggle del menú rápido (ocultar/mostrar iconos)
-   ═══════════════════════════════════════════════════════════ */
-document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('astroio-nav-toggle');
-    var hdr = document.getElementById('main_header');
-    if (!btn || !hdr) return;
-
-    // Estado inicial: colapsado (iconos ocultos en móvil)
-    hdr.classList.add('astroio-nav-collapsed');
-
-    btn.addEventListener('click', function() {
-        hdr.classList.toggle('astroio-nav-collapsed');
-        btn.classList.toggle('is-open');
-    });
-});
 
 /* Countdown PvP en header (sin cambios) */
 (function() {
@@ -451,14 +529,130 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function upd() {
         var now = Math.floor(Date.now() / 1000);
-        if (tournamentActive === 1 && tournamentStatus === 'running') { setBadge('🏆','state-active'); return; }
+        if (tournamentActive === 1 && tournamentStatus === 'running') { setBadge('EN CURSO','state-active'); return; }
         if (tournamentActive === 1 && tournamentStatus === 'registration') {
-            setBadge(tournamentTime > now ? '🏆 '+formatCountdown(tournamentTime-now) : '🏆', 'state-soon'); return;
+            setBadge(tournamentTime > now ? formatCountdown(tournamentTime-now) : 'INSCRIPCIÓN', 'state-soon'); return;
         }
-        if (arenaActive > 0)  { setBadge('⚔️ '+arenaActive, 'state-active'); return; }
-        if (arenaWaiting > 0) { setBadge('🏟️ '+arenaWaiting, 'state-far');    return; }
+        if (arenaActive > 0)  { setBadge(arenaActive+' activas', 'state-active'); return; }
+        if (arenaWaiting > 0) { setBadge(arenaWaiting+' abiertas', 'state-far');    return; }
         setBadge('','state-off');
     }
     setInterval(upd, 1000); upd();
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   v2.4.31 — PANEL DE NOTIFICACIONES DE LA CAMPANA
+   Abre un panel con los últimos mensajes recibidos y el enlace
+   "Ver todos los mensajes". Iconos SVG (el juego no usa emojis
+   en este módulo). Expuesto como window.AstroBell para que
+   message.js repinte el badge al leer/borrar mensajes.
+   ═══════════════════════════════════════════════════════════ */
+(function() {
+    var btn   = document.getElementById('astroio_bell_btn');
+    var panel = document.getElementById('astroio_bell_panel');
+    var list  = document.getElementById('bell_panel_list');
+    if (!btn || !panel || !list) return;
+
+    /* icono SVG por tipo de mensaje (mismo mapa que la página de mensajes) */
+    var ICO = {
+        50 : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+        1  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+        2  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        3  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+        4  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+        0  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+        15 : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88" fill="currentColor" stroke="none"/></svg>'
+    };
+    var ICO_DEF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9 6 9-6M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2z"/></svg>';
+
+    function esc(s) {
+        var d = document.createElement('i');
+        d.textContent = (s === null || typeof s === 'undefined') ? '' : String(s);
+        return d.innerHTML;
+    }
+
+    function escapeAttr(s) { return esc(s).replace(/'/g, '&#39;').replace(/"/g, '&quot;'); }
+
+    function renderItems(rows) {
+        if (!rows || !rows.length) {
+            list.innerHTML = '<div class="bell_panel_empty">No tienes mensajes nuevos.</div>';
+            return;
+        }
+        var html = '';
+        for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            var ico = ICO[r.type] || ICO_DEF;
+            html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages">' +
+                        '<span class="bp_ico">' + ico + '</span>' +
+                        '<span class="bp_txt"><b>' + esc(r.subject) + '</b><span>' + esc(r.from) + '</span></span>' +
+                        '<span class="bp_time">' + esc(r.time) + '</span>' +
+                    '</a>';
+        }
+        list.innerHTML = html;
+    }
+
+    function refreshBadge(total) {
+        var badge = btn.querySelector('.bell_badge');
+        if (total > 0) {
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'bell_badge';
+                btn.appendChild(badge);
+            }
+            badge.textContent = (total > 99 ? '99+' : total);
+        } else if (badge) {
+            badge.remove();
+        }
+    }
+
+    function loadJSON(url, cb) {
+        try {
+            var x = new XMLHttpRequest();
+            x.open('GET', url, true);
+            x.onreadystatechange = function() {
+                if (x.readyState !== 4) return;
+                var data = null;
+                try { data = JSON.parse(x.responseText); } catch (e) {}
+                cb(data);
+            };
+            x.send();
+        } catch (e) { cb(null); }
+    }
+
+    function load() {
+        list.innerHTML = '<div class="bell_panel_empty">Cargando...</div>';
+        /* recientes: JSON con id/from/subject/type/unread/time */
+        loadJSON('game.php?page=messages&mode=getRecent', function(rows) { renderItems(rows); });
+        /* badge real en vivo */
+        loadJSON('game.php?page=messages&mode=getUnreadCounts', function(c) {
+            if (c) refreshBadge(parseInt(c[100], 10) || 0);
+        });
+    }
+
+    function toggle(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            load();
+        } else {
+            panel.classList.add('hidden');
+        }
+    }
+
+    btn.addEventListener('click', toggle);
+    document.addEventListener('click', function(ev) {
+        if (panel.classList.contains('hidden')) return;
+        if (panel.contains(ev.target) || btn.contains(ev.target)) return;
+        panel.classList.add('hidden');
+    });
+
+    /* API pública: message.js repinta el badge llamando AstroBell.render(counts) */
+    window.AstroBell = {
+        render: function(counts) {
+            if (counts && typeof counts === 'object') refreshBadge(parseInt(counts[100], 10) || 0);
+        },
+        reload: function() { if (!panel.classList.contains('hidden')) load(); }
+    };
 })();
 </script>
