@@ -52,7 +52,11 @@ img { max-width: 100%; display: block; }
    barra no desborde horizontalmente en móvil (se comprobó a 375px). */
 @media (max-width: 640px) {
   .topbar-inner { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
-  .searchbar { order: 3; width: 100%; max-width: none; }
+  /* flex-basis 100%: hace que el buscador SALTE a su propia fila. Sin esto,
+     la base flex es 0% y el buscador se queda apretado en la primera fila
+     (se ve un hueco blanco cortado a la derecha, con el botón amarillo
+     medio fuera de la pantalla). */
+  .searchbar { order: 3; width: 100%; max-width: none; flex-basis: 100%; }
   .brand { margin-right: auto; gap: 8px; }
   .brand .brand-logo { width: 32px; height: 32px; }
   .brand .brand-name { font-size: 19px; }
@@ -309,6 +313,14 @@ table.tbl tr:hover td { background: #FAFAFF; }
 .store-hero img { width: 84px; height: 84px; border-radius: 999px; border: 3px solid rgba(255,255,255,.6); object-fit: cover; }
 .store-hero h1 { font-size: 24px; }
 .store-hero p { opacity: .9; font-size: 14px; max-width: 560px; }
+/* Insignias de ubicación (provincia · municipio, dirección, Google Maps) */
+.store-hero .badge-loc { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3); font-weight: 600; font-size: 12.5px; padding: 4px 11px; }
+.store-hero a.badge-loc:hover { background: rgba(255,255,255,.26); text-decoration: none; }
+@media (max-width: 640px) {
+  .store-hero { padding: 18px; }
+  .store-hero img { width: 68px; height: 68px; }
+  .store-hero h1 { font-size: 20px; }
+}
 
 /* ---------- Pie ---------- */
 .footer { background: var(--violet-deep); color: #CBB8FF; margin-top: 46px; }

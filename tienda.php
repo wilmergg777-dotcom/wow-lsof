@@ -42,6 +42,20 @@ if ($visible) {
         <span class="badge b-info"><?= stars_html(store_rating_avg($store), (int)$store['rating_count']) ?> valoración de compradores</span>
       <?php endif; ?>
     </div>
+    <?php if (!empty($store['province']) || !empty($store['address'])): ?>
+    <!-- Ubicación completa de la tienda: provincia, municipio, dirección y mapa -->
+    <div class="row" style="margin-top:8px">
+      <?php if (!empty($store['province'])): ?>
+        <span class="badge badge-loc"><?= icon('map-pin', 14) ?> <?= e(province_name($store['province'])) ?><?= municipality_name($store['province'], $store['municipality']) !== '—' ? ' · ' . e(municipality_name($store['province'], $store['municipality'])) : '' ?></span>
+      <?php endif; ?>
+      <?php if (!empty($store['address'])): ?>
+        <span class="badge badge-loc"><?= e($store['address']) ?></span>
+      <?php endif; ?>
+      <?php if (!empty($store['lat']) && !empty($store['lng'])): ?>
+        <a class="badge badge-loc" href="https://www.google.com/maps/search/?api=1&query=<?= e($store['lat']) ?>,<?= e($store['lng']) ?>" target="_blank" rel="noopener"><?= icon('map-pin', 14) ?> Ver en Google Maps</a>
+      <?php endif; ?>
+    </div>
+    <?php endif; ?>
   </div>
 </div>
 

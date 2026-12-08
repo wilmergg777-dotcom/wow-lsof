@@ -118,13 +118,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$esAdmin) {
                 db()->prepare("UPDATE users SET role = 'seller' WHERE id = ?")->execute([$u['id']]);
             }
-            if ($esAdmin) {
-                notify((int)$u['id'], '¡Tu mini tienda está abierta!', 'Como administrador, tu tienda está exenta del pago de suscripción mensual. Publica productos y empieza a vender.', 'vender.php');
-            } else {
-                notify((int)$u['id'], '¡Tu mini tienda está abierta!', 'Tienes ' . TRIAL_DAYS . ' días de prueba gratis (hasta el ' . $trial . '). Publica productos y empieza a vender. Después, la suscripción cuesta ' . money(SUBSCRIPTION_CUP) . ' al mes.', 'vender.php');
-            }
-            foreach (db()->query("SELECT id FROM users WHERE role = 'admin' AND id != ?")->fetchAll() as $adm) {
-                notify((int)$adm['id'], 'Nueva mini tienda', $u['name'] . ' abrió la tienda «' . $name . '» en ' . province_name($province) . (municipality_name($province, $municipality) !== '—' ? ', ' . municipality_name($province, $municipality) : '') . ($esAdmin ? ' (admin, exenta de suscripción)' : ' (prueba hasta ' . $trial . ')') . '.', 'admin/tiendas.php');
+            // Avisos por notificación interna. Todo el bloque va en try/catch:
+            // la tienda YA está creada en la base de datos, así que un fallo de
+            // correo o de notificación nunca puede dar pantalla de error aquí
+            // (antes un fallo aquí dejaba la tienda creada y el usuario veía un
+            // error al crearla; al refrescar, la tienda aparecía bien).
+            try {
+                if ($esAdmin) {
+                    notify((int)$u['id'], '¡Tu mini tienda está abierta!', 'Como administrador, tu tienda está exenta del pago de suscripción mensual. Publica productos y empieza a vender.', 'vender.php');
+                } else {
+                    notify((int)$u['id'], '¡Tu mini tienda está abierta!', 'Tienes ' . TRIAL_DAYS . ' días de prueba gratis (hasta el ' . $trial . '). Publica productos y empieza a vender. Después, la suscripción cuesta ' . money(SUBSCRIPTION_CUP) . ' al mes.', 'vender.php');
+                }
+                $stAdm = db()->prepare("SELECT id FROM users WHERE role = 'admin' AND id != ?");
+                $stAdm->execute([$u['id']]);
+                foreach ($stAdm->fetchAll() as $adm) {
+                    notify((int)$adm['id'], 'Nueva mini tienda', $u['name'] . ' abrió la tienda «' . $name . '» en ' . province_name($province) . (municipality_name($province, $municipality) !== '—' ? ', ' . municipality_name($province, $municipality) : '') . ($esAdmin ? ' (admin, exenta de suscripción)' : ' (prueba hasta ' . $trial . ')') . '.', 'admin/tiendas.php');
+                }
+            } catch (Throwable $e) {
+                sec_log('aviso_tienda_fallo', 'La tienda se creó pero falló un aviso: ' . $e->getMessage(), (int)$u['id']);
             }
             sec_log('tienda_creada', 'Nueva mini tienda: ' . $name . ' en ' . $province . ($esAdmin ? ' (admin exenta)' : ''), (int)$u['id']);
             flash('¡Tu mini tienda está abierta! Ahora publica tu primer producto.', 'ok');
