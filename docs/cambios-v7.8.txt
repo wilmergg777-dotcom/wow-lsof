@@ -1,0 +1,114 @@
+═══════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.8 (rama: testeo — commit 125aa1e)
+  Peticiones del propietario (fotos 1 y 2 del 9/12/2026)
+═══════════════════════════════════════════════════════════════════
+
+RESUMEN DE LOS 4 CAMBIOS
+═══════════════════════
+
+1) MÓVIL = PC: los submenús del panel izquierdo se ven IDÉNTICOS
+   ────────────────────────────────────────────────────────────────
+   En la foto 1 se veía que en la vista móvil los grupos del menú
+   (Mi planeta, Tecnología, Flotas y defensa, Galaxia, Alianza,
+   Comercio, Competencia, Oficiales, Mercado, Misión, MOP) salían
+   planos y centrados, sin el estilo de tarjeta del PC.
+
+   Causa: el estilo de tarjeta del acordeón (v4.6) y el de la barra
+   inferior (v4.7) vivían SOLO dentro de @media (min-width: 769px),
+   es decir, solo se aplicaban en PC.
+
+   Solución (styles/templates/game/main.navigation.tpl):
+   • Esas reglas ahora son GLOBALES: el móvil usa exactamente el
+     mismo estilo de tarjeta que el PC (icono a la izquierda, texto
+     centrado en negrita, flecha a la derecha, fondo y borde iguales).
+   • El bloque móvil antiguo "v3.4" que aplanaba el estilo se
+     sustituyó por reglas anti-desborde (max-width) que NO cambian
+     el aspecto.
+   • En el @media de PC solo quedan la columna fija de 260px y el
+     logo; todo lo demás es común PC/móvil.
+
+2) BARRA DE RECURSOS: Cofres y Norio INTERCAMBIADOS
+   ─────────────────────────────────────────────────────────────────
+   En la foto 2 (móvil) marcaste en VERDE el chip de Cofres y en
+   AZUL el chip de Norio: Cofres baja al puesto de Norio y Norio
+   sube al puesto de Cofres.
+
+   Orden nuevo (styles/templates/game/main.topnav.tpl):
+     fila 1:  Metal | Cristal | Deuterio | Norio
+     fila 2:  Germanio | Cofres | Materia Oscura | Puntos War
+   En móvil (2 columnas): Metal|Cristal / Deuterio|Norio /
+   Germanio|Cofres / Materia|War.
+
+   Los IDs del ticker en vivo (current_..., bar_9xx, current_
+   containers) NO se tocaron: la producción por hora y las barras
+   siguen funcionando igual.
+
+3) VISTA PRINCIPAL: fuera "Jugadores en línea"
+   ─────────────────────────────────────────────────────────────────
+   La pill verde "Jugadores en línea : 1" del topbar de la vista
+   principal (marcada en ROJO en la foto 2) se ELIMINÓ.
+   El estado online sigue visible en la barra superior del juego
+   (pill "N Online" de la cabecera).
+
+   (styles/templates/game/page.overview.default.tpl)
+
+4) "Administradores Conectados" + botón de SOPORTE en la MISMA fila
+   ─────────────────────────────────────────────────────────────────
+   • El botón que decía "Boleto" ahora dice "SOPORTE" (en español;
+     language/es/CUSTOM.php: ov_ticket "Boleto" → "Soporte").
+   • En móvil, "Administradores Conectados: :ONLINE" y el botón de
+     Soporte salen en la MISMA fila (antes el botón caía a una
+     segunda fila). En pantallas muy estrechas el texto se recorta
+     con puntos suspensivos para que la fila no se rompa.
+
+ARCHIVOS MODIFICADOS (4)
+════════════════════════
+  styles/templates/game/main.navigation.tpl
+      · Acordeón v4.6 (.msec / .msec_head / .msec_body) y barra
+        inferior v4.7 (.menu_bottom) movidos FUERA del
+        @media (min-width: 769px) → GLOBALES (v7.8).
+      · Bloque móvil v3.4 sustituido por el bloque v7.8
+        anti-desborde.
+  styles/templates/game/main.topnav.tpl
+      · Chip Cofres movido al puesto de Norio y viceversa.
+      · Comentarios del grid actualizados (v7.8).
+      · SIN cambios en IDs ni en el JS del ticker.
+  styles/templates/game/page.overview.default.tpl
+      · Div .onligne ("Jugadores en línea") eliminado del topbar.
+      · Nuevo @media (max-width: 768px): fila única
+        Administradores Conectados + Soporte.
+  language/es/CUSTOM.php
+      · ov_ticket: "Boleto" → "Soporte".
+
+CERO EMOJIS: todos los iconos siguen siendo SVG dibujados por
+código. No se añadió ningún emoji.
+
+CÓMO PROBARLO (checklist)
+═════════════════════════
+  PC (escritorio):
+    [ ] El menú izquierdo se ve IGUAL que antes (sin cambios).
+    [ ] Barra de recursos fila 1: Metal | Cristal | Deuterio |
+        Norio. Fila 2: Germanio | Cofres | Materia Oscura |
+        Puntos War.
+    [ ] La vista principal ya NO muestra "Jugadores en línea".
+    [ ] El botón de la vista principal dice "Soporte" y sigue
+        llevando a la página de tickets.
+
+  MÓVIL (o F12 → vista móvil):
+    [ ] Los grupos del menú (Mi planeta … MOP) se ven con la
+        MISMA tarjeta que en el PC (icono a la izquierda, texto
+        centrado, flecha a la derecha).
+    [ ] Al abrir un grupo (p. ej. Misión), los sub-botones salen
+        igual que en el PC.
+    [ ] La barra inferior (Admin Wallet, Administración,
+        Contenedores, Referidos, Ayuda) se ve igual que en el PC.
+    [ ] Barra de recursos: Cofres debajo de Cristal→ ahora en la
+        fila de Germanio; Norio en la fila de Deuterio.
+    [ ] La vista principal NO muestra "Jugadores en línea" y
+        "Administradores Conectados: :ONLINE" sale en la MISMA
+        fila que el botón azul "Soporte".
+
+  Vivos (ticker):
+    [ ] Los contadores de Metal/Cristal/Deuterio siguen subiendo
+        solos (+X /h) y las barritas de llenado se mueven.
+═══════════════════════════════════════════════════════════════════
