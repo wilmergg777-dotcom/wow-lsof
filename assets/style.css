@@ -276,11 +276,22 @@ table.tbl tr:hover td { background: #FAFAFF; }
 
 /* ---------- Panel admin ---------- */
 .admin-layout { display: grid; grid-template-columns: 215px 1fr; gap: 20px; }
-@media (max-width: 860px) { .admin-layout { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .admin-layout { grid-template-columns: 1fr; gap: 14px; } }
 .admin-nav { background: var(--violet-deep); border-radius: var(--radius); padding: 12px; position: sticky; top: 74px; }
 .admin-nav a { display: flex; align-items: center; gap: 9px; color: #E9E4FF; padding: 10px 13px; border-radius: 8px; font-weight: 600; font-size: 14px; margin-bottom: 2px; }
 .admin-nav a svg { flex-shrink: 0; }
 .admin-nav a:hover, .admin-nav a.on { background: var(--violet); color: #fff; text-decoration: none; }
+/* Móvil: el menú del admin pasa de columna gigante a una barra de chips
+   horizontal desplazable, para que el contenido de cada opción se vea
+   enseguida y el menú no tape la pantalla. */
+@media (max-width: 860px) {
+  .admin-nav { position: static; display: flex; flex-wrap: nowrap; align-items: center; gap: 7px; padding: 9px 10px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .admin-nav::-webkit-scrollbar { display: none; }
+  .admin-nav a { display: inline-flex; flex: 0 0 auto; margin-bottom: 0; padding: 8px 12px; font-size: 13px; white-space: nowrap; border-radius: 999px; background: rgba(255,255,255,.09); }
+  .admin-nav a.on { box-shadow: 0 0 0 2px rgba(255,255,255,.35) inset; }
+  .admin-nav .sep { display: none; }
+  .admin-nav a.admin-volver { background: transparent; border: 1px solid rgba(255,255,255,.35); }
+}
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 20px; }
 .stat { background: #fff; border: 1px solid var(--violet-border); border-radius: var(--radius); padding: 16px; }
 .stat .n { font-size: 26px; font-weight: 800; color: var(--violet-dark); }

@@ -28,7 +28,7 @@ ob_start();
       <a href="<?= e($f) ?>" class="<?= $adminActual === $f ? 'on' : '' ?>"><?= $lbl[0] ?> <?= e($lbl[1]) ?><?= isset($lbl[2]) && (int)$lbl[2] > 0 ? '<span class="admin-dot">' . (int)$lbl[2] . '</span>' : '' ?></a>
     <?php endforeach; ?>
     <hr class="sep" style="border-color:rgba(255,255,255,.15)">
-    <a href="../index.php">← Volver a la tienda</a>
+    <a href="../index.php" class="admin-volver">← Volver a la tienda</a>
   </nav>
   <div>
 <?php

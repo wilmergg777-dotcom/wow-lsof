@@ -107,3 +107,23 @@ function removeUpload(btn) {
     if (e.key === 'Escape' && wrap.classList.contains('open')) setOpen(false);
   });
 })();
+
+// Menú de administración en móvil: la barra de chips se desplaza en
+// horizontal, así que al entrar en una opción la dejamos centrada y a la
+// vista (en PC el menú es la columna fija y esto no afecta en nada).
+(function () {
+  var nav = document.querySelector('.admin-nav');
+  if (!nav) return;
+  var on = nav.querySelector('a.on');
+  if (!on || typeof on.scrollIntoView !== 'function') return;
+  function centerar() {
+    try {
+      if (window.matchMedia && !window.matchMedia('(max-width: 860px)').matches) return;
+      var target = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+      if (typeof nav.scrollTo === 'function') nav.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+      else nav.scrollLeft = Math.max(0, target);
+    } catch (e) { /* sin problema si el navegador no soporta scrollTo */ }
+  }
+  centerar();
+  window.addEventListener('resize', centerar);
+})();
