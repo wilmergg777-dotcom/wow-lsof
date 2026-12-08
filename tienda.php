@@ -69,7 +69,7 @@ if ($visible) {
   <div class="card empty"><div class="big"><?= icon('shopping-cart', 44) ?></div>Esta tienda todavía no tiene productos publicados.</div>
 <?php else: ?>
   <div class="section-title"><h2>Productos de la tienda (<?= count($items) ?>)</h2></div>
-  <div class="grid grid-products">
+  <div class="grid grid-products grid-listado">
     <?php foreach ($items as $p): $p['store_name'] = $store['name']; include __DIR__ . '/includes/product-card.php'; endforeach; ?>
   </div>
 <?php endif; ?>

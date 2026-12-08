@@ -40,12 +40,13 @@ function sort_by_location(array $items, ?string $prov, ?string $muni): array {
     return $items;
 }
 
-// Ofertas destacadas (con descuento primero) — incluye provincia/municipio de la tienda
-$featured = db()->query('SELECT p.*, s.name AS store_name, s.slug AS store_slug, s.province AS store_province, s.municipality AS store_municipality, s.rating_sum, s.rating_count FROM products p LEFT JOIN stores s ON s.id = p.store_id WHERE p.status = "active" AND p.stock > 0 ORDER BY (p.old_price_cup IS NULL), (p.old_price_cup - p.price_cup) DESC, p.id DESC LIMIT 8')->fetchAll();
+/* Ofertas de la semana: SOLO productos con descuento y máximo 6. Para ver
+   las demás está el botón "Ver todas las ofertas" (productos.php?ofertas=1). */
+$featured = db()->query('SELECT p.*, s.name AS store_name, s.slug AS store_slug, s.province AS store_province, s.municipality AS store_municipality, s.rating_sum, s.rating_count FROM products p LEFT JOIN stores s ON s.id = p.store_id WHERE p.status = "active" AND p.stock > 0 AND p.old_price_cup IS NOT NULL AND p.old_price_cup > p.price_cup ORDER BY (p.old_price_cup - p.price_cup) DESC, p.id DESC LIMIT 6')->fetchAll();
 $featured = sort_by_location($featured, $effectiveProv, $effectiveMuni);
 
-// Novedades
-$latest = db()->query('SELECT p.*, s.name AS store_name, s.slug AS store_slug, s.province AS store_province, s.municipality AS store_municipality, s.rating_sum, s.rating_count FROM products p LEFT JOIN stores s ON s.id = p.store_id WHERE p.status = "active" AND p.stock > 0 ORDER BY p.id DESC LIMIT 8')->fetchAll();
+// Novedades: también máximo 6 en la portada
+$latest = db()->query('SELECT p.*, s.name AS store_name, s.slug AS store_slug, s.province AS store_province, s.municipality AS store_municipality, s.rating_sum, s.rating_count FROM products p LEFT JOIN stores s ON s.id = p.store_id WHERE p.status = "active" AND p.stock > 0 ORDER BY p.id DESC LIMIT 6')->fetchAll();
 $latest = sort_by_location($latest, $effectiveProv, $effectiveMuni);
 
 // Mini tiendas activas o en prueba (filtradas por provincia del visitante si hay)
@@ -127,14 +128,14 @@ include __DIR__ . '/includes/header.php';
 <?php if (!$featured): ?>
   <div class="card empty"><div class="big"><?= icon('sprout', 44) ?></div>Aún no hay ofertas publicadas. ¡Vuelve pronto!</div>
 <?php else: ?>
-  <div class="grid grid-products">
+  <div class="grid grid-products grid-home-2">
     <?php foreach ($featured as $p) { include __DIR__ . '/includes/product-card.php'; } ?>
   </div>
 <?php endif; ?>
 
 <!-- Novedades -->
 <div class="section-title"><h2><?= icon('sparkles', 22) ?> Publicado hace poco</h2></div>
-<div class="grid grid-products">
+<div class="grid grid-products grid-home-2">
   <?php foreach ($latest as $p) { include __DIR__ . '/includes/product-card.php'; } ?>
 </div>
 

@@ -191,7 +191,7 @@ include __DIR__ . '/includes/header.php';
 <?php if (!$items): ?>
   <div class="card empty"><div class="big"><?= icon('search', 44) ?></div><?php if ($ofertas): ?>Ahora mismo no hay ofertas activas<?= $q !== '' ? ' para «' . e($q) . '»' : '' ?> en <?= e($locLabel) ?>. ¡Vuelve pronto, los vendedores publican ofertas cada día!<br class="mt"><a href="productos.php">Ver todo el catálogo del país</a><?php else: ?>No encontramos productos <?= $q !== '' ? 'para «' . e($q) . '»' : 'con esos filtros' ?> en <?= e($locLabel) ?>.<br class="mt"><a href="productos.php">Ver todo el catálogo del país</a><?php endif; ?></div>
 <?php else: ?>
-  <div class="grid grid-products">
+  <div class="grid grid-products grid-listado">
     <?php foreach ($items as $p) { include __DIR__ . '/includes/product-card.php'; } ?>
   </div>
 <?php endif; ?>
