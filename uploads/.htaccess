@@ -1,0 +1,8 @@
+# Bloquear ejecución de PHP dentro de uploads (solo imágenes y archivos subidos)
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|phtml|php3|php4|php5|php7|phtml)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+# Sin listado de directorio
+Options -Indexes

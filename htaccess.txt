@@ -1,0 +1,30 @@
+# ============================================================
+# Violetero — reglas para Apache (la mayoría de los VPS y cPanel)
+# ============================================================
+# IMPORTANTE: en .htaccess NO se puede usar <Directory> (solo en la
+# configuración principal del servidor). Hacerlo provoca un error 500
+# que rompe todo el sitio. Para bloquear PHP en uploads/ usamos un
+# .htaccess dentro de ese directorio (ver uploads/.htaccess).
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+</IfModule>
+
+# Nunca servir archivos sensibles
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sqlite|db|log)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# El código interno no se sirve directamente
+<IfModule mod_rewrite.c>
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Página de inicio
+DirectoryIndex index.php index.html

@@ -1,0 +1,157 @@
+============================================================
+  KlikCuba — Actualización completa
+  (Captcha + Verificación correo + Sesión única + Fix
+   mini tienda/Mi cuenta + Nombre KlikCuba + Aviso expulsión
+   + Mapa de ubicación de tienda)
+============================================================
+
+Fecha: 2026-12-02
+Último commit: 61b2b39 (rama php)
+
+------------------------------------------------------------
+QUÉ HAY EN ESTE ZIP
+------------------------------------------------------------
+20 archivos (4 nuevos + 16 modificados). La estructura de
+carpetas dentro del ZIP es la misma que en tu servidor: solo
+hay que descomprimir encima.
+
+ARCHIVOS NUEVOS:
+  captcha.php                 (raíz)   → genera la imagen del captcha
+  includes/captcha.php        (nuevo)  → lógica del captcha de imagen
+  verificar-correo.php        (raíz)   → página para verificar el correo
+
+ARCHIVOS MODIFICADOS:
+  includes/auth.php           → sesión única + alerta de expulsión + captcha
+  includes/functions.php      → ensure_core_tables() + helpers de correo
+  includes/config.dist.php    → nombre "KlikCuba" (era Violetero)
+  registro.php                → captcha + verificación de correo
+  login.php                   → captcha + aviso grande de expulsión
+  recuperar.php               → captcha
+  cuenta.php                  → SELECTs resilientes (fix error Mi cuenta)
+  mi-tienda.php               → SELECTs resilientes (fix crear mini tienda)
+  tienda.php                  → mapa de ubicación de la tienda (NUEVO)
+  install.php                 → nombre "KlikCuba"
+  ir-tienda.php               → URL genérica (quitada la personal)
+  admin/seguridad-turnstile.php → panel con toggles + nombre KlikCuba
+  admin/seguridad.php         → SELECTs resilientes
+  admin/usuarios.php          → DELETEs resilientes
+  assets/style.css            → estilos captcha + aviso expulsión
+  assets/app.js               → nombre "KlikCuba"
+  LEEME-INSTALAR.md           → nombre "KlikCuba" en ejemplos de BD
+
+------------------------------------------------------------
+CÓMO INSTALARLO (2 opciones)
+------------------------------------------------------------
+
+OPCIÓN A — Con Git (recomendada)
+  cd /ruta/a/violetero
+  git pull origin php
+  Listo.
+
+OPCIÓN B — Con este ZIP
+  1. Sube el ZIP a la carpeta de tu tienda en el servidor.
+
+  2. Copia de seguridad antes:
+       cp -r /ruta/a/violetero /ruta/a/violetero.backup-$(date +%Y%m%d)
+
+  3. Descomprime encima (SOBREESCRIBE):
+       cd /ruta/a/violetero
+       unzip -o klikcuba-actualizacion-completa.zip
+
+  4. Permisos (importante contra el error 500):
+       find . -type f -exec chmod 644 {} \;
+       find . -type d -exec chmod 755 {} \;
+
+------------------------------------------------------------
+NOVEDADES DE ESTA VERSIÓN (resumen)
+------------------------------------------------------------
+
+1) NOMBRE DE MARCA: Violetero → KlikCuba
+   - Se cambiaron todas las apariciones del viejo nombre "Violetero"
+     por "KlikCuba" en 7 archivos (comentarios, ejemplos, config).
+   - El footer ya usaba SITE_NAME='KlikCuba' así que la pantalla
+     ya mostraba "© 2026 KlikCuba — Todo en CUP. Hecho con flores
+     violetas." correctamente.
+   - Se quitó la URL personal de ejemplo (astroio.duckdns.org).
+
+2) AVISO CLARO CUANDO UN USUARIO ES EXPULSADO POR SESIÓN ÚNICA
+   - Cuando otro dispositivo entra con la misma cuenta, el usuario
+     echado ve ahora un aviso GRANDE y detallado en la página de
+     login (no solo un mensaje pequeño).
+   - El aviso muestra:
+     * Qué pasó: "Tu sesión se cerró por seguridad"
+     * Desde qué dispositivo entraron (Android, iPhone, PC Windows,
+       Mac, Linux — se detecta del User-Agent)
+     * La IP desde donde entraron
+     * Explicación: "KlikCuba solo permite una sesión abierta a la vez"
+     * Qué hacer si NO fuiste tú: cambiar la contraseña (con enlace)
+     * Si fuiste tú: simplemente volver a entrar
+   - Diseño responsive (se apila en vertical en móvil).
+
+3) MAPA DE UBICACIÓN DE LA TIENDA (tienda.php)
+   - Los usuarios ahora ven dónde está ubicada cada mini tienda:
+     * Badge con provincia, municipio y dirección
+     * Mapa Leaflet + OpenStreetMap (sin API key) con marcador
+     * Botón "Cómo llegar" que abre Google Maps con la ruta
+   - El mapa se muestra si la tienda tiene lat/lng (que el vendedor
+     pone al crear/editar su tienda en mi-tienda.php).
+   - Esto completa el sistema de mapas, que ya tenía:
+     * checkout.php: el comprador pone dónde quiere que le entreguen
+       (mapa con marcador arrastrable)
+     * pedido.php: el mensajero/comprador ve el mapa de entrega
+     * mis-entregas.php: el mensajero ve el mapa + botón "Cómo llegar"
+     * tienda.php: (NUEVO) el usuario ve dónde está la tienda
+
+4) CAPTCHA DE LETRAS Y NÚMEROS (imagen)
+   - Aparece en registro, login y recuperar contraseña.
+   - Botón "Refrescar" para pedir otra imagen.
+   - Funciona con la librería GD de PHP (fallback SVG si no está).
+   - Toggle en Administración → Anti-bot. Por defecto ACTIVADO.
+
+5) VERIFICACIÓN DE CORREO AL CREAR CUENTA
+   - Al registrarse, se envía un código de 6 dígitos al correo.
+   - La cuenta queda inactiva hasta introducir el código.
+   - Página: verificar-correo.php (con botón reenviar).
+   - Modo demo: si no hay mail(), el código se muestra en pantalla.
+   - Toggle en Administración → Anti-bot. Por defecto ACTIVADO.
+
+6) SESIÓN ÚNICA (parche de seguridad)
+   - Si dos personas entran con la misma cuenta, se ECHA a la que
+     entró primero. (Ahora con el aviso claro del punto 2.)
+   - Funciona automáticamente, sin configurar nada.
+
+7) FIX "MI CUENTA" Y "CREAR MINI TIENDA"
+   - CAUSA: la tabla user_bank_accounts no existía en tu BD.
+   - FIX: ensure_core_tables() la crea sola en la primera petición.
+   - Además, los SELECT de Mi Cuenta, mi-tienda y admin van con
+     try/catch: si una tabla falta, la página carga con datos
+     vacíos en vez de error 500.
+
+------------------------------------------------------------
+NOTAS IMPORTANTES
+------------------------------------------------------------
+
+* La BD se actualiza SOLA. No hay que ejecutar SQL a mano. Al
+  entrar por primera vez se crean:
+    - tabla user_bank_accounts
+    - tabla email_verifications
+    - columna email_verified en users (default 1=verificado para
+      las cuentas existentes, así no se bloquean).
+
+* Si quieres ver si GD está activo:
+    php -m | grep gd
+  Si no aparece:
+    sudo apt install php-gd && sudo systemctl restart apache2
+
+* Si después de instalar sigues viendo error 500:
+    1. Permisos: archivos 644, carpetas 755.
+    2. Que el .htaccess raíz no tenga <Directory>.
+    3. Log de Apache: tail -f /var/log/apache2/error.log
+
+* IMPORTANTE sobre el nombre: el archivo includes/config.php
+  (el real, no el .dist) NO se incluye en este ZIP porque contiene
+  tus contraseñas de BD. Si en tu config.php tienes SITE_NAME
+  definido como 'Violetero', cámbialo a 'KlikCuba' a mano.
+  Si solo tienes config.dist.php, no tienes que hacer nada.
+
+------------------------------------------------------------

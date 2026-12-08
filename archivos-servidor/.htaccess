@@ -1,0 +1,48 @@
+# ============================================================
+# KlikCuba — reglas para Apache (la mayoría de los VPS y cPanel)
+# ============================================================
+# IMPORTANTE: en .htaccess NO se puede usar <Directory> (solo en la
+# configuración principal del servidor). Hacerlo provoca un error 500
+# que rompe todo el sitio. Para bloquear PHP en uploads/ usamos un
+# .htaccess dentro de ese directorio (ver uploads/.htaccess).
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+</IfModule>
+
+# Nunca servir archivos sensibles
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sqlite|db|log)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# El código interno no se sirve directamente
+<IfModule mod_rewrite.c>
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Página de inicio
+DirectoryIndex index.php index.html
+
+# ============================================================
+# Caché de fotos e iconos (ahorra datos en la APK y en la web)
+# ============================================================
+# Las fotos subidas NO cambian de nombre: si el navegador o la APK ya las
+# tiene guardadas, no se vuelven a descargar (menos consumo de datos).
+# CSS/JS NO se cachean fuerte: así las actualizaciones de la web se ven al momento.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 7 days"
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/gif "access plus 7 days"
+    ExpiresByType image/webp "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+    ExpiresByType font/woff "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>

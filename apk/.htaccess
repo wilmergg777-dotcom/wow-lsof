@@ -1,0 +1,12 @@
+# Evitar que se ejecute PHP dentro de este directorio (solo APKs)
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|sh)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+# Los APK se sirven con el MIME correcto
+<IfModule mod_mime.c>
+    AddType application/vnd.android.package-archive .apk
+</IfModule>
+# Sin listado de directorio
+Options -Indexes
