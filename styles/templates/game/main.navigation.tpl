@@ -1617,39 +1617,6 @@
 	}
 	#leftmenu .menu_scroll::-webkit-scrollbar { width: 6px; }
 	#leftmenu .menu_scroll::-webkit-scrollbar-thumb { background: #1e2a44; border-radius: 3px; }
-	#leftmenu .menu_bottom {
-		flex: 0 0 auto !important;
-		border-top: 1px solid #1e2a44 !important;
-		background: #0d1426 !important;
-		padding: 6px 8px 8px !important;
-	}
-	/* Servicios: filas compactas tipo Personalización/Ayuda de la foto */
-	#leftmenu .menu_bottom .msec { margin: 0 !important; }
-	#leftmenu .menu_bottom .msec_head {
-		background: transparent !important;
-		border: none !important;
-		padding: 4px 6px !important;
-		font-size: 11px !important;
-		letter-spacing: .1em !important;
-		text-transform: uppercase !important;
-		color: #556677 !important;
-	}
-	#leftmenu .menu_bottom .msec_head .msec_arrow { color: #556677 !important; }
-	#leftmenu .menu_bottom .msec_body.menu_content_full { gap: 2px !important; padding: 2px 2px 4px 8px !important; }
-	#leftmenu .menu_bottom .msec_body.menu_content_full a {
-		background: transparent !important;
-		border: none !important;
-		padding: 6px 8px !important;
-		font-size: 12px !important;
-		font-weight: 600 !important;
-		color: #cfe0ff !important;
-	}
-	#leftmenu .menu_bottom .msec_body.menu_content_full a:hover {
-		background: rgba(56,132,255,.10) !important;
-		box-shadow: inset 3px 0 0 rgba(0,240,255,.55) !important;
-	}
-	#leftmenu .menu_bottom .msec_body.menu_content_full a.vip_btn { color: #ffd166 !important; }
-	#leftmenu .menu_bottom .msec_body.menu_content_full a[href="./admin.php"] { color: #ffb347 !important; border-color: transparent !important; }
 
 	/* ═══════════════════════════════════════════════════════════════
 	   ASTROIO v4.8 / v7.7 — CABECERA del menú: logo del juego
@@ -1691,6 +1658,51 @@
 		letter-spacing: .22em !important;
 		text-transform: uppercase !important;
 	}
+
+}
+
+
+
+	/* ═════════════════════════════════════════════════════════════
+	   ASTROIO v7.8 — GLOBAL (petición del propietario, foto 1): el estilo
+	   de tarjeta del acordeón (v4.6) y de la barra inferior (v4.7) ya NO
+	   vive solo en el PC (min-width:769): ahora es GLOBAL y el móvil se
+	   ve IDÉNTICO al PC. Dentro de @media solo quedan la columna fija y
+	   el logo. ═════════════════════════════════════════════════════ */
+
+	#leftmenu .menu_bottom {
+		flex: 0 0 auto !important;
+		border-top: 1px solid #1e2a44 !important;
+		background: #0d1426 !important;
+		padding: 6px 8px 8px !important;
+	}
+	/* Servicios: filas compactas tipo Personalización/Ayuda de la foto */
+	#leftmenu .menu_bottom .msec { margin: 0 !important; }
+	#leftmenu .menu_bottom .msec_head {
+		background: transparent !important;
+		border: none !important;
+		padding: 4px 6px !important;
+		font-size: 11px !important;
+		letter-spacing: .1em !important;
+		text-transform: uppercase !important;
+		color: #556677 !important;
+	}
+	#leftmenu .menu_bottom .msec_head .msec_arrow { color: #556677 !important; }
+	#leftmenu .menu_bottom .msec_body.menu_content_full { gap: 2px !important; padding: 2px 2px 4px 8px !important; }
+	#leftmenu .menu_bottom .msec_body.menu_content_full a {
+		background: transparent !important;
+		border: none !important;
+		padding: 6px 8px !important;
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		color: #cfe0ff !important;
+	}
+	#leftmenu .menu_bottom .msec_body.menu_content_full a:hover {
+		background: rgba(56,132,255,.10) !important;
+		box-shadow: inset 3px 0 0 rgba(0,240,255,.55) !important;
+	}
+	#leftmenu .menu_bottom .msec_body.menu_content_full a.vip_btn { color: #ffd166 !important; }
+	#leftmenu .menu_bottom .msec_body.menu_content_full a[href="./admin.php"] { color: #ffb347 !important; border-color: transparent !important; }
 
 	/* ═══════════════════════════════════════════════════════════════
 	   ASTROIO v4.6 — ACORDEÓN estilo XNOVA (foto de referencia):
@@ -1756,8 +1768,6 @@
 	#leftmenu .msec_body.menu_content_full a { border: 1px solid #1e2a44 !important; background: #101a30 !important; color: #e6f0ff !important; font-weight: 700 !important; }
 	#leftmenu .msec_body.menu_content_full a:hover { border-color: rgba(0,240,255,.4) !important; background: #16233d !important; }
 	#leftmenu .msec_body.menu_content_full a[href="./admin.php"] { color: #ffb347 !important; border-color: rgba(255,179,71,.35) !important; }
-}
-
 
 	/* ═══════════════════════════════════════════════════════════════
 	   ASTROIO v5.0 — ACCESOS DIRECTOS del menú (Vista principal,
@@ -2069,65 +2079,16 @@ function astroio_toggleMsec(head) {
 {literal}
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   ASTROIO v3.4 — MÓVIL: submenús con tarjetas en columna (petición
-   del propietario). Las reglas de tarjeta vivían solo en desktop
-   (min-width:769) y en móvil los enlaces quedaban sueltos en filas
-   horizontales amontonadas. Mismo estilo de tarjeta que el PC. ═════
+   ASTROIO v7.8 — MÓVIL: los submenús se ven IDÉNTICOS al PC
+   (petición del propietario, foto 1). El estilo de tarjeta del
+   acordeón (v4.6) y de la barra inferior (v4.7) ahora es GLOBAL,
+   así que aquí solo se mantienen las reglas anti-desborde del
+   ancho. Mismo estilo de tarjeta en PC y móvil. ═════════════════
    ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
 #leftmenu { overflow-x: hidden !important; box-sizing: border-box !important; }
 #leftmenu .menu_scroll { overflow-x: hidden !important; }
-#leftmenu .msec { margin: 4px 8px !important; width: auto !important; }
-#leftmenu .msec_head { width: 100% !important; box-sizing: border-box !important; }
-#leftmenu .msec_body {
-	display: none !important;
-	flex-direction: column !important;
-	flex-wrap: nowrap !important;
-	gap: 3px !important;
-	padding: 5px 8px 8px 12px !important;
-	box-sizing: border-box !important;
-	width: 100% !important;
-	max-width: 100% !important;
-}
-#leftmenu .msec.open .msec_body { display: flex !important; }
-/* v3.9 — en móvil el item de menú (Edificios, Producción, ...) se ve
-   IGUAL que en el PC: fondo transparente, fino, padding 6px 10px. */
-#leftmenu .msec_body a {
-	display: flex !important;
-	align-items: center !important;
-	width: 100% !important;
-	max-width: 100% !important;
-	box-sizing: border-box !important;
-	padding: 6px 10px !important;
-	margin: 0 !important;
-	border-radius: 8px !important;
-	border: 1px solid transparent !important;
-	background: transparent !important;
-	color: #a8b3cf !important;
-	font-size: 12px !important;
-	font-weight: 600 !important;
-	text-align: left !important;
-	line-height: 1.35 !important;
-	box-shadow: none !important;
-	text-shadow: none !important;
-	text-decoration: none !important;
-}
-#leftmenu .msec_body a .mico { width: 15px !important; height: 15px !important; flex: 0 0 auto !important; }
-#leftmenu .msec_body a span { flex: 0 1 auto !important; }
-#leftmenu .msec_body a:hover {
-	background: rgba(56,132,255,.10) !important;
-	border-color: transparent !important;
-	color: #e6f0ff !important;
-	box-shadow: inset 3px 0 0 rgba(0,240,255,.55) !important;
-}
-/* los especiales conservan su color de acento */
-#leftmenu .msec_body a.battlepass_btn,
-#leftmenu .msec_body a.cueva_mop_btn,
-#leftmenu .msec_body a.raffle_mop_btn,
-#leftmenu .msec_body a.lottery_mop_btn,
-#leftmenu .msec_body a.minijuegotopo_mop_btn,
-#leftmenu .msec_body a.minijuegonavidad_mop_btn { color: #ffd166 !important; }
-/* badges de cuenta regresiva (PvE/PvP) alineados a la derecha */
+#leftmenu .msec, #leftmenu .msec_head, #leftmenu .msec_body, #leftmenu .msec_body a, #leftmenu a.msec_direct { max-width: 100% !important; box-sizing: border-box !important; }
 #leftmenu .msec_body a .pve_countdown_badge,
 #leftmenu .msec_body a .pvp_countdown_badge { margin-left: auto !important; font-size: 9.5px !important; }
 }

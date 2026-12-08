@@ -99,6 +99,17 @@ html, body {
     transform: translateY(-1px);
 }
 
+/* ═══ ASTROIO v7.8 (petición del propietario): "Administradores Conectados"
+   y el botón de SOPORTE (antes "Boleto") salen en la MISMA fila, también en
+   móvil. La pill de jugadores en línea se eliminó en el HTML. ═══ */
+@media (max-width: 768px) {
+    .xnova-topbar { flex-wrap: nowrap !important; padding: 8px 10px !important; gap: 8px !important; }
+    .xnova-topbar > span { flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 10px !important; }
+    .xnova-topbar .ticket { flex: 0 0 auto !important; }
+    .xnova-topbar .ticket a { padding: 5px 10px !important; }
+    .xnova-topbar .onligne { display: none !important; }
+}
+
 /* ====== HERO BANNER ====== */
 .xnova-hero {
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.75), rgba(30, 27, 75, 0.75));
@@ -1216,9 +1227,9 @@ html, body {
 
     <!-- ================= BARRA SUPERIOR ================= -->
     <div class="xnova-topbar">
-        <div class="onligne">
-            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> {$LNG.ov_online_user} : <span style="font-weight: bold; color: lime;">{$onlineUser + $AdminsOnline|@count|number}</span>
-        </div>
+        {* ══ ASTROIO v7.8 (petición del propietario): la pill "Jugadores en línea"
+   se ELIMINA de la vista principal. El estado online sigue visible en la
+   barra superior del juego (pill "N Online"). ══ *}
         <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> {$LNG.ov_admins_online} : {foreach $AdminsOnline as $ID => $Name}{if !$Name@first}&nbsp;&bull;&nbsp;{/if}<a href="#" onclick="return Dialog.PM({$ID})">{$Name}</a>{foreachelse}{$LNG.ov_no_admins_online}{/foreach}</span>
         <div class="ticket">
             <a href="game.php?page=soporte&tab=tickets"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> {$LNG.ov_ticket}</a>

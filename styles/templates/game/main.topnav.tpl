@@ -16,9 +16,10 @@
     border-bottom: 2px solid #00ccff;
     padding: 5px 8px; /* v7.5: marco de la barra de recursos */
     box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-    /* v7.5: GRID 4 columnas x 2 filas estilo Nexus Legacy —
-       fila 1: Metal | Cristal | Deuterio | Cofres
-       fila 2: Germanio | Norio | Materia Oscura
+    /* v7.5: GRID 4 columnas x 2 filas estilo Nexus Legacy (v7.8:
+   Cofres y Norio INTERCAMBIADOS — petición del propietario) —
+       fila 1: Metal | Cristal | Deuterio | Norio
+       fila 2: Germanio | Cofres | Materia Oscura
        (los recursos quedan uno arriba del otro, en pares) */
     display: grid;
     grid-template-columns: repeat(4, minmax(150px, 1fr));
@@ -472,8 +473,8 @@
 
 	{* ═══ v7.5 — RECURSOS ESTILO NEXUS LEGACY (petición del propietario) ═══
 	   Dos filas, uno arriba del otro:
-	     fila 1:  Metal | Cristal | Deuterio | Cofres
-	     fila 2:  Germanio | Norio | Materia Oscura
+	     fila 1:  Metal | Cristal | Deuterio | Norio
+	     fila 2:  Germanio | Cofres | Materia Oscura
 	   Cada uno con su rayita de llenado. Fuera NTX-20, fuera los botones
 	   de comerciar. IDs del ticker intactos — el contador en vivo sigue.
 	   CERO emojis. ═══ *}
@@ -517,15 +518,19 @@
 				</span>
 				<div class="res-bar"><div class="res-bar-fill bar_903" style="width: 0%;"></div></div>
 			</div>
-	{* — fila 1 — COFRES (Contenedores), al lado del deuterio — *}
-			<div class="res-box cofres" data-tooltip-content="Contenedores (Cofres)<br>Ábrelos para conseguir recompensas">
+	{* — fila 1 — NORIO: ocupa el puesto que tenía Cofres (v7.8: intercambio
+	   Cofres ↔ Norio marcados en verde/azul en la foto, petición del propietario) — *}
+			<div class="res-box norium" data-tooltip-content="{$LNG.tech.932}">
 				<span class="res-top">
-					<span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
-					<span class="res-label">Cofres</span>
+					<span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg></span>
+					<span class="res-label">{$LNG.tech.932}</span>
 				</span>
 				<span class="res-values">
-					<span class="res-current" id="current_containers" data-real="{$containers|default:0}">{$containers|default:0}</span>
+					<span class="res-current" id="current_$resourceTable[932].name" data-real="{$resourceTable[932].current}">{shortly_number($resourceTable[932].current)}</span>
+					<span class="res-max">/ <span id="max_$resourceTable[932].name" data-real="{$resourceTable[932].max}">{shortly_number($resourceTable[932].max)}</span></span>
+				<span class="res-rate {if $resourceTable[932].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[932].production >= 0}+{/if}{shortly_number($resourceTable[932].production)}/h</span>
 				</span>
+				<div class="res-bar"><div class="res-bar-fill bar_932" style="width: 0%;"></div></div>
 			</div>
 	{* — fila 2 — GERMANIO (debajo del metal) — *}
 			<div class="res-box germanium" data-tooltip-content="{$LNG.tech.933}">
@@ -540,18 +545,16 @@
 				</span>
 				<div class="res-bar"><div class="res-bar-fill bar_933" style="width: 0%;"></div></div>
 			</div>
-	{* — fila 2 — NORIO (debajo del cristal) — *}
-			<div class="res-box norium" data-tooltip-content="{$LNG.tech.932}">
+	{* — fila 2 — COFRES (Contenedores): ocupa el puesto que tenía Norio
+	   (v7.8: intercambio Cofres ↔ Norio, petición del propietario) — *}
+			<div class="res-box cofres" data-tooltip-content="Contenedores (Cofres)<br>Ábrelos para conseguir recompensas">
 				<span class="res-top">
-					<span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg></span>
-					<span class="res-label">{$LNG.tech.932}</span>
+					<span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+					<span class="res-label">Cofres</span>
 				</span>
 				<span class="res-values">
-					<span class="res-current" id="current_$resourceTable[932].name" data-real="{$resourceTable[932].current}">{shortly_number($resourceTable[932].current)}</span>
-					<span class="res-max">/ <span id="max_$resourceTable[932].name" data-real="{$resourceTable[932].max}">{shortly_number($resourceTable[932].max)}</span></span>
-				<span class="res-rate {if $resourceTable[932].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[932].production >= 0}+{/if}{shortly_number($resourceTable[932].production)}/h</span>
+					<span class="res-current" id="current_containers" data-real="{$containers|default:0}">{$containers|default:0}</span>
 				</span>
-				<div class="res-bar"><div class="res-bar-fill bar_932" style="width: 0%;"></div></div>
 			</div>
 	{* — fila 2 — MATERIA OSCURA (debajo del deuterio) — *}
 			<div class="res-box darkmatter" data-tooltip-content="{$LNG.tech.921}">
@@ -563,7 +566,8 @@
 					<span class="res-current" id="current_darkmatter" data-real="{$resourceTable[921].current}">{shortly_number($resourceTable[921].current)}</span>
 				</span>
 			</div>
-	{* — fila 2 — PUNTOS WAR (v3.3): acumulados en las guerras, DEBAJO DE LOS COFRES (petición del propietario) — *}
+	{* — fila 2 — PUNTOS WAR (v3.3): acumulados en las guerras, última posición
+	   de la fila 2 (v7.8: intercambio Cofres ↔ Norio, petición del propietario) — *}
 			<a class="res-box warpoints" href="game.php?page=war" data-tooltip-content="Puntos War<br>Se ganan luchando en las guerras WAR y se canjean en su tienda">
 				<span class="res-top">
 					<span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5l5.5 5.5M20.5 4.5L15 10"/><path d="M3.5 4.5l1.2-.8 4.5 6.2-1.4 1.4-4.6-5.6z"/><path d="M20.5 4.5l-1.2-.8-4.5 6.2 1.4 1.4 4.6-5.6z"/><path d="M5 20l7-7M19 20l-7-7"/><circle cx="12" cy="14.5" r="1.6"/></svg></span>
