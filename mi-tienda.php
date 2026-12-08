@@ -109,11 +109,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $st2->execute([$slug]);
             if ($st2->fetch()) $slug .= '-' . bin2hex(random_bytes(2));
             $esAdmin = ($u['role'] ?? '') === 'admin';
-            $trial = date('Y-m-d', time() + TRIAL_DAYS * 86400);
-            // Los admins están exentos de pagar la suscripción de su tienda
+            // La prueba gratis de 5 días solo se concede UNA VEZ por usuario.
+            // Si ya creó una mini tienda antes (la borró y perdió la prueba y la
+            // suscripción pagada), la nueva tienda abre SUSPENDIDA hasta pagar la
+            // suscripción desde el primer día. Los administradores están exentos.
+            $yaUsoPrueba = user_trial_used((int)$u['id']);
+            $trial = $yaUsoPrueba ? null : date('Y-m-d', time() + TRIAL_DAYS * 86400);
             $adminExempt = $esAdmin ? 1 : 0;
             db()->prepare('INSERT INTO stores (owner_id, name, slug, description, photo, province, municipality, address, lat, lng, trial_until, subscription_until, admin_exempt, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,NULL,?,?)')
                 ->execute([$u['id'], $name, $slug, $desc, $photo, $province, $municipality, $address ?: null, $latVal, $lngVal, $trial, $adminExempt, date('Y-m-d H:i:s')]);
+            // La prueba queda marcada como usada desde la PRIMERA tienda del usuario
+            if (!$esAdmin) mark_trial_used((int)$u['id']);
             // Si ya es admin no le bajamos el rol; si era cliente, pasa a vendedor
             if (!$esAdmin) {
                 try {
@@ -130,19 +136,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 if ($esAdmin) {
                     notify((int)$u['id'], '¡Tu mini tienda está abierta!', 'Como administrador, tu tienda está exenta del pago de suscripción mensual. Publica productos y empieza a vender.', 'vender.php');
+                } elseif ($yaUsoPrueba) {
+                    notify((int)$u['id'], '¡Tu mini tienda está abierta, pero está suspendida!', 'Ya usaste tu prueba gratis de ' . TRIAL_DAYS . ' días al crear tu primera mini tienda, así que esta no tiene otra prueba: paga la suscripción de ' . money(SUBSCRIPTION_CUP) . ' al mes con tu saldo desde Suscripción para que el público vea tus productos.', 'suscripcion.php');
                 } else {
                     notify((int)$u['id'], '¡Tu mini tienda está abierta!', 'Tienes ' . TRIAL_DAYS . ' días de prueba gratis (hasta el ' . $trial . '). Publica productos y empieza a vender. Después, la suscripción cuesta ' . money(SUBSCRIPTION_CUP) . ' al mes.', 'vender.php');
                 }
                 $stAdm = db()->prepare("SELECT id FROM users WHERE role = 'admin' AND id != ?");
                 $stAdm->execute([$u['id']]);
                 foreach ($stAdm->fetchAll() as $adm) {
-                    notify((int)$adm['id'], 'Nueva mini tienda', $u['name'] . ' abrió la tienda «' . $name . '» en ' . province_name($province) . (municipality_name($province, $municipality) !== '—' ? ', ' . municipality_name($province, $municipality) : '') . ($esAdmin ? ' (admin, exenta de suscripción)' : ' (prueba hasta ' . $trial . ')') . '.', 'admin/tiendas.php');
+                    notify((int)$adm['id'], 'Nueva mini tienda', $u['name'] . ' abrió la tienda «' . $name . '» en ' . province_name($province) . (municipality_name($province, $municipality) !== '—' ? ', ' . municipality_name($province, $municipality) : '') . ($esAdmin ? ' (admin, exenta de suscripción)' : ($yaUsoPrueba ? ' (sin prueba gratis: ya la usó antes)' : ' (prueba hasta ' . $trial . ')')) . '.', 'admin/tiendas.php');
                 }
             } catch (Throwable $e) {
                 sec_log('aviso_tienda_fallo', 'La tienda se creó pero falló un aviso: ' . $e->getMessage(), (int)$u['id']);
             }
-            sec_log('tienda_creada', 'Nueva mini tienda: ' . $name . ' en ' . $province . ($esAdmin ? ' (admin exenta)' : ''), (int)$u['id']);
-            flash('¡Tu mini tienda está abierta! Ahora publica tu primer producto.', 'ok');
+            sec_log('tienda_creada', 'Nueva mini tienda: ' . $name . ' en ' . $province . ($esAdmin ? ' (admin exenta)' : ($yaUsoPrueba ? ' (sin prueba, ya usada antes)' : '')), (int)$u['id']);
+            flash('¡Tu mini tienda está abierta! ' . (!$esAdmin && $yaUsoPrueba ? 'Ojo: como ya usaste tu prueba gratis antes, esta tienda abre SUSPENDIDA — paga la suscripción en <a href="suscripcion.php">Suscripción</a> para que el público la vea.' : 'Ahora publica tu primer producto.'), 'ok');
             redirect('vender.php');
         }
         redirect('mi-tienda.php');
@@ -166,7 +174,11 @@ include __DIR__ . '/includes/header.php';
 <?php if ($store): ?>
   <div class="flash flash-info mb">Ya tienes tu mini tienda «<b><?= e($store['name']) ?></b>». Cada usuario puede tener <b>una sola tienda</b>: aquí puedes editarla, cambiar la foto, la ubicación o los datos bancarios. Para abrir otra distinta, primero elimina esta desde el panel del vendedor.</div>
 <?php else: ?>
-  <div class="flash flash-info mb">¡Es gratis! Al abrirla tienes <b><?= TRIAL_DAYS ?> días de prueba</b> para publicar y vender. Después la suscripción cuesta <b><?= money(SUBSCRIPTION_CUP) ?> al mes</b> (se paga con tu saldo, que acreditas invirtiendo desde <a href="invertir.php">Saldo e inversiones</a>). Cada usuario puede tener <b>una sola mini tienda</b>.</div>
+  <?php if (user_trial_used((int)$u['id'])): ?>
+  <div class="flash flash-warn mb">Al abrir esta tienda <b>no tienes otra prueba gratis</b>: ya usaste tus <?= TRIAL_DAYS ?> días al crear tu primera mini tienda (al borrar una tienda se pierden la prueba y la suscripción pagada). La tienda abre <b>suspendida</b>: paga la suscripción de <b><?= money(SUBSCRIPTION_CUP) ?> al mes</b> con tu saldo desde <a href="suscripcion.php">Suscripción</a> (acredita saldo invirtiendo desde <a href="invertir.php">Saldo e inversiones</a>). Cada usuario puede tener <b>una sola mini tienda</b>.</div>
+  <?php else: ?>
+  <div class="flash flash-info mb">¡Es gratis! Al abrirla tienes <b><?= TRIAL_DAYS ?> días de prueba</b> para publicar y vender. Después la suscripción cuesta <b><?= money(SUBSCRIPTION_CUP) ?> al mes</b> (se paga con tu saldo, que acreditas invirtiendo desde <a href="invertir.php">Saldo e inversiones</a>). Ojo: si <b>eliminas</b> esta tienda y creas otra, la nueva <b>ya no tendrá días gratis</b> — tendrás que pagar la suscripción desde el primer día. Cada usuario puede tener <b>una sola mini tienda</b>.</div>
+  <?php endif; ?>
 <?php endif; ?>
 
 <div class="card" style="max-width:640px">

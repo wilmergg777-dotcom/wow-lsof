@@ -70,6 +70,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['eliminar_tienda'])) {
     // 5) La tienda, por completo
     db()->prepare('DELETE FROM stores WHERE id = ?')->execute([$store['id']]);
 
+    // 5b) Marca: este usuario YA usó su prueba gratis de 5 días. Si crea otra
+    //     mini tienda, abrirá SIN días gratis (suscripción desde el primer
+    //     día). Al borrar la tienda se pierden la prueba y la suscripción pagada.
+    if (($u['role'] ?? '') !== 'admin') mark_trial_used((int)$u['id']);
+
     // 6) Deja de ser vendedor (un administrador sigue siendo administrador)
     if (($u['role'] ?? '') === 'seller') {
         db()->prepare("UPDATE users SET role = 'customer' WHERE id = ?")->execute([$u['id']]);
@@ -119,7 +124,11 @@ include __DIR__ . '/includes/header.php';
 </div>
 
 <?php if ($status === 'suspendida'): ?>
+  <?php if (empty($store['trial_until'])): ?>
+  <div class="flash flash-warn"><b>Ya usaste tu prueba gratis</b> al crear tu primera mini tienda (al eliminar una tienda se pierden la prueba y la suscripción pagada), así que esta tienda abre suspendida para el público. Paga la suscripción de <b><?= money(SUBSCRIPTION_CUP) ?> al mes</b> con tu saldo (tienes <?= money($u['balance_cup']) ?>) desde <a href="suscripcion.php">Suscripción</a>.</div>
+  <?php else: ?>
   <div class="flash flash-warn"><b>¡Tu prueba de <?= TRIAL_DAYS ?> días terminó!</b> Tu tienda está suspendida para el público. Paga la suscripción de <b><?= money(SUBSCRIPTION_CUP) ?> al mes</b> con tu saldo (tienes <?= money($u['balance_cup']) ?>) desde <a href="suscripcion.php">Suscripción</a>.</div>
+  <?php endif; ?>
 <?php endif; ?>
 
 <div class="stat-grid">
@@ -158,13 +167,13 @@ include __DIR__ . '/includes/header.php';
 <!-- Zona de peligro: el dueño puede eliminar su mini tienda con sus ofertas y fotos -->
 <div class="card danger-zone mt" id="zona-peligro">
   <h2><?= icon('trash', 18) ?> Eliminar mi mini tienda</h2>
-  <p>Si eliminas tu mini tienda se borran <b>TODOS tus productos y ofertas publicadas</b>, <b>todas las fotos que subiste</b> y la tienda por completo de la base de datos. Esta acción no se puede deshacer.</p>
+  <p>Si eliminas tu mini tienda se borran <b>TODOS tus productos y ofertas publicadas</b>, <b>todas las fotos que subiste</b> y la tienda por completo de la base de datos. Esta acción no se puede deshacer. Además: <b>si tu suscripción estaba pagada, se pierde</b>, y si creas otra mini tienda más adelante <b>ya no tendrás otros <?= TRIAL_DAYS ?> días gratis</b> — la nueva tienda abre suspendida hasta pagar la suscripción desde el primer día.</p>
   <button type="button" class="btn btn-red" onclick="document.getElementById('confirmar-borrar').classList.add('open'); this.style.display='none'">Eliminar mi mini tienda…</button>
   <form method="post" class="danger-confirm" id="confirmar-borrar">
     <?= csrf_field() ?>
     <input type="hidden" name="eliminar_tienda" value="1">
     <h3>¿Seguro que deseas eliminar tu mini tienda «<?= e($store['name']) ?>»?</h3>
-    <p>Al pulsar <b>Sí</b> se borrarán: las <?= (int)$s['activos'] ?> ofertas a la venta y todos los demás productos de la tienda, todas las fotos subidas (incluida la biblioteca de fotos) y la mini tienda completa. Los pedidos ya entregados se conservan solo como historial del comprador.</p>
+    <p>Al pulsar <b>Sí</b> se borrarán: las <?= (int)$s['activos'] ?> ofertas a la venta y todos los demás productos de la tienda, todas las fotos subidas (incluida la biblioteca de fotos) y la mini tienda completa. Los pedidos ya entregados se conservan solo como historial del comprador. <b>Perderás también la prueba gratis para siempre</b>: si creas otra mini tienda, abrirá suspendida hasta pagar la suscripción (<?= money(SUBSCRIPTION_CUP) ?>/mes).</p>
     <div class="danger-actions">
       <button class="btn btn-red" type="submit">Sí, eliminar mi mini tienda y todas sus ofertas</button>
       <button class="btn btn-outline" type="button" onclick="document.getElementById('confirmar-borrar').classList.remove('open'); document.querySelector('#zona-peligro .btn-red').style.display=''">No, mantener mi tienda</button>

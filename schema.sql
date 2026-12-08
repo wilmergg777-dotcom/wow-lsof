@@ -266,3 +266,11 @@ CREATE TABLE IF NOT EXISTS media (
     UNIQUE KEY uq_media (seller_id, path(191)),
     KEY idx_media_seller (seller_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+/* Marca de "prueba gratis ya usada" por usuario (se crea sola en el servidor
+ * la primera vez que se necesita; aquí queda documentada). Cuando el dueño
+ * elimina su mini tienda y crea otra, ya no recibe otros días de prueba. */
+CREATE TABLE IF NOT EXISTS store_trials (
+    user_id INT UNSIGNED PRIMARY KEY,
+    used_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1216,6 +1216,54 @@ function media_ensure(): void {
     setting_set('media_backfill', '1');
 }
 
+/* ---------- Prueba gratis: SOLO UNA VEZ por usuario ----------
+ * El dueño que ELIMINA su mini tienda y luego crea otra nueva ya NO recibe
+ * otros 5 días gratis: al borrar la tienda perdió también la prueba (y la
+ * suscripción que tuviera pagada). La nueva tienda abre SUSPENDIDA y hay que
+ * pagar la suscripción desde el primer día.
+ * Se guarda en una tabla propia (store_trials) que se crea sola la primera
+ * vez que se usa, igual que la biblioteca de fotos: NO hay que tocar la base
+ * de datos a mano. La marca queda aunque la tienda se borre por completo
+ * (la tienda no deja rastro, pero la marca del usuario sí queda). */
+function store_trials_ensure(): void {
+    try {
+        if (DB_DRIVER === 'mysql') {
+            db()->exec("CREATE TABLE IF NOT EXISTS store_trials (
+                user_id INT UNSIGNED PRIMARY KEY,
+                used_at DATETIME NOT NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        } else {
+            db()->exec("CREATE TABLE IF NOT EXISTS store_trials (
+                user_id INTEGER PRIMARY KEY,
+                used_at TEXT NOT NULL
+            )");
+        }
+    } catch (Throwable $e) { /* nunca rompe la web */ }
+}
+/* ¿Ya consumió este usuario su prueba gratis de 5 días? */
+function user_trial_used(int $userId): bool {
+    try {
+        store_trials_ensure();
+        $st = db()->prepare('SELECT 1 FROM store_trials WHERE user_id = ?');
+        $st->execute([$userId]);
+        return (bool)$st->fetch();
+    } catch (Throwable $e) { return false; }
+}
+/* Anota que el usuario ya usó su prueba (se llama al crear su primera tienda). */
+function mark_trial_used(int $userId): void {
+    try {
+        store_trials_ensure();
+        if (DB_DRIVER === 'mysql') {
+            db()->prepare('INSERT INTO store_trials (user_id, used_at) VALUES (?,?)
+                           ON DUPLICATE KEY UPDATE used_at = VALUES(used_at)')
+                ->execute([$userId, date('Y-m-d H:i:s')]);
+        } else {
+            db()->prepare('INSERT OR REPLACE INTO store_trials (user_id, used_at) VALUES (?,?)')
+                ->execute([$userId, date('Y-m-d H:i:s')]);
+        }
+    } catch (Throwable $e) { /* nunca rompe la web */ }
+}
+
 /* Registra una foto subida. Si ya estaba en la biblioteca del
  * vendedor no la duplica. $file es la ruta absoluta para medir. */
 function media_register(int $sellerId, string $path, bool $measure = true): bool {

@@ -355,7 +355,11 @@ include __DIR__ . '/includes/header.php';
     <div class="row mb"><?= store_status_badge($myStore) ?></div>
     <?php $estado = store_status($myStore); ?>
     <?php if ($estado === 'suspendida'): ?>
+      <?php if (empty($myStore['trial_until'])): ?>
+      <div class="flash flash-warn">Ya usaste tu prueba gratis al crear tu primera mini tienda (al eliminar una tienda se pierden la prueba y la suscripción pagada). Tus productos no se ven al público hasta que pagues la suscripción de <?= money(SUBSCRIPTION_CUP) ?> al mes desde <a href="suscripcion.php">Suscripción</a>.</div>
+      <?php else: ?>
       <div class="flash flash-warn">Tu prueba terminó y la suscripción no está pagada. Tus productos no se ven al público. Paga la suscripción de <?= money(SUBSCRIPTION_CUP) ?> al mes desde <a href="suscripcion.php">Suscripción</a>.</div>
+      <?php endif; ?>
     <?php elseif ($estado === 'prueba'): ?>
       <div class="flash flash-info">Estás en la prueba gratis hasta el <b><?= e($myStore['trial_until']) ?></b>. Después, la suscripción cuesta <?= money(SUBSCRIPTION_CUP) ?> al mes y se paga con tu saldo.</div>
     <?php else: ?>

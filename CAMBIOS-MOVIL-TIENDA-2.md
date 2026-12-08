@@ -2,6 +2,36 @@
 
 Fecha: 2026-12-09 · Rama: `tienda`
 
+## 0) NUEVO: la prueba gratis de 5 días SOLO se da una vez
+
+**Regla nueva (pedida por el dueño):** si el dueño **elimina** su mini tienda y
+luego crea otra, la nueva **ya NO recibe otros 5 días gratis** — abre
+**suspendida** y hay que **pagar la suscripción desde el primer día** (350 CUP
+al mes por defecto). Al borrar la tienda se pierden también la suscripción que
+estuviera pagada.
+
+Cómo funciona:
+- Al **crear** la primera mini tienda se marca en la tabla `store_trials`
+  (clave por usuario) que **la prueba ya se usó**.
+- Al **eliminar** la tienda también se marca, para cubrir tiendas creadas
+  antes de este cambio.
+- Si el usuario ya tiene la marca y crea otra tienda:
+  - la tienda se guarda con `trial_until = NULL` (sin días gratis),
+  - le llega el aviso "Tu mini tienda está abierta, pero está suspendida",
+  - el mensaje de la página le recuerda pagar desde **Suscripción**,
+  - el aviso al administrador dice "(sin prueba gratis: ya la usó antes)".
+- La página **Mi Mini Tienda** muestra el aviso ANTES de crear: si ya usó la
+  prueba le dice claramente que la nueva abre suspendida; si aún no, le avisa
+  que si elimina esta tienda y crea otra, la nueva ya no tendrá días gratis.
+- **Suscripción**, **Cuenta** y **Panel del vendedor** muestran el motivo
+  correcto de la suspensión (prueba terminada vs. prueba ya usada antes).
+- La tabla `store_trials` **se crea sola** en el servidor la primera vez que
+  se necesita (misma mecánica que la biblioteca de fotos): **no hay que
+  tocar la base de datos a mano**.
+- Los administradores siguen exentos (su tienda nunca se suspende).
+- La confirmación de borrado ahora avisa: "Perderás también la prueba gratis
+  para siempre…".
+
 ## 1) Por qué el menú admin "seguía igual" en tu móvil (LA CAUSA REAL)
 
 El arreglo del menú admin SÍ estaba aplicado, pero tu teléfono seguía usando la
@@ -100,6 +130,12 @@ está en la base de datos. También se quitó el "modo diagnóstico"
 
 | Archivo | Cambio |
 | --- | --- |
+| includes/functions.php | funciones de la marca de prueba usada (`store_trials`) |
+| mi-tienda.php | prueba solo una vez al crear + avisos nuevos |
+| vender.php | marca al eliminar + motivo correcto de suspensión + aviso en la confirmación |
+| suscripcion.php | motivo correcto de suspensión (prueba ya usada) |
+| cuenta.php | motivo correcto de suspensión (prueba ya usada) |
+| schema.sql | tabla `store_trials` documentada |
 | includes/header.php | versión automática del CSS |
 | includes/footer.php | versión automática del JS |
 | .htaccess | caché de estáticos (con ?v= es seguro) |

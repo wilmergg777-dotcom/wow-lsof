@@ -63,7 +63,11 @@ include __DIR__ . '/includes/header.php';
   <?php elseif ($estado === 'prueba'): ?>
     <div class="flash flash-info">Estás en la <b>prueba gratis</b> hasta el <b><?= e($store['trial_until']) ?></b>. Puedes pagar la suscripción ahora mismo y los 30 días se suman al terminar la prueba.</div>
   <?php else: ?>
+    <?php if (empty($store['trial_until'])): ?>
+    <div class="flash flash-warn">Ya usaste tu <b>prueba gratis</b> al crear tu primera mini tienda (al eliminar una tienda se pierden la prueba y la suscripción pagada). Tu tienda está <b>suspendida para el público</b> hasta que pagues la suscripción desde el primer día.</div>
+    <?php else: ?>
     <div class="flash flash-warn">¡Tu prueba terminó! Tu tienda está <b>suspendida para el público</b> hasta que pagues la suscripción.</div>
+    <?php endif; ?>
   <?php endif; ?>
 
   <div class="paydata">
