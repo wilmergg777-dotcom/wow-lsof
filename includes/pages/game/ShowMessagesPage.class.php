@@ -82,15 +82,25 @@ class ShowMessagesPage extends AbstractGamePage
         return " AND (message_type <> 1 OR (".implode(" AND ", $conds).")) ";
     }
 
-    /** Fecha relativa estilo 'hace 14 horas' (panel de notificaciones y bloqueos) */
+    /** Fecha relativa estilo 'hace 14 horas' (panel de notificaciones y bloqueos).
+        v7.9: singular correcto cuando la cifra es 1 (hace 1 hora / 1 día / 1 minuto) */
     private function relTime($ts)
     {
         $ts = (int)$ts;
         $d  = TIMESTAMP - $ts;
         if ($d < 60)     return 'hace un momento';
-        if ($d < 3600)   return 'hace '.floor($d / 60).' minutos';
-        if ($d < 86400)  return 'hace '.floor($d / 3600).' horas';
-        if ($d < 604800) return 'hace '.floor($d / 86400).' días';
+        if ($d < 3600) {
+            $m = (int) floor($d / 60);
+            return 'hace '.$m.($m == 1 ? ' minuto' : ' minutos');
+        }
+        if ($d < 86400) {
+            $h = (int) floor($d / 3600);
+            return 'hace '.$h.($h == 1 ? ' hora' : ' horas');
+        }
+        if ($d < 604800) {
+            $dd = (int) floor($d / 86400);
+            return 'hace '.$dd.($dd == 1 ? ' día' : ' días');
+        }
         return _date('d.m.Y', $ts);
     }
 
@@ -306,6 +316,36 @@ class ShowMessagesPage extends AbstractGamePage
             }
         }
         $this->sendJSON($out);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       v7.9 (peticion del propietario): UN mensaje por id para el
+       deep-link de la campana (&mid=ID). La bandeja pagina de 10
+       en 10; si el mensaje enlazado no esta en la pagina 1 de
+       "Todos", el lector lo pide aqui y lo abre igual. Solo
+       devuelve mensajes propios y no borrados (mismo filtro de
+       bloqueados que getRecent, para que la campana y el lector
+       se comporten igual).
+       ═══════════════════════════════════════════════════════════ */
+    function getOne()
+    {
+        global $USER;
+        $id = (int) HTTP::_GP('id', 0);
+        if ($id <= 0) $this->sendJSON(null);
+        $db = Database::get();
+        $blockedFrag = $this->blockedFilterSql();
+        $row = $db->selectSingle("SELECT message_id, message_time, message_from, message_subject, message_type, message_unread, message_text
+                      FROM %%MESSAGES%% WHERE message_id = :id AND message_owner = :uid AND message_deleted IS NULL".$blockedFrag.";", array(':id' => $id, ':uid' => $USER['id']));
+        if (!$row) $this->sendJSON(null);
+        $this->sendJSON(array(
+            'id'      => (int)$row['message_id'],
+            'from'    => $row['message_from'],
+            'subject' => $row['message_subject'],
+            'type'    => (int)$row['message_type'],
+            'unread'  => (int)$row['message_unread'],
+            'time'    => (int)$row['message_time'],
+            'text'    => $row['message_text'],
+        ));
     }
 
     /** Borrar UN mensaje por AJAX (el lector ya no recarga la pagina entera) */

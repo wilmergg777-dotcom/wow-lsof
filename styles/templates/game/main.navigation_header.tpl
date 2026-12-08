@@ -727,14 +727,16 @@
 })();
 
 /* ═══════════════════════════════════════════════════════════
-   v2.4.32 — PANEL DE NOTIFICACIONES DE LA CAMPANA
+   v7.9 — PANEL DE NOTIFICACIONES DE LA CAMPANA
    Muestra los ULTIMOS 5 mensajes recibidos (getRecent LIMIT 5).
    Al apretar una notificacion se va al sistema de mensajes con
-   ESE mensaje ya abierto (&mid=ID); "Ver todos los mensajes"
-   abre la bandeja completa del sistema de mensajes. Iconos SVG
-   (el juego no usa emojis en este módulo). Expuesto como
-   window.AstroBell para que message.js repinte el badge al
-   leer/borrar mensajes.
+   ESE mensaje ya abierto (&mid=ID): si el mensaje no esta en la
+   primera pagina de la bandeja, message.js lo pide al servidor
+   (mode=getOne) y lo abre igual. "Ver todos los mensajes" abre
+   la bandeja completa para que el usuario elija cualquier
+   mensaje. Iconos SVG (el juego no usa emojis en este módulo).
+   Expuesto como window.AstroBell para que message.js repinte
+   el badge al leer/borrar mensajes.
    ═══════════════════════════════════════════════════════════ */
 (function() {
     var btn   = document.getElementById('astroio_bell_btn');

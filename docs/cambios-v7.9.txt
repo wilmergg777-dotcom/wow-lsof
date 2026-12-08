@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.9 (rama: testeo)
+  Peticion del propietario (foto del 9/12/2026: panel marcado en azul)
+═══════════════════════════════════════════════════════════════════
+
+LO QUE PEDIESTE (y como queda)
+══════════════════════════════
+
+1) LA CAMPANA MUESTRA LOS ULTIMOS 5 MENSAJES
+   ──────────────────────────────────────────
+   El panel que sale al apretar la campana (el que marcaste en azul
+   en la foto) muestra SIEMPRE los 5 mensajes mas recientes
+   (game.php?page=messages&mode=getRecent con LIMIT 5): asunto,
+   remitente, fecha relativa ("hace 1 dia"), icono SVG por tipo de
+   mensaje y puntito azul en los no leidos. Cero emojis.
+   Esto ya funcionaba y se mantiene tal cual.
+
+2) AL APRETAR UN MENSAJE DEL PANEL SE ABRE EL SISTEMA DE MENSAJES
+   CON ESE MENSAJE YA ABIERTO (arreglado y blindado)
+   ────────────────────────────────────────────────────────────────
+   Cada notificacion apunta a game.php?page=messages&mid=ID.
+
+   PROBLEMA QUE HABIA: la bandeja pagina de 10 en 10 (MESSAGES_PER_PAGE
+   = 10). Si el mensaje de la campana NO estaba en la pagina 1 de la
+   bandeja "Todos" (por ejemplo un mensaje de hace 7 dias con muchos
+   mensajes nuevos encima), el lector quedaba VACIO y nadie abria el
+   mensaje. Ademas el enlace pendiente quedaba sucio en memoria.
+
+   ARREGLO (v7.9):
+   • Nuevo modo AJAX getOne en el servidor
+     (game.php?page=messages&mode=getOne&id=ID): devuelve UN mensaje
+     propio y no borrado, con el mismo filtro de bloqueados que la
+     campana. Si el mensaje no es tuyo o fue borrado responde null.
+   • message.js: si el mensaje enlazado no esta en la bandeja cargada,
+     el lector muestra "Abriendo mensaje...", lo pide con getOne y lo
+     abre IGUAL: asunto, chip de tipo, remitente, fecha relativa,
+     contenido y boton "Eliminar mensaje". Si estaba sin leer lo marca
+     como leido y refresca los contadores de pestañas y el badge de la
+     campana.
+   • El enlace pendiente (mid) se limpia SIEMPRE tras atenderse, asi
+     al cambiar de pestaña dentro de Mensajes no se reabre un mensaje
+     viejo por sorpresa.
+
+   Resultado: aprietas una notificacion de la campana -> entra directo
+   al sistema de mensajes con ESE mensaje abierto, este donde este.
+
+3) "VER TODOS LOS MENSAJES" ABRE LA BANDEJA COMPLETA
+   ──────────────────────────────────────────────────
+   El enlace de abajo del panel lleva a game.php?page=messages (sin
+   mid), donde el usuario puede elegir libremente el mensaje que
+   quiera abrir. Sin cambios, verificado que funciona.
+
+4) EXTRA: FECHAS RELATIVAS EN SINGULAR CORRECTO
+   ─────────────────────────────────────────────
+   Antes salia "hace 1 dias" / "hace 1 horas" cuando la cifra era 1.
+   Ahora: "hace 1 minuto", "hace 1 hora", "hace 1 dia" (en el panel de
+   la campana, en el lector y en la lista de mensajes).
+
+ARCHIVOS TOCADOS
+════════════════
+• includes/pages/game/ShowMessagesPage.class.php
+    - NUEVO modo AJAX getOne() (v7.9).
+    - relTime() con singular correcto.
+• scripts/game/message.js
+    - abrirPendiente() reescrito: local si esta en la bandeja, getOne
+      si no; limpia pendingOpen; estado "Abriendo mensaje...".
+    - NUEVAS funciones openMessageData() (pinta el lector con los
+      datos de getOne), enfocarLector() y escHtml().
+    - relTime() con singular correcto.
+• styles/templates/game/main.navigation_header.tpl
+    - Solo comentario interno del panel de la campana actualizado a
+      v7.9 (sin cambios visuales: el panel ya pintaba los 5 y el
+      enlace "Ver todos los mensajes").
+
+INSTALACION
+═══════════
+Cada archivo del ZIP va a su ruta dentro del juego:
+• ShowMessagesPage.class.php      -> includes/pages/game/
+• message.js                      -> scripts/game/
+• main.navigation_header.tpl      -> styles/templates/game/
+
+No requiere SQL ni configuracion: getOne es un modo AJAX nuevo del
+propio modulo de Mensajes.
+
+PRUEBAS HECHAS (navegador real headless)
+════════════════════════════════════════
+10 comprobaciones automaticas, todas OK:
+• El panel de la campana pinta exactamente 5 notificaciones.
+• Las 5 apuntan a game.php?page=messages&mid=ID.
+• "Ver todos los mensajes" apunta a game.php?page=messages.
+• Deep-link local (mensaje en pagina 1): el lector abre ESE mensaje
+  y pendingOpen queda limpio.
+• Deep-link remoto (mensaje fuera de pagina 1): getOne lo sirve y el
+  lector lo abre con chip de tipo, fecha relativa y contenido correcto.
+• Sin mid: la bandeja arranca normal y el lector queda vacio como
+  siempre.
+• 0 emojis en todo el modulo (iconos SVG dibujados por codigo).

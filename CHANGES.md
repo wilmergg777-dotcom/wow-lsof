@@ -1,3 +1,12 @@
+### AstroIO v7.9 — 09.12.2026
+
+**Versión actual de AstroIO (Campana → sistema de mensajes, deep-link infalible)**
+- **La campana muestra los últimos 5 mensajes** (getRecent LIMIT 5): asunto, remitente, fecha relativa, icono SVG por tipo y puntito en los no leídos. Sin cambios visuales, se mantiene tal cual.
+- **FIX: apretar una notificación abre el sistema de mensajes con ESE mensaje ya abierto, SIEMPRE** (petición del propietario, foto del 9/12/2026). Antes solo funcionaba si el mensaje caía en la página 1 de la bandeja "Todos" (10 por página): si era más antiguo, el lector quedaba vacío. Ahora: nuevo modo AJAX `getOne` en `ShowMessagesPage` (devuelve un mensaje propio/no borrado con el filtro de bloqueados) y `message.js` lo usa como respaldo cuando el mensaje no está en la bandeja cargada ("Abriendo mensaje..." → lector completo con chip de tipo, fecha relativa y botón Eliminar; marca leído y refresca contadores + badge). El enlace pendiente (`&mid=ID`) se limpia siempre tras atenderse para no reabrir mensajes viejos al cambiar de pestaña.
+- **"Ver todos los mensajes"** abre la bandeja completa (`game.php?page=messages`) para elegir libremente qué mensaje abrir. Verificado.
+- **Fechas relativas en singular correcto**: "hace 1 minuto / 1 hora / 1 día" (antes "hace 1 dias"). En el panel de la campana (PHP), el lector y la lista (JS).
+- Archivos tocados: `includes/pages/game/ShowMessagesPage.class.php` (getOne + relTime), `scripts/game/message.js` (abrirPendiente reescrito, openMessageData, enfocarLector, escHtml, relTime), `styles/templates/game/main.navigation_header.tpl` (solo comentario del panel). Sin SQL. Probado: 10 comprobaciones headless OK (panel con 5, hrefs con mid, ver todos, deep-link local y remoto, arranque sin mid), 0 emojis.
+
 ### AstroIO v2.4.32 — 08.12.2026
 
 **Versión actual de AstroIO (Panel v7.2 — cero emojis, organización de botones)**

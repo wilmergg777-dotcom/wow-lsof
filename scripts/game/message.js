@@ -1,5 +1,5 @@
 /**
- * MENSAJES v7.1 (AstroIO v2.4.31)
+ * MENSAJES v7.9 (AstroIO)
  * - Lector estable: abrir / reabrir / cerrar no recarga la lista ni
  *   rompe el cuadro (el texto se pinta con white-space normal porque
  *   los mensajes guardan <br> + \n desde makebr).
@@ -7,6 +7,10 @@
  *   sin recargar la pagina.
  * - Modal Bloqueados conectado a la tabla msg_blocked (se crea sola
  *   en el servidor la primera vez).
+ * - v7.9 (peticion del propietario): el deep-link de la campana
+ *   (&mid=ID) SIEMPRE abre ESE mensaje. Si no esta en la bandeja
+ *   cargada (pagina 2, etc.) el lector lo pide al servidor con
+ *   mode=getOne y lo pinta igual, marcandolo leido si hacia falta.
  * - CERO EMOJIS: todos los iconos son SVG dibujados por codigo.
  */
 Message = {
@@ -37,15 +41,25 @@ Message = {
                 envelo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:46px;height:46px;opacity:0.4;"><path d="M3 7l9 6 9-6M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2z"/></svg>'
         },
 
-        /* ═══════════ Fecha relativa ("hace 14 horas") ═══════════ */
+        /* ═══════════ Fecha relativa ("hace 14 horas") ═══════════
+           v7.9: singular correcto cuando la cifra es 1 */
         relTime: function (ts) {
                 var now = Math.floor(Date.now() / 1000);
                 var d = now - parseInt(ts, 10);
                 if (isNaN(d)) return '';
                 if (d < 60)     return 'hace un momento';
-                if (d < 3600)   return 'hace ' + Math.floor(d / 60) + ' minutos';
-                if (d < 86400)  return 'hace ' + Math.floor(d / 3600) + ' horas';
-                if (d < 604800) return 'hace ' + Math.floor(d / 86400) + ' días';
+                if (d < 3600) {
+                        var m = Math.floor(d / 60);
+                        return 'hace ' + m + (m === 1 ? ' minuto' : ' minutos');
+                }
+                if (d < 86400) {
+                        var h = Math.floor(d / 3600);
+                        return 'hace ' + h + (h === 1 ? ' hora' : ' horas');
+                }
+                if (d < 604800) {
+                        var dd = Math.floor(d / 86400);
+                        return 'hace ' + dd + (dd === 1 ? ' día' : ' días');
+                }
                 var dt = new Date(parseInt(ts, 10) * 1000);
                 var pad = function (n) { return (n < 10 ? '0' : '') + n; };
                 return pad(dt.getDate()) + '.' + pad(dt.getMonth() + 1) + '.' + dt.getFullYear();
@@ -182,32 +196,94 @@ Message = {
                 });
         },
 
-        /* ═══════════ v2.4.32: abrir el mensaje pedido por la campanita ═══════════
-           Devuelve true si encontró y abrió el mensaje pendiente (&mid=ID).
-           Los ultimos 5 de la campanita son los primeros de la bandeja
-           "Todos" (mismo ORDER BY message_time DESC), así que casi siempre
-           está en la página 1; si no está, simplemente no se abre nada. */
+        /* ═══════════ v7.9: abrir el mensaje pedido por la campanita ═══════════
+           Llega desde game.php?page=messages&mid=ID (panel de notificaciones).
+           1) Si el mensaje esta en la bandeja ya cargada, se abre directo
+              (resaltado + centrado en pantalla).
+           2) Si NO esta (la bandeja pagina de 10 en 10), se pide al servidor
+              con mode=getOne y se pinta igual: el deep-link funciona SIEMPRE,
+              sin importar en que pagina caiga el mensaje.
+           Devuelve true cuando atiende un deep-link pendiente. */
         abrirPendiente: function () {
                 if (!Message.pendingOpen) return false;
                 var id = Message.pendingOpen;
+                Message.pendingOpen = 0;   /* v7.9: limpiar SIEMPRE, no reabrir al cambiar de pestaña */
                 var $c = $('#msg-content-' + id);
-                if (!$c.length) return false;
-                Message.pendingOpen = 0;
-                var $item = $c.closest('.msg-item');
-                if (!$item.length) return false;
-                Message.openMessage(
-                        id,
-                        $item.find('.msg-item-subject').text(),
-                        $item.find('.msg-item-sender').text(),
-                        $item.find('.msg-item-date').text()
-                );
-                try { $item[0].scrollIntoView({ block: 'center' }); } catch (e) {}
-                /* en pantallas angostas el lector queda debajo de la lista: llevarlo a la vista */
+                if ($c.length) {
+                        var $item = $c.closest('.msg-item');
+                        if ($item.length) {
+                                Message.openMessage(
+                                        id,
+                                        $item.find('.msg-item-subject').text(),
+                                        $item.find('.msg-item-sender').text(),
+                                        $item.find('.msg-item-date').text()
+                                );
+                                try { $item[0].scrollIntoView({ block: 'center' }); } catch (e) {}
+                                Message.enfocarLector();
+                                return true;
+                        }
+                }
+                /* el mensaje no esta en la bandeja cargada: pedirlo al servidor */
+                $('#message_content').html('<div class="msg-empty">' + Message.SVG.envelo + '<p>Abriendo mensaje...</p></div>');
+                $.getJSON('game.php?page=messages&mode=getOne&id=' + parseInt(id, 10), function (d) {
+                        if (!d || !d.id) {
+                                Message.closeMessage();
+                                return;
+                        }
+                        Message.openMessageData(d);
+                }).fail(function () {
+                        Message.closeMessage();
+                });
+                return true;
+        },
+
+        /* ═══════════ v7.9: pintar el lector con los datos de mode=getOne ═══════════ */
+        openMessageData: function (d) {
+                var label     = Message.typeLabels[d.type] || 'Mensaje';
+                var chipClass = 'chip-' + d.type;
+                var html =
+                        '<div class="msg-reader-header">' +
+                                '<div class="msg-reader-top">' +
+                                        '<h3>' + Message.escHtml(d.subject) + '</h3>' +
+                                        '<button class="msg-reader-close" onclick="Message.closeMessage()" title="Cerrar">&#10005;</button>' +
+                                '</div>' +
+                                '<div class="msg-reader-meta">' +
+                                        '<span class="msg-chip ' + chipClass + '">' + label + '</span>' +
+                                        '<span>De: ' + Message.escHtml(d.from) + '</span>' +
+                                        '<span>&middot;</span>' +
+                                        '<span>' + Message.relTime(d.time) + '</span>' +
+                                '</div>' +
+                        '</div>' +
+                        '<div class="msg-reader-body">' + d.text + '</div>' +
+                        '<div class="msg-reader-actions">' +
+                                '<button class="msg-btn msg-btn-danger" onclick="Message.deleteMessage(' + parseInt(d.id, 10) + ')">' +
+                                        Message.SVG.trash + ' Eliminar mensaje' +
+                                '</button>' +
+                        '</div>';
+
+                $('#message_content').html(html);
+
+                if (d.unread) {
+                        $.get('game.php?page=messages&mode=markread&id=' + parseInt(d.id, 10));
+                        Message.refrescarTabsUnread();
+                        Message.refreshBell();
+                }
+                Message.enfocarLector();
+        },
+
+        /* ═══════════ v7.9: en pantallas angostas llevar el lector a la vista ═══════════ */
+        enfocarLector: function () {
                 var reader = document.getElementById('message_content');
                 if (reader && window.innerWidth < 980) {
-                        try { reader.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {}
+                        try { reader.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
                 }
-                return true;
+        },
+
+        /* ═══════════ v7.9: escapar HTML (asunto/remitente que llegan por JSON) ═══════════ */
+        escHtml: function (s) {
+                var d = document.createElement('i');
+                d.textContent = (s === null || typeof s === 'undefined') ? '' : String(s);
+                return d.innerHTML;
         },
 
         /* ═══════════ Lector: abrir mensaje (estable, sin recargar) ═══════════ */
@@ -440,10 +516,12 @@ Message = {
 };
 
 /* ═══════════════════════════════════════════════════════════
-   v2.4.32 (petición del propietario): la campanita manda a
+   v7.9 (petición del propietario): la campanita manda a
    game.php?page=messages&mid=ID — al entrar al sistema de
-   mensajes, ese mensaje se abre SOLO en el lector. Si la URL
-   no trae mid, la bandeja arranca normal.
+   mensajes, ese mensaje se abre SOLO en el lector (y si no
+   está en la primera página de la bandeja, message.js lo
+   pide con mode=getOne y lo abre igual). Si la URL no trae
+   mid, la bandeja arranca normal.
    ═══════════════════════════════════════════════════════════ */
 (function () {
         try {
