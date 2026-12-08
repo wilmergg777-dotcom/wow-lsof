@@ -1,0 +1,72 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — v7.9 COPIA DIRECTA AL SERVIDOR
+═════════════════════════════════════════════════════════════════════
+
+COMO INSTALAR (1 PASO, SIN MOVER NADA A MANO)
+─────────────────────────────────────────────
+Descomprime este ZIP directamente en la CARPETA RAIZ del juego
+(la carpeta donde esta game.php).
+
+Los archivos ya vienen en su ruta correcta y entran SOLOS:
+  - los .php  ->  includes/pages/game/
+  - los .js   ->  scripts/game/
+  - los .tpl  ->  styles/templates/game/
+  - el  .css  ->  styles/theme/gow/
+
+Cuando el programa pregunte si quieres SOBRESCRIBIR los archivos
+que ya existen, responde SI (o "Si a todo").
+
+No hay que buscar ni mover ningun archivo a mano.
+No hace falta SQL ni ninguna configuracion.
+
+QUE HAY DENTRO
+──────────────
+A) LOS 3 ARCHIVOS NUEVOS DE v7.9 (la campana / notificaciones):
+   - includes/pages/game/ShowMessagesPage.class.php
+   - scripts/game/message.js
+   - styles/templates/game/main.navigation_header.tpl
+   Esto es lo que hace la campana:
+   - al apretarla muestra los ultimos 5 mensajes,
+   - al apretar una notificacion abre el sistema de mensajes
+     con ESE mensaje ya abierto (funcione aunque el mensaje no
+     este en la pagina 1 de la bandeja),
+   - "Ver todos los mensajes" abre la bandeja completa.
+
+B) LOS DEMAS ARCHIVOS: la version FINAL de toda la interfaz que se
+   fue cambiando en las versiones anteriores (menu lateral, barra
+   superior, barra de recursos, vista principal y sistema de
+   mensajes). Si ya habias copiado las versiones anteriores, no
+   cambia nada: son la misma version final. Si alguna vez copiaste
+   un archivo en la carpeta equivocada, con este ZIP queda corregido
+   porque cada uno entra en su lugar.
+
+LISTA COMPLETA DE LOS 17 ARCHIVOS (con la ruta que ya traen)
+────────────────────────────────────────────────────────────
+  1.  includes/pages/game/ShowMessagesPage.class.php   (v7.9 NUEVO)
+  2.  includes/pages/game/ShowOverviewPage.class.php
+  3.  scripts/game/message.js                          (v7.9 NUEVO)
+  4.  scripts/game/overview.actions.js
+  5.  language/es/CUSTOM.php
+  6.  styles/templates/game/main.header.tpl
+  7.  styles/templates/game/main.navigation.tpl
+  8.  styles/templates/game/main.navigation_header.tpl (v7.9 NUEVO)
+  9.  styles/templates/game/main.topnav.tpl
+  10. styles/templates/game/layout.normal.tpl
+  11. styles/templates/game/layout.popup.tpl
+  12. styles/templates/game/page.overview.default.tpl
+  13. styles/templates/game/page.overview.actions.tpl
+  14. styles/templates/game/page.messages.default.tpl
+  15. styles/templates/game/page.messages.view.tpl
+  16. styles/templates/game/page.messages.write.tpl
+  17. styles/theme/gow/ingame.css
+
+DESPUES DE COPIAR
+─────────────────
+1. Refresca el navegador con Ctrl+F5 (asi se recargan el .js y el
+   .css viejos que tiene guardados el cache).
+2. Prueba la campana: deben salir los ultimos 5 mensajes.
+3. Aprieta una notificacion: abre Mensajes con ESE mensaje abierto.
+4. "Ver todos los mensajes": abre la bandeja completa.
+
+Los cambios detallados de v7.9 estan en LISTA-DE-CAMBIOS-v7.9.txt
+(incluido en este mismo ZIP).
