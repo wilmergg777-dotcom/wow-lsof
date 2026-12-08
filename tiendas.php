@@ -30,6 +30,11 @@ include __DIR__ . '/includes/header.php';
             <?= store_status_badge($s) ?>
             <span class="badge b-info"><?= (int)$s['nprod'] ?> productos</span>
           </div>
+          <?php if (!empty($s['province'])): ?>
+          <div class="row mb" style="justify-content:center">
+            <span class="badge b-info"><?= icon('map-pin', 12) ?> <?= e(province_name($s['province'])) ?><?= municipality_name($s['province'], $s['municipality']) !== '—' ? ' · ' . e(municipality_name($s['province'], $s['municipality'])) : '' ?></span>
+          </div>
+          <?php endif; ?>
           <a class="btn btn-violet btn-sm" href="tienda.php?id=<?= (int)$s['id'] ?>">Visitar la tienda</a>
         </div>
       <?php endif; ?>

@@ -36,6 +36,7 @@ $__up = base_up();
   </div>
   <div class="footer-copy">© <?= date('Y') ?> <?= e(SITE_NAME) ?> — Todo en CUP. Hecho para Cuba.</div>
 </footer>
-<script src="<?= $__up ?>assets/app.js"></script>
+<?php /* Versión automática del JS (misma idea que el CSS en header.php): los móviles cargan siempre el app.js nuevo. */ ?>
+<script src="<?= $__up ?>assets/app.js?v=<?= @filemtime(__DIR__ . '/../assets/app.js') ?: time() ?>"></script>
 </body>
 </html>

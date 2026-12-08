@@ -14,6 +14,80 @@ if (!$store) {
 }
 $status = store_status($store);
 
+/* ---------- Eliminar la mini tienda (el dueño, desde su panel) ----------
+   Borra la tienda por completo de la base de datos, TODOS sus productos/ofertas
+   y todas las fotos que subió (productos, logo y biblioteca). Los pedidos ya
+   hechos se conservan como historial del comprador: los datos del artículo
+   quedan copiados en order_items (mismo criterio que cuando el admin elimina
+   una tienda en admin/usuarios.php). */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['eliminar_tienda'])) {
+    csrf_check();
+    if (!rate_limit('eliminar_tienda', 5, 600)) { flash('Espera un momento e inténtalo de nuevo.', 'err'); redirect('vender.php'); }
+
+    $nombreTienda = $store['name'];
+    $nProd = 0;
+    $nFotos = 0;
+
+    // 1) Productos de la tienda: sus fotos y sus filas (y los carritos que los tenían)
+    $stP = db()->prepare('SELECT id, photos FROM products WHERE store_id = ?');
+    $stP->execute([$store['id']]);
+    $prods = $stP->fetchAll();
+    $nProd = count($prods);
+    foreach ($prods as $p) {
+        foreach (photos_of($p['photos']) as $f) {
+            $nFotos++;
+            // Si un pedido antiguo muestra esa foto, se conserva el archivo para no romper el historial
+            $chk = db()->prepare('SELECT COUNT(*) c FROM order_items WHERE photo = ?');
+            $chk->execute([$f]);
+            if (!(int)$chk->fetch()['c']) delete_upload($f);
+        }
+        db()->prepare('DELETE FROM cart_items WHERE product_id = ?')->execute([(int)$p['id']]);
+        db()->prepare('DELETE FROM products WHERE id = ?')->execute([(int)$p['id']]);
+    }
+
+    // 2) Logo / foto de la tienda
+    if (!empty($store['photo'])) delete_upload($store['photo']);
+
+    // 3) Biblioteca de fotos del vendedor: archivos (salvo los que muestra un pedido) y registros
+    try {
+        $stM = db()->prepare('SELECT path FROM media WHERE seller_id = ?');
+        $stM->execute([(int)$u['id']]);
+        foreach ($stM->fetchAll() as $m) {
+            $chk = db()->prepare('SELECT COUNT(*) c FROM order_items WHERE photo = ?');
+            $chk->execute([$m['path']]);
+            if (!(int)$chk->fetch()['c']) delete_upload($m['path']);
+        }
+        db()->prepare('DELETE FROM media WHERE seller_id = ?')->execute([(int)$u['id']]);
+    } catch (Throwable $e) {}
+
+    // 4) Reseñas y ofertas de mensajería ligadas a esta tienda
+    try { db()->prepare('DELETE FROM store_reviews WHERE store_id = ?')->execute([$store['id']]); } catch (Throwable $e) {}
+    try {
+        db()->prepare('DELETE FROM messenger_applications WHERE offer_id IN (SELECT id FROM messenger_offers WHERE store_id = ?)')->execute([$store['id']]);
+        db()->prepare('DELETE FROM messenger_offers WHERE store_id = ?')->execute([$store['id']]);
+    } catch (Throwable $e) {}
+
+    // 5) La tienda, por completo
+    db()->prepare('DELETE FROM stores WHERE id = ?')->execute([$store['id']]);
+
+    // 6) Deja de ser vendedor (un administrador sigue siendo administrador)
+    if (($u['role'] ?? '') === 'seller') {
+        db()->prepare("UPDATE users SET role = 'customer' WHERE id = ?")->execute([$u['id']]);
+    }
+
+    // 7) Avisos: SIEMPRE al final y en try/catch, para que un fallo de correo
+    //    no deje el borrado a medias ni muestre un error falso
+    try {
+        notify((int)$u['id'], 'Mini tienda eliminada', 'Tu mini tienda «' . $nombreTienda . '» se eliminó por completo: ' . $nProd . ' producto(s), ' . $nFotos . ' foto(s) y todos sus datos. Puedes abrir otra cuando quieras en Mi Mini Tienda.', 'mi-tienda.php');
+        foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
+            notify((int)$adm['id'], 'Mini tienda eliminada', $u['name'] . ' eliminó su mini tienda «' . $nombreTienda . '» (' . $nProd . ' productos borrados).', 'admin/tiendas.php');
+        }
+    } catch (Throwable $e) {}
+    sec_log('tienda_eliminada_dueno', 'El dueño eliminó su mini tienda: ' . $nombreTienda . ' (' . $nProd . ' productos, ' . $nFotos . ' fotos)', (int)$u['id']);
+    flash('Tu mini tienda «' . $nombreTienda . '» fue eliminada por completo, con sus ' . $nProd . ' producto(s) y ' . $nFotos . ' foto(s).', 'ok');
+    redirect('mi-tienda.php');
+}
+
 $stats = db()->prepare('SELECT
     (SELECT COUNT(*) FROM products WHERE store_id = ? AND status = "active") AS activos,
     (SELECT COUNT(*) FROM products WHERE store_id = ? AND stock <= 0) AS agotados,
@@ -24,9 +98,24 @@ $s = $stats->fetch();
 include __DIR__ . '/includes/header.php';
 ?>
 <h1 style="color:var(--violet-dark)"><?= icon('store', 26) ?> <?= e($store['name']) ?></h1>
-<div class="row mb"><?= store_status_badge($store) ?>
+<div class="row mb">
+  <?= store_status_badge($store) ?>
   <?php if ($status === 'prueba'): ?><span class="help">Prueba gratis hasta el <?= e($store['trial_until']) ?></span><?php endif; ?>
   <?php if ($status === 'activa'): ?><span class="help">Suscripción al día hasta el <?= e($store['subscription_until']) ?></span><?php endif; ?>
+</div>
+<!-- Información completa de la tienda: se ve SIEMPRE aquí (también justo
+     después de crearla): ubicación, provincia, municipio y mapa -->
+<div class="row mb">
+  <?php if (!empty($store['province'])): ?>
+    <span class="badge b-info"><?= icon('map-pin', 13) ?> <?= e(province_name($store['province'])) ?><?= municipality_name($store['province'], $store['municipality']) !== '—' ? ' · ' . e(municipality_name($store['province'], $store['municipality'])) : '' ?></span>
+  <?php endif; ?>
+  <?php if (!empty($store['address'])): ?>
+    <span class="badge b-info"><?= icon('home', 13) ?> <?= e($store['address']) ?></span>
+  <?php endif; ?>
+  <?php if (!empty($store['lat']) && !empty($store['lng'])): ?>
+    <a class="badge b-info" href="https://www.google.com/maps/search/?api=1&query=<?= e($store['lat']) ?>,<?= e($store['lng']) ?>" target="_blank" rel="noopener"><?= icon('map-pin', 13) ?> Ver en Google Maps</a>
+  <?php endif; ?>
+  <a class="badge b-info" href="mi-tienda.php"><?= icon('store', 13) ?> Editar estos datos</a>
 </div>
 
 <?php if ($status === 'suspendida'): ?>
@@ -64,6 +153,23 @@ include __DIR__ . '/includes/header.php';
       <li>El stock se descuenta solo al comprar y vuelve si se cancela.</li>
     </ol>
   </div>
+</div>
+
+<!-- Zona de peligro: el dueño puede eliminar su mini tienda con sus ofertas y fotos -->
+<div class="card danger-zone mt" id="zona-peligro">
+  <h2><?= icon('trash', 18) ?> Eliminar mi mini tienda</h2>
+  <p>Si eliminas tu mini tienda se borran <b>TODOS tus productos y ofertas publicadas</b>, <b>todas las fotos que subiste</b> y la tienda por completo de la base de datos. Esta acción no se puede deshacer.</p>
+  <button type="button" class="btn btn-red" onclick="document.getElementById('confirmar-borrar').classList.add('open'); this.style.display='none'">Eliminar mi mini tienda…</button>
+  <form method="post" class="danger-confirm" id="confirmar-borrar">
+    <?= csrf_field() ?>
+    <input type="hidden" name="eliminar_tienda" value="1">
+    <h3>¿Seguro que deseas eliminar tu mini tienda «<?= e($store['name']) ?>»?</h3>
+    <p>Al pulsar <b>Sí</b> se borrarán: las <?= (int)$s['activos'] ?> ofertas a la venta y todos los demás productos de la tienda, todas las fotos subidas (incluida la biblioteca de fotos) y la mini tienda completa. Los pedidos ya entregados se conservan solo como historial del comprador.</p>
+    <div class="danger-actions">
+      <button class="btn btn-red" type="submit">Sí, eliminar mi mini tienda y todas sus ofertas</button>
+      <button class="btn btn-outline" type="button" onclick="document.getElementById('confirmar-borrar').classList.remove('open'); document.querySelector('#zona-peligro .btn-red').style.display=''">No, mantener mi tienda</button>
+    </div>
+  </form>
 </div>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

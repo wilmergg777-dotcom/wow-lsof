@@ -116,7 +116,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute([$u['id'], $name, $slug, $desc, $photo, $province, $municipality, $address ?: null, $latVal, $lngVal, $trial, $adminExempt, date('Y-m-d H:i:s')]);
             // Si ya es admin no le bajamos el rol; si era cliente, pasa a vendedor
             if (!$esAdmin) {
-                db()->prepare("UPDATE users SET role = 'seller' WHERE id = ?")->execute([$u['id']]);
+                try {
+                    db()->prepare("UPDATE users SET role = 'seller' WHERE id = ?")->execute([$u['id']]);
+                } catch (Throwable $e) {
+                    // La tienda YA está creada: un fallo aquí nunca puede dar pantalla de error
+                }
             }
             // Avisos por notificación interna. Todo el bloque va en try/catch:
             // la tienda YA está creada en la base de datos, así que un fallo de
@@ -232,7 +236,7 @@ include __DIR__ . '/includes/header.php';
       <label class="f">Foto / logo de la tienda</label>
       <input type="hidden" name="photo_choice" id="photo_choice" value="<?= $store ? e($store['photo']) : '' ?>">
       <div class="row">
-        <label class="btn btn-outline" style="cursor:pointer;font-weight:600">Subir una foto</label>
+        <label class="btn btn-outline" for="photo_file" style="cursor:pointer;font-weight:600">Subir una foto</label>
         <input class="input" style="width:auto" type="file" name="photo_file" id="photo_file" accept=".jpg,.jpeg,.png,.webp,.gif">
       </div>
       <p class="help mb">O elige una de la galería incluida (toca la foto):</p>

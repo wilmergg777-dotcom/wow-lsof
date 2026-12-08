@@ -3,7 +3,7 @@
 require_once __DIR__ . '/includes/auth.php';
 
 $id = (int)($_GET['id'] ?? 0);
-$st = db()->prepare('SELECT p.*, s.name AS store_name, s.slug AS store_slug, s.owner_id AS store_owner, s.trial_until, s.subscription_until, s.rating_sum, s.rating_count, c.name AS cat_name, c.slug AS cat_slug, c.emoji AS cat_emoji
+$st = db()->prepare('SELECT p.*, s.name AS store_name, s.slug AS store_slug, s.owner_id AS store_owner, s.province AS store_province, s.municipality AS store_municipality, s.address AS store_address, s.lat AS store_lat, s.lng AS store_lng, s.trial_until, s.subscription_until, s.rating_sum, s.rating_count, c.name AS cat_name, c.slug AS cat_slug, c.emoji AS cat_emoji
                      FROM products p
                      LEFT JOIN stores s ON s.id = p.store_id
                      LEFT JOIN categories c ON c.id = p.category_id
@@ -132,6 +132,9 @@ include __DIR__ . '/includes/header.php';
     <div class="detail-seller">
       <?php if (!empty($p['store_id'])): ?>
         Vendido por <b><a href="tienda.php?id=<?= (int)$p['store_id'] ?>"><?= e($p['store_name']) ?></a></b><br>
+        <?php if (!empty($p['store_province'])): ?>
+          <span style="font-size:13px;color:var(--muted)"><?= icon('map-pin', 13) ?> <?= e(province_name($p['store_province'])) ?><?= municipality_name($p['store_province'], $p['store_municipality']) !== '—' ? ' · ' . e(municipality_name($p['store_province'], $p['store_municipality'])) : '' ?></span><br>
+        <?php endif; ?>
         <?php if ((int)($p['rating_count'] ?? 0) > 0): ?>
           <div class="mt-sm"><?= stars_html(store_rating_avg($p), (int)$p['rating_count']) ?> <span class="muted" style="font-size:13px">valoración de los compradores</span></div>
         <?php endif; ?>

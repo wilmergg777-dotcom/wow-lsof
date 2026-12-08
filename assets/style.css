@@ -57,6 +57,11 @@ img { max-width: 100%; display: block; }
      (se ve un hueco blanco cortado a la derecha, con el botón amarillo
      medio fuera de la pantalla). */
   .searchbar { order: 3; width: 100%; max-width: none; flex-basis: 100%; }
+  /* El buscador SIEMPRE en una sola fila: input + botón juntos, sin saltos.
+     font-size 16px evita que iOS Safari haga zoom al tocar el buscador
+     (ese zoom es otra causa de la franja "cortada" en iPhone). */
+  .searchbar input { font-size: 16px; min-width: 0; }
+  .searchbar button { padding: 0 13px; }
   .brand { margin-right: auto; gap: 8px; }
   .brand .brand-logo { width: 32px; height: 32px; }
   .brand .brand-name { font-size: 19px; }
@@ -68,6 +73,9 @@ img { max-width: 100%; display: block; }
   /* En móviles muy estrechos el chip de Soporte sale de la barra (también
      está en el menú del avatar) para que todo entre sin desbordar. */
   .support-chip { display: none; }
+  /* El nombre del usuario se quita (queda solo el avatar): así la fila de
+     arriba no desborda en pantallas de 360px. */
+  .user-chip span { display: none; }
 }
 .icon-link { color: #fff; position: relative; padding: 6px; border-radius: 8px; display: flex; }
 .icon-link:hover { background: rgba(255,255,255,.15); text-decoration: none; }
@@ -192,6 +200,20 @@ a.badge:hover { filter: brightness(.96); }
 .cat-card { background: #fff; border: 1px solid var(--violet-border); border-radius: var(--radius); padding: 16px 10px; text-align: center; font-weight: 700; color: var(--violet-dark); }
 .cat-card:hover { border-color: var(--violet); text-decoration: none; }
 .cat-card .em { font-size: 26px; margin-bottom: 6px; }
+/* ---------- Categorías en móvil: tarjetas más pequeñas, 3 por fila ----------
+   Antes auto-fill dejaba 2 tarjetas grandes por fila en el móvil; ahora van
+   3 por fila compactas para ver todas las categorías sin tanto scroll. */
+@media (max-width: 640px) {
+  .grid-cats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cat-card { padding: 10px 4px 8px; font-size: 12.5px; border-radius: 10px; line-height: 1.25; }
+  .cat-card .cat-ic { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
+  .cat-card .cat-ic svg { width: 19px; height: 19px; }
+  .cat-card .em { font-size: 20px; margin-bottom: 3px; }
+}
+@media (max-width: 360px) {
+  .cat-card { font-size: 11.5px; }
+  .grid-cats { gap: 8px; }
+}
 
 /* ---------- Carrusel de portada ---------- */
 .hero { border-radius: var(--radius); overflow: hidden; position: relative; margin-bottom: 22px; background: var(--violet-deep); }
@@ -280,6 +302,9 @@ table.tbl tr:hover td { background: #FAFAFF; }
 
 /* ---------- Panel admin ---------- */
 .admin-layout { display: grid; grid-template-columns: 215px 1fr; gap: 20px; }
+/* min-width 0: sin esto, tablas anchas o el menú de chips agrandan la
+   columna y empujan la página más allá de la pantalla (desborde). */
+.admin-layout > * { min-width: 0; }
 @media (max-width: 860px) { .admin-layout { grid-template-columns: 1fr; gap: 14px; } }
 .admin-nav { background: var(--violet-deep); border-radius: var(--radius); padding: 12px; position: sticky; top: 74px; }
 .admin-nav a { display: flex; align-items: center; gap: 9px; color: #E9E4FF; padding: 10px 13px; border-radius: 8px; font-weight: 600; font-size: 14px; margin-bottom: 2px; }
@@ -441,6 +466,17 @@ h1 svg, h2 svg, h3 svg { vertical-align: middle; margin-right: 4px; color: var(-
 
 /* Insignia de pendientes en el menú del panel admin */
 .admin-nav a .admin-dot { background: var(--red); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 7px; margin-left: 4px; }
+
+/* ---------- Zona de peligro (vendedor: eliminar su mini tienda) ---------- */
+.danger-zone { border: 1.5px solid #FCA5A5; background: #FEF2F2; }
+.danger-zone h2 { color: var(--red); font-size: 17px; margin-bottom: 6px; }
+.danger-zone p { font-size: 13.5px; color: #7F1D1D; margin-bottom: 10px; }
+.danger-confirm { display: none; margin-top: 12px; border: 1.5px solid var(--red); background: #fff; border-radius: 10px; padding: 14px; }
+.danger-confirm.open { display: block; }
+.danger-confirm h3 { color: var(--red); margin-bottom: 6px; font-size: 15.5px; }
+.danger-confirm p { color: var(--text); font-size: 14px; margin-bottom: 10px; }
+.danger-confirm .danger-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.danger-confirm .btn-red { flex: 1 1 auto; }
 
 /* ---------- Biblioteca de fotos de las tiendas ---------- */
 .quota-bar { height: 10px; background: var(--violet-bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--violet-border); }

@@ -24,7 +24,14 @@ $__is_seller = $__user && in_array($__user['role'], ['seller', 'admin'], true);
 <link rel="icon" type="image/png" href="<?= $__up ?>assets/img/icon-256.png?v=3" sizes="256x256">
 <link rel="apple-touch-icon" href="<?= $__up ?>assets/img/icon-256.png?v=3">
 <link rel="shortcut icon" href="<?= $__up ?>assets/img/icon-256.png?v=3">
-<link rel="stylesheet" href="<?= $__up ?>assets/style.css">
+<?php
+/* Versión automática del CSS: cambia cada vez que se edita style.css, así los
+   móviles descargan SIEMPRE la hoja nueva en vez de quedarse con la antigua
+   guardada en la caché (antes los arreglos "no se veían" aunque estuvieran
+   aplicados en el servidor). */
+$__cssV = @filemtime(__DIR__ . '/../assets/style.css') ?: time();
+?>
+<link rel="stylesheet" href="<?= $__up ?>assets/style.css?v=<?= $__cssV ?>">
 <script>
 // Mapa global provincia -> {slug: nombre} de municipios de Cuba + helper fillMunis().
 // Va en el <head> para que cualquier <script> inline del cuerpo pueda usarlo al instante.

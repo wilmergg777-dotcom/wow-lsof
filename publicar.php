@@ -52,6 +52,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     $biblioLlenas = 0;
+    $fotosGrande = 0;
+    $fotosMal = 0;
     if (!empty($_FILES['photo_files']) && is_array($_FILES['photo_files']['name'])) {
         $n = count($_FILES['photo_files']['name']);
         $sid = (int)$store['owner_id'];
@@ -60,7 +62,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $biblioLlena = 0;
         for ($i = 0; $i < min($n, 6); $i++) {
             $f = ['name' => $_FILES['photo_files']['name'][$i], 'type' => $_FILES['photo_files']['type'][$i], 'tmp_name' => $_FILES['photo_files']['tmp_name'][$i], 'error' => $_FILES['photo_files']['error'][$i], 'size' => $_FILES['photo_files']['size'][$i]];
-            if ($f['error'] !== UPLOAD_ERR_OK) continue;
+            // Sin archivo en esa posición
+            if ($f['error'] === UPLOAD_ERR_NO_FILE || trim((string)$f['name']) === '') continue;
+            // Demasiado grande (el navegador ya las reduce solas, así que esto
+            // solo pasa si el archivo llegó entero por encima del límite del
+            // servidor): en vez de saltarla en silencio, se cuenta para avisar
+            // al vendedor con un mensaje claro.
+            if ($f['error'] === UPLOAD_ERR_INI_SIZE || $f['error'] === UPLOAD_ERR_FORM_SIZE || (int)$f['size'] > MAX_UPLOAD_MB * 1024 * 1024) { $fotosGrande++; continue; }
+            if ($f['error'] !== UPLOAD_ERR_OK) { $fotosMal++; continue; }
             // ¿Ya la tiene guardada? (mismo contenido) → se reutiliza sin gastar cuota
             if ($dup = media_find_dup($sid, $f['tmp_name'])) { $photos[] = $dup; continue; }
             // Cuota por tienda (500 MB por defecto): si no cabe, se pide borrar fotos
@@ -70,6 +79,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $photos[] = $up;
                 media_register($sid, $up);
                 $usado += (int)$f['size'];
+            } else {
+                $fotosMal++;
             }
         }
         $biblioLlenas = $biblioLlena; // se informa después de iniciar $errores
@@ -80,7 +91,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($title) < 3) $errores[] = 'Escribe el nombre del producto.';
     if ($price <= 0) $errores[] = 'El precio debe ser mayor que 0 CUP.';
     if ($oldPrice > 0 && $oldPrice <= $price) $errores[] = 'El precio anterior (tachado) debe ser MAYOR que el precio actual, así se ve el descuento.';
-    if (!$photos) $errores[] = 'Elige al menos una foto: sube una o elige de la galería incluida.';
+    if (!$photos) {
+        if ($fotosGrande > 0) {
+            $errores[] = 'No se pudo subir ' . ($fotosGrande === 1 ? 'la foto' : $fotosGrande . ' fotos') . ': supera el límite de ' . (int)MAX_UPLOAD_MB . ' MB del servidor. Normalmente el navegador las reduce solas; vuelve a intentarlo o elige una foto más ligera.';
+        } elseif ($fotosMal > 0) {
+            $errores[] = 'No se pudo subir ' . ($fotosMal === 1 ? 'la foto' : $fotosMal . ' fotos') . ' (archivo dañado o formato no admitido: usa JPG, PNG o WebP).';
+        } else {
+            $errores[] = 'Elige al menos una foto: sube una o elige de la galería incluida.';
+        }
+    } else {
+        // Se subieron unas sí y otras no: se avisa sin bloquear la publicación
+        if ($fotosGrande > 0) flash('Ojo: ' . $fotosGrande . ($fotosGrande === 1 ? ' foto no se subió' : ' fotos no se subieron') . ' por tamaño (máx ' . (int)MAX_UPLOAD_MB . ' MB). El resto se guardó bien.', 'warn');
+        elseif ($fotosMal > 0) flash('Ojo: ' . $fotosMal . ($fotosMal === 1 ? ' foto no se subió' : ' fotos no se subieron') . ' (archivo dañado o formato no admitido). El resto se guardó bien.', 'warn');
+    }
     // Cuota de la biblioteca: fotos que no cupieron por falta de espacio
     if (!empty($biblioLlenas)) {
         $errores[] = 'Tu biblioteca de fotos llegó al tope de ' . (int)setting_get('photo_quota_mb', '500') . ' MB y ' . $biblioLlenas . ($biblioLlenas === 1 ? ' foto no cupo.' : ' fotos no cupieron.') . ' Libera espacio borrando fotos en Mi Tienda → Biblioteca de fotos.';
@@ -166,7 +189,8 @@ include __DIR__ . '/includes/header.php';
       <label class="f">Fotos del producto * (hasta 6)</label>
       <input type="hidden" name="photos" id="photos_input" value="<?= e(json_encode($existing)) ?>">
       <input class="input" style="width:auto" type="file" name="photo_files[]" id="photo_files" accept=".jpg,.jpeg,.png,.webp,.gif" multiple>
-      <p class="help">Mantén Ctrl (o Cmd) para elegir varias a la vez.</p>
+      <div class="upload-list" id="preview-nuevas" style="margin-top:8px"></div>
+      <p class="help">Elige una o varias fotos de tu galería: se ajustan solas al tamaño correcto antes de subirse (aunque pesen varios MB) y aquí se ve enseguida la miniatura de cada una. Máximo <?= (int)MAX_UPLOAD_MB ?> MB por foto si tu navegador no las reduce.</p>
 
       <?php if ($existing): ?>
         <p class="help mb">Fotos actuales (botón ✕ para quitar):</p>

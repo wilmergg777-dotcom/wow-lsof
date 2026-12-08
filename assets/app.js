@@ -127,3 +127,105 @@ function removeUpload(btn) {
   centerar();
   window.addEventListener('resize', centerar);
 })();
+
+/* ============================================================
+ * Subida de fotos: compresión automática + vista previa.
+ * ¿Por qué? Las fotos de la galería del teléfono suelen pesar 3-8 MB y
+ * el servidor las rechaza por el límite de subida de PHP sin avisar:
+ * el usuario elegía la foto, parecía que no pasaba nada y el producto
+ * nunca se publicaba ("la foto no se sube"). Ahora el NAVEGADOR reduce
+ * la foto sola (máximo de lado + calidad) antes de enviarla y muestra
+ * una miniatura, así se ve que la foto quedó elegida y la subida llega
+ * completa. Si el navegador no soporta la compresión, se envía la
+ * foto original (igual que antes).
+ */
+(function () {
+  var MAX_GRANDE = 1600;          // lado mayor para fotos de producto y KYC
+  var MAX_LOGO = 900;             // logo de la tienda y avatar
+  var CALIDAD = 0.85;             // calidad JPEG del reescalado
+  var MIN_COMPRIMIR = 350 * 1024; // por debajo de 350 KB se envía tal cual
+
+  function comprimir(file, maxSide, done) {
+    if (!file || file.size < MIN_COMPRIMIR) return done(file);
+    if (file.type === 'image/gif') return done(file); // los GIF van tal cual
+    var okTipo = /^image\/(jpeg|png|webp|bmp)$/i.test(file.type) || /\.(jpe?g|png|webp|bmp)$/i.test(file.name);
+    if (!okTipo) return done(file);
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    var limpiar = function () { URL.revokeObjectURL(url); };
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var esc = Math.min(1, maxSide / Math.max(w, h, 1));
+        var nw = Math.max(1, Math.round(w * esc)), nh = Math.max(1, Math.round(h * esc));
+        var cv = document.createElement('canvas');
+        cv.width = nw; cv.height = nh;
+        cv.getContext('2d').drawImage(img, 0, 0, nw, nh);
+        cv.toBlob(function (blob) {
+          limpiar();
+          if (!blob) return done(file);
+          var nueva;
+          try {
+            nueva = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+          } catch (e) { return done(file); }
+          done(blob.size < file.size ? nueva : file);
+        }, 'image/jpeg', CALIDAD);
+      } catch (e) { limpiar(); done(file); }
+    };
+    img.onerror = function () { limpiar(); done(file); };
+    img.src = url;
+  }
+
+  function esImagen(input) {
+    var a = (input.getAttribute('accept') || '').toLowerCase();
+    if (!a || a.indexOf('apk') !== -1) return false; // el APK del admin no se toca
+    return a.indexOf('image') !== -1 || a.indexOf('jpg') !== -1 || a.indexOf('jpeg') !== -1
+        || a.indexOf('png') !== -1 || a.indexOf('webp') !== -1 || a.indexOf('gif') !== -1;
+  }
+
+  function miniatura(prev, src, texto) {
+    var d = document.createElement('div');
+    d.className = 'up';
+    var im = document.createElement('img');
+    im.src = src; im.alt = '';
+    var t = document.createElement('span');
+    t.textContent = texto;
+    t.style.cssText = 'font-size:11px;color:#6B6580;display:block;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    d.appendChild(im); d.appendChild(t);
+    prev.appendChild(d);
+  }
+
+  function preparar(input) {
+    if (!esImagen(input) || input.dataset.fotoComp === '1') return;
+    input.dataset.fotoComp = '1';
+    // Contenedor de miniaturas: en publicar es #preview-nuevas; en el resto
+    // se crea justo debajo del input.
+    var prev = input.multiple ? document.getElementById('preview-nuevas') : null;
+    if (!prev) {
+      prev = document.createElement('div');
+      prev.className = 'upload-list';
+      prev.style.marginTop = '8px';
+      if (input.nextSibling) input.parentNode.insertBefore(prev, input.nextSibling);
+      else input.parentNode.appendChild(prev);
+    }
+    input.addEventListener('change', function () {
+      prev.innerHTML = '';
+      var files = Array.prototype.slice.call(input.files || []);
+      if (!files.length) return;
+      var dt = (typeof DataTransfer === 'function') ? new DataTransfer() : null;
+      var pend = files.length;
+      files.forEach(function (f, i) {
+        var maxSide = (input.id === 'photo_file' || input.name === 'avatar_file') ? MAX_LOGO : MAX_GRANDE;
+        comprimir(f, maxSide, function (salida) {
+          miniatura(prev, URL.createObjectURL(salida), salida.name + ' · ' + Math.round(salida.size / 1024) + ' KB');
+          if (dt) { try { dt.items.add(salida); } catch (e) { dt = null; } }
+          pend--;
+          if (pend === 0 && dt) {
+            try { input.files = dt.files; } catch (e) { /* navegador viejo: se envían las originales */ }
+          }
+        });
+      });
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll('input[type="file"]')).forEach(preparar);
+})();
