@@ -1,0 +1,96 @@
+═══════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.10 (rama: testeo)
+  Peticion del propietario (foto del 9/12/2026): la vista movil de
+  Recursos se ve mal; a la izquierda como DEBE verse, a la derecha
+  como se veia la mia.
+═══════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+En el movil la pagina de Recursos se veia mal por 4 causas:
+• La tabla "Produccion por Instalacion" tenia un ancho minimo de 520px
+  dentro de una pantalla de ~380px: se cortaba y habia que hacer scroll
+  horizontal para ver Metal/Cristal (aparecia la barra de scroll bajo la
+  tabla y las columnas de la derecha invisibles).
+• Los botones 100% / 0% / Reset se agrandaban a 40px de alto por una
+  regla global de movil y ocupaban media pantalla.
+• El Balance Energetico, los Almacenes y los Oficiales se apilaban en
+  filas gigantes una debajo de otra (mucho scroll para nada).
+• Los chips de totales (Metal/Cristal/Deuterio/Energia) se ponian en
+  una rejilla 2x2 enorme.
+
+COMO QUEDA AHORA (igual que la referencia de la izquierda de la foto)
+════════════════════════════════════════════════════════════════════
+En el movil, la pagina queda en este orden, todo compacto:
+
+1) BALANCE ENERGETICO al principio, con 3 tarjetas de datos en una
+   fila: PRODUCCION (verde) / CONSUMO (rojo) / DISPONIBLE (verde).
+
+2) PRODUCCION POR INSTALACION con:
+   • Subtitulo nuevo con el nombre y las coordenadas del planeta
+     ("Planeta Principal (2:58:4)"), como en la referencia.
+   • Botones 100% / 0% / Reset compactos (24px de alto), arriba a la
+     derecha, todos en una linea.
+   • La tabla COMPACTA: las 7 columnas (Instalacion, Nv, %, Energia,
+     Hora, Dia, Semana) se ven COMPLETAS sin scroll ni cortes. El
+     nombre largo de un edificio se recorta con puntos suspensivos
+     ("Sintetizador de Deu...") pero NINGUNA columna se pierde.
+   • Debajo, los 4 chips de totales en UNA fila (Metal / Cristal /
+     Deuterio / Energia).
+   • Boton "Guardar cambios".
+
+3) CAPACIDAD DE ALMACENES con las barras en rejilla: Metal, Cristal y
+   Deuterio en la primera fila, Norio y Germanio en la segunda.
+
+4) BONIFICACIONES DE OFICIALES en rejilla de 2 columnas (Geologo,
+   Ingeniero, Comandante, Almirante, Tecnocrata), como en la
+   referencia.
+
+EN EL PC (desktop) NO CAMBIA LA ESTRUCTURA: sigue la tabla a la
+izquierda y el Balance / Almacenes / Oficiales en la columna de la
+derecha. Solo mejoran dos cosas: el Balance pasa a las 3 tarjetas de
+datos y los Almacenes se ponen en rejilla de barras (igual que la
+referencia). Tambien se anadio el subtitulo del planeta.
+
+PRUEBAS HECHAS (navegador real headless, 390px y 360px de ancho)
+════════════════════════════════════════════════════════════════
+Todo OK:
+• La tabla NO genera scroll horizontal (332px/332px y 302px/302px).
+• Los botones rapidos miden 24px de alto (antes 40-46px).
+• El orden movil es Balance -> Produccion -> Almacenes -> Oficiales.
+• El Balance pinta exactamente 3 tarjetas.
+• Los 4 chips de totales en una sola fila.
+• Almacenes: Metal+Cristal+Deuterio en la primera fila.
+• Oficiales: 2 tarjetas por fila.
+• Sin scroll horizontal en toda la pagina (390px y 360px).
+• Probado ademas con el CSS global real del juego (ingame.css con su
+  regla de boton de 40px en movil, astroio-ui.css, main.css): los
+  botones compactos ganan la pelea de estilos.
+• 0 emojis: todos los iconos siguen siendo SVG dibujados por codigo.
+
+ARCHIVOS TOCADOS
+════════════════
+• styles/templates/game/page.resources.default.tpl
+    - Rejilla con areas con nombre: en movil el orden es Balance ->
+      Produccion -> Almacenes -> Oficiales; en el PC sigue igual.
+    - Balance Energetico con 3 tarjetas de datos (produccion/consumo/
+      disponible).
+    - Almacenes en rejilla de barras; Oficiales en rejilla 2 columnas.
+    - Tabla compacta en movil: sin ancho minimo, fuente y paddings
+      reducidos, iconos 18px, selects compactos, nombre con
+      suspensivos. Ya no se corta ninguna columna.
+    - Botones 100%/0%/Reset compactos SIEMPRE (vencen a la regla
+      global de boton tactil de 40px con especificidad + !important).
+    - Chips de totales 4 en fila en movil.
+    - Subtitulo con nombre y coordenadas del planeta.
+• includes/pages/game/ShowResourcesPage.class.php
+    - Nueva variable planetInfo (nombre + coordenadas) para el
+      subtitulo. Sin cambios de logica.
+
+INSTALACION
+═══════════
+Cada archivo del ZIP va a su ruta dentro del juego (el ZIP de copia
+directa ya los trae en su sitio):
+• page.resources.default.tpl     -> styles/templates/game/
+• ShowResourcesPage.class.php    -> includes/pages/game/
+No requiere SQL ni configuracion. Despues de copiar: Ctrl+F5.

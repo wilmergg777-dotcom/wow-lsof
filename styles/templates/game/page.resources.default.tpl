@@ -25,19 +25,95 @@
 }
 .astrores_wrap .aui_tab { text-decoration: none; }
 
-/* ====== Layout principal + barra lateral ====== */
+/* ====== Layout principal + barra lateral ======
+   v7.10: rejilla con areas con nombre. En el movil (<=1100px) el orden
+   es el de la referencia: Balance -> Produccion -> Almacenes -> Oficiales. */
 .astrores_layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 14px;
+    grid-template-areas:
+        "main balance"
+        "main stores"
+        "main officers";
+    column-gap: 14px;
+    row-gap: 14px;
     align-items: start;
     margin-top: 10px;
 }
-.astrores_main, .astrores_side { min-width: 0; }
-.astrores_side {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+/* el padding de las cajas lo pone astroio-ui.css (16px 18px); en movil se compacta abajo */
+.astrores_main, .astrores_balance, .astrores_stores, .astrores_officers { min-width: 0; }
+.astrores_main     { grid-area: main; }
+.astrores_balance  { grid-area: balance; }
+.astrores_stores   { grid-area: stores; }
+.astrores_officers { grid-area: officers; }
+
+/* Subtitulo con el nombre y coordenadas del planeta (como la referencia) */
+.astrores_planetsub { font-size: 9.5px; color: #64748b; margin-top: 3px; }
+
+/* Icono chip de cada instalacion (tamano controlado por CSS, antes inline) */
+.astrores_el_chip {
+    width: 24px; height: 24px;
+    vertical-align: middle; margin-right: 6px;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    flex-shrink: 0;
+}
+.astrores_el .elname { min-width: 0; }
+
+/* ====== Balance Energético: 3 tarjetas de datos (como la referencia) ====== */
+.astrores_bal_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+.astrores_bal_stat {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 9px 4px 8px;
+    text-align: center;
+    min-width: 0;
+}
+.astrores_bal_stat .lbl {
+    display: block;
+    font-size: 8px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.astrores_bal_stat .val {
+    display: block;
+    font-family: 'Courier New', monospace;
+    font-weight: 800;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ====== Almacenes: barras en fila (como la referencia) ====== */
+.astrores_stores_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+.astrores_stores_grid .astrores_store { margin-bottom: 0; padding: 7px 8px 8px; min-width: 0; }
+
+/* ====== Oficiales: rejilla de 2 columnas (como la referencia) ====== */
+.astrores_officers_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+.astrores_officers_grid .astrores_officer { margin-bottom: 0; min-width: 0; }
+.astrores_officer .desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* ====== Fila de título + botones rápidos ====== */
@@ -185,19 +261,6 @@
 
 .astrores_save_row { text-align: right; margin-top: 12px; }
 
-/* ====== Barra lateral: Balance Energético ====== */
-.astrores_balance_row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 0;
-    border-bottom: 1px solid rgba(30, 41, 59, 0.7);
-    font-size: 11px;
-}
-.astrores_balance_row:last-child { border-bottom: none; }
-.astrores_balance_row .lbl { color: #8b949e; font-weight: 600; }
-.astrores_balance_row .val { font-family: 'Courier New', monospace; font-weight: 800; font-size: 12px; }
-
 /* ====== Barra lateral: Almacenes ====== */
 .astrores_store { margin-bottom: 12px; }
 .astrores_store:last-child { margin-bottom: 0; }
@@ -263,18 +326,85 @@
 .astrores_officer .badge.off { background: rgba(30, 41, 59, 0.8); color: #8b949e; border: 1px solid #1e293b; }
 .astrores_officer .desc { font-size: 9.5px; color: #8b949e; line-height: 1.4; margin-top: 3px; }
 
+/* Botones 100% / 0% / Reset: compactos SIEMPRE.
+   La regla global de movil (ingame.css <=768px: min-height 40px) y
+   otros estilos genericos de boton los agrandaban; esta regla con
+   especificidad alta y !important los deja como los disena esta page. */
+.astrores_wrap button.astrores_quickbtn,
+#content .war3d-wrap button.astrores_quickbtn {
+    padding: 4px 10px !important;
+    min-height: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    background: rgba(15, 23, 42, 0.6) !important;
+    color: var(--aui-txt-dim, #8b949e) !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+#content .war3d-wrap button.astrores_quickbtn:hover { color: #fff !important; border-color: rgba(0, 224, 255, 0.45) !important; }
+#content .war3d-wrap button.astrores_quickbtn.green { color: #66ff99 !important; border-color: rgba(102, 255, 153, 0.4) !important; }
+#content .war3d-wrap button.astrores_quickbtn.red   { color: #ff6666 !important; border-color: rgba(255, 102, 102, 0.4) !important; }
+
 /* ====== Responsive ====== */
 @media (max-width: 1100px) {
-    .astrores_layout { grid-template-columns: 1fr; }
-    .astrores_side { flex-direction: row; flex-wrap: wrap; }
-    .astrores_side > .aui_box { flex: 1 1 260px; }
+    .astrores_layout {
+        grid-template-columns: 1fr;
+        grid-template-areas: "balance" "main" "stores" "officers";
+    }
+}
+@media (max-width: 768px) {
+    /* refuerzo contra la regla global de boton táctil (min-height 40px) */
+    .astrores_wrap button.astrores_quickbtn,
+    #content .war3d-wrap button.astrores_quickbtn {
+        min-height: 0 !important;
+        padding: 4px 8px !important;
+    }
 }
 @media (max-width: 640px) {
     .astrores_wrap { padding: 10px; }
-    .astrores_totals { grid-template-columns: repeat(2, 1fr); }
-    .astrores_side { flex-direction: column; }
-    .astrores_side > .aui_box { flex: 0 0 auto; }
-    .astrores_table { min-width: 520px; }
+    .astrores_layout .aui_box { padding: 10px; }
+    .astrores_headrow { flex-wrap: nowrap; gap: 8px; }
+    .astrores_headtxt { min-width: 0; }
+    .astrores_quickbtns { flex: 0 0 auto; }
+    .astrores_headrow .aui_title { font-size: 12px; }
+    .astrores_planetsub { font-size: 8.5px; }
+
+    /* Tabla compacta: TODAS las columnas visibles sin scroll ni corte */
+    .astrores_table { min-width: 0; font-size: 9px; }
+    .astrores_table thead th { padding: 5px 3px; font-size: 7.5px; letter-spacing: 0; }
+    .astrores_table thead th svg { display: none; }
+    .astrores_table thead th:first-child { padding-left: 6px; }
+    .astrores_table tbody td { padding: 6px 3px; }
+    .astrores_table tbody td:first-child { padding-left: 6px; }
+    .astrores_el { gap: 5px; }
+    .astrores_el_chip { width: 18px !important; height: 18px !important; margin-right: 0 !important; }
+    .astrores_el .elname {
+        display: inline-block;
+        max-width: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+    .astrores_select { max-width: 48px; font-size: 9px; padding: 2px 2px; }
+
+    /* Chips de totales: 4 en una fila */
+    .astrores_totals { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .astrores_total_chip { padding: 6px 5px; gap: 5px; }
+    .astrores_total_chip .lbl { font-size: 7px; letter-spacing: 0.2px; }
+    .astrores_total_chip .val { font-size: 9.5px; }
+
+    /* Balance, almacenes y oficiales compactos */
+    .astrores_bal_stat .lbl { font-size: 7px; }
+    .astrores_bal_stat .val { font-size: 10.5px; }
+    .astrores_store_lbl { font-size: 8.5px; }
+    .astrores_store_cap { font-size: 8px; }
+    .astrores_track { height: 7px; }
+    .astrores_officer { padding: 7px 8px; }
+    .astrores_officer .name { font-size: 10px; }
+    .astrores_officer .desc { font-size: 8px; }
+    .astrores_officer .badge { font-size: 7.5px; padding: 1px 5px; }
 }
 </style>
 
@@ -286,18 +416,18 @@
 <style>
 /* ═══ WAR 3D: adaptación de Recursos (estilo Cartas de Héroe) ═══ */
 .astrores_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
-	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+        padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
 .aui_hero{background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
-	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
+        border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .aui_hero_icon{background:radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color:#2c1c00; border-radius:12px;
-	box-shadow:0 6px 14px rgba(255,209,102,.35)}
+        box-shadow:0 6px 14px rgba(255,209,102,.35)}
 .aui_title{color:#ffd166; font-weight:800}
 .aui_chip{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
 .aui_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px; font-weight:700; transition:.2s}
 .aui_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
 .aui_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
 .aui_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
-	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+        border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
 .aui_btn:hover{transform:translateY(-2px)}
 .aui_btn_ghost{background:rgba(10,16,32,.7); color:#8fa3c8; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(143,163,200,.2)}
 .aui_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
@@ -340,11 +470,34 @@
 
     <div class="astrores_layout">
 
+        {* ================== BALANCE ENERGÉTICO (v7.10: primero, como la referencia) ==================
+           3 tarjetas de datos: Producción / Consumo / Disponible. *}
+        <div class="aui_box astrores_balance">
+            <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Balance Energético</div>
+            <div class="astrores_bal_grid">
+                <div class="astrores_bal_stat">
+                    <span class="lbl">Producción</span>
+                    <span class="val astrores_val_pos">{$energyProduction|number}</span>
+                </div>
+                <div class="astrores_bal_stat">
+                    <span class="lbl">Consumo</span>
+                    <span class="val astrores_val_neg">-{$energyConsumption|number}</span>
+                </div>
+                <div class="astrores_bal_stat">
+                    <span class="lbl">Disponible</span>
+                    <span class="val {if $energyAvailable >= 0}astrores_val_pos{else}astrores_val_neg{/if}">{if $energyAvailable > 0}+{/if}{$energyAvailable|number}</span>
+                </div>
+            </div>
+        </div>
+
         {* ================== COLUMNA PRINCIPAL ================== *}
         <div class="astrores_main">
             <div class="aui_box">
                 <div class="astrores_headrow">
-                    <span class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Producción por Instalación</span>
+                    <div class="astrores_headtxt">
+                        <span class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Producción por Instalación</span>
+                        <div class="astrores_planetsub">{$planetInfo}</div>
+                    </div>
                     <div class="astrores_quickbtns">
                         <button type="button" class="astrores_quickbtn green" data-setpercent="10"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> 100%</button>
                         <button type="button" class="astrores_quickbtn red" data-setpercent="0">0%</button>
@@ -374,8 +527,8 @@
                                 <tr>
                                     <td>
                                         <span class="astrores_el">
-                                            <svg class="astrores_el_chip" viewBox="0 0 64 64" role="img" aria-hidden="true" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))"><defs><linearGradient id="resc{$productionID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="url(#resc{$productionID})" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="m32 16-11 6.5v11L32 40l11-6.5v-11Z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.5"/><path d="M21 30.5 32 37l11-6.5" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.5"/><path d="M21 35.5 32 42 43 35.5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/></svg>
-                                            {$LNG.tech.$productionID}
+                                            <svg class="astrores_el_chip" viewBox="0 0 64 64" role="img" aria-hidden="true"><defs><linearGradient id="resc{$productionID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="url(#resc{$productionID})" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="m32 16-11 6.5v11L32 40l11-6.5v-11Z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.5"/><path d="M21 30.5 32 37l11-6.5" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.5"/><path d="M21 35.5 32 42 43 35.5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/></svg>
+                                            <span class="elname">{$LNG.tech.$productionID}</span>
                                         </span>
                                     </td>
                                     <td>{$productionRow.elementLevel}</td>
@@ -441,30 +594,11 @@
             </div>
         </div>
 
-        {* ================== BARRA LATERAL ================== *}
-        <div class="astrores_side">
-
-            {* Balance Energético *}
-            <div class="aui_box">
-                <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Balance Energético</div>
-                <div class="astrores_balance_row">
-                    <span class="lbl">Producción</span>
-                    <span class="val astrores_val_pos">{$energyProduction|number}</span>
-                </div>
-                <div class="astrores_balance_row">
-                    <span class="lbl">Consumo</span>
-                    <span class="val astrores_val_neg">-{$energyConsumption|number}</span>
-                </div>
-                <div class="astrores_balance_row">
-                    <span class="lbl">Disponible</span>
-                    <span class="val {if $energyAvailable >= 0}astrores_val_pos{else}astrores_val_neg{/if}">{if $energyAvailable > 0}+{/if}{$energyAvailable|number}</span>
-                </div>
-            </div>
-
-            {* Capacidad de Almacenes *}
-            <div class="aui_box">
+        {* ================== CAPACIDAD DE ALMACENES (v7.10: caja directa de la rejilla) ================== *}
+        <div class="aui_box astrores_stores">
                 <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg> Capacidad de Almacenes</div>
 
+                <div class="astrores_stores_grid">
                 <div class="astrores_store">
                     <div class="astrores_store_lbl"><b>Metal</b><span>{$storagePercent.901}%</span></div>
                     <div class="astrores_track">
@@ -505,12 +639,15 @@
                     </div>
                     <div class="astrores_store_cap">{shortly_number($currentStorage.933)} / {shortly_number($storageMax.933)}</div>
                 </div>
+                </div>
+
             </div>
 
             {* Bonificaciones de Oficiales *}
-            <div class="aui_box">
+            <div class="aui_box astrores_officers">
                 <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Bonificaciones de Oficiales</div>
                 {if !empty($officerList)}
+                <div class="astrores_officers_grid">
                 {foreach $officerList as $Officer}
                 <div class="astrores_officer">
                     <span class="ico">{if $Officer.id == 601}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 8.5-8.5"/><path d="M12.5 8.5 14 10"/><path d="M10 7c3.5-2.5 8-2 10.5 1.5-2.5-1-5.5-.5-7.5 1"/><path d="m14 4.5-4 4"/></svg>{elseif $Officer.id == 602}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg>{elseif $Officer.id == 603}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>{elseif $Officer.id == 604}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 0 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{/if}</span>
@@ -529,12 +666,12 @@
                     </span>
                 </div>
                 {/foreach}
+                </div>
                 {else}
                 <div class="aui_subtitle">Sin oficiales disponibles en este universo.</div>
                 {/if}
             </div>
 
-        </div>
     </div>
 </div>
 
