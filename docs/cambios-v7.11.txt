@@ -1,0 +1,93 @@
+═══════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.11 (rama: testeo)
+  Peticion del propietario (foto del 9/12/2026): el Comerciante abre
+  mal en la vista movil (izquierda en la foto = la vista de PC, que
+  es como DEBE verse; derecha = como abria el movil).
+═══════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+El Comerciante tenia DOS paginas distintas en el juego:
+
+• La BUENA: "Comerciante de Recursos" (game.php?page=resourceTrader).
+  La que abre la vista de PC: selector de recurso a entregar, recurso
+  a recibir, cantidad con boton MAX, coste 50 MO (con fallback de
+  NTX-20). Es la de la IZQUIERDA de la foto.
+
+• La VIEJA: "Mercader" (game.php?page=trader), el comercio clasico de
+  2Moons que cobra 750 de Materia Oscura por cada intercambio (tasas
+  4/2/1) y muestra "No tienes suficiente Materia Oscura". Es la de la
+  DERECHA de la foto, la que abria el movil.
+
+Ningun enlace del menu apuntaba ya a la pagina vieja, pero el movil
+llegaba a ella igualmente por caminos que no se pueden controlar
+desde el menu: enlaces guardados (favoritos), el historial del
+navegador, paginas en cache y el boton "Comercio" que existia dentro
+del "Mercado de Flotas". Por eso en el PC abria bien y en el movil
+no: dependia del camino con el que se entraba.
+
+COMO QUEDA AHORA
+════════════════
+El comerciante viejo SE JUBILA. Desde esta version:
+
+• CUALQUIER entrada a game.php?page=trader redirige AUTOMATICAMENTE
+  al Comerciante de Recursos (game.php?page=resourceTrader).
+  Da igual si llega por favorito, historial, cache o un enlace viejo:
+  el movil y el PC abren EXACTAMENTE la misma pagina, la buena
+  (la de la izquierda de la foto, la de 50 MO).
+
+• Tambien se redirigen los pasos internos del comercio viejo
+  (mode=trade y mode=send), asi ninguna pagina antigua guardada en
+  cache puede ejecutar un intercambio de 750 MO.
+
+• El boton "Comercio" del "Mercado de Flotas" ya no apunta a la
+  pagina vieja: ahora lleva DIRECTAMENTE al Comerciante de Recursos.
+
+• El "Mercado de Flotas" (vender naves por recursos) sigue funcionando
+  EXACTAMENTE igual: no se toca. Lo unico que cambia es su boton
+  "Comercio", que ahora lleva al comerciante bueno.
+
+LO QUE GANA EL JUGADOR
+══════════════════════
+• Coste por intercambio: 50 MO en vez de 750 MO.
+• Mas recursos admitidos (metal, cristal, deuterio, norio, germanio)
+  y el bonus del Oficial Comerciante (+% por nivel), que el viejo no
+  tenia.
+• La misma pagina en PC y movil: se acabaron las sorpresas.
+
+PRUEBAS HECHAS
+══════════════
+• Recorrido completo del router de game.php verificado: page=trader
+  carga ShowTraderPage, pasa el control de modulos y ejecuta show()
+  (o trade/send en los POST), que ahora hacen HTTP Location hacia
+  game.php?page=resourceTrader. Es el MISMO mecanismo de redireccion
+  que ya usaba el propio archivo antes (redirectTo), por lo que ya
+  esta probado en el servidor.
+• Revision de todo el codigo: ya no queda NINGUN enlace visible que
+  apunte a la pagina vieja (los unicos que quedan son del archivo
+  viejo ya retirado, inalcanzable).
+• El enlace del menu lateral "Comercio -> Comerciante" sigue apuntando
+  a resourceTrader como siempre (no se toco).
+• 0 emojis: los iconos siguen siendo SVG dibujados por codigo.
+
+ARCHIVOS TOCADOS
+════════════════
+• includes/pages/game/ShowTraderPage.class.php
+    - show(), trade() y send() ahora redirigen a
+      game.php?page=resourceTrader. Fuera de eso, la clase queda
+      intacta (no se borro nada de datos ni configuracion).
+• styles/templates/game/page.fleetDealer.default.tpl
+    - El boton "Comercio" de la navegacion compartida apunta a
+      game.php?page=resourceTrader y se comprueba
+      MODULE_RESOURCE_TRADER (antes MODULE_TRADER).
+    - Ningun cambio visual ni de estilos.
+
+INSTALACION
+═══════════
+Cada archivo del ZIP va a su ruta dentro del juego (el ZIP de copia
+directa ya los trae en su sitio):
+• ShowTraderPage.class.php        -> includes/pages/game/
+• page.fleetDealer.default.tpl    -> styles/templates/game/
+No requiere SQL ni configuracion. Despues de copiar: Ctrl+F5 en el
+PC y, en el movil, cerrar y volver a abrir el navegador (o limpiar
+la cache) para que suelte la pagina vieja guardada.

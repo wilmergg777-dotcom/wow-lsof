@@ -379,8 +379,10 @@
 </div>
 
     {* ===== NAVEGACIÓN COMPARTIDA (Comercio · Mercado de Flotas) — v2.7 ===== *}
+    {* v7.11: el botón 'Comercio' lleva al Comerciante de Recursos (resourceTrader),
+       ya no al antiguo 'Mercader' de 750 MO — así el móvil nunca abre la página vieja. *}
     <div class="ws-cats commnav">
-        {if isModuleAvailable($smarty.const.MODULE_TRADER)}<a href="game.php?page=trader" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Comercio</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_RESOURCE_TRADER)}<a href="game.php?page=resourceTrader" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Comercio</a>{/if}
         <a href="game.php?page=fleetDealer" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Mercado de Flotas</a>
     </div>
 
