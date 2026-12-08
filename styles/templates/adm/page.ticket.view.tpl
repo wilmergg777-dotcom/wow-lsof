@@ -3,15 +3,15 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO TICKET VIEW ADMIN v3.0
    Prefijo: .astrotkva_
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Sub-cajas con borde cyan sutil + hover
      - Inputs/textarea con radius 8px + focus translateY
      - Botones con radius 8px + hover translateY
-     - ⚠️ CRÍTICO: overall_header/footer intactos (admin)
-     - ⚠️ CRÍTICO: validate[required], ids, name, form action intactos
-     - ⚠️ CRÍTICO: onclick reload y checkbox change_status intactos
+     - CRÍTICO: overall_header/footer intactos (admin)
+     - CRÍTICO: validate[required], ids, name, form action intactos
+     - CRÍTICO: onclick reload y checkbox change_status intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

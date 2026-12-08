@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_fleet}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO FLEET STEP 2 v3.2 — Estilo Xnova moderno (glassmorphism)
@@ -62,7 +67,7 @@
 }
 
 /* ============================================================== */
-/* ====== 🆕 ASTROIO v3.1 - BLOQUE DE CLIMA DEL OBJETIVO ======= */
+/* ====== ASTROIO v3.1 - BLOQUE DE CLIMA DEL OBJETIVO ======= */
 /* ============================================================== */
 .astrofs2_clima_box {
     background: linear-gradient(135deg, rgba(15, 30, 50, 0.9), rgba(8, 20, 35, 0.95));
@@ -184,7 +189,7 @@
 }
 
 /* ============================================================== */
-/* ====== 🆕 ASTROIO v3.2 - BLOQUE DE BUFF ACTIVO DEL ATACANTE = */
+/* ====== ASTROIO v3.2 - BLOQUE DE BUFF ACTIVO DEL ATACANTE = */
 /* ============================================================== */
 .astrofs2_buff_box {
     background: linear-gradient(135deg, rgba(15, 45, 25, 0.9), rgba(8, 30, 15, 0.95));
@@ -525,36 +530,36 @@
 
 		{* ============ TÍTULO CON DESTINO ============ *}
 		<div class="astrofs2_title">
-			🎯 {$galaxy}:{$system}:{$planet} — {$LNG["type_planet_{$type}"]}
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> {$galaxy}:{$system}:{$planet} — {$LNG["type_planet_{$type}"]}
 		</div>
 
 		{* ═══════════════════════════════════════════════════════════
-		 * 🆕 ASTROIO v3.1 - BLOQUE DE CLIMA DEL OBJETIVO
+		 * ASTROIO v3.1 - BLOQUE DE CLIMA DEL OBJETIVO
 		 * Muestra el clima actual y la predicción para que el jugador
 		 * decida si atacar, saquear o esperar a mañana.
 		 * ═══════════════════════════════════════════════════════════ *}
 		{if isset($clima_objetivo) && $clima_objetivo}
 		<div class="astrofs2_clima_box">
 			<div class="astrofs2_clima_header">
-				🌦️ Clima del objetivo
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg> Clima del objetivo
 			</div>
 
 			<div class="astrofs2_clima_main">
-				{assign var="co_emoji" value="❓"}
-				{if $clima_objetivo.clave == 'despejado'}{assign var="co_emoji" value="☀️"}
-				{elseif $clima_objetivo.clave == 'brisa_solar'}{assign var="co_emoji" value="🌤️"}
-				{elseif $clima_objetivo.clave == 'viento_estelar'}{assign var="co_emoji" value="🍃"}
-				{elseif $clima_objetivo.clave == 'cristalino'}{assign var="co_emoji" value="✨"}
-				{elseif $clima_objetivo.clave == 'niebla'}{assign var="co_emoji" value="🌫️"}
-				{elseif $clima_objetivo.clave == 'tormenta_solar'}{assign var="co_emoji" value="⚡"}
-				{elseif $clima_objetivo.clave == 'meteoros'}{assign var="co_emoji" value="☄️"}
-				{elseif $clima_objetivo.clave == 'nebulosa'}{assign var="co_emoji" value="💰"}
-				{elseif $clima_objetivo.clave == 'plasma'}{assign var="co_emoji" value="🌌"}
-				{elseif $clima_objetivo.clave == 'eclipse'}{assign var="co_emoji" value="🌓"}
-				{elseif $clima_objetivo.clave == 'campo_mag'}{assign var="co_emoji" value="🌀"}
-				{elseif $clima_objetivo.clave == 'aurora'}{assign var="co_emoji" value="🌈"}
-				{elseif $clima_objetivo.clave == 'agujero'}{assign var="co_emoji" value="🕳️"}
-				{elseif $clima_objetivo.clave == 'singularidad'}{assign var="co_emoji" value="⚫"}
+				{assign var="co_emoji" value=""}
+				{if $clima_objetivo.clave == 'despejado'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'brisa_solar'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'viento_estelar'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'cristalino'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'niebla'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'tormenta_solar'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'meteoros'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'nebulosa'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'plasma'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'eclipse'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'campo_mag'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'aurora'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'agujero'}{assign var="co_emoji" value=""}
+				{elseif $clima_objetivo.clave == 'singularidad'}{assign var="co_emoji" value=""}
 				{/if}
 				<div class="astrofs2_clima_emoji">{$co_emoji}</div>
 				<div class="astrofs2_clima_info">
@@ -562,16 +567,16 @@
 					<div class="astrofs2_clima_desc">"{$clima_objetivo.descripcion}"</div>
 					<div class="astrofs2_clima_factors">
 						<span class="astrofs2_clima_factor {if $clima_objetivo.factor_ataque > 1}positive{elseif $clima_objetivo.factor_ataque < 1}negative{else}neutral{/if}">
-							⚔️ {if $clima_objetivo.factor_ataque > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_ataque format="%d"}%
+							<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> {if $clima_objetivo.factor_ataque > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_ataque format="%d"}%
 						</span>
 						<span class="astrofs2_clima_factor {if $clima_objetivo.factor_defensa > 1}positive{elseif $clima_objetivo.factor_defensa < 1}negative{else}neutral{/if}">
-							🛡️ {if $clima_objetivo.factor_defensa > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_defensa format="%d"}%
+							<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> {if $clima_objetivo.factor_defensa > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_defensa format="%d"}%
 						</span>
 						<span class="astrofs2_clima_factor {if $clima_objetivo.factor_bajas > 1}negative{elseif $clima_objetivo.factor_bajas < 1}positive{else}neutral{/if}">
-							💀 {if $clima_objetivo.factor_bajas > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_bajas format="%d"}%
+							<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M9 20v-2M12 21v-2M15 20v-2"/><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 2.2 1 3.9 2.5 5V19h10v-4.5c1.5-1.1 2.5-2.8 2.5-5A7.5 7.5 0 0 0 12 2z"/></svg> {if $clima_objetivo.factor_bajas > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_bajas format="%d"}%
 						</span>
 						<span class="astrofs2_clima_factor {if $clima_objetivo.factor_botin > 1}positive{elseif $clima_objetivo.factor_botin < 1}negative{else}neutral{/if}">
-							💰 {if $clima_objetivo.factor_botin > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_botin format="%d"}%
+							<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> {if $clima_objetivo.factor_botin > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_objetivo.factor_botin format="%d"}%
 						</span>
 					</div>
 				</div>
@@ -580,56 +585,56 @@
 			{* ─── Predicción para mañana ─── *}
 			{if isset($clima_previsto) && $clima_previsto}
 			<div class="astrofs2_clima_predict">
-				{assign var="cp_emoji" value="❓"}
-				{if $clima_previsto.clave == 'despejado'}{assign var="cp_emoji" value="☀️"}
-				{elseif $clima_previsto.clave == 'brisa_solar'}{assign var="cp_emoji" value="🌤️"}
-				{elseif $clima_previsto.clave == 'viento_estelar'}{assign var="cp_emoji" value="🍃"}
-				{elseif $clima_previsto.clave == 'cristalino'}{assign var="cp_emoji" value="✨"}
-				{elseif $clima_previsto.clave == 'niebla'}{assign var="cp_emoji" value="🌫️"}
-				{elseif $clima_previsto.clave == 'tormenta_solar'}{assign var="cp_emoji" value="⚡"}
-				{elseif $clima_previsto.clave == 'meteoros'}{assign var="cp_emoji" value="☄️"}
-				{elseif $clima_previsto.clave == 'nebulosa'}{assign var="cp_emoji" value="💰"}
-				{elseif $clima_previsto.clave == 'plasma'}{assign var="cp_emoji" value="🌌"}
-				{elseif $clima_previsto.clave == 'eclipse'}{assign var="cp_emoji" value="🌓"}
-				{elseif $clima_previsto.clave == 'campo_mag'}{assign var="cp_emoji" value="🌀"}
-				{elseif $clima_previsto.clave == 'aurora'}{assign var="cp_emoji" value="🌈"}
-				{elseif $clima_previsto.clave == 'agujero'}{assign var="cp_emoji" value="🕳️"}
-				{elseif $clima_previsto.clave == 'singularidad'}{assign var="cp_emoji" value="⚫"}
+				{assign var="cp_emoji" value=""}
+				{if $clima_previsto.clave == 'despejado'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'brisa_solar'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'viento_estelar'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'cristalino'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'niebla'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'tormenta_solar'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'meteoros'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'nebulosa'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'plasma'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'eclipse'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'campo_mag'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'aurora'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'agujero'}{assign var="cp_emoji" value=""}
+				{elseif $clima_previsto.clave == 'singularidad'}{assign var="cp_emoji" value=""}
 				{/if}
 				<span class="pred-emoji">{$cp_emoji}</span>
-				<span><b>🔮 Mañana:</b> {$clima_previsto.nombre}</span>
+				<span><b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8l1.5 2"/></svg> Mañana:</b> {$clima_previsto.nombre}</span>
 			</div>
 			{/if}
 
 			{* ─── Avisos tácticos ─── *}
 			{if $clima_objetivo.factor_ataque < 1}
 			<div class="astrofs2_clima_alert danger">
-				⚠️ Tu ataque está debilitado hoy. Considera esperar a mañana.
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Tu ataque está debilitado hoy. Considera esperar a mañana.
 			</div>
 			{elseif $clima_objetivo.factor_defensa < 1}
 			<div class="astrofs2_clima_alert success">
-				✅ Las defensas enemigas están debilitadas. Buen momento para atacar.
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Las defensas enemigas están debilitadas. Buen momento para atacar.
 			</div>
 			{elseif $clima_objetivo.factor_botin > 1}
 			<div class="astrofs2_clima_alert success">
-				💰 El botín está aumentado. Buen momento para saquear.
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> El botín está aumentado. Buen momento para saquear.
 			</div>
 			{/if}
 		</div>
 		{/if}
 
-		{* 🆕 ASTROIO v3.2 - BUFF CLIMÁTICO ACTIVO DEL ATACANTE *}
+		{* ASTROIO v3.2 - BUFF CLIMÁTICO ACTIVO DEL ATACANTE *}
 		{if isset($buff_activo) && $buff_activo}
 		<div class="astrofs2_buff_box">
 			<div class="astrofs2_buff_info">
 				<div class="astrofs2_buff_icon">
-					{if $buff_activo.buff_type == 'estabilizador_menor'}🌤️
-					{elseif $buff_activo.buff_type == 'estabilizador_mayor'}🌈
-					{elseif $buff_activo.buff_type == 'dominio'}⚡
-					{else}✨{/if}
+					{if $buff_activo.buff_type == 'estabilizador_menor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg>
+					{elseif $buff_activo.buff_type == 'estabilizador_mayor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>
+					{elseif $buff_activo.buff_type == 'dominio'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+					{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg>{/if}
 				</div>
 				<div class="astrofs2_buff_texts">
-					<div class="astrofs2_buff_title">⚡ Buff Climático Activo</div>
+					<div class="astrofs2_buff_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buff Climático Activo</div>
 					<div class="astrofs2_buff_name">
 						{if $buff_activo.buff_type == 'estabilizador_menor'}Estabilizador Menor
 						{elseif $buff_activo.buff_type == 'estabilizador_mayor'}Estabilizador Mayor
@@ -655,7 +660,7 @@
 
 				{* ---- COLUMNA IZQUIERDA: MISIÓN ---- *}
 				<div class="astrofs2_box">
-					<span class="astrofs2_box_title">🛰 {$LNG.fl_mission}</span>
+					<span class="astrofs2_box_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7 9 3 5 7l4 4z"/><path d="m17 11 4 4-4 4-4-4z"/><path d="m8 12 4 4"/><path d="m16 8-4 4"/><path d="M9 21H6a3 3 0 0 1-3-3v-3"/></svg> {$LNG.fl_mission}</span>
 
 					<div class="astrofs2_mission_list">
 						{foreach $MissionSelector as $MissionID}
@@ -664,10 +669,10 @@
 							<label for="radio_{$MissionID}">{$LNG["type_mission_{$MissionID}"]}</label>
 						</div>
 						{if $MissionID == 15}
-						<div class="astrofs2_mission_warn">⚠ {$LNG.fl_expedition_alert_message}</div>
+						<div class="astrofs2_mission_warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> {$LNG.fl_expedition_alert_message}</div>
 						{/if}
 						{if $MissionID == 11}
-						<div class="astrofs2_mission_warn">⚠ {$fl_dm_alert_message}</div>
+						<div class="astrofs2_mission_warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> {$fl_dm_alert_message}</div>
 						{/if}
 						{/foreach}
 					</div>
@@ -675,7 +680,7 @@
 
 				{* ---- COLUMNA DERECHA: RECURSOS ---- *}
 				<div class="astrofs2_box">
-					<span class="astrofs2_box_title">📦 {$LNG.fl_resources}</span>
+					<span class="astrofs2_box_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> {$LNG.fl_resources}</span>
 
 					{* Metal *}
 					<div class="astrofs2_resource_row">
@@ -739,7 +744,7 @@
 			{* ============ SELECTOR TIEMPO DE ESPERA (si aplica) ============ *}
 			{if $StaySelector}
 			<div class="astrofs2_stay_box">
-				<span class="astrofs2_box_title">⏱ {$LNG.fl_hold_time}</span>
+				<span class="astrofs2_box_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$LNG.fl_hold_time}</span>
 				{html_options name=staytime options=$StaySelector class="astrofs2_select"}
 				<span style="color:#8899aa;font-size:10.5px;margin-left:6px;">{$LNG.fl_hours}</span>
 			</div>
@@ -760,7 +765,7 @@
 data	= {$fleetdata|json};
 </script>
 
-{* 🆕 ASTROIO v3.2 — Timer del buff climático activo *}
+{* ASTROIO v3.2 — Timer del buff climático activo *}
 <script type="text/javascript">
 (function() {
     var timerEl = document.getElementById('fs2_buff_timer');
@@ -772,7 +777,7 @@ data	= {$fleetdata|json};
         var now = Math.floor(Date.now() / 1000);
         var diff = expiresAt - now;
         if (diff <= 0) {
-            timerEl.textContent = '❌ Expirado';
+            timerEl.textContent = ' Expirado';
             timerEl.style.color = '#ef4444';
             return;
         }
@@ -787,5 +792,7 @@ data	= {$fleetdata|json};
     setInterval(updateBuffTimer, 1000);
 })();
 </script>
+
+</div>
 
 {/block}

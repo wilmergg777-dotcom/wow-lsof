@@ -67,13 +67,13 @@
 
 <div class="cueva-wrap">
 
-  <div class="cueva-titulo">🏴‍☠️ La Cueva Pirata — Hundir la Flota</div>
+  <div class="cueva-titulo"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> La Cueva Pirata — Hundir la Flota</div>
 
   <!-- Saldo -->
   <div class="cueva-saldo">
-    💲 Tu saldo: <b>{$saldo_riel|number_format:0:',':'.'} {$moneda_riel}</b>
+    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_riel|number_format:0:',':'.'} {$moneda_riel}</b>
     &nbsp;|&nbsp;
-    🟣 Materia oscura: <b>{$saldo_darkmatter|number_format:0:',':'.'}</b>
+    <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#a855f7"/></svg> Materia oscura: <b>{$saldo_darkmatter|number_format:0:',':'.'}</b>
     {if $factor_riel == 2}
       &nbsp;|&nbsp; <span style="color:#ffd76e;">Modo internacional (apuesta x2)</span>
     {/if}
@@ -86,7 +86,7 @@
        CREAR MESA
        ============================================================ -->
   <div class="cueva-panel">
-    <h3>⚓ Crear mesa</h3>
+    <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Crear mesa</h3>
 
     <div class="cueva-form-row">
       <label>Tipo de apuesta:</label>
@@ -122,8 +122,8 @@
     </div>
 
     <div class="cueva-form-row">
-      <button id="cueva-btn-crear" class="cueva-btn cueva-btn-verde">🎯 Crear mesa</button>
-      <button id="cueva-btn-buscar" class="cueva-btn cueva-btn-dorado">⚡ Buscar partida rápida</button>
+      <button id="cueva-btn-crear" class="cueva-btn cueva-btn-verde"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Crear mesa</button>
+      <button id="cueva-btn-buscar" class="cueva-btn cueva-btn-dorado"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buscar partida rápida</button>
     </div>
   </div>
 
@@ -132,7 +132,7 @@
        ============================================================ -->
   {if $mis_partidas|@count > 0}
   <div class="cueva-panel">
-    <h3>🚢 Mis partidas activas</h3>
+    <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2 5H5z"/><path d="M6 15V9h12v6"/><path d="M9 9V5h6v4"/></svg> Mis partidas activas</h3>
     <table class="cueva-tabla">
       <tr>
         <th>Sala</th>
@@ -185,7 +185,7 @@
        SALAS ABIERTAS
        ============================================================ -->
   <div class="cueva-panel">
-    <h3>🌊 Salas abiertas</h3>
+    <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg> Salas abiertas</h3>
 
     {if $salas|@count == 0}
       <p style="color:#999;padding:10px;">No hay salas abiertas. ¡Creá una!</p>
@@ -272,9 +272,9 @@
     // Costo real
     var base = parseInt($('#cueva-apuesta').val() || 0, 10);
     if (tipo === 'UNTX') {
-      $('#cueva-costo').html('→ costo real: <b>' + (base*2) + ' UNTX-20</b>');
+      $('#cueva-costo').html('<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> costo real: <b>' + (base*2) + ' UNTX-20</b>');
     } else if (tipo === 'NTX') {
-      $('#cueva-costo').html('→ costo real: <b>' + base + ' NTX-20</b>');
+      $('#cueva-costo').html('<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> costo real: <b>' + base + ' NTX-20</b>');
     } else {
       $('#cueva-costo').html('');
     }
@@ -315,7 +315,7 @@
         }
       })
       .fail(function(){ msg('error', 'Error de conexión'); })
-      .always(function(){ $('#cueva-btn-crear').prop('disabled', false).text('🎯 Crear mesa'); });
+      .always(function(){ $('#cueva-btn-crear').prop('disabled', false).text(' Crear mesa'); });
   });
 
   // ---------------------------------------------------------
@@ -344,7 +344,7 @@
         }
       })
       .fail(function(){ msg('error', 'Error de conexión'); })
-      .always(function(){ $('#cueva-btn-buscar').prop('disabled', false).text('⚡ Buscar partida rápida'); });
+      .always(function(){ $('#cueva-btn-buscar').prop('disabled', false).text(' Buscar partida rápida'); });
   });
 
   // ---------------------------------------------------------

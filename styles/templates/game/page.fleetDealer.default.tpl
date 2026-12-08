@@ -336,16 +336,53 @@
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: Mercado de Flotas (estilo Cartas de Héroe / NTX-20) ═══ */
+.astroft_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.aui_hero{background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45); margin-bottom:12px}
+.aui_hero_icon{background:radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color:#2c1c00; border-radius:12px;
+	box-shadow:0 6px 14px rgba(255,209,102,.35)}
+.astroft_panel{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.astroft_title{color:#ffd166; font-weight:800}
+.astroft_subtitle{color:#8fa3c8}
+.astroft_header{gap:14px}
+.astroft_img_box{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:12px;
+	display:flex; align-items:center; justify-content:center}
+.astroft_select{background:#0d1124; border:1px solid rgba(143,163,200,.35); border-radius:10px; color:#eaf2ff; font-weight:600}
+.ws-cats{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.commnav{margin:0 0 12px; padding:12px 16px; border:1px solid rgba(143,163,200,.2); border-radius:14px;
+	background:#0d1124; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.ws-cat{font-size:clamp(11px,2.5vw,12.5px); font-weight:700; color:#8fa3c8; padding:6px 13px; border-radius:999px;
+	border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
+.ws-cat.here{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
+.commnav .ws-cat{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+@media (max-width:520px){ .astroft_wrap{padding:11px} .commnav{padding:8px 9px} }
+</style>
+{/literal}
+
 <div class="astroft_wrap">
 <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-exchange-alt"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div>
         <div class="aui_hero_title">
             <h2>Comerciante de Flotas</h2>
             <div class="sub">Vende tus naves al comerciante por recursos al instante</div>
         </div>
     </div>
 </div>
+
+    {* ===== NAVEGACIÓN COMPARTIDA (Comercio · Mercado de Flotas) — v2.7 ===== *}
+    <div class="ws-cats commnav">
+        {if isModuleAvailable($smarty.const.MODULE_TRADER)}<a href="game.php?page=trader" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Comercio</a>{/if}
+        <a href="game.php?page=fleetDealer" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Mercado de Flotas</a>
+    </div>
 
 	<form action="game.php?page=fleetDealer" method="post">
 		<input type="hidden" name="mode" value="send">
@@ -456,4 +493,6 @@ $(function(){
     updateVars();
 });
 </script>
+</div>
+
 {/block}

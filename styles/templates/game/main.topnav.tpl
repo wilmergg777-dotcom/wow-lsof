@@ -202,6 +202,13 @@
 #header .res-box.cofres .res-icon { color: #ffdd55; filter: drop-shadow(0 0 5px rgba(255,204,0,0.8)); }
 #header .res-box.cofres .res-current { color: #ffdd55; }
 
+/* ===== v3.3 — PUNTOS WAR (acumulados de las guerras) — rojo de guerra ===== */
+#header .res-box.warpoints { border-color: rgba(255,102,85,0.5); background: linear-gradient(135deg, rgba(30,8,4,0.85), rgba(58,16,8,0.85)); }
+#header .res-box.warpoints:hover { border-color: #ff6655; box-shadow: 0 0 20px rgba(255,102,85,0.5); }
+#header .res-box.warpoints .res-icon { color: #ff8877; filter: drop-shadow(0 0 5px rgba(255,102,85,0.8)); }
+#header .res-box.warpoints .res-current { color: #ff9988; }
+#header .res-box.warpoints .res-label { color: #ff9988; }
+
 /* ===== MATERIA OSCURA (921) — anillo violeta ===== */
 #header .res-box.darkmatter { border-color: rgba(170,68,255,0.5); background: linear-gradient(135deg, rgba(26,10,46,0.85) 0%, rgba(42,16,80,0.85) 50%, rgba(26,10,46,0.85) 100%); box-shadow: inset 0 0 20px rgba(170,68,255,0.1); }
 #header .res-box.darkmatter:hover { border-color: #cc88ff; box-shadow: 0 0 24px rgba(170,68,255,0.7), inset 0 0 30px rgba(170,68,255,0.2); }
@@ -429,9 +436,33 @@
     }
 }
 
+/* ═══ v3.7 — el bloque del perfil (Angigg / Online / 24h / fecha) se muestra
+   en la VISTA MÓVIL (pantalla estrecha: el celular con la vista PC = 1024 o
+   una ventana chica del PC). El PC a pantalla completa no cambia nada. ═══ */
+@media (max-width: 1279px) {
+    #astroio-mobile-profile {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 6px 10px;
+        background: rgba(11, 16, 30, 0.92);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(0, 204, 255, 0.2);
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        font-size: 11px;
+    }
+    #astroio-mobile-profile .user { color: #00e0ff; font-weight: 700; }
+    #astroio-mobile-profile .stats { color: #88ffbb; font-weight: 600; }
+    #astroio-mobile-profile .time { color: #a8b8c8; font-family: 'Courier New', monospace; font-weight: 700; }
+}
+
 </style>
 <!-- PERFIL USUARIO -->
         <div id="astroio-mobile-profile">
+                <span class="stats"><span class="astroio_online_pill"><span class="online_dot"></span><b>{$onlineCount}</b>&nbsp;Online</span></span>
                 <span class="user"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$username}</span>
                 <span class="stats"><span class="mp_dot"></span>24h: {$onlineCount}/{$totalCount}</span>
                 <span class="time"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {$servertime}</span>
@@ -532,6 +563,16 @@
 					<span class="res-current" id="current_darkmatter" data-real="{$resourceTable[921].current}">{shortly_number($resourceTable[921].current)}</span>
 				</span>
 			</div>
+	{* — fila 2 — PUNTOS WAR (v3.3): acumulados en las guerras, DEBAJO DE LOS COFRES (petición del propietario) — *}
+			<a class="res-box warpoints" href="game.php?page=war" data-tooltip-content="Puntos War<br>Se ganan luchando en las guerras WAR y se canjean en su tienda">
+				<span class="res-top">
+					<span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5l5.5 5.5M20.5 4.5L15 10"/><path d="M3.5 4.5l1.2-.8 4.5 6.2-1.4 1.4-4.6-5.6z"/><path d="M20.5 4.5l-1.2-.8-4.5 6.2 1.4 1.4 4.6-5.6z"/><path d="M5 20l7-7M19 20l-7-7"/><circle cx="12" cy="14.5" r="1.6"/></svg></span>
+					<span class="res-label">Puntos War</span>
+				</span>
+				<span class="res-values">
+					<span class="res-current" id="current_warpoints" data-real="{$warPuntos|default:0}">{$warPuntos|default:0}</span>
+				</span>
+			</a>
 
 	<div class="clear"></div>
 
@@ -567,7 +608,7 @@
         <!-- BOTON MENU -->
         <div id="astroio-menu-toggle-wrap">
                 <button id="astroio-mobile-toggle" type="button" aria-label="Abrir menú">
-                        <span class="astroio-toggle-icon">▼</span>
+                        <span class="astroio-toggle-icon"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 8 12 8-12z"/></svg></span>
                 </button>
         </div>
         <!---------------->

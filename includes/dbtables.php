@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v2.7:
+ * FIX AstroIO v2.7:
  *   Las 3 primeras constantes ahora usan if(!defined()) para evitar
  *   el warning "Constant already defined" cuando el cron CLI las
  *   define antes (por ejemplo, desde cron.php). Sin este fix, el
@@ -22,10 +22,10 @@
  *   y la query de dbVersion fallaba silenciosamente → el cron CLI
  *   moría sin imprimir nada.
  *
- * ✅ AstroIO v2.8 (MÍSTICOS):
+ * AstroIO v2.8 (MÍSTICOS):
  *   - Se añaden las tablas USERS_MISTIC y MISTIC_ITEMS.
  *
- * ✅ AstroIO v3.4 (MISIONES DE FACCIÓN):
+ * AstroIO v3.4 (MISIONES DE FACCIÓN):
  *   - Se añaden las 7 tablas del sistema de misiones de facción.
  */
 
@@ -93,20 +93,20 @@ $dbTableNames   = array(
         'PVE_ACHIEVEMENTS'              => DB_PREFIX.'pve_achievements',
         'PVE_LOG'                               => DB_PREFIX.'pve_log',
 
-        // 🆕 AÑADIDOS EN v3.0
+        // AÑADIDOS EN v3.0
         'PVE_GHOSTS'                    => DB_PREFIX.'pve_ghosts',
         'PVE_EMPIRE_TEMPLATES'  => DB_PREFIX.'pve_empire_templates',
 
-        // 🆕 AÑADIDO EN v3.5 (fix cleanup ACS invites)
+        // AÑADIDO EN v3.5 (fix cleanup ACS invites)
         'PVE_ACS_INVITES'               => DB_PREFIX.'pve_acs_invites',
 
-        // 🆕 AÑADIDOS EN v3.6 (Torneo del Devorador)
+        // AÑADIDOS EN v3.6 (Torneo del Devorador)
         'PVE_BOSS_EVENT'                        => DB_PREFIX.'pve_boss_event',
         'PVE_BOSS_REGISTRATIONS'        => DB_PREFIX.'pve_boss_registrations',
         'PVE_BOSS_GHOSTS'                       => DB_PREFIX.'pve_boss_ghosts',
         'PVE_BOSS_DAMAGE'                       => DB_PREFIX.'pve_boss_damage',
 
-        // 🆕 AÑADIDOS EN v4.2 (Bastión Asediado — torneo defensivo)
+        // AÑADIDOS EN v4.2 (Bastión Asediado — torneo defensivo)
         'PVE_BASTION_EVENT'                     => DB_PREFIX.'pve_bastion_event',
         'PVE_BASTION_REGISTRATIONS'     => DB_PREFIX.'pve_bastion_registrations',
         'PVE_BASTION_GHOSTS'            => DB_PREFIX.'pve_bastion_ghosts',

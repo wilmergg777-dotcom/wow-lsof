@@ -28,7 +28,7 @@ $page 		= HTTP::_GP('page', 'overview');
 $mode 		= HTTP::_GP('mode', 'show');
 
 // ═══════════════════════════════════════════════════════════════════════
-// 🆕 ASTROIO: MAPEO DE PÁGINAS CON NOMBRE PERSONALIZADO
+// ASTROIO: MAPEO DE PÁGINAS CON NOMBRE PERSONALIZADO
 // Las páginas que NO siguen el patrón convencional Show{Page}Page.class.php
 // se mapean aquí explícitamente. El resto sigue el flujo dinámico normal.
 // ═══════════════════════════════════════════════════════════════════════
@@ -73,7 +73,7 @@ if (isset($customPages[$page])) {
 require $path;
 
 // ═══════════════════════════════════════════════════════════════════════
-// 🆕 ASTROIO: PORTERO GLOBAL Y ESTRICTO DE MÓDULOS DESACTIVADOS
+// ASTROIO: PORTERO GLOBAL Y ESTRICTO DE MÓDULOS DESACTIVADOS
 // - Se ejecuta ANTES de instanciar la página.
 // - Si el módulo está apagado, detiene la ejecución y muestra el popup.
 // - Bloquea a TODOS por igual (sin excepción para admins).
@@ -125,7 +125,7 @@ if ($reqModule > 0 && !isModuleAvailable($reqModule)) {
 // ═══════════════════════════════════════════════════════════════════════
 
 // ═══════════════════════════════════════════════════════════════════════
-// 🆕 v4.0 ASTROIO: ONBOARDING — GATE DE RAZA + FACCIÓN
+// v4.0 ASTROIO: ONBOARDING — GATE DE RAZA + FACCIÓN
 // Un jugador recién registrado NO puede navegar por el juego hasta que
 // elija raza y facción (game.php?page=racefaction). Solo después de
 // elegir es redirigido a la vista principal (overview).

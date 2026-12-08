@@ -14,28 +14,28 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.1 (Mini Torneos):
+ * AstroIO v1.1 (Mini Torneos):
  *   - Enganche a tournement() al destruir una luna:
  *       Torneo 9 (destrucción de lunas a jugadores activos)
  *   - Solo cuenta si el dueño de la luna estuvo activo en los últimos 7 días.
  *   - La creación de lunas (Torneo 10) se dispara desde MissionCaseAttack.
  *
- * ✅ AstroIO v1.2 (SISTEMA DE CLIMA):
+ * AstroIO v1.2 (SISTEMA DE CLIMA):
  *   - Se carga ClimaEngine.
  *   - Se lee el clima_id guardado en la flota al lanzar (o se consulta el clima actual si es una flota antigua).
  *   - Se aplican los 4 factores (ataque, defensa, bajas, botín) al combate.
  *   - Se guarda clima_id en el reporte de batalla (%%RW%%).
  *
- * ✅ AstroIO v1.3 (BUFF CLIMÁTICO):
+ * AstroIO v1.3 (BUFF CLIMÁTICO):
  *   - Se lee fleets.buff_id (fijado al lanzar) y se aplica con ClimaEngine::applyBuff().
  *   - Solo modifica factores negativos (los positivos se quedan igual).
  *   - Se guarda buff_id en el reporte de batalla (%%RW%%) para auditoría.
  *
- * ✅ AstroIO v1.4 (OFICIAL ASTRÓNOMO):
+ * AstroIO v1.4 (OFICIAL ASTRÓNOMO):
  *   - Se lee rpg_astronomo del atacante.
  *   - Reduce las penalizaciones climáticas según el nivel del Astrónomo.
  *
- * ✅ AstroIO v1.5 (ASTRÓNOMO — FIX FACTOR BAJAS):
+ * AstroIO v1.5 (ASTRÓNOMO — FIX FACTOR BAJAS):
  *   - La mitigación del Astrónomo ahora cubre correctamente factor_bajas:
  *     en el motor de combate, factor_bajas > 1.00 es la PENALIZACIÓN (más bajas),
  *     por eso la reducción se aplica al exceso por encima de 1.00.
@@ -62,7 +62,7 @@ class MissionCaseDestruction extends MissionFunctions implements Mission
     }
 
     /**
-     * ✅ v3.8 — Igual que en MissionCaseAttack: un fallo del sistema de
+     * v3.8 — Igual que en MissionCaseAttack: un fallo del sistema de
      * torneos no debe romper el combate (aquí además ya se borró la luna
      * y el informe aún no se guardó).
      */
@@ -150,7 +150,7 @@ HTML;
         $targetUser['factor']   = getFactors($targetUser, 'basic', $this->_fleet['fleet_start_time']);
 
         // ============================================
-        // ✅ v3.8 — Red de seguridad (misma que MissionCaseAttack v1.4):
+        // v3.8 — Red de seguridad (misma que MissionCaseAttack v1.4):
         // si el dueño de la luna es de la misma alianza que el atacante,
         // la flota vuelve sin pelear. El lanzamiento ya lo bloquea; esto
         // cubre casos raros (ACS, flotas ya en vuelo tras salir de la ally).
@@ -356,7 +356,7 @@ HTML;
 
         $userDefend[$fleetDefend[0]['player']['id']]    = $fleetDefend[0]['player']['username'];
 
-        // ✅ v3.8 — Snapshot de unidades ANTES del combate (para el clamp de
+        // v3.8 — Snapshot de unidades ANTES del combate (para el clamp de
         // factor_bajas: sin él, un clima con factor_bajas < 1.00 podría
         // "resucitar" más naves de las que existían).
         $initialUnits = array('attack' => array(), 'defend' => array());
@@ -384,7 +384,7 @@ HTML;
                 foreach ($fleetDetail['unit'] as $elementID => &$amount) {
                     if ($amount > 0) {
                         $amount = (int)floor($amount / $factorBajas);
-                        // ✅ v3.8 — clamp: nunca más naves que las originales
+                        // v3.8 — clamp: nunca más naves que las originales
                         if (isset($initialUnits['attack'][$fleetID][$elementID])) {
                             $amount = min($amount, (int)$initialUnits['attack'][$fleetID][$elementID]);
                         }
@@ -399,7 +399,7 @@ HTML;
                 foreach ($fleetDetail['unit'] as $elementID => &$amount) {
                     if ($amount > 0) {
                         $amount = (int)floor($amount / $factorBajas);
-                        // ✅ v3.8 — clamp: nunca más unidades que las originales
+                        // v3.8 — clamp: nunca más unidades que las originales
                         if (isset($initialUnits['defend'][$fleetID][$elementID])) {
                             $amount = min($amount, (int)$initialUnits['defend'][$fleetID][$elementID]);
                         }
@@ -604,7 +604,7 @@ HTML;
                 if ($randChance <= $moonDestroyChance)
                 {
                     // ============================================
-                    // 🆕 v2.4.31 — Misiones de facción: destroy_moon
+                    // v2.4.31 — Misiones de facción: destroy_moon
                     // ("Aniquilador: Destruye 1 luna"). Antes esta acción nunca
                     // recibía progreso. Blindado: nunca rompe la destrucción.
                     // ============================================
@@ -890,7 +890,7 @@ HTML;
         ));
 
         // ============================================
-        // 🆕 v2.4.31 — MISIONES DE ACCIÓN (eventos + facción): en la
+        // v2.4.31 — MISIONES DE ACCIÓN (eventos + facción): en la
         // destrucción de luna el atacante también destruye unidades del
         // defensor. Ahora se cuentan (destroy_units + destroy_ships_large).
         // ============================================

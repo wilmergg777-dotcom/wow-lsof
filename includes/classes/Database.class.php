@@ -19,7 +19,7 @@
  *   Permite leer/guardar emojis (4 bytes). Antes los convertia a "?"
  *   al leer de la BD porque la conexion PDO usaba utf8mb3 (3 bytes max).
  *
- * ✅ FIX AstroIO v1.1 (PHP 8.2) - 2026-10-11:
+ * FIX AstroIO v1.1 (PHP 8.2) - 2026-10-11:
  *   - selectSingle() ahora maneja correctamente el caso en que la
  *     consulta NO devuelve ninguna fila (resultado = false).
  *     Antes, cuando $field estaba definido y no había fila, intentaba
@@ -29,7 +29,7 @@
  *     tanto null como false.
  *   - Se añadió isset() al acceder a $res[$field] por seguridad.
  * 
- * ✅ FIX AstroIO v1.2 (Emojis) - 2026-10-18:
+ * FIX AstroIO v1.2 (Emojis) - 2026-10-18:
  *   - INIT_COMMAND corregido. "SET NAMES utf8mb4, CHARACTER SET utf8mb4" 
  *     era sintaxis inválida y rompía la conexión. Ahora solo usa 
  *     "SET sql_mode = 'STRICT_ALL_TABLES'" (el charset ya está en el DSN).
@@ -213,7 +213,7 @@ class Database
 	}
 
 	/**
-	 * ✅ FIX AstroIO v1.1 (PHP 8.2)
+	 * FIX AstroIO v1.1 (PHP 8.2)
 	 * ------------------------------------------------------------
 	 * selectSingle() devuelve una fila (o un campo específico de ella).
 	 * 
@@ -232,13 +232,13 @@ class Database
 		$stmt = $this->_query($qry, $params, $type);
 		$res = $stmt->fetch(PDO::FETCH_ASSOC);
 
-		// ✅ FIX PHP 8.2: Si no hay fila (false) o no es un array,
+		// FIX PHP 8.2: Si no hay fila (false) o no es un array,
 		// devolver directamente $res (que será false).
 		if ($field === false || !is_array($res)) {
 			return $res;
 		}
 
-		// ✅ FIX PHP 8.2: Comprobar que la columna exista antes de acceder.
+		// FIX PHP 8.2: Comprobar que la columna exista antes de acceder.
 		return isset($res[$field]) ? $res[$field] : false;
 	}
 	

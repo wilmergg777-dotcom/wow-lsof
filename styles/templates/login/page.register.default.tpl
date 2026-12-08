@@ -28,9 +28,9 @@ select option { background:#0f172a; color:#cbd5e1 }
 <style>
 /* ═══════════════════════════════════════════════
    AstroIO v3.2 — Página de Registro
-   ✅ FIX: Fondo oscuro sólido (!important) para que no sea transparente.
-   ✅ FIX: Textos y etiquetas forzados a color claro para que se lean.
-   ✅ FIX: Inputs con fondo blanco y letra oscura.
+   FIX: Fondo oscuro sólido (!important) para que no sea transparente.
+   FIX: Textos y etiquetas forzados a color claro para que se lean.
+   FIX: Inputs con fondo blanco y letra oscura.
    ═══════════════════════════════════════════════ */
 
 :root {
@@ -143,7 +143,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     display: none;
 }
 .astroreg_error:not(:empty)::before {
-    content: '⚠ ';
+    content: ' ';
     color: #ff4488;
 }
 
@@ -321,7 +321,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                             {if !empty($error.emailReplay)}<span class="error errorEmailReplay astroreg_error"></span>{/if}
                             <span class="inputDesc astroreg_inputdesc"><small>{$LNG.registerEmailReplayDesc}</small></span>
                         </div>
-                        {* ✅ v6.0 — PAÍS OBLIGATORIO: su código viaja a users.country
+                        {* v6.0 — PAÍS OBLIGATORIO: su código viaja a users.country
                            y la tabla de puntuación muestra la bandera del jugador *}
                         <div class="form-group astroreg_group">
                             <label for="country">País *</label>
@@ -337,7 +337,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                                 {if !empty($error.language)}<span class="error errorLanguage astroreg_error"></span>{/if}
                             </div>
                         {/if}
-                        {* 🆕 CAMPO CÓDIGO DE REFERIDO (OPCIONAL) — v5.0 *}
+                        {* CAMPO CÓDIGO DE REFERIDO (OPCIONAL) — v5.0 *}
                         <div class="form-group astroreg_group">
                             <label for="referral_code">{$LNG.registerReferralCode|default:"Código de Referido (opcional)"}</label>
                             <input type="text" class="form-control" name="referral_code" id="referral_code"
@@ -349,8 +349,8 @@ select option { background:#0f172a; color:#cbd5e1 }
                             </span>
                         </div>
                         
-                        {* ✅ v2.4.28 — CAPTCHA configurable: imagen propia (por sesión) O Cloudflare Turnstile.
-                            ✅ v2.4.30 — flex-wrap en la fila: en pantallas angostas el botón de refresco
+                        {* v2.4.28 — CAPTCHA configurable: imagen propia (por sesión) O Cloudflare Turnstile.
+                            v2.4.30 — flex-wrap en la fila: en pantallas angostas el botón de refresco
                             baja DEBAJO de la imagen en vez de cortarse a la derecha; si la fila cabe,
                             imagen y botón siguen en la misma línea. *}
                         {if $capaktiv == 1}

@@ -21,7 +21,7 @@ $cache  = Cache::get();
 $cache->add('vars', 'VarsBuildCache');
 
 /* ═══════════════════════════════════════════════════════════════════
-   ✅ AstroIO v2.4.30 — AUTO-REFRESCO de la caché de VARS
+   AstroIO v2.4.30 — AUTO-REFRESCO de la caché de VARS
    Antes: la caché (cache/cache.vars.php) sólo se regeneraba si BORRASTE
    el archivo a mano. Si ejecutabas un SQL que añadía un oficial/edificio
    (ej. Cartógrafo 620 en la v2.4.16) y el archivo seguía ahí, el juego
@@ -49,12 +49,12 @@ $resource[911] = 'energy';
 $resource[921] = 'darkmatter';
 $resource[931] = 'ntx20';
 
-// 🆕 v2.4.0 — Expansión Norium & Germanium: recursos planetarios nuevos
+// v2.4.0 — Expansión Norium & Germanium: recursos planetarios nuevos
 $resource[932] = 'norium';
 $resource[933] = 'germanium';
 
 $reslist['ressources']  = array(901, 902, 903, 911, 921, 931, 932, 933);
-$reslist['resstype'][1] = array(901, 902, 903, 932, 933); // 🆕 v2.4.0 — Norium y Germanium con los planetarios
+$reslist['resstype'][1] = array(901, 902, 903, 932, 933); // v2.4.0 — Norium y Germanium con los planetarios
 $reslist['resstype'][2] = array(911);
 $reslist['resstype'][3] = array(921);
 $reslist['resstype'][4] = array(931);

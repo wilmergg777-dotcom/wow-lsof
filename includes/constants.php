@@ -78,7 +78,7 @@ define('FACTOR_CANCEL_SHIPYARD'		, 0.6);
 // MINIMUM FLEET TIME
 define('MIN_FLEET_TIME'				, 5);	
 
-// 🆕 ASTROIO - LÍMITE MÁXIMO DE MIEMBROS POR ALIANZA
+// ASTROIO - LÍMITE MÁXIMO DE MIEMBROS POR ALIANZA
 define('MAX_ALLIANCE_MEMBERS'       , 7);
 
 // PHALANX COST'S
@@ -293,10 +293,10 @@ define('ELEMENT_RESOURCE_ON_TF'		, 4194304);
 define('ELEMENT_RESOURCE_ON_FLEET'	, 8388608);
 define('ELEMENT_RESOURCE_ON_STEAL'	, 16777216);
 
-// 🆕 ============================================================
-// 🆕 NAVES NUEVAS v1.0 — IDs 225, 226, 227
-// 🆕 Desbloqueo por Oficial Supervisor (niveles 1, 3, 5 — Opción B)
-// 🆕 ============================================================
+// ============================================================
+// NAVES NUEVAS v1.0 — IDs 225, 226, 227
+// Desbloqueo por Oficial Supervisor (niveles 1, 3, 5 — Opción B)
+// ============================================================
 
 // IDs de las 3 naves nuevas
 define('SHIP_ASSAULT_CORVETTE', 225);
@@ -311,7 +311,7 @@ $GLOBALS['SHIP_COLUMN_MAP'] = array(
 );
 
 // Requisito de Oficial Supervisor por nave (Opción B — Niveles 1, 3, 5)
-// ✅ v3.3: el requisito se valida DESDE LA BD (uni1_vars_require:
+// v3.3: el requisito se valida DESDE LA BD (uni1_vars_require:
 //   227 → Supervisor nivel 1 (Súper Carguero)
 //   225 → Supervisor nivel 3 (Corbeta de Asalto)
 //   226 → Supervisor nivel 5 (Acorazado de Asedio)
@@ -319,6 +319,6 @@ $GLOBALS['SHIP_COLUMN_MAP'] = array(
 // astillero como al encolar. El array $GLOBALS['SHIP_SUPERVISOR_REQ']
 // anterior era código muerto (nadie lo leía) y se eliminó.
 
-// 🆕 ============================================================
-// 🆕 FIN — Naves nuevas v1.0
-// 🆕 ============================================================
+// ============================================================
+// FIN — Naves nuevas v1.0
+// ============================================================

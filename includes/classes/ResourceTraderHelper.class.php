@@ -47,7 +47,7 @@ class ResourceTraderHelper
      *  - deuterium -> metal : 4/1 = 4.0
      *  - deuterium -> crystal: 4/2 = 2.0
      *
-     * 🆕 v2.4.31 — REBAJA GENERAL + CAMBIO CRUZADO CONSISTENTE:
+     * v2.4.31 — REBAJA GENERAL + CAMBIO CRUZADO CONSISTENTE:
      *
      * 1) El cambio contra los recursos clásicos estaba DEMASIADO alto
      *    ("demandado demasiado"). Se rebaja:
@@ -75,9 +75,9 @@ class ResourceTraderHelper
     ];
 
     /**
-     * 🆕 v2.6 — Pares de compra contra los recursos nuevos
+     * v2.6 — Pares de compra contra los recursos nuevos
      * (metal/crystal -> norium/germanium) con su tasa inversa.
-     * 🆕 v2.4.31 — Comprar está MÁS CARO (recursos nuevos menos accesibles).
+     * v2.4.31 — Comprar está MÁS CARO (recursos nuevos menos accesibles).
      */
     private static $TASAS_COMPRA = [
         'metal'     => ['norium'   => 0.0002,     'germanium' => 0.00013333],
@@ -101,7 +101,7 @@ class ResourceTraderHelper
     ];
 
     /**
-     * 🆕 v2.6 — Límite diario de unidades que se pueden RECIBIR de cada
+     * v2.6 — Límite diario de unidades que se pueden RECIBIR de cada
      * recurso nuevo (anti-arbitraje, configurable en ResourceTraderHelper).
      */
     const LIMITE_DIARIO_NORIUM   = 50000;
@@ -135,7 +135,7 @@ class ResourceTraderHelper
     }
 
     /**
-     * 🆕 v2.6 — Tasas de compra contra recursos nuevos expuestas
+     * v2.6 — Tasas de compra contra recursos nuevos expuestas
      * a la UI como tasas especiales (tasa especial=true).
      */
     public static function getTasasCompra(string $dar): array
@@ -237,11 +237,11 @@ class ResourceTraderHelper
     }
 
     // =====================================================
-    //  🆕 v2.5 — OFICIAL COMERCIANTE (ID 617)
+    // v2.5 — OFICIAL COMERCIANTE (ID 617)
     // =====================================================
 
     /**
-     * 🆕 v2.5 — Nivel del Oficial Comerciante del jugador.
+     * v2.5 — Nivel del Oficial Comerciante del jugador.
      * Columna rpg_comerciante (tope 5, igual que uni1_vars.maxLevel).
      */
     public static function getComercianteNivel(int $userId): int
@@ -265,7 +265,7 @@ class ResourceTraderHelper
     }
 
     /**
-     * 🆕 v2.5 — Multiplicador de lo RECIBIDO por el Oficial Comerciante.
+     * v2.5 — Multiplicador de lo RECIBIDO por el Oficial Comerciante.
      * +2% por nivel (nivel 5 = +10% de recursos extra en cada cambio).
      * La vista previa de la página del trader aplica el mismo
      * multiplicador: lo que ves es lo que recibes.
@@ -280,7 +280,7 @@ class ResourceTraderHelper
     // =====================================================
 
     /**
-     * 🆕 v2.4 — Detecta el método de pago del jugador.
+     * v2.4 — Detecta el método de pago del jugador.
      */
     private static function getPlayerMethod(int $userId): string
     {
@@ -296,7 +296,7 @@ class ResourceTraderHelper
     }
 
     /**
-     * 🆕 v2.4 — Obtiene el saldo correcto (ntx20 o untx20) según el método.
+     * v2.4 — Obtiene el saldo correcto (ntx20 o untx20) según el método.
      */
     private static function getPlayerBalance(int $userId, string $method): int
     {
@@ -342,7 +342,7 @@ class ResourceTraderHelper
             'metal'      => (int) ($planeta['metal']     ?? 0),
             'crystal'    => (int) ($planeta['crystal']   ?? 0),
             'deuterium'  => (int) ($planeta['deuterium'] ?? 0),
-            // 🆕 v2.6 — Recursos nuevos
+            // v2.6 — Recursos nuevos
             'norium'     => (int) ($planeta['norium']    ?? 0),
             'germanium'  => (int) ($planeta['germanium'] ?? 0),
             'darkmatter' => (int) ($user['darkmatter']   ?? 0),
@@ -388,7 +388,7 @@ class ResourceTraderHelper
         $tasa            = self::getTasa($dar, $recibir);
         $cantidadRecibir = self::calcularRecibir($cantidadDar, $tasa);
 
-        // 🆕 v2.5 — Oficial Comerciante (ID 617): +2% por nivel al recibir
+        // v2.5 — Oficial Comerciante (ID 617): +2% por nivel al recibir
         // (nivel máx. 5 = +10%). La vista previa del trader usa el mismo
         // multiplicador, así que la ganancia mostrada coincide con esta.
         $multiComerciante = self::getComercianteMulti($userId);
@@ -399,7 +399,7 @@ class ResourceTraderHelper
             return $fail('La cantidad a recibir seria 0. Necesitas al menos ' . $minimo . ' unidades.');
         }
 
-        // 🆕 v2.6 — Límite diario anti-arbitraje para los recursos nuevos
+        // v2.6 — Límite diario anti-arbitraje para los recursos nuevos
         // (tasas asimétricas: comprar caro / vender barato, con tope diario).
         $limiteDiario = 0;
         if ($recibir === 'norium')    { $limiteDiario = self::LIMITE_DIARIO_NORIUM; }
@@ -442,7 +442,7 @@ class ResourceTraderHelper
             return $fail('Usuario no encontrado.');
         }
 
-        // 🆕 v2.4 — Detectar método y saldo correcto
+        // v2.4 — Detectar método y saldo correcto
         $metodo      = ($user['metodo_retiro'] === 'QVAPAY') ? 'QVAPAY' : 'CUP';
         $colBalance  = ($metodo === 'QVAPAY') ? 'untx20' : 'ntx20';
         $saldoActual = (int) ($user[$colBalance] ?? 0);
@@ -457,7 +457,7 @@ class ResourceTraderHelper
         $costeMO   = self::getCosteMO($userId);
         $moActual  = (int) $user['darkmatter'];
 
-        // 🆕 v2.4 — Coste fallback ajustado al doble riel
+        // v2.4 — Coste fallback ajustado al doble riel
         $costeFallback = self::COSTE_NTX20;
         if ($metodo === 'QVAPAY') {
             $costeFallback = self::COSTE_NTX20 * self::UNTX_MULTIPLIER; // 4 UNTX-20
@@ -504,7 +504,7 @@ class ResourceTraderHelper
                 [':coste' => $costeMO, ':uid' => $userId, ':coste2' => $costeMO]
             );
         } else {
-            // 🆕 v2.4 — Descontar de la columna correcta
+            // v2.4 — Descontar de la columna correcta
             $db->update(
                 "UPDATE `".$prefix."users`
                  SET `".$colBalance."` = `".$colBalance."` - :coste
@@ -514,7 +514,7 @@ class ResourceTraderHelper
             );
         }
 
-        // 🆕 v2.6 — Registrar el consumo del límite diario (recursos nuevos)
+        // v2.6 — Registrar el consumo del límite diario (recursos nuevos)
         if ($limiteDiario > 0) {
             $db->query(
                 "INSERT INTO `".$prefix."trader_daily` (`user_id`, `fecha`, `recurso`, `cantidad`)
@@ -541,7 +541,7 @@ class ResourceTraderHelper
             $GLOBALS['PLANET']['metal']     = (int) $planetaNuevo['metal'];
             $GLOBALS['PLANET']['crystal']   = (int) $planetaNuevo['crystal'];
             $GLOBALS['PLANET']['deuterium'] = (int) $planetaNuevo['deuterium'];
-            // 🆕 v2.6 — Recursos nuevos
+            // v2.6 — Recursos nuevos
             $GLOBALS['PLANET']['norium']    = (int) $planetaNuevo['norium'];
             $GLOBALS['PLANET']['germanium'] = (int) $planetaNuevo['germanium'];
         }
@@ -551,7 +551,7 @@ class ResourceTraderHelper
             $GLOBALS['USER']['untx20']     = (int) $userNuevo['untx20'];
         }
 
-        // 🆕 v2.4 — Mensaje con la moneda correcta
+        // v2.4 — Mensaje con la moneda correcta
         if ($metodoPago === 'mo') {
             $msgPago = 'Pagado: ' . $costeMO . ' MO';
         } else {

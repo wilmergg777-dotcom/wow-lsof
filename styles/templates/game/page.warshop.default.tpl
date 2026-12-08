@@ -79,16 +79,16 @@
       <span class="brand"><span class="dot"></span> Tienda de Guerra</span>
       <span class="wallet">
         {if $warshop_temporada}<span class="ws-chip on">TEMPORADA ACTIVA</span>{else}<span class="ws-chip off">SIN TEMPORADA</span>{/if}
-        {if $warshop_escudo_left > 0}<span class="ws-chip cyan"><i class="fas fa-shield-alt"></i> Escudo: {$warshop_escudo_fmt}</span>{/if}
-        <a class="ws-chip" href="game.php?page=war"><i class="fas fa-crosshairs"></i> Guerra WAR</a>
-        <a class="ws-chip" href="game.php?page=containers"><i class="fas fa-box-open"></i> Contenedores</a>
-        <span class="ws-coins"><i class="fas fa-coins"></i> {$warshop_saldo} Monedas</span>
-        <span class="ws-chip"><i class="fas fa-shopping-cart"></i></span>
+        {if $warshop_escudo_left > 0}<span class="ws-chip cyan"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> Escudo: {$warshop_escudo_fmt}</span>{/if}
+        <a class="ws-chip" href="game.php?page=war"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg> Guerra WAR</a>
+        <a class="ws-chip" href="game.php?page=containers"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.91 3.56c.08-.24.27-.4.44-.54L9.5 8.5H14l5.15-5.48c.17.14.36.3.44.54l1.86 5.2c.14.4.07.84-.2 1.17L14 18.5H9.5L2.25 9.93c-.27-.33-.34-.77-.2-1.17Z"/><path d="M9.5 18.5v4c0 .6.4 1 1 1h3c.6 0 1-.4 1-1v-4"/><path d="m2.25 9.93 3.75 4.57"/><path d="m14 18.5 4-4.57"/></svg> Contenedores</a>
+        <span class="ws-coins"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> {$warshop_saldo} Monedas</span>
+        <span class="ws-chip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
       </span>
     </div>
 
-    {if $warshop_ok}<div class="w3d-msg ok"><i class="fas fa-check-circle"></i> {$warshop_ok}</div>{/if}
-    {if $warshop_err}<div class="w3d-msg err"><i class="fas fa-exclamation-circle"></i> {$warshop_err}</div>{/if}
+    {if $warshop_ok}<div class="w3d-msg ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> {$warshop_ok}</div>{/if}
+    {if $warshop_err}<div class="w3d-msg err"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> {$warshop_err}</div>{/if}
 
     <!-- ══════════ CATEGORÍAS (chips) ══════════ -->
     <div class="ws-cats" id="wshopCats">
@@ -264,7 +264,7 @@
           {elseif $it.tipo == 'cofre'}Se abre al instante
           {else}Stock: ilimitado{/if}</span>
           {if $it.tipo == 'contenedor' && $it.item_id == 'temporada' && !$warshop_temporada}
-            <span class="ws-lock"><i class="fas fa-lock"></i> Se abre solo con temporada activa</span>
+            <span class="ws-lock"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Se abre solo con temporada activa</span>
           {/if}
           <form method="post" action="game.php?page=warshop&amp;mode=buy">
             <input type="hidden" name="item_id" value="{$it.id}">

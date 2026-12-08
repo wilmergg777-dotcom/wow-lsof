@@ -37,7 +37,7 @@ class Galaxy3dService
                 $galaxyRows->setGalaxy($galaxy);
                 $galaxyRows->setSystem($system);
                 $Result = $galaxyRows->getGalaxyData();
-                // ✅ FIX: getGalaxyData() puede devolver null -> normalizar a array
+                // FIX: getGalaxyData() puede devolver null -> normalizar a array
                 if (!is_array($Result)) {
                         $Result = array();
                 }
@@ -100,7 +100,7 @@ class Galaxy3dService
                         $db = Database::get();
 
                         // 1. Bulk query: una sola consulta para todos los planetas/lunas del sistema
-                        // ✅ FIX v1.4: Se usan los nombres reales de las tablas en lugar de marcadores
+                        // FIX v1.4: Se usan los nombres reales de las tablas en lugar de marcadores
                         $sqlClimas = "SELECT cp.planeta_id, c.clave, c.nombre, c.descripcion,
                                                                 c.factor_ataque, c.factor_defensa, c.factor_bajas, c.factor_botin
                                                   FROM uni1_clima_planeta cp
@@ -222,7 +222,7 @@ class Galaxy3dService
         {
                 global $USER, $PLANET, $THEME, $LNG;
 
-                // ✅ FIX port: $config no es global en este juego; se obtiene del singleton
+                // FIX port: $config no es global en este juego; se obtiene del singleton
                 $config = Config::get();
 
                 $Result         = $datos['result'];
@@ -245,7 +245,7 @@ class Galaxy3dService
                         'member'        => $LNG['gl_short_member'],
                 );
 
-                // 🆕 v2.4.16 — Helper de posiciones vacías
+                // v2.4.16 — Helper de posiciones vacías
                 if (!class_exists('EmptyPlanetHelper')) {
                         require_once('includes/classes/EmptyPlanetHelper.class.php');
                 }
@@ -356,15 +356,15 @@ class Galaxy3dService
                                 // con coordenadas: el reporte muestra campos, diámetro y
                                 // temperatura — ASTROIO v2.4.15/2.4.17)
                                 //
-                                // 🆕 v2.4.16 — imagen del planeta potencial (determinística,
+                                // v2.4.16 — imagen del planeta potencial (determinística,
                                 // la MISMA que saldrá en el reporte de espionaje) para que la
                                 // posición vacía muestre el planeta en el visor 3D y en la
                                 // tabla HUD. Sin datos del jugador (todo vacío).
                                 $__vacio = EmptyPlanetHelper::preview($config->uni, $galaxy, $system, $p3);
                                 $astro3dRows[] = array(
                                         't' => 'e', 'pos' => $p3,
-                                        'img'   => $__vacio['image'],  // 🆕 v2.4.16
-                                        'dia'   => $__vacio['diameter'], // 🆕 v2.4.16 (decorativo)
+                                        'img' => $__vacio['image'], // v2.4.16
+                                        'dia' => $__vacio['diameter'], // v2.4.16 (decorativo)
                                         'ast'   => isset($asteroids[$p3]) ? 1 : 0,
                                         'giant' => isset($giantGalaxy[$p3]) ? array( // ASTROIO v2.4.17
                                                 'metal'     => (int)$giantGalaxy[$p3]['metal'],

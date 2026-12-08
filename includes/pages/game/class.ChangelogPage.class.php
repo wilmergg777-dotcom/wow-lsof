@@ -28,7 +28,7 @@ class ChangelogPage extends Page
         }
 
         if ($html === '') {
-            $html = '<div class="astrolog_empty">📄 No se encontró <code>CHANGES.md</code> en la raíz del servidor.</div>';
+            $html = '<div class="astrolog_empty"> No se encontró <code>CHANGES.md</code> en la raíz del servidor.</div>';
         }
 
         // Contar versiones
@@ -84,7 +84,7 @@ class ChangelogPage extends Page
 
                 $isCurrent  = ($versionNum === 0);
                 $cls        = $isCurrent ? ' astrolog_version_current' : '';
-                $badge      = $isCurrent ? '<span class="astrolog_badge_current">✨ ACTUAL</span>' : '';
+                $badge = $isCurrent ? '<span class="astrolog_badge_current"> ACTUAL</span>' : '';
 
                 $out .= '<div class="astrolog_version_block">';
                 $out .=   '<div class="astrolog_version_header' . $cls . '">';

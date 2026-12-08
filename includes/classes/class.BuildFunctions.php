@@ -22,16 +22,16 @@
  *      - Investigaciones (reslist['tech'])
  *  - El bono es negativo (ej: -0.10 = -10% tiempo)
  *
- * ✅ AstroIO v3.7 (POTENCIADOR "Pot. Hangar"):
+ * AstroIO v3.7 (POTENCIADOR "Pot. Hangar"):
  *  - Nuevo método estático getDirectBoosterBonus() que lee DIRECTAMENTE
  *    de `uni1_users_boosters` + `uni1_boosters` (sin depender de BoosterHelper)
  *  - Si BoosterHelper existe → se usa (comportamiento original)
  *  - Si NO existe → se usa el fallback directo
  *  - Aplica SOLO a naves (reslist['fleet']):
- *      🔧 Pot. Hangar  → booster_type = 'ship_time'  (-20% tiempo de naves)
+ * Pot. Hangar → booster_type = 'ship_time' (-20% tiempo de naves)
  *  - Se suma al bonus de razas/facciones y VIP.
  *
- * ✅ AstroIO v3.8 (MÍSTICOS):
+ * AstroIO v3.8 (MÍSTICOS):
  *  - Se integra MisticHelper para aplicar descuentos de tiempo y costos.
  *  - Tiempos: MECRIC (construccion), CHAOS (investigacion), MAGIC (naves), ELEMENTAL (defensas).
  *  - Costos: DESTRICT (estructuras), MIND/MECRIC (naves), ENERGY (investigacion), MAGIC (misiles).
@@ -101,7 +101,7 @@ class BuildFunctions
     }
 
     /**
-     * 🆕 AstroIO v3.7 - Fallback directo si BoosterHelper no existe
+     * AstroIO v3.7 - Fallback directo si BoosterHelper no existe
      * ------------------------------------------------------------
      * Lee el valor total de un potenciador activo del jugador,
      * filtrando por su `booster_type`, DIRECTAMENTE de la BD.
@@ -267,7 +267,7 @@ class BuildFunctions
         }
 
         // ============================================
-        // 🆕 AstroIO v2.5.6 — Fábrica de Robots (14): el recurso premium
+        // AstroIO v2.5.6 — Fábrica de Robots (14): el recurso premium
         // (Germanium 933) SOLO entra a partir de la mejora al nivel 5.
         // Los niveles 1 al 4 cuestan únicamente metal (901), cristal (902)
         // y deuterio (903), tal como pidió el usuario.
@@ -326,7 +326,7 @@ class BuildFunctions
             $elementCost        += $elementPrice[902];
         }
 
-        // 🆕 v2.4.0 — el tiempo de construcción pondera también Norium (932)
+        // v2.4.0 — el tiempo de construcción pondera también Norium (932)
         // y Germanium (933) con el factor equivalente ×2.5 (mismo criterio atk/k).
         if(isset($elementPrice[932])) {
             $elementCost        += $elementPrice[932] * 2.5;
@@ -376,7 +376,7 @@ class BuildFunctions
         // ============================================
 
         // ============================================
-        // 🆕 ASTROIO v3.7 - Bonus Potenciador "Pot. Hangar"
+        // ASTROIO v3.7 - Bonus Potenciador "Pot. Hangar"
         // ------------------------------------------------------------
         // Reduce el tiempo de construcción de NAVES (-20% con valor -20).
         // Se lee de `uni1_users_boosters` filtrando booster_type='ship_time'.
@@ -461,7 +461,7 @@ class BuildFunctions
         // ============================================
 
         // ============================================
-        // 🆕 ASTROIO v3.7 - Aplicar bono Pot. Hangar
+        // ASTROIO v3.7 - Aplicar bono Pot. Hangar
         // Si el bono es -20%, multiplicamos por 0.8
         // Se aplica SOLO a naves (reslist['fleet']).
         // ============================================
@@ -480,7 +480,7 @@ class BuildFunctions
         // ============================================
 
         // ============================================
-        // 🆕 ASTROIO v3.3 - Oficial SUPERVISOR (ID 619)
+        // ASTROIO v3.3 - Oficial SUPERVISOR (ID 619)
         // Naves de élite (225 Corbeta de Asalto, 226 Acorazado de Asedio,
         // 227 Súper Carguero): -4% por nivel al tiempo de astillero
         // (nivel máx. 5 = -20%). El desbloqueo por niveles 1/3/5 lo

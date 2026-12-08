@@ -6,9 +6,9 @@
  * URL: game.php?page=soporte
  *
  * Una sola pantalla con 3 pestañas (estilo hub, tipo panel de soporte):
- *   🛠️ Tickets      → sistema 2Moons (uni1_ticket / uni1_ticket_answer)
- *   🐛 Bugs         → BugReportHelper (uni1_bug_reports)
- *   💡 Sugerencias  → SugerenciasHelper (uni1_sugerencias + foro de comentarios)
+ * Tickets → sistema 2Moons (uni1_ticket / uni1_ticket_answer)
+ * Bugs → BugReportHelper (uni1_bug_reports)
+ * Sugerencias → SugerenciasHelper (uni1_sugerencias + foro de comentarios)
  *
  * PRIVACIDAD (v2.5.1, sin cambios):
  *   Tickets     → SOLO el creador y el admin (1 a 1, nunca entre jugadores).
@@ -22,7 +22,7 @@
  *   Reportes de bug activos:  10   (sin cambio, ya era 10)
  *   Sugerencias activas:      10   (antes 5)
  *
- * 🆕 v2.5.2 — FIX "Undefined array key msgSuccess":
+ * v2.5.2 — FIX "Undefined array key msgSuccess":
  *   Todos los modos (ticketCrear / ticketVer / bugNuevo / sugerNueva /
  *   sugerVer / hub) comparten baseAssign(): asigna msgSuccess, msgError,
    las 3 listas de las pestañas y todos los contadores en CADA modo.
@@ -87,21 +87,21 @@ class ShowSoportePage extends AbstractGamePage
         if (isset($_GET['msg'])) {
             $msg = $_GET['msg'];
             $ok = array(
-                'ticketAbierto' => '✅ Ticket creado. El equipo te responderá aquí mismo.',
-                'ticketRespondido' => '✅ Tu respuesta fue enviada.',
-                'bugEnviado' => '✅ Reporte enviado. Será revisado por un admin.',
-                'sugerEnviada' => '✅ Sugerencia enviada. Cuando el equipo la apruebe será visible para todos.',
-                'votoOk' => '✅ ¡Voto sumado! Gracias por participar.',
-                'votoQuitado' => '👍 Voto retirado.',
-                'comentarioOk' => '💬 Comentario publicado.',
+                'ticketAbierto' => ' Ticket creado. El equipo te responderá aquí mismo.',
+                'ticketRespondido' => ' Tu respuesta fue enviada.',
+                'bugEnviado' => ' Reporte enviado. Será revisado por un admin.',
+                'sugerEnviada' => ' Sugerencia enviada. Cuando el equipo la apruebe será visible para todos.',
+                'votoOk' => ' ¡Voto sumado! Gracias por participar.',
+                'votoQuitado' => ' Voto retirado.',
+                'comentarioOk' => ' Comentario publicado.',
             );
             $err = array(
-                'error_datos' => '❌ Completá todos los campos obligatorios.',
-                'error_ticket_lleno' => '❌ Alcanzaste el límite de '.self::MAX_TICKETS_ABIERTOS.' tickets abiertos. Esperá a que se cierren alguno.',
-                'error_ticket_cerrado' => '❌ Ese ticket está cerrado, no admite más respuestas.',
-                'error_voto' => '❌ No se pudo registrar el voto.',
-                'error_comentario' => '❌ No se pudo publicar el comentario.',
-                'error_sugerencia' => '❌ Esa sugerencia no existe o no es pública.',
+                'error_datos' => ' Completá todos los campos obligatorios.',
+                'error_ticket_lleno' => ' Alcanzaste el límite de '.self::MAX_TICKETS_ABIERTOS.' tickets abiertos. Esperá a que se cierren alguno.',
+                'error_ticket_cerrado' => ' Ese ticket está cerrado, no admite más respuestas.',
+                'error_voto' => ' No se pudo registrar el voto.',
+                'error_comentario' => ' No se pudo publicar el comentario.',
+                'error_sugerencia' => ' Esa sugerencia no existe o no es pública.',
             );
             if (isset($ok[$msg]))  $msgSuccess = $ok[$msg];
             if (isset($err[$msg])) $msgError = $err[$msg];
@@ -138,9 +138,9 @@ class ShowSoportePage extends AbstractGamePage
         $ticketsAbiertos = 0;
 
         $estadoTicket = array(
-            0 => array('texto' => 'Abierto',   'color' => '#ffdd88', 'icono' => '🟡'),
-            1 => array('texto' => 'Respondido', 'color' => '#00ccff', 'icono' => '🔵'),
-            2 => array('texto' => 'Cerrado',   'color' => '#ff4488', 'icono' => '🔴'),
+            0 => array('texto' => 'Abierto', 'color' => '#ffdd88', 'icono' => ''),
+            1 => array('texto' => 'Respondido', 'color' => '#00ccff', 'icono' => ''),
+            2 => array('texto' => 'Cerrado', 'color' => '#ff4488', 'icono' => ''),
         );
 
         foreach ($ticketResult as $ticketRow) {
@@ -261,7 +261,7 @@ class ShowSoportePage extends AbstractGamePage
         $subject    = HTTP::_GP('subject', '', true);
 
         if (empty($message) || empty($subject)) {
-            $_SESSION['soporte_error'] = '❌ Completá el asunto y el mensaje.';
+            $_SESSION['soporte_error'] = ' Completá el asunto y el mensaje.';
             $this->redirectTo('game.php?page=soporte&mode=ticketCrear');
         }
 
@@ -276,7 +276,7 @@ class ShowSoportePage extends AbstractGamePage
         $ticketID = $this->ticketObj->createTicket($USER['id'], $categoryID, $subject);
         $this->ticketObj->createAnswer($ticketID, $USER['id'], $USER['username'], $subject, $message, 0);
 
-        $_SESSION['soporte_success'] = '✅ Ticket creado. El equipo te responderá aquí mismo.';
+        $_SESSION['soporte_success'] = ' Ticket creado. El equipo te responderá aquí mismo.';
         $this->redirectTo('game.php?page=soporte&tab=tickets&mode=ticketVer&id='.$ticketID);
     }
 
@@ -300,7 +300,7 @@ class ShowSoportePage extends AbstractGamePage
         ));
 
         if (empty($answerResult)) {
-            $_SESSION['soporte_error'] = '❌ Ese ticket no existe o no es tuyo.';
+            $_SESSION['soporte_error'] = ' Ese ticket no existe o no es tuyo.';
             $this->redirectTo('game.php?page=soporte&tab=tickets');
         }
 
@@ -352,7 +352,7 @@ class ShowSoportePage extends AbstractGamePage
          * no existe o no es del jugador. Antes el check === null no
          * saltaba y se podía responder a un ticket ajeno. */
         if ($ticketStatus === null || $ticketStatus === false) {
-            $_SESSION['soporte_error'] = '❌ Ese ticket no existe o no es tuyo.';
+            $_SESSION['soporte_error'] = ' Ese ticket no existe o no es tuyo.';
             $this->redirectTo('game.php?page=soporte&tab=tickets');
         }
 
@@ -362,7 +362,7 @@ class ShowSoportePage extends AbstractGamePage
 
         $this->ticketObj->createAnswer($ticketID, $USER['id'], $USER['username'], '', $message, 0);
 
-        $_SESSION['soporte_success'] = '✅ Tu respuesta fue enviada.';
+        $_SESSION['soporte_success'] = ' Tu respuesta fue enviada.';
         $this->redirectTo('game.php?page=soporte&tab=tickets&mode=ticketVer&id='.$ticketID);
     }
 
@@ -393,14 +393,14 @@ class ShowSoportePage extends AbstractGamePage
         $descripcion = HTTP::_GP('descripcion', '', true);
 
         if ($categoria === '' || $titulo === '' || $descripcion === '') {
-            $_SESSION['soporte_error'] = '❌ Completá todos los campos obligatorios.';
+            $_SESSION['soporte_error'] = ' Completá todos los campos obligatorios.';
             $this->redirectTo('game.php?page=soporte&mode=bugNuevo');
         }
 
         $result = BugReportHelper::crearReporte((int)$USER['id'], $categoria, $titulo, $descripcion);
 
         if ($result['success']) {
-            $_SESSION['soporte_success'] = '✅ Reporte enviado. Será revisado por un admin.';
+            $_SESSION['soporte_success'] = ' Reporte enviado. Será revisado por un admin.';
             $this->redirectTo('game.php?page=soporte&tab=bugs');
         } else {
             $_SESSION['soporte_error'] = $result['message'];
@@ -428,7 +428,7 @@ class ShowSoportePage extends AbstractGamePage
         $descripcion = HTTP::_GP('descripcion', '', true);
 
         if ($titulo === '' || $descripcion === '') {
-            $_SESSION['soporte_error'] = '❌ Completá todos los campos obligatorios.';
+            $_SESSION['soporte_error'] = ' Completá todos los campos obligatorios.';
             $this->redirectTo('game.php?page=soporte&mode=sugerNueva');
         }
 
@@ -436,7 +436,7 @@ class ShowSoportePage extends AbstractGamePage
 
         if ($result['success']) {
             /* v2.5.2: mensaje coherente con el flujo de aprobación */
-            $_SESSION['soporte_success'] = '✅ Sugerencia enviada. Cuando el equipo la apruebe será visible para todos.';
+            $_SESSION['soporte_success'] = ' Sugerencia enviada. Cuando el equipo la apruebe será visible para todos.';
             $this->redirectTo('game.php?page=soporte&tab=sugerencias');
         } else {
             $_SESSION['soporte_error'] = $result['message'];
@@ -479,7 +479,7 @@ class ShowSoportePage extends AbstractGamePage
 
         /* Solo se abre el foro de sugerencias PÚBLICAS */
         if (!$sugerencia || !in_array($sugerencia['estado'], array('aceptada', 'implementada'))) {
-            $_SESSION['soporte_error'] = '❌ Esa sugerencia no existe o aún no fue aprobada.';
+            $_SESSION['soporte_error'] = ' Esa sugerencia no existe o aún no fue aprobada.';
             $this->redirectTo('game.php?page=soporte&tab=sugerencias');
         }
 
@@ -513,7 +513,7 @@ class ShowSoportePage extends AbstractGamePage
         $texto = HTTP::_GP('comentario', '', true);
 
         if ($id <= 0 || trim($texto) === '') {
-            $_SESSION['soporte_error'] = '❌ Escribí tu comentario antes de enviar.';
+            $_SESSION['soporte_error'] = ' Escribí tu comentario antes de enviar.';
             $this->redirectTo('game.php?page=soporte&tab=sugerencias');
         }
 

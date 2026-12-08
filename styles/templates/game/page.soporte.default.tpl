@@ -1,9 +1,14 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* ══════════════════════════════════════════════════════════════
    ASTROIO v2.5.2 — CENTRO DE SOPORTE UNIFICADO
-   Una sola pantalla, 3 pestañas: 🛠️ Tickets | 🐛 Bugs | 💡 Sugerencias
+   Una sola pantalla, 3 pestañas: Tickets | Bugs | Sugerencias
    + foro de comentarios en las sugerencias aprobadas.
-   Icono de soporte: el MISMO del sistema antiguo de tickets (🛠️).
+   Icono de soporte: el MISMO del sistema antiguo de tickets ().
    LÍMITES (v2.5.2): 5 tickets abiertos · 10 bugs activos · 10
    sugerencias activas — todos los hints leen los valores desde PHP.
    FIX v2.5.2: TODOS los modos reciben msgSuccess/msgError y los
@@ -577,7 +582,7 @@
     {* ===== HERO ===== *}
     <div class="astrosop_hero">
         <div class="astrosop_hero_row">
-            <div class="astrosop_hero_icon">🛠️</div>
+            <div class="astrosop_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/><path d="m3 3 4 4"/></svg></div>
             <div class="astrosop_hero_title">
                 <h2>CENTRO DE SOPORTE</h2>
                 <div class="sub">Contacta con el equipo · informa de bugs · envía sugerencias</div>
@@ -588,13 +593,13 @@
     {* ===== PESTAÑAS ===== *}
     <div class="astrosop_tabs">
         <a href="game.php?page=soporte&tab=tickets" class="astrosop_tab {if $tab == 'tickets'}activo{/if}">
-            🛠️ Tickets <span class="astrosop_tab_badge">{$ticketList|count}</span>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/><path d="m3 3 4 4"/></svg> Tickets <span class="astrosop_tab_badge">{$ticketList|count}</span>
         </a>
         <a href="game.php?page=soporte&tab=bugs" class="astrosop_tab acc-oro {if $tab == 'bugs'}activo{/if}">
-            🐛 Bugs <span class="astrosop_tab_badge">{$bugList|count}</span>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg> Bugs <span class="astrosop_tab_badge">{$bugList|count}</span>
         </a>
         <a href="game.php?page=soporte&tab=sugerencias" class="astrosop_tab acc-violeta {if $tab == 'sugerencias'}activo{/if}">
-            💡 Sugerencias <span class="astrosop_tab_badge">{$sugerList|count}</span>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Sugerencias <span class="astrosop_tab_badge">{$sugerList|count}</span>
         </a>
     </div>
 
@@ -614,10 +619,10 @@
                 </select>
                 <label for="mensaje">Mensaje</label>
                 <textarea name="message" id="mensaje" placeholder="Explicá tu consulta con el mayor detalle posible"></textarea>
-                <div class="astrosop_form_hint">ℹ️ Podés tener hasta {$maxTickets} tickets abiertos a la vez. El equipo te responde en el mismo hilo.</div>
+                <div class="astrosop_form_hint"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Podés tener hasta {$maxTickets} tickets abiertos a la vez. El equipo te responde en el mismo hilo.</div>
                 <div class="astrosop_form_acciones">
-                    <a href="game.php?page=soporte&tab=tickets" class="astrosop_btn_gris">↩ Cancelar</a>
-                    <button type="submit" class="astrosop_btn_enviar">🎫 Abrir ticket</button>
+                    <a href="game.php?page=soporte&tab=tickets" class="astrosop_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Cancelar</a>
+                    <button type="submit" class="astrosop_btn_enviar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> Abrir ticket</button>
                 </div>
             </form>
         </div>
@@ -628,13 +633,13 @@
     {elseif $modo == 'ticketVer'}
         <div class="astrosop_toolbar">
             <div class="astrosop_toolbar_info">
-                🎫 Ticket <b>#{$ticketID}</b> ·
-                {if $status == 0}<span style="color:#ffdd88">🟡 Abierto — esperando respuesta del equipo</span>
-                {elseif $status == 1}<span style="color:#00ccff">🔵 Respondido — el equipo te contestó</span>
-                {else}<span style="color:#ff4488">🔴 Cerrado</span>{/if}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> Ticket <b>#{$ticketID}</b> ·
+                {if $status == 0}<span style="color:#ffdd88"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#eab308"/></svg> Abierto — esperando respuesta del equipo</span>
+                {elseif $status == 1}<span style="color:#00ccff"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#3b82f6"/></svg> Respondido — el equipo te contestó</span>
+                {else}<span style="color:#ff4488"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> Cerrado</span>{/if}
             </div>
             <div class="astrosop_toolbar_acciones">
-                <a href="game.php?page=soporte&tab=tickets" class="astrosop_btn_refrescar">↩ Volver a la lista</a>
+                <a href="game.php?page=soporte&tab=tickets" class="astrosop_btn_refrescar"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Volver a la lista</a>
             </div>
         </div>
 
@@ -642,8 +647,8 @@
             {foreach $answerList as $a}
                 <div class="astrosop_hilo_msg {if $a.ownerName == 'Support'}admin{/if}">
                     <div class="astrosop_hilo_head">
-                        <b>👤 {$a.ownerName}</b>
-                        <span>🕒 {$a.time}</span>
+                        <b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$a.ownerName}</b>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {$a.time}</span>
                     </div>
                     <div class="astrosop_hilo_texto">{$a.message}</div>
                 </div>
@@ -656,7 +661,7 @@
                     <label for="respuesta">Responder</label>
                     <textarea name="message" id="respuesta" placeholder="Escribí tu respuesta al equipo..."></textarea>
                     <div class="astrosop_form_acciones">
-                        <button type="submit" class="astrosop_btn_enviar">💬 Enviar respuesta</button>
+                        <button type="submit" class="astrosop_btn_enviar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Enviar respuesta</button>
                     </div>
                 </form>
             </div>
@@ -680,10 +685,10 @@
                 <input type="text" name="titulo" id="bugtit" maxlength="200" placeholder="¿Qué falló? (mínimo 5 caracteres)">
                 <label for="bugdesc">Descripción</label>
                 <textarea name="descripcion" id="bugdesc" placeholder="¿Qué pasó? ¿Dónde? ¿Qué esperabas que pasara? (mínimo 30 caracteres)"></textarea>
-                <div class="astrosop_form_hint">⚠️ Límites anti-spam: máximo {$maxBugDia} reportes por día y {$maxBugActivos} activos, con 10 minutos entre reportes. Cuando el admin acepte tu reporte, será visible para todos los jugadores.</div>
+                <div class="astrosop_form_hint"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Límites anti-spam: máximo {$maxBugDia} reportes por día y {$maxBugActivos} activos, con 10 minutos entre reportes. Cuando el admin acepte tu reporte, será visible para todos los jugadores.</div>
                 <div class="astrosop_form_acciones">
-                    <a href="game.php?page=soporte&tab=bugs" class="astrosop_btn_gris">↩ Cancelar</a>
-                    <button type="submit" class="astrosop_btn_enviar">🐛 Enviar reporte</button>
+                    <a href="game.php?page=soporte&tab=bugs" class="astrosop_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Cancelar</a>
+                    <button type="submit" class="astrosop_btn_enviar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg> Enviar reporte</button>
                 </div>
             </form>
         </div>
@@ -698,10 +703,10 @@
                 <input type="text" name="titulo" id="sugtit" maxlength="200" placeholder="Resumí tu idea en una frase (mínimo 5 caracteres)">
                 <label for="sugdesc">Descripción</label>
                 <textarea name="descripcion" id="sugdesc" placeholder="Contanos la idea: qué mejoraría, cómo funcionaría y por qué le vendría bien al juego (mínimo 30 caracteres)"></textarea>
-                <div class="astrosop_form_hint">💡 El equipo revisa cada idea: cuando la apruebe será pública y la comunidad podrá votarla y comentarla en su foro. Máximo {$maxSugerActivas} activas y {$maxSugerDia} por día.</div>
+                <div class="astrosop_form_hint"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> El equipo revisa cada idea: cuando la apruebe será pública y la comunidad podrá votarla y comentarla en su foro. Máximo {$maxSugerActivas} activas y {$maxSugerDia} por día.</div>
                 <div class="astrosop_form_acciones">
-                    <a href="game.php?page=soporte&tab=sugerencias" class="astrosop_btn_gris">↩ Cancelar</a>
-                    <button type="submit" class="astrosop_btn_enviar">💡 Enviar sugerencia</button>
+                    <a href="game.php?page=soporte&tab=sugerencias" class="astrosop_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Cancelar</a>
+                    <button type="submit" class="astrosop_btn_enviar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Enviar sugerencia</button>
                 </div>
             </form>
         </div>
@@ -712,10 +717,10 @@
     {elseif $modo == 'sugerVer' && $sugerencia}
         <div class="astrosop_toolbar">
             <div class="astrosop_toolbar_info">
-                💡 Foro de la sugerencia <b>#{$sugerencia.id}</b>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Foro de la sugerencia <b>#{$sugerencia.id}</b>
             </div>
             <div class="astrosop_toolbar_acciones">
-                <a href="game.php?page=soporte&tab=sugerencias" class="astrosop_btn_refrescar">↩ Volver a las sugerencias</a>
+                <a href="game.php?page=soporte&tab=sugerencias" class="astrosop_btn_refrescar"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Volver a las sugerencias</a>
             </div>
         </div>
 
@@ -730,26 +735,26 @@
                 </span>
             </div>
             <div class="astrosop_card_meta">
-                <span>👤 {$sugerencia.autor}</span>
-                <span>📅 {$sugerencia.fecha_creacion|date_format:"%d/%m/%Y %H:%M"}</span>
-                <span>▲ {$sugerencia.votos} voto{if $sugerencia.votos != 1}s{/if}</span>
-                <span>💬 {$comentarios|count} comentario{if $comentarios|count != 1}s{/if}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$sugerencia.autor}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$sugerencia.fecha_creacion|date_format:"%d/%m/%Y %H:%M"}</span>
+                <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$sugerencia.votos} voto{if $sugerencia.votos != 1}s{/if}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$comentarios|count} comentario{if $comentarios|count != 1}s{/if}</span>
             </div>
             <div class="astrosop_card_desc" style="max-height:none">{$sugerencia.descripcion}</div>
             {if $sugerencia.nota_admin && $sugerencia.estado == 'implementada'}
                 <div class="astrosop_card_respuesta azul">
-                    💬 <strong>El equipo:</strong> {$sugerencia.nota_admin}{if $sugerencia.admin_nombre} — {$sugerencia.admin_nombre}{/if}
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> <strong>El equipo:</strong> {$sugerencia.nota_admin}{if $sugerencia.admin_nombre} — {$sugerencia.admin_nombre}{/if}
                 </div>
             {/if}
             <div class="astrosop_fornav">
                 {if $sugerencia.user_id == $userId}
-                    <span class="astrosop_voto inactivo" title="Es tu sugerencia">▲ {$sugerencia.votos} · tuya</span>
+                    <span class="astrosop_voto inactivo" title="Es tu sugerencia"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$sugerencia.votos} · tuya</span>
                 {elseif $sugerencia.estado == 'aceptada' && isset($misVotos[$sugerencia.id])}
-                    <a href="game.php?page=soporte&mode=sugerVotar&id={$sugerencia.id}" class="astrosop_voto votado" title="Click para quitar tu voto">▲ {$sugerencia.votos} · votada</a>
+                    <a href="game.php?page=soporte&mode=sugerVotar&id={$sugerencia.id}" class="astrosop_voto votado" title="Click para quitar tu voto"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$sugerencia.votos} · votada</a>
                 {elseif $sugerencia.estado == 'aceptada'}
-                    <a href="game.php?page=soporte&mode=sugerVotar&id={$sugerencia.id}" class="astrosop_voto" title="Sumar mi voto">▲ Votar</a>
+                    <a href="game.php?page=soporte&mode=sugerVotar&id={$sugerencia.id}" class="astrosop_voto" title="Sumar mi voto"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> Votar</a>
                 {else}
-                    <span class="astrosop_voto inactivo" title="Votación cerrada">▲ {$sugerencia.votos}</span>
+                    <span class="astrosop_voto inactivo" title="Votación cerrada"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$sugerencia.votos}</span>
                 {/if}
             </div>
         </div>
@@ -760,15 +765,15 @@
                 {foreach $comentarios as $c}
                     <div class="astrosop_hilo_msg {if $c.user_id == $sugerencia.user_id}autor{elseif $c.user_id == $userId}mio{/if}">
                         <div class="astrosop_hilo_head">
-                            <b>👤 {$c.autor}{if $c.user_id == $sugerencia.user_id} · autor{elseif $c.user_id == $userId} · tú{/if}</b>
-                            <span>🕒 {$c.fecha_fmt}</span>
+                            <b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$c.autor}{if $c.user_id == $sugerencia.user_id} · autor{elseif $c.user_id == $userId} · tú{/if}</b>
+                            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {$c.fecha_fmt}</span>
                         </div>
                         <div class="astrosop_hilo_texto">{$c.comentario|escape|nl2br}</div>
                     </div>
                 {/foreach}
             {else}
                 <div class="astrosop_empty" style="padding:25px 20px">
-                    <span class="astrosop_empty_icon">💬</span>
+                    <span class="astrosop_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span>
                     <strong>Sé el primero en comentar esta sugerencia.</strong><br>
                     ¡Deja tu opinión para la comunidad!
                 </div>
@@ -780,9 +785,9 @@
             <form action="game.php?page=soporte&mode=sugerComentar&id={$sugerencia.id}" method="post">
                 <label for="sugcom">Comentar como en un foro</label>
                 <textarea name="comentario" id="sugcom" placeholder="Escribe tu opinión, tu apoyo o tu idea para mejorar esta sugerencia... (mínimo 5 caracteres)"></textarea>
-                <div class="astrosop_form_hint">💬 Comentarios visibles para todos los jugadores. Máximo 20 por día, con unos segundos entre comentarios.</div>
+                <div class="astrosop_form_hint"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Comentarios visibles para todos los jugadores. Máximo 20 por día, con unos segundos entre comentarios.</div>
                 <div class="astrosop_form_acciones">
-                    <button type="submit" class="astrosop_btn_enviar">💬 Publicar comentario</button>
+                    <button type="submit" class="astrosop_btn_enviar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Publicar comentario</button>
                 </div>
             </form>
         </div>
@@ -829,19 +834,19 @@
                                 </span>
                             </div>
                             <div class="astrosop_card_meta">
-                                <span>💬 {$t.answer} respuesta{if $t.answer != 1}s{/if}</span>
-                                <span>📅 {$t.time}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$t.answer} respuesta{if $t.answer != 1}s{/if}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$t.time}</span>
                             </div>
                             <div class="astrosop_card_foot">
                                 <span></span>
-                                <a href="game.php?page=soporte&tab=tickets&mode=ticketVer&id={$t.ticketID}" class="astrosop_btn_ver">Ver hilo →</a>
+                                <a href="game.php?page=soporte&tab=tickets&mode=ticketVer&id={$t.ticketID}" class="astrosop_btn_ver">Ver hilo <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                             </div>
                         </div>
                     {/foreach}
                 </div>
             {else}
                 <div class="astrosop_empty">
-                    <span class="astrosop_empty_icon">🎫</span>
+                    <span class="astrosop_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg></span>
                     <strong>Ningún ticket todavía.</strong><br>
                     Cuando necesites al equipo, abrí uno aquí y su respuesta volverá a esta pantalla.
                 </div>
@@ -863,24 +868,24 @@
                             </div>
                             <div class="astrosop_card_meta">
                                 <span>{$r.categoria_emoji} {$r.categoria_nombre}</span>
-                                <span>📅 {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
-                                <span>👤 reportado por {$r.jugador}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> reportado por {$r.jugador}</span>
                             </div>
                             {if $r.respuesta_admin}
                                 <div class="astrosop_card_respuesta">
-                                    💬 <strong>Respuesta del admin:</strong> {$r.respuesta_admin}
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> <strong>Respuesta del admin:</strong> {$r.respuesta_admin}
                                 </div>
                             {/if}
                             <div class="astrosop_card_foot">
                                 <span></span>
-                                <a href="game.php?page=bugreport&mode=ver&id={$r.id}" class="astrosop_btn_ver">Ver detalle →</a>
+                                <a href="game.php?page=bugreport&mode=ver&id={$r.id}" class="astrosop_btn_ver">Ver detalle <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                             </div>
                         </div>
                     {/foreach}
                 </div>
             {else}
                 <div class="astrosop_empty">
-                    <span class="astrosop_empty_icon">🐛</span>
+                    <span class="astrosop_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg></span>
                     <strong>Ningún bug publicado todavía.</strong><br>
                     Los reportes aparecen aquí cuando un admin los acepta.
                 </div>
@@ -901,35 +906,35 @@
                                 </span>
                             </div>
                             <div class="astrosop_card_meta">
-                                <span>👤 {$s.autor}</span>
-                                <span>📅 {$s.fecha_creacion|date_format:"%d/%m/%Y"}</span>
-                                <span>▲ {$s.votos} voto{if $s.votos != 1}s{/if}</span>
-                                <span>💬 {$s.comentarios} comentario{if $s.comentarios != 1}s{/if}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$s.autor}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$s.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                                <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos} voto{if $s.votos != 1}s{/if}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$s.comentarios} comentario{if $s.comentarios != 1}s{/if}</span>
                             </div>
                             <div class="astrosop_card_desc">{$s.descripcion}</div>
                             {if $s.nota_admin && $s.estado == 'implementada'}
                                 <div class="astrosop_card_respuesta azul">
-                                    💬 <strong>El equipo:</strong> {$s.nota_admin}
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> <strong>El equipo:</strong> {$s.nota_admin}
                                 </div>
                             {/if}
                             <div class="astrosop_card_foot">
                                 {if $s.user_id == $userId}
-                                    <span class="astrosop_voto inactivo" title="Es tu sugerencia">▲ {$s.votos} · tuya</span>
+                                    <span class="astrosop_voto inactivo" title="Es tu sugerencia"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos} · tuya</span>
                                 {elseif $s.estado == 'aceptada' && isset($misVotos[$s.id])}
-                                    <a href="game.php?page=soporte&mode=sugerVotar&id={$s.id}" class="astrosop_voto votado" title="Click para quitar tu voto">▲ {$s.votos} · votada</a>
+                                    <a href="game.php?page=soporte&mode=sugerVotar&id={$s.id}" class="astrosop_voto votado" title="Click para quitar tu voto"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos} · votada</a>
                                 {elseif $s.estado == 'aceptada'}
-                                    <a href="game.php?page=soporte&mode=sugerVotar&id={$s.id}" class="astrosop_voto" title="Sumar mi voto">▲ Votar</a>
+                                    <a href="game.php?page=soporte&mode=sugerVotar&id={$s.id}" class="astrosop_voto" title="Sumar mi voto"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> Votar</a>
                                 {else}
-                                    <span class="astrosop_voto inactivo" title="Votación cerrada">▲ {$s.votos}</span>
+                                    <span class="astrosop_voto inactivo" title="Votación cerrada"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos}</span>
                                 {/if}
-                                <a href="game.php?page=soporte&tab=sugerencias&mode=sugerVer&id={$s.id}" class="astrosop_btn_ver">💬 Ver foro →</a>
+                                <a href="game.php?page=soporte&tab=sugerencias&mode=sugerVer&id={$s.id}" class="astrosop_btn_ver"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Ver foro <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                             </div>
                         </div>
                     {/foreach}
                 </div>
             {else}
                 <div class="astrosop_empty">
-                    <span class="astrosop_empty_icon">💡</span>
+                    <span class="astrosop_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span>
                     <strong>Aún no hay sugerencias aprobadas.</strong><br>
                     ¿Tenés una idea para mejorar el juego? Envíala: cuando el equipo la apruebe, toda la comunidad podrá verla, votarla y comentarla.
                 </div>
@@ -937,7 +942,7 @@
 
             {* ---- MIS SUGERENCIAS (v2.5.1) — las propias, en cualquier estado ---- *}
             {if $misSugerencias}
-                <h3 style="margin:22px 0 10px; font-size:15px">📝 Mis sugerencias <span style="font-size:11px; color:#94a3b8; font-weight:400">(solo tú las ves aquí, con su estado real)</span></h3>
+                <h3 style="margin:22px 0 10px; font-size:15px"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Mis sugerencias <span style="font-size:11px; color:#94a3b8; font-weight:400">(solo tú las ves aquí, con su estado real)</span></h3>
                 <div class="astrosop_list">
                     {foreach $misSugerencias as $s}
                         <div class="astrosop_card" style="border-style:dashed">
@@ -950,25 +955,25 @@
                                 </span>
                             </div>
                             <div class="astrosop_card_meta">
-                                <span>📅 {$s.fecha_creacion|date_format:"%d/%m/%Y"}</span>
-                                <span>▲ {$s.votos} voto{if $s.votos != 1}s{/if}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$s.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                                <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos} voto{if $s.votos != 1}s{/if}</span>
                                 {if $s.estado == 'aceptada' || $s.estado == 'implementada'}
-                                    <span>💬 {$s.comentarios} comentario{if $s.comentarios != 1}s{/if}</span>
+                                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$s.comentarios} comentario{if $s.comentarios != 1}s{/if}</span>
                                 {/if}
                             </div>
                             {if $s.estado == 'rechazada' && $s.nota_admin}
                                 <div class="astrosop_card_respuesta">
-                                    💬 <strong>Motivo del rechazo:</strong> {$s.nota_admin}
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> <strong>Motivo del rechazo:</strong> {$s.nota_admin}
                                 </div>
                             {/if}
                             {if $s.estado == 'aceptada' || $s.estado == 'implementada'}
                                 <div class="astrosop_card_foot">
-                                    <span style="font-size:11px;color:#88ffbb">✅ Pública: todos los jugadores pueden verla y comentarla</span>
-                                    <a href="game.php?page=soporte&tab=sugerencias&mode=sugerVer&id={$s.id}" class="astrosop_btn_ver">💬 Ver foro →</a>
+                                    <span style="font-size:11px;color:#88ffbb"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Pública: todos los jugadores pueden verla y comentarla</span>
+                                    <a href="game.php?page=soporte&tab=sugerencias&mode=sugerVer&id={$s.id}" class="astrosop_btn_ver"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Ver foro <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                                 </div>
                             {elseif $s.estado == 'pendiente'}
                                 <div class="astrosop_card_foot">
-                                    <span style="font-size:11px;color:#ffdd88">⏳ En revisión del equipo. Cuando la aprueben será pública para todo el juego.</span>
+                                    <span style="font-size:11px;color:#ffdd88"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> En revisión del equipo. Cuando la aprueben será pública para todo el juego.</span>
                                     <span></span>
                                 </div>
                             {/if}
@@ -980,8 +985,10 @@
     {/if}
 
     <div class="astrosop_pie">
-        <a href="game.php?page=overview" class="astrosop_btn_gris">↩ Volver al Inicio</a>
+        <a href="game.php?page=overview" class="astrosop_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Volver al Inicio</a>
     </div>
+
+</div>
 
 </div>
 

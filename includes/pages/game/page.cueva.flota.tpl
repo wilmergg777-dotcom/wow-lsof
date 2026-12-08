@@ -121,10 +121,10 @@
     <!-- HEADER CON BOTÓN VOLVER -->
     <div class="cueva_header_top">
         <a href="game.php?page=cueva" class="btn_volver">
-            <span>⬅️</span> Volver al Mercado
+            <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg></span> Volver al Mercado
         </a>
         <div class="cueva_titulo">
-            <span>🚢</span> Hundir la Flota
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2 5H5z"/><path d="M6 15V9h12v6"/><path d="M9 9V5h6v4"/></svg></span> Hundir la Flota
         </div>
     </div>
 
@@ -145,7 +145,7 @@
     <!-- CREAR MESA (FORMULARIO) -->
     <div class="cueva_card" id="cueva_card_crear">
         <div class="cueva_card_header">
-            <span>⚓ Crear Mesa</span>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Crear Mesa</span>
         </div>
         
         <div class="cueva_form_row">
@@ -185,12 +185,12 @@
 
             <div class="cueva_input_group">
                 <label>&nbsp;</label>
-                <button id="cueva_btn_crear" class="cueva_btn cueva_btn_green">🎯 Crear Mesa</button>
+                <button id="cueva_btn_crear" class="cueva_btn cueva_btn_green"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Crear Mesa</button>
             </div>
             
             <div class="cueva_input_group">
                 <label>&nbsp;</label>
-                <button id="cueva_btn_buscar" class="cueva_btn cueva_btn_gold">⚡ Búsqueda Rápida</button>
+                <button id="cueva_btn_buscar" class="cueva_btn cueva_btn_gold"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Búsqueda Rápida</button>
             </div>
         </div>
     </div>
@@ -198,13 +198,13 @@
     <!-- PANTALLA DE BÚSQUEDA (OCULTA POR DEFECTO) -->
     <div class="cueva_card" id="cueva_pantalla_busqueda" style="display: none;">
         <div class="cueva_card_header" style="justify-content: center; border-bottom: none;">
-            <span>🔍 Buscando Partida...</span>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Buscando Partida...</span>
         </div>
         <div class="cueva_search_screen">
             <p style="color: #cbd5e1; font-size: 1.1rem; margin-bottom: 0;">Si no encontramos rival, tu sala se volverá pública en:</p>
             <div class="cueva_timer" id="cueva_timer_contador">05:00</div>
             <p style="color: #94a3b8; font-size: 13px; margin-bottom: 25px;">No cierres esta ventana.</p>
-            <button id="cueva_btn_cancelar_busqueda" class="cueva_btn cueva_btn_red">❌ Cancelar Búsqueda</button>
+            <button id="cueva_btn_cancelar_busqueda" class="cueva_btn cueva_btn_red"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar Búsqueda</button>
         </div>
     </div>
 
@@ -212,7 +212,7 @@
     {if $mis_partidas|@count > 0}
     <div class="cueva_card">
         <div class="cueva_card_header">
-            <span>🚢 Mis Partidas Activas</span>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2 5H5z"/><path d="M6 15V9h12v6"/><path d="M9 9V5h6v4"/></svg> Mis Partidas Activas</span>
         </div>
         <table class="cueva_table">
             <thead>
@@ -263,7 +263,7 @@
     <!-- SALAS ABIERTAS -->
     <div class="cueva_card">
         <div class="cueva_card_header">
-            <span>🌊 Salas Abiertas</span>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 16c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg> Salas Abiertas</span>
         </div>
         
         {if $salas|@count == 0}
@@ -443,12 +443,12 @@
                 setTimeout(function(){ location.href = 'game.php?page=cuevaPartida&sala=' + r.sala_id; }, 1200);
             } else {
                 msg('error', r.error || 'Error desconocido');
-                $btn.prop('disabled', false).text('🎯 Crear Mesa');
+                $btn.prop('disabled', false).text(' Crear Mesa');
             }
         })
         .fail(function(){
             msg('error', 'Error de conexión');
-            $btn.prop('disabled', false).text('🎯 Crear Mesa');
+            $btn.prop('disabled', false).text(' Crear Mesa');
         });
     });
 
@@ -475,12 +475,12 @@
                 }
             } else {
                 msg('error', r.error || 'Error desconocido');
-                $btn.prop('disabled', false).text('⚡ Búsqueda Rápida');
+                $btn.prop('disabled', false).text(' Búsqueda Rápida');
             }
         })
         .fail(function(){
             msg('error', 'Error de conexión');
-            $btn.prop('disabled', false).text('⚡ Búsqueda Rápida');
+            $btn.prop('disabled', false).text(' Búsqueda Rápida');
         });
     });
 

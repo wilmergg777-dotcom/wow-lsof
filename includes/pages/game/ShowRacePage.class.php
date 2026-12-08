@@ -60,7 +60,7 @@ class ShowRacePage extends AbstractGamePage
             );
 
             if (!$raceExists) {
-                $message = '❌ Raza inválida.';
+                $message = ' Raza inválida.';
                 $msgType = 'error';
             }
             else {
@@ -86,7 +86,7 @@ class ShowRacePage extends AbstractGamePage
                         RaceTalentHelper::wipe((int)$USER['id']);
                     }
 
-                    $message = '✅ ¡Raza elegida! Esta decisión es permanente, salvo pago de Materia Oscura. Ya puedes abrir tu Árbol de Talentos de Raza (11 puntos para repartir).';
+                    $message = ' ¡Raza elegida! Esta decisión es permanente, salvo pago de Materia Oscura. Ya puedes abrir tu Árbol de Talentos de Raza (11 puntos para repartir).';
                     $msgType = 'success';
                 }
                 // ---------- CAMBIO: PAGA 5.000 DM ----------
@@ -95,7 +95,7 @@ class ShowRacePage extends AbstractGamePage
                     $currentDM = isset($USER['darkmatter']) ? (int)$USER['darkmatter'] : 0;
 
                     if ($currentDM < self::CHANGE_COST_DM) {
-                        $message = '❌ Necesitas '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de Materia Oscura para cambiar de raza. Tienes: '.number_format($currentDM, 0, ',', '.').'.';
+                        $message = ' Necesitas '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de Materia Oscura para cambiar de raza. Tienes: '.number_format($currentDM, 0, ',', '.').'.';
                         $msgType = 'error';
                     }
                     else {
@@ -126,7 +126,7 @@ class ShowRacePage extends AbstractGamePage
                         }
 
                         $raceTotalPts = (class_exists('RaceTalentHelper') ? RaceTalentHelper::TOTAL_POINTS : 11);
-                        $message = '✅ ¡Raza cambiada! Se han descontado '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de Materia Oscura. ⚠️ Se han borrado TODOS tus talentos, puntos y fragmentos: NO empiezas con '.$raceTotalPts.' puntos disponibles, empiezas desde 0 y tienes que ganarlos de nuevo jugando misiones y eventos (cada 50 fragmentos = 1 punto, máximo '.$raceTotalPts.' puntos).';
+                        $message = ' ¡Raza cambiada! Se han descontado '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de Materia Oscura. Se han borrado TODOS tus talentos, puntos y fragmentos: NO empiezas con '.$raceTotalPts.' puntos disponibles, empiezas desde 0 y tienes que ganarlos de nuevo jugando misiones y eventos (cada 50 fragmentos = 1 punto, máximo '.$raceTotalPts.' puntos).';
                         $msgType = 'success';
                     }
                 }

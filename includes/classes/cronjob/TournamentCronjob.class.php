@@ -31,7 +31,7 @@ require_once 'includes/classes/cronjob/CronjobTask.interface.php';
 
 class TournamentCronJob implements CronjobTask
 {
-	// ✅ CAMBIO 1: Ahora dura 7 días (604800 segundos en vez de 86400)
+	// CAMBIO 1: Ahora dura 7 días (604800 segundos en vez de 86400)
 	const CYCLE_SECONDS	= 604800; // 7 días
 	const PRIZE_ONE		= 500;   // 1er lugar
 	const PRIZE_TWO		= 300;   // 2do lugar
@@ -54,7 +54,7 @@ class TournamentCronJob implements CronjobTask
 		$tourneyIds = array(1, 2, 3, 4, 5);
 
 		// Limpiamos el historial ANTES de repartir (una sola vez, no por torneo)
-		// ✅ Esto mantiene solo los ganadores del último torneo
+		// Esto mantiene solo los ganadores del último torneo
 		$db->delete('DELETE FROM %%TOURNEYLOGS%%;', array());
 
 		foreach ($tourneyIds as $Ids) {
@@ -196,7 +196,7 @@ class TournamentCronJob implements CronjobTask
 			$LNG = $langObjects[$userInfo['lang']];
 
 			$subject = '¡Nuevos Mini Torneos disponibles!';
-			// ✅ CAMBIO 2: El mensaje ahora avisa que duran 7 días
+			// CAMBIO 2: El mensaje ahora avisa que duran 7 días
 			$message = "Se inició una nueva tanda de Mini Torneos.<br><br>"
 			         . "Entrá a <b>Mini Torneos</b> desde el menú y participá.<br>"
 			         . "Tenés <b>7 días</b> para inscribirte y sumar puntos.<br><br>"

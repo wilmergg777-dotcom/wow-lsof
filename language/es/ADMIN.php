@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v2.3:
+ * FIX AstroIO v2.3:
  *   - Línea 349: cambiado '¿Servidor en linea?' por 'Servidor fuera de línea (marcar para cerrar)'
  *     para evitar confusión con la lógica invertida del checkbox.
  */

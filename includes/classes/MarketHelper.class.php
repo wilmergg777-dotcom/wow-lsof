@@ -335,7 +335,7 @@ class MarketHelper
         $prefix = self::prefix();
 
         $db = Database::get();
-        // ✅ v3.9 — Guard condicional + rowCount: antes era
+        // v3.9 — Guard condicional + rowCount: antes era
         // GREATEST(0, ntx20 - :a) SIN guard → en carrera el pago salía 0 y el
         // vendedor recibía NTX de la nada. Ahora si el saldo no alcanza
         // devuelve false y el llamador aborta (nada se mueve).
@@ -358,7 +358,7 @@ class MarketHelper
     }
 
     /**
-     * ✅ v3.9 — Revertir el claim de una oferta (status='sold' → 'active')
+     * v3.9 — Revertir el claim de una oferta (status='sold' → 'active')
      * cuando el flujo de compra/aceptación aborta ANTES de mover dinero.
      */
     private static function revertOfferClaim($offerId)
@@ -585,7 +585,7 @@ class MarketHelper
             ['type'=>'metal',      'id'=>0, 'name'=>'Metal',          'cat'=>'resource'],
             ['type'=>'crystal',    'id'=>0, 'name'=>'Cristal',        'cat'=>'resource'],
             ['type'=>'deuterium',  'id'=>0, 'name'=>'Deuterio',       'cat'=>'resource'],
-            // 🆕 v2.6 — Recursos nuevos en el mercado jugador a jugador
+            // v2.6 — Recursos nuevos en el mercado jugador a jugador
             ['type'=>'norium',     'id'=>0, 'name'=>'Norium',         'cat'=>'resource'],
             ['type'=>'germanium',  'id'=>0, 'name'=>'Germanio',       'cat'=>'resource'],
             ['type'=>'dark_matter','id'=>0, 'name'=>'Materia Oscura', 'cat'=>'resource'],
@@ -679,8 +679,8 @@ class MarketHelper
             case 'metal':
             case 'crystal':
             case 'deuterium':
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                                 return 'Recurso';
             case 'dark_matter': return 'MO';
             case 'ship':        return 'Nave';
@@ -699,8 +699,8 @@ class MarketHelper
             case 'metal':       return 'styles/theme/gow/mercado/metal.gif';
             case 'crystal':     return 'styles/theme/gow/mercado/cristal.gif';
             case 'deuterium':   return 'styles/theme/gow/mercado/dulterio.gif';
-            case 'norium':      return 'styles/theme/gow/mercado/norium.gif';    // 🆕 v2.6
-            case 'germanium':   return 'styles/theme/gow/mercado/germanio.gif';  // 🆕 v2.6
+            case 'norium': return 'styles/theme/gow/mercado/norium.gif'; // v2.6
+            case 'germanium': return 'styles/theme/gow/mercado/germanio.gif'; // v2.6
             case 'dark_matter': return 'styles/theme/gow/mercado/materia oscura.gif';
             case 'ship':
             case 'defense':
@@ -714,6 +714,141 @@ class MarketHelper
                 return 'styles/theme/gow/gebaeude/'.(int)$itemId.'.gif';
         }
         return 'styles/theme/gow/gebaeude/0.gif';
+    }
+
+    /* ============================================================
+     * v2.7 — ARTE POR CÓDIGO (mismo estilo que la Tienda NTX-20):
+     * SVG dibujado por código para cada tipo de ítem del mercado,
+     * cero fotos: caja de recursos con gemas del color del recurso,
+     * nave con motor encendido, torreta defensiva, anillo
+     * potenciador y cofres con brillo por rareza (los climáticos
+     * llevan remolino encima, igual que en la tienda).
+     * ============================================================ */
+    public static function arte3D($itemType, $itemId, $uid)
+    {
+        $u = (int)$uid;
+        switch ($itemType) {
+            case 'metal':       return self::arteRecurso($u, '#ffe9a8', '#d9a013', '#9fb6cc', '#3d5568');
+            case 'crystal':     return self::arteRecurso($u, '#b6f6ff', '#38bdf8', '#7ee9ff', '#2a4a68');
+            case 'deuterium':   return self::arteRecurso($u, '#d8c6ff', '#8b5cf6', '#a7b6cc', '#33415e');
+            case 'dark_matter':
+            case 'mo':          return self::arteRecurso($u, '#e9d5ff', '#7c3aed', '#5b6a8f', '#1d2742');
+            case 'norium':      return self::arteRecurso($u, '#c9ffd9', '#22c55e', '#9fb6cc', '#3d5568');
+            case 'germanium':   return self::arteRecurso($u, '#fecdd3', '#f43f5e', '#a7b6cc', '#33415e');
+            case 'ship':        return self::arteNave($u);
+            case 'defense':     return self::arteTorreta($u);
+            case 'improvement': return self::arteBooster($u);
+            case 'container':   return self::arteCofre($u, '#a06a2c', '#5a3512', '#ffe9a8', '#d9a013', 'rgba(255,243,176,.6)', 'rgba(255,243,176,0)');
+            case 'box':
+            case 'box_climate':
+                switch ((int)$itemId) {
+                    case 1: return self::arteCofre($u, '#5b7f9e', '#22384c', '#bfe9ff', '#57a8cc', 'rgba(125,211,252,.55)', 'rgba(125,211,252,0)');
+                    case 2: return self::arteCofre($u, '#4a3b8f', '#1c1436', '#c4b5fd', '#7c5cd6', 'rgba(192,132,252,.55)', 'rgba(192,132,252,0)');
+                    case 3: return self::arteCofre($u, '#8a5c10', '#3d2a06', '#ffe9a8', '#d9a013', 'rgba(255,209,102,.6)', 'rgba(255,209,102,0)');
+                    case 4: return self::arteCofre($u, '#5b7f9e', '#22384c', '#bfe9ff', '#57a8cc', 'rgba(125,211,252,.55)', 'rgba(125,211,252,0)', '#7ee9ff');
+                    case 5: return self::arteCofre($u, '#4a3b8f', '#1c1436', '#c4b5fd', '#7c5cd6', 'rgba(192,132,252,.55)', 'rgba(192,132,252,0)', '#c084fc');
+                    case 6: return self::arteCofre($u, '#8a5c10', '#3d2a06', '#ffe9a8', '#d9a013', 'rgba(255,209,102,.6)', 'rgba(255,209,102,0)', '#fb7185');
+                }
+                return self::arteCofre($u, '#a06a2c', '#5a3512', '#ffe9a8', '#d9a013', 'rgba(255,243,176,.6)', 'rgba(255,243,176,0)');
+        }
+        return self::arteRecurso($u, '#e6fbff', '#57d2f2', '#9fb6cc', '#3d5568');
+    }
+
+    /** Caja de recursos con gema del color del tipo (estilo Tienda NTX-20). */
+    private static function arteRecurso($u, $gemA, $gemB, $crateA, $crateB)
+    {
+        return '<svg viewBox="0 0 64 58">'
+            . '<defs>'
+            . '<radialGradient id="mkg'.$u.'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'.$gemA.'"/><stop offset="1" stop-color="'.$gemB.'"/></radialGradient>'
+            . '<linearGradient id="mkr'.$u.'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'.$crateA.'"/><stop offset="1" stop-color="'.$crateB.'"/></linearGradient>'
+            . '<linearGradient id="mkb'.$u.'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d9a013"/></linearGradient>'
+            . '</defs>'
+            . '<circle cx="32" cy="14" r="8" fill="url(#mkg'.$u.')" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>'
+            . '<ellipse cx="29" cy="11" rx="3.4" ry="2" fill="rgba(255,255,255,.5)" transform="rotate(-18 29 11)"/>'
+            . '<circle cx="19" cy="20" r="3.4" fill="url(#mkg'.$u.')" opacity=".8"/>'
+            . '<circle cx="45" cy="20" r="3.4" fill="url(#mkg'.$u.')" opacity=".8"/>'
+            . '<ellipse cx="32" cy="24" rx="16" ry="3.2" fill="rgba(255,255,255,.14)"/>'
+            . '<path d="M12 30 L32 22 L52 30 L52 32 L32 25 L12 32 Z" fill="#1c2a38"/>'
+            . '<rect x="14" y="32" width="36" height="20" rx="2" fill="url(#mkr'.$u.')" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>'
+            . '<rect x="27" y="32" width="10" height="20" fill="url(#mkb'.$u.')"/>'
+            . '<circle cx="32" cy="41" r="2.4" fill="#2c1c00"/>'
+            . '<ellipse cx="21" cy="38" rx="5" ry="2.4" fill="rgba(255,255,255,.30)" transform="rotate(-16 21 38)"/>'
+            . '</svg>';
+    }
+
+    /** Cofre con volumen (portado de la Tienda NTX-20): madera + bandas + brillo interior + remolino de clima opcional. */
+    private static function arteCofre($u, $woodA, $woodB, $bandA, $bandB, $glowA, $glowB, $swirl = '')
+    {
+        $s = '';
+        if ($swirl !== '') {
+            $s .= '<path d="M15 12 c8-9 26-9 34 0" fill="none" stroke="'.$swirl.'" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>'
+                . '<path d="M21 7 c6-5 16-5 22 0" fill="none" stroke="'.$swirl.'" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>';
+        }
+        return '<svg viewBox="0 0 64 58">'
+            . '<defs>'
+            . '<linearGradient id="mkw'.$u.'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'.$woodA.'"/><stop offset="1" stop-color="'.$woodB.'"/></linearGradient>'
+            . '<linearGradient id="mwb'.$u.'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'.$bandA.'"/><stop offset="1" stop-color="'.$bandB.'"/></linearGradient>'
+            . '<radialGradient id="mwi'.$u.'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'.$glowA.'"/><stop offset="1" stop-color="'.$glowB.'"/></radialGradient>'
+            . '</defs>'
+            . '<ellipse cx="32" cy="31" rx="20" ry="9" fill="url(#mwi'.$u.')"/>'
+            . $s
+            . '<path d="M12 24 L32 16 L52 24 L52 26 L32 19 L12 26 Z" fill="#241703"/>'
+            . '<path d="M14 28 L50 28 L48 48 L16 48 Z" fill="url(#mkw'.$u.')"/>'
+            . '<rect x="26" y="28" width="12" height="20" rx="1.5" fill="url(#mwb'.$u.')"/>'
+            . '<rect x="14" y="28" width="5" height="20" rx="1.5" fill="url(#mwb'.$u.')"/>'
+            . '<rect x="45" y="28" width="5" height="20" rx="1.5" fill="url(#mwb'.$u.')"/>'
+            . '<circle cx="32" cy="37" r="3.6" fill="#2c1c00"/><circle cx="32" cy="37" r="1.8" fill="#ffe9a8"/>'
+            . '<path d="M14 28 L50 28" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>'
+            . '</svg>';
+    }
+
+    /** Nave con motor encendido (portada de la Tienda NTX-20). */
+    private static function arteNave($u)
+    {
+        return '<svg viewBox="0 0 68 52">'
+            . '<defs>'
+            . '<linearGradient id="mkn'.$u.'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fbff"/><stop offset=".5" stop-color="#57d2f2"/><stop offset="1" stop-color="#0a4a68"/></linearGradient>'
+            . '<radialGradient id="mke'.$u.'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b6f6ff"/><stop offset="1" stop-color="rgba(182,246,255,0)"/></radialGradient>'
+            . '</defs>'
+            . '<circle cx="56" cy="30" r="9" fill="url(#mke'.$u.')"/>'
+            . '<path d="M6 34 L24 14 h12 L44 24 L58 20 L52 38 L20 40 Z" fill="url(#mkn'.$u.')"/>'
+            . '<path d="M24 14 h12 L44 24 L34 26 Z" fill="#0a4a68"/>'
+            . '<ellipse cx="32" cy="22" rx="5" ry="3" fill="#eafcff" transform="rotate(-8 32 22)"/>'
+            . '<path d="M10 35 L48 37" stroke="rgba(255,255,255,.4)" stroke-width="1.6"/>'
+            . '<circle cx="55" cy="30" r="3" fill="#fff"/>'
+            . '</svg>';
+    }
+
+    /** Torreta defensiva (portada de la Tienda NTX-20). */
+    private static function arteTorreta($u)
+    {
+        return '<svg viewBox="0 0 64 58">'
+            . '<defs>'
+            . '<linearGradient id="mkd'.$u.'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset=".55" stop-color="#34d399"/><stop offset="1" stop-color="#065f46"/></linearGradient>'
+            . '<radialGradient id="mkde'.$u.'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a7f3d0"/><stop offset="1" stop-color="rgba(167,243,208,0)"/></radialGradient>'
+            . '</defs>'
+            . '<ellipse cx="52" cy="20" rx="7" ry="5" fill="url(#mkde'.$u.')"/>'
+            . '<path d="M30 32 L50 21" stroke="#2f4f63" stroke-width="6" stroke-linecap="round"/>'
+            . '<path d="M30 32 L50 21" stroke="#123247" stroke-width="2.4" stroke-linecap="round"/>'
+            . '<ellipse cx="32" cy="48" rx="18" ry="5" fill="#0c2033" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>'
+            . '<path d="M18 48 a14 14 0 0 1 28 0 Z" fill="url(#mkd'.$u.')" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>'
+            . '<ellipse cx="26" cy="38" rx="7" ry="3.4" fill="rgba(255,255,255,.35)" transform="rotate(-14 26 38)"/>'
+            . '<circle cx="50" cy="21" r="3" fill="#eafcff"/>'
+            . '</svg>';
+    }
+
+    /** Anillo potenciador para mejoras (portado de la Tienda NTX-20). */
+    private static function arteBooster($u)
+    {
+        return '<svg viewBox="0 0 56 66">'
+            . '<defs>'
+            . '<linearGradient id="mko'.$u.'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>'
+            . '</defs>'
+            . '<circle cx="28" cy="30" r="16" fill="none" stroke="url(#mko'.$u.')" stroke-width="4"/>'
+            . '<circle cx="28" cy="30" r="3.5" fill="#fbbf24"/>'
+            . '<path d="M28 8 v9 M28 43 v9 M6 30 h9 M41 30 h9" stroke="#fbbf24" stroke-width="3.4" stroke-linecap="round"/>'
+            . '<path d="M31 12 L22 30 h6 L25 44 L34 26 h-6 Z" fill="#fff7ed"/>'
+            . '</svg>';
     }
 
     public static function getItemInfo($itemType, $itemId)
@@ -831,8 +966,8 @@ class MarketHelper
             case 'metal':
             case 'crystal':
             case 'deuterium':
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                 if ((int)$planetId <= 0) return false;
                 $row = $db->selectSingle(
                     "SELECT `".$type."` AS qty FROM `".$prefix."planets`
@@ -912,8 +1047,8 @@ class MarketHelper
             case 'metal':
             case 'crystal':
             case 'deuterium':
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                 if ((int)$planetId <= 0) return;
                 $db->update(
                     "UPDATE `".$prefix."planets`
@@ -1005,8 +1140,8 @@ class MarketHelper
             case 'metal':
             case 'crystal':
             case 'deuterium':
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                 if ((int)$planetId <= 0) return;
                 $db->update(
                     "UPDATE `".$prefix."planets`
@@ -1118,8 +1253,8 @@ class MarketHelper
             case 'deuterium':
                 return $PLANET['deuterium'] >= $amount
                     ? ['ok'=>true] : ['ok'=>false,'msg'=>'Deuterio insuficiente'];
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                 return isset($PLANET[$type]) && $PLANET[$type] >= $amount
                     ? ['ok'=>true] : ['ok'=>false,'msg'=>($type === 'norium' ? 'Norium' : 'Germanio').' insuficiente'];
             case 'dark_matter':
@@ -1204,8 +1339,8 @@ class MarketHelper
                         [':a'=>$amount, ':pid'=>$planetId]);
                 }
                 break;
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                 $PLANET[$type] = max(0, (int)$PLANET[$type] - $amount);
                 if ($planetId > 0) {
                     $db->update(
@@ -1309,8 +1444,8 @@ class MarketHelper
                         [':a'=>$amount, ':pid'=>$planetId]);
                 }
                 break;
-            case 'norium':      // 🆕 v2.6
-            case 'germanium':   // 🆕 v2.6
+            case 'norium': // v2.6
+            case 'germanium': // v2.6
                 $PLANET[$type] += $amount;
                 if ($planetId > 0) {
                     $db->update(
@@ -1527,7 +1662,7 @@ class MarketHelper
     /* ============================================================
      * v2.6 — CREAR OFERTA (SELL)
      * ------------------------------------------------------------
-     * ⚠️ CAMBIO v2.6: YA NO se quitan los items del planeta.
+     * CAMBIO v2.6: YA NO se quitan los items del planeta.
      * Los items quedan en el planeta del vendedor.
      * Solo guardamos planet_id + verificamos que el vendedor los
      * tenga para "comprometer" la venta.
@@ -1567,7 +1702,7 @@ class MarketHelper
         $planetId = isset($GLOBALS['PLANET']['id'])
             ? (int)$GLOBALS['PLANET']['id'] : 0;
 
-        // ✅ v3.9 — Rechazar planet_id=0: sin planeta la oferta caería en la
+        // v3.9 — Rechazar planet_id=0: sin planeta la oferta caería en la
         // rama LEGACY al cancelar/expirar (devolvía items con addUserItem que
         // el vendedor NUNCA perdió en v2.6) y al vender entregaba al comprador
         // sin quitar nada al vendedor → items acuñados. Mejor no publicar.
@@ -1604,7 +1739,7 @@ class MarketHelper
     /* ============================================================
      * v2.6 — CREAR BUY ORDER
      * ------------------------------------------------------------
-     * ⚠️ CAMBIO v2.6: YA NO se congela el NTX del comprador.
+     * CAMBIO v2.6: YA NO se congela el NTX del comprador.
      * El NTX queda disponible (pero se verifica al ejecutar).
      * ============================================================ */
 
@@ -1669,7 +1804,7 @@ class MarketHelper
     /* ============================================================
      * v2.6 — CANCELAR OFERTA
      * ------------------------------------------------------------
-     * ⚠️ CAMBIO v2.6:
+     * CAMBIO v2.6:
      *  - Ofertas NUEVAS (planet_id > 0): NO se devuelve nada
      *    (nunca salió nada del planeta)
      *  - Ofertas LEGACY (planet_id = 0): se devuelve al planeta
@@ -1719,7 +1854,7 @@ class MarketHelper
     /* ============================================================
      * v2.6 — COMPRAR (aceptar SELL ORDER)
      * ------------------------------------------------------------
-     * ⚠️ CAMBIO v2.6:
+     * CAMBIO v2.6:
      *  - Antes de comprar, verificamos que el vendedor TENGA los
      *    items en su planeta (planet_id).
      *  - Si NO los tiene → auto-cancelar con reason
@@ -1755,7 +1890,7 @@ class MarketHelper
         if (self::getAvailableBalance($buyerId) < $total)
             return ['error' => "Necesitas $total NTX-20"];
 
-        // ✅ v3.9 — CLAIM atómico ANTES de mover dinero (UPDATE condicional +
+        // v3.9 — CLAIM atómico ANTES de mover dinero (UPDATE condicional +
         // rowCount): solo el primer request compra. Antes el UPDATE final era
         // incondicional y dos compras concurrentes cobraban al comprador,
         // acreditaban al vendedor y entregaban items DOS veces (items
@@ -1795,7 +1930,7 @@ class MarketHelper
             }
         }
 
-        // ✅ v3.9 — Resolver el planeta del comprador ANTES de cobrar:
+        // v3.9 — Resolver el planeta del comprador ANTES de cobrar:
         // si no se puede resolver, aborta SIN cobrar ni tocar la oferta
         // (antes el pago ya salía y el item nunca se entregaba).
         $buyerPlanet = isset($GLOBALS['PLANET']['id'])
@@ -1814,7 +1949,7 @@ class MarketHelper
             $duration     = (int)$o['duration'];
             $sellerFeePct = self::getSellerFeePct($seller, $duration);
             $sellerFee    = (int)ceil($price * $sellerFeePct / 100);
-            // ✅ v3.9 — PISO del neto del vendedor: la comisión NUNCA se come
+            // v3.9 — PISO del neto del vendedor: la comisión NUNCA se come
             // la venta entera (antes vender por 1 NTX con fee 5% →
             // ceil(0.05)=1 → el vendedor recibía 0). El fee se limita a
             // price - 1: el vendedor siempre gana al menos 1 NTX-20.
@@ -1823,7 +1958,7 @@ class MarketHelper
         }
 
         // Movimientos de saldo
-        // ✅ v3.9 — Con guard: si el saldo del comprador ya no alcanza
+        // v3.9 — Con guard: si el saldo del comprador ya no alcanza
         // (carrera con otro gasto), NADA se mueve y la oferta vuelve a active.
         if (!self::subtractBalance($buyerId, $total)) {
             self::revertOfferClaim($offerId);
@@ -1873,7 +2008,7 @@ class MarketHelper
                 $seller, $sellerPlanet,
                 $o['item_type'], (int)$o['item_id'], (int)$o['amount']);
 
-            // 2) Dar al comprador (planeta YA resuelto antes de cobrar ✅ v3.9)
+            // 2) Dar al comprador (planeta YA resuelto antes de cobrar v3.9)
             if ($buyerPlanet > 0) {
                 self::addUserItem(
                     $buyerId, $buyerPlanet,
@@ -1910,7 +2045,7 @@ class MarketHelper
                            $o['item_name']);
         }
 
-        // ✅ v3.9 — La oferta ya está 'sold' (claim atómico de arriba):
+        // v3.9 — La oferta ya está 'sold' (claim atómico de arriba):
         // aquí solo se registran las comisiones efectivamente pagadas.
         $db->update(
             "UPDATE `".$prefix."market_offers` SET
@@ -1958,7 +2093,7 @@ class MarketHelper
     /* ============================================================
      * v2.6 — ACEPTAR BUY ORDER
      * ------------------------------------------------------------
-     * ⚠️ CAMBIO v2.6:
+     * CAMBIO v2.6:
      *  - Antes de aceptar, verificamos que el BUYER TENGA el NTX.
      *  - Si NO lo tiene → auto-cancelar con reason 'buyer_no_ntx'
      *    y devolver error al aceptador.
@@ -1992,7 +2127,7 @@ class MarketHelper
         $planetId = isset($o['planet_id']) ? (int)$o['planet_id'] : 0;
 
         if (!$isAdmin && self::getAvailableBalance($buyer) < $price) {
-            // ✅ v3.9 — Saldo DISPONIBLE (antes getBalance sin descontar el
+            // v3.9 — Saldo DISPONIBLE (antes getBalance sin descontar el
             // congelado): un buyer con NTX congelado pasaba el check y luego
             // el subtractBalance pagaba 0 → NTX acuñados hacia el aceptador.
             // AUTO-CANCELAR la orden
@@ -2013,7 +2148,7 @@ class MarketHelper
                                (int)$o['item_id'], (int)$o['amount']);
         if (!$check['ok']) return ['error' => $check['msg']];
 
-        // ✅ v3.9 — CLAIM atómico ANTES de quitar items ni cobrar (rowCount):
+        // v3.9 — CLAIM atómico ANTES de quitar items ni cobrar (rowCount):
         // dos aceptadores concurrentes ya no pueden ejecutar la orden dos
         // veces (doble cobro al buyer, items acuñados).
         $db->update(
@@ -2033,13 +2168,13 @@ class MarketHelper
             $duration       = (int)$o['duration'];
             $acceptorFeePct = self::getAcceptorFeePct($acceptorId, $duration);
             $acceptorFee    = (int)ceil($price * $acceptorFeePct / 100);
-            // ✅ v3.9 — PISO del neto (idéntico a buyOffer): la comisión nunca
+            // v3.9 — PISO del neto (idéntico a buyOffer): la comisión nunca
             // deja al aceptador en 0.
             $acceptorFee    = min($acceptorFee, max(0, $price - 1));
             $acceptorNet    = $price - $acceptorFee;
         }
 
-        // ✅ v3.9 — Resolver el destino del buyer ANTES de quitar items ni
+        // v3.9 — Resolver el destino del buyer ANTES de quitar items ni
         // cobrar: si no hay planeta, aborta limpio (revertir claim).
         $buyerPlanet = self::resolvePlanetId($buyer, $planetId);
         if ($buyerPlanet <= 0) {
@@ -2047,7 +2182,7 @@ class MarketHelper
             return ['error' => 'El comprador no tiene planeta disponible. Intenta de nuevo.'];
         }
 
-        // ✅ v3.9 — Cobrar al buyer PRIMERO y con guard (primer movimiento de
+        // v3.9 — Cobrar al buyer PRIMERO y con guard (primer movimiento de
         // dinero): si falla, aborta SIN haber quitado items a nadie.
         if ($planetId === 0) {
             self::unfreezeBalance($buyer, $price);
@@ -2061,7 +2196,7 @@ class MarketHelper
         self::removeItem($acceptorId, $o['item_type'],
                          (int)$o['item_id'], (int)$o['amount']);
 
-        // v2.6 — Dar el ítem al buyer (planeta ya resuelto ✅ v3.9)
+        // v2.6 — Dar el ítem al buyer (planeta ya resuelto v3.9)
         self::addUserItem(
             $buyer, $buyerPlanet,
             $o['item_type'], (int)$o['item_id'], (int)$o['amount']);
@@ -2102,7 +2237,7 @@ class MarketHelper
             );
         }
 
-        // ✅ v3.9 — La orden ya está 'sold' (claim atómico): solo se
+        // v3.9 — La orden ya está 'sold' (claim atómico): solo se
         // registran las comisiones efectivamente pagadas.
         $db->update(
             "UPDATE `".$prefix."market_offers` SET
@@ -2178,7 +2313,7 @@ class MarketHelper
     /* ============================================================
      * v2.6 — EXPIRACIÓN
      * ------------------------------------------------------------
-     * ⚠️ CAMBIO v2.6:
+     * CAMBIO v2.6:
      *  - Ofertas NUEVAS (planet_id > 0): NO se devuelve nada
      *    (los items nunca salieron del planeta).
      *  - Ofertas LEGACY (planet_id = 0): se devuelve al planeta

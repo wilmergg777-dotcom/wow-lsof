@@ -1,5 +1,10 @@
 {block name="title" prepend}Retirar{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.withdraw.tpl === *}
 {literal}
 <style>
@@ -330,44 +335,44 @@
 
 <div class="wallet-wrapper">
 
-    <div class="wallet-title">📤 Retirar NXT-20</div>
+    <div class="wallet-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Retirar NXT-20</div>
 
     <div class="wallet-tabs">
-        <a class="wallet-tab" href="game.php?page=wallet">📊 Resumen</a>
-        <a class="wallet-tab" href="game.php?page=wallet&mode=deposit">📥 Depositar</a>
-        <a class="wallet-tab active" href="game.php?page=wallet&mode=withdraw">📤 Retirar</a>
-        <a class="wallet-tab" href="game.php?page=wallet&mode=history">📜 Historial</a>
+        <a class="wallet-tab" href="game.php?page=wallet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</a>
+        <a class="wallet-tab" href="game.php?page=wallet&mode=deposit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Depositar</a>
+        <a class="wallet-tab active" href="game.php?page=wallet&mode=withdraw"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Retirar</a>
+        <a class="wallet-tab" href="game.php?page=wallet&mode=history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
     </div>
 
     {if $feedback_error != ''}
-        <div class="wallet-msg-error">❌ {$feedback_error|escape:'html'}</div>
+        <div class="wallet-msg-error"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> {$feedback_error|escape:'html'}</div>
     {/if}
 
     {* ─── AVISO VIP (obligatorio para retirar) ─── *}
     <div class="wallet-vip-box">
-        ⭐ <strong>Retiro exclusivo para VIP.</strong> Tu pase VIP está activo. Gracias por apoyar al proyecto.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> <strong>Retiro exclusivo para VIP.</strong> Tu pase VIP está activo. Gracias por apoyar al proyecto.
     </div>
 
     {* ─── AVISO DE BLOQUEO INMEDIATO (v6.0) ─── *}
     <div class="wallet-lock-box">
-        🔒 <strong>Atención:</strong> al solicitar el retiro, los NXT-20 quedan <strong>BLOQUEADOS</strong> inmediatamente.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> <strong>Atención:</strong> al solicitar el retiro, los NXT-20 quedan <strong>BLOQUEADOS</strong> inmediatamente.
         Si el admin no responde en 72h, se te devuelven automáticamente.<br>
-        💡 Podes cancelar la solicitud mientras esté en estado <strong>pendiente</strong>.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Podes cancelar la solicitud mientras esté en estado <strong>pendiente</strong>.
     </div>
 
     <div class="wallet-form-box">
 
         {* ─── INFO DEL BANCO v6.0 ─── *}
         <div class="wallet-info-box">
-            💲 NXT-20 retirables: <strong>{$nxt20_retirable}</strong><br>
-            💱 Tasa de retiro: <strong>1 NXT-20 = 0.90 Kyber</strong> (comisión 10%)<br>
-            💰 Recibís el neto en tu tarjeta, ya descontada la comisión.
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 retirables: <strong>{$nxt20_retirable}</strong><br>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> Tasa de retiro: <strong>1 NXT-20 = 0.90 Kyber</strong> (comisión 10%)<br>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Recibís el neto en tu tarjeta, ya descontada la comisión.
         </div>
 
         {* ─── MÍNIMO ─── *}
         <div class="wallet-warning-box">
-            🎯 <strong>Mínimo de retiro:</strong> <strong>{$min_retiro_nxt20} NXT-20</strong><br>
-            🔼 <strong>Máximo retirable:</strong> <strong>{$nxt20_retirable} NXT-20</strong> (tu saldo retirable)
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> <strong>Mínimo de retiro:</strong> <strong>{$min_retiro_nxt20} NXT-20</strong><br>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 12h16z"/><rect x="4" y="14" width="16" height="6" rx="1" opacity="0"/><path d="M4 21h16"/><path d="M12 8v13" opacity="0"/></svg> <strong>Máximo retirable:</strong> <strong>{$nxt20_retirable} NXT-20</strong> (tu saldo retirable)
         </div>
 
         <form method="POST" action="{$action_url}" id="withdrawForm">
@@ -387,7 +392,7 @@
             </div>
 
             <div class="wallet-min-warning" id="minWarning">
-                ⚠️ No cumplís el mínimo. Necesitás al menos <strong>{$min_retiro_nxt20} NXT-20</strong>.
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> No cumplís el mínimo. Necesitás al menos <strong>{$min_retiro_nxt20} NXT-20</strong>.
             </div>
 
             {* ─── PREVIEW EN VIVO ─── *}
@@ -397,29 +402,29 @@
                     <span id="previewNeto">0</span> CUP
                 </div>
                 <div class="wallet-preview-sub">
-                    Se quemarán 💲 <span id="previewBurn">0</span> NXT-20 de tu cuenta
+                    Se quemarán <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span id="previewBurn">0</span> NXT-20 de tu cuenta
                 </div>
             </div>
 
             {* ─── DESGLOSE ─── *}
             <div class="wallet-breakdown">
                 <div class="wallet-breakdown-row">
-                    <span>💲 Bruto solicitado</span>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Bruto solicitado</span>
                     <span class="val"><span id="bdBruto">0</span> NXT-20</span>
                 </div>
                 <div class="wallet-breakdown-row">
-                    <span>✂️ Comisión (10%)</span>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Comisión (10%)</span>
                     <span class="val">- <span id="bdComision">0</span> NXT-20</span>
                 </div>
                 <div class="wallet-breakdown-row total">
-                    <span>✅ Neto a recibir</span>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Neto a recibir</span>
                     <span class="val"><span id="bdNeto">0</span> CUP</span>
                 </div>
             </div>
 
             <button type="submit" class="wallet-btn" id="submitBtn"
                     onclick="return confirm('¿Confirmar la solicitud de retiro?\n\nLos NXT-20 quedarán BLOQUEADOS hasta que un admin procese el retiro.');">
-                ✅ Solicitar retiro
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitar retiro
             </button>
 
         </form>
@@ -491,5 +496,7 @@
 
 })();
 </script>
+
+</div>
 
 {/block}

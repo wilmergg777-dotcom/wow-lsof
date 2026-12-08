@@ -657,30 +657,52 @@
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 <div class="cn_wrap">
 
-    <div class="aui_hero">
-    <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-archive"></i></div>
-        <div class="aui_hero_title">
-            <h2>Contenedores</h2>
-            <div class="sub">Abre tus cajas para obtener recompensas aleatorias. &iexcl;Cada apertura es gratis!</div>
-        </div>
+    {* ===== CABEZAL (v2.6 — mini tienda web 3D, mismo estilo que la Tienda NTX-20) ===== *}
+    <div class="ws-shophead">
+        <span class="brand"><span class="dot"></span> Contenedores <em class="brand-sub">Abre tus cajas para obtener recompensas aleatorias · cada apertura es gratis</em></span>
+        <span class="wallet"></span>
     </div>
-</div>
+
+    {* ===== v2.8 — NAVEGACIÓN COMPARTIDA (Contenedores · Referidos) ===== *}
+    <div class="ws-cats commnav">
+        <a href="game.php?page=containers" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores</a>
+        {if isModuleAvailable($smarty.const.MODULE_REFERRAL)}<a href="game.php?page=referral" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Referidos</a>{/if}
+    </div>
+
+    {literal}
+    <style>
+    /* v2.8 — pulido 3D de Contenedores (mismo nivel que los demás módulos) */
+    .cn_wrap{background:rgba(13,18,40,.7); border:1px solid rgba(143,163,200,.25); border-radius:18px; padding:14px;
+        box-shadow:0 26px 50px rgba(0,0,0,.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+    .iso_card{background:rgba(10,16,32,.62); border:1px solid rgba(143,163,200,.3); border-radius:14px; transition:.2s;
+        box-shadow:0 10px 24px rgba(0,0,0,.4)}
+    .iso_card:hover{transform:translateY(-3px); border-color:rgba(0,240,255,.5); box-shadow:0 16px 32px rgba(0,240,255,.18)}
+    .iso_art{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+    .stat_value{color:#eaf2ff; font-weight:800}
+    .stat_label{color:#8fa3c8}
+    .cn_buff_banner{border-radius:14px}
+    @media (max-width:520px){ .cn_wrap{padding:10px} }
+    </style>
+    {/literal}
 
 
     {* ============ v5.0 — BANNER BUFF ACTIVO ============ *}
     {if $activeBuff && $buffSegundosRestantes > 0}
         <div class="cn_buff_banner" id="cnBuffBanner">
             <div class="cn_buff_icon">
-                {if $activeBuff.buff_type == 'estabilizador_menor'}🌤️
-                {elseif $activeBuff.buff_type == 'estabilizador_mayor'}🌈
-                {elseif $activeBuff.buff_type == 'dominio'}⚡
-                {else}✨{/if}
+                {if $activeBuff.buff_type == 'estabilizador_menor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg>
+                {elseif $activeBuff.buff_type == 'estabilizador_mayor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>
+                {elseif $activeBuff.buff_type == 'dominio'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                {else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg>{/if}
             </div>
             <div class="cn_buff_info">
-                <div class="cn_buff_title">⚡ Buff Climático Activo</div>
+                <div class="cn_buff_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buff Climático Activo</div>
                 <div class="cn_buff_name">{$buffNombreLegible}</div>
                 <div class="cn_buff_desc">
                     {if $activeBuff.buff_type == 'estabilizador_menor'}
@@ -708,26 +730,26 @@
     {* ============ ESTADÍSTICAS ============ *}
     <div class="cn_stats">
         <div class="cn_stat boxes">
-            <span class="stat_icon">📦</span>
+            <span class="stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
             <div class="stat_value">{$containersCount}</div>
             <div class="stat_label">Contenedores</div>
         </div>
         <div class="cn_stat opened">
-            <span class="stat_icon">✅</span>
+            <span class="stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg></span>
             <div class="stat_value">{$containersOpened}</div>
             <div class="stat_label">Abiertos</div>
         </div>
 
         {* v4.0 — Moneda DINÁMICA (NTX-20 o UNTX-20 según riel) *}
         <div class="cn_stat ntx">
-            <span class="stat_icon">💲</span>
+            <span class="stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
             <div class="stat_value">{$saldo_actual|number_format:0:',,':'.'}</div>
             <div class="stat_label">{$moneda}</div>
         </div>
 
         {* v4.0 — Reemplaza "Bonus Minas" por "Tope drop/hora" *}
         <div class="cn_stat drop">
-            <span class="stat_icon">⏱️</span>
+            <span class="stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg></span>
             <div class="stat_value">1h</div>
             <div class="stat_label">Tope Drop</div>
         </div>
@@ -735,7 +757,7 @@
 
     {* ============ INFO DEL SISTEMA ============ *}
     <div class="cn_info_box">
-        <span class="info_title">ℹ️ Sistema de recompensas (v2.0)</span>
+        <span class="info_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Sistema de recompensas (v2.0)</span>
         Los recursos (metal, cristal, deuterio) se calculan según tu <strong>producción por hora</strong> del planeta actual:
         <strong>20–40%</strong> en comunes, <strong>40–60%</strong> en raros, <strong>60–80%</strong> en épicos y <strong>80–100%</strong> en míticos.
         El multiplicador del cofre (x1 / x2 / x5 / x7) se aplica después.
@@ -751,7 +773,7 @@
     {* ============ RECOMPENSA ============ *}
     {if $reward}
         <div class="cn_reward">
-            <div class="rw_title">🎉 ¡Has obtenido!</div>
+            <div class="rw_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> ¡Has obtenido!</div>
             <span class="rw_icon">{$reward.icon}</span>
             <div class="rw_name">{$reward.name}</div>
             <div class="rw_value">+ {$reward.value}</div>
@@ -764,7 +786,7 @@
        El arte isométrico ES el botón: dale click al contenedor para
        abrirlo. Ya no hay botones de texto "Abrir".
        ═══════════════════════════════════════════════════════════════ *}
-    <h3 class="iso_sec_title">📦 Contenedores del juego</h3>
+    <h3 class="iso_sec_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores del juego</h3>
     <div class="iso_grid">
 
         {* ─────── CONTENEDOR GENÉRICO ─────── *}
@@ -885,7 +907,7 @@
 
     </div>
 
-    <h3 class="iso_sec_title">⚔️ Contenedores de Guerra WAR</h3>
+    <h3 class="iso_sec_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Contenedores de Guerra WAR</h3>
     <div class="iso_grid">
 
         {* ─────── WAR: CONTENEDOR ESTÁNDAR ─────── *}
@@ -982,7 +1004,7 @@
        Antes vivían en el espacio de batalla (tab cofres de la WAR);
        ahora SOLO se abren aquí, con el mismo estilo 3D y click.
        ═══════════════════════════════════════════════════════════════ *}
-    <h3 class="iso_sec_title">🎁 Cofres de Guerra <small class="iso_sec_sub">(ganados en las guerras · click para abrir)</small></h3>
+    <h3 class="iso_sec_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Cofres de Guerra <small class="iso_sec_sub">(ganados en las guerras · click para abrir)</small></h3>
     <div class="iso_grid">
         {foreach $warChests as $c}
         <form method="post" action="game.php?page=containers" class="iso_card {if $c.tipo == 'VII'}k-leg{elseif $c.tipo == 'VI'}k-mit{elseif $c.tipo == 'V'}k-epi{elseif $c.tipo == 'IV'}k-rar{else}k-com{/if}">
@@ -1003,7 +1025,7 @@
                     <path d="M50 46 L50 70 M22 34 L50 46 L78 34" stroke="rgba({if $c.tipo == 'VII'}255,209,102{elseif $c.tipo == 'VI'}251,113,133{elseif $c.tipo == 'V'}192,132,252{elseif $c.tipo == 'IV'}143,157,255{else}125,211,252{/if},.6)" stroke-width="1.6" fill="none"/>
                     <rect x="43" y="38" width="14" height="10" rx="2" fill="{if $c.tipo == 'VII'}#ffd166{elseif $c.tipo == 'VI'}#fb7185{elseif $c.tipo == 'V'}#c084fc{elseif $c.tipo == 'IV'}#8f9dff{else}#7dd3fc{/if}"/><rect x="46" y="41" width="8" height="4" rx="1" fill="#0a0e1c"/>
                 </svg>
-                <span class="iso_code">WAR-{$c.tipo}{if $c.rarro} ⭐{/if}</span>
+                <span class="iso_code">WAR-{$c.tipo}{if $c.rarro} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>{/if}</span>
                 <span class="iso_cnt">x{$c.total}</span>
             </button>
             <div class="iso_body">
@@ -1016,17 +1038,17 @@
     </div>
 
     <div class="cn_info_box" style="margin-top:10px;">
-        <span class="info_title">📋 Contenido estimado por tier (metal / cristal / deuterio)</span>
+        <span class="info_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Contenido estimado por tier (metal / cristal / deuterio)</span>
         Cofre I: 10K / 5K / 1K · Cofre II: 50K / 25K / 5K · Cofre III: 200K / 100K / 20K ·
         Cofre IV: 1M / 500K / 100K · Cofre V: 5M / 2.5M / 500K · Cofre VI: 25M / 12M / 2.5M ·
         Cofre VII: 100M / 50M / 10M.
     </div>
 
     {* ============ v5.0 — COFRES CLIMÁTICOS ============ *}
-    <div class="cn_climate_section_title">🌦️ Cofres Climáticos</div>
+    <div class="cn_climate_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg> Cofres Climáticos</div>
 
     <div class="cn_info_box" style="margin-bottom:14px;">
-        <span class="info_title">⚡ ¿Qué hacen estos cofres?</span>
+        <span class="info_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> ¿Qué hacen estos cofres?</span>
         Activan un <strong>buff de 24 horas</strong> que modifica los factores del clima en tus combates PvP.
         Solo <strong>1 buff activo por jugador</strong>: si activas otro, reemplaza al anterior.
         <strong>El buff se fija al lanzar la flota</strong> (si expira en vuelo, se sigue aplicando).
@@ -1125,7 +1147,7 @@
 
     {* ============ PROBABILIDADES (ACTUALIZADAS) ============ *}
     <div class="cn_rates">
-        <h3>🎲 Probabilidades por rareza</h3>
+        <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M8.5 15.5h.01M15.5 15.5h.01M12 12h.01"/></svg> Probabilidades por rareza</h3>
         <div class="cn_rates_grid">
             <div class="cn_rate_card common">
                 <div class="rate_label">Común</div>
@@ -1152,7 +1174,7 @@
 
     {* ============ HISTORIAL ============ *}
     <div class="cn_history">
-        <h3>📜 Últimas aperturas</h3>
+        <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Últimas aperturas</h3>
 
         {if $history}
             {foreach $history as $h}
@@ -1198,7 +1220,7 @@
         var diff = expiresAt - now;
 
         if (diff <= 0) {
-            timerEl.textContent = '❌ Expirado';
+            timerEl.textContent = ' Expirado';
             timerEl.classList.add('urgent');
             // Recargar para que PHP actualice el estado (quitar el banner)
             setTimeout(function() { window.location.reload(); }, 1500);
@@ -1357,5 +1379,32 @@ button.iso_art:disabled { cursor: not-allowed; filter: grayscale(.65); opacity: 
 }
 </style>
 {/literal}
+
+{literal}
+<style>
+/* ═══ Adaptación WAR 3D de Contenedores (estilo Cartas de Héroe) ═══ */
+.cn_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.cn_buff_banner{background:rgba(10,16,32,.6); border:1px solid rgba(102,255,153,.35); border-radius:14px}
+.cn_buff_title{color:#66ff99; font-weight:800}
+.cn_info_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.iso_sec_title{color:#eaf2ff}
+.iso_card{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:16px; transition:.25s;
+	box-shadow:0 10px 22px rgba(0,0,0,.4); position:relative; overflow:hidden}
+.iso_card::before{content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(255,255,255,.07), transparent 45%); pointer-events:none}
+.iso_card:hover{transform:translateY(-5px); border-color:rgba(0,240,255,.55); box-shadow:0 16px 34px rgba(0,240,255,.18)}
+.iso_card .iso_art{cursor:pointer; transition:.2s; border-radius:10px}
+.iso_card .iso_art:hover{transform:scale(1.03)}
+.iso_card .iso_art:disabled{cursor:not-allowed; filter:grayscale(.7) brightness(.7)}
+.iso_body .lv{color:#8fa3c8}
+.iso_body .nm{color:#eaf2ff; font-weight:800}
+.iso_body .fg{color:#8fa3c8}
+.iso_code{color:#7ee9ff; font-weight:800; letter-spacing:1px}
+.iso_cnt{color:#ffd166; font-weight:900}
+@media (max-width:520px){ .cn_wrap{padding:11px} }
+</style>
+{/literal}
+
+</div>
 
 {/block}

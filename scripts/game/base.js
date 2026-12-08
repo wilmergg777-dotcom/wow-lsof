@@ -174,7 +174,7 @@ var Dialog      = {
         },
         
         PlanetAction: function() {
-                /* ✅ FIX v2.4.29: popup más alto (antes 400x180) — cabian los campos
+                /* FIX v2.4.29: popup más alto (antes 400x180) — cabian los campos
                    Renombrar/Abandonar y salia barra de scroll dentro del diálogo */
                 return Dialog.open('game.php?page=overview&mode=actions', 460, 320);
         },
@@ -331,10 +331,10 @@ $(function() {
     // ═══════════ CONFIGURACIÓN ═══════════
     var CHECK_INTERVAL   = 30000;               // Consultar servidor cada 30s
     var ALARM_SOUND_URL  = './styles/theme/gow/sounds/alarma.mp3';
-    var ALARM_DURATION   = 24000;               // 🔔 Suena 24 segundos exactos
-    var ALARM_COOLDOWN   = 30 * 60 * 1000;      // ⏸️ 30 minutos de silencio
+    var ALARM_DURATION = 24000; // Suena 24 segundos exactos
+    var ALARM_COOLDOWN = 30 * 60 * 1000; // 30 minutos de silencio
     var LASTPLAY_KEY     = 'astroio_alarm_last';// Cooldown (último play)
-    var ALARM_START_KEY  = 'astroio_alarm_start';// 🆕 Timestamp de inicio de la alarma actual
+    var ALARM_START_KEY = 'astroio_alarm_start';// Timestamp de inicio de la alarma actual
 
     // ═══════════ PERSISTENCIA EN LOCALSTORAGE ═══════════
     function readLastPlay() {
@@ -408,7 +408,7 @@ $(function() {
         alarmTimer = setTimeout(function() {
             stopAlarm();
             alarmIsSounding = false;
-            console.log('[AstroIO] 🔇 Alarma detenida.');
+            console.log('[AstroIO] Alarma detenida.');
         }, durationMs);
     }
 
@@ -440,7 +440,7 @@ $(function() {
         }
 
         var remaining = ALARM_DURATION - elapsed;
-        console.log('[AstroIO] 🔊 Alarma reanudada (' + Math.round(remaining / 1000) + 's restantes).');
+        console.log('[AstroIO] Alarma reanudada (' + Math.round(remaining / 1000) + 's restantes).');
         playAlarmForMs(remaining);
         return true;
     }
@@ -456,7 +456,7 @@ $(function() {
             try {
                 var data = JSON.parse(xhr.responseText);
 
-                // ✅ v3.9 — SOLO un ataque PvP REAL reactiva la sirena.
+                // v3.9 — SOLO un ataque PvP REAL reactiva la sirena.
                 // El endpoint ahora separa las banderas: hasAttack (misión
                 // 1/2/9 en ida de otro jugador), hasPve (eventos NPC) y
                 // hasSpy (espionaje). Antes espionaje + PVE + flotas en
@@ -492,8 +492,8 @@ $(function() {
                     return;
                 }
 
-                // 🔔 Toca sonar nueva alarma 24s
-                console.log('[AstroIO] 🔔 ALARMA: ' + (data.total||0) + ' ataque(s), ' + (data.spyTotal||0) + ' espionaje(s). Sonando 24s.');
+                // Toca sonar nueva alarma 24s
+                console.log('[AstroIO] ALARMA: ' + (data.total||0) + ' ataque(s), ' + (data.spyTotal||0) + ' espionaje(s). Sonando 24s.');
                 playAlarmFor24s();
 
             } catch (e) {
@@ -512,7 +512,7 @@ $(function() {
 
         createAudio();
 
-        // ─── ✅ v3.9 — YA NO se reanuda a ciegas al cargar la página ───
+        // ─── v3.9 — YA NO se reanuda a ciegas al cargar la página ───
         // Antes `resumeAlarmIfNeeded()` sonaba ANTES de preguntar al servidor:
         // si navegabas dentro de los 24s de una alarma vieja, la sirena
         // arrancaba aunque la amenaza ya no existiera. Ahora la reanudación
@@ -526,7 +526,7 @@ $(function() {
         // Desbloqueador de audio (los navegadores bloquean autoplay)
         var unlockAudio = function() {
             try {
-                // ✅ v3.9 — Desbloqueo SILENCIOSO (WebAudio): antes la sonda
+                // v3.9 — Desbloqueo SILENCIOSO (WebAudio): antes la sonda
                 // era audioAttack.play()+pause() y, con el mp3 ya en caché,
                 // se oía un fragmento real de la sirena al hacer cualquier
                 // click ("das un click y se activa la alarma"). Un buffer

@@ -1119,7 +1119,7 @@ class FleetFunctions
                 ), $newResParams));
 
                 // ============================================
-                // 🆕 v2.4.31 — Misiones de facción: send_fleet
+                // v2.4.31 — Misiones de facción: send_fleet
                 // ("Viento en Popa: Envía 3 flotas", "Rápido como el Rayo:
                 // Envía 10 flotas", "Huracán/Torbellino"). Antes enviar flotas
                 // nunca recibía progreso. Cuenta toda flota ENVIADA excepto

@@ -1,5 +1,16 @@
 {block name="title" prepend}Referidos{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{* ===== v2.8 — NAVEGACIÓN COMPARTIDA (Referidos · Contenedores) ===== *}
+<div class="ws-cats commnav">
+    <a href="game.php?page=referral" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Referidos</a>
+    {if isModuleAvailable($smarty.const.MODULE_CONTAINERS)}<a href="game.php?page=containers" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores</a>{/if}
+</div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.referral.default.tpl === *}
 {literal}
 <style>
@@ -97,7 +108,7 @@
 
     <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-users"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div class="aui_hero_title">
             <h2>Programa de Referidos</h2>
             <div class="sub">Invita jugadores con tu <b>c&oacute;digo</b> y gana comisiones del <b>3%</b> en NTX-20</div>
@@ -302,5 +313,7 @@ function toggleMoreRefs() {
     }
 }
 </script>
+
+</div>
 
 {/block}

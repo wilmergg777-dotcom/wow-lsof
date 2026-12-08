@@ -50,13 +50,13 @@
  *  - El resto de monedas (metal/crystal/deuterium/darkmatter)
  *    NO se ven afectadas: van al planeta o a users como siempre.
  *
- * ⚠️ IMPORTANTE PARA EL ADMIN:
+ * IMPORTANTE PARA EL ADMIN:
  *  - Las rifas se configuran SIEMPRE en "valor base" (NTX-20 equivalente).
  *  - Si un QVAPAY gana, recibe premio × 2 en UNTX-20.
  *    Ej: premio "1000 NTX-20" → QVAPAY recibe 2000 UNTX-20.
  *  - Configurá los premios pensando en esta escala.
  *
- * ⚠️ SOBRE NORIUM:
+ * SOBRE NORIUM:
  *  - `uni1_planets.norium` es el recurso del planeta (producción, minas).
  *  - `uni1_users.norium` existe pero es un pool distinto NO usado aquí.
  *    Si tu economía global usa users.norium, avísame para cambiarlo.
@@ -215,7 +215,7 @@ class RaffleHelper
      * Devuelve true si alteró la tabla. Si la columna NO es ENUM
      * (es VARCHAR/TEXT/etc.) no hace nada (no hace falta).
      *
-     * ⚠️ Nota: el parser de valores usa /'([^']*)'/ que asume valores
+     * Nota: el parser de valores usa /'([^']*)'/ que asume valores
      *    ENUM sin comillas escapadas dentro. Para los tipos de recurso
      *    (metal, norium, germanium...) es seguro. Si en el futuro algún
      *    valor ENUM contiene una comilla simple, habría que mejorar el
@@ -414,7 +414,7 @@ class RaffleHelper
             'deuterium'  => ['nombre' => 'Deuterio',       'icon' => 'D',  'color' => '#66ff99'],
             'darkmatter' => ['nombre' => 'Materia Oscura', 'icon' => 'MO', 'color' => '#aa44ff'],
             'ntx20'      => ['nombre' => 'NTX-20',         'icon' => 'N',  'color' => '#ffaa33'],
-            // ✅ v3.2 — nuevos recursos
+            // v3.2 — nuevos recursos
             'norium'     => ['nombre' => 'Norio',          'icon' => 'Nr', 'color' => '#aa66ff'],
             'germanium'  => ['nombre' => 'Germanio',       'icon' => 'Ge', 'color' => '#ffaa44'],
         ];
@@ -654,7 +654,7 @@ class RaffleHelper
             'ntx20'      => 'NTX-20',
             'vip'        => 'dias VIP',
             'pase'       => 'niveles de Pase',
-            // ✅ v3.2 — nuevos recursos
+            // v3.2 — nuevos recursos
             'norium'     => 'Norio',
             'germanium'  => 'Germanio',
         ];
@@ -745,7 +745,7 @@ class RaffleHelper
         }
 
         if ($moneda === 'ntx20') {
-            // 🆕 v3.0 — Leer de la columna del riel del jugador
+            // v3.0 — Leer de la columna del riel del jugador
             $col = self::getPhysicalColumn($userId);
             $row = $db->selectSingle(
                 "SELECT `".$col."` AS saldo FROM `" . $prefix . "users` WHERE id = :uid",
@@ -754,7 +754,7 @@ class RaffleHelper
             return isset($row['saldo']) ? (int)$row['saldo'] : 0;
         }
 
-        // ✅ v3.2 — norium y germanium son recursos de planeta
+        // v3.2 — norium y germanium son recursos de planeta
         $cols = ['metal', 'crystal', 'deuterium', 'norium', 'germanium'];
         if (!in_array($moneda, $cols)) {
             $moneda = 'metal';
@@ -796,7 +796,7 @@ class RaffleHelper
             return ['ok' => false, 'msg' => 'Ya hay 5 rifas activas (maximo)'];
         }
 
-        // ✅ v3.2 — norium y germanium como monedas válidas
+        // v3.2 — norium y germanium como monedas válidas
         $monedasValidas = ['metal', 'crystal', 'deuterium', 'darkmatter', 'ntx20', 'norium', 'germanium'];
         if (!in_array($data['moneda'], $monedasValidas)) {
             return ['ok' => false, 'msg' => 'Moneda invalida'];
@@ -807,7 +807,7 @@ class RaffleHelper
             return ['ok' => false, 'msg' => 'Duracion invalida'];
         }
 
-        // ✅ v3.3 — AUTOCURA DE ENUMs ANTES del primer INSERT.
+        // v3.3 — AUTOCURA DE ENUMs ANTES del primer INSERT.
         // En v3.2 se autocuraba 'lugar' DESPUÉS del INSERT del raffle,
         // por eso al crear con moneda='germanium' el INSERT fallaba con
         // "Data truncated for column 'moneda'" (o 'tipo' al insertar
@@ -846,7 +846,7 @@ class RaffleHelper
         if (!empty($data['premios']) && is_array($data['premios'])) {
             $orden = 1;
             foreach ($data['premios'] as $p) {
-                // ✅ v4.0 — Lugar explícito por premio: VARIOS premios pueden
+                // v4.0 — Lugar explícito por premio: VARIOS premios pueden
                 // compartir el MISMO lugar (todos se los lleva el mismo
                 // boleto ganador). 0 = auto → sigue la secuencia 1,2,3...
                 $lugar = isset($p['lugar']) ? (int)$p['lugar'] : 0;
@@ -873,7 +873,7 @@ class RaffleHelper
                 $orden++;
             }
 
-            // ✅ v4.0 — Sincronizar cantidad_lugares con los lugares REALES
+            // v4.0 — Sincronizar cantidad_lugares con los lugares REALES
             // (si el admin puso 3 lugares pero definió premios en 1,1,1,2 la
             // rifa tiene 2 lugares ganadores, no 3).
             $rowLugares = $db->selectSingle(
@@ -943,7 +943,7 @@ class RaffleHelper
             return ['ok' => false, 'msg' => 'Maximo 20 premios por rifa'];
         }
 
-        // ✅ v3.2 — norium y germanium como tipos de premio válidos
+        // v3.2 — norium y germanium como tipos de premio válidos
         $monedasValidas = ['metal', 'crystal', 'deuterium', 'darkmatter', 'ntx20', 'norium', 'germanium'];
         $limpios = [];
         foreach ($premios as $p) {
@@ -965,7 +965,7 @@ class RaffleHelper
             return ['ok' => false, 'msg' => 'Debes definir al menos 1 premio'];
         }
 
-        // ✅ v3.3 — AUTOCURA DE ENUMs + columna 'lugar' ANTES del DELETE/INSERT.
+        // v3.3 — AUTOCURA DE ENUMs + columna 'lugar' ANTES del DELETE/INSERT.
         self::ensureLugarColumn($adminId);
         self::ensurePrizeTipoEnum($adminId);
         self::ensureRaffleMonedaEnum($adminId);
@@ -1060,7 +1060,7 @@ class RaffleHelper
             $moneda = $raffle['moneda'];
             $precioBase = (int)$raffle['precio_boleto'];
 
-            // 🆕 v3.0 — Detectar riel del jugador (solo importa si moneda === 'ntx20')
+            // v3.0 — Detectar riel del jugador (solo importa si moneda === 'ntx20')
             $isIntl     = ($moneda === 'ntx20') ? self::isIntl($userId) : false;
             $colBalance = $isIntl ? 'untx20' : 'ntx20';
             $monedaLbl  = $isIntl ? 'UNTX-20' : 'NTX-20';
@@ -1087,7 +1087,7 @@ class RaffleHelper
                     $GLOBALS['USER']['darkmatter'] = $nuevoSaldo;
                 }
             } elseif ($moneda === 'ntx20') {
-                // 🆕 v3.0 — Cobra de la columna del riel
+                // v3.0 — Cobra de la columna del riel
                 $row = $db->selectSingle(
                     "SELECT `".$colBalance."` AS saldo FROM `" . $prefix . "users` 
                      WHERE id = :uid FOR UPDATE",
@@ -1117,7 +1117,7 @@ class RaffleHelper
                 }
             } else {
                 // ============ MONEDAS EN uni1_planets (planeta principal) ============
-                // ✅ v3.2 — norium y germanium incluidos
+                // v3.2 — norium y germanium incluidos
                 $cols = ['metal', 'crystal', 'deuterium', 'norium', 'germanium'];
                 if (!in_array($moneda, $cols)) throw new Exception('Moneda invalida');
 
@@ -1155,7 +1155,7 @@ class RaffleHelper
 
             $numBoleto = (int)$raffle['boletos_vendidos'] + 1;
 
-            // 🆕 v3.0 — Guardar la moneda REAL usada (untx20 si es QVAPAY)
+            // v3.0 — Guardar la moneda REAL usada (untx20 si es QVAPAY)
             $monedaPagada = ($moneda === 'ntx20' && $isIntl) ? 'untx20' : $moneda;
 
             $db->insert(
@@ -1237,7 +1237,7 @@ class RaffleHelper
                 return ['ok' => true, 'msg' => 'Sin boletos'];
             }
 
-            // ✅ v4.0 — Agrupar premios por LUGAR: todos los premios del
+            // v4.0 — Agrupar premios por LUGAR: todos los premios del
             // mismo lugar se los lleva el MISMO boleto ganador (antes 1 fila
             // = 1 lugar, así que dar varios premios al 1er lugar era
             // imposible). Premios legacy con lugar=0 caen a su orden.
@@ -1332,7 +1332,7 @@ class RaffleHelper
 
             // ==========================================================
             //  ENTREGA DE PREMIOS DENTRO DE LA TRANSACCION
-            //  ✅ v4.0 — todos los premios del lugar de cada ganador
+            // v4.0 — todos los premios del lugar de cada ganador
             // ==========================================================
             foreach ($ganadores as $g) {
                 foreach ($g['premios'] as $prize) {
@@ -1353,7 +1353,7 @@ class RaffleHelper
             $pdo->commit();
 
             foreach ($ganadores as $g) {
-                // ✅ v4.0 — un SOLO mensaje por ganador, con TODOS los
+                // v4.0 — un SOLO mensaje por ganador, con TODOS los
                 // premios de su lugar listados
                 self::notifyWinner(
                     $g['user_id'], $raffle, $g['premio'], $g['boleto'],
@@ -1397,7 +1397,7 @@ class RaffleHelper
             $colBalance = $isIntl ? 'untx20' : 'ntx20';
             $monedaLbl  = $isIntl ? 'UNTX-20' : 'NTX-20';
 
-            // 🆕 v3.0 — Cantidad ×2 si QVAPAY
+            // v3.0 — Cantidad ×2 si QVAPAY
             $cantidadReal = $isIntl ? ($cantidadBase * self::UNTX_MULTIPLIER) : $cantidadBase;
 
             $db->update(
@@ -1458,7 +1458,7 @@ class RaffleHelper
         $planetId = (int)$planeta['id'];
 
         // 3) METAL / CRISTAL / DEUTERIO / NORIO / GERMANIO -> planeta principal
-        // ✅ v3.2 — norium y germanium incluidos
+        // v3.2 — norium y germanium incluidos
         if (in_array($tipo, ['metal', 'crystal', 'deuterium', 'norium', 'germanium'])) {
             $col = $tipo;
             $db->update(
@@ -1537,10 +1537,10 @@ class RaffleHelper
         $db = self::db();
         $prefix = self::prefix();
 
-        // 🆕 v3.0 — Texto del premio con moneda del riel
+        // v3.0 — Texto del premio con moneda del riel
         $premioTexto = self::getPremioTexto($prize, $userId);
 
-        // ✅ v4.0 — si el lugar tenía VARIOS premios, se listan todos
+        // v4.0 — si el lugar tenía VARIOS premios, se listan todos
         if (!empty($premiosExtra) && is_array($premiosExtra)) {
             $lineas = ['  · ' . $premioTexto];
             foreach ($premiosExtra as $p2) {
@@ -1609,7 +1609,7 @@ class RaffleHelper
                 'premio_texto'     => $r['premio_principal'],
                 'premios_resumen'  => $r['premios_resumen'],   // v2.4.22 - todos los premios
                 'lugares'          => count($r['premios_por_lugar']),  // v2.4.22
-                'precio_boleto'    => $r['precio_boleto_real'],  // 🆕 v3.0 — ya ajustado
+                'precio_boleto' => $r['precio_boleto_real'], // v3.0 — ya ajustado
                 'moneda_nombre'    => $r['moneda_nombre'],
                 'moneda_icon'      => $r['moneda_icon'],
                 'moneda_color'     => $r['moneda_color'],

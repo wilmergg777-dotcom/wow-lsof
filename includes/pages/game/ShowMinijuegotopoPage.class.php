@@ -84,7 +84,7 @@ class ShowMinijuegotopoPage extends AbstractGamePage
                 'score'       => (int) MinijuegoTopoHelper::getConfig('topo_reward_'.$i.'_score', 0),
                 'mo'          => (int) MinijuegoTopoHelper::getConfig('topo_reward_'.$i.'_mo', 0),
                 'chest'       => (int) MinijuegoTopoHelper::getConfig('topo_reward_'.$i.'_chest_chance', 0),
-                'chest_fixed' => (int) MinijuegoTopoHelper::getConfig('topo_reward_'.$i.'_chest_fixed', 0) // 🔥 NUEVO
+                'chest_fixed' => (int) MinijuegoTopoHelper::getConfig('topo_reward_'.$i.'_chest_fixed', 0) // NUEVO
             );
         }
 

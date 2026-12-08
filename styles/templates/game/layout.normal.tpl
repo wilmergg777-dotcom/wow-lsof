@@ -1,6 +1,6 @@
 {* ============================================================
    ASTROIO v8.2 — LAYOUT NORMAL LOGIN 
-   - ✅ FIX: Añadidos los includes de header y navigation.
+   - FIX: Añadidos los includes de header y navigation.
    - Ocultada la barra azul superior (.box-inner-header).
    - Borde naranja y fondo oscuro idénticos al index.
    ============================================================ *}
@@ -15,12 +15,12 @@ body:not(#index) #content { max-width: 1100px; margin: 0 auto; padding-top: 20px
 body:not(#index) .box-out,
 body:not(#index) .box-inner { border-collapse: collapse; width: 100%; }
 
-/* ✅ FIX: Ocultar cabeceras, footers y laterales (incluyendo la barra azul) */
+/* FIX: Ocultar cabeceras, footers y laterales (incluyendo la barra azul) */
 body:not(#index) .box-out tr.box-out-header,
 body:not(#index) .box-out tr.box-out-footer,
 body:not(#index) .box-out td.box-out-content-left,
 body:not(#index) .box-out td.box-out-content-right,
-body:not(#index) .box-inner tr.box-inner-header, /* 🔥 Oculta la barra azul "REGISTRO" */
+body:not(#index) .box-inner tr.box-inner-header, /* Oculta la barra azul "REGISTRO" */
 body:not(#index) .box-inner td.box-inner-header-center,
 body:not(#index) .box-inner td.box-inner-content-left,
 body:not(#index) .box-inner td.box-inner-content-right,
@@ -28,7 +28,7 @@ body:not(#index) .box-inner tr.box-inner-footer {
     display: none !important; 
 }
 
-/* ✅ FIX: Estilo idéntico al index (fondo oscuro y borde naranja) */
+/* FIX: Estilo idéntico al index (fondo oscuro y borde naranja) */
 body:not(#index) td.box-inner-content-center {
     background: rgba(10, 15, 25, 0.9) !important;
     backdrop-filter: blur(10px);

@@ -3,10 +3,10 @@
  * ReferralHelper — Lógica del sistema de referidos
  * AstroIO v5.0 (unificado, SOLO CÓDIGO, sin links)
  *
- * ✅ Sistema único: solo código de referido (8 hex)
- * ✅ Eliminado: getReferralLink(), getReferralLinkByCode()
- * ✅ Eliminado: dependencias de config nativa (ref_bonus, ref_active)
- * ✅ Nuevo: getUserIdByCode() optimizado + validateCode() + resolveReferrerId()
+ * Sistema único: solo código de referido (8 hex)
+ * Eliminado: getReferralLink(), getReferralLinkByCode()
+ * Eliminado: dependencias de config nativa (ref_bonus, ref_active)
+ * Nuevo: getUserIdByCode() optimizado + validateCode() + resolveReferrerId()
  *
  * v5.0 (2026-10-07):
  *  - Ya no se usan links de referido. Solo código.

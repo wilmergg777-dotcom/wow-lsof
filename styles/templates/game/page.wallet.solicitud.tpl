@@ -1,5 +1,10 @@
 {block name="title" prepend}Detalle de Solicitud{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.solicitud.tpl === *}
 {literal}
 <style>
@@ -466,7 +471,7 @@
         {* ─── HEADER ─────────────────────────────────────── *}
         <div class="astrowalsol_header">
             <div>
-                <span class="astrowalsol_title">📋 Solicitud</span>
+                <span class="astrowalsol_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Solicitud</span>
                 <span class="astrowalsol_id">#{$solicitud.id}</span>
             </div>
             <span class="astrowalsol_badge {$solicitud.estado_clase}">
@@ -477,21 +482,21 @@
         {* ─── FEEDBACK ───────────────────────────────────── *}
         {if $feedback_error}
             <div class="astrowalsol_alerta astrowalsol_alerta_error">
-                <strong>❌ Error</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Error</strong>
                 {$feedback_error|escape:'html'}
             </div>
         {/if}
 
         {if $feedback_ok == 'comprobante_enviado'}
             <div class="astrowalsol_alerta astrowalsol_alerta_ok">
-                <strong>✅ Comprobante enviado</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Comprobante enviado</strong>
                 Tu ID de transferencia fue registrado. El admin lo verificará y te notificará.
             </div>
         {/if}
 
         {if $feedback_ok == 'solicitud_cancelada'}
             <div class="astrowalsol_alerta astrowalsol_alerta_info">
-                <strong>ℹ️ Solicitud cancelada</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Solicitud cancelada</strong>
                 Tu solicitud fue cancelada correctamente. Podés crear una nueva cuando quieras.
             </div>
         {/if}
@@ -499,7 +504,7 @@
         {* ─── ESTADO: rechazada / cancelada / expirada ───── *}
         {if $solicitud.estado == 'rechazada'}
             <div class="astrowalsol_alerta astrowalsol_alerta_error">
-                <strong>❌ Solicitud rechazada</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Solicitud rechazada</strong>
                 {$solicitud.motivo|escape:'html'|default:'Sin motivo especificado.'}
                 <br><br>
                 ¿Tenés dudas? Abrí un ticket en el foro para que un admin te explique.
@@ -508,14 +513,14 @@
 
         {if $solicitud.estado == 'cancelada'}
             <div class="astrowalsol_alerta astrowalsol_alerta_warn">
-                <strong>🚫 Solicitud cancelada</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> Solicitud cancelada</strong>
                 {$solicitud.motivo|escape:'html'|default:'Sin motivo especificado.'}
             </div>
         {/if}
 
         {if $solicitud.estado == 'expirada'}
             <div class="astrowalsol_alerta astrowalsol_alerta_warn">
-                <strong>⌛ Solicitud expirada</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Solicitud expirada</strong>
                 {$solicitud.motivo|escape:'html'|default:'La solicitud expiró por inactividad.'}
             </div>
         {/if}
@@ -523,8 +528,8 @@
         {* ─── ESTADO: completada ─────────────────────────── *}
         {if $solicitud.estado == 'completada'}
             <div class="astrowalsol_alerta astrowalsol_alerta_ok">
-                <strong>✅ ¡Inversión completada!</strong>
-                Recibiste <strong>💲 {$solicitud.nxt20_entregado} NXT-20</strong> en tu cuenta.
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ¡Inversión completada!</strong>
+                Recibiste <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> {$solicitud.nxt20_entregado} NXT-20</strong> en tu cuenta.
                 Ya podés usarlos en el juego o retirarlos cuando quieras.
             </div>
         {/if}
@@ -532,7 +537,7 @@
         {* ─── ESTADO: esperando admin ───────────────────── *}
         {if $solicitud.estado == 'pendiente_sin_asignar'}
             <div class="astrowalsol_alerta astrowalsol_alerta_info">
-                <strong>⏳ Esperando ser tomada por un admin</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Esperando ser tomada por un admin</strong>
                 Tu solicitud está en la cola. En cuanto un admin la tome,
                 te enviará los datos bancarios para hacer la transferencia.
             </div>
@@ -541,7 +546,7 @@
         {* ─── ESTADO: admin asignado ─────────────────────── *}
         {if $solicitud.estado == 'pendiente_asignada'}
             <div class="astrowalsol_alerta astrowalsol_alerta_info">
-                <strong>👤 Admin asignado</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Admin asignado</strong>
                 Un administrador ya tomó tu solicitud. En breve recibirás
                 los datos bancarios para hacer la transferencia.
             </div>
@@ -550,7 +555,7 @@
         {* ─── ESTADO: verificación ───────────────────────── *}
         {if $solicitud.estado == 'pendiente_verificacion'}
             <div class="astrowalsol_alerta astrowalsol_alerta_info">
-                <strong>🔍 Verificando tu pago</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Verificando tu pago</strong>
                 Tu comprobante fue recibido. El admin está verificando la transferencia.
                 Recibirás una notificación cuando se confirme.
             </div>
@@ -563,7 +568,7 @@
                 <div class="astrowalsol_card_value kyber">{$solicitud.cantidad_kyber} <small style="font-size:10px;color:#7a8ba0;">Kyber</small></div>
             </div>
             <div class="astrowalsol_card">
-                <div class="astrowalsol_card_label">💲 NXT-20 a recibir</div>
+                <div class="astrowalsol_card_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 a recibir</div>
                 <div class="astrowalsol_card_value nxt">{$solicitud.nxt20_entregado}</div>
             </div>
             <div class="astrowalsol_card">
@@ -581,26 +586,26 @@
         {* ─── DATOS BANCARIOS (solo si corresponde) ──────── *}
         {if $mostrar_banco}
             <div class="astrowalsol_banco">
-                <h3 class="astrowalsol_banco_title">💳 Datos para tu transferencia</h3>
+                <h3 class="astrowalsol_banco_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Datos para tu transferencia</h3>
 
                 <div class="astrowalsol_banco_row">
-                    <span class="astrowalsol_banco_label">💳 Tarjeta magnética</span>
+                    <span class="astrowalsol_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Tarjeta magnética</span>
                     <span class="astrowalsol_banco_value">{$solicitud.admin_tarjeta|escape:'html'}</span>
                 </div>
 
                 <div class="astrowalsol_banco_row">
-                    <span class="astrowalsol_banco_label">📱 Teléfono</span>
+                    <span class="astrowalsol_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Teléfono</span>
                     <span class="astrowalsol_banco_value">{$solicitud.admin_telefono|escape:'html'}</span>
                 </div>
 
                 <div class="astrowalsol_banco_row">
-                    <span class="astrowalsol_banco_label">💰 Monto a transferir</span>
+                    <span class="astrowalsol_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Monto a transferir</span>
                     <span class="astrowalsol_banco_value highlight">{$solicitud.cantidad_kyber} Kyber equivalente</span>
                 </div>
 
                 {if $solicitud.referencia}
                 <div class="astrowalsol_banco_row">
-                    <span class="astrowalsol_banco_label">🔢 ID de transferencia enviado</span>
+                    <span class="astrowalsol_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> ID de transferencia enviado</span>
                     <span class="astrowalsol_banco_value">{$solicitud.referencia|escape:'html'}</span>
                 </div>
                 {/if}
@@ -610,10 +615,10 @@
         {* ─── FORMULARIO SUBIR COMPROBANTE ───────────────── *}
         {if $puede_subir_comprobante}
             <div class="astrowalsol_section">
-                <h3 class="astrowalsol_section_title">📤 Subir comprobante de transferencia</h3>
+                <h3 class="astrowalsol_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Subir comprobante de transferencia</h3>
 
                 <div class="astrowalsol_alerta astrowalsol_alerta_info" style="margin-top:0;">
-                    <strong>ℹ️ ¿Cómo proceder?</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Cómo proceder?</strong>
                     1. Hacé la transferencia desde tu banco.<br>
                     2. Copiá el <strong>ID/número de operación</strong> que te dio el banco.<br>
                     3. Pegalo abajo y enviá el comprobante.<br>
@@ -624,7 +629,7 @@
                     <input type="hidden" name="id" value="{$solicitud.id}">
 
                     <div class="astrowalsol_form_group">
-                        <label class="astrowalsol_form_label">🔢 ID de transferencia</label>
+                        <label class="astrowalsol_form_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> ID de transferencia</label>
                         <input 
                             type="text" 
                             name="transferencia_id" 
@@ -643,7 +648,7 @@
                     <div style="text-align:center; margin-top:14px;">
                         <button type="submit" class="astrowalsol_btn astrowalsol_btn_ok"
                                 onclick="return confirm('¿Enviar comprobante?\n\nAsegurate de que el ID sea correcto.');">
-                            ✅ Enviar comprobante
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Enviar comprobante
                         </button>
                     </div>
                 </form>
@@ -653,7 +658,7 @@
         {* ─── TIMELINE DE LOGS ───────────────────────────── *}
         {if $logs|@count > 0}
             <div class="astrowalsol_section">
-                <h3 class="astrowalsol_section_title">📜 Historial de la solicitud</h3>
+                <h3 class="astrowalsol_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de la solicitud</h3>
 
                 <ul class="astrowalsol_timeline">
                     {foreach $logs as $log}
@@ -674,12 +679,12 @@
         <div class="astrowalsol_actions">
 
             <a href="game.php?page=wallet" class="astrowalsol_btn astrowalsol_btn_gray">
-                ← Volver al Wallet
+                <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al Wallet
             </a>
 
             {if $puede_cancelar}
                 <a href="#modal_cancelar" class="astrowalsol_btn astrowalsol_btn_danger">
-                    🔴 Cancelar solicitud
+                    <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> Cancelar solicitud
                 </a>
             {/if}
 
@@ -690,7 +695,7 @@
             <div id="modal_cancelar" class="astrowalsol_modal_bg">
                 <div class="astrowalsol_modal">
                     <a href="#" class="astrowalsol_modal_close">×</a>
-                    <h4 class="astrowalsol_modal_title">🔴 Cancelar Solicitud #{$solicitud.id}</h4>
+                    <h4 class="astrowalsol_modal_title"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> Cancelar Solicitud #{$solicitud.id}</h4>
 
                     <p style="font-size:11px; color:#c8d6e5; margin:0 0 10px 0; line-height:1.6;">
                         Si cancelás ahora:
@@ -727,6 +732,8 @@
         {/if}
 
     </div>
+</div>
+
 </div>
 
 {/block}

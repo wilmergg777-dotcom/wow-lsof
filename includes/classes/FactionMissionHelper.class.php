@@ -114,7 +114,7 @@ class FactionMissionHelper
     }
 
     /**
-     * 🆕 v2.4.31 — Conveniencia: registra el progreso en la misión PERSONAL
+     * v2.4.31 — Conveniencia: registra el progreso en la misión PERSONAL
      * y en la GLOBAL de la facción a la vez. Antes solo las acciones
      * deliver_* recibían progreso (ShowFactionPage); las misiones de
      * acción (destroy_units, send_fleet, expedition, espionage,
@@ -150,7 +150,7 @@ class FactionMissionHelper
     }
 
     /**
-     * 🆕 v2.4.31 — Log silencioso a cache/factionmission_error.log
+     * v2.4.31 — Log silencioso a cache/factionmission_error.log
      */
     private static function logProgressError($scope, $userId, $actionType, $amount, $e)
     {
@@ -569,7 +569,7 @@ class FactionMissionHelper
                 $planetId = (int) ($planet['id'] ?? 0);
                 if ($planetId <= 0) return false;
 
-                // 🛡️ LÓGICA DE VALIDACIÓN (Copiada del BattlePass)
+                // LÓGICA DE VALIDACIÓN (Copiada del BattlePass)
                 if (self::cumpleRequisitos($userId, $planetId, $itemId)) {
                     // El jugador cumple los requisitos → Le damos la nave/defensa
                     $column = $resource[$itemId] ?? null;
@@ -585,7 +585,7 @@ class FactionMissionHelper
                     }
                     return true;
                 } else {
-                    // ❌ NO cumple los requisitos → Le damos RECURSOS EQUIVALENTES
+                    // NO cumple los requisitos → Le damos RECURSOS EQUIVALENTES
                     $p = $GLOBALS['pricelist'][$itemId] ?? null;
                     if (!$p) return false;
 

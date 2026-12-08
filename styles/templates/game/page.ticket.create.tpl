@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.ti_create_head} - {$LNG.lm_support}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO TICKET CREATE v3.0 — Estilo Xnova moderno (glassmorphism)
@@ -9,7 +14,7 @@
      - Inputs/selects/textarea con radius 8px + focus translateY
      - Botón submit con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: validate[required], ids, name, jQuery Validation Engine intactos
+     - CRÍTICO: validate[required], ids, name, jQuery Validation Engine intactos
    ============================================================ *}
 
 <style>
@@ -194,7 +199,7 @@
 
 	<div class="astrotkc_panel">
 
-		<span class="astrotkc_section_title">🎫 {$LNG.ti_create_head}</span>
+		<span class="astrotkc_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> {$LNG.ti_create_head}</span>
 
 		<form action="game.php?page=ticket&mode=send" method="post" id="form">
 			<input type="hidden" name="id" value="0">
@@ -249,4 +254,6 @@ $(document).ready(function() {
 	$("#form").validationEngine('attach');
 });
 </script>
+</div>
+
 {/block}

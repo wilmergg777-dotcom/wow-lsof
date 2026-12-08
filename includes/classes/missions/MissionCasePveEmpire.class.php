@@ -314,7 +314,7 @@ class MissionCasePveEmpire extends MissionFunctions implements Mission
         }
 
         // ============================================
-        // 🆕 v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
+        // v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
         // Atacar el Imperio Caído destruye unidades NPC: ahora CUENTAN para
         // los eventos "Destruye N unidades" y las misiones de facción
         // destroy_units / destroy_ships_large (antes nunca progresaban).

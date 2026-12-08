@@ -63,7 +63,7 @@ class ShowBattlepassPage extends AbstractGamePage
         $tiempo    = BattlePassHelper::getTiempoRestante();
         $vipActivo = BattlePassHelper::esVipActivo($userId);
 
-        // 🆕 v1.5: Detectar método de pago del jugador
+        // v1.5: Detectar método de pago del jugador
         $method = BattlePassHelper::getPlayerMethod($userId);
 
         // WAR 3D: el riel WAR solo esta activo con temporada de guerra activa
@@ -114,26 +114,26 @@ class ShowBattlepassPage extends AbstractGamePage
             // Preparar datos de recompensa normal
             if ($data['es_cofre_normal']) {
                 $recompensaNormal = [
-                    'icono'    => '🎁',
+                    'icono' => '',
                     'texto'    => 'COFRE',
                     'cantidad' => 0,
                     'nombre'   => 'Cofre'
                 ];
             } else {
-                // 🆕 Pasar $method a formatearRecompensa
+                // Pasar $method a formatearRecompensa
                 $recompensaNormal = $this->formatearRecompensa($data['normal_reward'], $method);
             }
 
             // Preparar datos de recompensa VIP
             if ($data['es_cofre_vip']) {
                 $recompensaVip = [
-                    'icono'    => '🎁',
+                    'icono' => '',
                     'texto'    => 'COFRE VIP',
                     'cantidad' => 0,
                     'nombre'   => 'Cofre VIP'
                 ];
             } else {
-                // 🆕 Pasar $method a formatearRecompensa
+                // Pasar $method a formatearRecompensa
                 $recompensaVip = $this->formatearRecompensa($data['vip_reward'], $method);
             }
 
@@ -193,7 +193,7 @@ class ShowBattlepassPage extends AbstractGamePage
             'msgSuccess'        => $this->getMsgSuccess(),
             'msgError'          => $this->getMsgError(),
             'esAlternativa'     => $this->esAlternativa(),
-            // 🆕 v1.5
+            // v1.5
             'metodo_retiro'     => $method,
             'moneda'            => BattlePassHelper::getCurrencyLabel($method),
         ]);
@@ -348,7 +348,7 @@ class ShowBattlepassPage extends AbstractGamePage
     }
 
     /* ============================================================
-     * 🆕 v1.5 — FORMATEAR RECOMPENSA CON DOBLE RIEL
+     * v1.5 — FORMATEAR RECOMPENSA CON DOBLE RIEL
      *
      * $method: 'CUP' o 'QVAPAY'
      * - Si es QVAPAY y la recompensa es NTX-20, mostrar UNTX-20 (x2).
@@ -357,7 +357,7 @@ class ShowBattlepassPage extends AbstractGamePage
     {
         if (!$recompensa) {
             return [
-                'icono'    => '❓',
+                'icono' => '',
                 'texto'    => '???',
                 'cantidad' => 0,
                 'nombre'   => '???'
@@ -373,7 +373,7 @@ class ShowBattlepassPage extends AbstractGamePage
                 $cantFinal = $esInternacional ? ($cantBase * 2) : $cantBase;
                 $moneda = $esInternacional ? 'UNTX-20' : 'NTX-20';
                 return [
-                    'icono'    => '🪙',
+                    'icono' => '',
                     'texto'    => '+' . $cantFinal . ' ' . $moneda,
                     'cantidad' => $cantFinal,
                     'nombre'   => $moneda
@@ -381,10 +381,10 @@ class ShowBattlepassPage extends AbstractGamePage
 
             case 'recurso':
                 $recurso = $recompensa['recurso'];
-                // 🆕 v2.4.14 — iconos/nombres de Norio y Germanio
-                $iconos  = ['metal' => '⛏️', 'crystal' => '💎', 'deuterium' => '🧪', 'norium' => '🛢️', 'germanium' => '🔷'];
+                // v2.4.14 — iconos/nombres de Norio y Germanio
+                $iconos = ['metal' => '', 'crystal' => '', 'deuterium' => '', 'norium' => '', 'germanium' => ''];
                 $nombres = ['metal' => 'Metal', 'crystal' => 'Cristal', 'deuterium' => 'Deuterio', 'norium' => 'Norium', 'germanium' => 'Germanio'];
-                $icono   = $iconos[$recurso]  ?? '📦';
+                $icono = $iconos[$recurso] ?? '';
                 $nombre  = $nombres[$recurso] ?? ucfirst($recurso);
                 $cant    = (int)$recompensa['cantidad'];
                 $abrev   = $this->abreviarNumero($cant);
@@ -399,7 +399,7 @@ class ShowBattlepassPage extends AbstractGamePage
                 $cant   = (int)$recompensa['cantidad'];
                 $nombre = BattlePassHelper::nombreLegible($recompensa['columna'], 'nave');
                 return [
-                    'icono'    => '🚀',
+                    'icono' => '',
                     'texto'    => '+' . $cant . ' ' . $nombre,
                     'cantidad' => $cant,
                     'nombre'   => $nombre
@@ -409,7 +409,7 @@ class ShowBattlepassPage extends AbstractGamePage
                 $cant   = (int)$recompensa['cantidad'];
                 $nombre = BattlePassHelper::nombreLegible($recompensa['columna'], 'defensa');
                 return [
-                    'icono'    => '🛡️',
+                    'icono' => '',
                     'texto'    => '+' . $cant . ' ' . $nombre,
                     'cantidad' => $cant,
                     'nombre'   => $nombre
@@ -421,7 +421,7 @@ class ShowBattlepassPage extends AbstractGamePage
                 $moneda = $esInternacional ? 'UNTX-20' : 'NTX-20';
                 $nave = BattlePassHelper::nombreLegible($recompensa['nave'], 'nave');
                 return [
-                    'icono'    => '🎁',
+                    'icono' => '',
                     'texto'    => 'COFRE VIP FINAL',
                     'cantidad' => $cantFinal,
                     'nombre'   => 'Cofre VIP Final (' . $cantFinal . ' ' . $moneda . ' + ' . $nave . ')'
@@ -429,7 +429,7 @@ class ShowBattlepassPage extends AbstractGamePage
         }
 
         return [
-            'icono'    => '🎁',
+            'icono' => '',
             'texto'    => 'Premio',
             'cantidad' => 0,
             'nombre'   => 'Premio'
@@ -450,14 +450,14 @@ class ShowBattlepassPage extends AbstractGamePage
             case 'war_coin':
                 $cant = (int)$recompensa['cantidad'];
                 return [
-                    'icono'    => '💰',
+                    'icono' => '',
                     'texto'    => '+' . $this->abreviarNumero($cant) . ' Monedas de Guerra',
                     'cantidad' => $cant,
                     'nombre'   => 'Monedas de Guerra'
                 ];
             case 'war_chest':
                 return [
-                    'icono'    => '🎁',
+                    'icono' => '',
                     'texto'    => 'Cofre de guerra tipo ' . $recompensa['cofre'],
                     'cantidad' => 1,
                     'nombre'   => 'Cofre de guerra'
@@ -466,7 +466,7 @@ class ShowBattlepassPage extends AbstractGamePage
                 $nombres = ['estandar' => 'estándar', 'reforzado' => 'reforzado', 'temporada' => 'de temporada'];
                 $k = isset($nombres[$recompensa['contenedor']]) ? $nombres[$recompensa['contenedor']] : $recompensa['contenedor'];
                 return [
-                    'icono'    => '📦',
+                    'icono' => '',
                     'texto'    => 'Contenedor ' . $k,
                     'cantidad' => 1,
                     'nombre'   => 'Contenedor nuevo'
@@ -474,7 +474,7 @@ class ShowBattlepassPage extends AbstractGamePage
             case 'war_card':
                 $rango = (int)$recompensa['rango'];
                 return [
-                    'icono'    => '🃏',
+                    'icono' => '',
                     'texto'    => 'Copia de Carta (rango ' . $rango . ')',
                     'cantidad' => 1,
                     'nombre'   => 'Carta de Héroe'
@@ -482,7 +482,7 @@ class ShowBattlepassPage extends AbstractGamePage
         }
 
         return [
-            'icono'    => '⚔️',
+            'icono' => '',
             'texto'    => 'Premio de guerra',
             'cantidad' => 0,
             'nombre'   => 'Premio WAR'
@@ -511,12 +511,12 @@ class ShowBattlepassPage extends AbstractGamePage
                 if (isset($_GET['entrega']) && $_GET['entrega'] !== '') {
                     $esAlt = isset($_GET['es_alt']) && $_GET['es_alt'] == '1';
                     $prefijo = $esAlt
-                        ? '⚠ Recompensa sustituida (mismo valor): '
-                        : '✅ Recompensa reclamada: ';
+                        ? ' Recompensa sustituida (mismo valor): '
+                        : ' Recompensa reclamada: ';
                     return $prefijo
                         . htmlspecialchars($_GET['entrega'], ENT_QUOTES, 'UTF-8');
                 }
-                return '✅ Recompensa reclamada con éxito.';
+                return ' Recompensa reclamada con éxito.';
 
             case 'reclamado_todo':
                 $count        = isset($_GET['count'])        ? (int)$_GET['count']        : 0;
@@ -524,10 +524,10 @@ class ShowBattlepassPage extends AbstractGamePage
                 $alternativas = isset($_GET['alternativas']) ? (int)$_GET['alternativas'] : 0;
 
                 if ($alternativas > 0) {
-                    $msg = '⚠ Recompensas reclamadas (' . $count . ' en total, '
+                    $msg = ' Recompensas reclamadas (' . $count . ' en total, '
                          . $alternativas . ' sustituidas por valor equivalente).';
                 } else {
-                    $msg = '✅ Se reclamaron ' . $count . ' recompensa(s).';
+                    $msg = ' Se reclamaron ' . $count . ' recompensa(s).';
                 }
                 if ($errors > 0) {
                     $msg .= ' (' . $errors . ' con error)';
@@ -542,12 +542,12 @@ class ShowBattlepassPage extends AbstractGamePage
         if (!isset($_GET['msg'])) return '';
         switch ($_GET['msg']) {
             case 'error_nivel':
-                return '❌ Nivel inválido.';
+                return ' Nivel inválido.';
             case 'error':
                 if (isset($_GET['reason']) && $_GET['reason'] !== '') {
-                    return '❌ ' . htmlspecialchars($_GET['reason'], ENT_QUOTES, 'UTF-8');
+                    return ' ' . htmlspecialchars($_GET['reason'], ENT_QUOTES, 'UTF-8');
                 }
-                return '❌ No se pudo reclamar la recompensa.';
+                return ' No se pudo reclamar la recompensa.';
         }
         return '';
     }

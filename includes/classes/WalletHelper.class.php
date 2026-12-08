@@ -74,7 +74,7 @@ class WalletHelper
         }
     }
 
-    // 🆕 Obtiene el método de retiro del usuario
+    // Obtiene el método de retiro del usuario
     private static function getMetodoRetiro($userId)
     {
         $db = self::db();
@@ -535,7 +535,7 @@ class WalletHelper
         return (int)($fund['kyber_banco'] ?? 0);
     }
 
-    // 🆕 Obtiene el Kyber del sistema CUP
+    // Obtiene el Kyber del sistema CUP
     public static function getKyberBancoCup()
     {
         if (!class_exists('WalletFundHelper')) return 0;
@@ -543,7 +543,7 @@ class WalletHelper
         return (int)($fund['kyber_banco_cup'] ?? 0);
     }
 
-    // 🆕 Obtiene el Kyber del sistema QvaPay
+    // Obtiene el Kyber del sistema QvaPay
     public static function getKyberBancoQvapay()
     {
         if (!class_exists('WalletFundHelper')) return 0;
@@ -632,7 +632,7 @@ class WalletHelper
         $cuenta = AdminBankHelper::getAccount($targetAdminId);
         $marcaActual = (int)round((float)($cuenta['marca_proyecto'] ?? 0));
 
-        // ⚡ FIX: Validar SOLO contra la marca del admin, ignorando el contador global desincronizado
+        // FIX: Validar SOLO contra la marca del admin, ignorando el contador global desincronizado
         if ($marcaActual < $cantidad) {
             return [
                 'error' => 'Ese admin solo tiene ' . $marcaActual . 
@@ -640,7 +640,7 @@ class WalletHelper
             ];
         }
 
-        // ⚡ QUEMA DE SALDO: Descontar del admin target (saldo y marca)
+        // QUEMA DE SALDO: Descontar del admin target (saldo y marca)
         $db->update(
             "UPDATE ".$prefix."admin_bank_accounts 
              SET saldo = saldo - :c1,
@@ -1359,7 +1359,7 @@ class WalletHelper
         $cantidadKyber = (int)$inv['cantidad_kyber'];
         $nxt20Entrega  = (int)$inv['nxt20_entregado'];
 
-        // 🆕 CORRECCIÓN: Solo el 70% entra al banco como respaldo real
+        // CORRECCIÓN: Solo el 70% entra al banco como respaldo real
         $montoAlBanco = (int)floor($cantidadKyber * 0.70);
         
         $prefix = self::prefix();
@@ -1627,7 +1627,7 @@ class WalletHelper
      *   - Valida minimo
      *   - Valida saldo retirable
      *   - Valida maximo 1 pendiente
-     *   - ⚡ Valida que el banco específico (CUP o QvaPay) tenga suficiente Kyber
+     * - Valida que el banco específico (CUP o QvaPay) tenga suficiente Kyber
      *   - BLOQUEA NXT-20 inmediatamente
      *   - Crea withdrawal con estado 'pendiente' y metodo_pago
      */
@@ -1688,7 +1688,7 @@ class WalletHelper
         $totalNecesario  = $neto + $comisionProy;
 
         // ═══════════════════════════════════════════════════════════
-        //  ⚡ VALIDAR QUE EL BANCO ESPECÍFICO TENGA KYBER (97%)
+        // VALIDAR QUE EL BANCO ESPECÍFICO TENGA KYBER (97%)
         // ═══════════════════════════════════════════════════════════
         if ($metodoRetiro === 'CUP') {
             $kyberBanco = self::getKyberBancoCup();
@@ -1698,7 +1698,7 @@ class WalletHelper
             $nombreBanco = 'QvaPay';
         }
 
-        // 🆕 CORRECCIÓN: Validar el Neto + lo que se lleva el Proyecto (97% del bruto)
+        // CORRECCIÓN: Validar el Neto + lo que se lleva el Proyecto (97% del bruto)
         if ($kyberBanco < $totalNecesario) {
             return [
                 'error' => 'El banco de ' . $nombreBanco . ' no tiene suficiente liquidez para cubrir este retiro. ' .
@@ -1848,7 +1848,7 @@ class WalletHelper
             return ['error' => 'Datos invalidos.'];
         }
 
-        // ⚡ FIX 1: forzar carga de AdminBankHelper
+        // FIX 1: forzar carga de AdminBankHelper
         if (!class_exists('AdminBankHelper')) {
             $f = ROOT_PATH.'includes/classes/AdminBankHelper.class.php';
             if (file_exists($f)) {
@@ -1879,7 +1879,7 @@ class WalletHelper
         $comRef       = (int)$wd['comision_referidor'];
         $metodoPago   = $wd['metodo_pago'] ?? 'CUP';
 
-        // ⚡ FIX 2: usar el admin que ACEPTO (no el que confirma)
+        // FIX 2: usar el admin que ACEPTO (no el que confirma)
         $adminPagoId = !empty($wd['admin_id']) ? (int)$wd['admin_id'] : $adminId;
 
         // ─── VALIDACIONES PREVIAS ───
@@ -1892,14 +1892,14 @@ class WalletHelper
             $nombreBanco = 'QvaPay';
         }
 
-        // 🆕 CORRECCIÓN: Validar el Neto + lo que se lleva el Proyecto (97% del bruto)
+        // CORRECCIÓN: Validar el Neto + lo que se lleva el Proyecto (97% del bruto)
         $totalNecesario = $neto + $comProy;
 
         if ($kyberBanco < $totalNecesario) {
             return ['error' => 'El banco de ' . $nombreBanco . ' no tiene suficiente liquidez en este momento. Disponible: ' . self::formatNumber($kyberBanco) . ' CUP. Necesitas: ' . self::formatNumber($totalNecesario) . ' CUP. Espera a que entren nuevas inversiones.'];
         }
 
-        // ⚡ FIX 3: validar CUP del admin que acepto ANTES de nada
+        // FIX 3: validar CUP del admin que acepto ANTES de nada
         $accAdmin = AdminBankHelper::getAccount($adminPagoId);
         $saldoCup = (float)($accAdmin['saldo'] ?? 0);
         if ($saldoCup < $neto) {
@@ -1917,7 +1917,7 @@ class WalletHelper
         // 1. Quemar NXT-20 bloqueados del user
         self::quemarNxt20Bloqueado($userId, $nxt20Retirar, 'Retiro #' . $withdrawalId);
 
-        // 2. Bajar Kyber del banco (Neto + Proyecto = 97%) - ⚡ RESTAMOS DEL CAJÓN ESPECÍFICO Y DEL GLOBAL
+        // 2. Bajar Kyber del banco (Neto + Proyecto = 97%) - RESTAMOS DEL CAJÓN ESPECÍFICO Y DEL GLOBAL
         $prefix = self::prefix();
         if ($metodoPago === 'CUP') {
             $db->update(

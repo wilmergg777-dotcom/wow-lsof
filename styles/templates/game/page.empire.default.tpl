@@ -1,17 +1,22 @@
 {block name="title" prepend}{$LNG.lm_empire}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO EMPIRE v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astroemp_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, sub-cajas 10px)
      - Tabla wrapper con borde cyan sutil + hover
      - Bloque headers con gradiente cyan + glassmorphism
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: array_sum(), colspan dinámico, class res_XXX_text intactos
-     - ⚠️ CRÍTICO: foreach anidados, hrefs, $planetList.* intactos
+     - CRÍTICO: array_sum(), colspan dinámico, class res_XXX_text intactos
+     - CRÍTICO: foreach anidados, hrefs, $planetList.* intactos
    ============================================================ *}
 
 <style>
@@ -228,7 +233,7 @@
 
 	<div class="astroemp_panel">
 
-		<span class="astroemp_section_title">🌍 {$LNG.lv_imperium_title}</span>
+		<span class="astroemp_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> {$LNG.lv_imperium_title}</span>
 
 		<div class="astroemp_table_wrap">
 		<table class="astroemp_table">
@@ -351,6 +356,8 @@
 		</div>
 
 	</div>
+
+</div>
 
 </div>
 

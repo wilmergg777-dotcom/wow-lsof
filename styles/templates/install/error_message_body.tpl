@@ -3,14 +3,14 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO INSTALLER ERROR MESSAGE BODY v3.0
    Prefijo: .astroerr_install_
-   Acento del módulo: 🔵 Azul (#3b82f6) — Installer
+   Acento del módulo: Azul (#3b82f6) — Installer
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 12px)
      - Sub-cajas con borde cyan sutil + hover
      - Wrapper padding consistente
-     - ⚠️ CRÍTICO: ins_header/ins_footer intactos (installer)
-     - ⚠️ CRÍTICO: #lang + #main + onchange + html_options intactos
-     - ⚠️ CRÍTICO: {$fcm_info} + {$mes} + {$Selector} + {$lang} intactos
+     - CRÍTICO: ins_header/ins_footer intactos (installer)
+     - CRÍTICO: #lang + #main + onchange + html_options intactos
+     - CRÍTICO: {$fcm_info} + {$mes} + {$Selector} + {$lang} intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

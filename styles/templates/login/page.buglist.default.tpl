@@ -19,7 +19,7 @@ button:active, input[type=submit]:active, input[type=button]:active { transform:
 input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 select option { background:#0f172a; color:#cbd5e1 }
 .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-/* ✅ FIX: Corregido el error de sintaxis del doble corchete */
+/* FIX: Corregido el error de sintaxis del doble corchete */
 @media (max-width:760px) { body { padding:6px; overflow-x:auto; } table { font-size:11px; } table th, table td { padding:5px 7px; } }
 </style>
 {/literal}
@@ -261,10 +261,10 @@ select option { background:#0f172a; color:#cbd5e1 }
 <div class="astrobugl_wrap">
 
     <div class="astrobugl_header">
-        <div class="astrobugl_title">🐛 BUGS REPORTADOS</div>
+        <div class="astrobugl_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg> BUGS REPORTADOS</div>
         <div class="astrobugl_subtitle">Estado actual de los bugs conocidos en AstroIO</div>
         <div class="astrobugl_info">
-            📋 Total: {$reportes|count} reporte(s) público(s)
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Total: {$reportes|count} reporte(s) público(s)
         </div>
     </div>
 
@@ -285,7 +285,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
                     <div class="astrobugl_card_meta">
                         <span>{$r.categoria_emoji} {$r.categoria_nombre}</span>
-                        <span>📅 {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
                     </div>
 
                     <div class="astrobugl_card_desc">
@@ -296,7 +296,7 @@ select option { background:#0f172a; color:#cbd5e1 }
         </div>
     {else}
         <div class="astrobugl_empty">
-            <span class="icon">🎉</span>
+            <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg></span>
             <strong>¡No hay bugs reportados actualmente!</strong>
             <br>
             <span style="font-size: 12px; margin-top: 10px; display: inline-block;">
@@ -306,7 +306,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     {/if}
 
     <div class="astrobugl_cta">
-        <a href="index.php">← Volver al Inicio</a>
+        <a href="index.php"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al Inicio</a>
     </div>
 
 </div>

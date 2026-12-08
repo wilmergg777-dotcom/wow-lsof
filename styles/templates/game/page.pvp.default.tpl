@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pvp.default.tpl === *}
 {literal}
 <style>
@@ -82,7 +87,7 @@
     font-size: 12px;
 }
 
-/* ─── 🆕 BALANCE BADGE (riel del jugador) ───────────────── */
+/* ─── BALANCE BADGE (riel del jugador) ───────────────── */
 .astropvp_balance_box {
     text-align: center;
     margin-bottom: 18px;
@@ -473,7 +478,7 @@
 <div class="astropvp_wrap">
     <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-crosshairs"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></div>
         <div class="aui_hero_title">
             <h2>SISTEMA PvP</h2>
             <div class="sub">Participa en arenas y torneos para ganar {$moneda} y escalar en el ranking</div>
@@ -481,10 +486,10 @@
     </div>
 </div>
 
-    {* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
+    {* BADGE DE SALDO DEL RIEL DEL JUGADOR *}
     <div class="astropvp_balance_box">
         <span class="astropvp_balance_badge">
-            💲 Tu saldo: <b>{$saldo_actual|number_format}</b>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_actual|number_format}</b>
             <span class="moneda">{$moneda}</span>
         </span>
     </div>
@@ -492,22 +497,22 @@
     {* MENÚ DE PESTAÑAS *}
     <div class="astropvp_tabs">
         <a href="game.php?page=pvp" class="astropvp_tab main">
-            🏠 Panel
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel
         </a>
         <a href="game.php?page=pvp&mode=arenas" class="astropvp_tab arenas">
-            🏟️ Arenas
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arenas
         </a>
         <a href="game.php?page=pvp&mode=tournaments" class="astropvp_tab tournaments">
-            🏆 Torneos
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Torneos
         </a>
         <a href="game.php?page=pvp&mode=history" class="astropvp_tab history">
-            📜 Historial
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial
         </a>
         <a href="game.php?page=pvp&mode=achievements" class="astropvp_tab achievements">
-            🏅 Logros
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg> Logros
         </a>
         <a href="game.php?page=pvp&mode=profile" class="astropvp_tab profile">
-            👤 Perfil
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Perfil
         </a>
     </div>
 
@@ -520,7 +525,7 @@
 
         {* CARD ARENAS *}
         <div class="astropvp_card arenas">
-            <span class="astropvp_card_icon">🏟️</span>
+            <span class="astropvp_card_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg></span>
             <div class="astropvp_card_title">ARENAS</div>
             <div class="astropvp_card_body">
                 <div>Esperando: <b>{$pvp.arenas_waiting}</b></div>
@@ -533,7 +538,7 @@
 
         {* CARD TORNEOS *}
         <div class="astropvp_card tournaments">
-            <span class="astropvp_card_icon">🏆</span>
+            <span class="astropvp_card_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></span>
             <div class="astropvp_card_title">TORNEOS</div>
             {if $active_tournament}
                 <div class="astropvp_card_body">
@@ -553,7 +558,7 @@
 
         {* CARD MI ARENA *}
         <div class="astropvp_card myarena">
-            <span class="astropvp_card_icon">⚔️</span>
+            <span class="astropvp_card_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg></span>
             <div class="astropvp_card_title">MI ARENA</div>
             {if $my_arena}
                 <div class="astropvp_card_body">
@@ -573,7 +578,7 @@
 
         {* CARD LOGROS *}
         <div class="astropvp_card achievements">
-            <span class="astropvp_card_icon">🏅</span>
+            <span class="astropvp_card_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg></span>
             <div class="astropvp_card_title">LOGROS</div>
             <div class="astropvp_card_body">
                 <div>Desbloqueados: <b class="hi-purple">{$ach_unlocked}</b> / {$ach_total}</div>
@@ -587,7 +592,7 @@
 
     {* ESTADÍSTICAS DEL JUGADOR *}
     <div class="astropvp_stats_box">
-        <h2 class="astropvp_stats_box_title">📊 Mis estadísticas</h2>
+        <h2 class="astropvp_stats_box_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Mis estadísticas</h2>
         <div class="astropvp_stats_grid">
             <div class="astropvp_stat points">
                 <div class="astropvp_stat_label">Puntos PvP</div>
@@ -617,7 +622,7 @@
     </div>
 
     <p class="astropvp_footer">
-        ⚔️ Sistema PvP v2.0 — AstroIO · Doble Riel (NTX-20 / UNTX-20)
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Sistema PvP v2.0 — AstroIO · Doble Riel (NTX-20 / UNTX-20)
     </p>
 </div>
 
@@ -749,5 +754,7 @@
 .astropvp_footer { color: #556677 !important; text-shadow: none !important; }
 </style>
 {/literal}
+
+</div>
 
 {/block}

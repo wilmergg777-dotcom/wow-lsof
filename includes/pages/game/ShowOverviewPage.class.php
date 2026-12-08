@@ -14,26 +14,26 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.0 (Carga segura + Admin ONLINE verde + Cron Asteroides GLOBAL)
- * ✅ AstroIO v5.1 (Torneo del Devorador)
- * ✅ AstroIO v5.2 (AUTO-PROGRAMACIÓN)
- * ✅ AstroIO v5.3 (BASTIÓN ASEDIADO)
- * ✅ AstroIO v5.4 (FIX FANTASMAS PvE/PvP — por email)
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO)
- * ✅ AstroIO v5.6 (CONTADOR JUGADORES + ADMINS)
- * ✅ AstroIO v5.7 (WIDGET BOOST FIN DE SEMANA)
- * ✅ AstroIO v5.8 (CRON AUDITORÍA NTX-20)
- * ✅ AstroIO v5.9 (COLAS SEPARADAS - NAVES Y DEFENSAS)
- * ✅ AstroIO v6.0 (CRON INTERNO AUTOMÁTICO — Solución 2)
- * ✅ AstroIO v6.1 (PATH DINÁMICO del cron interno)
- * ✅ AstroIO v6.2 (BANCO v6.0 — sin AMM)
- * ✅ AstroIO v6.3 (MERCADO v2.6 — Anti-exploit "almacén seguro")
- * ✅ AstroIO v6.4 (FIX OVERVIEW RADAR FLOTAS)
- * ✅ AstroIO v6.5 (SISTEMA DE CLIMA):
+ * AstroIO v5.0 (Carga segura + Admin ONLINE verde + Cron Asteroides GLOBAL)
+ * AstroIO v5.1 (Torneo del Devorador)
+ * AstroIO v5.2 (AUTO-PROGRAMACIÓN)
+ * AstroIO v5.3 (BASTIÓN ASEDIADO)
+ * AstroIO v5.4 (FIX FANTASMAS PvE/PvP — por email)
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO)
+ * AstroIO v5.6 (CONTADOR JUGADORES + ADMINS)
+ * AstroIO v5.7 (WIDGET BOOST FIN DE SEMANA)
+ * AstroIO v5.8 (CRON AUDITORÍA NTX-20)
+ * AstroIO v5.9 (COLAS SEPARADAS - NAVES Y DEFENSAS)
+ * AstroIO v6.0 (CRON INTERNO AUTOMÁTICO — Solución 2)
+ * AstroIO v6.1 (PATH DINÁMICO del cron interno)
+ * AstroIO v6.2 (BANCO v6.0 — sin AMM)
+ * AstroIO v6.3 (MERCADO v2.6 — Anti-exploit "almacén seguro")
+ * AstroIO v6.4 (FIX OVERVIEW RADAR FLOTAS)
+ * AstroIO v6.5 (SISTEMA DE CLIMA):
  *   - Se carga ClimaEngine.
  *   - Se obtiene el clima actual y la predicción del planeta y de la luna.
  *   - Se pasan al template.
- * ✅ AstroIO v6.6 (BUFF CLIMÁTICO):
+ * AstroIO v6.6 (BUFF CLIMÁTICO):
  *   - Se obtiene el buff climático activo del jugador.
  *   - Se pasan los datos del buff al template.
  */
@@ -264,11 +264,11 @@ class ShowOverviewPage extends AbstractGamePage
                 
         function show()
         {
-                // ✅ AstroIO v6.3 — Añadido $resource (necesario para el hook de auto-cancelación del mercado)
+                // AstroIO v6.3 — Añadido $resource (necesario para el hook de auto-cancelación del mercado)
                 global $LNG, $PLANET, $USER, $resource;
                 
                 // ═══════════════════════════════════════════════════════════
-                // 🆕 ASTROIO v6.0 — CRON INTERNO AUTOMÁTICO (Solución 2)
+                // ASTROIO v6.0 — CRON INTERNO AUTOMÁTICO (Solución 2)
                 // -----------------------------------------------------------
                 // Dispara una petición HTTP asíncrona al cron.php con la clave
                 // "internal" para que el cronjob se ejecute cada ~55s sin
@@ -381,7 +381,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // 🆕 ASTROIO v6.3 - HOOK MERCADO: Auto-cancelación de ofertas inválidas
+                // ASTROIO v6.3 - HOOK MERCADO: Auto-cancelación de ofertas inválidas
                 // ------------------------------------------------------------
                 // Recorre las ofertas activas con planet_id > 0 (creadas con
                 // la v2.6 del MarketHelper, donde los items NO se quitaban
@@ -571,7 +571,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // 🆕 ASTROIO v5.0 - HOOK ADMIN BANK: Timeouts de transferencias CUP (24h)
+                // ASTROIO v5.0 - HOOK ADMIN BANK: Timeouts de transferencias CUP (24h)
                 // ============================================
                 if (class_exists('AdminBankHelper') && !empty($USER['id'])) {
                         $cacheKeyCup = 'admin_bank_timeout_last';
@@ -589,7 +589,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // 🆕 ASTROIO v6.2 - HOOK GRÁFICO BANCO: Snapshot cada 1 hora
+                // ASTROIO v6.2 - HOOK GRÁFICO BANCO: Snapshot cada 1 hora
                 // ------------------------------------------------------------
                 // El gráfico v6.0 (3 series: kyber_banco, total_invertido, total_retirado)
                 // necesita puntos continuos para verse bien.
@@ -687,7 +687,7 @@ class ShowOverviewPage extends AbstractGamePage
                                         ));
 
                                         // ═══════════════════════════════════════════════════
-                                        // 🆕 v5.2 — AUTO-PROGRAMACIÓN DE CRISIS
+                                        // v5.2 — AUTO-PROGRAMACIÓN DE CRISIS
                                         // Se ejecuta ANTES de procesar crisis existentes.
                                         // Si el toggle está activo y toca, crea una crisis nueva
                                         // que se activará en este mismo ciclo del cron.
@@ -799,7 +799,7 @@ class ShowOverviewPage extends AbstractGamePage
                                         }
 
                                         // ═══════════════════════════════════════════════════
-                                        // 🆕 v5.2 — AUTO-PROGRAMACIÓN DEL TORNEO
+                                        // v5.2 — AUTO-PROGRAMACIÓN DEL TORNEO
                                         // Se ejecuta ANTES del cron del torneo.
                                         // Si el toggle está activo y toca, crea un evento
                                         // 'scheduled' con schedule_start_time en la fecha calculada.
@@ -837,7 +837,7 @@ class ShowOverviewPage extends AbstractGamePage
                                         }
 
                                         // ═══════════════════════════════════════════════════
-                                        // 🆕 v5.3 — AUTO-PROGRAMACIÓN DEL BASTIÓN
+                                        // v5.3 — AUTO-PROGRAMACIÓN DEL BASTIÓN
                                         // Se ejecuta ANTES del cron del bastión.
                                         // Si el toggle está activo y toca, crea un evento
                                         // 'scheduled' con schedule_start_time en la fecha calculada.
@@ -907,8 +907,8 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // 🆕 ASTROIO v2.6 - HOOK PVP: Arenas + Torneos
-                // ✅ v3.8 — El gate real es el lock global en pvp_config
+                // ASTROIO v2.6 - HOOK PVP: Arenas + Torneos
+                // v3.8 — El gate real es el lock global en pvp_config
                 // (PVPProcessor::shouldRun, UPDATE condicional + rowCount). Antes el
                 // gate era $_SESSION POR USUARIO: con N usuarios online corría N veces
                 // solapado cada 5 min, y cualquier jugador podía forzar la ejecución
@@ -919,7 +919,7 @@ class ShowOverviewPage extends AbstractGamePage
                                 && (int) $_GET['force_pvp_cron'] === 1
                                 && (int) ($USER['authlevel'] ?? 0) >= 1;
 
-                        // ✅ v3.8 — El gate ÚNICO vive dentro de run() (shouldRun con lock
+                        // v3.8 — El gate ÚNICO vive dentro de run() (shouldRun con lock
                         // global en pvp_config). No se consulta fuera para no consumir el
                         // lock dos veces: si la página ganara el UPDATE y run() lo
                         // reintentara, devolvería "skipped" y el cron nunca correría.
@@ -940,7 +940,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // 🆕 ASTROIO v5.8 - HOOK AUDITORÍA NTX-20: Limpieza automática
+                // ASTROIO v5.8 - HOOK AUDITORÍA NTX-20: Limpieza automática
                 // ------------------------------------------------------------
                 // Borra los logs de auditoría de NTX-20 más viejos que los
                 // meses configurados por el admin en ?page=ntx20admin.
@@ -1026,7 +1026,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // ✅ AstroIO v5.9 - COLA DE NAVES (b_hangar_id / b_hangar)
+                // AstroIO v5.9 - COLA DE NAVES (b_hangar_id / b_hangar)
                 // ============================================
                 if (!empty($PLANET['b_hangar_id'])) {
                         $Queue  = unserialize($PLANET['b_hangar_id']);
@@ -1044,7 +1044,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // ✅ AstroIO v5.9 - COLA DE DEFENSAS (b_defense_id / b_defense)
+                // AstroIO v5.9 - COLA DE DEFENSAS (b_defense_id / b_defense)
                 // ------------------------------------------------------------
                 // Espejo exacto de la cola de naves pero usando las columnas
                 // nuevas b_defense_id / b_defense. Independiente de la de naves.
@@ -1094,7 +1094,7 @@ class ShowOverviewPage extends AbstractGamePage
         ));
 
         // ============================================
-        // ✅ ASTROIO v5.6 - Admins Online:
+        // ASTROIO v5.6 - Admins Online:
         //   - ONLINE (verde) / OFFLINE (gris)  → $AdminsOnline (visual)
         //   - Número real de admins online     → $adminsOnlineCount (para el contador)
         // ============================================
@@ -1118,7 +1118,7 @@ class ShowOverviewPage extends AbstractGamePage
                 $Messages               = $USER['messages'];
                 
                 // ═══════════════════════════════════════════════════════════
-                // ✅ ASTROIO v5.5 — REFERIDOS: ELIMINADO el sistema nativo
+                // ASTROIO v5.5 — REFERIDOS: ELIMINADO el sistema nativo
                 // ------------------------------------------------------------
                 // Antes acá se hacía:
                 //   1) Query RefLinksRAW (referidos del usuario)
@@ -1136,7 +1136,7 @@ class ShowOverviewPage extends AbstractGamePage
                 $config = Config::get();
 
                 // ============================================
-                // 🆕 ASTROIO v5.7 - WIDGET BOOST FIN DE SEMANA
+                // ASTROIO v5.7 - WIDGET BOOST FIN DE SEMANA
                 // ------------------------------------------------------------
                 // Calcula el estado del boost de fin de semana para que el
                 // template pueda mostrar la cuenta regresiva entre "XNOVA
@@ -1199,7 +1199,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
 
                 // ============================================
-                // 🆕 ASTROIO v2.4.15 - WIDGET ASTEROIDE GIGANTE (Evento 1)
+                // ASTROIO v2.4.15 - WIDGET ASTEROIDE GIGANTE (Evento 1)
                 // ------------------------------------------------------------
                 // Igual que el boost de fin de semana: banner con cuenta
                 // regresiva que indica CUÁNDO EMPIEZA (próximo asteroide)
@@ -1274,14 +1274,14 @@ class ShowOverviewPage extends AbstractGamePage
                 elseif (defined('PREFIX')) $prefix = PREFIX;
 
                 $iconEmojiMap = array(
-                        'EXP' => '🧭',
-                        'MO'  => '💎',
-                        'PRO' => '⛏️',
-                        'SPY' => '🔍',
-                        'ENE' => '⚡',
-                        'BLD' => '🏗️',
-                        'TEC' => '🔬',
-                        'HNG' => '🔧',
+                        'EXP' => '',
+                        'MO' => '',
+                        'PRO' => '',
+                        'SPY' => '',
+                        'ENE' => '',
+                        'BLD' => '',
+                        'TEC' => '',
+                        'HNG' => '',
                 );
 
                 $allBoosters = $db->select(
@@ -1325,7 +1325,7 @@ class ShowOverviewPage extends AbstractGamePage
                                 'remaining_str' => '',
                                 'icon_emoji'    => isset($iconEmojiMap[$booster['booster_icon']]) 
                                                                         ? $iconEmojiMap[$booster['booster_icon']] 
-                                                                        : '🎁',
+                                                                        : '',
                         );
 
                         if ($isActive) {
@@ -1364,13 +1364,13 @@ class ShowOverviewPage extends AbstractGamePage
                         $ovEventsRaw = EventHelper::getOverviewEvents($USER['id']);
 
                         $evIconMap = array(
-                                'ATK'  => '⚔️',
-                                'REC'  => '♻️',
-                                'EXP'  => '🧭',
-                                'RES'  => '💰',
-                                'SHIP' => '🚀',
-                                'TEC'  => '🔬',
-                                'ELT'  => '👑',
+                                'ATK' => '',
+                                'REC' => '',
+                                'EXP' => '',
+                                'RES' => '',
+                                'SHIP' => '',
+                                'TEC' => '',
+                                'ELT' => '',
                         );
 
                         if (is_array($ovEventsRaw)) {
@@ -1383,7 +1383,7 @@ class ShowOverviewPage extends AbstractGamePage
                                         $target = max(1, (int)$ev['event_target_value']);
                                         $prog   = (int)$ev['progress'];
 
-                                        $ev['icon_emoji']   = isset($evIconMap[$ev['event_icon']]) ? $evIconMap[$ev['event_icon']] : '🎯';
+                                        $ev['icon_emoji'] = isset($evIconMap[$ev['event_icon']]) ? $evIconMap[$ev['event_icon']] : '';
                                         $ev['progress_pct'] = min(100, round(($prog / $target) * 100));
                                         $ev['is_complete']  = ($prog >= $target);
                                         $ev['is_claimed']   = ($ev['claimed'] == 1);
@@ -1395,11 +1395,11 @@ class ShowOverviewPage extends AbstractGamePage
                                         $rewardType  = $ev['reward_type'];
 
                                         switch ($rewardType) {
-                                                case 'metal':      $ev['reward_text'] = '🪙 '.number_format($rewardValue).' Metal'; break;
-                                                case 'crystal':    $ev['reward_text'] = '💎 '.number_format($rewardValue).' Cristal'; break;
-                                                case 'deuterium':  $ev['reward_text'] = '🧪 '.number_format($rewardValue).' Deuterio'; break;
-                                                case 'containers': $ev['reward_text'] = '📦 '.number_format($rewardValue).' Cont.'; break;
-                                                default:           $ev['reward_text'] = '🎁 '.number_format($rewardValue).' '.$rewardType; break;
+                                                case 'metal': $ev['reward_text'] = ' '.number_format($rewardValue).' Metal'; break;
+                                                case 'crystal': $ev['reward_text'] = ' '.number_format($rewardValue).' Cristal'; break;
+                                                case 'deuterium': $ev['reward_text'] = ' '.number_format($rewardValue).' Deuterio'; break;
+                                                case 'containers': $ev['reward_text'] = ' '.number_format($rewardValue).' Cont.'; break;
+                                                default: $ev['reward_text'] = ' '.number_format($rewardValue).' '.$rewardType; break;
                                         }
 
                                         $ovEvents[$key] = $ev;
@@ -1450,14 +1450,14 @@ class ShowOverviewPage extends AbstractGamePage
                         'empire_end'      => 0,
                         'empire_count'    => 0,
                         'pending_rewards' => 0,
-                        // 🆕 Torneo del Devorador
+                        // Torneo del Devorador
                         'boss_enabled'    => 0,
                         'boss_active'     => 0,
                         'boss_status'     => '',
                         'boss_time'       => 0,
                         'boss_end'        => 0,
                         'boss_ghosts'     => 0,
-                        // 🆕 Bastión Asediado
+                        // Bastión Asediado
                         'bastion_enabled' => 0,
                         'bastion_active'  => 0,
                         'bastion_status'  => '',
@@ -1496,7 +1496,7 @@ class ShowOverviewPage extends AbstractGamePage
                                 }
                         } catch (Exception $e) {}
 
-                        // 🆕 Torneo del Devorador
+                        // Torneo del Devorador
                         try {
                                 if (class_exists('PVEBossTournamentHelper') && method_exists('PVEBossTournamentHelper', 'getEventState')) {
                                         $bossState = PVEBossTournamentHelper::getEventState();
@@ -1519,7 +1519,7 @@ class ShowOverviewPage extends AbstractGamePage
                                 }
                         } catch (Exception $e) {}
 
-                        // 🆕 Bastión Asediado
+                        // Bastión Asediado
                         try {
                                 if (class_exists('PVEBastionHelper') && method_exists('PVEBastionHelper', 'getEventState')) {
                                         $bastionState = PVEBastionHelper::getEventState();
@@ -1580,7 +1580,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
 
                 // ============================================
-                // 🆕 ASTROIO v2.6 - Widget PvP (Overview)
+                // ASTROIO v2.6 - Widget PvP (Overview)
                 // ============================================
                 $pvpWidget = array(
                         'enabled'              => 0,
@@ -1728,7 +1728,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
                 
                 // ============================================
-                // 🆕 ASTROIO v6.5 (SISTEMA DE CLIMA) - Clima del planeta y la luna
+                // ASTROIO v6.5 (SISTEMA DE CLIMA) - Clima del planeta y la luna
                 // ============================================
                 $climaPlaneta         = null;
                 $climaPlanetaPrevisto = null;
@@ -1752,7 +1752,7 @@ class ShowOverviewPage extends AbstractGamePage
                 }
 
                 // ============================================
-                // 🆕 ASTROIO v6.6 (BUFF CLIMÁTICO) - Buff activo
+                // ASTROIO v6.6 (BUFF CLIMÁTICO) - Buff activo
                 // ============================================
                 $buffActivo             = null;
                 $buffSegundosRestantes  = 0;
@@ -1800,7 +1800,7 @@ class ShowOverviewPage extends AbstractGamePage
                         'planet_field_max'                      => CalculateMaxPlanetFields($PLANET),
                         'planet_temp_min'                       => $PLANET['temp_min'],
                         'planet_temp_max'                       => $PLANET['temp_max'],
-                        // ✅ v5.5: ELIMINADO ref_active, ref_minpoints, RefLinks
+                        // v5.5: ELIMINADO ref_active, ref_minpoints, RefLinks
                         'chatOnline'                            => $chatOnline,
                         'path'                                          => HTTP_PATH,
                         'allBoosters'                           => $allBoostersList,

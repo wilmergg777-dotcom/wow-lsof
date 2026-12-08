@@ -1,5 +1,10 @@
 {block name="title" prepend}Mensajes{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* ============================================================
    MENSAJES v7.1 (AstroIO v2.4.31) — Rediseño estilo fotos v69
    - Cero emojis: todos los iconos son SVG dibujados por código
@@ -340,4 +345,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 
 {/block}
-{block name="script" append}{/block}
+{block name="script" append}</div>
+
+{/block}

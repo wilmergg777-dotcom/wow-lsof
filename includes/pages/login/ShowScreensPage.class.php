@@ -30,7 +30,7 @@ class ShowScreensPage extends AbstractLoginPage
 	{
 		$screenshots = array();
 		
-		// 📁 Ruta corregida: Apunta directo a tu carpeta de imágenes
+		// Ruta corregida: Apunta directo a tu carpeta de imágenes
 		$dir = 'styles/resource/images/screens/';
 		
 		// Verificamos que la carpeta exista para evitar errores
@@ -45,7 +45,7 @@ class ShowScreensPage extends AbstractLoginPage
 					continue;
 				}
 				
-				// 🔍 Comprobamos que sea una imagen válida (jpg, png, gif)
+				// Comprobamos que sea una imagen válida (jpg, png, gif)
 				$extension = strtolower($fileInfo->getExtension());
 				if (!in_array($extension, array('jpg', 'jpeg', 'png', 'gif'))) {
 					continue; // Ignoramos archivos que no sean imágenes

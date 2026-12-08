@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_playercard}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.playerCard.default.tpl === *}
 {literal}
 <style>
@@ -126,4 +131,6 @@
 	</tr>
 {/if}
 </table>
+</div>
+
 {/block}

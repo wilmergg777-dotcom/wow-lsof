@@ -20,7 +20,7 @@ button:active, input[type=submit]:active, input[type=button]:active { transform:
 input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 select option { background:#0f172a; color:#cbd5e1 }
 .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-/* ✅ FIX: Corregido el error de sintaxis del doble corchete */
+/* FIX: Corregido el error de sintaxis del doble corchete */
 @media (max-width:760px) { body { padding:6px; overflow-x:auto; } table { font-size:11px; } table th, table td { padding:5px 7px; } }
 </style>
 {/literal}
@@ -29,8 +29,8 @@ select option { background:#0f172a; color:#cbd5e1 }
 <style>
 /* ═══════════════════════════════════════════════
    AstroIO v3.1 — Recuperar Contraseña
-   ✅ FIX: Eliminada la barra azul superior.
-   ✅ FIX: Borde naranja, fondo oscuro y inputs blancos.
+   FIX: Eliminada la barra azul superior.
+   FIX: Borde naranja, fondo oscuro y inputs blancos.
    ═══════════════════════════════════════════════ */
 
 :root {
@@ -61,7 +61,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     overflow: hidden;
 }
 
-/* ✅ FIX: Ocultar la barra azul de "RECUPERAR CONTRASEÑA" */
+/* FIX: Ocultar la barra azul de "RECUPERAR CONTRASEÑA" */
 .astrolost_heading {
     display: none !important;
 }
@@ -231,7 +231,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                             <div class="formRow astrolost_captcha_row" id="captchaRow">
                                 <div>
                                     <label>{$LNG.registerCaptcha}</label>
-                                    {* ✅ v2.4.30 — flex-wrap: en pantallas angostas el botón de refresco baja
+                                    {* v2.4.30 — flex-wrap: en pantallas angostas el botón de refresco baja
                                        DEBAJO de la imagen en vez de cortarse a la derecha. *}
                                     <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
                                         <img id="astroCaptchaImg" src="captcha.php?t={$smarty.now}" alt="CAPTCHA" width="180" height="56" style="flex: 0 0 auto; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: #0d1526; cursor: pointer;" title="Haz clic para ver otro código" onclick="astroCaptchaRefresh()">
@@ -264,6 +264,6 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 {/block}
 {block name="script" append}
-{* ✅ v2.4.14 — ya no se usa el viejo Google reCAPTCHA: el script de Turnstile
+{* v2.4.14 — ya no se usa el viejo Google reCAPTCHA: el script de Turnstile
    lo carga main.header.tpl y la función de refresco del captcha también va ahí *}
 {/block}

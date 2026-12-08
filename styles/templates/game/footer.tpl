@@ -328,11 +328,11 @@
     <div class="astrofloat_header">
         <span class="title">Chat R&aacute;pido</span>
         <span class="status">En l&iacute;nea</span>
-        <span class="close" onclick="astrofloat_toggle()">✖</span>
+        <span class="close" onclick="astrofloat_toggle()"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg></span>
     </div>
     <div class="astrofloat_tabs">
-        <button type="button" class="astrofloat_tab active" id="astrofloat_tab_gen" onclick="astrofloat_setChannel('gen')">💬 General</button>
-        <button type="button" class="astrofloat_tab hidden" id="astrofloat_tab_ally" onclick="astrofloat_setChannel('ally')">🛡️ Alianza</button>
+        <button type="button" class="astrofloat_tab active" id="astrofloat_tab_gen" onclick="astrofloat_setChannel('gen')"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> General</button>
+        <button type="button" class="astrofloat_tab hidden" id="astrofloat_tab_ally" onclick="astrofloat_setChannel('ally')"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Alianza</button>
     </div>
     <div class="astrofloat_messages" id="astrofloat_messages"></div>
     <div class="astrofloat_input_area">
@@ -342,7 +342,7 @@
                placeholder="Escribe..."
                maxlength="500"
                onkeypress="if(event.key==='Enter') astrofloat_send()">
-        <button class="astrofloat_send" onclick="astrofloat_send()">➤</button>
+        <button class="astrofloat_send" onclick="astrofloat_send()"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
     </div>
 </div>
 

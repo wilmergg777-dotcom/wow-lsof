@@ -4,7 +4,7 @@ var currentUnitStartTime = 0;
 var currentUnitDuration = 0;
 
 function ShipyardInit() {
-	// ✅ FIX: Si la cola está vacía (ej: en Defensas pero solo hay Naves), no hacemos nada
+	// FIX: Si la cola está vacía (ej: en Defensas pero solo hay Naves), no hacemos nada
 	if (!data.Queue || data.Queue.length === 0) {
 		$('#timeleft').text('00:00:00');
 		var select = document.getElementById('auftr');
@@ -19,7 +19,7 @@ function ShipyardInit() {
 	
 	var hanger		= data.b_hangar_id_plus || 0;
 	
-	// ✅ Calcular tiempo TOTAL de todas las colas filtradas (en segundos)
+	// Calcular tiempo TOTAL de todas las colas filtradas (en segundos)
 	totalRemainingAtLoad = 0;
 	for (var i = 0; i < Shipyard.length; i++) {
 		totalRemainingAtLoad += Shipyard[i][2] * Shipyard[i][1];
@@ -44,7 +44,7 @@ function BuildlistShipyard() {
 	var now					= new Date();
 	var elapsedSinceLoad	= (now.getTime() - pageLoadTime.getTime()) / 1000;
 	
-	// ✅ Tiempo TOTAL restante (segundos) — se actualiza cada segundo
+	// Tiempo TOTAL restante (segundos) — se actualiza cada segundo
 	var totalRemaining		= totalRemainingAtLoad - elapsedSinceLoad;
 	if (totalRemaining < 0) totalRemaining = 0;
 	$('#timeleft').text(GetRestTimeFormat(totalRemaining));

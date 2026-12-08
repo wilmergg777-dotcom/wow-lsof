@@ -13,7 +13,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
  *   - NUEVAS claves para el campo "Código de Referido (opcional)" en el registro
  *   - NUEVAS claves de error para código inválido / no encontrado / sistema no disponible
  *   - La clave vieja 'registerReferral' se mantiene por compatibilidad (ya no se usa en el template)
@@ -80,11 +80,11 @@ $LNG['registerEmailReplayDesc']		= 'Por favor, introduzca su dirección de corre
 $LNG['registerLanguage']			= 'Idioma';
 $LNG['registerReferral']			= 'Invitado por:';
 
-// ✅ v5.5 — NUEVO campo "Código de Referido" (opcional)
+// v5.5 — NUEVO campo "Código de Referido" (opcional)
 $LNG['registerReferralCode']		= 'Código de Referido (opcional)';
 $LNG['registerReferralCodeDesc']	= 'Si tenés un código de referido, ingresalo (8 caracteres). Si no, dejalo vacío.';
 
-// ✅ v5.5 — NUEVOS errores del código de referido
+// v5.5 — NUEVOS errores del código de referido
 $LNG['registerErrorReferralCodeInvalid']	= 'El código de referido es inválido (debe tener 8 caracteres hexadecimales).';
 $LNG['registerErrorReferralCodeNotFound']	= 'El código de referido no existe. Verificalo o dejá el campo vacío.';
 $LNG['registerErrorReferralNotAvailable']	= 'El sistema de referidos no está disponible. Contactá al administrador.';

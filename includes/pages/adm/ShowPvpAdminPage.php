@@ -57,7 +57,7 @@ function ShowPvpAdmin()
 	// ============================================
 
 	// ─── GUARDAR CONFIG GLOBAL (Dashboard) ───
-	// ⚠️ TODOS los precios se guardan en BASE NTX-20.
+	// TODOS los precios se guardan en BASE NTX-20.
 	//    El Helper multiplica ×2 al cobrar a jugadores QVAPAY.
 	if ($action === 'saveConfig') {
 		try {
@@ -109,17 +109,17 @@ function ShowPvpAdmin()
 			}
 
 			PVPHelper::clearConfigCache();
-			$message = '💾 Configuración PvP guardada correctamente. Los precios están en base NTX-20 (QVAPAY paga ×2 en UNTX-20).';
+			$message = ' Configuración PvP guardada correctamente. Los precios están en base NTX-20 (QVAPAY paga ×2 en UNTX-20).';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar: ' . $e->getMessage();
+			$message = ' Error al guardar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'dashboard';
 	}
 
 	// ─── CREAR TORNEO (admin) ───
-	// ⚠️ entry_fee y alliance_entry_fee son BASE NTX-20.
+	// entry_fee y alliance_entry_fee son BASE NTX-20.
 	if ($action === 'createTournament') {
 		try {
 			$type       = HTTP::_GP('type', '1v1');
@@ -157,14 +157,14 @@ function ShowPvpAdmin()
 			$res = PVPTournamentHelper::createTournament($data);
 
 			if ($res['ok']) {
-				$message = '🏆 Torneo #' . $res['tournament_id'] . ' creado correctamente.';
+				$message = ' Torneo #' . $res['tournament_id'] . ' creado correctamente.';
 				$msgType = 'success';
 			} else {
-				$message = '❌ ' . $res['msg'];
+				$message = ' ' . $res['msg'];
 				$msgType = 'error';
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'tournaments';
@@ -177,15 +177,15 @@ function ShowPvpAdmin()
 			if ($tournamentId > 0) {
 				$res = PVPTournamentHelper::closeRegistration($tournamentId);
 				if ($res['ok']) {
-					$message = '✅ ' . $res['msg'];
+					$message = ' ' . $res['msg'];
 					$msgType = 'success';
 				} else {
-					$message = '❌ ' . $res['msg'];
+					$message = ' ' . $res['msg'];
 					$msgType = 'error';
 				}
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'tournaments';
@@ -200,15 +200,15 @@ function ShowPvpAdmin()
 			if ($tournamentId > 0) {
 				$res = PVPTournamentHelper::cancelTournament($tournamentId, $reason);
 				if ($res['ok']) {
-					$message = '🛑 ' . $res['msg'];
+					$message = ' ' . $res['msg'];
 					$msgType = 'success';
 				} else {
-					$message = '❌ ' . $res['msg'];
+					$message = ' ' . $res['msg'];
 					$msgType = 'error';
 				}
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'tournaments';
@@ -224,15 +224,15 @@ function ShowPvpAdmin()
 			if ($tournamentId > 0 && $playerId > 0) {
 				$res = PVPTournamentHelper::disqualifyPlayer($tournamentId, $playerId, $reason);
 				if ($res['ok']) {
-					$message = '🚫 ' . $res['msg'];
+					$message = ' ' . $res['msg'];
 					$msgType = 'success';
 				} else {
-					$message = '❌ ' . $res['msg'];
+					$message = ' ' . $res['msg'];
 					$msgType = 'error';
 				}
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'tournaments';
@@ -248,19 +248,19 @@ function ShowPvpAdmin()
 				if (!empty($arena)) {
 					$res = PVPArenaHelper::cancelArena($arenaId, (int) $arena['creator_id']);
 					if ($res['ok']) {
-						$message = '🛑 Arena #' . $arenaId . ' cancelada. Se devolvió la entrada a todos los jugadores en su riel.';
+						$message = ' Arena #' . $arenaId . ' cancelada. Se devolvió la entrada a todos los jugadores en su riel.';
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . $res['msg'];
+						$message = ' ' . $res['msg'];
 						$msgType = 'error';
 					}
 				} else {
-					$message = '❌ Arena no encontrada.';
+					$message = ' Arena no encontrada.';
 					$msgType = 'error';
 				}
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'arenas';
@@ -282,7 +282,7 @@ function ShowPvpAdmin()
 
 				$ok = PVPHelper::addRealAmount($userId, $amount, $riel, 'pvp_admin_refund', $reason);
 				if ($ok) {
-					$message = '💎 Se devolvieron ' . number_format($amount) . ' ' . $moneda . ' al usuario #' . $userId . ' (riel: ' . $riel . ').';
+					$message = ' Se devolvieron ' . number_format($amount) . ' ' . $moneda . ' al usuario #' . $userId . ' (riel: ' . $riel . ').';
 					$msgType = 'success';
 					PVPHelper::log('admin', 0, 'manual_refund', $userId, array(
 						'amount' => $amount,
@@ -291,15 +291,15 @@ function ShowPvpAdmin()
 						'admin'  => $GLOBALS['USER']['id'],
 					));
 				} else {
-					$message = '❌ No se pudo devolver el ' . $moneda . '.';
+					$message = ' No se pudo devolver el ' . $moneda . '.';
 					$msgType = 'error';
 				}
 			} else {
-				$message = '❌ Usuario o cantidad inválidos.';
+				$message = ' Usuario o cantidad inválidos.';
 				$msgType = 'error';
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'actions';
@@ -318,13 +318,13 @@ function ShowPvpAdmin()
 			if (!empty($result['notifications_sent']))         $detalles[] = $result['notifications_sent'] . ' notificaciones';
 
 			if (!empty($detalles)) {
-				$message = '⚙️ Cron PvP ejecutado: ' . implode(' · ', $detalles);
+				$message = ' Cron PvP ejecutado: ' . implode(' · ', $detalles);
 			} else {
-				$message = '⚙️ Cron PvP ejecutado. No había nada que procesar.';
+				$message = ' Cron PvP ejecutado. No había nada que procesar.';
 			}
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error en el cron: ' . $e->getMessage();
+			$message = ' Error en el cron: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'actions';
@@ -347,7 +347,7 @@ function ShowPvpAdmin()
 		'players_in_arenas'        => 0,
 		'prize_pool_arenas'        => 0,
 		'prize_pool_tourneys'      => 0,
-		// 🆕 Doble riel
+		// Doble riel
 		'prize_pool_arenas_ntx20'      => 0,
 		'prize_pool_arenas_untx20'     => 0,
 		'prize_pool_tourneys_ntx20'    => 0,
@@ -380,7 +380,7 @@ function ShowPvpAdmin()
 		);
 		$stats['players_in_arenas'] = empty($row) ? 0 : (int) $row['c'];
 
-		// 🆕 Pools de arenas (legacy + desglose)
+		// Pools de arenas (legacy + desglose)
 		$row = $db->selectSingle(
 			"SELECT 
 				COALESCE(SUM(`prize_pool`),0) AS t,
@@ -393,7 +393,7 @@ function ShowPvpAdmin()
 		$stats['prize_pool_arenas_ntx20']  = empty($row) ? 0 : (int) $row['t_ntx'];
 		$stats['prize_pool_arenas_untx20'] = empty($row) ? 0 : (int) $row['t_untx'];
 
-		// 🆕 Pools de torneos (legacy + desglose)
+		// Pools de torneos (legacy + desglose)
 		$row = $db->selectSingle(
 			"SELECT 
 				COALESCE(SUM(`prize_pool`),0) AS t,
@@ -429,9 +429,9 @@ function ShowPvpAdmin()
 			$a['fee_fmt']        = number_format((int) $a['entry_fee']);
 			$a['created_fmt']    = date('d/m/Y H:i', (int) $a['created_at']);
 			$a['status_label']   = array(
-				'waiting'    => '⏳ Esperando',
-				'active'     => '🔴 Activa',
-				'extra_time' => '⚡ Extra',
+				'waiting' => ' Esperando',
+				'active' => ' Activa',
+				'extra_time' => ' Extra',
 			)[$a['status']] ?? $a['status'];
 		}
 		unset($a);
@@ -473,8 +473,8 @@ function ShowPvpAdmin()
 			$t['afee_fmt']        = number_format((int) $t['alliance_entry_fee']);
 			$t['finished_fmt']    = !empty($t['finished_at']) ? date('d/m/Y H:i', (int) $t['finished_at']) : '—';
 			$t['status_label']    = array(
-				'finished'  => '✅ Finalizado',
-				'cancelled' => '🛑 Cancelado',
+				'finished' => ' Finalizado',
+				'cancelled' => ' Cancelado',
 			)[$t['status']] ?? $t['status'];
 		}
 		unset($t);
@@ -503,8 +503,8 @@ function ShowPvpAdmin()
 			$a['fee_fmt']         = number_format((int) $a['entry_fee']);
 			$a['finished_fmt']    = !empty($a['finished_at']) ? date('d/m/Y H:i', (int) $a['finished_at']) : '—';
 			$a['status_label']    = array(
-				'finished'  => '✅ Finalizada',
-				'cancelled' => '🛑 Cancelada',
+				'finished' => ' Finalizada',
+				'cancelled' => ' Cancelada',
 			)[$a['status']] ?? $a['status'];
 		}
 		unset($a);

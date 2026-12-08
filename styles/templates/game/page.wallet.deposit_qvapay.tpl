@@ -1,5 +1,10 @@
 {block name="title" prepend}Comprar UNTX-20{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.deposit_qvapay.tpl === *}
 {literal}
 <style>
@@ -252,25 +257,25 @@
 
     {* ─── HEADER ─────────────────────────────────────── *}
     <div class="rn-dep-title">
-        <h2>🌐 Comprar UNTX-20 con QvaPay</h2>
+        <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Comprar UNTX-20 con QvaPay</h2>
     </div>
 
     {* ─── TABS ───────────────────────────────────────── *}
     <div class="rn-dep-tabs">
-        <a class="rn-dep-tab" href="game.php?page=wallet">📊 Resumen</a>
-        <a class="rn-dep-tab" href="game.php?page=wallet&mode=deposit">📥 Invertir (CUP)</a>
-        <a class="rn-dep-tab active" href="game.php?page=wallet&mode=deposit_qvapay">🌐 Comprar (QvaPay)</a>
-        <a class="rn-dep-tab" href="game.php?page=wallet&mode=history">📜 Historial</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet&mode=deposit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Invertir (CUP)</a>
+        <a class="rn-dep-tab active" href="game.php?page=wallet&mode=deposit_qvapay"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Comprar (QvaPay)</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet&mode=history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
     </div>
 
     {* ─── ALERTAS ────────────────────────────────────── *}
     <div class="rn-alert info">
-        <strong>ℹ️ Pago Internacional</strong>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Pago Internacional</strong>
         Estás comprando UNTX-20 con dinero real a través de QvaPay. El pago se procesará de forma segura y los UNTX-20 se acreditarán automáticamente en tu cuenta.
     </div>
 
     <div class="rn-alert purp">
-        <strong>💹 Tasa de Cambio</strong>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Tasa de Cambio</strong>
         El costo en USD se calculará automáticamente al hacer clic en Pagar, según la tasa actual de QvaPay.<br>
         <em>Ejemplo: Si la tasa es 820, 820 UNTX-20 te costarán $1 USD.</em>
     </div>
@@ -281,7 +286,7 @@
         <form method="POST" action="banco_qvapay_crear_deposito.php" id="formComprarQvaPay">
 
             <label class="rn-dep-label">
-                🌐 Cantidad de UNTX-20 a comprar
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Cantidad de UNTX-20 a comprar
             </label>
             <div class="rn-dep-input-group">
                 <input 
@@ -303,17 +308,17 @@
             {* ─── Resumen de cálculo (se llena con JS) ─── *}
             <div class="rn-dep-calc" id="calcQvaPay" style="display:none;">
                 <div class="rn-dep-calc-row">
-                    <span class="rn-dep-calc-label">🌐 UNTX-20 a recibir</span>
+                    <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> UNTX-20 a recibir</span>
                     <span class="rn-dep-calc-value cyan" id="calcKyber">0 UNTX-20</span>
                 </div>
                 <div class="rn-dep-calc-row">
-                    <span class="rn-dep-calc-label">💰 Costo estimado</span>
+                    <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Costo estimado</span>
                     <span class="rn-dep-calc-value green" id="calcCosto">Se calculará al pagar</span>
                 </div>
             </div>
 
             <button type="submit" class="rn-dep-btn" id="btnComprar">
-                💳 Ir a Pagar con QvaPay
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Ir a Pagar con QvaPay
             </button>
 
         </form>
@@ -361,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         let textoOriginal = btnComprar.innerHTML;
-        btnComprar.innerHTML = "⏳ Generando pago...";
+        btnComprar.innerHTML = " Generando pago...";
         btnComprar.disabled = true;
 
         let formData = new FormData();
@@ -374,7 +379,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(response => response.json())
         .then(data => {
             if (data.error) {
-                alert("❌ Error: " + data.error);
+                alert(" Error: " + data.error);
                 btnComprar.innerHTML = textoOriginal;
                 btnComprar.disabled = false;
             } else if (data.success && data.url) {
@@ -384,12 +389,14 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .catch(error => {
             console.error('Error:', error);
-            alert("❌ Error de conexión al generar el pago.");
+            alert(" Error de conexión al generar el pago.");
             btnComprar.innerHTML = textoOriginal;
             btnComprar.disabled = false;
         });
     });
 });
 </script>
+
+</div>
 
 {/block}

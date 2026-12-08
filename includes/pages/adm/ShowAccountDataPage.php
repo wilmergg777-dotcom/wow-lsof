@@ -16,7 +16,7 @@
  *
  * AstroIO v1.1 — Marcador visual de fantasmas PvE/PvP:
  *   - En el dropdown de selección de usuarios, los fantasmas
- *     (email terminado en "@noreply.local") aparecen con el icono 👻.
+ * (email terminado en "@noreply.local") aparecen con el icono .
  *   - NO se ocultan: el admin los necesita ver para gestionarlos.
  *   - Solo se añade un indicador visual para distinguirlos.
  */
@@ -612,17 +612,17 @@ function ShowAccountDataPage()
 	}
 
 	// ═══════════════════════════════════════════════════════════
-	// ASTROIO v1.1 — Dropdown de usuarios con marcador 👻
+	// ASTROIO v1.1 — Dropdown de usuarios con marcador 
 	// ═══════════════════════════════════════════════════════════
 	// Los fantasmas (email terminado en @noreply.local) aparecen
-	// con el icono 👻 antes del nombre. NO se ocultan: el admin
+	// con el icono antes del nombre. NO se ocultan: el admin
 	// los necesita ver para gestionarlos.
 	// ═══════════════════════════════════════════════════════════
 	$Userlist	= "";
 	$UserWhileLogin	= $GLOBALS['DATABASE']->query("SELECT `id`, `username`, `email`, `authlevel` FROM ".USERS." WHERE `authlevel` <= '".$USER['authlevel']."' AND `universe` = '".Universe::getEmulated()."' ORDER BY `username` ASC;");
 	while($UserList	= $GLOBALS['DATABASE']->fetch_array($UserWhileLogin))
 	{
-		$ghostMark	= (strpos($UserList['email'], '@noreply.local') !== false) ? ' 👻' : '';
+		$ghostMark	= (strpos($UserList['email'], '@noreply.local') !== false) ? ' ' : '';
 		$Userlist	.= "<option value=\"".$UserList['id']."\">".$ghostMark.$UserList['username']."&nbsp;&nbsp;(".$LNG['rank_'.$UserList['authlevel']].")</option>";
 	}
 

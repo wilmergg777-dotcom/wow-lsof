@@ -14,7 +14,7 @@
  *  - FIX BUG: eliminados los fallbacks que cargaban el "último evento"
  *    (incluyendo cancelados/finalizados) cuando getActiveEvent() devolvía null.
  *    Ahora $bossEvent / $bastionEvent quedan a null si no hay evento activo,
- *    y el template cae en {else} mostrando "📭 No hay ningún torneo actualmente".
+ * y el template cae en {else} mostrando " No hay ningún torneo actualmente".
  *
  * v4.2:
  *  - FIX CONTADORES: "Fantasmas Totales", "Eliminados", "Bastiones Totales" y "Caídos"
@@ -99,10 +99,10 @@ function ShowPveAdmin()
 
 			$crisisId = PVECrisisHelper::scheduleCrisis(TIMESTAMP, $waves);
 
-			$message = '✅ Crisis #' . $crisisId . ' creada con ' . $waves . ' oleadas. Se activará en el próximo ciclo del cron (máx 5 min).';
+			$message = ' Crisis #' . $crisisId . ' creada con ' . $waves . ' oleadas. Se activará en el próximo ciclo del cron (máx 5 min).';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'crisis';
@@ -128,10 +128,10 @@ function ShowPveAdmin()
 
 			$crisisId = PVECrisisHelper::scheduleCrisis($startTime, $waves);
 
-			$message = '📅 Crisis #' . $crisisId . ' programada para ' . date('d/m/Y H:i', $startTime) . ' (' . $waves . ' oleadas).';
+			$message = ' Crisis #' . $crisisId . ' programada para ' . date('d/m/Y H:i', $startTime) . ' (' . $waves . ' oleadas).';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'crisis';
@@ -145,7 +145,7 @@ function ShowPveAdmin()
 				"UPDATE %%PVE_CRISIS%% SET status = 'finished' WHERE id = :id AND status IN ('scheduled','active');",
 				array(':id' => $crisisId)
 			);
-			$message = '🛑 Crisis #' . $crisisId . ' cancelada.';
+			$message = ' Crisis #' . $crisisId . ' cancelada.';
 			$msgType = 'success';
 		}
 		$tab = 'crisis';
@@ -169,14 +169,14 @@ function ShowPveAdmin()
 					$tpl = PVEEmpireTemplateHelper::getTemplate($templateId);
 					if ($tpl) $templateName = $tpl['name'];
 				}
-				$message = '🏛️ ' . $created . ' imperio(s) creado(s) con plantilla "' . $templateName . '" y duración de ' . $duration . 'h.';
+				$message = ' ' . $created . ' imperio(s) creado(s) con plantilla "' . $templateName . '" y duración de ' . $duration . 'h.';
 				$msgType = 'success';
 			} else {
-				$message = '⚠️ No se pudo crear ningún imperio (no hay coordenadas libres).';
+				$message = ' No se pudo crear ningún imperio (no hay coordenadas libres).';
 				$msgType = 'error';
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'empires';
@@ -195,7 +195,7 @@ function ShowPveAdmin()
 				"UPDATE %%PVE_EMPIRES%% SET status = 'destroyed', destroyed_at = :now, current_hp = 0 WHERE id = :id;",
 				array(':now' => TIMESTAMP, ':id' => $empireId)
 			);
-			$message = '💥 Imperio #' . $empireId . ' marcado como destruido y fantasma eliminado.';
+			$message = ' Imperio #' . $empireId . ' marcado como destruido y fantasma eliminado.';
 			$msgType = 'success';
 		}
 		$tab = 'empires';
@@ -271,25 +271,25 @@ function ShowPveAdmin()
 					$detalles[] = $cleanupResults['deep']['acs_invites_deleted'] . ' invitaciones viejas';
 				}
 
-				$message = '🧹 Limpieza completada: <strong>' . $totalAll . '</strong> registro(s) borrado(s)<br>';
+				$message = ' Limpieza completada: <strong>' . $totalAll . '</strong> registro(s) borrado(s)<br>';
 				if (!empty($detalles)) {
 					$message .= '<small>' . implode(' · ', $detalles) . '</small>';
 				}
 			} else {
-				$message = '🧹 Limpieza ejecutada. No había nada que borrar (todo limpio).';
+				$message = ' Limpieza ejecutada. No había nada que borrar (todo limpio).';
 			}
 
 			$msgType = 'success';
 
 		} catch (Exception $e) {
-			$message = '❌ Error en la limpieza: ' . $e->getMessage();
+			$message = ' Error en la limpieza: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'dashboard';
 	}
 
 	// ═══════════════════════════════════════════
-	// 🆕 v3.7 — LIMPIAR TORNEO DEL DEVORADOR
+	// v3.7 — LIMPIAR TORNEO DEL DEVORADOR
 	// ═══════════════════════════════════════════
 	if ($action === 'runBossCleanup') {
 		try {
@@ -350,25 +350,25 @@ function ShowPveAdmin()
 					$detalles[] = $cleanupResults['deep']['events_deleted'] . ' eventos viejos';
 				}
 
-				$message = '🧹 Limpieza del Torneo completada: <strong>' . $totalAll . '</strong> registro(s) borrado(s)<br>';
+				$message = ' Limpieza del Torneo completada: <strong>' . $totalAll . '</strong> registro(s) borrado(s)<br>';
 				if (!empty($detalles)) {
 					$message .= '<small>' . implode(' · ', $detalles) . '</small>';
 				}
 			} else {
-				$message = '🧹 Limpieza del Torneo ejecutada. No había nada que borrar (todo limpio).';
+				$message = ' Limpieza del Torneo ejecutada. No había nada que borrar (todo limpio).';
 			}
 
 			$msgType = 'success';
 
 		} catch (Exception $e) {
-			$message = '❌ Error en la limpieza del Torneo: ' . $e->getMessage();
+			$message = ' Error en la limpieza del Torneo: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'boss';
 	}
 
 	// ═══════════════════════════════════════════
-	// 🆕 v4.0 — LIMPIAR BASTIÓN ASEDIADO
+	// v4.0 — LIMPIAR BASTIÓN ASEDIADO
 	// ═══════════════════════════════════════════
 	if ($action === 'runBastionCleanup') {
 		try {
@@ -435,25 +435,25 @@ function ShowPveAdmin()
 					$detalles[] = $cleanupResults['deep']['events_deleted'] . ' eventos viejos';
 				}
 
-				$message = '🧹 Limpieza del Bastión completada: <strong>' . $totalAll . '</strong> registro(s) borrado(s)<br>';
+				$message = ' Limpieza del Bastión completada: <strong>' . $totalAll . '</strong> registro(s) borrado(s)<br>';
 				if (!empty($detalles)) {
 					$message .= '<small>' . implode(' · ', $detalles) . '</small>';
 				}
 			} else {
-				$message = '🧹 Limpieza del Bastión ejecutada. No había nada que borrar (todo limpio).';
+				$message = ' Limpieza del Bastión ejecutada. No había nada que borrar (todo limpio).';
 			}
 
 			$msgType = 'success';
 
 		} catch (Exception $e) {
-			$message = '❌ Error en la limpieza del Bastión: ' . $e->getMessage();
+			$message = ' Error en la limpieza del Bastión: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
 	}
 
 	// ─── GUARDAR CONFIGURACIÓN GLOBAL (Dashboard) ───
-	// ⚠️ v3.2 — NO toca crisis_reward_ntx ni empire_reward_ntx
+	// v3.2 — NO toca crisis_reward_ntx ni empire_reward_ntx
 	// (esas se gestionan SOLO desde la pestaña Recompensas)
 	if ($action === 'saveConfig') {
 		try {
@@ -493,10 +493,10 @@ function ShowPveAdmin()
 			}
 
 			PVEHelper::clearConfigCache();
-			$message = '💾 Configuración guardada correctamente.';
+			$message = ' Configuración guardada correctamente.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar: ' . $e->getMessage();
+			$message = ' Error al guardar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'dashboard';
@@ -559,10 +559,10 @@ function ShowPveAdmin()
 			}
 
 			PVEHelper::clearConfigCache();
-			$message = '🎁 Recompensas guardadas correctamente.';
+			$message = ' Recompensas guardadas correctamente.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar recompensas: ' . $e->getMessage();
+			$message = ' Error al guardar recompensas: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'rewards';
@@ -577,7 +577,7 @@ function ShowPveAdmin()
 		try {
 			$templateId = (int) HTTP::_GP('template_id', 0);
 
-			// 🔧 FIX: HTTP::_GP no maneja arrays → usar $_POST directo
+			// FIX: HTTP::_GP no maneja arrays → usar $_POST directo
 			$shipIds     = isset($_POST['ship_id'])     && is_array($_POST['ship_id'])     ? $_POST['ship_id']     : array();
 			$shipCounts  = isset($_POST['ship_count'])  && is_array($_POST['ship_count'])  ? $_POST['ship_count']  : array();
 			$defIds      = isset($_POST['def_id'])      && is_array($_POST['def_id'])      ? $_POST['def_id']      : array();
@@ -648,25 +648,25 @@ function ShowPveAdmin()
 				// Actualizar
 				$ok = PVEEmpireTemplateHelper::updateTemplate($templateId, $data);
 				if ($ok) {
-					$message = '💾 Plantilla #' . $templateId . ' actualizada.';
+					$message = ' Plantilla #' . $templateId . ' actualizada.';
 					$msgType = 'success';
 				} else {
-					$message = '❌ Error al actualizar la plantilla.';
+					$message = ' Error al actualizar la plantilla.';
 					$msgType = 'error';
 				}
 			} else {
 				// Crear
 				$newId = PVEEmpireTemplateHelper::createTemplate($data);
 				if ($newId > 0) {
-					$message = '✅ Plantilla #' . $newId . ' creada.';
+					$message = ' Plantilla #' . $newId . ' creada.';
 					$msgType = 'success';
 				} else {
-					$message = '❌ Error al crear la plantilla.';
+					$message = ' Error al crear la plantilla.';
 					$msgType = 'error';
 				}
 			}
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'templates';
@@ -678,10 +678,10 @@ function ShowPveAdmin()
 		if ($templateId > 0) {
 			$ok = PVEEmpireTemplateHelper::deleteTemplate($templateId);
 			if ($ok) {
-				$message = '🗑️ Plantilla #' . $templateId . ' eliminada.';
+				$message = ' Plantilla #' . $templateId . ' eliminada.';
 				$msgType = 'success';
 			} else {
-				$message = '⚠️ No se puede eliminar la plantilla default. Marca otra como default primero.';
+				$message = ' No se puede eliminar la plantilla default. Marca otra como default primero.';
 				$msgType = 'error';
 			}
 		}
@@ -694,10 +694,10 @@ function ShowPveAdmin()
 		if ($templateId > 0) {
 			$newId = PVEEmpireTemplateHelper::duplicateTemplate($templateId);
 			if ($newId > 0) {
-				$message = '📋 Plantilla duplicada como #' . $newId . '.';
+				$message = ' Plantilla duplicada como #' . $newId . '.';
 				$msgType = 'success';
 			} else {
-				$message = '❌ Error al duplicar.';
+				$message = ' Error al duplicar.';
 				$msgType = 'error';
 			}
 		}
@@ -710,10 +710,10 @@ function ShowPveAdmin()
 		if ($templateId > 0) {
 			$ok = PVEEmpireTemplateHelper::setDefaultTemplate($templateId);
 			if ($ok) {
-				$message = '⭐ Plantilla #' . $templateId . ' marcada como default.';
+				$message = ' Plantilla #' . $templateId . ' marcada como default.';
 				$msgType = 'success';
 			} else {
-				$message = '❌ Error al marcar como default.';
+				$message = ' Error al marcar como default.';
 				$msgType = 'error';
 			}
 		}
@@ -726,7 +726,7 @@ function ShowPveAdmin()
 		$active     = (int) HTTP::_GP('active', 0);
 		if ($templateId > 0) {
 			PVEEmpireTemplateHelper::toggleActive($templateId, $active === 1);
-			$message = ($active === 1) ? '✅ Plantilla activada.' : '⏸️ Plantilla desactivada.';
+			$message = ($active === 1) ? ' Plantilla activada.' : ' Plantilla desactivada.';
 			$msgType = 'success';
 		}
 		$tab = 'templates';
@@ -739,7 +739,7 @@ function ShowPveAdmin()
 	// ─── CREAR TORNEO ───
 	if ($action === 'createBossEvent') {
 		if (!class_exists('PVEBossTournamentHelper')) {
-			$message = '❌ El módulo del Torneo no está instalado.';
+			$message = ' El módulo del Torneo no está instalado.';
 			$msgType = 'error';
 			$tab = 'boss';
 		} else {
@@ -768,14 +768,14 @@ function ShowPveAdmin()
 				$result = PVEBossTournamentHelper::createEvent($params);
 
 				if (!empty($result['ok'])) {
-					$message = '🌌 Torneo del Devorador #' . (int) $result['event_id'] . ' creado (status: scheduled). Abre el registro cuando estés listo.';
+					$message = ' Torneo del Devorador #' . (int) $result['event_id'] . ' creado (status: scheduled). Abre el registro cuando estés listo.';
 					$msgType = 'success';
 				} else {
-					$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo crear el torneo.');
+					$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo crear el torneo.');
 					$msgType = 'error';
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 			$tab = 'boss';
@@ -788,24 +788,24 @@ function ShowPveAdmin()
 			try {
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$ok = PVEBossTournamentHelper::openRegistration($eventId);
 					if ($ok) {
-						$message = '📝 Registro abierto para el torneo #' . $eventId . '. Notificando a los líderes de alianza...';
+						$message = ' Registro abierto para el torneo #' . $eventId . '. Notificando a los líderes de alianza...';
 						$msgType = 'success';
 					} else {
-						$message = '⚠️ No se pudo abrir el registro (el evento no está en scheduled).';
+						$message = ' No se pudo abrir el registro (el evento no está en scheduled).';
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Torneo no instalado.';
+			$message = ' Módulo del Torneo no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -817,25 +817,25 @@ function ShowPveAdmin()
 			try {
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBossTournamentHelper::startEvent($eventId);
 					if (!empty($result['ok'])) {
 						$spawned = isset($result['spawned']) ? (int) $result['spawned'] : 0;
-						$message = '🚀 Torneo #' . $eventId . ' iniciado. Se han creado <strong>' . $spawned . '</strong> fantasmas. Todos los miembros de las alianzas inscritas han recibido sus coordenadas.';
+						$message = ' Torneo #' . $eventId . ' iniciado. Se han creado <strong>' . $spawned . '</strong> fantasmas. Todos los miembros de las alianzas inscritas han recibido sus coordenadas.';
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo iniciar el torneo.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo iniciar el torneo.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Torneo no instalado.';
+			$message = ' Módulo del Torneo no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -847,27 +847,27 @@ function ShowPveAdmin()
 			try {
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBossTournamentHelper::finishEvent($eventId, 'admin_forced');
 					if (!empty($result['ok'])) {
-						$message = '🏆 Torneo #' . $eventId . ' finalizado.';
+						$message = ' Torneo #' . $eventId . ' finalizado.';
 						if (!empty($result['winner_ally_id'])) {
 							$message .= ' Ganador: alianza #' . (int) $result['winner_ally_id'] . ' (' . number_format((int) $result['winner_pct'], 2) . '% del HP total).';
 						}
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo finalizar.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo finalizar.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Torneo no instalado.';
+			$message = ' Módulo del Torneo no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -880,28 +880,28 @@ function ShowPveAdmin()
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				$refund  = (int) HTTP::_GP('refund', 1);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBossTournamentHelper::cancelEvent($eventId, 'admin_cancelled', $refund === 1);
 					if (!empty($result['ok'])) {
-						$message = '🛑 Torneo #' . $eventId . ' cancelado.';
+						$message = ' Torneo #' . $eventId . ' cancelado.';
 						if ($refund === 1 && !empty($result['refunded'])) {
 							// v4.3 — Mensaje riel-neutro
 							$message .= ' Reembolsados a ' . (int) $result['refunded'] . ' líderes en su riel.';
 						}
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo cancelar.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo cancelar.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Torneo no instalado.';
+			$message = ' Módulo del Torneo no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -913,24 +913,24 @@ function ShowPveAdmin()
 			try {
 				$registrationId = (int) HTTP::_GP('registration_id', 0);
 				if ($registrationId <= 0) {
-					$message = '❌ Registration inválida.';
+					$message = ' Registration inválida.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBossTournamentHelper::forceRespawnGhost($registrationId);
 					if (!empty($result['ok'])) {
-						$message = '♻️ Respawn forzado para registration #' . $registrationId . '. Nuevo fantasma: [' . (int) $result['galaxy'] . ':' . (int) $result['system'] . ':' . (int) $result['planet'] . ']';
+						$message = ' Respawn forzado para registration #' . $registrationId . '. Nuevo fantasma: [' . (int) $result['galaxy'] . ':' . (int) $result['system'] . ':' . (int) $result['planet'] . ']';
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo forzar el respawn.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo forzar el respawn.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Torneo no instalado.';
+			$message = ' Módulo del Torneo no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -942,24 +942,24 @@ function ShowPveAdmin()
 			try {
 				$ghostId = (int) HTTP::_GP('ghost_id', 0);
 				if ($ghostId <= 0) {
-					$message = '❌ Ghost ID inválido.';
+					$message = ' Ghost ID inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBossTournamentHelper::applyDamage($ghostId, PHP_INT_MAX);
 					if (!empty($result['killed'])) {
-						$message = '💀 Fantasma #' . $ghostId . ' eliminado (debug).';
+						$message = ' Fantasma #' . $ghostId . ' eliminado (debug).';
 						$msgType = 'success';
 					} else {
-						$message = '⚠️ El fantasma sigue vivo tras aplicar daño masivo.';
+						$message = ' El fantasma sigue vivo tras aplicar daño masivo.';
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Torneo no instalado.';
+			$message = ' Módulo del Torneo no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -1025,17 +1025,17 @@ function ShowPveAdmin()
 			}
 
 			PVEHelper::clearConfigCache();
-			$message = '💾 Configuración del Torneo guardada.';
+			$message = ' Configuración del Torneo guardada.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar: ' . $e->getMessage();
+			$message = ' Error al guardar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'boss';
 	}
 
 	// ═══════════════════════════════════════════
-	// 🆕 v3.5/v3.6 — ACCIONES DE AUTO-PROGRAMACIÓN
+	// v3.5/v3.6 — ACCIONES DE AUTO-PROGRAMACIÓN
 	// ═══════════════════════════════════════════
 
 	// ─── GUARDAR PROGRAMACIÓN AUTOMÁTICA DEL TORNEO ───
@@ -1079,7 +1079,7 @@ function ShowPveAdmin()
 			PVEHelper::clearConfigCache();
 
 			// ═══════════════════════════════════════════════════════════
-			// 🆕 v3.6 — CHECKBOX REACTIVO
+			// v3.6 — CHECKBOX REACTIVO
 			// Si MARCA → forzar creación del evento scheduled AHORA
 			// Si DESMARCA → cancelar los eventos scheduled pendientes
 			// ═══════════════════════════════════════════════════════════
@@ -1094,13 +1094,13 @@ function ShowPveAdmin()
 						$startTime = !empty($schedResult['start_time'])
 							? date('d/m/Y H:i', (int) $schedResult['start_time'])
 							: '—';
-						$schedulerMsg = '<br>✅ Evento programado creado al instante: <strong>#' . (int) $schedResult['event_id'] . '</strong> — inicio <strong>' . $startTime . '</strong>.';
+						$schedulerMsg = '<br> Evento programado creado al instante: <strong>#' . (int) $schedResult['event_id'] . '</strong> — inicio <strong>' . $startTime . '</strong>.';
 					} else {
 						$err = !empty($schedResult['error']) ? $schedResult['error'] : 'Error desconocido';
-						$schedulerMsg = '<br>⚠️ No se pudo crear el evento programado ahora: ' . $err;
+						$schedulerMsg = '<br> No se pudo crear el evento programado ahora: ' . $err;
 					}
 				} catch (Throwable $e) {
-					$schedulerMsg = '<br>⚠️ Excepción al crear el evento: ' . $e->getMessage();
+					$schedulerMsg = '<br> Excepción al crear el evento: ' . $e->getMessage();
 				}
 			}
 			elseif ($enabled === 0 && class_exists('PVEBossTournamentHelper')
@@ -1110,28 +1110,28 @@ function ShowPveAdmin()
 					$cancelled = !empty($cancelResult['cancelled']) ? (int) $cancelResult['cancelled'] : 0;
 
 					if ($cancelled > 0) {
-						$schedulerMsg = '<br>🛑 Se cancelaron <strong>' . $cancelled . '</strong> evento(s) programado(s) pendiente(s).';
+						$schedulerMsg = '<br> Se cancelaron <strong>' . $cancelled . '</strong> evento(s) programado(s) pendiente(s).';
 					} else {
-						$schedulerMsg = '<br>ℹ️ No había eventos programados pendientes que cancelar.';
+						$schedulerMsg = '<br> No había eventos programados pendientes que cancelar.';
 					}
 				} catch (Throwable $e) {
-					$schedulerMsg = '<br>⚠️ Excepción al cancelar eventos programados: ' . $e->getMessage();
+					$schedulerMsg = '<br> Excepción al cancelar eventos programados: ' . $e->getMessage();
 				}
 			}
 
 			if ($enabled === 1) {
-				$message = '📅 Auto-programación del Torneo <strong>ACTIVADA</strong>. El torneo se iniciará el día <strong>' 
+				$message = ' Auto-programación del Torneo <strong>ACTIVADA</strong>. El torneo se iniciará el día <strong>' 
 					. str_pad($day, 2, '0', STR_PAD_LEFT) . '</strong> de cada mes a las <strong>' 
 					. str_pad($hour, 2, '0', STR_PAD_LEFT) . ':' . str_pad($minute, 2, '0', STR_PAD_LEFT) . '</strong>.'
 					. $schedulerMsg;
 			} else {
-				$message = '⏸️ Auto-programación del Torneo <strong>DESACTIVADA</strong>. El torneo no se iniciará automáticamente.'
+				$message = ' Auto-programación del Torneo <strong>DESACTIVADA</strong>. El torneo no se iniciará automáticamente.'
 					. $schedulerMsg;
 			}
 
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar la programación: ' . $e->getMessage();
+			$message = ' Error al guardar la programación: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'boss';
@@ -1161,14 +1161,14 @@ function ShowPveAdmin()
 			PVEHelper::clearConfigCache();
 
 			if ($enabled === 1) {
-				$message = '📅 Auto-programación de Crisis <strong>ACTIVADA</strong>. La crisis se auto-programará cada mes según la fecha configurada.';
+				$message = ' Auto-programación de Crisis <strong>ACTIVADA</strong>. La crisis se auto-programará cada mes según la fecha configurada.';
 			} else {
-				$message = '⏸️ Auto-programación de Crisis <strong>DESACTIVADA</strong>. La crisis NO se auto-programará (solo funcionará el modo manual/programado por admin).';
+				$message = ' Auto-programación de Crisis <strong>DESACTIVADA</strong>. La crisis NO se auto-programará (solo funcionará el modo manual/programado por admin).';
 			}
 
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar: ' . $e->getMessage();
+			$message = ' Error al guardar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'crisis';
@@ -1185,13 +1185,13 @@ function ShowPveAdmin()
 	 * -------------------------------------------------------------- */
 	 
 	 	// ═══════════════════════════════════════════
-	// 🆕 v4.0 — ACCIONES DEL BASTIÓN ASEDIADO
+	// v4.0 — ACCIONES DEL BASTIÓN ASEDIADO
 	// ═══════════════════════════════════════════
 
 	// ─── CREAR EVENTO DEL BASTIÓN ───
 	if ($action === 'createBastionEvent') {
 		if (!class_exists('PVEBastionHelper')) {
-			$message = '❌ El módulo del Bastión no está instalado.';
+			$message = ' El módulo del Bastión no está instalado.';
 			$msgType = 'error';
 			$tab = 'bastion';
 		} else {
@@ -1222,14 +1222,14 @@ function ShowPveAdmin()
 				$result = PVEBastionHelper::createEvent($params);
 
 				if (!empty($result['ok'])) {
-					$message = '⚓ Bastión Asediado #' . (int) $result['event_id'] . ' creado (status: scheduled). Abre el registro cuando estés listo.';
+					$message = ' Bastión Asediado #' . (int) $result['event_id'] . ' creado (status: scheduled). Abre el registro cuando estés listo.';
 					$msgType = 'success';
 				} else {
-					$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo crear el evento.');
+					$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo crear el evento.');
 					$msgType = 'error';
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 			$tab = 'bastion';
@@ -1242,24 +1242,24 @@ function ShowPveAdmin()
 			try {
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$ok = PVEBastionHelper::openRegistration($eventId);
 					if ($ok) {
-						$message = '📝 Registro abierto para el Bastión #' . $eventId . '. Notificando a los líderes de alianza...';
+						$message = ' Registro abierto para el Bastión #' . $eventId . '. Notificando a los líderes de alianza...';
 						$msgType = 'success';
 					} else {
-						$message = '⚠️ No se pudo abrir el registro (el evento no está en scheduled).';
+						$message = ' No se pudo abrir el registro (el evento no está en scheduled).';
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Bastión no instalado.';
+			$message = ' Módulo del Bastión no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
@@ -1271,25 +1271,25 @@ function ShowPveAdmin()
 			try {
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBastionHelper::startEvent($eventId);
 					if (!empty($result['ok'])) {
 						$spawned = isset($result['spawned']) ? (int) $result['spawned'] : 0;
-						$message = '🚀 Bastión #' . $eventId . ' iniciado. Se han creado <strong>' . $spawned . '</strong> bastiones. Todos los miembros de las alianzas inscritas han recibido sus coordenadas.';
+						$message = ' Bastión #' . $eventId . ' iniciado. Se han creado <strong>' . $spawned . '</strong> bastiones. Todos los miembros de las alianzas inscritas han recibido sus coordenadas.';
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo iniciar el evento.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo iniciar el evento.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Bastión no instalado.';
+			$message = ' Módulo del Bastión no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
@@ -1301,27 +1301,27 @@ function ShowPveAdmin()
 			try {
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBastionHelper::finishEvent($eventId, 'admin_forced');
 					if (!empty($result['ok'])) {
-						$message = '🏆 Bastión #' . $eventId . ' finalizado.';
+						$message = ' Bastión #' . $eventId . ' finalizado.';
 						if (!empty($result['winner_ally_id'])) {
 							$message .= ' Ganador: alianza #' . (int) $result['winner_ally_id'] . ' (score ' . number_format((int) ($result['winner_score'] ?? 0)) . ').';
 						}
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo finalizar.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo finalizar.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Bastión no instalado.';
+			$message = ' Módulo del Bastión no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
@@ -1334,28 +1334,28 @@ function ShowPveAdmin()
 				$eventId = (int) HTTP::_GP('event_id', 0);
 				$refund  = (int) HTTP::_GP('refund', 1);
 				if ($eventId <= 0) {
-					$message = '❌ Evento inválido.';
+					$message = ' Evento inválido.';
 					$msgType = 'error';
 				} else {
 					$result = PVEBastionHelper::cancelEvent($eventId, 'admin_cancelled', $refund === 1);
 					if (!empty($result['ok'])) {
-						$message = '🛑 Bastión #' . $eventId . ' cancelado.';
+						$message = ' Bastión #' . $eventId . ' cancelado.';
 						if ($refund === 1 && !empty($result['refunded'])) {
 							// v4.3 — Mensaje riel-neutro
 							$message .= ' Reembolsados a ' . (int) $result['refunded'] . ' líderes en su riel.';
 						}
 						$msgType = 'success';
 					} else {
-						$message = '❌ ' . (!empty($result['error']) ? $result['error'] : 'No se pudo cancelar.');
+						$message = ' ' . (!empty($result['error']) ? $result['error'] : 'No se pudo cancelar.');
 						$msgType = 'error';
 					}
 				}
 			} catch (Throwable $e) {
-				$message = '❌ Error: ' . $e->getMessage();
+				$message = ' Error: ' . $e->getMessage();
 				$msgType = 'error';
 			}
 		} else {
-			$message = '❌ Módulo del Bastión no instalado.';
+			$message = ' Módulo del Bastión no instalado.';
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
@@ -1432,10 +1432,10 @@ function ShowPveAdmin()
 			}
 
 			PVEHelper::clearConfigCache();
-			$message = '💾 Configuración del Bastión guardada.';
+			$message = ' Configuración del Bastión guardada.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar: ' . $e->getMessage();
+			$message = ' Error al guardar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
@@ -1493,13 +1493,13 @@ function ShowPveAdmin()
 						$startTime = !empty($schedResult['start_time'])
 							? date('d/m/Y H:i', (int) $schedResult['start_time'])
 							: '—';
-						$schedulerMsg = '<br>✅ Evento del Bastión programado al instante: <strong>#' . (int) $schedResult['event_id'] . '</strong> — inicio <strong>' . $startTime . '</strong>.';
+						$schedulerMsg = '<br> Evento del Bastión programado al instante: <strong>#' . (int) $schedResult['event_id'] . '</strong> — inicio <strong>' . $startTime . '</strong>.';
 					} else {
 						$err = !empty($schedResult['error']) ? $schedResult['error'] : 'Error desconocido';
-						$schedulerMsg = '<br>⚠️ No se pudo crear el evento del Bastión ahora: ' . $err;
+						$schedulerMsg = '<br> No se pudo crear el evento del Bastión ahora: ' . $err;
 					}
 				} catch (Throwable $e) {
-					$schedulerMsg = '<br>⚠️ Excepción al crear el evento: ' . $e->getMessage();
+					$schedulerMsg = '<br> Excepción al crear el evento: ' . $e->getMessage();
 				}
 			}
 			elseif ($enabled === 0 && class_exists('PVEBastionHelper')
@@ -1509,28 +1509,28 @@ function ShowPveAdmin()
 					$cancelled = !empty($cancelResult['cancelled']) ? (int) $cancelResult['cancelled'] : 0;
 
 					if ($cancelled > 0) {
-						$schedulerMsg = '<br>🛑 Se cancelaron <strong>' . $cancelled . '</strong> evento(s) programado(s) pendiente(s).';
+						$schedulerMsg = '<br> Se cancelaron <strong>' . $cancelled . '</strong> evento(s) programado(s) pendiente(s).';
 					} else {
-						$schedulerMsg = '<br>ℹ️ No había eventos programados pendientes que cancelar.';
+						$schedulerMsg = '<br> No había eventos programados pendientes que cancelar.';
 					}
 				} catch (Throwable $e) {
-					$schedulerMsg = '<br>⚠️ Excepción al cancelar eventos programados: ' . $e->getMessage();
+					$schedulerMsg = '<br> Excepción al cancelar eventos programados: ' . $e->getMessage();
 				}
 			}
 
 			if ($enabled === 1) {
-				$message = '📅 Auto-programación del Bastión <strong>ACTIVADA</strong>. El evento se iniciará el día <strong>'
+				$message = ' Auto-programación del Bastión <strong>ACTIVADA</strong>. El evento se iniciará el día <strong>'
 					. str_pad($day, 2, '0', STR_PAD_LEFT) . '</strong> de cada mes a las <strong>'
 					. str_pad($hour, 2, '0', STR_PAD_LEFT) . ':' . str_pad($minute, 2, '0', STR_PAD_LEFT) . '</strong>.'
 					. $schedulerMsg;
 			} else {
-				$message = '⏸️ Auto-programación del Bastión <strong>DESACTIVADA</strong>. El evento no se iniciará automáticamente.'
+				$message = ' Auto-programación del Bastión <strong>DESACTIVADA</strong>. El evento no se iniciará automáticamente.'
 					. $schedulerMsg;
 			}
 
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar la programación: ' . $e->getMessage();
+			$message = ' Error al guardar la programación: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'bastion';
@@ -1554,7 +1554,7 @@ function ShowPveAdmin()
 	);
 
 	// ============================================
-	// 🆕 v3.5 — CONFIG DE AUTO-PROGRAMACIÓN
+	// v3.5 — CONFIG DE AUTO-PROGRAMACIÓN
 	// ============================================
 
 	// ─── Config de auto-programación de la Crisis ───
@@ -1617,14 +1617,14 @@ function ShowPveAdmin()
 				$bossSchedule['next_scheduled_fmt'] = date('d/m/Y H:i', (int) $ts);
 			}
 		} catch (Throwable $e) {
-			$bossSchedule['next_scheduled_fmt'] = '⚠️ Error al calcular';
+			$bossSchedule['next_scheduled_fmt'] = ' Error al calcular';
 		}
 	} else {
 		$bossSchedule['next_scheduled_fmt'] = '— (desactivado)';
 	}
 
 	// ============================================
-	// 🆕 v4.0 — CONFIG DE AUTO-PROGRAMACIÓN DEL BASTIÓN
+	// v4.0 — CONFIG DE AUTO-PROGRAMACIÓN DEL BASTIÓN
 	// ============================================
 	$bastionSchedule = array(
 		'enabled'    => isset($config['bastion_auto_schedule_enabled']) ? (int) $config['bastion_auto_schedule_enabled'] : 0,
@@ -1675,7 +1675,7 @@ function ShowPveAdmin()
 				$bastionSchedule['next_scheduled_fmt'] = date('d/m/Y H:i', (int) $ts);
 			}
 		} catch (Throwable $e) {
-			$bastionSchedule['next_scheduled_fmt'] = '⚠️ Error al calcular';
+			$bastionSchedule['next_scheduled_fmt'] = ' Error al calcular';
 		}
 	} else {
 		$bastionSchedule['next_scheduled_fmt'] = '— (desactivado)';
@@ -1695,7 +1695,7 @@ function ShowPveAdmin()
 		$c['start_fmt']    = date('d/m/Y H:i', (int)$c['start_time']);
 		$c['end_fmt']      = date('d/m/Y H:i', (int)$c['end_time']);
 		$c['wave_str']     = $c['current_wave'] . ' / ' . $c['total_waves'];
-		$c['status_label'] = $c['status'] === 'scheduled' ? '⏰ Programada' : '🔴 Activa';
+		$c['status_label'] = $c['status'] === 'scheduled' ? ' Programada' : ' Activa';
 	}
 	unset($c);
 
@@ -1950,7 +1950,7 @@ function ShowPveAdmin()
 	}
 
 	// ============================================
-	// 🆕 v4.0 — DATOS DEL BASTIÓN ASEDIADO
+	// v4.0 — DATOS DEL BASTIÓN ASEDIADO
 	// ============================================
 	// ★ v4.1 FIX — Se eliminó el fallback que cargaba el último evento
 	// (incluyendo cancelados/finalizados) cuando no había evento activo.
@@ -2106,7 +2106,7 @@ function ShowPveAdmin()
 	// ============================================
 	// CATÁLOGO DE NAVES Y DEFENSAS (con nombres reales)
 	// ============================================
-	// 🔧 v3.2 — Usar $LNG['tech'][$id] en lugar de $pricelist[$id]['name']
+	// v3.2 — Usar $LNG['tech'][$id] en lugar de $pricelist[$id]['name']
 	//          (ese último NO existe en 2Moons y caía al fallback "Nave #207")
 	global $resource, $pricelist;
 	$shipsCatalog    = array();
@@ -2170,11 +2170,11 @@ function ShowPveAdmin()
 		'boss_config'        => $bossConfig,
 		'boss_helper_ok'     => class_exists('PVEBossTournamentHelper') ? 1 : 0,
 
-		// 🆕 v3.5 — Auto-programación
+		// v3.5 — Auto-programación
 		'boss_schedule'        => $bossSchedule,
 		'crisis_auto_schedule' => $crisisAutoSchedule,
 
-		// 🆕 v4.0 — Bastión Asediado
+		// v4.0 — Bastión Asediado
 		'bastion_event'          => $bastionEvent,
 		'bastion_registrations'  => $bastionRegistrations,
 		'bastion_ghosts'         => $bastionGhosts,

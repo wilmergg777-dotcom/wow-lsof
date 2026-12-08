@@ -35,7 +35,7 @@ class WalletFundHelper
     }
 
     /* ============================================================
-     * 🆕 v9.0: SINCRONIZAR CON uni1_reserves
+     * v9.0: SINCRONIZAR CON uni1_reserves
      * ------------------------------------------------------------
      * Se llama desde addToBanco, removeFromBanco, addToProyecto,
      * removeFromProyecto. Escribe en la tabla nueva de reservas.
@@ -169,7 +169,7 @@ class WalletFundHelper
                  WHERE id = :fid",
                 [':c1' => $cantidad, ':c2' => $cantidad, ':fid' => 1]
             );
-            // 🆕 v9.0: sincronizar con reserva internacional
+            // v9.0: sincronizar con reserva internacional
             self::syncReserves('UNTX20_INT', 'balance', $cantidad);
         } else {
             $db->update(
@@ -179,7 +179,7 @@ class WalletFundHelper
                  WHERE id = :fid",
                 [':c1' => $cantidad, ':c2' => $cantidad, ':fid' => 1]
             );
-            // 🆕 v9.0: sincronizar con reserva nacional
+            // v9.0: sincronizar con reserva nacional
             self::syncReserves('NTX20_NAC', 'balance', $cantidad);
         }
 
@@ -202,7 +202,7 @@ class WalletFundHelper
                  WHERE id = :fid",
                 [':c1' => $cantidad, ':c2' => $cantidad, ':fid' => 1]
             );
-            // 🆕 v9.0: sincronizar con reserva internacional
+            // v9.0: sincronizar con reserva internacional
             self::syncReserves('UNTX20_INT', 'balance', -$cantidad);
         } else {
             $db->update(
@@ -212,7 +212,7 @@ class WalletFundHelper
                  WHERE id = :fid",
                 [':c1' => $cantidad, ':c2' => $cantidad, ':fid' => 1]
             );
-            // 🆕 v9.0: sincronizar con reserva nacional
+            // v9.0: sincronizar con reserva nacional
             self::syncReserves('NTX20_NAC', 'balance', -$cantidad);
         }
 
@@ -225,14 +225,14 @@ class WalletFundHelper
         return (int)($fund['kyber_banco'] ?? 0);
     }
 
-    // 🆕 Obtiene el Kyber del sistema CUP
+    // Obtiene el Kyber del sistema CUP
     public static function getKyberBancoCup()
     {
         $fund = self::getFund();
         return (int)($fund['kyber_banco_cup'] ?? 0);
     }
 
-    // 🆕 Obtiene el Kyber del sistema QvaPay
+    // Obtiene el Kyber del sistema QvaPay
     public static function getKyberBancoQvapay()
     {
         $fund = self::getFund();
@@ -322,7 +322,7 @@ class WalletFundHelper
             [':c' => $cantidad, ':fid' => 1]
         );
 
-        // 🆕 v9.0: sincronizar con reserva nacional (project_fund)
+        // v9.0: sincronizar con reserva nacional (project_fund)
         self::syncReserves('NTX20_NAC', 'project_fund', $cantidad);
 
         return true;
@@ -341,7 +341,7 @@ class WalletFundHelper
             [':c' => $cantidad, ':fid' => 1]
         );
 
-        // 🆕 v9.0: sincronizar con reserva nacional (project_fund)
+        // v9.0: sincronizar con reserva nacional (project_fund)
         self::syncReserves('NTX20_NAC', 'project_fund', -$cantidad);
 
         return true;

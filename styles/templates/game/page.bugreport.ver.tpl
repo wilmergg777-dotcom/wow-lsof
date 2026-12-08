@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.bugreport.ver.tpl === *}
 {literal}
 <style>
@@ -27,14 +32,14 @@
 {* ══════════════════════════════════════════════════════════════
    ASTRO BUG REPORT v3.0 — Ver detalle del reporte
    Prefijo: .astrobug_
-   Acento del módulo: 🟡 Dorado (#ffaa33)
+   Acento del módulo: Dorado (#ffaa33)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Sub-secciones con borde cyan sutil + hover
      - Timeline con dots con glow
      - Botones con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: style inline dinámico de estado intacto
+     - CRÍTICO: style inline dinámico de estado intacto
      - if, foreach, Smarty y clases funcionales intactos
    ══════════════════════════════════════════════════════════════ *}
 
@@ -281,7 +286,7 @@
             <div class="astrobug_titulo">{$reporte.titulo}</div>
             <div class="astrobug_meta">
                 <span>{$reporte.categoria_emoji} {$reporte.categoria_nombre}</span>
-                <span>📅 {$reporte.fecha_creacion|date_format:"%d/%m/%Y - %H:%M"}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$reporte.fecha_creacion|date_format:"%d/%m/%Y - %H:%M"}</span>
             </div>
         </div>
         <span class="astrobug_estado"
@@ -291,20 +296,20 @@
     </div>
 
     <div class="astrobug_section">
-        <div class="astrobug_section_title">📄 Descripción del problema</div>
+        <div class="astrobug_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Descripción del problema</div>
         <div class="astrobug_section_content">{$reporte.descripcion}</div>
     </div>
 
     {if $reporte.respuesta_admin}
         <div class="astrobug_section">
-            <div class="astrobug_section_title">💬 Respuesta del administrador</div>
+            <div class="astrobug_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Respuesta del administrador</div>
             <div class="astrobug_respuesta">{$reporte.respuesta_admin}</div>
         </div>
     {/if}
 
     {if $log}
         <div class="astrobug_section">
-            <div class="astrobug_section_title">🕐 Historial del reporte</div>
+            <div class="astrobug_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Historial del reporte</div>
             <div class="astrobug_timeline">
                 {foreach $log as $l}
                     <div class="astrobug_timeline_item">
@@ -323,8 +328,10 @@
     {/if}
 
     <div class="astrobug_actions">
-        <a href="game.php?page=soporte&tab=bugs" class="astrobug_btn_gris">← Volver al Centro de Soporte</a>
+        <a href="game.php?page=soporte&tab=bugs" class="astrobug_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al Centro de Soporte</a>
     </div>
+
+</div>
 
 </div>
 

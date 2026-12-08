@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pvp.arenas.create.tpl === *}
 {literal}
 <style>
@@ -79,7 +84,7 @@
     letter-spacing: 1px;
 }
 
-/* ─── 🆕 BALANCE BADGE (riel del jugador) ───────────────── */
+/* ─── BALANCE BADGE (riel del jugador) ───────────────── */
 .astropvp_balance_box {
     max-width: 600px;
     margin: 0 auto 18px;
@@ -225,7 +230,7 @@
     margin-top: 6px;
 }
 
-/* 🆕 Hint del pago real (solo QVAPAY) */
+/* Hint del pago real (solo QVAPAY) */
 .astropvp_fee_real_hint {
     font-size: 12px;
     color: #88ddff;
@@ -323,13 +328,13 @@
 
 <div class="astropvp_create_wrap">
 	<h1 class="astropvp_create_title">
-		➕ Crear Arena
+		<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Crear Arena
 	</h1>
 
-	{* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
+	{* BADGE DE SALDO DEL RIEL DEL JUGADOR *}
 	<div class="astropvp_balance_box">
 		<span class="astropvp_balance_badge">
-			💲 Tu saldo: <b>{$saldo_actual|number_format}</b>
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_actual|number_format}</b>
 			<span class="moneda">{$moneda}</span>
 		</span>
 	</div>
@@ -396,10 +401,10 @@
 			{* BOTONES *}
 			<div class="astropvp_create_actions">
 				<a href="game.php?page=pvp&mode=arenas" class="astropvp_btn_cancel">
-					← Cancelar
+					<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Cancelar
 				</a>
 				<button type="submit" class="astropvp_btn_submit">
-					⚔️ Crear arena
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Crear arena
 				</button>
 			</div>
 
@@ -469,4 +474,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 {/literal}
+</div>
+
 {/block}

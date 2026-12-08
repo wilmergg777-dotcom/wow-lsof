@@ -27,15 +27,15 @@ select option { background:#0f172a; color:#cbd5e1 }
 {* ══════════════════════════════════════════════════════════════
    ASTRO BUG REPORT v3.0 — Panel Admin
    Prefijo: .astrobuga_
-   Acento del módulo: 🟡 Dorado (#ffaa33)
+   Acento del módulo: Dorado (#ffaa33)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Sub-cajas con borde cyan sutil + hover
      - Botones con radius 8px + hover translateY
-     - ⚠️ CRÍTICO: overall_header/footer intactos (admin)
-     - ⚠️ CRÍTICO: IDs del modal y JS intactos
-     - ⚠️ CRÍTICO: clases .active, .pendiente, .aceptado, .solucionado, .cancelado, .borrado intactas
-     - ⚠️ CRÍTICO: style inline dinámico de estado intacto
+     - CRÍTICO: overall_header/footer intactos (admin)
+     - CRÍTICO: IDs del modal y JS intactos
+     - CRÍTICO: clases .active, .pendiente, .aceptado, .solucionado, .cancelado, .borrado intactas
+     - CRÍTICO: style inline dinámico de estado intacto
      - if, foreach, in_array, Smarty, forms, inputs, onclick, onsubmit intactos
    ══════════════════════════════════════════════════════════════ *}
 
@@ -557,26 +557,26 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
     {/if}
 
     <div class="astrobuga_header">
-        <div class="astrobuga_title">🐛 GESTIÓN DE REPORTES DE BUG</div>
+        <div class="astrobuga_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg> GESTIÓN DE REPORTES DE BUG</div>
         <div class="astrobuga_subtitle">Administrá los bugs reportados por los jugadores</div>
     </div>
 
     {* ===== TABS ===== *}
     <div class="astrobuga_tabs">
         <a href="admin.php?page=bugreportadmin" class="astrobuga_tab {if $astrobuga_current_mode == 'show' || $astrobuga_current_mode == ''}active{/if}">
-            📊 Dashboard
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Dashboard
         </a>
         <a href="admin.php?page=bugreportadmin&mode=pendientes" class="astrobuga_tab {if $astrobuga_current_mode == 'pendientes'}active{/if}">
-            📥 Pendientes {if $astrobuga_stats.pendientes > 0}<span class="count">{$astrobuga_stats.pendientes}</span>{/if}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Pendientes {if $astrobuga_stats.pendientes > 0}<span class="count">{$astrobuga_stats.pendientes}</span>{/if}
         </a>
         <a href="admin.php?page=bugreportadmin&mode=aceptados" class="astrobuga_tab {if $astrobuga_current_mode == 'aceptados'}active{/if}">
-            ✅ Aceptados {if $astrobuga_stats.aceptados > 0}<span class="count">{$astrobuga_stats.aceptados}</span>{/if}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Aceptados {if $astrobuga_stats.aceptados > 0}<span class="count">{$astrobuga_stats.aceptados}</span>{/if}
         </a>
         <a href="admin.php?page=bugreportadmin&mode=solucionados" class="astrobuga_tab {if $astrobuga_current_mode == 'solucionados'}active{/if}">
-            🟠 Solucionados {if $astrobuga_stats.solucionados > 0}<span class="count">{$astrobuga_stats.solucionados}</span>{/if}
+            <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> Solucionados {if $astrobuga_stats.solucionados > 0}<span class="count">{$astrobuga_stats.solucionados}</span>{/if}
         </a>
         <a href="admin.php?page=bugreportadmin&mode=historial" class="astrobuga_tab {if $astrobuga_current_mode == 'historial'}active{/if}">
-            📜 Historial
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial
         </a>
     </div>
 
@@ -584,47 +584,47 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
     {if $astrobuga_current_mode == 'show' || $astrobuga_current_mode == ''}
         <div class="astrobuga_dash">
             <div class="astrobuga_stat pendientes">
-                <span class="icon">📥</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg></span>
                 <span class="value">{$astrobuga_stats.pendientes}</span>
                 <span class="label">Pendientes</span>
             </div>
             <div class="astrobuga_stat aceptados">
-                <span class="icon">✅</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg></span>
                 <span class="value">{$astrobuga_stats.aceptados}</span>
                 <span class="label">Aceptados</span>
             </div>
             <div class="astrobuga_stat solucionados">
-                <span class="icon">🟠</span>
+                <span class="icon"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg></span>
                 <span class="value">{$astrobuga_stats.solucionados}</span>
                 <span class="label">Solucionados</span>
             </div>
             <div class="astrobuga_stat cancelados">
-                <span class="icon">❌</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span>
                 <span class="value">{$astrobuga_stats.cancelados}</span>
                 <span class="label">Cancelados</span>
             </div>
             <div class="astrobuga_stat borrados">
-                <span class="icon">🗑️</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></span>
                 <span class="value">{$astrobuga_stats.borrados}</span>
                 <span class="label">Borrados</span>
             </div>
             <div class="astrobuga_stat">
-                <span class="icon">📊</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg></span>
                 <span class="value">{$astrobuga_stats.total}</span>
                 <span class="label">Total</span>
             </div>
         </div>
 
         <div class="astrobuga_detail">
-            <div class="astrobuga_detail_title">📌 ¿Cómo funciona el sistema?</div>
+            <div class="astrobuga_detail_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 2 2v2H6v-2l2-2z"/></svg> ¿Cómo funciona el sistema?</div>
             <div class="astrobuga_detail_content">
-                1. Los jugadores crean reportes desde el juego (menú MOP → Reportar Bug).
+                1. Los jugadores crean reportes desde el juego (menú MOP <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Reportar Bug).
                 2. Los reportes llegan a la pestaña "Pendientes".
                 3. El admin puede ACEPTARLO (es un bug real) o CANCELARLO (no es bug).
-                4. Si se acepta → aparece en "Aceptados". El jugador lo ve como "En Proceso".
-                5. Cuando el admin arregla el bug en código → MARCAR SOLUCIONADO.
+                4. Si se acepta <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> aparece en "Aceptados". El jugador lo ve como "En Proceso".
+                5. Cuando el admin arregla el bug en código <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> MARCAR SOLUCIONADO.
                 6. El jugador lo ve como "Pendiente Update".
-                7. Cuando se aplica el update en el servidor → BORRAR.
+                7. Cuando se aplica el update en el servidor <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> BORRAR.
                 8. El reporte desaparece para todos.
 
                 Los reportes BORRADOS y CANCELADOS quedan en el "Historial".
@@ -640,8 +640,8 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
             </div>
             <div class="astrobuga_card_meta" style="margin-bottom: 15px;">
                 <span>{$astrobuga_reporte.categoria_emoji} {$astrobuga_reporte.categoria_nombre}</span>
-                <span>👤 {$astrobuga_reporte.jugador}</span>
-                <span>📅 {$astrobuga_reporte.fecha_creacion|date_format:"%d/%m/%Y - %H:%M"}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$astrobuga_reporte.jugador}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$astrobuga_reporte.fecha_creacion|date_format:"%d/%m/%Y - %H:%M"}</span>
                 <span class="astrobuga_card_estado" style="background: {$astrobuga_reporte.estado_info.color}22; color: {$astrobuga_reporte.estado_info.color}; border: 1px solid {$astrobuga_reporte.estado_info.color};">
                     {$astrobuga_reporte.estado_info.icono} {$astrobuga_reporte.estado_info.texto}
                 </span>
@@ -651,7 +651,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
 
         {if $astrobuga_log}
             <div class="astrobuga_detail">
-                <div class="astrobuga_detail_title">🕐 Historial del reporte</div>
+                <div class="astrobuga_detail_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Historial del reporte</div>
                 <div class="astrobuga_detail_content">
                     {foreach $astrobuga_log as $l}
                         • [{$l.fecha|date_format:"%d/%m/%Y - %H:%M"}] <strong>{$l.accion}</strong>{if $l.detalle} — {$l.detalle}{/if}
@@ -662,7 +662,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
         {/if}
 
         <div style="text-align: center; margin-top: 15px;">
-            <a href="admin.php?page=bugreportadmin&mode={$astrobuga_reporte.estado}" class="astrobuga_btn grey">← Volver</a>
+            <a href="admin.php?page=bugreportadmin&mode={$astrobuga_reporte.estado}" class="astrobuga_btn grey"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver</a>
         </div>
     {/if}
 
@@ -684,37 +684,37 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
 
                         <div class="astrobuga_card_meta">
                             <span>{$r.categoria_emoji} {$r.categoria_nombre}</span>
-                            <span>👤 {$r.jugador}</span>
-                            <span>📅 {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
-                            {if isset($r.admin_nombre) && $r.admin_nombre}<span>🛡️ {$r.admin_nombre}</span>{/if}
+                            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$r.jugador}</span>
+                            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                            {if isset($r.admin_nombre) && $r.admin_nombre}<span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> {$r.admin_nombre}</span>{/if}
                         </div>
 
                         <div class="astrobuga_card_actions">
-                            <a href="admin.php?page=bugreportadmin&mode=ver&id={$r.id}" class="astrobuga_btn blue">👁️ Ver</a>
+                            <a href="admin.php?page=bugreportadmin&mode=ver&id={$r.id}" class="astrobuga_btn blue"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> Ver</a>
 
                             {if $r.estado == 'pendiente'}
                                 <form method="post" action="admin.php?page=bugreportadmin" style="margin:0;display:inline;">
                                     <input type="hidden" name="action" value="aceptar">
                                     <input type="hidden" name="report_id" value="{$r.id}">
-                                    <button type="submit" class="astrobuga_btn green">✅ Aceptar</button>
+                                    <button type="submit" class="astrobuga_btn green"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Aceptar</button>
                                 </form>
-                                <button type="button" class="astrobuga_btn red" onclick="astrobuga_openCancel({$r.id});">❌ Cancelar</button>
+                                <button type="button" class="astrobuga_btn red" onclick="astrobuga_openCancel({$r.id});"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar</button>
                             {/if}
 
                             {if $r.estado == 'aceptado'}
                                 <form method="post" action="admin.php?page=bugreportadmin" style="margin:0;display:inline;">
                                     <input type="hidden" name="action" value="solucionar">
                                     <input type="hidden" name="report_id" value="{$r.id}">
-                                    <button type="submit" class="astrobuga_btn orange">🟠 Marcar Solucionado</button>
+                                    <button type="submit" class="astrobuga_btn orange"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> Marcar Solucionado</button>
                                 </form>
-                                <button type="button" class="astrobuga_btn red" onclick="astrobuga_openCancel({$r.id});">❌ Cancelar</button>
+                                <button type="button" class="astrobuga_btn red" onclick="astrobuga_openCancel({$r.id});"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar</button>
                             {/if}
 
                             {if $r.estado == 'solucionado'}
                                 <form method="post" action="admin.php?page=bugreportadmin" style="margin:0;display:inline;" onsubmit="return confirm('¿Borrar el reporte #{$r.id}? Una vez borrado no se puede recuperar.');">
                                     <input type="hidden" name="action" value="borrar">
                                     <input type="hidden" name="report_id" value="{$r.id}">
-                                    <button type="submit" class="astrobuga_btn red">🗑️ Borrar</button>
+                                    <button type="submit" class="astrobuga_btn red"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Borrar</button>
                                 </form>
                             {/if}
                         </div>
@@ -723,7 +723,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
             </div>
         {else}
             <div class="astrobuga_empty">
-                <span class="icon">📭</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg></span>
                 <strong>No hay reportes en esta sección.</strong>
             </div>
         {/if}
@@ -734,7 +734,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
 {* ===== MODAL DE CANCELACIÓN ===== *}
 <div class="astrobuga_modal" id="astrobuga_cancel_modal">
     <div class="astrobuga_modal_content">
-        <div class="astrobuga_modal_title">⚠️ Cancelar Reporte</div>
+        <div class="astrobuga_modal_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Cancelar Reporte</div>
         <form method="post" action="admin.php?page=bugreportadmin" id="astrobuga_cancel_form">
             <input type="hidden" name="action" value="cancelar">
             <input type="hidden" name="report_id" id="astrobuga_cancel_report_id" value="">
@@ -744,7 +744,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
 
             <div class="astrobuga_modal_actions">
                 <button type="button" class="astrobuga_btn grey" onclick="astrobuga_closeCancel();">Cancelar</button>
-                <button type="submit" class="astrobuga_btn red">🗑️ Cancelar Reporte</button>
+                <button type="submit" class="astrobuga_btn red"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Cancelar Reporte</button>
             </div>
         </form>
     </div>

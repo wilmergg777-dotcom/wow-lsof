@@ -23,10 +23,10 @@
 {/literal}
 
 {* ============================================ *}
-{* ⚔️ TAB: RANKING COMPLETO                    *}
+{*  TAB: RANKING COMPLETO                    *}
 {* ============================================ *}
 
-<div class="astrowar_section">🌍 Ranking de Guerra WAR</div>
+<div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Ranking de Guerra WAR</div>
 
 {* ============================================ *}
 {* FILTROS                                       *}
@@ -34,11 +34,11 @@
 <div class="astrowar_rank_filters">
     <a href="game.php?page=war&amp;tab=ranking&amp;filter=global"
        class="astrowar_rank_filter {if $war_rank_filter == 'global'}active{/if}">
-        🌍 Global
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Global
     </a>
     <a href="game.php?page=war&amp;tab=ranking&amp;filter=ally"
        class="astrowar_rank_filter {if $war_rank_filter == 'ally'}active{/if}">
-        🏰 Mi Alianza
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> Mi Alianza
     </a>
 </div>
 
@@ -76,11 +76,11 @@
                 <tr class="{if $r.es_mi_alianza}astrowar_rank_mine{/if} {if $r.pos <= 3}astrowar_rank_top{/if}">
                     <td>
                         {if $r.pos == 1}
-                            <span class="rank-1">🥇 1</span>
+                            <span class="rank-1"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 1</span>
                         {elseif $r.pos == 2}
-                            <span class="rank-2">🥈 2</span>
+                            <span class="rank-2"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 2</span>
                         {elseif $r.pos == 3}
-                            <span class="rank-3">🥉 3</span>
+                            <span class="rank-3"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 3</span>
                         {else}
                             {$r.pos}
                         {/if}
@@ -154,7 +154,7 @@
 {else}
 
     <div class="astrowar_empty">
-        📭 Todavía no hay jugadores con puntos WAR.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> Todavía no hay jugadores con puntos WAR.
         <br><br>
         Los puntos se otorgan al finalizar las batallas.
     </div>

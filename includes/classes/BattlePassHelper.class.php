@@ -85,7 +85,7 @@ class BattlePassHelper
 
     /* ============================================================
      * MAPEO DE NAVES — ID => Columna
-     * 🆕 v2.4.14 — Naves nuevas: 221 Titan Estelar, 222 Coloso de Guerra,
+     * v2.4.14 — Naves nuevas: 221 Titan Estelar, 222 Coloso de Guerra,
      *    223 Acorazado de Élite, 224 Fragata Pesada.
      *    La lógica de requisitos (cumpleRequisitos) NO cambia: si el
      *    jugador no cumple, cae al fallback existente por valor.
@@ -118,7 +118,7 @@ class BattlePassHelper
 
     /* ============================================================
      * MAPEO DE DEFENSAS — ID => Columna
-     * 🆕 v2.4.14 — Defensas nuevas: 412 Torreta de Riel,
+     * v2.4.14 — Defensas nuevas: 412 Torreta de Riel,
      *    413 Cañón de Antimateria, 414 Bastión Estelar,
      *    415 Escudo Deflector.
      * ============================================================ */
@@ -163,7 +163,7 @@ class BattlePassHelper
         'star_crasher'     => 'Rompeestrellas',
         'giga_recykler'    => 'Giga Reciclador',
         'dm_ship'          => 'Nave de Materia Oscura',
-        // 🆕 v2.4.14 — Naves nuevas
+        // v2.4.14 — Naves nuevas
         'star_titan'        => 'Titan Estelar',
         'war_colossus'      => 'Coloso de Guerra',
         'elite_battleship'  => 'Acorazado de Élite',
@@ -185,7 +185,7 @@ class BattlePassHelper
         'planet_protector'        => 'Protector Planetario',
         'graviton_canyon'         => 'Cañón de Gravitones',
         'orbital_station'         => 'Estación Orbital',
-        // 🆕 v2.4.14 — Defensas nuevas
+        // v2.4.14 — Defensas nuevas
         'rail_turret'             => 'Torreta de Riel',
         'antimatter_canyon'       => 'Cañón de Antimateria',
         'star_bastion'            => 'Bastión Estelar',
@@ -201,12 +201,12 @@ class BattlePassHelper
     ];
     private static $NAVES_MEDIANAS = [
         'crusher', 'battle_ship', 'recycler', 'bomber_ship', 'battleship',
-        // 🆕 v2.4.14 — Naves nuevas de rango medio
+        // v2.4.14 — Naves nuevas de rango medio
         'elite_battleship', 'heavy_frigate'
     ];
     private static $NAVES_PODEROSAS = [
         'destructor', 'dearth_star', 'lune_noir', 'star_crasher',
-        // 🆕 v2.4.14 — Naves nuevas poderosas
+        // v2.4.14 — Naves nuevas poderosas
         'star_titan', 'war_colossus'
     ];
 
@@ -218,13 +218,13 @@ class BattlePassHelper
     ];
     private static $DEFENSAS_MEDIANAS = [
         'gauss_canyon', 'ionic_canyon', 'buster_canyon',
-        // 🆕 v2.4.14 — Defensas nuevas de rango medio
+        // v2.4.14 — Defensas nuevas de rango medio
         'rail_turret', 'antimatter_canyon'
     ];
     private static $DEFENSAS_PODEROSAS = [
         'small_protection_shield', 'big_protection_shield',
         'planet_protector', 'graviton_canyon',
-        // 🆕 v2.4.14 — Defensas nuevas poderosas
+        // v2.4.14 — Defensas nuevas poderosas
         'star_bastion', 'deflector_shield'
     ];
 
@@ -251,7 +251,7 @@ class BattlePassHelper
         218 => ['metal' => 1000000, 'crystal' => 750000,  'deuterium' => 250000],
         219 => ['metal' => 100000,  'crystal' => 100000,  'deuterium' => 50000],
         220 => ['metal' => 500000,  'crystal' => 500000,  'deuterium' => 500000],
-        // 🆕 v2.4.14 — Naves nuevas (costes = uniN_vars)
+        // v2.4.14 — Naves nuevas (costes = uniN_vars)
         221 => ['metal' => 350000000, 'crystal' => 170000000, 'deuterium' => 80000000],
         222 => ['metal' => 100000000, 'crystal' => 50000000,  'deuterium' => 20000000],
         223 => ['metal' => 60000,     'crystal' => 40000,     'deuterium' => 15000],
@@ -267,7 +267,7 @@ class BattlePassHelper
         409 => ['metal' => 200000,  'crystal' => 200000,  'deuterium' => 100000],
         410 => ['metal' => 500000,  'crystal' => 500000,  'deuterium' => 0],
         411 => ['metal' => 1000000, 'crystal' => 500000,  'deuterium' => 500000],
-        // 🆕 v2.4.14 — Defensas nuevas (costes = uniN_vars)
+        // v2.4.14 — Defensas nuevas (costes = uniN_vars)
         412 => ['metal' => 15000,     'crystal' => 5000,     'deuterium' => 0],
         413 => ['metal' => 200000,    'crystal' => 150000,   'deuterium' => 50000],
         414 => ['metal' => 60000000,  'crystal' => 30000000, 'deuterium' => 10000000],
@@ -1002,7 +1002,7 @@ class BattlePassHelper
      * ============================================================ */
     private static function generarRecompensaRecursos($nivel, $vip = false)
     {
-        // 🆕 v2.4.14 — Norio y Germanio añadidos a la tómbola de recursos.
+        // v2.4.14 — Norio y Germanio añadidos a la tómbola de recursos.
         // Cantidades más bajas que metal/cristal: son recursos raros.
         if ($nivel <= 15) {
             $rango = ['metal' => [5000, 15000], 'crystal' => [2500, 8000], 'deuterium' => [1000, 3000],
@@ -1309,7 +1309,7 @@ class BattlePassHelper
             case 'recurso':
                 $recurso = $recompensa['recurso'];
                 $cant = (int)$recompensa['cantidad'];
-                // 🆕 v2.4.14 — norium/germanium permitidos como recompensa
+                // v2.4.14 — norium/germanium permitidos como recompensa
                 $permitidos = ['metal', 'crystal', 'deuterium', 'norium', 'germanium'];
                 if (!in_array($recurso, $permitidos)) {
                     return ['success' => false, 'message' => 'Recurso invalido.'];

@@ -49,17 +49,15 @@
                                 <img src="{$RangeInfo.avatar}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,224,255,.45);vertical-align:middle;margin-right:6px">
                                 <a href="#" onclick="return Dialog.Playercard({$RangeInfo.id}, '{$RangeInfo.name}');" class="rel_{$RangeInfo.relation|default:'default'}">{$RangeInfo.name}</a>
 
-                                {* ✅ v2.4.11 — Foto de la raza que el jugador tiene elegida en este momento.
-                                   Sale justo después del nombre, con el MISMO TAMAÑO que el avatar del
-                                   usuario (22px, redonda). Si el jugador aún no eligió raza, no se muestra.
-                                   race_img es una ruta relativa al tema (ej. razas/raza_predators.jpg). *}
+                                {* v2.7 — Escudo de la raza dibujado por código (SVG con el race_color de la
+                                   tabla races), mismo diseño que la página Razas. Sustituye a la antigua
+                                   foto race_img. Sale tras el nombre, a 22px como el avatar del usuario.
+                                   Si el jugador aún no eligió raza, no se muestra. *}
                                 {if !empty($RangeInfo.race_img)}
-                                        <img src="{$dpath}{$RangeInfo.race_img}" alt="{$RangeInfo.race_name|default:'Raza'}"
-                                                 title="{$RangeInfo.race_name|default:'Raza'}" class="astrostat_racefoto"
-                                                 style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,224,255,.45);vertical-align:middle;margin-left:4px;">
+                                        <svg class="astrostat_racecrest" viewBox="0 0 64 64" role="img" aria-label="{$RangeInfo.race_name|default:'Raza'}" title="{$RangeInfo.race_name|default:'Raza'}" style="width:22px;height:22px;vertical-align:middle;margin-left:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));"><defs><linearGradient id="rcs{$RangeInfo.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{$RangeInfo.race_color|default:'#57d2f2'}"/><stop offset="1" stop-color="rgba(8,12,26,.95)"/></linearGradient></defs><path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="url(#rcs{$RangeInfo.id})" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M32 14 L36.5 24.5 L48 25.5 L39.5 33 L42.5 44 L32 38 L21.5 44 L24.5 33 L16 25.5 L27.5 24.5 Z" fill="rgba(255,255,255,.92)"/></svg>
                                 {/if}
 
-                                {* 🔥 NUEVO: Añadir (F) si es Fuerte y (D) si es Débil *}
+                                {* NUEVO: Añadir (F) si es Fuerte y (D) si es Débil *}
                                 {if $RangeInfo.relation == 'fuerte'}
                                         <span style="color: #ff4444; font-weight: bold; font-size: 11px; margin-left: 2px;">(F)</span>
                                 {elseif $RangeInfo.relation == 'debil'}
@@ -68,14 +66,14 @@
                                 {* FIN NUEVO *}
 
                                 {if isset($RangeInfo.is_vip) && $RangeInfo.is_vip}
-                                        <img src="{$dpath}img/vip_badge.png" alt="Jugador VIP" class="astrostat_vip_badge tooltip" data-tooltip-content="<span style='color:#ffcc00;font-weight:bold;'>👑 Jugador VIP</span><br><span style='color:#c8d6e5;font-size:11px;'>Suscripción activa</span>" style="width:24px;height:auto;vertical-align:middle;margin-left:3px;">
+                                        <img src="{$dpath}img/vip_badge.png" alt="Jugador VIP" class="astrostat_vip_badge tooltip" data-tooltip-content="<span style='color:#ffcc00;font-weight:bold;'>Jugador VIP</span><br><span style='color:#c8d6e5;font-size:11px;'>Suscripción activa</span>" style="width:24px;height:auto;vertical-align:middle;margin-left:3px;">
                                 {/if}
                         </td>
 
-                        {* Botón de enviar mensaje ✉️ *}
+                        {* Botón de enviar mensaje  *}
                         <td>
                                 {if $RangeInfo.id != $CUser_id}
-                                        <a href="#" onclick="return Dialog.PM({$RangeInfo.id});" class="astrostat_pm_btn tooltip" data-tooltip-content="<span style='color:#00e0ff;font-weight:bold;'>✉️ Enviar mensaje</span><br><span style='color:#c8d6e5;font-size:11px;'>Escribir a {$RangeInfo.name}</span>">✉️</a>
+                                        <a href="#" onclick="return Dialog.PM({$RangeInfo.id});" class="astrostat_pm_btn tooltip" data-tooltip-content="<span style='color:#00e0ff;font-weight:bold;'>Enviar mensaje</span><br><span style='color:#c8d6e5;font-size:11px;'>Escribir a {$RangeInfo.name}</span>"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
                                 {/if}
                         </td>
 
@@ -91,7 +89,7 @@
                                 {/if}
                         </td>
 
-                        {* ✅ v2.4.11 — Bandera del país (users.country), en su propia columna
+                        {* v2.4.11 — Bandera del país (users.country), en su propia columna
                            entre Alianza y Puntos. Los archivos son MAYÚSCULAS (ES.png) y el
                            país llega ya normalizado en mayúsculas desde el PHP, así que la
                            ruta coincide en Linux. Si el archivo faltara, onerror la oculta

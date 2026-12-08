@@ -234,8 +234,8 @@ select option { background:#0f172a; color:#cbd5e1 }
 <div class="astroimpa_container">
 
     <div class="astroimpa_title">
-        🏆 ADMIN — Temporadas de Mejoras
-        <a href="admin.php?page=menu" style="float:right;color:#00ccff;font-size:11px;text-decoration:none;text-transform:none;">← Volver al Menu</a>
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> ADMIN — Temporadas de Mejoras
+        <a href="admin.php?page=menu" style="float:right;color:#00ccff;font-size:11px;text-decoration:none;text-transform:none;"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al Menu</a>
     </div>
 
     {if $astroimpa_msg_success}
@@ -289,10 +289,10 @@ select option { background:#0f172a; color:#cbd5e1 }
                         <input type="hidden" name="season_number" value="{$season.season_number}">
                         {if $season.active}
                             <input type="hidden" name="action" value="desactivar">
-                            <button type="submit" class="astroimpa_btn astroimpa_btn_off">❌ Desactivar</button>
+                            <button type="submit" class="astroimpa_btn astroimpa_btn_off"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Desactivar</button>
                         {else}
                             <input type="hidden" name="action" value="activar">
-                            <button type="submit" class="astroimpa_btn astroimpa_btn_on">✅ Activar</button>
+                            <button type="submit" class="astroimpa_btn astroimpa_btn_on"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Activar</button>
                         {/if}
                     </form>
 
@@ -302,10 +302,10 @@ select option { background:#0f172a; color:#cbd5e1 }
                         <input type="hidden" name="action" value="modo">
                         {if $season.mode == 'auto'}
                             <input type="hidden" name="mode" value="manual">
-                            <button type="submit" class="astroimpa_btn astroimpa_btn_blue">🔧 Pasar a Manual</button>
+                            <button type="submit" class="astroimpa_btn astroimpa_btn_blue"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> Pasar a Manual</button>
                         {else}
                             <input type="hidden" name="mode" value="auto">
-                            <button type="submit" class="astroimpa_btn astroimpa_btn_blue">⏰ Pasar a Auto</button>
+                            <button type="submit" class="astroimpa_btn astroimpa_btn_blue"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Pasar a Auto</button>
                         {/if}
                     </form>
 
@@ -323,7 +323,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                             <input type="datetime-local" name="date_end" class="astroimpa_input"
                                 value="{if $season.date_end > 0}{$season.date_end|date_format:"%Y-%m-%dT%H:%M"}{/if}">
 
-                            <button type="submit" class="astroimpa_btn astroimpa_btn_blue" style="margin-top:4px;">💾 Guardar Fechas</button>
+                            <button type="submit" class="astroimpa_btn astroimpa_btn_blue" style="margin-top:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar Fechas</button>
                         </form>
                     {/if}
 

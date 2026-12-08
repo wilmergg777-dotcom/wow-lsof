@@ -71,7 +71,7 @@ class ShowContainersPage extends AbstractGamePage
     }
 
     /**
-     * 🆕 v1.8 — Detecta el método de pago del jugador ('CUP' o 'QVAPAY').
+     * v1.8 — Detecta el método de pago del jugador ('CUP' o 'QVAPAY').
      */
     private function getPlayerMethod($userId)
     {
@@ -126,13 +126,13 @@ class ShowContainersPage extends AbstractGamePage
     private function getIconEmoji($icon)
     {
         $map = array(
-            'EXP' => '🧭', 'MO' => '💎', 'PRO' => '⛏️', 'SPY' => '🔍',
-            'ENE' => '⚡', 'M'  => '⛏️', 'C'  => '💎', 'D'  => '⚗️',
-            'DM'  => '💜', 'S'  => '🚀', 'NTX' => '💲',
-            // 🆕 v2.4.14 — Recursos nuevos en contenedores
-            'NOR' => '🛢️', 'GER' => '🔷',
+            'EXP' => '', 'MO' => '', 'PRO' => '', 'SPY' => '',
+            'ENE' => '', 'M' => '', 'C' => '', 'D' => '',
+            'DM' => '', 'S' => '', 'NTX' => '',
+            // v2.4.14 — Recursos nuevos en contenedores
+            'NOR' => '', 'GER' => '',
         );
-        return isset($map[$icon]) ? $map[$icon] : '🎁';
+        return isset($map[$icon]) ? $map[$icon] : '';
     }
 
     /**
@@ -301,7 +301,7 @@ class ShowContainersPage extends AbstractGamePage
 
     /**
      * v2.0 — % de producción/hora según el tier del ítem.
-     * Aplica SOLO a metal/crystal/deuterium (🆕 v2.4.14: y norium/germanium).
+     * Aplica SOLO a metal/crystal/deuterium ( v2.4.14: y norium/germanium).
      * NO a MO, naves, defensas, boosters.
      *
      * Tiers: common / rare / epic / mythic
@@ -329,7 +329,7 @@ class ShowContainersPage extends AbstractGamePage
      */
     private function getHourlyProduction($PLANET, $type)
     {
-        // 🆕 v2.4.14 — norium/germanium también se basan en producción/hora
+        // v2.4.14 — norium/germanium también se basan en producción/hora
         if (!in_array($type, array('metal', 'crystal', 'deuterium', 'norium', 'germanium'))) return 0;
         if (empty($PLANET) || empty($PLANET['id'])) return 0;
 
@@ -399,7 +399,7 @@ class ShowContainersPage extends AbstractGamePage
         $reward  = null;
 
         // ============================================
-        // 🆕 v1.8 — DETECCIÓN DE RIEL DEL JUGADOR
+        // v1.8 — DETECCIÓN DE RIEL DEL JUGADOR
         // ============================================
         $userId     = (int)$USER['id'];
         $isIntl     = ($this->getPlayerMethod($userId) === 'QVAPAY');
@@ -418,7 +418,7 @@ class ShowContainersPage extends AbstractGamePage
         );
 
         // ============================================
-        // 🆕 v2.1 — PROCESAR ACTIVACIÓN DE BUFF CLIMÁTICO
+        // v2.1 — PROCESAR ACTIVACIÓN DE BUFF CLIMÁTICO
         // ============================================
         $climateBoxConfig = $this->getClimateBoxConfig();
 
@@ -436,11 +436,11 @@ class ShowContainersPage extends AbstractGamePage
             $currentCount = $row ? (int)$row['cnt'] : 0;
 
             if ($currentCount <= 0) {
-                $message = '❌ No tienes '.$name.' para activar.';
+                $message = ' No tienes '.$name.' para activar.';
                 $msgType = 'error';
             }
             else if (!class_exists('ClimaEngine')) {
-                $message = '❌ Error interno: motor de clima no disponible.';
+                $message = ' Error interno: motor de clima no disponible.';
                 $msgType = 'error';
             }
             else {
@@ -448,7 +448,7 @@ class ShowContainersPage extends AbstractGamePage
                 $ok = ClimaEngine::setActiveBuff($userId, $type, 24, 'shop');
 
                 if (!$ok) {
-                    $message = '❌ No se pudo activar el buff climático. Inténtalo de nuevo.';
+                    $message = ' No se pudo activar el buff climático. Inténtalo de nuevo.';
                     $msgType = 'error';
                 }
                 else {
@@ -461,7 +461,7 @@ class ShowContainersPage extends AbstractGamePage
                     $buffInfo = ClimaEngine::getBuffInfo(ClimaEngine::getBuffIdFromType($type));
                     $buffName = $buffInfo ? $buffInfo['nombre'] : $name;
 
-                    $message = '✅ ¡'.$name.' activado! Tienes "'.$buffName.'" durante 24 horas.';
+                    $message = ' ¡'.$name.' activado! Tienes "'.$buffName.'" durante 24 horas.';
                     $msgType = 'success';
                 }
             }
@@ -480,12 +480,12 @@ class ShowContainersPage extends AbstractGamePage
             }
             $kind = substr($action, strlen('open_war_'));
             if (!isset(WarShopHelper::$CONTENEDORES[$kind])) {
-                $message = '❌ Contenedor de guerra desconocido.';
+                $message = ' Contenedor de guerra desconocido.';
                 $msgType = 'error';
             } else {
                 $resWar = WarShopHelper::openContenedor($userId, $kind);
                 if (!empty($resWar['ok'])) {
-                    $message = '🎁 ' . $resWar['msg'];
+                    $message = ' ' . $resWar['msg'];
                     $msgType = 'success';
                     // Refrescar el contador para la vista
                     $marketRow = $db->selectSingle(
@@ -513,7 +513,7 @@ class ShowContainersPage extends AbstractGamePage
             $tipo = strtoupper(substr($action, strlen('open_chest_')));
             $tiersValidos = array('I', 'II', 'III', 'IV', 'V', 'VI', 'VII');
             if (!in_array($tipo, $tiersValidos)) {
-                $message = '❌ Cofre de guerra desconocido.';
+                $message = ' Cofre de guerra desconocido.';
                 $msgType = 'error';
             } else {
                 // Consumir 1 cofre de ese tipo (el más antiguo)
@@ -524,7 +524,7 @@ class ShowContainersPage extends AbstractGamePage
                     array(':uid' => $userId, ':tipo' => $tipo)
                 );
                 if (!$chestRow) {
-                    $message = '❌ No tienes Cofres de guerra tipo '.$tipo.' para abrir.';
+                    $message = ' No tienes Cofres de guerra tipo '.$tipo.' para abrir.';
                     $msgType = 'error';
                 } else {
                     // Restar 1 a esa fila (y limpiarla si llega a 0)
@@ -553,7 +553,7 @@ class ShowContainersPage extends AbstractGamePage
 
                     // Guard: sin planeta activo no hay donde meter recursos
                     if (empty($PLANET) || empty($PLANET['id'])) {
-                        $message = '❌ No puedes abrir cofres sin un planeta activo.';
+                        $message = ' No puedes abrir cofres sin un planeta activo.';
                         $msgType = 'error';
                         // Devolver el cofre consumido
                         $db->insert(
@@ -588,13 +588,13 @@ class ShowContainersPage extends AbstractGamePage
 
                         $reward = array(
                             'name'   => 'Cofre de Guerra '.$tipo,
-                            'icon'   => '🎁',
+                            'icon' => '',
                             'rarity' => ($tipo === 'VII' ? 'legendary' : ($tipo === 'VI' ? 'epic' : ($tipo === 'V' ? 'rare' : 'common'))),
                             'type'   => 'metal',
                             'value'  => $loot[0],
                         );
 
-                        $message = '✅ ¡Cofre de Guerra '.$tipo.' abierto! +'.number_format($loot[0])
+                        $message = ' ¡Cofre de Guerra '.$tipo.' abierto! +'.number_format($loot[0])
                                  .' metal, +'.number_format($loot[1])
                                  .' cristal, +'.number_format($loot[2]).' deuterio.';
                         $msgType = 'success';
@@ -607,9 +607,9 @@ class ShowContainersPage extends AbstractGamePage
         // PROCESAR APERTURA
         // ============================================
 
-        // 🆕 v2.0 — Guard: sin planeta activo, NO se consume cofre
+        // v2.0 — Guard: sin planeta activo, NO se consume cofre
         if (isset($boxConfig[$action]) && (empty($PLANET) || empty($PLANET['id']))) {
-            $message = '❌ No puedes abrir cofres sin un planeta activo.';
+            $message = ' No puedes abrir cofres sin un planeta activo.';
             $msgType = 'error';
         }
         elseif (isset($boxConfig[$action])) {
@@ -635,21 +635,21 @@ class ShowContainersPage extends AbstractGamePage
             }
 
             if ($currentCount <= 0) {
-                $message = '❌ No tienes '.$label.' para abrir.';
+                $message = ' No tienes '.$label.' para abrir.';
                 $msgType = 'error';
             }
             else {
                 $allLoots = $db->select("SELECT * FROM `".$prefix."container_loot` ORDER BY loot_id ASC;");
 
                 if (empty($allLoots)) {
-                    $message = '❌ Error: no hay recompensas configuradas.';
+                    $message = ' Error: no hay recompensas configuradas.';
                     $msgType = 'error';
                 }
                 else {
                     $loots = $this->filterValidLoots($allLoots, $USER, $PLANET, $prefix);
 
                     if (empty($loots)) {
-                        // 🆕 v2.0 — Fallback: prod/hora_metal × 0.20 × mult_cofre
+                        // v2.0 — Fallback: prod/hora_metal × 0.20 × mult_cofre
                         $fallbackMetal = (int)($this->getHourlyProduction($PLANET, 'metal') * 0.20 * $mult);
 
                         $db->update(
@@ -660,13 +660,13 @@ class ShowContainersPage extends AbstractGamePage
 
                         $reward = array(
                             'name'   => 'Recursos (respaldo)',
-                            'icon'   => '⛏️',
+                            'icon' => '',
                             'rarity' => 'common',
                             'type'   => 'metal',
                             'value'  => $fallbackMetal,
                         );
 
-                        $message = '✅ ¡'.$label.' abierto! (recompensa de respaldo)';
+                        $message = ' ¡'.$label.' abierto! (recompensa de respaldo)';
                         $msgType = 'success';
 
                         if ($table === 'users') {
@@ -710,7 +710,7 @@ class ShowContainersPage extends AbstractGamePage
                             if ($roll <= $accumulated) { $winner = $loot; break; }
                         }
 
-                        // 🆕 v2.0 — Fix bug 0.48%: re-roll defensivo entre tier común
+                        // v2.0 — Fix bug 0.48%: re-roll defensivo entre tier común
                         // (en vez de devolver end($loots) y regalar el último ítem de la lista)
                         if ($winner === null) {
                             $commons = array();
@@ -743,10 +743,10 @@ class ShowContainersPage extends AbstractGamePage
                                 $reward['icon']     = $this->getIconEmoji($booster['booster_icon']);
                                 $reward['name']     = 'Potenciador: '.$booster['booster_name'];
                                 $reward['duration'] = '24h';
-                                $message = '🎁 ¡'.$label.' abierto! Has obtenido un POTENCIADOR.';
+                                $message = ' ¡'.$label.' abierto! Has obtenido un POTENCIADOR.';
                                 $msgType = 'success';
                             } else {
-                                // 🆕 v2.0 — Fallback: prod/hora_metal × 0.20 × mult_cofre
+                                // v2.0 — Fallback: prod/hora_metal × 0.20 × mult_cofre
                                 $fallbackMetal = (int)($this->getHourlyProduction($PLANET, 'metal') * 0.20 * $mult);
 
                                 $db->update(
@@ -756,11 +756,11 @@ class ShowContainersPage extends AbstractGamePage
                                 $PLANET['metal'] += $fallbackMetal;
 
                                 $reward['name']  = 'Recursos (potenciador no disponible)';
-                                $reward['icon']  = '⛏️';
+                                $reward['icon'] = '';
                                 $reward['type']  = 'metal';
                                 $reward['value'] = $fallbackMetal;
 
-                                $message = '✅ ¡'.$label.' abierto! (recompensa de respaldo)';
+                                $message = ' ¡'.$label.' abierto! (recompensa de respaldo)';
                                 $msgType = 'success';
                             }
                         }
@@ -771,7 +771,7 @@ class ShowContainersPage extends AbstractGamePage
                             $lootType   = $winner['loot_type'];
                             $lootRarity = isset($winner['loot_rarity']) ? $winner['loot_rarity'] : 'common';
 
-                            // 🆕 v2.4.14 — norium/germanium: misma mecánica prod/hora
+                            // v2.4.14 — norium/germanium: misma mecánica prod/hora
                             if (in_array($lootType, array('metal', 'crystal', 'deuterium', 'norium', 'germanium'))) {
                                 // Recursos: prod/hora × (tier% / 100) × mult_cofre
                                 // Tope natural: 1 hora de producción en el valor base.
@@ -814,7 +814,7 @@ class ShowContainersPage extends AbstractGamePage
                                     $PLANET['deuterium'] += $value;
                                     break;
 
-                                // 🆕 v2.4.14 — Recursos nuevos: norio y germanio
+                                // v2.4.14 — Recursos nuevos: norio y germanio
                                 case 'norium':
                                     $db->update("UPDATE `".$prefix."planets` SET norium = norium + :val WHERE id = :pid;",
                                         array(':val' => $value, ':pid' => $PLANET['id']));
@@ -833,7 +833,7 @@ class ShowContainersPage extends AbstractGamePage
                                     $USER['darkmatter'] += $value;
                                     break;
 
-                                // ⚠️ Código muerto: item 19 ya eliminado. Si por alguna razón
+                                // Código muerto: item 19 ya eliminado. Si por alguna razón
                                 // aparece, se entrega en la columna del riel del jugador.
                                 case 'ntx20':
                                     $colNtx = $isIntl ? 'untx20' : 'ntx20';
@@ -857,7 +857,7 @@ class ShowContainersPage extends AbstractGamePage
                                     break;
                             }
 
-                            $message = '✅ ¡'.$label.' abierto!';
+                            $message = ' ¡'.$label.' abierto!';
                             $msgType = 'success';
                         }
 
@@ -927,7 +927,7 @@ class ShowContainersPage extends AbstractGamePage
         }
         $warTemporadaActiva = class_exists('WarHelper') ? WarHelper::seasonActive() : false;
 
-        // 🆕 v2.1 — Cofres climáticos
+        // v2.1 — Cofres climáticos
         $boxClimateMinor    = $marketRow ? (int)$marketRow['box_climate_minor']    : 0;
         $boxClimateMajor    = $marketRow ? (int)$marketRow['box_climate_major']    : 0;
         $boxClimateDominion = $marketRow ? (int)$marketRow['box_climate_dominion'] : 0;
@@ -970,7 +970,7 @@ class ShowContainersPage extends AbstractGamePage
             }
         }
 
-        // 🆕 v2.1 — Buff climático activo
+        // v2.1 — Buff climático activo
         $activeBuff = null;
         if (class_exists('ClimaEngine')) {
             $activeBuff = ClimaEngine::getActiveBuff($userId);
@@ -1010,7 +1010,7 @@ class ShowContainersPage extends AbstractGamePage
             'containersOpened' => $openedCount,
             'currentNtx'       => $currentNtx,
 
-            // 🆕 v1.8 — DUAL RIEL (variables canónicas)
+            // v1.8 — DUAL RIEL (variables canónicas)
             'moneda'           => $moneda,
             'moneda_fiat'      => $monedaFiat,
             'es_internacional' => $isIntl,
@@ -1024,7 +1024,7 @@ class ShowContainersPage extends AbstractGamePage
             'boxWarTemporada'  => $boxWarTemporada,
             'warTemporadaActiva' => $warTemporadaActiva,
 
-            // 🆕 v2.1 — Cofres climáticos
+            // v2.1 — Cofres climáticos
             'boxClimateMinor'    => $boxClimateMinor,
             'boxClimateMajor'    => $boxClimateMajor,
             'boxClimateDominion' => $boxClimateDominion,
@@ -1032,18 +1032,18 @@ class ShowContainersPage extends AbstractGamePage
             // WAR 3D v4.2 — Cofres de guerra (I-VII) integrados en contenedores
             'warChests'        => $warChests,
 
-            // 🆕 v2.1 — Buff climático activo
+            // v2.1 — Buff climático activo
             'activeBuff'           => $activeBuff,
             'buffSegundosRestantes' => $buffSegundosRestantes,
             'buffHorasRestantes'    => $buffHorasRestantes,
             'buffMinutosRestantes'  => $buffMinutosRestantes,
             'buffNombreLegible'     => $buffNombreLegible,
 
-            // 🆕 v2.0 — Factor minas DEPRECATED (ya no se usa en el cálculo).
+            // v2.0 — Factor minas DEPRECATED (ya no se usa en el cálculo).
             // Se mantiene la key por compatibilidad con el template v3.5.
             'factorMinas'      => 1.0,
 
-            // 🆕 v2.0 — Tabla de % por tier (por si el template quiere mostrarla)
+            // v2.0 — Tabla de % por tier (por si el template quiere mostrarla)
             'tierPcts'         => array(
                 'common' => array(20, 40),
                 'rare'   => array(40, 60),

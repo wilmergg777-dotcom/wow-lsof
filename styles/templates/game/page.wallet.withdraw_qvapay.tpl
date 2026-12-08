@@ -1,5 +1,10 @@
 {block name="title" prepend}Retirar vía QvaPay{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.withdraw_qvapay.tpl === *}
 {literal}
 <style>
@@ -256,25 +261,25 @@
 
     {* ─── HEADER ─────────────────────────────────────── *}
     <div class="rn-dep-title">
-        <h2>📤 Retirar UNTX-20 vía QvaPay</h2>
+        <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Retirar UNTX-20 vía QvaPay</h2>
     </div>
 
     {* ─── TABS ───────────────────────────────────────── *}
     <div class="rn-dep-tabs">
-        <a class="rn-dep-tab" href="game.php?page=wallet">📊 Resumen</a>
-        <a class="rn-dep-tab" href="game.php?page=wallet&mode=deposit">📥 Invertir</a>
-        <a class="rn-dep-tab" href="game.php?page=wallet&mode=history">📜 Historial</a>
-        <a class="rn-dep-tab active" href="game.php?page=wallet&mode=withdraw_qvapay">📤 Retirar</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet&mode=deposit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Invertir</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet&mode=history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
+        <a class="rn-dep-tab active" href="game.php?page=wallet&mode=withdraw_qvapay"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Retirar</a>
     </div>
 
     {* ─── ALERTAS ────────────────────────────────────── *}
     <div class="rn-alert info">
-        <strong>ℹ️ ¿Cómo funciona?</strong>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Cómo funciona?</strong>
         Al solicitar el retiro, los UNTX-20 quedan bloqueados. Un administrador revisará tu solicitud y te enviará el dinero a tu cuenta de QvaPay. El proceso suele tardar menos de 24 horas.
     </div>
 
     <div class="rn-alert warn">
-        <strong>⚠️ Comisiones de Retiro</strong>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Comisiones de Retiro</strong>
         El sistema aplica una comisión del <strong>10%</strong> sobre el monto que retirás.<br>
         • <strong>7%</strong> va al Fondo del Proyecto.<br>
         • <strong>3%</strong> va al sistema de referidos.<br>
@@ -287,7 +292,7 @@
         <form method="POST" action="banco_qvapay_crear_retiro.php" id="formRetiroQvaPay">
 
             <label class="rn-dep-label">
-                👤 Tu usuario de QvaPay
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Tu usuario de QvaPay
             </label>
             <div class="rn-dep-input-group">
                 <input 
@@ -304,7 +309,7 @@
             </div>
 
             <label class="rn-dep-label">
-                💲 Cantidad de UNTX-20 a retirar
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Cantidad de UNTX-20 a retirar
             </label>
             <div class="rn-dep-input-group">
                 <input 
@@ -325,21 +330,21 @@
             {* ─── Resumen de cálculo (se llena con JS) ─── *}
             <div class="rn-dep-calc" id="calcQvaPay" style="display:none;">
                 <div class="rn-dep-calc-row">
-                    <span class="rn-dep-calc-label">💲 Monto bruto</span>
+                    <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Monto bruto</span>
                     <span class="rn-dep-calc-value" id="calcBruto">0 UNTX-20</span>
                 </div>
                 <div class="rn-dep-calc-row">
-                    <span class="rn-dep-calc-label">✂️ Comisión (10%)</span>
+                    <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Comisión (10%)</span>
                     <span class="rn-dep-calc-value red" id="calcComision">- 0 UNTX-20</span>
                 </div>
                 <div class="rn-dep-calc-row">
-                    <span class="rn-dep-calc-label">✅ Recibirás en QvaPay</span>
+                    <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Recibirás en QvaPay</span>
                     <span class="rn-dep-calc-value green" id="calcNeto">0 UNTX-20</span>
                 </div>
             </div>
 
             <button type="submit" class="rn-dep-btn" id="btnSolicitar">
-                ✅ Solicitar Retiro
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitar Retiro
             </button>
 
         </form>
@@ -401,7 +406,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         let textoOriginal = btnSolicitar.innerHTML;
-        btnSolicitar.innerHTML = "⏳ Procesando...";
+        btnSolicitar.innerHTML = " Procesando...";
         btnSolicitar.disabled = true;
 
         let formData = new FormData();
@@ -415,22 +420,24 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(response => response.json())
         .then(data => {
             if (data.error) {
-                alert("❌ Error: " + data.error);
+                alert(" Error: " + data.error);
                 btnSolicitar.innerHTML = textoOriginal;
                 btnSolicitar.disabled = false;
             } else if (data.success) {
-                alert("✅ ¡Solicitud enviada! Recibirás " + data.neto + " UNTX-20 vía QvaPay pronto.");
+                alert(" ¡Solicitud enviada! Recibirás " + data.neto + " UNTX-20 vía QvaPay pronto.");
                 window.location.href = "game.php?page=wallet"; // Redirigir al resumen
             }
         })
         .catch(error => {
             console.error('Error:', error);
-            alert("❌ Error de conexión al procesar el retiro.");
+            alert(" Error de conexión al procesar el retiro.");
             btnSolicitar.innerHTML = textoOriginal;
             btnSolicitar.disabled = false;
         });
     });
 });
 </script>
+
+</div>
 
 {/block}

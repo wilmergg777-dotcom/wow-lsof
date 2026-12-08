@@ -20,7 +20,7 @@ button:active, input[type=submit]:active, input[type=button]:active { transform:
 input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 select option { background:#0f172a; color:#cbd5e1 }
 .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-/* ✅ FIX: Corregido el error de sintaxis del doble corchete */
+/* FIX: Corregido el error de sintaxis del doble corchete */
 @media (max-width:760px) { body { padding:6px; overflow-x:auto; } table { font-size:11px; } table th, table td { padding:5px 7px; } }
 </style>
 {/literal}
@@ -29,8 +29,8 @@ select option { background:#0f172a; color:#cbd5e1 }
 <style>
 /* ═══════════════════════════════════════════════
    AstroIO v3.1 — Galería de Imágenes (Screens)
-   ✅ FIX: Eliminada la barra azul superior.
-   ✅ FIX: Borde naranja y fondo oscuro igual al index.
+   FIX: Eliminada la barra azul superior.
+   FIX: Borde naranja y fondo oscuro igual al index.
    ═══════════════════════════════════════════════ */
 
 :root {
@@ -62,7 +62,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     overflow: hidden;
 }
 
-/* ✅ FIX: Ocultar la barra azul de "IMÁGENES DEL JUEGO" */
+/* FIX: Ocultar la barra azul de "IMÁGENES DEL JUEGO" */
 .astroscr_heading {
     display: none !important; 
 }
@@ -104,7 +104,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 }
 
 .astroscr_item a.gallery::after {
-    content: '🔍';
+    content: '';
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%) scale(0);

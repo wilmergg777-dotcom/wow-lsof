@@ -177,7 +177,7 @@
 
 <div class="ev_wrap">
 
-    <div class="ev_title">⚔️ Facciones</div>
+    <div class="ev_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Facciones</div>
     <div class="ev_subtitle">Elige tu facción. La primera elección es gratuita; los cambios cuestan {$changeCost} de Materia Oscura.</div>
 
     {* ============ ESTADO ============ *}
@@ -189,11 +189,11 @@
     {* ============ PESTAÑAS ============ *}
     <div class="ev_tabs">
         <a href="game.php?page=faction" class="ev_tab_btn {if $tab_active == 'default'}active{/if}">
-            🛡️ Elegir Facción
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Elegir Facción
         </a>
         {if $hasChosen}
             <a href="game.php?page=faction&tab=missions" class="ev_tab_btn {if $tab_active == 'missions'}active{/if}">
-                🎯 Misiones
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Misiones
             </a>
         {/if}
     </div>
@@ -221,23 +221,23 @@
                     <div class="fp_desc">{$faction.faction_desc}</div>
 
                     <div class="fp_bonuses">
-                        {if $faction.bonus_ship_time != 0}<div class="fp_bonus">🚀 T. naves<span class="bval">{$faction.bonus_ship_time}%</span></div>{/if}
-                        {if $faction.bonus_build_time != 0}<div class="fp_bonus">🏗️ T. construcción<span class="bval">{$faction.bonus_build_time}%</span></div>{/if}
-                        {if $faction.bonus_defense_time != 0}<div class="fp_bonus">🛡️ T. defensas<span class="bval">{$faction.bonus_defense_time}%</span></div>{/if}
-                        {if $faction.bonus_research_time != 0}<div class="fp_bonus">🔬 T. investigación<span class="bval">{$faction.bonus_research_time}%</span></div>{/if}
-                        {if $faction.bonus_flight_time != 0}<div class="fp_bonus">💨 T. de vuelo<span class="bval">{$faction.bonus_flight_time}%</span></div>{/if}
-                        {if $faction.bonus_fuel != 0}<div class="fp_bonus">⛽ Combustible<span class="bval">{$faction.bonus_fuel}%</span></div>{/if}
-                        {if $faction.bonus_resources != 0}<div class="fp_bonus">⛏️ Producción<span class="bval">+{$faction.bonus_resources}%</span></div>{/if}
-                        {if $faction.bonus_defense_cost != 0}<div class="fp_bonus">💰 Coste defensas<span class="bval">{$faction.bonus_defense_cost}%</span></div>{/if}
-                        {if $faction.bonus_research_cost != 0}<div class="fp_bonus">💎 Coste investigación<span class="bval">{$faction.bonus_research_cost}%</span></div>{/if}
-                        {if $faction.bonus_ship_cost != 0}<div class="fp_bonus">⚙️ Coste naves<span class="bval">{$faction.bonus_ship_cost}%</span></div>{/if}
-                        {if $faction.bonus_trader_cost != 0}<div class="fp_bonus">⚖️ Coste mercantes<span class="bval">{$faction.bonus_trader_cost}%</span></div>{/if}
-                        {if $faction.bonus_expeditions != 0}<div class="fp_bonus">🧭 Expediciones<span class="bval">+{$faction.bonus_expeditions}</span></div>{/if}
-                        {if $faction.bonus_exp_resources != 0}<div class="fp_bonus">💎 Rec. expedición<span class="bval">+{$faction.bonus_exp_resources}%</span></div>{/if}
+                        {if $faction.bonus_ship_time != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> T. naves<span class="bval">{$faction.bonus_ship_time}%</span></div>{/if}
+                        {if $faction.bonus_build_time != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> T. construcción<span class="bval">{$faction.bonus_build_time}%</span></div>{/if}
+                        {if $faction.bonus_defense_time != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> T. defensas<span class="bval">{$faction.bonus_defense_time}%</span></div>{/if}
+                        {if $faction.bonus_research_time != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 0 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg> T. investigación<span class="bval">{$faction.bonus_research_time}%</span></div>{/if}
+                        {if $faction.bonus_flight_time != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/></svg> T. de vuelo<span class="bval">{$faction.bonus_flight_time}%</span></div>{/if}
+                        {if $faction.bonus_fuel != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M2 21h12"/><path d="M14 9h2a2 2 0 0 1 2 2v7a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-9l-3-3"/><path d="M7 7h4"/></svg> Combustible<span class="bval">{$faction.bonus_fuel}%</span></div>{/if}
+                        {if $faction.bonus_resources != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 8.5-8.5"/><path d="M12.5 8.5 14 10"/><path d="M10 7c3.5-2.5 8-2 10.5 1.5-2.5-1-5.5-.5-7.5 1"/><path d="m14 4.5-4 4"/></svg> Producción<span class="bval">+{$faction.bonus_resources}%</span></div>{/if}
+                        {if $faction.bonus_defense_cost != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Coste defensas<span class="bval">{$faction.bonus_defense_cost}%</span></div>{/if}
+                        {if $faction.bonus_research_cost != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Coste investigación<span class="bval">{$faction.bonus_research_cost}%</span></div>{/if}
+                        {if $faction.bonus_ship_cost != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Coste naves<span class="bval">{$faction.bonus_ship_cost}%</span></div>{/if}
+                        {if $faction.bonus_trader_cost != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="M7 21h10"/></svg> Coste mercantes<span class="bval">{$faction.bonus_trader_cost}%</span></div>{/if}
+                        {if $faction.bonus_expeditions != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2.1-6.4z"/></svg> Expediciones<span class="bval">+{$faction.bonus_expeditions}</span></div>{/if}
+                        {if $faction.bonus_exp_resources != 0}<div class="fp_bonus"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Rec. expedición<span class="bval">+{$faction.bonus_exp_resources}%</span></div>{/if}
                     </div>
 
                     {if $hasChosen && $myFaction && $myFaction.faction_id == $faction.faction_id}
-                        <button type="button" class="fp_select_btn current_btn" disabled>✔ Facción actual</button>
+                        <button type="button" class="fp_select_btn current_btn" disabled><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Facción actual</button>
                     {else}
                         <button type="button" class="fp_select_btn">Seleccionar</button>
                     {/if}
@@ -250,7 +250,7 @@
                     {if $hasChosen}
                         Elige otra facción y pulsa confirmar. Se descontarán <strong>{$changeCost}</strong> MO.
                     {else}
-                        ⚠️ Selecciona una facción para continuar.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Selecciona una facción para continuar.
                     {/if}
                 </div>
                 {if $hasChosen}
@@ -271,18 +271,18 @@
         {* ============ MISIÓN PERSONAL ============ *}
         <div class="ev_section">
             <div class="ev_section_title personal">
-                <span>🎯 Misión Personal (Diaria)</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Misión Personal (Diaria)</span>
                 <span class="count">Reset 24h</span>
             </div>
             <div class="ev_grid">
                 <div class="ev_card{if $personalProgress.claimed} claimed{elseif $personalProgress.progress >= $personalMission.target_amount} complete{/if}">
                     <div class="ev_card_header">
-                        <div class="ev_card_icon">{$personalMission.icon|default:'🎯'}</div>
+                        <div class="ev_card_icon">{$personalMission.icon|default:''}</div>
                         <div class="ev_card_name">{$personalMission.name|default:'Misión sin nombre'}</div>
                         {if $personalProgress.claimed}
-                            <div class="ev_card_badge">✔ Hecho</div>
+                            <div class="ev_card_badge"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Hecho</div>
                         {elseif $personalProgress.progress >= $personalMission.target_amount}
-                            <div class="ev_card_badge complete">⚡ Listo</div>
+                            <div class="ev_card_badge complete"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Listo</div>
                         {/if}
                     </div>
                     
@@ -327,12 +327,12 @@
                     </div>
 
                     {if $personalProgress.claimed}
-                        <div class="ev_claimed_btn">✔ Ya reclamado</div>
+                        <div class="ev_claimed_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Ya reclamado</div>
                     {elseif $p_done}
                         <form method="post" action="game.php?page=faction&tab=missions" style="margin:0;">
                             <input type="hidden" name="action" value="claimPersonal">
                             <input type="hidden" name="mission_id" value="{$personalMission.id|default:0}">
-                            <button type="submit" class="ev_claim_btn">🎁 Reclamar</button>
+                            <button type="submit" class="ev_claim_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Reclamar</button>
                         </form>
                     {else}
                         {if $personalMission.action_type|default:'' == 'deliver_metal'}
@@ -342,7 +342,7 @@
                                 <button type="submit" class="ev_claim_btn" style="width:auto; padding:10px 20px;">ENTREGAR</button>
                             </form>
                         {else}
-                            <div class="ev_pending_btn">⏳ En progreso</div>
+                            <div class="ev_pending_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> En progreso</div>
                         {/if}
                     {/if}
                 </div>
@@ -352,13 +352,13 @@
         {* ============ MISIÓN GLOBAL ============ *}
         <div class="ev_section">
             <div class="ev_section_title global">
-                <span>🌍 Misión Global de la Facción</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Misión Global de la Facción</span>
                 <span class="count">Buff de 5 días</span>
             </div>
             <div class="ev_grid">
                 <div class="ev_card{if $globalMission.status == 'bonus_active'} complete{/if}">
                     <div class="ev_card_header">
-                        <div class="ev_card_icon">{$globalMission.icon|default:'🌍'}</div>
+                        <div class="ev_card_icon">{$globalMission.icon|default:''}</div>
                         <div class="ev_card_name">{$globalMission.name|default:'Misión Global'}</div>
                         {if $globalMission.status == 'bonus_active'}
                             <div class="ev_card_badge complete" style="color:var(--accent-gold); border-color:var(--accent-gold);">BONUS ACTIVO</div>
@@ -370,7 +370,7 @@
                     {if $globalMission.status == 'bonus_active'}
                         <div class="ev_reward_box" style="justify-content:center; background:rgba(251, 191, 36, 0.1); border-color:var(--accent-gold);">
                             <span class="ev_reward_value" style="color:var(--accent-gold); font-size: 15px;">
-                                🎁 Buff activo: {$globalMission.bonus_type|capitalize} (+{$globalMission.bonus_value}%)
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Buff activo: {$globalMission.bonus_type|capitalize} (+{$globalMission.bonus_value}%)
                             </span>
                         </div>
                         <div style="font-size: 11px; color: var(--text-muted); text-align: center;">
@@ -409,7 +409,7 @@
                                 <button type="submit" class="ev_claim_btn" style="width:auto; padding:10px 20px;">APORTAR</button>
                             </form>
                         {else}
-                            <div class="ev_pending_btn">⏳ En progreso</div>
+                            <div class="ev_pending_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> En progreso</div>
                         {/if}
                     {/if}
                 </div>
@@ -442,10 +442,10 @@
             input.value = id;
 
             if (!hasChosen) {
-                hint.textContent = '✅ Listo. Pulsa "Confirmar elección".';
+                hint.textContent = ' Listo. Pulsa "Confirmar elección".';
                 hint.style.color = '#4aff88';
             } else {
-                hint.innerHTML = '✅ Vas a cambiar de facción. Se descontarán <strong>' + cost + '</strong> MO.';
+                hint.innerHTML = ' Vas a cambiar de facción. Se descontarán <strong>' + cost + '</strong> MO.';
                 hint.style.color = '#8b5cf6';
             }
             submit.disabled = false;

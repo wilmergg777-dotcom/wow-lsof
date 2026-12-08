@@ -45,7 +45,7 @@ $(document).ready(function () {
                 }
         }, '.tooltip');
 
-        // 🆕 v2.4.31 — FIX "Rescatar/reciclar escombros automático" en la vista
+        // v2.4.31 — FIX "Rescatar/reciclar escombros automático" en la vista
         // CLÁSICA: el tooltip sticky se centraba bajo el cursor y cubría el
         // icono de escombros (18px) con z-index 1000, por lo que el CLICK caía
         // en el div #tooltip y el onclick="doit(8,...)" del icono NUNCA se

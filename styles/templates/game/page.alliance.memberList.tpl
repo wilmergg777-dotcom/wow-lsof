@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.memberList.tpl === *}
 {literal}
 <style>
@@ -28,14 +33,14 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Lista de Miembros (Jugador)
    Prefijo: .astroalml_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism)
      - Headers de tabla con gradiente púrpura
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: id="memberList", class="tablesorter", headerSortUp/Down intactos
-     - ⚠️ CRÍTICO: data-points, data-postion, onclick, Smarty intactos
-     - 🆕 v3.1: Indicador de límite de 7 miembros alcanzado.
+     - CRÍTICO: id="memberList", class="tablesorter", headerSortUp/Down intactos
+     - CRÍTICO: data-points, data-postion, onclick, Smarty intactos
+     - v3.1: Indicador de límite de 7 miembros alcanzado.
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -274,4 +279,6 @@
 		debug: false
 	}); 
 });</script>
+</div>
+
 {/block}

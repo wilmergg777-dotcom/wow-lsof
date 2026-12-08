@@ -7,7 +7,7 @@
  * v1.1 — RECOMPENSAS EN MATERIA OSCURA:
  *   - Sustituye NTX-20 por DM (entrega directa a uni1_users.darkmatter)
  *   - Ya no usa PVPHelper::addNxt20() para logros
- *   - Notificación con icono 🌌 y texto "Materia Oscura"
+ * - Notificación con icono y texto "Materia Oscura"
  *   - Log registra 'reward_dm' en vez de 'reward'
  *
  * v2.0 — Sin cambios dual-riel:
@@ -32,7 +32,7 @@ class PVPAchievementHelper
         1 => array(
             'key'         => 'first_tournament',
             'label'       => 'Primer torneo ganado',
-            'icon'        => '🥇',
+            'icon' => '',
             'color'       => '#ffd700',
             'description' => 'Gana tu primer torneo.',
             'type'        => 'tournaments_won',
@@ -42,7 +42,7 @@ class PVPAchievementHelper
         2 => array(
             'key'         => 'winner_5',
             'label'       => 'Ganador',
-            'icon'        => '🏆',
+            'icon' => '',
             'color'       => '#ffaa33',
             'description' => 'Gana 5 torneos.',
             'type'        => 'tournaments_won',
@@ -52,7 +52,7 @@ class PVPAchievementHelper
         3 => array(
             'key'         => 'legend_10',
             'label'       => 'Leyenda',
-            'icon'        => '👑',
+            'icon' => '',
             'color'       => '#dd99ff',
             'description' => 'Gana 10 torneos.',
             'type'        => 'tournaments_won',
@@ -62,7 +62,7 @@ class PVPAchievementHelper
         4 => array(
             'key'         => 'alliance_champ',
             'label'       => 'Alianza campeona',
-            'icon'        => '🛡️',
+            'icon' => '',
             'color'       => '#88ddff',
             'description' => 'Gana 1 torneo de alianza.',
             'type'        => 'alliance_tournaments_won',
@@ -72,7 +72,7 @@ class PVPAchievementHelper
         5 => array(
             'key'         => 'alliance_legend',
             'label'       => 'Alianza legendaria',
-            'icon'        => '⚔️',
+            'icon' => '',
             'color'       => '#ff6666',
             'description' => 'Gana 5 torneos de alianza consecutivos.',
             'type'        => 'alliance_streak',
@@ -84,7 +84,7 @@ class PVPAchievementHelper
         6 => array(
             'key'         => 'gladiator_1v1',
             'label'       => 'Gladiador 1v1',
-            'icon'        => '⚔️',
+            'icon' => '',
             'color'       => '#ff8888',
             'description' => 'Gana 10 arenas 1v1.',
             'type'        => 'arena_wins_1v1',
@@ -94,7 +94,7 @@ class PVPAchievementHelper
         7 => array(
             'key'         => 'gladiator_2v2',
             'label'       => 'Gladiador 2v2',
-            'icon'        => '⚔️',
+            'icon' => '',
             'color'       => '#ffaa88',
             'description' => 'Gana 10 arenas 2v2.',
             'type'        => 'arena_wins_2v2',
@@ -104,7 +104,7 @@ class PVPAchievementHelper
         8 => array(
             'key'         => 'gladiator_3v3',
             'label'       => 'Gladiador 3v3',
-            'icon'        => '⚔️',
+            'icon' => '',
             'color'       => '#ffcc88',
             'description' => 'Gana 10 arenas 3v3.',
             'type'        => 'arena_wins_3v3',
@@ -400,7 +400,7 @@ class PVPAchievementHelper
 
     /**
      * Envía la notificación interna del logro desbloqueado.
-     * Muestra Materia Oscura con el icono 🌌.
+     * Muestra Materia Oscura con el icono .
      */
     private static function sendAchievementNotification($userId, array $a, $rewardDm)
     {
@@ -411,7 +411,7 @@ class PVPAchievementHelper
             $body .= $a['description'] . '<br>';
 
             if ($rewardDm > 0) {
-                $body .= 'Recompensa: <b>🌌 ' . number_format($rewardDm) . ' Materia Oscura</b><br>';
+                $body .= 'Recompensa: <b> ' . number_format($rewardDm) . ' Materia Oscura</b><br>';
                 $body .= 'La recompensa ya ha sido añadida a tu cuenta.<br>';
             }
 

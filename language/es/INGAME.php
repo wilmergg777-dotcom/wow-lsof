@@ -1044,7 +1044,7 @@ $LNG['fa_vacation_mode']                                        = 'El jugador se
 $LNG['fa_week_player']                                          = 'el jugador es demasiado débil.';
 $LNG['fa_strong_player']                                        = 'el jugador es demasiado fuerte.';
 $LNG['fa_not_spy_yourself']                                     = 'Error, no puedes espiarte a ti mismo -.-';
-$LNG['fa_spyempty_no_officer']                          = 'Sondeo bloqueado: necesitas el oficial Cartógrafo (nivel 1). Contrátalo en Oficiales: pide Tecnología de espionaje 10 y oficial Espía nivel 1.'; // 🆕 v2.4.16
+$LNG['fa_spyempty_no_officer'] = 'Sondeo bloqueado: necesitas el oficial Cartógrafo (nivel 1). Contrátalo en Oficiales: pide Tecnología de espionaje 10 y oficial Espía nivel 1.'; // v2.4.16
 $LNG['fa_not_attack_yourself']                          = 'Error, no puedes atacarte a ti mismo -.-';
 $LNG['fa_action_not_allowed']                           = 'Error, acción no permitida.';
 $LNG['fa_vacation_mode_current']                        = 'Error, te encuentras en modo vacaciones.';
@@ -1202,10 +1202,10 @@ $LNG['lo_continue']                                                     = 'Pulsa
 // ASTROIO - MOP RAZA Y FACCIÓN
 // ============================================
 $LNG['ra_page_title']     = 'Raza y Facción';
-$LNG['ra_already_chosen'] = '❌ Ya has elegido tu raza y facción. Esta decisión es permanente.';
-$LNG['ra_select_both']    = '❌ Debes seleccionar una raza y una facción.';
-$LNG['ra_success']        = '✅ ¡Elección confirmada! Tus bonos ya están activos.';
-$LNG['ra_invalid']        = '❌ Selección inválida. Inténtalo de nuevo.';
+$LNG['ra_already_chosen'] = ' Ya has elegido tu raza y facción. Esta decisión es permanente.';
+$LNG['ra_select_both'] = ' Debes seleccionar una raza y una facción.';
+$LNG['ra_success'] = ' ¡Elección confirmada! Tus bonos ya están activos.';
+$LNG['ra_invalid'] = ' Selección inválida. Inténtalo de nuevo.';
 
 // Nombres para el menú lateral
 $LNG['lm_racefaction']    = 'Raza y Facción';
@@ -1213,7 +1213,7 @@ $LNG['lm_racefaction']    = 'Raza y Facción';
 // ============================================
 // ASTROIO - CONTENEDORES EN EXPEDICIONES
 // ============================================
-$LNG['expe_found_containers'] = '🎁 ¡Has encontrado <strong>%d</strong> contenedor(es)!';
+$LNG['expe_found_containers'] = ' ¡Has encontrado <strong>%d</strong> contenedor(es)!';
 
 // ============================================
 // ASTROIO - BONUS DE OFICIALES (traducción español)

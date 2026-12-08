@@ -384,9 +384,9 @@
        HEADER
        ══════════════════════════════════════════════════════ *}
     <div class="astro_wb_header">
-        <span class="astro_wb_title">🎉 Boost de Fin de Semana</span>
+        <span class="astro_wb_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Boost de Fin de Semana</span>
         <span class="astro_wb_status {if $is_weekend}astro_wb_on{else}astro_wb_off{/if}">
-            {if $is_weekend}🟢 BOOST ACTIVO{else}⚪ MODO NORMAL{/if}
+            {if $is_weekend}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> BOOST ACTIVO{else}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> MODO NORMAL{/if}
         </span>
     </div>
 
@@ -400,16 +400,16 @@
        ESTADO ACTUAL
        ══════════════════════════════════════════════════════ *}
     <div class="astro_wb_card">
-        <div class="astro_wb_card_title">📊 Estado Actual</div>
+        <div class="astro_wb_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Estado Actual</div>
 
         <table class="astro_wb_state_tbl">
             <tr>
                 <td>Programación automática:</td>
                 <td>
                     {if $cfg.enabled}
-                        <span style="color:#4aff88;">✅ ACTIVADA</span>
+                        <span style="color:#4aff88;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ACTIVADA</span>
                     {else}
-                        <span style="color:#94a3b8;">⚪ DESACTIVADA</span>
+                        <span style="color:#94a3b8;"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> DESACTIVADA</span>
                     {/if}
                 </td>
             </tr>
@@ -417,9 +417,9 @@
                 <td>Modo actual en el juego:</td>
                 <td>
                     {if $is_weekend}
-                        <span style="color:#4aff88;">🎉 FIN DE SEMANA (boost aplicado)</span>
+                        <span style="color:#4aff88;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> FIN DE SEMANA (boost aplicado)</span>
                     {else}
-                        <span style="color:#cbd5e1;">⚪ NORMAL (entre semana)</span>
+                        <span style="color:#cbd5e1;"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> NORMAL (entre semana)</span>
                     {/if}
                 </td>
             </tr>
@@ -428,7 +428,7 @@
                 <td>
                     {if $cfg.enabled}
                         <strong style="color:#00e0ff;">{$next_change_what}</strong>
-                        &nbsp;→&nbsp; {$next_change_time}
+                        &nbsp;<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>&nbsp; {$next_change_time}
                     {else}
                         <span style="color:#94a3b8;">— (sistema desactivado)</span>
                     {/if}
@@ -464,7 +464,7 @@
 
         {* ── CONTROL PRINCIPAL ── *}
         <div class="astro_wb_card">
-            <div class="astro_wb_card_title">⚙️ Control Principal</div>
+            <div class="astro_wb_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Control Principal</div>
 
             <div class="astro_wb_check_row">
                 <input type="checkbox"
@@ -473,7 +473,7 @@
                        value="1"
                        {if $cfg.enabled}checked{/if}>
                 <label for="enabled">
-                    🎉 Activar programación automática de fin de semana
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Activar programación automática de fin de semana
                 </label>
             </div>
             <div class="astro_wb_hint">
@@ -484,13 +484,13 @@
 
         {* ── VENTANA DE FIN DE SEMANA ── *}
         <div class="astro_wb_card">
-            <div class="astro_wb_card_title">🗓️ Ventana de Fin de Semana</div>
+            <div class="astro_wb_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M13 14h3"/></svg> Ventana de Fin de Semana</div>
 
             <div class="astro_wb_window">
 
                 {* INICIO *}
                 <div class="astro_wb_window_block start">
-                    <div class="astro_wb_window_label">🟢 Inicio del Boost</div>
+                    <div class="astro_wb_window_label"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> Inicio del Boost</div>
                     <div class="astro_wb_select_row">
                         <select name="start_day">
                             {foreach $days as $dayNum => $dayName}
@@ -513,7 +513,7 @@
 
                 {* FIN *}
                 <div class="astro_wb_window_block end">
-                    <div class="astro_wb_window_label">🔴 Fin del Boost</div>
+                    <div class="astro_wb_window_label"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> Fin del Boost</div>
                     <div class="astro_wb_select_row">
                         <select name="end_day">
                             {foreach $days as $dayNum => $dayName}
@@ -539,7 +539,7 @@
 
         {* ── TABLA DE VALORES ── *}
         <div class="astro_wb_card">
-            <div class="astro_wb_card_title">🎚️ Valores de Velocidad</div>
+            <div class="astro_wb_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Valores de Velocidad</div>
 
             <table class="astro_wb_tbl">
                 <thead>
@@ -557,7 +557,7 @@
                                 {$r.label}
                                 {if !$r.exists}
                                     <div class="astro_wb_missing">
-                                        ⚠️ Columna "{$r.real}" no existe en BD
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Columna "{$r.real}" no existe en BD
                                     </div>
                                 {/if}
                             </td>
@@ -581,7 +581,7 @@
                                 {if $r.exists}
                                     {$r.current}
                                 {else}
-                                    <span style="color:#ef4444;">✖</span>
+                                    <span style="color:#ef4444;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg></span>
                                 {/if}
                             </td>
                         </tr>
@@ -590,7 +590,7 @@
             </table>
 
             <div class="astro_wb_hint" style="margin-top:14px;">
-                💡 Los valores con decimales se aceptan (ej: 1.5 = +50%). El multiplicador debe ser &gt; 0.
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Los valores con decimales se aceptan (ej: 1.5 = +50%). El multiplicador debe ser &gt; 0.
             </div>
         </div>
 
@@ -600,7 +600,7 @@
                     name="action"
                     value="save"
                     class="astro_wb_btn astro_wb_btn_save">
-                💾 Guardar Configuración
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar Configuración
             </button>
         </div>
 
@@ -610,7 +610,7 @@
        ACCIONES MANUALES
        ══════════════════════════════════════════════════════ *}
     <div class="astro_wb_card">
-        <div class="astro_wb_card_title">🎛️ Acciones Manuales</div>
+        <div class="astro_wb_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Acciones Manuales</div>
 
         <div class="astro_wb_hint" style="margin-bottom: 14px;">
             Estas acciones <strong>ignoran la ventana</strong> y aplican el cambio inmediatamente.
@@ -625,7 +625,7 @@
                         name="action"
                         value="apply"
                         class="astro_wb_btn astro_wb_btn_apply">
-                    🔄 Aplicar Estado Calculado
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Aplicar Estado Calculado
                 </button>
             </form>
 
@@ -636,7 +636,7 @@
                         name="action"
                         value="force_weekend"
                         class="astro_wb_btn astro_wb_btn_weekend">
-                    🎉 Forzar BOOST Ahora
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Forzar BOOST Ahora
                 </button>
             </form>
 
@@ -647,7 +647,7 @@
                         name="action"
                         value="force_normal"
                         class="astro_wb_btn astro_wb_btn_normal">
-                    ⚪ Forzar NORMAL Ahora
+                    <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Forzar NORMAL Ahora
                 </button>
             </form>
 
@@ -656,12 +656,12 @@
 
     {* ══════════════════════════════════════════════════════
        DIAGNÓSTICO (solo si hay columnas faltantes)
-       ✅ CORREGIDO: usa $has_missing calculado en PHP
+       CORREGIDO: usa $has_missing calculado en PHP
        ══════════════════════════════════════════════════════ *}
     {if $has_missing}
         <div class="astro_wb_card" style="border-left: 4px solid #ef4444;">
             <div class="astro_wb_card_title" style="color:#ef4444; border-bottom-color: rgba(239,68,68,0.3);">
-                ⚠️ Diagnóstico: Columnas Faltantes en BD
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Diagnóstico: Columnas Faltantes en BD
             </div>
 
             <p style="color:#ef4444; font-weight:700; margin-bottom:12px;">
@@ -685,9 +685,9 @@
                             <td>{$col.real}</td>
                             <td>
                                 {if $col.exists}
-                                    <span class="astro_wb_diag_ok">✅ SÍ</span>
+                                    <span class="astro_wb_diag_ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> SÍ</span>
                                 {else}
-                                    <span class="astro_wb_diag_err">❌ NO</span>
+                                    <span class="astro_wb_diag_err"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> NO</span>
                                 {/if}
                             </td>
                             <td>
@@ -708,7 +708,7 @@
        INFO DEL SISTEMA
        ══════════════════════════════════════════════════════ *}
     <div class="astro_wb_card" style="font-size: 12px; color: #94a3b8;">
-        <div class="astro_wb_card_title" style="font-size: 12px;">ℹ️ Información del Sistema</div>
+        <div class="astro_wb_card_title" style="font-size: 12px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Información del Sistema</div>
 
         <table class="astro_wb_state_tbl">
             <tr>

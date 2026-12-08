@@ -45,7 +45,7 @@ class ShowRafflesPage extends AbstractGamePage
     }
 
     /**
-     * 🆕 v3.0 — Añade las variables canónicas del riel al array de assign.
+     * v3.0 — Añade las variables canónicas del riel al array de assign.
      */
     private function addRielVars($userId)
     {
@@ -66,7 +66,7 @@ class ShowRafflesPage extends AbstractGamePage
     {
         $userId = (int)$GLOBALS['USER']['id'];
 
-        // 🆕 v3.0 — Pasar $userId para que ajuste precio_boleto_real
+        // v3.0 — Pasar $userId para que ajuste precio_boleto_real
         $rafflesActivas     = RaffleHelper::getActive(50, 0, $userId);
         $rafflesFinalizadas = RaffleHelper::getFinished(20, 0, $userId);
 
@@ -100,7 +100,7 @@ class ShowRafflesPage extends AbstractGamePage
 
         $userId = (int)$GLOBALS['USER']['id'];
 
-        // 🆕 v3.0 — Pasar $userId para que ajuste precios y textos
+        // v3.0 — Pasar $userId para que ajuste precios y textos
         $raffle = RaffleHelper::getById($raffleId, $userId);
         if (!$raffle) {
             $_SESSION['raffle_msg'] = 'La rifa no existe';
@@ -112,7 +112,7 @@ class ShowRafflesPage extends AbstractGamePage
         $miBoleto = RaffleHelper::hasTicket($raffleId, $userId);
         $miSaldo  = RaffleHelper::getSaldoJugador($userId, $raffle['moneda']);
 
-        // 🆕 v3.0 — Comparar contra precio_boleto_real (ya ajustado al riel)
+        // v3.0 — Comparar contra precio_boleto_real (ya ajustado al riel)
         $precioReal = isset($raffle['precio_boleto_real'])
             ? (int)$raffle['precio_boleto_real']
             : (int)$raffle['precio_boleto'];
@@ -135,7 +135,7 @@ class ShowRafflesPage extends AbstractGamePage
             }
         }
 
-        // ✅ v4.0 — Agrupar premios por LUGAR: varios premios del mismo
+        // v4.0 — Agrupar premios por LUGAR: varios premios del mismo
         // lugar se muestran juntos (todos pertenecen al mismo ganador).
         $porLugar = [];
         if (is_array($raffle['premios'])) {
@@ -170,15 +170,15 @@ class ShowRafflesPage extends AbstractGamePage
         $assign = array_merge([
             'raffle'            => $raffle,
             'raffle_premios'    => $raffle['premios'],
-            'raffle_premios_por_lugar' => $premiosPorLugar,   // ✅ v4.0
-            'raffle_ganadores_por_lugar' => $ganadoresPorLugar, // ✅ v4.0
+            'raffle_premios_por_lugar' => $premiosPorLugar, // v4.0
+            'raffle_ganadores_por_lugar' => $ganadoresPorLugar, // v4.0
             'raffle_ganadores'  => $ganadores,
             'raffle_tickets'    => $tickets,
             'hay_ganadores'     => count($ganadores) > 0,
             'mi_boleto'         => $miBoleto,
             'mi_saldo'          => $miSaldo,
             'puede_comprar'     => $puedeComprar,
-            'precio_real'       => $precioReal,          // 🆕 v3.0 — precio ajustado
+            'precio_real' => $precioReal, // v3.0 — precio ajustado
             'msg'               => isset($_SESSION['raffle_msg']) ? $_SESSION['raffle_msg'] : '',
             'msg_type'          => isset($_SESSION['raffle_msg_type']) ? $_SESSION['raffle_msg_type'] : 'info',
             'token'             => $this->generateToken(),
@@ -217,7 +217,7 @@ class ShowRafflesPage extends AbstractGamePage
         $result = RaffleHelper::buyTicket($raffleId, $userId, $ip);
 
         if ($result['ok']) {
-            // 🆕 v3.0 — Manejo robusto del label de moneda
+            // v3.0 — Manejo robusto del label de moneda
             // El Helper puede devolver:
             //   - 'NTX-20' / 'UNTX-20' (label listo si moneda era ntx20)
             //   - 'metal' / 'crystal' / 'deuterium' / 'darkmatter' (código)
@@ -250,7 +250,7 @@ class ShowRafflesPage extends AbstractGamePage
         $userId  = (int)$GLOBALS['USER']['id'];
         $tickets = RaffleHelper::getTicketsByUser($userId);
 
-        // 🆕 v3.0 — Añadir label de moneda a cada ticket
+        // v3.0 — Añadir label de moneda a cada ticket
         // 'moneda_pagada' puede ser: 'metal', 'crystal', 'deuterium',
         // 'darkmatter', 'ntx20', 'untx20'
         $mapMoneda = [

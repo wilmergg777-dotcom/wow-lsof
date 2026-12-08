@@ -56,7 +56,7 @@
     {* ============ CABECERA ============ *}
     <div class="ast_ev_header">
         <div>
-            <div class="ast_ev_title">☄️ Eventos de Asteroide</div>
+            <div class="ast_ev_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="4.5"/><path d="M12 12 3 3"/><path d="M10 15H6M12.5 18.5 10 21M15 11V7M18 9l3-3"/></svg> Eventos de Asteroide</div>
             <div class="ast_ev_sub">Evento 1: Asteroide Gigante (cada N días) · Evento 2: PVE con flota NPC (zona PVE) — independientes entre sí</div>
         </div>
     </div>
@@ -70,7 +70,7 @@
     <div class="ast_ev_panel">
         <div class="ast_ev_panel_h">
             <span class="ast_ev_badge ast_ev_badge_g">Evento 1</span>
-            <h2>🪨 Asteroide Gigante Automático</h2>
+            <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20 3 13l4-6 6-4 8 6-2 11z"/><path d="m9 9 3 4"/></svg> Asteroide Gigante Automático</h2>
             <span style="flex:1"></span>
             {if $giant_cfg.enabled == 1}
                 <span class="ast_ev_status ast_ev_on">Activado</span>
@@ -80,7 +80,7 @@
         </div>
 
         <div class="ast_ev_state">
-            📌 <b>Estado actual:</b>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 2 2v2H6v-2l2-2z"/></svg> <b>Estado actual:</b>
             {if $giant_active}
                 <span class="ok">Asteroide ACTIVO en [{$giant_active.galaxy}:{$giant_active.system}:{$giant_active.planet}]</span> —
                 expira el {$giant_active.expires_at|date_format:"%d/%m/%Y %H:%M"} —
@@ -156,30 +156,30 @@
                 </div>
             </div>
             <div class="ast_ev_actions">
-                <button type="submit" class="ast_ev_btn">💾 Guardar Evento 1</button>
+                <button type="submit" class="ast_ev_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar Evento 1</button>
             </div>
         </form>
 
         <div class="ast_ev_actions">
             <form method="post" class="ast_ev_form_inline">
                 <input type="hidden" name="action" value="spawn_giant">
-                <button type="submit" class="ast_ev_btn">🪨 Generar asteroide AHORA</button>
+                <button type="submit" class="ast_ev_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20 3 13l4-6 6-4 8 6-2 11z"/><path d="m9 9 3 4"/></svg> Generar asteroide AHORA</button>
             </form>
             <form method="post" class="ast_ev_form_inline">
                 <input type="hidden" name="action" value="clear_giant">
-                <button type="submit" class="ast_ev_btn ast_ev_btn_red">🗑️ Eliminar activo</button>
+                <button type="submit" class="ast_ev_btn ast_ev_btn_red"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Eliminar activo</button>
             </form>
             <form method="post" class="ast_ev_form_inline">
                 <input type="hidden" name="action" value="reset_giant">
-                <button type="submit" class="ast_ev_btn ast_ev_btn_gray">⏱️ Salir en el próximo ciclo</button>
+                <button type="submit" class="ast_ev_btn ast_ev_btn_gray"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Salir en el próximo ciclo</button>
             </form>
 
             {* ASTROIO v2.4.18 — FECHA/HORA EXACTA DE ACTIVACIÓN *}
             <form method="post" class="ast_ev_form_inline" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;margin-top:4px;">
                 <input type="hidden" name="action" value="schedule_giant">
-                <label for="g_datetime" style="font-weight:700;white-space:nowrap;">📅 Activar el día:</label>
+                <label for="g_datetime" style="font-weight:700;white-space:nowrap;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Activar el día:</label>
                 <input type="datetime-local" id="g_datetime" name="g_datetime" value="{$giant_next_input}" style="background:#0f1624;color:#00e0ff;border:1px solid #00ccff;border-radius:6px;padding:6px 8px;font-family:inherit;">
-                <button type="submit" class="ast_ev_btn">💾 Fijar fecha de activación</button>
+                <button type="submit" class="ast_ev_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Fijar fecha de activación</button>
                 <span class="ast_ev_hint" style="margin:0;">El asteroide gigante sale SOLO en esa fecha y hora (si ya pasó, sale en ≤5 min). Después sigue el ciclo normal de N días. Guarda también la fecha en el próximo programado de arriba.</span>
             </form>
         </div>
@@ -191,7 +191,7 @@
     <div class="ast_ev_panel">
         <div class="ast_ev_panel_h">
             <span class="ast_ev_badge ast_ev_badge_p">Evento 2</span>
-            <h2>⚔️ Asteroide PVE — Flota NPC</h2>
+            <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Asteroide PVE — Flota NPC</h2>
             <span style="flex:1"></span>
             {if $pve_cfg.enabled == 1}
                 <span class="ast_ev_status ast_ev_on">Activado</span>
@@ -201,14 +201,14 @@
         </div>
 
         <div class="ast_ev_state">
-            📌 <b>Estado actual:</b>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 2 2v2H6v-2l2-2z"/></svg> <b>Estado actual:</b>
             {if $pve_spawns_count > 0}
                 <span class="ok">{$pve_spawns_count} asteroide(s) PVE activo(s) en el mapa</span> (máximo configurado: <b>{$pve_cfg.max_simultaneous}</b>)
             {else}
                 <span class="ko">No hay asteroides PVE en el mapa</span>
             {/if}
             — próximo ciclo programado: <b>{$next_pve_str}</b>
-            <br>Cada asteroide PVE es un planeta fantasma con flota NPC: se ATACA con la misión normal (1) y se RECICLA con la misión de escombros (8) tras derrotar al NPC. Iconos en galaxia: ☠️ rojo = NPC vivo · ⏳ amarillo = regenerándose · ✔ verde = reciclable.
+            <br>Cada asteroide PVE es un planeta fantasma con flota NPC: se ATACA con la misión normal (1) y se RECICLA con la misión de escombros (8) tras derrotar al NPC. Iconos en galaxia: <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> rojo = NPC vivo · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> amarillo = regenerándose · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> verde = reciclable.
         </div>
 
         {if $pve_spawns_count > 0}
@@ -222,9 +222,9 @@
                 <td>[{$row.galaxy}:{$row.system}:{$row.planet}]</td>
                 <td>{$row.fleet_level}</td>
                 <td>
-                    {if $row.npc_status == 'alive'}<span class="ast_ev_pill ast_ev_pill_red">☠ Vivo</span>
-                    {elseif $row.npc_status == 'regen'}<span class="ast_ev_pill ast_ev_pill_yellow">⏳ Regenerándose</span>
-                    {else}<span class="ast_ev_pill ast_ev_pill_green">✔ Derrotado</span>{/if}
+                    {if $row.npc_status == 'alive'}<span class="ast_ev_pill ast_ev_pill_red"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Vivo</span>
+                    {elseif $row.npc_status == 'regen'}<span class="ast_ev_pill ast_ev_pill_yellow"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Regenerándose</span>
+                    {else}<span class="ast_ev_pill ast_ev_pill_green"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Derrotado</span>{/if}
                 </td>
                 <td>{$row.regen_at_str}</td>
                 <td>{$row.expires_at_str}</td>
@@ -318,26 +318,26 @@
                 </div>
             </div>
             <div class="ast_ev_actions">
-                <button type="submit" class="ast_ev_btn">💾 Guardar Evento 2</button>
+                <button type="submit" class="ast_ev_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar Evento 2</button>
             </div>
         </form>
 
         <div class="ast_ev_actions">
             <form method="post" class="ast_ev_form_inline">
                 <input type="hidden" name="action" value="spawn_pve">
-                <button type="submit" class="ast_ev_btn">⚔️ Rellenar asteroides PVE AHORA</button>
+                <button type="submit" class="ast_ev_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Rellenar asteroides PVE AHORA</button>
             </form>
             <form method="post" class="ast_ev_form_inline">
                 <input type="hidden" name="action" value="reset_pve">
-                <button type="submit" class="ast_ev_btn ast_ev_btn_gray">⏱️ Rellenar en el próximo ciclo</button>
+                <button type="submit" class="ast_ev_btn ast_ev_btn_gray"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Rellenar en el próximo ciclo</button>
             </form>
 
             {* ASTROIO v2.4.18 — FECHA/HORA EXACTA DE ACTIVACIÓN *}
             <form method="post" class="ast_ev_form_inline" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;margin-top:4px;">
                 <input type="hidden" name="action" value="schedule_pve">
-                <label for="p_datetime" style="font-weight:700;white-space:nowrap;">📅 Rellenar el día:</label>
+                <label for="p_datetime" style="font-weight:700;white-space:nowrap;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Rellenar el día:</label>
                 <input type="datetime-local" id="p_datetime" name="p_datetime" value="{$pve_next_input}" style="background:#0f1624;color:#00e0ff;border:1px solid #00ccff;border-radius:6px;padding:6px 8px;font-family:inherit;">
-                <button type="submit" class="ast_ev_btn">💾 Fijar fecha de activación</button>
+                <button type="submit" class="ast_ev_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Fijar fecha de activación</button>
                 <span class="ast_ev_hint" style="margin:0;">La zona PVE se rellena SOLO en esa fecha y hora (si ya pasó, en ≤5 min). Después sigue el ciclo normal de N días.</span>
             </form>
         </div>

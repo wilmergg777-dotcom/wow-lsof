@@ -1,9 +1,14 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO PLANETARIO v4.0 — Estilo Xnova moderno + Doble Riel
    Prefijo CSS: .astropl_
-   Acento: 🔷 Cyan (#00e0ff)
+   Acento: Cyan (#00e0ff)
    FIX v3.0:
      - Fondo semi-transparente con backdrop-filter
      - Variables :root
@@ -107,7 +112,7 @@
     padding: 12px 16px;
 }
 
-/* ====== 🆕 v4.0 — Badge de saldo ====== */
+/* ====== v4.0 — Badge de saldo ====== */
 .astropl_balance_box {
     text-align: center;
     margin-bottom: 12px;
@@ -134,7 +139,7 @@
     letter-spacing: 0.5px;
 }
 
-/* ====== 🆕 v4.0 — Precio con subtítulo fiat ====== */
+/* ====== v4.0 — Precio con subtítulo fiat ====== */
 .astropl_price_wrap {
     display: inline-flex;
     flex-direction: column;
@@ -377,7 +382,7 @@
 
     <!-- HEADER -->
     <div class="astropl_header">
-        <div class="astropl_header_icon">🌌</div>
+        <div class="astropl_header_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></div>
         <div class="astropl_header_info">
             <div class="astropl_header_title">Planetario</div>
             <div class="astropl_header_sub">{$planet_name} · [{$planet_galaxy}:{$planet_system}:{$planet_planet}]</div>
@@ -387,15 +392,15 @@
     <!-- BODY -->
     <div class="astropl_body">
 
-        {* 🆕 v4.0 — Badge de saldo con moneda del riel *}
+        {* v4.0 — Badge de saldo con moneda del riel *}
         <div class="astropl_balance_box">
             <span class="astropl_balance_badge">
-                💲 Tu saldo: <strong>{$saldo_actual|number_format}</strong> {$moneda}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$saldo_actual|number_format}</strong> {$moneda}
             </span>
         </div>
 
-        {* 🆕 v4.1 (v2.4.15) — Recursos del planeta visibles *}
-        <div class="astropl_section">📦 Recursos del planeta</div>
+        {* v4.1 (v2.4.15) — Recursos del planeta visibles *}
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Recursos del planeta</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label">Metal</div>
@@ -419,23 +424,23 @@
             </div>
             <div class="astropl_row">
                 <div class="astropl_label">Norio</div>
-                <div class="astropl_value">💠 {$planet_norium|number_format}</div>
+                <div class="astropl_value"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg> {$planet_norium|number_format}</div>
             </div>
             <div class="astropl_row">
                 <div class="astropl_label">Germanio</div>
-                <div class="astropl_value">🧱 {$planet_germanium|number_format}</div>
+                <div class="astropl_value"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg> {$planet_germanium|number_format}</div>
             </div>
         </div>
 
         {if $message}
-            <div class="astropl_msg ok">✓ {$message}</div>
+            <div class="astropl_msg ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> {$message}</div>
         {/if}
         {if $error}
-            <div class="astropl_msg err">✗ {$error}</div>
+            <div class="astropl_msg err"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> {$error}</div>
         {/if}
 
         <!-- ==================== DROIDES ==================== -->
-        <div class="astropl_section">🤖 Droides</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M12 8V4"/><path d="M9 4h6"/></svg> Droides</div>
 
         <!-- Constructor -->
         <div class="astropl_block">
@@ -445,7 +450,7 @@
                     <span class="astropl_queue">+{$build_queues} colas edificios</span>
                 </div>
                 {if $droid_builder < $builder_max}
-                    {* 🆕 v4.0 — Precio con moneda dinámica *}
+                    {* v4.0 — Precio con moneda dinámica *}
                     <span class="astropl_price_wrap">
                         <span class="astropl_price_main">{$builder_price|number_format} {$moneda}</span>
                         <span class="astropl_price_fiat">≈ {$builder_price|number_format} {$moneda_fiat}</span>
@@ -468,7 +473,7 @@
                     <span class="astropl_queue">+{$tech_queues} colas investigación</span>
                 </div>
                 {if $droid_engineer < $engineer_max}
-                    {* 🆕 v4.0 — Precio con moneda dinámica *}
+                    {* v4.0 — Precio con moneda dinámica *}
                     <span class="astropl_price_wrap">
                         <span class="astropl_price_main">{$engineer_price|number_format} {$moneda}</span>
                         <span class="astropl_price_fiat">≈ {$engineer_price|number_format} {$moneda_fiat}</span>
@@ -485,14 +490,14 @@
 
         <!-- ==================== CREAR LUNA ==================== -->
         {if $planet_type == 1 && !$has_moon}
-        <div class="astropl_section">🌕 Crear Luna</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg> Crear Luna</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label">
                     Añadir una luna<br>
                     <span style="color:#667788;font-size:10px;text-transform:none;">Diámetro aleatorio 1000-15000</span>
                 </div>
-                {* 🆕 v4.0 — Precio con moneda dinámica *}
+                {* v4.0 — Precio con moneda dinámica *}
                 <span class="astropl_price_wrap">
                     <span class="astropl_price_main">{$moon_price|number_format} {$moneda}</span>
                     <span class="astropl_price_fiat">≈ {$moon_price|number_format} {$moneda_fiat}</span>
@@ -506,7 +511,7 @@
         {/if}
 
         <!-- ==================== AUMENTAR CAMPOS (MO — sin cambios) ==================== -->
-        <div class="astropl_section">⚙️ Aumentar Campos</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Aumentar Campos</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label">
@@ -522,7 +527,7 @@
         </div>
 
         <!-- ==================== AUMENTAR DIÁMETRO (MO — sin cambios) ==================== -->
-        <div class="astropl_section">📏 Aumentar Diámetro</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="1" transform="rotate(-45 12 12)"/><path d="m9 10 1.5 1.5M12 7l1.5 1.5"/></svg> Aumentar Diámetro</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label">
@@ -538,13 +543,13 @@
         </div>
 
         <!-- ==================== TELETRANSPORTAR (MO — sin cambios) ==================== -->
-        <div class="astropl_section">🚀 Teletransportar Planeta</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Teletransportar Planeta</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label" style="flex:0 0 100%;">
                     Nueva posición
                     {if $teleport_cd > 0}
-                        <span class="astropl_cd">⏳ Cooldown: {$teleport_cd|floor} seg</span>
+                        <span class="astropl_cd"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Cooldown: {$teleport_cd|floor} seg</span>
                     {/if}
                 </div>
             </div>
@@ -564,13 +569,13 @@
         </div>
 
         <!-- ==================== RENOMBRAR (gratis — sin cambios) ==================== -->
-        <div class="astropl_section">✏️ Renombrar</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg> Renombrar</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label" style="flex:0 0 100%;">
                     Nuevo nombre
                     {if $rename_cd > 0}
-                        <span class="astropl_cd">⏳ Cooldown: {$rename_cd} seg</span>
+                        <span class="astropl_cd"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Cooldown: {$rename_cd} seg</span>
                     {/if}
                 </div>
             </div>
@@ -578,19 +583,19 @@
                 <form method="post" action="game.php?page=planet" style="display:flex;gap:6px;align-items:center;width:100%;margin:0;">
                     <input type="hidden" name="mode" value="rename">
                     <input type="text" name="new_name" id="newNameInput" maxlength="20" value="{$planet_name}" class="astropl_input wide">
-                    <button type="button" class="astropl_btn ghost" onclick="genName()">🎲 Generar</button>
+                    <button type="button" class="astropl_btn ghost" onclick="genName()"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M8.5 15.5h.01M15.5 15.5h.01M12 12h.01"/></svg> Generar</button>
                     <button type="submit" class="astropl_btn alt" {if $rename_cd > 0}disabled{/if}>Renombrar</button>
                 </form>
             </div>
         </div>
 
         <!-- ==================== ABANDONAR (gratis — sin cambios) ==================== -->
-        <div class="astropl_section">❌ Abandonar Planeta</div>
+        <div class="astropl_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Abandonar Planeta</div>
         <div class="astropl_block">
             <div class="astropl_row">
                 <div class="astropl_label">
                     Abandonar este planeta<br>
-                    <span style="color:#ff4488;font-size:10px;text-transform:none;">⚠ Se pierden todos los recursos, naves, defensas y droides.</span>
+                    <span style="color:#ff4488;font-size:10px;text-transform:none;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Se pierden todos los recursos, naves, defensas y droides.</span>
                 </div>
                 <form method="post" action="game.php?page=planet" onsubmit="return confirm('¿Estás SEGURO de que quieres abandonar este planeta? Esta acción NO se puede deshacer.');" style="margin:0;">
                     <input type="hidden" name="mode" value="abandon">
@@ -625,5 +630,7 @@ function genName() {
     xhr.send('mode=generateName');
 }
 </script>
+
+</div>
 
 {/block}

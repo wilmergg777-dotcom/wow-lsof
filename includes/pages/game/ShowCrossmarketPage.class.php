@@ -48,7 +48,7 @@ class ShowCrossmarketPage extends AbstractGamePage
         parent::__construct();
 
         require_once ROOT_PATH.'includes/classes/CrossMarketHelper.class.php';
-        // 🆕 v1.2: Cargar MarketHelper para obtener la lista de ítems
+        // v1.2: Cargar MarketHelper para obtener la lista de ítems
         require_once ROOT_PATH.'includes/classes/MarketHelper.class.php';
 
         $this->userId = (int)$USER['id'];
@@ -136,7 +136,7 @@ class ShowCrossmarketPage extends AbstractGamePage
         $balanceNac = CrossMarketHelper::getBalance($this->userId, CrossMarketHelper::CURRENCY_NAC);
         $balanceInt = CrossMarketHelper::getBalance($this->userId, CrossMarketHelper::CURRENCY_INT);
 
-        // 🆕 v1.2: Obtener ítems dinámicos y agruparlos para JS
+        // v1.2: Obtener ítems dinámicos y agruparlos para JS
         $sellableItems = MarketHelper::getSellableItems();
         $groupedItems = [];
         
@@ -161,7 +161,7 @@ class ShowCrossmarketPage extends AbstractGamePage
             'tasa_qvapay'       => CrossMarketHelper::getTasaQvapay(),
             'spread_pct'        => CrossMarketHelper::getSpreadPct(),
             'unit_usd'          => CrossMarketHelper::getUnitUsd(),
-            'cross_items_json'  => json_encode($groupedItems), // 🆕 v1.2
+            'cross_items_json' => json_encode($groupedItems), // v1.2
         ]);
     }
 

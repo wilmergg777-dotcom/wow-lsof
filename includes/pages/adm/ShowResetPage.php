@@ -16,12 +16,12 @@
  *
  * AstroIO v3.1 — Reset con Boss + Bastión + AdminBank + PvP + Asteroids + Planetario + Talent
  *
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
  *   - Reset de referidos: se elimina `ref_bonus = 0` (bandera del sistema viejo).
  *   - Se mantiene `ref_id = 0` (borra vinculaciones al resetear).
  *   - El sistema nuevo solo usa `ref_id` y `wallet_referral_fund`.
  *
- * ✅ AstroIO v5.6 (POTENCIADORES — RESET UNIVERSAL):
+ * AstroIO v5.6 (POTENCIADORES — RESET UNIVERSAL):
  *   - Mejorado `astroio_boosters`:
  *       * TRUNCATE users_boosters (borra potenciadores activos de TODOS)
  *       * Mensaje de log con contador
@@ -30,13 +30,13 @@
  *       * Re-inserta los 7 POTENCIADORES BASE (IDs 6-12)
  *       * Útil cuando alguien modifica valores por error
  *
- * ✅ AstroIO v3.3 (BOOST FIN DE SEMANA):
+ * AstroIO v3.3 (BOOST FIN DE SEMANA):
  *   - NUEVO `astroio_weekend_boost`:
  *       * TRUNCATE uni1_weekend_boost
  *       * Re-inserta la fila id=1 con los valores por defecto
  *       * Deja enabled = 0 (el admin debe reactivarlo tras el reset)
  *
- * ✅ AstroIO v3.4 (MINI TORNEOS):
+ * AstroIO v3.4 (MINI TORNEOS):
  *   - NUEVO `astroio_tourney`:
  *       * TRUNCATE uni1_tourney
  *       * TRUNCATE uni1_tourney_participante
@@ -408,7 +408,7 @@ function ResetAstroIOModules()
 
 	// ─────────────────────────────────────────────────────────
 	// REFERIDOS
-	// ✅ v5.5: solo se resetea `ref_id`. La bandera `ref_bonus` ya no se usa.
+	// v5.5: solo se resetea `ref_id`. La bandera `ref_bonus` ya no se usa.
 	// ─────────────────────────────────────────────────────────
 	if (isset($_POST['astroio_refs']) && $_POST['astroio_refs'] == 'on')
 	{
@@ -541,7 +541,7 @@ function ResetAstroIOModules()
 	// PRESERVA:
 	//   - uni1_users_boosters (NO se toca esta tabla)
 	//
-	// ⚠️ ATENCIÓN: Si un potenciador cambió de ID o tipo, los
+	// ATENCIÓN: Si un potenciador cambió de ID o tipo, los
 	//    jugadores que lo tenían activo podrían tener referencias
 	//    rotas. Se recomienda resetear también `astroio_boosters`
 	//    (checkbox de arriba) para evitar inconsistencias.

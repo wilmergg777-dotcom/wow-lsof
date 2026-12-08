@@ -124,7 +124,7 @@ class PVEBastionWaveHelper
                 }
 
                 // Tiempo de vuelo aleatorio
-                // ✅ v3.8 — Normalizar min/max ANTES de random_int: si un admin
+                // v3.8 — Normalizar min/max ANTES de random_int: si un admin
                 // configura flight_min=120 y flight_max=30, random_int(120,30)
                 // lanza ValueError y next_wave_at nunca se reprograma (el cron
                 // reintenta cada 5 min para siempre). Mismo patrón que
@@ -194,7 +194,7 @@ class PVEBastionWaveHelper
                         )
                     );
 
-                    // ✅ v3.8 — total_waves_resolved ya NO se incrementa aquí
+                    // v3.8 — total_waves_resolved ya NO se incrementa aquí
                     // (contaba waves CREADAS); ahora se incrementa en
                     // resolveWaveArrival al realmente resolverlas.
 
@@ -209,7 +209,7 @@ class PVEBastionWaveHelper
                     ));
                 } else {
                     // No se pudo enviar la flota — marcar como fallida
-                    // ✅ v3.8 — Reprogramar next_wave_at AUNQUE falle el envío:
+                    // v3.8 — Reprogramar next_wave_at AUNQUE falle el envío:
                     // antes solo se hacía en el branch de éxito, así que un
                     // fallo persistente dejaba el cron reintentando cada 5 min
                     // sin reprogramar y el bastión dejaba de recibir oleadas.
@@ -240,7 +240,7 @@ class PVEBastionWaveHelper
                 ));
                 $stats['errors']++;
 
-                // ✅ v3.8 — Reintentos acotados: reprogramar también en error
+                // v3.8 — Reintentos acotados: reprogramar también en error
                 try {
                     $db->update(
                         "UPDATE %%PVE_BASTION_GHOSTS%% SET next_wave_at = :next
@@ -296,7 +296,7 @@ class PVEBastionWaveHelper
             return $result;
         }
 
-        // ✅ v3.8 — CLAIM atómico: marcar resolved=1 ANTES de resolver el
+        // v3.8 — CLAIM atómico: marcar resolved=1 ANTES de resolver el
         // combate. El check anterior era check-then-act: dos procesos
         // (doble llegada de flota / cron solapado) pasaban ambos el check
         // y ejecutaban combate+reparto DOS veces (kills, DM y logros dobles).
@@ -316,7 +316,7 @@ class PVEBastionWaveHelper
             return $result;
         }
 
-        // ✅ v3.8 — Contador del evento movido AQUÍ (antes se incrementaba al
+        // v3.8 — Contador del evento movido AQUÍ (antes se incrementaba al
         // CREAR la wave, con lo que "total_waves_resolved" contaba creadas,
         // no resueltas).
         $db->update(
@@ -414,7 +414,7 @@ class PVEBastionWaveHelper
         // Aplicar daño al HP del bastión
         $applyResult = PVEBastionHelper::applyPirateDamageToBastion((int) $ghost['id'], $damageToBastion);
 
-        // ✅ v3.8 — Releer el HP real tras aplicar el daño: $ghost se cargó
+        // v3.8 — Releer el HP real tras aplicar el daño: $ghost se cargó
         // ANTES del combate y el mensaje final mostraba un HP desactualizado
         // (podía decir "HP > 0" en un bastión que ya cayó).
         $freshGhost = $db->selectSingle(
@@ -673,7 +673,7 @@ class PVEBastionWaveHelper
         $columnMap = PVEGhostHelper::$columnMap;
 
         foreach ($columnMap as $unitId => $colName) {
-            // ✅ v3.8 — SOLO naves (200-299) y defensas/missiles (400-599):
+            // v3.8 — SOLO naves (200-299) y defensas/missiles (400-599):
             // $columnMap también incluye EDIFICIOS (1 => metal_mine …), pero
             // $survivingUnits del combate nunca contiene edificios → el bucle
             // anterior ejecutaba `SET metal_mine = 0, …` y BORRABA toda la
@@ -825,7 +825,7 @@ class PVEBastionWaveHelper
             }
 
             // Actualizar contadores de la registración
-            // ✅ v3.8 — waves_survived SOLO si el bastión no cayó en esta
+            // v3.8 — waves_survived SOLO si el bastión no cayó en esta
             // oleada (antes se incrementaba también con result='breached').
             $db->update(
                 "UPDATE %%PVE_BASTION_REGISTRATIONS%% SET
@@ -1005,7 +1005,7 @@ class PVEBastionWaveHelper
         $now        = TIMESTAMP;
         $startTime  = $now;
         $endTime    = $arrivalTime;
-        // ✅ v3.4 — Multiverso: el universo lo dicta el dueño del fantasma
+        // v3.4 — Multiverso: el universo lo dicta el dueño del fantasma
         // (esto corre desde cron para cualquier universo).
         $universe   = PVEHelper::getUniverseForUser($ghost['ghost_user_id']);
 
@@ -1103,29 +1103,29 @@ class PVEBastionWaveHelper
         $icon  = '';
 
         if ($result['result'] === 'defended') {
-            $title = '🛡️ ¡OLEADA REPELIDA!';
+            $title = ' ¡OLEADA REPELIDA!';
             $color = '#00cc66';
-            $icon  = '✅';
+            $icon = '';
         } elseif ($result['result'] === 'breached') {
-            $title = '💥 ¡BASTIÓN SUPERADO!';
+            $title = ' ¡BASTIÓN SUPERADO!';
             $color = '#cc2200';
-            $icon  = '💀';
+            $icon = '';
         } else {
-            $title = '⚔️ Oleada resuelta (parcial)';
+            $title = ' Oleada resuelta (parcial)';
             $color = '#ffaa33';
-            $icon  = '⚠️';
+            $icon = '';
         }
 
         $body  = "<div style='padding:12px;background:#0a1a2e;border-left:4px solid {$color};border-radius:6px;color:#e0e0e0;'>";
         $body .= "<h2 style='color:{$color};margin:0 0 10px;'>{$title}</h2>";
         $body .= "<p>Oleada <b>#{$wave['wave_number']}</b> — Fase <b>{$phaseLabel}</b>";
-        if ((int) $wave['is_boss_wave'] === 1) $body .= " — <span style='color:#ff4444;'>⚠️ OLEADA JEFE</span>";
+        if ((int) $wave['is_boss_wave'] === 1) $body .= " — <span style='color:#ff4444;'> OLEADA JEFE</span>";
         $body .= "</p>";
         $body .= "<table style='width:100%;font-size:12px;color:#d1d5db;margin-top:8px;'>";
-        $body .= "<tr><td>☠️ Piratas destruidos:</td><td align='right'><b>" . number_format($result['pirates_killed']) . "</b></td></tr>";
-        $body .= "<tr><td>🏴‍☠️ Piratas supervivientes:</td><td align='right'><b>" . number_format($result['pirates_survived']) . "</b></td></tr>";
-        $body .= "<tr><td>💥 Daño al Bastión:</td><td align='right'><b>" . number_format($result['damage_to_bastion']) . "</b></td></tr>";
-        $body .= "<tr><td>💚 HP Bastión:</td><td align='right'><b>" . number_format((int) $result['damage_to_bastion'] > 0 ? max(0, (int) $ghost['hp_current'] - $result['damage_to_bastion']) : (int) $ghost['hp_current']) . "</b></td></tr>";
+        $body .= "<tr><td> Piratas destruidos:</td><td align='right'><b>" . number_format($result['pirates_killed']) . "</b></td></tr>";
+        $body .= "<tr><td> Piratas supervivientes:</td><td align='right'><b>" . number_format($result['pirates_survived']) . "</b></td></tr>";
+        $body .= "<tr><td> Daño al Bastión:</td><td align='right'><b>" . number_format($result['damage_to_bastion']) . "</b></td></tr>";
+        $body .= "<tr><td> HP Bastión:</td><td align='right'><b>" . number_format((int) $result['damage_to_bastion'] > 0 ? max(0, (int) $ghost['hp_current'] - $result['damage_to_bastion']) : (int) $ghost['hp_current']) . "</b></td></tr>";
         $body .= "</table>";
         $body .= "<p style='font-size:10px;color:#6b7280;margin-top:12px;'>Panel: <a href='game.php?page=pve&mode=bastion' style='color:#99ddff;'>game.php?page=pve&mode=bastion</a></p>";
         $body .= "</div>";

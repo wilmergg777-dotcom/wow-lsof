@@ -53,30 +53,30 @@ function ShowAsteroidEventsAdmin()
                     'drop_max'       => (int) ($_POST['g_drop_max']       ?? 1000),
                 ));
                 AsteroidGiantHelper::getConfig(true);
-                $message = '✅ EVENTO 1 (Asteroide Gigante): configuración guardada.';
+                $message = ' EVENTO 1 (Asteroide Gigante): configuración guardada.';
             } catch (Exception $e) {
-                $error = '❌ Error al guardar el Evento 1: ' . $e->getMessage();
+                $error = ' Error al guardar el Evento 1: ' . $e->getMessage();
             }
         }
 
         // ─── EVENTO 1: GENERAR AHORA ───
         elseif ($action === 'spawn_giant') {
-            $message = '🪨 ' . AsteroidGiantHelper::adminSpawnNow();
+            $message = ' ' . AsteroidGiantHelper::adminSpawnNow();
         }
 
         // ─── EVENTO 1: ELIMINAR ACTIVO ───
         elseif ($action === 'clear_giant') {
-            $message = '🗑️ ' . AsteroidGiantHelper::adminClearActive();
+            $message = ' ' . AsteroidGiantHelper::adminClearActive();
         }
 
         // ─── EVENTO 1: REINICIAR AGENDA ───
         elseif ($action === 'reset_giant') {
-            $message = '⏱️ ' . AsteroidGiantHelper::adminResetSchedule();
+            $message = ' ' . AsteroidGiantHelper::adminResetSchedule();
         }
 
         // ─── EVENTO 1: FIJAR FECHA/HORA DE ACTIVACIÓN (v2.4.18) ───
         elseif ($action === 'schedule_giant') {
-            $message = '📅 ' . AsteroidGiantHelper::adminSetNextSpawn((string) ($_POST['g_datetime'] ?? ''));
+            $message = ' ' . AsteroidGiantHelper::adminSetNextSpawn((string) ($_POST['g_datetime'] ?? ''));
         }
 
         // ─── EVENTO 2: GUARDAR ───
@@ -102,30 +102,30 @@ function ShowAsteroidEventsAdmin()
                     'fleet_hard'       => (string) ($_POST['p_fleet_hard']    ?? ''),
                 ));
                 AsteroidPveHelper::getConfig(true);
-                $message = '✅ EVENTO 2 (Asteroide PVE): configuración guardada.';
+                $message = ' EVENTO 2 (Asteroide PVE): configuración guardada.';
             } catch (Exception $e) {
-                $error = '❌ Error al guardar el Evento 2: ' . $e->getMessage();
+                $error = ' Error al guardar el Evento 2: ' . $e->getMessage();
             }
         }
 
         // ─── EVENTO 2: GENERAR AHORA ───
         elseif ($action === 'spawn_pve') {
-            $message = '⚔️ ' . AsteroidPveHelper::adminSpawnNow();
+            $message = ' ' . AsteroidPveHelper::adminSpawnNow();
         }
 
         // ─── EVENTO 2: BORRAR SPAWN CONCRETO ───
         elseif ($action === 'delete_pve_spawn') {
-            $message = '🗑️ ' . AsteroidPveHelper::adminDeleteSpawn((int) ($_POST['spawn_id'] ?? 0));
+            $message = ' ' . AsteroidPveHelper::adminDeleteSpawn((int) ($_POST['spawn_id'] ?? 0));
         }
 
         // ─── EVENTO 2: REINICIAR AGENDA ───
         elseif ($action === 'reset_pve') {
-            $message = '⏱️ ' . AsteroidPveHelper::adminResetSchedule();
+            $message = ' ' . AsteroidPveHelper::adminResetSchedule();
         }
 
         // ─── EVENTO 2: FIJAR FECHA/HORA DE ACTIVACIÓN (v2.4.18) ───
         elseif ($action === 'schedule_pve') {
-            $message = '📅 ' . AsteroidPveHelper::adminSetNextSpawn((string) ($_POST['p_datetime'] ?? ''));
+            $message = ' ' . AsteroidPveHelper::adminSetNextSpawn((string) ($_POST['p_datetime'] ?? ''));
         }
     }
 

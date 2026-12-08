@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* ============================================================
    ASTROIO v2.5 — ARBOL DE TALENTOS DE ALIANZA (estilo WoW)
    - Arbol visual: nodos cuadrados con iconos, conectados por
@@ -231,8 +236,8 @@
 
     {* ============ NAVEGACION ============ *}
     <div class="astw_nav">
-        <a href="game.php?page=alliance"><i class="fas fa-arrow-left"></i> Volver a la Alianza</a>
-        <a href="game.php?page=allianceBank" class="bank"><i class="fas fa-university"></i> Ir al Banco</a>
+        <a href="game.php?page=alliance"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Volver a la Alianza</a>
+        <a href="game.php?page=allianceBank" class="bank"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Ir al Banco</a>
     </div>
 
     {* ============ MENSAJES ============ *}
@@ -246,7 +251,7 @@
     {* ============ HERO ============ *}
     <div class="astw_hero">
         <div class="astw_hero_row">
-            <div class="astw_hero_icon"><i class="fas fa-tree"></i></div>
+            <div class="astw_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg></div>
             <div class="astw_hero_title">
                 <h2>Arbol de Talentos de la Alianza</h2>
                 <div class="sub">[{$alliance_tag}] <b>{$alliance_name}</b> · El lider elige 1 talento por rango · 7 rangos</div>
@@ -285,38 +290,38 @@
 
     {* ============ BONUS ACTIVOS ============ *}
     <div class="astw_box">
-        <div class="astw_title"><i class="fas fa-chart-line"></i> Bonuses actuales de la alianza</div>
+        <div class="astw_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg> Bonuses actuales de la alianza</div>
         <div class="astw_actgrid">
             <div class="astw_act {if $active_bonuses.production == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-industry" style="color:#66ff99;"></i> Produccion</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg> Produccion</div>
                 <div class="v" style="color:#66ff99;">+{$active_bonuses.production*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.attack == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-fighter-jet" style="color:#ff6666;"></i> Ataque</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Ataque</div>
                 <div class="v" style="color:#ff6666;">+{$active_bonuses.attack*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.defense == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-shield-alt" style="color:#66aaff;"></i> Blindaje</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> Blindaje</div>
                 <div class="v" style="color:#66aaff;">+{$active_bonuses.defense*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.speed == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-tachometer-alt" style="color:#ffcc44;"></i> Velocidad</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg> Velocidad</div>
                 <div class="v" style="color:#ffcc44;">-{$active_bonuses.speed*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.expedition == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-rocket" style="color:#88ccff;"></i> Expedicion</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Expedicion</div>
                 <div class="v" style="color:#88ccff;">+{$active_bonuses.expedition*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.research == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-flask" style="color:#cc88ff;"></i> Investigacion</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg> Investigacion</div>
                 <div class="v" style="color:#cc88ff;">-{$active_bonuses.research*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.build == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-wrench" style="color:#ffaa66;"></i> Construccion</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Construccion</div>
                 <div class="v" style="color:#ffaa66;">-{$active_bonuses.build*100|number_format:2}%</div>
             </div>
             <div class="astw_act {if $active_bonuses.expedition_rewards == 0}off{/if}">
-                <div class="lbl"><i class="fas fa-gift" style="color:#ffdd44;"></i> Recompensas exp.</div>
+                <div class="lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> Recompensas exp.</div>
                 <div class="v" style="color:#ffdd44;">+{$active_bonuses.expedition_rewards*100|number_format:2}%</div>
             </div>
         </div>
@@ -324,7 +329,7 @@
 
     {* ============ ARBOL DE TALENTOS (ESTILO WOW) ============ *}
     <div class="astw_box" style="padding-bottom:8px;">
-        <div class="astw_title"><i class="fas fa-tree"></i> Arbol de talentos</div>
+        <div class="astw_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg> Arbol de talentos</div>
         <div class="astw_subtitle">
             Los rangos se eligen en orden (R1 antes de R2, etc.) y consumen puntos de la alianza.
             Cada rango necesita tambien un nivel de banco. El camino activo se ilumina en <span style="color:#fbbf24;font-weight:800;">DORADO</span>.
@@ -378,7 +383,7 @@
                                 <div class="astw_sq" style="color:{$ocol};">
                                     {if $o.selected}
                                         <i class="fas {$oico}"></i>
-                                        <span class="okmark"><i class="fas fa-check"></i></span>
+                                        <span class="okmark"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                                     {elseif $node_state == 'available' && $is_leader}
                                         <form method="post" action="game.php?page=allianceTalent&mode=doSetTalent">
                                             <input type="hidden" name="rank" value="{$r.num}">
@@ -387,7 +392,7 @@
                                         </form>
                                     {else}
                                         <i class="fas {$oico}"></i>
-                                        {if $node_state == 'locked'}<span class="lockmark"><i class="fas fa-lock"></i></span>{/if}
+                                        {if $node_state == 'locked'}<span class="lockmark"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>{/if}
                                     {/if}
                                 </div>
 
@@ -447,7 +452,7 @@
                 <span class="li"><span class="dot g"></span> Elegido (camino dorado)</span>
                 <span class="li"><span class="dot c"></span> Disponible para elegir</span>
                 <span class="li"><span class="dot k"></span> Bloqueado</span>
-                <span class="li"><i class="fas fa-lock" style="color:#ff9966;"></i> Falta nivel de banco o puntos</span>
+                <span class="li"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Falta nivel de banco o puntos</span>
             </div>
         </div>
     </div>
@@ -455,7 +460,7 @@
     {* ============ RESET (solo lider) ============ *}
     {if $is_leader && $has_talents}
         <div class="astw_box">
-            <div class="astw_title"><i class="fas fa-undo"></i> Resetear talentos</div>
+            <div class="astw_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> Resetear talentos</div>
             <div class="astw_reset">
                 <div style="color:#ff8888;font-size:10.5px;">
                     [!] Resetear TODOS los talentos cuesta
@@ -466,14 +471,14 @@
 
                 {if !$can_afford_reset}
                     <div style="color:#ff4488;font-size:10.5px;font-weight:700;">
-                        <i class="fas fa-exclamation-circle"></i> No tienes suficiente {$moneda}.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> No tienes suficiente {$moneda}.
                         Te faltan {$reset_cost_user - $saldo_actual|number_format:0:',,':'.'} {$moneda}.
                     </div>
                 {/if}
 
                 <form method="post" action="game.php?page=allianceTalent&mode=doReset" onsubmit="return confirm('¿Seguro que quieres resetear todos los talentos? Se perderan las elecciones.');">
                     <button type="submit" class="astw_btn" {if !$can_afford_reset}disabled title="Saldo insuficiente"{/if}>
-                        <i class="fas fa-undo"></i> Resetear talentos ({$reset_cost_user_fmt} {$moneda})
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> Resetear talentos ({$reset_cost_user_fmt} {$moneda})
                     </button>
                 </form>
             </div>
@@ -482,7 +487,7 @@
 
     {* ============ HISTORIAL ============ *}
     <div class="astw_box">
-        <div class="astw_title"><i class="fas fa-history"></i> Historial (ultimos 50 movimientos)</div>
+        <div class="astw_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Historial (ultimos 50 movimientos)</div>
 
         {if $history && $history|@count > 0}
             <table class="astw_table">
@@ -509,11 +514,13 @@
             </table>
         {else}
             <div style="color:#94a3b8;text-align:center;padding:22px;">
-                <i class="fas fa-inbox" style="font-size:22px;opacity:.4;display:block;margin-bottom:8px;"></i>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
                 No hay movimientos todavia.
             </div>
         {/if}
     </div>
+
+</div>
 
 </div>
 

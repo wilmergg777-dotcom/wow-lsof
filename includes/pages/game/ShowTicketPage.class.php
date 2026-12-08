@@ -2,7 +2,7 @@
 
 /**
  *  AstroIO v2.4.30 — ShowTicketPage REDIRIGE al Centro de Soporte Unificado
- *  El sistema de tickets ahora vive en game.php?page=soporte (pestaña 🛠️ Tickets).
+ * El sistema de tickets ahora vive en game.php?page=soporte (pestaña Tickets).
  *  Esta clase se mantiene solo como puente para enlaces viejos: NINGÚN botón
  *  del juego apunta ya aquí. Las acciones conservan compatibilidad de datos
  *  (mismas tablas uni1_ticket / uni1_ticket_answer).

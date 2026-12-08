@@ -61,7 +61,7 @@
 			<a href="admin.php?page=bans&amp;ban_user={$User.username|escape:'url'}&amp;ban_id={$ID}"
 			   class="astroban_btn"
 			   title="Ir al Panel de Sanciones con {$User.username} pre-seleccionado">
-				🔨 BANEAR
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="m13 7 4 4"/><path d="M13 7 9 3h6l4 4z"/></svg> BANEAR
 			</a>
 		</td>
 		</tr>{if !$User@last}<tr>{/if}

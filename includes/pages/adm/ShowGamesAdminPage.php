@@ -167,7 +167,7 @@ function gamesAdminRifasCrear()
         exit;
     }
 
-    // ✅ v2.6 — norium y germanium como monedas de pago válidas
+    // v2.6 — norium y germanium como monedas de pago válidas
     $monedas = [
         ['id' => 'metal',      'nombre' => 'Metal'],
         ['id' => 'crystal',    'nombre' => 'Cristal'],
@@ -184,7 +184,7 @@ function gamesAdminRifasCrear()
         ['id' => '15d', 'nombre' => '15 dias'],
     ];
 
-    // ✅ v2.6 — norium y germanium como tipos de premio válidos
+    // v2.6 — norium y germanium como tipos de premio válidos
     $tiposPremio = [
         ['id' => 'metal',      'nombre' => 'Metal'],
         ['id' => 'crystal',    'nombre' => 'Cristal'],
@@ -231,7 +231,7 @@ function gamesAdminRifasDoCrear()
         'premios'          => [],
     ];
 
-    // ✅ v2.4.22 - DOS MODOS de premios:
+    // v2.4.22 - DOS MODOS de premios:
     //  - "unico":  un regalo específico que reciben TODOS los ganadores
     //              (según la cantidad de lugares con premio).
     //  - "varios": lista de regalos, uno por lugar (comportamiento v4.0).
@@ -254,7 +254,7 @@ function gamesAdminRifasDoCrear()
         $data['cantidad_lugares'] = $numLugares;
     } elseif (isset($_POST['premio_tipo']) && is_array($_POST['premio_tipo'])) {
         foreach ($_POST['premio_tipo'] as $i => $tipo) {
-            // ✅ v4.0 — cada premio trae su LUGAR: varios premios con el
+            // v4.0 — cada premio trae su LUGAR: varios premios con el
             // mismo lugar se los lleva el mismo ganador (0 = auto/secuencial)
             $data['premios'][] = [
                 'tipo'     => $tipo,
@@ -317,7 +317,7 @@ function gamesAdminRifasPremios()
         exit;
     }
 
-    // ✅ v2.6 — norium y germanium también en el editor de premios
+    // v2.6 — norium y germanium también en el editor de premios
     $monedas = [
         ['id' => 'metal',      'nombre' => 'Metal'],
         ['id' => 'crystal',    'nombre' => 'Cristal'],

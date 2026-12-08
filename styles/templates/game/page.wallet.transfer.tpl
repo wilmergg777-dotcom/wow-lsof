@@ -1,5 +1,10 @@
 {block name="title" prepend}Transferir CUP{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.transfer.tpl === *}
 {literal}
 <style>
@@ -237,7 +242,7 @@
     box-sizing: border-box;
 }
 
-/* 🔥 FIX DEFINITIVO PARA EL SELECT (Fondo sólido y flecha) */
+/* FIX DEFINITIVO PARA EL SELECT (Fondo sólido y flecha) */
 .wallet-transf_input_group select {
     flex: 1;
     padding: 0 40px 0 16px; /* Espacio para la flecha a la derecha */
@@ -377,19 +382,19 @@
 
     {* ─── HEADER ─────────────────────────────────────────── *}
     <div class="wallet-transf_title">
-        <span>📤 Transferir CUP</span>
+        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Transferir CUP</span>
         <span class="admin-info">Admin: <strong>{$username}</strong></span>
     </div>
 
     {* ─── BOTÓN VOLVER ───────────────────────────────────── *}
     <a href="game.php?page=walletadmin&mode=saldoCup" class="wallet-transf_back">
-        ← Volver a Saldo CUP
+        <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver a Saldo CUP
     </a>
 
     {* ─── FEEDBACK ERROR ─────────────────────────────────── *}
     {if $feedback_error != ''}
         <div class="wallet-transf_msg_error">
-            ❌ {$feedback_error|escape:'html'}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> {$feedback_error|escape:'html'}
         </div>
     {/if}
 
@@ -403,7 +408,7 @@
 
     {* ─── INFO DEL FLUJO ─────────────────────────────────── *}
     <div class="wallet-transf_info">
-        <strong>ℹ️ ¿Cómo funciona la transferencia?</strong>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Cómo funciona la transferencia?</strong>
         <ol>
             <li>Elegís el admin destino y el monto a transferir.</li>
             <li>El admin destino recibe un <strong>mensaje interno</strong> avisándole.</li>
@@ -414,7 +419,7 @@
 
     {* ─── AVISO: SOLO DISPONIBLE ─────────────────────────── *}
     <div class="wallet-transf_info" style="border-color:rgba(251,191,36,0.3); background:rgba(251,191,36,0.05);">
-        ⚠️ Solo podés transferir tu <strong>disponible</strong> (saldo total menos la marca de Fondo Proyecto).
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Solo podés transferir tu <strong>disponible</strong> (saldo total menos la marca de Fondo Proyecto).
         El CUP marcado como proyecto no es transferible.
     </div>
 
@@ -426,7 +431,7 @@
             <form method="POST" action="{$action_url}" id="wallet_transf_form">
 
                 <label class="wallet-transf_label">
-                    👤 Admin destino
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Admin destino
                 </label>
                 <div class="wallet-transf_input_group">
                     <select name="to_admin_id" required>
@@ -438,7 +443,7 @@
                 </div>
 
                 <label class="wallet-transf_label">
-                    💰 Monto a transferir
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Monto a transferir
                 </label>
                 <div class="wallet-transf_input_group">
                     <input
@@ -461,7 +466,7 @@
 
                 <button type="submit" class="wallet-transf_btn"
                         onclick="return confirm('¿Confirmar esta transferencia?\n\nSe creará una solicitud que el admin destino debe aceptar.\nSi no responde en 24h, expira automáticamente.');">
-                    📤 Enviar transferencia
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Enviar transferencia
                 </button>
 
             </form>
@@ -469,28 +474,30 @@
         {elseif $otros_admins|@count == 0}
 
             <div class="wallet-transf_empty">
-                <span class="icon">👥</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg></span>
                 No hay otros admins registrados en el sistema.<br>
                 Necesitás al menos 2 admins para poder transferir.
             </div>
             <a href="game.php?page=walletadmin&mode=saldoCup" class="wallet-transf_btn" style="background:rgba(30,41,59,0.85); border-color:var(--border-color); color:var(--text-main);">
-                ← Volver al panel
+                <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al panel
             </a>
 
         {else}
 
             <div class="wallet-transf_empty">
-                <span class="icon">💸</span>
+                <span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M3 3l18 18" opacity="0"/><path d="M4 4l16 16"/></svg></span>
                 No tenés saldo disponible para transferir.<br>
                 Tu saldo está marcado como Fondo Proyecto o es 0.
             </div>
             <a href="game.php?page=walletadmin&mode=saldoCup" class="wallet-transf_btn" style="background:rgba(30,41,59,0.85); border-color:var(--border-color); color:var(--text-main);">
-                ← Volver al panel
+                <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al panel
             </a>
 
         {/if}
 
     </div>
+
+</div>
 
 </div>
 

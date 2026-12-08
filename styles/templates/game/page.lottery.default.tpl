@@ -1,4 +1,18 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+    {* v2.8 — navegación entre los 6 mini juegos (un botón solo si su módulo está activo) *}
+    <div class="ws-cats commnav gamestopnav">
+        {if isModuleAvailable($smarty.const.MODULE_TOURNEY)}<a href="game.php?page=tourney" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Mini Torneos</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_CUEVA)}<a href="game.php?page=cueva" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></svg> Cueva Pirata</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_RAFFLES)}<a href="game.php?page=raffles" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> Rifas</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_LOTTERY)}<a href="game.php?page=lottery" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/></svg> Lotería</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_MINIJUEGOTOPO)}<a href="game.php?page=minijuegotopo" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg> Golpe de Topo</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_MINIJUEGONAVIDAD)}<a href="game.php?page=minijuegonavidad" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg> Memoria Navideña</a>{/if}
+    </div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.lottery.default.tpl === *}
 {literal}
 <style>
@@ -55,7 +69,7 @@
 
 .astrolot_wrap { max-width: 1100px; margin: 0 auto; text-align: center; }
 
-/* 🆕 v3.1 — Badge de saldo del jugador */
+/* v3.1 — Badge de saldo del jugador */
 .astrolot_balance_box {
     text-align: center;
     margin-bottom: 12px;
@@ -595,10 +609,10 @@
 
 <div class="astrolot_wrap">
 
-    {* 🆕 v3.1 — BADGE DE SALDO DEL JUGADOR *}
+    {* v3.1 — BADGE DE SALDO DEL JUGADOR *}
     <div class="astrolot_balance_box">
         <span class="astrolot_balance_badge">
-            💲 Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
         </span>
     </div>
 
@@ -617,7 +631,7 @@
     {* ============ CABECERA ============ *}
     <div class="astrolot_header">
         <div class="astrolot_header_left">
-            <div class="astrolot_title">🎫 Lotería Galáctica</div>
+            <div class="astrolot_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> Lotería Galáctica</div>
             <div class="astrolot_subtitle">Sorteo #{$draw.numero_sorteo} — Próximo sorteo en:</div>
             <div class="astrolot_cd_wrap">
                 <div class="astrolot_cd_box">
@@ -639,12 +653,12 @@
             </div>
         </div>
 
-        {* 🆕 v3.1 — Jackpot con moneda del riel *}
+        {* v3.1 — Jackpot con moneda del riel *}
         <div class="astrolot_header_right">
-            <div class="astrolot_jackpot_lbl">🏆 Jackpot Acumulado</div>
+            <div class="astrolot_jackpot_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Jackpot Acumulado</div>
             <div class="astrolot_jackpot_num">{$draw.jackpot_display_fmt|default:'0'}</div>
             <div class="astrolot_jackpot_cur">{$draw.moneda_label|default:$moneda}</div>
-            <div class="astrolot_jackpot_tickets">🎟️ {$draw.tickets_vendidos} tickets vendidos</div>
+            <div class="astrolot_jackpot_tickets"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> {$draw.tickets_vendidos} tickets vendidos</div>
         </div>
     </div>
 
@@ -654,8 +668,8 @@
         {* ============ COLUMNA IZQUIERDA: ELEGIR NÚMEROS ============ *}
         <div class="astrolot_panel">
             <div class="astrolot_panel_title">
-                <span>🎯 Elige tus Coordenadas ({$config.numeros_a_elegir|default:0} de {$config.rango_max|default:0})</span>
-                <button type="button" class="astrolot_auto_btn" id="astrolot_auto">🎲 Auto</button>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Elige tus Coordenadas ({$config.numeros_a_elegir|default:0} de {$config.rango_max|default:0})</span>
+                <button type="button" class="astrolot_auto_btn" id="astrolot_auto"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M8.5 15.5h.01M15.5 15.5h.01M12 12h.01"/></svg> Auto</button>
             </div>
 
             <div class="astrolot_elegidos_wrap">
@@ -673,24 +687,24 @@
                 <input type="hidden" name="token" value="{$token}">
                 <div id="astrolot_numeros_inputs"></div>
 
-                {* 🆕 v3.1 — Precio real del jugador (con VIP + ×2 si QVAPAY) *}
+                {* v3.1 — Precio real del jugador (con VIP + ×2 si QVAPAY) *}
                 <button type="submit" class="astrolot_btn_buy" id="astrolot_btn_buy" disabled>
-                    <span class="astrolot_btn_buy_ico">🎟️</span> COMPRAR TICKET — {$precio_real|default:0|number_format:0:',,':'.'} {$moneda}
+                    <span class="astrolot_btn_buy_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg></span> COMPRAR TICKET — {$precio_real|default:0|number_format:0:',,':'.'} {$moneda}
                 </button>
             </form>
 
             <div class="astrolot_info_bar">
-                <span>🎟️ <b id="astrolot_count">0</b>/{$config.numeros_a_elegir|default:0} números</span>
-                <span>💰 Costo: <b>{$precio_real|default:0|number_format:0:',,':'.'} {$moneda}</b></span>
-                <span>💎 Tu saldo: <b class="{if $mi_saldo >= $precio_real}ok{else}err{/if}">{$mi_saldo|number_format:0:',,':'.'}</b> {$moneda}</span>
-                <span>🎫 Tickets: <b>{$mis_tickets_count}</b>/{$config.max_tickets_por_jugador|default:0}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> <b id="astrolot_count">0</b>/{$config.numeros_a_elegir|default:0} números</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Costo: <b>{$precio_real|default:0|number_format:0:',,':'.'} {$moneda}</b></span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Tu saldo: <b class="{if $mi_saldo >= $precio_real}ok{else}err{/if}">{$mi_saldo|number_format:0:',,':'.'}</b> {$moneda}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> Tickets: <b>{$mis_tickets_count}</b>/{$config.max_tickets_por_jugador|default:0}</span>
             </div>
         </div>
 
         {* ============ COLUMNA DERECHA: PREMIOS + CÓMO JUGAR ============ *}
         <div>
             <div class="astrolot_panel" style="margin-bottom:12px;">
-                <div class="astrolot_panel_title">🏆 Tabla de Premios</div>
+                <div class="astrolot_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Tabla de Premios</div>
 
                 <div class="astrolot_pct_info">
                     Los porcentajes del ticket se ajustan segun el <b>jackpot actual</b>.
@@ -759,7 +773,7 @@
             </div>
 
             <div class="astrolot_panel">
-                <div class="astrolot_panel_title">📖 ¿Cómo Jugar?</div>
+                <div class="astrolot_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg> ¿Cómo Jugar?</div>
                 <div class="astrolot_howto">
                     <ol>
                         <li>Elegí <b>{$config.numeros_a_elegir|default:0} números</b> del 1 al {$config.rango_max|default:0}</li>
@@ -768,7 +782,7 @@
                         <li>Si nadie acierta el jackpot, <b>crece</b> para el próximo</li>
                     </ol>
                     {if $config.descuento_vip|default:0 > 0}
-                    <div class="vip_note">⭐ VIP obtiene <b>{$config.descuento_vip}% descuento</b> en tickets</div>
+                    <div class="vip_note"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP obtiene <b>{$config.descuento_vip}% descuento</b> en tickets</div>
                     {/if}
                 </div>
             </div>
@@ -778,7 +792,7 @@
     {* ============ RESULTADO ANTERIOR ============ *}
     {if $hay_anterior}
     <div class="astrolot_prev">
-        <div class="astrolot_prev_title">🎰 Último Sorteo — #{$sorteo_anterior.numero_sorteo}</div>
+        <div class="astrolot_prev_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M12 2v3"/></svg> Último Sorteo — #{$sorteo_anterior.numero_sorteo}</div>
         <div class="astrolot_prev_nums">
             {foreach $sorteo_anterior.numeros_sorteados_arr as $num}
             <span class="astrolot_prev_num">{$num}</span>
@@ -786,10 +800,10 @@
         </div>
         <div class="astrolot_prev_info">
             {if $sorteo_anterior.ganador_jackpot_id}
-                🏆 Jackpot: <b>{$sorteo_anterior.jackpot_display|default:0|number_format:0:',,':'.'} {$sorteo_anterior.moneda_label|default:$moneda}</b> — Ganador ID: <b>#{$sorteo_anterior.ganador_jackpot_id}</b>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Jackpot: <b>{$sorteo_anterior.jackpot_display|default:0|number_format:0:',,':'.'} {$sorteo_anterior.moneda_label|default:$moneda}</b> — Ganador ID: <b>#{$sorteo_anterior.ganador_jackpot_id}</b>
             {else}
                 {math equation="x * y" x=$sorteo_anterior.jackpot_rollover|default:0 y=$multiplier|default:1 assign="rollover_disp"}
-                🎰 Jackpot no fue ganado — acumulado: <b>{$rollover_disp|number_format:0:',,':'.'} {$moneda}</b>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M12 2v3"/></svg> Jackpot no fue ganado — acumulado: <b>{$rollover_disp|number_format:0:',,':'.'} {$moneda}</b>
             {/if}
         </div>
     </div>
@@ -907,12 +921,14 @@
     {* ============ SIN SORTEO ACTIVO ============ *}
     <div class="astrolot_panel">
         <div class="astrolot_empty">
-            🎫 No hay un sorteo activo en este momento.<br>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> No hay un sorteo activo en este momento.<br>
             <small>El administrador creará uno pronto.</small>
         </div>
     </div>
 
     {/if}
+
+</div>
 
 </div>
 

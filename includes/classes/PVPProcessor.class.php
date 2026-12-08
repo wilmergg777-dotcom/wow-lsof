@@ -158,7 +158,7 @@ class PVPProcessor
     /**
      * ¿Debe ejecutarse el cron? (no se ejecutó en los últimos RUN_INTERVAL segundos)
      *
-     * ✅ v3.8 — Lock GLOBAL en pvp_config (UPDATE condicional + rowCount):
+     * v3.8 — Lock GLOBAL en pvp_config (UPDATE condicional + rowCount):
      * antes el gate era $_SESSION, que es POR USUARIO y no existe en CLI →
      * con N usuarios online el ciclo corría N veces solapado cada 5 min
      * (cada ejecución disparaba expireArenas/finishArena/cancelTournament →
@@ -285,7 +285,7 @@ class PVPProcessor
         $now = TIMESTAMP;
 
         // Arenas waiting que expiran en menos de 1h
-        // ✅ v3.8 — Ventana de RUN_INTERVAL (no 60s): con el cron global cada
+        // v3.8 — Ventana de RUN_INTERVAL (no 60s): con el cron global cada
         // RUN_INTERVAL s, una ventana de 60s podía saltarse arenas o duplicar
         // avisos si dos runs caían en el mismo minuto.
         $expire = self::getArenaExpireSeconds();
@@ -348,7 +348,7 @@ class PVPProcessor
         $now = TIMESTAMP;
 
         // Torneos en registration que arrancan en 1h
-        // ✅ v3.8 — Ventana estrecha de RUN_INTERVAL: antes la condición
+        // v3.8 — Ventana estrecha de RUN_INTERVAL: antes la condición
         // (regEnds >= now AND <= now+1h) seguía siendo verdadera durante TODA
         // la última hora → cada run del cron reenviaba el aviso a todos los
         // inscritos (~12 mensajes/hora por jugador).
@@ -406,7 +406,7 @@ class PVPProcessor
         $now = TIMESTAMP;
 
         // Arenas finalizadas cuyo claim_deadline está por expirar en 24h
-        // ✅ v3.8 — Ventana estrecha en el MOMENTO del aviso (24h antes del
+        // v3.8 — Ventana estrecha en el MOMENTO del aviso (24h antes del
         // deadline, ancho RUN_INTERVAL): antes la condición era verdadera
         // durante las 24h enteras → ~288 avisos por ganador en un día.
         $rows = $db->select(
@@ -526,7 +526,7 @@ class PVPProcessor
             'players_in_arenas'   => 0,
             'prize_pool_arenas'   => 0,
             'prize_pool_tournaments' => 0,
-            // 🆕 Desglose por riel
+            // Desglose por riel
             'prize_pool_arenas_ntx20'      => 0,
             'prize_pool_arenas_untx20'     => 0,
             'prize_pool_tournaments_ntx20' => 0,

@@ -1,18 +1,23 @@
 {block name="title" prepend}{$LNG.write_message}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO MESSAGES WRITE v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astromw_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🔵 Azul (#3b82f6)
+   Acento del módulo: Azul (#3b82f6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, radius 12px)
      - Inputs/textarea con radius 8px + focus translateY
      - Botón con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: form name="message" id="message" intacto
-     - ⚠️ CRÍTICO: #cntChars, #subject, #text, #submit + onkeyup + onClick intactos
-     - ⚠️ CRÍTICO: {block name="script"} con check() + fancybox.close() intacto
+     - CRÍTICO: form name="message" id="message" intacto
+     - CRÍTICO: #cntChars, #subject, #text, #submit + onkeyup + onClick intactos
+     - CRÍTICO: {block name="script"} con check() + fancybox.close() intacto
    ============================================================ *}
 
 <style>
@@ -178,7 +183,7 @@
 
 	<div class="astromw_panel">
 
-		<span class="astromw_section_title">✉ {$LNG.mg_send_new}</span>
+		<span class="astromw_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> {$LNG.mg_send_new}</span>
 
 		<form name="message" id="message" action="">
 
@@ -238,4 +243,6 @@ function check(){
 	}
 }
 </script>
+</div>
+
 {/block}

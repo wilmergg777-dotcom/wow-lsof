@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.lottery.mytickets.tpl === *}
 {literal}
 <style>
@@ -108,7 +113,7 @@
 
     <div class="astrolot_balance_box">
         <span class="astrolot_balance_badge">
-            💲 Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
         </span>
     </div>
 
@@ -119,7 +124,7 @@
     </div>
 
     <div class="astrolot_panel">
-        <div class="astrolot_title">📊 Resumen</div>
+        <div class="astrolot_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</div>
         <div class="astrolot_stats">
             <div class="astrolot_stat">
                 <div class="astrolot_stat_val">{$tickets|@count}</div>
@@ -133,7 +138,7 @@
     </div>
 
     <div class="astrolot_panel">
-        <div class="astrolot_title">🎟️ Mis Tickets</div>
+        <div class="astrolot_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> Mis Tickets</div>
 
         {foreach from=$tickets item=tkt}
             <div class="astrolot_ticket">
@@ -142,7 +147,7 @@
                     {if $tkt.estado == 'abierto'}
                         <span class="astrolot_ticket_badge">Abierto</span>
                     {elseif $tkt.tipo_premio == 'jackpot'}
-                        <span class="astrolot_ticket_badge win">🏆 Jackpot</span>
+                        <span class="astrolot_ticket_badge win"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Jackpot</span>
                     {elseif $tkt.tipo_premio == '3_aciertos' || $tkt.tipo_premio == '2_aciertos'}
                         <span class="astrolot_ticket_badge win">Ganador</span>
                     {elseif $tkt.estado == 'sorteado'}
@@ -153,34 +158,36 @@
                 </div>
 
                 <div class="astrolot_ticket_info">
-                    <div>💰 Pagado: <b>{$tkt.precio_pagado|number_format:0:',,':'.'} {$tkt.moneda_pagada_label}</b> · 📅 {$tkt.fecha_compra|date_format:"%d/%m/%Y %H:%M"}</div>
+                    <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Pagado: <b>{$tkt.precio_pagado|number_format:0:',,':'.'} {$tkt.moneda_pagada_label}</b> · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$tkt.fecha_compra|date_format:"%d/%m/%Y %H:%M"}</div>
 
                     {if $tkt.estado == 'sorteado'}
                         <div>
-                            🎯 Aciertos: <b>{$tkt.aciertos}</b>
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Aciertos: <b>{$tkt.aciertos}</b>
                             {if $tkt.tipo_premio == 'jackpot'}
-                                · <span class="gold">🏆 GANADOR DEL JACKPOT: +{$tkt.premio_ganado_display|number_format:0:',,':'.'} {$tkt.moneda_pagada_label}</span>
+                                · <span class="gold"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> GANADOR DEL JACKPOT: +{$tkt.premio_ganado_display|number_format:0:',,':'.'} {$tkt.moneda_pagada_label}</span>
                             {elseif $tkt.tipo_premio == '3_aciertos' || $tkt.tipo_premio == '2_aciertos'}
-                                · <span class="green">🎉 Premio: +{$tkt.premio_ganado_display|number_format:0:',,':'.'} {$tkt.moneda_pagada_label}</span>
+                                · <span class="green"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Premio: +{$tkt.premio_ganado_display|number_format:0:',,':'.'} {$tkt.moneda_pagada_label}</span>
                             {else}
                                 · <span class="grey">Sin premio</span>
                             {/if}
                         </div>
                         {if $tkt.numeros_sorteados}
-                            <div>🎰 Números sorteados: <b>{$tkt.numeros_sorteados}</b></div>
+                            <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M12 2v3"/></svg> Números sorteados: <b>{$tkt.numeros_sorteados}</b></div>
                         {/if}
                     {elseif $tkt.estado == 'abierto'}
-                        <div class="grey">⏳ Esperando el sorteo</div>
+                        <div class="grey"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Esperando el sorteo</div>
                     {/if}
                 </div>
             </div>
         {foreachelse}
             <div class="astrolot_empty">
-                🎟️ No tenés tickets todavía.<br>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> No tenés tickets todavía.<br>
                 <small>Andá a la <a href="game.php?page=lottery" style="color:var(--accent-cyan);">Lotería</a> y comprá uno.</small>
             </div>
         {/foreach}
     </div>
+
+</div>
 
 </div>
 

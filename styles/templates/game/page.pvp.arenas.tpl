@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pvp.arenas.tpl === *}
 {literal}
 <style>
@@ -76,7 +81,7 @@
     letter-spacing: 1px;
 }
 
-/* ─── 🆕 BALANCE BADGE (riel del jugador) ───────────────── */
+/* ─── BALANCE BADGE (riel del jugador) ───────────────── */
 .astropvp_balance_box {
     max-width: 900px;
     margin: 0 auto 18px;
@@ -500,12 +505,12 @@
 </style>
 
 <div class="astropvp_wrap">
-    <h1 class="astropvp_title">🏟️ Arenas PvP</h1>
+    <h1 class="astropvp_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arenas PvP</h1>
 
-    {* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
+    {* BADGE DE SALDO DEL RIEL DEL JUGADOR *}
     <div class="astropvp_balance_box">
         <span class="astropvp_balance_badge">
-            💲 Tu saldo: <b>{$saldo_actual|number_format}</b>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_actual|number_format}</b>
             <span class="moneda">{$moneda}</span>
         </span>
     </div>
@@ -513,22 +518,22 @@
     {* MENÚ DE PESTAÑAS *}
     <div class="astropvp_tabs">
         <a href="game.php?page=pvp" class="astropvp_tab main">
-            🏠 Panel
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel
         </a>
         <a href="game.php?page=pvp&mode=arenas" class="astropvp_tab arenas">
-            🏟️ Arenas
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arenas
         </a>
         <a href="game.php?page=pvp&mode=tournaments" class="astropvp_tab tournaments">
-            🏆 Torneos
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Torneos
         </a>
         <a href="game.php?page=pvp&mode=history" class="astropvp_tab history">
-            📜 Historial
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial
         </a>
         <a href="game.php?page=pvp&mode=achievements" class="astropvp_tab achievements">
-            🏅 Logros
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg> Logros
         </a>
         <a href="game.php?page=pvp&mode=profile" class="astropvp_tab profile">
-            👤 Perfil
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Perfil
         </a>
     </div>
 
@@ -543,7 +548,7 @@
     {if $can_create}
         <div class="astropvp_create_wrap">
             <a href="game.php?page=pvp&mode=createArena" class="astropvp_btn_create">
-                ➕ Crear nueva arena
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Crear nueva arena
             </a>
         </div>
     {/if}
@@ -551,7 +556,7 @@
     {* MIS ARENAS *}
     {if $my_arenas|@count > 0}
         <div class="astropvp_panel mine">
-            <h2 class="astropvp_panel_title">⚔️ Mis arenas</h2>
+            <h2 class="astropvp_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Mis arenas</h2>
             <div class="astropvp_grid">
                 {foreach $my_arenas as $a}
                     <div class="astropvp_item mine">
@@ -567,13 +572,13 @@
                         </div>
                         <div class="astropvp_item_actions">
                             <a href="game.php?page=pvp&mode=viewArena&arena_id={$a.id}" class="astropvp_action_btn view">
-                                🔍 Ver
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Ver
                             </a>
                             {if $a.can_cancel}
                                 <form method="POST" action="game.php?page=pvp&mode=cancelArena" class="astropvp_inline_form">
                                     <input type="hidden" name="arena_id" value="{$a.id}">
                                     <button type="submit" class="astropvp_action_btn cancel" onclick="return confirm('¿Cancelar esta arena? Se devolverá el {$moneda} a todos.');">
-                                        ❌ Cancelar
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar
                                     </button>
                                 </form>
                             {/if}
@@ -581,7 +586,7 @@
                                 <form method="POST" action="game.php?page=pvp&mode=claimPrize" class="astropvp_inline_form">
                                     <input type="hidden" name="arena_id" value="{$a.id}">
                                     <button type="submit" class="astropvp_action_btn claim">
-                                        🎁 Reclamar
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Reclamar
                                     </button>
                                 </form>
                             {/if}
@@ -594,7 +599,7 @@
 
     {* ARENAS DISPONIBLES *}
     <div class="astropvp_panel available">
-        <h2 class="astropvp_panel_title">🏟️ Arenas disponibles</h2>
+        <h2 class="astropvp_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arenas disponibles</h2>
 
         {if $available_arenas|@count > 0}
             <div class="astropvp_grid">
@@ -612,7 +617,7 @@
                         <form method="POST" action="game.php?page=pvp&mode=joinArena" class="astropvp_inline_form full">
                             <input type="hidden" name="arena_id" value="{$a.id}">
                             <button type="submit" class="astropvp_action_btn join">
-                                ⚔️ Unirse ({$a.fee_fmt} {$moneda})
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Unirse ({$a.fee_fmt} {$moneda})
                             </button>
                         </form>
                     </div>
@@ -627,8 +632,10 @@
     </div>
 
     <p class="astropvp_footer">
-        🏟️ Precios: 1v1 libre ({$prices.1v1_min}-{$prices.1v1_max} {$moneda}) · 2v2: {$prices.2v2} {$moneda} · 3v3: {$prices.3v3} {$moneda}
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Precios: 1v1 libre ({$prices.1v1_min}-{$prices.1v1_max} {$moneda}) · 2v2: {$prices.2v2} {$moneda} · 3v3: {$prices.3v3} {$moneda}
     </p>
+</div>
+
 </div>
 
 {/block}

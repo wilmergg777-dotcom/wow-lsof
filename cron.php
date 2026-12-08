@@ -17,16 +17,16 @@
  *   manualmente al inicio para que common.php y el exceptionHandler no
  *   fallen con "Undefined array key".
  *
- * ✅ FIX AstroIO v4.3:
+ * FIX AstroIO v4.3:
  *   - Se añade un bloque de AUTO-CURACIÓN antes de ejecutar las flotas.
  *   - Detecta si una flota de ataque/espionaje se quedó en estado 2 (Estacionada)
  *     por un bug del juego, y la pasa a estado 1 (Regresando) automáticamente.
  *   - Evita que las naves se queden huérfanas para siempre.
  * 
- * ✅ FIX AstroIO v4.4 (NUEVO):
+ * FIX AstroIO v4.4 (NUEVO):
  *   - Se añade la ejecución del Cron de Recompensas por Referidos.
  *
- * ✅ FIX AstroIO v4.5 (CLIMA):
+ * FIX AstroIO v4.5 (CLIMA):
  *   - Se añade la ejecución del Sistema de Clima (Rotación 03:00 UTC, Predicción 21:00 UTC).
  */
 
@@ -39,7 +39,7 @@ define('MODE', 'CRON');
 define('ROOT_PATH', str_replace('\\', '/', dirname(__FILE__)).'/');
 
 // ═══════════════════════════════════════════════════════════════
-// ✅ FIX AstroIO v2.7: fallback DB_VERSION_REQUIRED para CLI
+// FIX AstroIO v2.7: fallback DB_VERSION_REQUIRED para CLI
 // ═══════════════════════════════════════════════════════════════
 if (!defined('DB_VERSION_REQUIRED')) {
     define('DB_VERSION_REQUIRED', 4);
@@ -176,7 +176,7 @@ if (!$isCli) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// ✅ FIX DEFINITIVO ASTROIO: FORZAR PROCESAMIENTO DE FLOTAS + AUTO-CURACIÓN
+// FIX DEFINITIVO ASTROIO: FORZAR PROCESAMIENTO DE FLOTAS + AUTO-CURACIÓN
 // ═══════════════════════════════════════════════════════════════
 $db = Database::get();
 $token = uniqid('cron_');
@@ -192,13 +192,13 @@ try {
             ':time' => TIMESTAMP
         ));
 
-        // ✅ FIX v2.4.14 (naves huérfanas): AUTO-RECUPERACIÓN DE EVENTOS PERDIDOS.
+        // FIX v2.4.14 (naves huérfanas): AUTO-RECUPERACIÓN DE EVENTOS PERDIDOS.
         // La flota se envía en 2 pasos (INSERT de la flota + INSERT del evento).
         // Si el segundo falla (MyISAM no tiene transacciones), la flota existe
         // pero NO tiene fila en uni1_fleet_event: para el motor no existe, no
         // llega nunca, no entrega y no vuelve = naves huérfanas. Aquí se recrea
         // el evento de toda flota vencida que se haya quedado sin evento.
-        // ✅ Database::insert() porque la consulta empieza por INSERT
+        // Database::insert() porque la consulta empieza por INSERT
         // (Database::update() valida el tipo y rechazaría este INSERT...SELECT).
         $db->insert("INSERT INTO %%FLEETS_EVENT%% (fleetID, `time`, `lock`)
 SELECT f.fleet_id,
@@ -220,7 +220,7 @@ AND (CASE
         ));
 
         // 1. Bloquear las flotas vencidas en la tabla de EVENTOS
-        //    ✅ FIX v2.4.14 (naves huérfanas):
+        // FIX v2.4.14 (naves huérfanas):
         //    - Se respeta el candado ADM_LOCK que pone el admin a mano.
         //    - Un candado ya puesto solo se roba si el evento está vencido
         //      desde hace más de 600 segundos (candado muerto de un proceso
@@ -247,7 +247,7 @@ AND (e.`lock` IS NULL OR (e.`lock` <> 'ADM_LOCK' AND e.`time` <= :stale))", arra
         FILE_APPEND
     );
 } finally {
-    // 3. ✅ FIX v2.4.14 (naves huérfanas): liberar los candados SIEMPRE.
+    // 3. FIX v2.4.14 (naves huérfanas): liberar los candados SIEMPRE.
     //    Antes la liberación estaba DENTRO del try: si el motor fallaba a
     //    mitad de pasada, los eventos quedaban con candado muerto para
     //    siempre y las naves nunca volvían a casa (naves huérfanas).
@@ -321,7 +321,7 @@ if (!empty($todo)) {
 );
 
 // ═══════════════════════════════════════════════════════════════
-// 🆕 LIMPIEZA DE DEPÓSITOS QVAPAY PENDIENTES
+// LIMPIEZA DE DEPÓSITOS QVAPAY PENDIENTES
 // ═══════════════════════════════════════════════════════════════
 try {
     // Borra las facturas pendientes de QvaPay que tengan más de 2 horas
@@ -337,7 +337,7 @@ try {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// 🆕 ASTROIO - CRON DE RECOMPENSAS POR REFERIDOS
+// ASTROIO - CRON DE RECOMPENSAS POR REFERIDOS
 // ═══════════════════════════════════════════════════════════════
 try {
     if (file_exists('includes/classes/cronjob/ReferralRewardsCronjob.class.php')) {
@@ -353,7 +353,7 @@ try {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// 🌦️ NUEVO: SISTEMA DE CLIMA (ROTACIÓN Y PREDICCIÓN)
+// NUEVO: SISTEMA DE CLIMA (ROTACIÓN Y PREDICCIÓN)
 // ═══════════════════════════════════════════════════════════════
 try {
     if (file_exists('includes/classes/ClimaEngine.class.php') && file_exists('includes/classes/ClimaCron.class.php')) {

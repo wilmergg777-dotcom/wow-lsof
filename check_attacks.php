@@ -1,6 +1,6 @@
 <?php
 // check_attacks.php — v3.9
-// ✅ FIX FALSOS DISPAROS DE LA ALARMA:
+// FIX FALSOS DISPAROS DE LA ALARMA:
 //   Antes la sirena sonaba con: (1) flotas en VUELTA de regreso (faltaba
 //   fleet_mess = 0 → una fila de retorno seguía contando horas después del
 //   ataque real), (2) misiones PVE (20 Crisis, 21 Imperio, 22 Contraataque)

@@ -14,9 +14,9 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
  *   - ELIMINADO el bloque nativo de referidos.
- * ✅ FIX v5.8 (PANEL ADMIN RECAPTCHA):
+ * FIX v5.8 (PANEL ADMIN RECAPTCHA):
  *   - Agregado el guardado de capaktiv, cappublic y capprivate.
  *   - Ahora el panel de admin SÍ guarda los cambios del reCAPTCHA.
  */
@@ -105,7 +105,7 @@ function ShowConfigUniPage()
 		$user_valid				= isset($_POST['user_valid']) && $_POST['user_valid'] == 'on' ? 1 : 0;
 		$debris_moon			= isset($_POST['debris_moon']) && $_POST['debris_moon'] == 'on' ? 1 : 0;
 		
-		// ✅ FIX v5.8: Leer reCAPTCHA del formulario
+		// FIX v5.8: Leer reCAPTCHA del formulario
 		$capaktiv   			= isset($_POST['capaktiv']) && $_POST['capaktiv'] == 'on' ? 1 : 0;
 		$cappublic  			= HTTP::_GP('cappublic', '', true);
 		$capprivate 			= HTTP::_GP('capprivate', '', true);
@@ -220,7 +220,7 @@ function ShowConfigUniPage()
 			'max_dm_missions'		=> $max_dm_missions,
 			'alliance_create_min_points' => $alliance_create_min_points,
 			'max_fleet_per_build'	=> $max_fleet_per_build,
-			// ✅ FIX v5.8: Guardar reCAPTCHA en la Base de Datos
+			// FIX v5.8: Guardar reCAPTCHA en la Base de Datos
 			'capaktiv'     			=> $capaktiv,
 			'cappublic'    			=> $cappublic,
 			'capprivate'   			=> $capprivate

@@ -48,10 +48,10 @@ function ShowBoostersAdmin()
         $boosterIds = array_filter($boosterIds, function($id) { return $id > 0; });
 
         if (empty($boosterIds)) {
-            $message = '❌ No seleccionaste ningún potenciador.';
+            $message = ' No seleccionaste ningún potenciador.';
             $msgType = 'error';
         } elseif ($userId === 0) {
-            $message = '❌ Seleccioná un destinatario válido.';
+            $message = ' Seleccioná un destinatario válido.';
             $msgType = 'error';
         } else {
 
@@ -72,7 +72,7 @@ function ShowBoostersAdmin()
             }
 
             if (empty($targets)) {
-                $message = '❌ No se encontraron destinatarios.';
+                $message = ' No se encontraron destinatarios.';
                 $msgType = 'error';
             } else {
                 $totalAssigned = 0;
@@ -122,7 +122,7 @@ function ShowBoostersAdmin()
 
                 $countUsers = count($targets);
                 $countBoosters = count($boosterIds);
-                $message = '✅ Se asignaron ' . $totalAssigned . ' potenciadores '
+                $message = ' Se asignaron ' . $totalAssigned . ' potenciadores '
                          . '(' . $countBoosters . ' por usuario × ' . $countUsers . ' usuario/s) '
                          . 'durante ' . $hours . 'h.';
                 $msgType = 'success';
@@ -154,7 +154,7 @@ function ShowBoostersAdmin()
 
     foreach ($boosters as &$b) {
         // Icono emoji (usar el campo booster_icon tal cual)
-        $b['icon_emoji'] = !empty($b['booster_icon']) ? $b['booster_icon'] : '⚡';
+        $b['icon_emoji'] = !empty($b['booster_icon']) ? $b['booster_icon'] : '';
 
         // Valor formateado
         $b['booster_value'] = rtrim(rtrim(number_format((float)$b['booster_value'], 2, '.', ''), '0'), '.');

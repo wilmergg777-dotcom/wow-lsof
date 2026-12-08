@@ -338,7 +338,7 @@
 .astroshopadmin_badge.tipo-cofre           { background: rgba(170, 68, 255, 0.2);  color: #cc88ff; border: 1px solid rgba(170, 68, 255, 0.5); }
 .astroshopadmin_badge.tipo-booster         { background: rgba(255, 221, 51, 0.2);  color: #ffee88; border: 1px solid rgba(255, 221, 51, 0.5); }
 
-/* 🆕 v1.5 - Cofres climáticos */
+/* v1.5 - Cofres climáticos */
 .astroshopadmin_badge.tipo-cofre_climate_minor    { background: rgba(74, 255, 136, 0.15);  color: #88ffbb; border: 1px solid rgba(74, 255, 136, 0.5); }
 .astroshopadmin_badge.tipo-cofre_climate_major    { background: rgba(0, 224, 255, 0.15);   color: #66ddff; border: 1px solid rgba(0, 224, 255, 0.5); }
 .astroshopadmin_badge.tipo-cofre_climate_dominion { background: rgba(139, 92, 246, 0.15);  color: #cc88ff; border: 1px solid rgba(139, 92, 246, 0.5); }
@@ -493,11 +493,11 @@
     {* ===== HEADER ===== *}
     <div class="astroshopadmin_header">
         <div>
-            <div class="astroshopadmin_title">🛒 ADMIN — TIENDA NTX-20</div>
+            <div class="astroshopadmin_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> ADMIN — TIENDA NTX-20</div>
             <div class="astroshopadmin_subtitle">Gestiona ofertas, plantillas e historial de compras</div>
         </div>
         <div>
-            <a href="admin.php" class="astroshopadmin_btn small">← Volver al panel</a>
+            <a href="admin.php" class="astroshopadmin_btn small"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al panel</a>
         </div>
     </div>
 
@@ -510,12 +510,12 @@
     {if $has_auto}
         <div class="astroshopadmin_autosave">
             <div class="astroshopadmin_autosave_info">
-                🔄 <strong>Último auto-snapshot:</strong> {$last_auto_accion} — {$last_auto_fecha}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> <strong>Último auto-snapshot:</strong> {$last_auto_accion} — {$last_auto_fecha}
             </div>
             <a href="admin.php?page=shopadmin&mode=rollback&tab=offers"
                class="astroshopadmin_btn warning small"
                onclick="return confirm('¿Seguro que quieres deshacer el último cambio?');">
-                ↩️ Deshacer último cambio
+                <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Deshacer último cambio
             </a>
         </div>
     {/if}
@@ -523,13 +523,13 @@
     {* ===== PESTAÑAS ===== *}
     <div class="astroshopadmin_tabs">
         <a href="admin.php?page=shopadmin&tab=offers" class="astroshopadmin_tab {if $tab == 'offers'}active{/if}">
-            📦 Ofertas ({$offers_count})
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Ofertas ({$offers_count})
         </a>
         <a href="admin.php?page=shopadmin&tab=templates" class="astroshopadmin_tab {if $tab == 'templates'}active{/if}">
-            💾 Plantillas ({$templates_count})
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Plantillas ({$templates_count})
         </a>
         <a href="admin.php?page=shopadmin&tab=history" class="astroshopadmin_tab {if $tab == 'history'}active{/if}">
-            📜 Historial
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial
         </a>
     </div>
 
@@ -542,9 +542,9 @@
         <div class="astroshopadmin_panel">
             <div class="astroshopadmin_panel_title">
                 {if $is_editing}
-                    ✏️ Editar Oferta #{$edit_offer.id}
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg> Editar Oferta #{$edit_offer.id}
                 {else}
-                    ➕ Crear Nueva Oferta
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Crear Nueva Oferta
                 {/if}
             </div>
 
@@ -567,18 +567,18 @@
                     <div class="astroshopadmin_field">
                         <label>Tipo *</label>
                         <select name="tipo" id="shop_tipo" required onchange="shopAdminChangeTipo()">
-                            <option value="recurso"  {if $is_editing && $edit_offer.tipo == 'recurso'}selected{/if}>💰 Recurso</option>
-                            <option value="nave"     {if $is_editing && $edit_offer.tipo == 'nave'}selected{/if}>🚀 Nave</option>
-                            <option value="defensa"  {if $is_editing && $edit_offer.tipo == 'defensa'}selected{/if}>🛡️ Defensa</option>
-                            <option value="misil"    {if $is_editing && $edit_offer.tipo == 'misil'}selected{/if}>🎯 Misil</option>
-                            <option value="cofre_common"    {if $is_editing && $edit_offer.tipo == 'cofre_common'}selected{/if}>📦 Cofre Común</option>
-                            <option value="cofre_rare"      {if $is_editing && $edit_offer.tipo == 'cofre_rare'}selected{/if}>💎 Cofre Raro</option>
-                            <option value="cofre_legendary" {if $is_editing && $edit_offer.tipo == 'cofre_legendary'}selected{/if}>👑 Cofre Legendario</option>
-                            {* 🆕 v1.5 - Cofres climáticos *}
-                            <option value="cofre_climate_minor"    {if $is_editing && $edit_offer.tipo == 'cofre_climate_minor'}selected{/if}>🌤️ Cofre Climático Menor</option>
-                            <option value="cofre_climate_major"    {if $is_editing && $edit_offer.tipo == 'cofre_climate_major'}selected{/if}>🌈 Cofre Climático Mayor</option>
-                            <option value="cofre_climate_dominion" {if $is_editing && $edit_offer.tipo == 'cofre_climate_dominion'}selected{/if}>⚡ Cofre Climático Legendario</option>
-                            <option value="booster"  {if $is_editing && $edit_offer.tipo == 'booster'}selected{/if}>⚡ Potenciador</option>
+                            <option value="recurso"  {if $is_editing && $edit_offer.tipo == 'recurso'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Recurso</option>
+                            <option value="nave"     {if $is_editing && $edit_offer.tipo == 'nave'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Nave</option>
+                            <option value="defensa"  {if $is_editing && $edit_offer.tipo == 'defensa'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensa</option>
+                            <option value="misil"    {if $is_editing && $edit_offer.tipo == 'misil'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Misil</option>
+                            <option value="cofre_common"    {if $is_editing && $edit_offer.tipo == 'cofre_common'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Cofre Común</option>
+                            <option value="cofre_rare"      {if $is_editing && $edit_offer.tipo == 'cofre_rare'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cofre Raro</option>
+                            <option value="cofre_legendary" {if $is_editing && $edit_offer.tipo == 'cofre_legendary'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg> Cofre Legendario</option>
+                            {* v1.5 - Cofres climáticos *}
+                            <option value="cofre_climate_minor"    {if $is_editing && $edit_offer.tipo == 'cofre_climate_minor'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg> Cofre Climático Menor</option>
+                            <option value="cofre_climate_major"    {if $is_editing && $edit_offer.tipo == 'cofre_climate_major'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Cofre Climático Mayor</option>
+                            <option value="cofre_climate_dominion" {if $is_editing && $edit_offer.tipo == 'cofre_climate_dominion'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Cofre Climático Legendario</option>
+                            <option value="booster"  {if $is_editing && $edit_offer.tipo == 'booster'}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Potenciador</option>
                         </select>
                     </div>
 
@@ -605,7 +605,7 @@
                         <label>Icono (opcional)</label>
                         <input type="text" name="icono" maxlength="20"
                                value="{if $is_editing}{$edit_offer.icono}{/if}"
-                               placeholder="Ej: 🚀 o vacío para auto">
+                               placeholder="Ej: o vacío para auto">
                     </div>
 
                     <div class="astroshopadmin_field">
@@ -622,7 +622,7 @@
 
                     {* ===== DURACIÓN ===== *}
                     <div class="astroshopadmin_field full">
-                        <label>⏰ Duración de la oferta</label>
+                        <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Duración de la oferta</label>
                         <select name="duracion">
                             {foreach $duraciones_disponibles as $dur => $durLabel}
                                 <option value="{$dur}"
@@ -644,7 +644,7 @@
                         <div class="astroshopadmin_checkbox_row">
                             <input type="checkbox" name="popular" value="1" id="shop_popular"
                                    {if $is_editing && $edit_offer.popular}checked{/if}>
-                            <label for="shop_popular">⭐ Marcar como POPULAR</label>
+                            <label for="shop_popular"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> Marcar como POPULAR</label>
                         </div>
                     </div>
 
@@ -652,16 +652,16 @@
                         <div class="astroshopadmin_checkbox_row">
                             <input type="checkbox" name="activo" value="1" id="shop_activo"
                                    {if !$is_editing || $edit_offer.activo}checked{/if}>
-                            <label for="shop_activo">✅ Oferta activa (visible al jugador)</label>
+                            <label for="shop_activo"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Oferta activa (visible al jugador)</label>
                         </div>
                     </div>
 
                     <div class="astroshopadmin_field full" style="flex-direction: row; gap: 10px; margin-top: 6px;">
                         <button type="submit" class="astroshopadmin_btn success">
-                            {if $is_editing}💾 Guardar cambios{else}➕ Crear oferta{/if}
+                            {if $is_editing}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar cambios{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Crear oferta{/if}
                         </button>
                         {if $is_editing}
-                            <a href="admin.php?page=shopadmin&tab=offers" class="astroshopadmin_btn">❌ Cancelar</a>
+                            <a href="admin.php?page=shopadmin&tab=offers" class="astroshopadmin_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar</a>
                         {/if}
                     </div>
 
@@ -671,11 +671,11 @@
 
         {* ===== TABLA DE OFERTAS ===== *}
         <div class="astroshopadmin_panel">
-            <div class="astroshopadmin_panel_title">📋 Ofertas Existentes ({$offers_count})</div>
+            <div class="astroshopadmin_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Ofertas Existentes ({$offers_count})</div>
 
             {if $offers_count == 0}
                 <div class="astroshopadmin_empty">
-                    <div class="astroshopadmin_empty_icon">🛒</div>
+                    <div class="astroshopadmin_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg></div>
                     <div class="astroshopadmin_empty_title">No hay ofertas creadas</div>
                     <div class="astroshopadmin_empty_text">
                         Usa el formulario de arriba para crear la primera oferta.<br>
@@ -693,7 +693,7 @@
                             <th style="width:55px;">Cant.</th>
                             <th style="width:80px;">Precio</th>
                             <th style="width:70px;">Estado</th>
-                            <th style="width:130px;">⏰ Expira</th>
+                            <th style="width:130px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Expira</th>
                             <th style="width:180px;">Acciones</th>
                         </tr>
                     </thead>
@@ -702,7 +702,7 @@
                             <tr class="{if !$o.activo}inactive{/if}">
                                 <td>#{$o.id}</td>
                                 <td>
-                                    {if $o.popular}<span class="astroshopadmin_badge popular">⭐ POPULAR</span> {/if}
+                                    {if $o.popular}<span class="astroshopadmin_badge popular"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> POPULAR</span> {/if}
                                     {$o.nombre}
                                 </td>
                                 <td>
@@ -715,9 +715,9 @@
                                 <td><strong style="color:#ffdd88;">{$o.precio_ntx} NTX</strong></td>
                                 <td>
                                     {if $o.activo}
-                                        <span class="astroshopadmin_badge active">✅ Activa</span>
+                                        <span class="astroshopadmin_badge active"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Activa</span>
                                     {else}
-                                        <span class="astroshopadmin_badge inactive">⏸️ Inactiva</span>
+                                        <span class="astroshopadmin_badge inactive"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> Inactiva</span>
                                     {/if}
                                 </td>
                                 <td>
@@ -733,17 +733,17 @@
                                 <td>
                                     <div class="astroshopadmin_actions">
                                         <a href="admin.php?page=shopadmin&tab=offers&mode=edit&id={$o.id}"
-                                           class="astroshopadmin_btn small primary">✏️ Editar</a>
+                                           class="astroshopadmin_btn small primary"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg> Editar</a>
 
                                         <a href="admin.php?page=shopadmin&mode=toggle&id={$o.id}&tab=offers"
                                            class="astroshopadmin_btn small warning">
-                                            {if $o.activo}⏸️{else}▶️{/if}
+                                            {if $o.activo}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>{else}<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg>{/if}
                                         </a>
 
                                         <a href="admin.php?page=shopadmin&mode=delete&id={$o.id}&tab=offers"
                                            class="astroshopadmin_btn small danger"
                                            onclick="return confirm('¿Seguro que quieres borrar la oferta «{$o.nombre}»?');">
-                                            🗑️
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg>
                                         </a>
                                     </div>
                                 </td>
@@ -761,7 +761,7 @@
 
         {* ===== GUARDAR NUEVA PLANTILLA ===== *}
         <div class="astroshopadmin_panel">
-            <div class="astroshopadmin_panel_title">💾 Guardar Configuración Actual como Plantilla</div>
+            <div class="astroshopadmin_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar Configuración Actual como Plantilla</div>
 
             <!-- FIX: accept-charset="UTF-8" agregado aquí -->
             <form method="post" action="admin.php?page=shopadmin&tab=templates" accept-charset="UTF-8">
@@ -782,7 +782,7 @@
 
                     <div class="astroshopadmin_field full">
                         <button type="submit" class="astroshopadmin_btn success">
-                            💾 Guardar plantilla
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar plantilla
                         </button>
                     </div>
                 </div>
@@ -791,11 +791,11 @@
 
         {* ===== LISTA DE PLANTILLAS ===== *}
         <div class="astroshopadmin_panel">
-            <div class="astroshopadmin_panel_title">📚 Plantillas Guardadas ({$templates_count})</div>
+            <div class="astroshopadmin_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4z"/><path d="m17 5 4 .8L18.5 20l-4-.8z"/></svg> Plantillas Guardadas ({$templates_count})</div>
 
             {if $templates_count == 0}
                 <div class="astroshopadmin_empty">
-                    <div class="astroshopadmin_empty_icon">💾</div>
+                    <div class="astroshopadmin_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg></div>
                     <div class="astroshopadmin_empty_title">No hay plantillas guardadas</div>
                     <div class="astroshopadmin_empty_text">
                         Guarda la configuración actual como plantilla para poder restaurarla después.<br>
@@ -806,22 +806,22 @@
                 <div class="astroshopadmin_tpl_grid">
                     {foreach $templates as $t}
                         <div class="astroshopadmin_tpl_card">
-                            <div class="astroshopadmin_tpl_name">🟢 {$t.nombre}</div>
+                            <div class="astroshopadmin_tpl_name"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> {$t.nombre}</div>
                             <div class="astroshopadmin_tpl_desc">{$t.descripcion|default:'Sin descripción'}</div>
                             <div class="astroshopadmin_tpl_meta">
-                                📅 Creada: {$t.fecha_creacion_fmt}<br>
-                                🔄 Actualizada: {$t.fecha_actualizacion_fmt}
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Creada: {$t.fecha_creacion_fmt}<br>
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Actualizada: {$t.fecha_actualizacion_fmt}
                             </div>
                             <div class="astroshopadmin_tpl_actions">
                                 <a href="admin.php?page=shopadmin&mode=loadTemplate&id={$t.id}&tab=templates"
                                    class="astroshopadmin_btn small primary"
                                    onclick="return confirm('¿Cargar «{$t.nombre}»? Esto SOBRESCRIBIRÁ todas las ofertas actuales. El historial de compras se conserva.');">
-                                    📥 Cargar
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Cargar
                                 </a>
                                 <a href="admin.php?page=shopadmin&mode=deleteTemplate&id={$t.id}&tab=templates"
                                    class="astroshopadmin_btn small danger"
                                    onclick="return confirm('¿Borrar la plantilla «{$t.nombre}»?');">
-                                    🗑️ Borrar
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Borrar
                                 </a>
                             </div>
                         </div>
@@ -836,11 +836,11 @@
     {elseif $tab == 'history'}
 
         <div class="astroshopadmin_panel">
-            <div class="astroshopadmin_panel_title">📜 Historial de Compras ({$history_count})</div>
+            <div class="astroshopadmin_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Compras ({$history_count})</div>
 
             {if $history_count == 0}
                 <div class="astroshopadmin_empty">
-                    <div class="astroshopadmin_empty_icon">📜</div>
+                    <div class="astroshopadmin_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
                     <div class="astroshopadmin_empty_title">No hay compras registradas</div>
                     <div class="astroshopadmin_empty_text">
                         Cuando los jugadores empiecen a comprar en la tienda, aquí verás el historial completo.
@@ -880,7 +880,7 @@
                                 <td><strong style="color:#ffdd88;">{$h.precio_final} NTX</strong></td>
                                 <td>
                                     {if $h.vip_aplicado}
-                                        <span class="astroshopadmin_badge popular">⭐ VIP</span>
+                                        <span class="astroshopadmin_badge popular"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP</span>
                                     {else}
                                         —
                                     {/if}
@@ -918,7 +918,7 @@ var SHOP_CATALOGS = {
     cofre_rare:      [ { id: 0, name: 'Cofre Raro' } ],
     cofre_legendary: [ { id: 0, name: 'Cofre Legendario' } ],
 
-    // 🆕 v1.5 - 3 cofres climáticos
+    // v1.5 - 3 cofres climáticos
     cofre_climate_minor:    [ { id: 0, name: 'Cofre Climático Menor' } ],
     cofre_climate_major:    [ { id: 0, name: 'Cofre Climático Mayor' } ],
     cofre_climate_dominion: [ { id: 0, name: 'Cofre Climático Legendario' } ],

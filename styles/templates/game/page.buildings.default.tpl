@@ -237,18 +237,44 @@
 
 <div class="nexus-wrap">
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: adaptación de Edificios (estilo Cartas de Héroe) — las fotos de los edificios se mantienen ═══ */
+.aui_hero{background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.aui_hero_icon{background:radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color:#2c1c00; border-radius:12px;
+	box-shadow:0 6px 14px rgba(255,209,102,.35)}
+.aui_title{color:#ffd166; font-weight:800}
+.aui_chip{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
+.aui_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px; font-weight:700; transition:.2s}
+.aui_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
+.aui_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
+.aui_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
+	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+.aui_btn:hover{transform:translateY(-2px)}
+.aui_btn_ghost{background:rgba(10,16,32,.7); color:#8fa3c8; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(143,163,200,.2)}
+.aui_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.nexus-card{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.nexus-card:hover{border-color:rgba(0,240,255,.45)}
+</style>
+{/literal}
+
     {* ================== CABECERA SUPERIOR (estilo Banco v2.4.3) ================== *}
     <div class="aui_hero">
         <div class="aui_hero_row">
-            <div class="aui_hero_icon"><i class="fas fa-cubes"></i></div>
+            <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
             <div class="aui_hero_title">
                 <h2>Edificios</h2>
                 <div class="sub">Construye y mejora las estructuras de tu planeta</div>
                 <div class="aui_chips">
-                    <span class="aui_chip"><i class="fas fa-hourglass-half"></i> En cola: <b>{count($Queue)}</b></span>
+                    <span class="aui_chip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg> En cola: <b>{count($Queue)}</b></span>
                 </div>
             </div>
-            <a href="game.php?page=planet" class="aui_btn aui_btn_ghost"><i class="fas fa-globe"></i> Planetario</a>
+            <a href="game.php?page=planet" class="aui_btn aui_btn_ghost"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Planetario</a>
         </div>
     </div>
         
@@ -258,21 +284,21 @@
        - "Recursos" manda directo a la página de recursos,
          donde salen estos mismos dos botones con "Recursos" activo. *}
     <div class="aui_tabs" style="margin-bottom:4px;">
-        <a class="aui_tab active" href="game.php?page=buildings"><i class="fas fa-cubes"></i> Edificio</a>
-        <a class="aui_tab" href="game.php?page=resources"><i class="fas fa-bolt"></i> Recursos</a>
+        <a class="aui_tab active" href="game.php?page=buildings"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Edificio</a>
+        <a class="aui_tab" href="game.php?page=resources"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Recursos</a>
     </div>
 
     {* ================== BARRA DE FILTROS (estilo Banco v2.4.3) ================== *}
     <div class="aui_tabs" id="building-tabs">
-        <div class="aui_tab active" data-filter="resource"><i class="fas fa-bolt"></i> Resource</div>
-        <div class="aui_tab" data-filter="utility"><i class="fas fa-wrench"></i> Utility</div>
-        <div class="aui_tab" data-filter="military"><i class="fas fa-fighter-jet"></i> Military</div>
+        <div class="aui_tab active" data-filter="resource"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Resource</div>
+        <div class="aui_tab" data-filter="utility"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Utility</div>
+        <div class="aui_tab" data-filter="military"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Military</div>
     </div>
 
     {* ================== COLA DE PRODUCCIÓN (estilo Banco v2.4.3) ================== *}
     {if !empty($Queue)}
     <div class="aui_box" style="margin-bottom:20px;">
-        <div class="aui_title"><i class="fas fa-hourglass-half"></i> Cola de Construcción</div>
+        <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg> Cola de Construcción</div>
         <table class="aui_table" style="margin-top:6px;">
             {foreach $Queue as $List}
             {$ID = $List.element}
@@ -291,7 +317,7 @@
                             <input type="hidden" name="building" value="{$ID}">
                         </form>
                         <span class="queue-requeue-link" data-requeue="requeue-{$List@iteration}">
-                            <i class="fas fa-plus-circle"></i> Encolar otro {$LNG.tech.{$ID}}
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg> Encolar otro {$LNG.tech.{$ID}}
                         </span>
                     </div>
                     {/if}
@@ -374,7 +400,7 @@
                 <div class="nexus-costs">
                     {foreach $Element.costResources as $RessID => $RessAmount}
                     <div class="nexus-cost-item {if $Element.costOverflow[$RessID] > 0}no{/if}" title="{$LNG.tech.{$RessID}}">
-                        <span>{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 922}💰{else}🧱{/if}</span>
+                        <span>{if $RessID == 901}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg>{elseif $RessID == 902}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg>{elseif $RessID == 903}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{elseif $RessID == 911}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>{elseif $RessID == 921}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>{elseif $RessID == 922}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>{/if}</span>
                         <span>{shortly_number($RessAmount)}</span>
                     </div>
                     {/foreach}
@@ -382,7 +408,7 @@
 
                 {* Tiempo *}
                 <div class="nexus-time">
-                    <span>⏱ {$LNG.fgf_time}:</span>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$LNG.fgf_time}:</span>
                     <span>
                         {assign var="totalSecs" value=$Element.elementTime}
                         {math equation="floor(s/86400)" s=$totalSecs assign="tDays"}
@@ -491,5 +517,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+</div>
 
 {/block}

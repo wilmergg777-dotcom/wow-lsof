@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
  *   - CRON NATIVO DESACTIVADO.
  *   - Antes: buscaba usuarios con `ref_bonus = 1` que hubieran alcanzado
  *     `ref_minpoints` y le pagaba `ref_bonus` (DM) al referidor, marcaba
@@ -42,7 +42,7 @@ class ReferralCronJob implements CronjobTask
 	 */
 	function run()
 	{
-		// ✅ v5.5: No-op intencional. El sistema viejo de referidos fue eliminado.
+		// v5.5: No-op intencional. El sistema viejo de referidos fue eliminado.
 		return true;
 	}
 }

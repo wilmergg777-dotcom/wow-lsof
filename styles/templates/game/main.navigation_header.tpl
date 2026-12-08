@@ -399,6 +399,26 @@
 }
 #main_header .main_list_right a.bug_direct svg { width: 14px !important; height: 14px !important; }
 
+/* ══ v3.8 — la CAMPANA con el mismo círculo que Reportar Bug (petición del
+   propietario): los dos botones quedan aparejados, cada uno con su icono. ══ */
+#main_header .main_list_right li.astroio_bell_wrap > a.astroio_bell {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	background: #101a30 !important;
+	border: 1px solid rgba(0, 204, 255, 0.4) !important;
+	border-radius: 999px !important;
+	padding: 5px 12px !important;
+	color: #7fdcff !important;
+	text-decoration: none !important;
+}
+#main_header .main_list_right li.astroio_bell_wrap > a.astroio_bell:hover {
+	background: rgba(0, 204, 255, 0.12) !important;
+	color: #ffffff !important;
+	border-color: #00e0ff !important;
+}
+#main_header .main_list_right li.astroio_bell_wrap > a.astroio_bell svg { width: 14px !important; height: 14px !important; }
+
 /* ══ ASTROIO v7.7 — SECTOR DE PLANETAS: cápsula a la izquierda (estilo Nexus) ══ */
 .main_list_left { position: relative !important; display: flex !important; align-items: center !important; margin-right: auto !important; }
 .planet_pill {
@@ -494,6 +514,39 @@
     #main_header .main_list_left { order: 0 !important; flex: 0 1 auto !important; width: auto !important; float: none !important; text-align: left !important; }
     .planet_menu { width: min(330px, calc(100vw - 24px)) !important; }
 }
+
+/* ===== v3.3 — ICONOS DE COMUNIDADES (WhatsApp / Telegram / Discord) ===== */
+#main_header a.comm_link { display: inline-flex !important; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; padding: 0 !important; transition: all .25s ease !important; border: 1px solid transparent !important; }
+#main_header a.comm_link svg { width: 16px; height: 16px; }
+#main_header a.comm_whatsapp { color: #25D366 !important; }
+#main_header a.comm_whatsapp:hover { color: #fff !important; background: rgba(37, 211, 102, 0.25) !important; border-color: #25D366 !important; box-shadow: 0 0 12px rgba(37, 211, 102, 0.5) !important; transform: translateY(-2px) !important; }
+#main_header a.comm_telegram { color: #229ED9 !important; }
+#main_header a.comm_telegram:hover { color: #fff !important; background: rgba(34, 158, 217, 0.25) !important; border-color: #229ED9 !important; box-shadow: 0 0 12px rgba(34, 158, 217, 0.5) !important; transform: translateY(-2px) !important; }
+#main_header a.comm_discord { color: #5865F2 !important; }
+#main_header a.comm_discord:hover { color: #fff !important; background: rgba(88, 101, 242, 0.25) !important; border-color: #5865F2 !important; box-shadow: 0 0 12px rgba(88, 101, 242, 0.5) !important; transform: translateY(-2px) !important; }
+@media screen and (max-width: 768px) {
+    #main_header a.comm_link { width: 28px !important; height: 28px !important; }
+}
+
+/* ═══ v3.7 — VISTA MÓVIL (petición del propietario, foto marcada): cuando
+   la pantalla es estrecha (celular con la vista PC = 1024, o ventana chica
+   del PC) no salen las comunidades (WhatsApp/Telegram/Discord) ni el
+   contador de jugadores online de esta barra: el online vive en la fila del
+   perfil (pastilla verde) y las comunidades solo en el PC a pantalla
+   completa. NO anidar: el media va a nivel raíz. ═══ */
+@media (max-width: 1279px) {
+	#main_header .main_list_right li a.comm_link { display: none !important; }
+	#main_header .main_list_right li.online_wrap { display: none !important; }
+
+	/* ═══ v3.8 — FILA ÚNICA (petición del propietario): el selector de planeta
+	   (#planet_sel_wrap) pegado a la IZQUIERDA y Reportar Bug + campana
+	   (+ avatar) pegados a la DERECHA, todos en la misma fila. ═══ */
+	#main_header { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+	#main_header .main_list_left { order: 1 !important; flex: 0 1 auto !important; width: auto !important; margin-right: auto !important; }
+	#main_header .main_list_right { order: 2 !important; flex: 0 0 auto !important; width: auto !important; margin-left: 0 !important; text-align: right !important; }
+	#main_header .main_list_right ul { flex-wrap: nowrap !important; justify-content: flex-end !important; }
+	#main_header .main_list_right li { display: inline-block !important; margin: 0 !important; }
+}
 </style>
 
 <div id="main_header">
@@ -568,11 +621,16 @@
 			   superior queda SOLO con: contador de jugadores online, Reportar Bug,
 			   campana de notificaciones y avatar (con su menú). Todos los demás
 			   botones de la parte de arriba se retiran. CERO emojis. ══ *}
+			{* ══ v3.3 (petición del propietario): iconos de las comunidades.
+			   Dibujados por código (SVG de marca), CERO emojis, abren en pestaña nueva. ══ *}
+			<li><a class="comm_link comm_whatsapp" href="https://chat.whatsapp.com/D50zNdaNu0n2JxqxtBmKiK" target="_blank" rel="noopener" title="&Uacute;nete al grupo de WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.62-.24-.37a9.8 9.8 0 0 1-1.5-5.23c0-5.42 4.42-9.83 9.85-9.83a9.77 9.77 0 0 1 6.95 2.88 9.8 9.8 0 0 1 2.88 6.96c-.01 5.42-4.43 9.82-9.85 9.82M20.52 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.6 5.95L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.41-8.42"/></svg></a></li>
+			<li><a class="comm_link comm_telegram" href="https://t.me/+FwdrSAJU5rA5Yzcx" target="_blank" rel="noopener" title="&Uacute;nete a la comunidad de Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 3.02a1.5 1.5 0 0 0-1.53-.26L3.4 9.79c-1.17.46-1.15 1.13-.2 1.42l4.55 1.42 1.06 3.24c.13.36.24.5.46.5.22 0 .31-.1.55-.31l2.17-2.1 4.53 3.35c.83.46 1.43.22 1.63-.77l2.96-13.97c.3-1.19-.46-1.73-1.17-1.55zM8.13 12.38l9.72-6.13c.44-.27.85-.13.52.17l-8.32 7.5-.32 3.53-1.6-5.07z"/></svg></a></li>
+			<li><a class="comm_link comm_discord" href="https://discord.gg/bDMjbKSw9j" target="_blank" rel="noopener" title="&Uacute;nete al servidor de Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0 12.6 12.6 0 0 0-.61-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.04.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13 12.3 12.3 0 0 1-1.87.88.08.08 0 0 0-.04.12c.36.7.78 1.36 1.22 1.99a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6.02-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM7.35 15.34c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42zm7.68 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42z"/></svg></a></li>
 			<li class="online_wrap" title="Jugadores conectados ahora">
 				<span class="astroio_online_pill"><span class="online_dot"></span><b>{$onlineCount}</b>&nbsp;Online</span>
 			</li>
 			{if isModuleAvailable($smarty.const.MODULE_BUGREPORT)}
-			<li><a class="bug_direct" href="game.php?page=soporte&tab=bugs&mode=bugNuevo" title="Reportar Bug"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="5" ry="6.5"/><line x1="12" y1="6.5" x2="12" y2="4"/><path d="M7 9L4.5 7M17 9l2.5-2M6.5 13H3.5M20.5 13h-3M7 17l-2.5 2M17 17l2.5 2"/><path d="M9 6.5a3 3 0 0 1 6 0"/></svg> Reportar Bug</a></li>
+			<li><a class="bug_direct" href="game.php?page=soporte&tab=bugs&mode=bugNuevo" title="Reportar Bug"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="5" ry="6.5"/><line x1="12" y1="6.5" x2="12" y2="4"/><path d="M7 9L4.5 7M17 9l2.5-2M6.5 13H3.5M20.5 13h-3M7 17l-2.5 2M17 17l2.5 2"/><path d="M9 6.5a3 3 0 0 1 6 0"/></svg></a></li>
 			{/if}
 			{* v7.5: la CAMPANA muda del lado derecho a la parte izquierda *}
                         <!-- ═══ v4.6 campanita / v2.4.31 panel de notificaciones ═══ -->
@@ -597,27 +655,30 @@
                                 <button id="astroio_avatar_btn" type="button" title="Tu cuenta">
                                         <img class="avatar_img" src="{$userAvatar}" alt="">
                                         <span class="avatar_name">{$username}</span>
-                                        <span class="avatar_chev">▾</span>
+                                        <span class="avatar_chev"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span>
                                 </button>
                                 <div id="astroio_avatar_menu" class="hidden">
                                         <div class="avatar_menu_head">
                                                 <img src="{$userAvatar}" alt="">
                                                 <div><b>{$username}</b><small>{$userRankName|default:'Comandante'} &middot; {$userPoints|number} pts</small></div>
                                         </div>
-                                        {* ═══ v6.2: datos del jugador (foto): billetera NTX-20, correo y posición ═══ *}
+                                        {* ═══ v3.2: datos del jugador (foto): billetera NTX-20 + Monedas de Guerra (tienda WAR), correo y posición del jugador en la tabla de estadísticas ═══ *}
                                         <div class="avatar_menu_info">
-                                                <div class="avatar_info_row wallet"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="2"/><line x1="16" y1="12" x2="21.5" y2="12"/><line x1="2.5" y1="9.5" x2="21.5" y2="9.5"/></svg> Billetera NTX-20</span><b>{$ntx20|number}</b></div>
-                                                <div class="avatar_info_row"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 7l9.5 6 9.5-6"/></svg> Correo</span><b>{$userEmail}</b></div>
-                                                <div class="avatar_info_row"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Posici&oacute;n</span><b>{$planetCoords}</b></div>
-                                        </div>
-                                        <a href="game.php?page=settings"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Ajustes</a>
-                                        {if isModuleAvailable($smarty.const.MODULE_BUDDYLIST)}<a href="game.php?page=buddylist"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg> Amigos</a>{/if}
-                                        {if isModuleAvailable($smarty.const.MODULE_STATISTICS)}<a href="game.php?page=statistics"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg> Estad&iacute;sticas</a>{/if}
-                                        {if isModuleAvailable($smarty.const.MODULE_IMPERIUM)}<a href="game.php?page=imperium"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l2-2V4h3v2h4V4h3v2l2 2v13"/><line x1="10" y1="21" x2="10" y2="15"/><line x1="14" y1="21" x2="14" y2="15"/></svg> Imperio</a>{/if}
-                                        {if isModuleAvailable($smarty.const.MODULE_BATTLEHALL)}<a href="game.php?page=battleHall"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><rect x="4" y="13" width="4.5" height="8"/><rect x="9.75" y="8" width="4.5" height="13"/><rect x="15.5" y="10.5" width="4.5" height="10.5"/></svg> Sal&oacute;n de la Fama</a>{/if}
-                                        {if isModuleAvailable($smarty.const.MODULE_RECORDS)}<a href="game.php?page=records"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M5 18L3.5 8l4.5 3L12 5l4 6 4.5-3L19 18"/></svg> Records</a>{/if}
-                                        {if isModuleAvailable($smarty.const.MODULE_NOTICE)}<a href="javascript:OpenPopup('?page=notes', 'notes', 720, 300);"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Bloque de notas</a>{/if}
-                                        <a href="game.php?page=logout" class="salir"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="18" rx="1"/><line x1="13" y1="12" x2="13.01" y2="12"/><path d="M16 21h4"/></svg> Cerrar sesi&oacute;n</a>
+										<div class="avatar_info_row wallet" title="Tu saldo de NTX-20"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="2"/><line x1="16" y1="12" x2="21.5" y2="12"/><line x1="2.5" y1="9.5" x2="21.5" y2="9.5"/></svg> Billetera NTX-20</span><b>{$ntx20|number}</b></div>
+										<div class="avatar_info_row wallet" title="Monedas de Guerra: se ganan en las guerras y se gastan en la tienda WAR"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l6 6M21 4l-6 6"/><path d="M3 4l2-1 5 7-2 2L3 6z"/><path d="M21 4l-2-1-5 7 2 2 5-6z"/><path d="M5 20l7-7M19 20l-7-7"/><circle cx="12" cy="15" r="2"/></svg> Monedas de Guerra</span><b>{$warMonedas|number}</b></div>
+										<div class="avatar_info_row"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 7l9.5 6 9.5-6"/></svg> Correo</span><b>{$userEmail}</b></div>
+										<div class="avatar_info_row" title="Tu posici&oacute;n en la tabla de estad&iacute;sticas"><span><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/></svg> Posici&oacute;n</span><b>{if $userRank > 0}#{$userRank}{else}&mdash;{/if}</b></div>
+										</div>
+										<a href="game.php?page=imperium"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l2-2V4h3v2h4V4h3v2l2 2v13"/><line x1="10" y1="21" x2="10" y2="15"/><line x1="14" y1="21" x2="14" y2="15"/></svg> Imperio</a>
+										<a href="game.php?page=statistics"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg> Estad&iacute;sticas</a>
+										<a href="game.php?page=battleHall"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><rect x="4" y="13" width="4.5" height="8"/><rect x="9.75" y="8" width="4.5" height="13"/><rect x="15.5" y="10.5" width="4.5" height="10.5"/></svg> Top de Batallas</a>
+										<a href="game.php?page=records"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"/><path d="M5 18L3.5 8l4.5 3L12 5l4 6 4.5-3L19 18"/></svg> R&eacute;cord</a>
+										<a href="game.php?page=buddylist"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg> Lista de Compa&ntilde;eros</a>
+										<a href="game.php?page=banList"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg> Jugadores Baneados</a>
+										<a href="javascript:OpenPopup('?page=notes', 'notes', 720, 300);"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Notas</a>
+										<a href="game.php?page=settings"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Ajustes</a>
+										<a href="game.php?page=logout" class="salir"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="12" height="18" rx="1"/><line x1="13" y1="12" x2="13.01" y2="12"/><path d="M16 21h4"/></svg> Cerrar sesi&oacute;n</a>
+										
                                 </div>
                         </li>
 		</ul>
@@ -666,11 +727,14 @@
 })();
 
 /* ═══════════════════════════════════════════════════════════
-   v2.4.31 — PANEL DE NOTIFICACIONES DE LA CAMPANA
-   Abre un panel con los últimos mensajes recibidos y el enlace
-   "Ver todos los mensajes". Iconos SVG (el juego no usa emojis
-   en este módulo). Expuesto como window.AstroBell para que
-   message.js repinte el badge al leer/borrar mensajes.
+   v2.4.32 — PANEL DE NOTIFICACIONES DE LA CAMPANA
+   Muestra los ULTIMOS 5 mensajes recibidos (getRecent LIMIT 5).
+   Al apretar una notificacion se va al sistema de mensajes con
+   ESE mensaje ya abierto (&mid=ID); "Ver todos los mensajes"
+   abre la bandeja completa del sistema de mensajes. Iconos SVG
+   (el juego no usa emojis en este módulo). Expuesto como
+   window.AstroBell para que message.js repinte el badge al
+   leer/borrar mensajes.
    ═══════════════════════════════════════════════════════════ */
 (function() {
     var btn   = document.getElementById('astroio_bell_btn');
@@ -707,7 +771,9 @@
         for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
             var ico = ICO[r.type] || ICO_DEF;
-            html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages">' +
+            /* v2.4.32 (peticion del propietario): cada notificacion abre el
+               sistema de mensajes con ESE mensaje ya abierto (&mid=ID) */
+            html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages&mid=' + parseInt(r.id, 10) + '">' +
                         '<span class="bp_ico">' + ico + '</span>' +
                         '<span class="bp_txt"><b>' + esc(r.subject) + '</b><span>' + esc(r.from) + '</span></span>' +
                         '<span class="bp_time">' + esc(r.time) + '</span>' +

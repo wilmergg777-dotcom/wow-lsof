@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_info}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ==========================================================
    ASTROIO — Information Popup v4.0 (Flexbox Edition)
@@ -295,6 +300,8 @@
 
         </div>
     </div>
+</div>
+
 </div>
 
 {/block}

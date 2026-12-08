@@ -20,7 +20,7 @@
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<!-- ✅ ASTROIO v4.0 - responsive móvil (tema claro SB Admin 2) -->
+	<!-- ASTROIO v4.0 - responsive móvil (tema claro SB Admin 2) -->
 <style>
 @media screen and (max-width: 1024px) {
 	html, body {
@@ -43,7 +43,7 @@
 	}
 }
 </style>
-<!-- ✅ FIN FIX ASTROIO -->
+<!-- FIN FIX ASTROIO -->
 
 	<!-- CSS individuales (optimización de CSS combinado eliminada) -->
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
@@ -365,7 +365,7 @@ body, p, span, div, td, th, label, b, strong, i, em {
 	.astroadmtn_title { font-size: 15px !important; letter-spacing: 1px !important; }
 }
 </style>
-<!-- ✅ FIN ASTROIO ADMIN v4.0 -->
+<!-- FIN ASTROIO ADMIN v4.0 -->
 
 	<script type="text/javascript">
 	var ServerTimezoneOffset = {$Offset};
@@ -408,7 +408,7 @@ body, p, span, div, td, th, label, b, strong, i, em {
 <body id="{$smarty.get.page|default:'overview'|escape}" class="{$bodyclass}">
 	<div id="tooltip" class="tip"></div>
 
-	<!-- ✅ RADAR GLOBAL LA CUEVA PIRATA -->
+	<!-- RADAR GLOBAL LA CUEVA PIRATA -->
 	<script type="text/javascript">
 	$(document).ready(function() {
 		// Solo preguntar si NO estamos ya en la página de la partida
@@ -424,4 +424,4 @@ body, p, span, div, td, th, label, b, strong, i, em {
 		}
 	});
 	</script>
-	<!-- ✅ FIN RADAR GLOBAL -->
+	<!-- FIN RADAR GLOBAL -->

@@ -46,16 +46,16 @@ function ShowSugerenciaAdmin()
     if (isset($_GET['msg'])) {
         switch ($_GET['msg']) {
             case 'aceptada':
-                $msgSuccess = '✅ Sugerencia aceptada.';
+                $msgSuccess = ' Sugerencia aceptada.';
                 break;
             case 'rechazada':
-                $msgSuccess = '✅ Sugerencia rechazada.';
+                $msgSuccess = ' Sugerencia rechazada.';
                 break;
             case 'implementada':
-                $msgSuccess = '✅ Sugerencia marcada como implementada.';
+                $msgSuccess = ' Sugerencia marcada como implementada.';
                 break;
             case 'error':
-                $msgError = '❌ No se pudo completar la acción.';
+                $msgError = ' No se pudo completar la acción.';
                 break;
         }
     }
@@ -118,7 +118,7 @@ function ShowSugerenciaAdmin()
                 $log = SugerenciasHelper::getLogBySugerencia($id);
                 $vista = 'detalle';
             } else {
-                $msgError = '❌ Sugerencia no encontrada.';
+                $msgError = ' Sugerencia no encontrada.';
             }
             break;
         default:

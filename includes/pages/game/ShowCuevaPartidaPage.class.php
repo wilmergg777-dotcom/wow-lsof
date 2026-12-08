@@ -211,7 +211,7 @@ class ShowCuevaPartidaPage extends AbstractGamePage
             'ya_coloque'      => $yaColoque,
             'rival_coloco'    => $rivalColoco,
             'url_ajax'        => 'game.php?page=cuevaAjax',
-            'url_lobby'       => 'game.php?page=cueva',
+            'url_lobby'       => 'game.php?page=cuevaFlota',
             'letras'          => ['A','B','C','D','E','F','G','H','I','J'],
             'time_left'       => $timeLeft,          // <--- NUEVO: Tiempo exacto al cargar
             'mi_flota_coords' => $miFlotaCoords      // <--- NUEVO: Naves para redibujar

@@ -163,7 +163,7 @@ class MissionCasePveCrisis extends MissionFunctions implements Mission
                         return;
                 }
 
-                // ✅ Snapshot ANTES del combate (para calcular pérdidas reales)
+                // Snapshot ANTES del combate (para calcular pérdidas reales)
                 $attackerUnitsBefore = $attackerUnits;
 
                 $attackerFleetId = (int) $this->_fleet['fleet_id'];
@@ -257,7 +257,7 @@ class MissionCasePveCrisis extends MissionFunctions implements Mission
                         }
                 }
 
-                // ✅ Snapshot ANTES del combate para calcular pérdidas reales
+                // Snapshot ANTES del combate para calcular pérdidas reales
                 $defenderUnitsBefore = $defenderUnits;
 
                 $fleetDefend[0] = array(
@@ -294,7 +294,7 @@ class MissionCasePveCrisis extends MissionFunctions implements Mission
                 );
 
                 // ============================================
-                // 🆕 v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
+                // v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
                 // En la Crisis PvE el jugador DEFIENDE: el NPC ataca. Las unidades
                 // NPC destruidas (unitLost['attacker']) ahora cuentan para los
                 // eventos "Destruye N unidades" y las misiones de facción
@@ -346,7 +346,7 @@ class MissionCasePveCrisis extends MissionFunctions implements Mission
                         $db->update($sql, $updateParams);
                 }
 
-                // ✅ v3.8 — Aplicar también las pérdidas de las flotas ESTACIONADAS
+                // v3.8 — Aplicar también las pérdidas de las flotas ESTACIONADAS
                 // (misión 5). Antes solo se actualizaba el planeta: las flotas
                 // estacionadas luchaban, perdían naves… y esas naves "resucitaban"
                 // porque su fleet_array nunca se escribía de vuelta (quedaban al

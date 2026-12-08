@@ -14,9 +14,9 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.7 (LECTURA DINÁMICA DE VERSIÓN):
+ * AstroIO v5.7 (LECTURA DINÁMICA DE VERSIÓN):
  *    - Lee la versión desde CHANGES.md y la envía al footer.
- * ✅ AstroIO v5.8 (FIX PHP 8.2):
+ * AstroIO v5.8 (FIX PHP 8.2):
  *    - Protegido acceso a $config->capaktiv y demás claves con ?? 
  *    - Asignadas variables 'capaktiv' y 'cappublic' al template para evitar
  *      "Undefined array key" en plantillas que las referencian directamente.
@@ -96,13 +96,13 @@ abstract class AbstractLoginPage
 
                 $config = Config::get();
 
-                // ✅ FIX v5.6 — PHP 8.2: definir 'page' siempre, con fallback a 'index'
+                // FIX v5.6 — PHP 8.2: definir 'page' siempre, con fallback a 'index'
                 $page = HTTP::_GP('page', '');
                 if ($page === '') {
                         $page = 'index';
                 }
 
-                // ✅ NUEVO v5.7 — Leer la versión desde CHANGES.md
+                // NUEVO v5.7 — Leer la versión desde CHANGES.md
                 $gameVersion = '2.0.git'; // Fallback por si el archivo no existe o falla
                 $changesFile = ROOT_PATH . 'CHANGES.md'; 
                 
@@ -114,28 +114,28 @@ abstract class AbstractLoginPage
                         }
                 }
 
-                // ✅ FIX v5.8 — PHP 8.2: blindar acceso a claves de $config con ??
+                // FIX v5.8 — PHP 8.2: blindar acceso a claves de $config con ??
                 $capaktiv  = $config->capaktiv  ?? 0;
                 $cappublic = $config->cappublic ?? '';
                 $version   = $config->VERSION   ?? '';
 
-                // ✅ v2.4.28 — Tipo de captcha (Turnstile o imagen propia).
+                // v2.4.28 — Tipo de captcha (Turnstile o imagen propia).
                 //    El token cifrado en la URL de la v2.4.14 queda ELIMINADO: el
                 //    captcha de imagen ahora guarda el código en la SESIÓN del juego
                 //    (captcha.php genera + guarda; el controlador valida y consume).
                 $captipo = (isset($config->captipo) && $config->captipo === 'imagen') ? 'imagen' : 'turnstile';
 
         $this->tplObj->assign_vars(array(
-                        // ✅ FIX v5.6 — variable que faltaba y rompía el template en PHP 8.2
+                        // FIX v5.6 — variable que faltaba y rompía el template en PHP 8.2
                         'page'                                  => $page,
-                        // ✅ NUEVO v5.7 — Versión dinámica para el footer
+                        // NUEVO v5.7 — Versión dinámica para el footer
                         'gameVersion'           => $gameVersion,
                         'recaptchaEnable'               => $capaktiv,
                         'recaptchaPublicKey'    => $cappublic,
-                        // ✅ FIX v5.8 — claves directas por si la plantilla las usa sin prefijo
+                        // FIX v5.8 — claves directas por si la plantilla las usa sin prefijo
                         'capaktiv'                              => $capaktiv,
                         'cappublic'                             => $cappublic,
-                        // ✅ v2.4.28 — datos del captcha configurable
+                        // v2.4.28 — datos del captcha configurable
                         'captipo'                                       => $captipo,
                         'gameName'                              => $config->game_name     ?? '',
                         'facebookEnable'                => $config->fb_on         ?? 0,
@@ -144,7 +144,7 @@ abstract class AbstractLoginPage
                         'discord_apikey'                => $config->discord_apikey ?? '',
                         'mailEnable'                    => $config->mail_active   ?? 0,
                         'reg_close'                             => $config->reg_closed    ?? 0,
-                        // ✅ v5.5: ELIMINADO 'referralEnable' => $config->ref_active
+                        // v5.5: ELIMINADO 'referralEnable' => $config->ref_active
                         'analyticsEnable'               => $config->ga_active     ?? 0,
                         'analyticsUID'                  => $config->ga_key        ?? '',
                         'lang'                                  => $LNG->getLanguage(),
@@ -157,7 +157,7 @@ abstract class AbstractLoginPage
         
         protected function printMessage($message, $redirectButtons = null, $redirect = null, $fullSide = true)
         {
-                // ✅ FIX v2.9 — Blindaje contra argumentos en orden equivocado
+                // FIX v2.9 — Blindaje contra argumentos en orden equivocado
                 if (is_bool($redirectButtons)) {
                         $fullSide        = $redirectButtons;
                         $redirectButtons = null;

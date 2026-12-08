@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO — Página de Changelog del LOGIN (index.php?page=changelog)
+ * AstroIO — Página de Changelog del LOGIN (index.php?page=changelog)
  *    Antes el footer del login abría el archivo CHANGES.md crudo (texto plano).
  *    Ahora muestra el mismo changelog que la versión del juego (game.php?page=changelog),
  *    pero con el estilo propio del login (panel oscuro + fondo de la nave del login).

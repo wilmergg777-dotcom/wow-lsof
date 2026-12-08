@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_options}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO SETTINGS v4.0 — Configuración con tarjetas (estilo foto 2)
@@ -108,17 +113,17 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
 
 <div class="astros_wrap">
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">👤</span> Perfil</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> Perfil</div>
                 <div class="astros_card_b">
 
                         <div class="astros_avatar_box">
                                 <img id="astros_avatar_img" src="{if $userHasAvatar}{$userAvatar}{else}{$AIO_AVATAR_DEF}{/if}" alt="avatar">
                                 <div class="astros_avatar_btns">
-                                        <label class="astros_btn astros_btn_edit">✏️ Editar foto
+                                        <label class="astros_btn astros_btn_edit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg> Editar foto
                                                 <input type="file" name="avatar" id="astros_avatar_file" accept="image/jpeg,image/png,image/gif,image/webp" style="display:none">
                                         </label>
                                         {if $userHasAvatar}
-                                        <a class="astros_btn astros_btn_del" href="game.php?page=settings&amp;mode=avatarRemove" onclick="return confirm('¿Quitar tu foto de perfil? Volverás al avatar por defecto.');">🗑️ Quitar foto</a>
+                                        <a class="astros_btn astros_btn_del" href="game.php?page=settings&amp;mode=avatarRemove" onclick="return confirm('¿Quitar tu foto de perfil? Volverás al avatar por defecto.');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Quitar foto</a>
                                         {/if}
                                 </div>
                                 <div class="astros_filename" id="astros_filename"></div>
@@ -173,18 +178,18 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
         </div>
 
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">🏖️</span> Modo Vacaciones</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg></span> Modo Vacaciones</div>
                 <div class="astros_card_b">
                         <div class="astros_row">
                                 <span class="astros_lbl"><a title="{$LNG.op_activate_vacation_mode_descrip}" style="color:#00e0ff;cursor:help">{$LNG.op_activate_vacation_mode}</a><span class="astros_hint">Tu producción se detiene mientras esté activo</span></span>
                                 <label class="astros_switch"><input name="vacation" type="checkbox" value="1"><span class="astros_track"></span></label>
                         </div>
-                        <div class="astros_warn">⚠️ Al activarlo no podrás atacar ni recibir ataques y la cuenta queda protegida tras el tiempo mínimo configurado por el administrador.</div>
+                        <div class="astros_warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Al activarlo no podrás atacar ni recibir ataques y la cuenta queda protegida tras el tiempo mínimo configurado por el administrador.</div>
                 </div>
         </div>
 
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">🔔</span> Notificaciones</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span> Notificaciones</div>
                 <div class="astros_card_b">
                         <div class="astros_row">
                                 <span class="astros_lbl">{$LNG.op_active_build_messages}<span class="astros_hint">Mensajes al terminar construcciones e investigaciones</span></span>
@@ -202,7 +207,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
         </div>
 
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">🌌</span> Galaxia y flotas</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></span> Galaxia y flotas</div>
                 <div class="astros_card_b">
                         <div class="astros_row">
                                 <span class="astros_lbl"><a title="{$LNG.op_spy_probes_number_descrip}" style="color:#00e0ff;cursor:help">{$LNG.op_spy_probes_number}</a></span>
@@ -233,7 +238,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
 
         {if $userAuthlevel > 0}
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">🛡️</span> Seguridad</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg></span> Seguridad</div>
                 <div class="astros_card_b">
                         <div class="astros_row">
                                 <span class="astros_lbl">{$LNG.op_admin_planets_protection}</span>
@@ -244,13 +249,13 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
         {/if}
 
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">⚙️</span> Preferencias</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Preferencias</div>
                 <div class="astros_card_b">
                         <div class="astros_row">
                                 <span class="astros_lbl">{$LNG.op_timezone}</span>
                                 <span class="astros_field wide">{html_options name=timezone options=$Selectors.timezones selected=$timezone class="astros_input"}</span>
                         </div>
-                        {* ✅ v2.4.2 — País del jugador: bandera en la tabla de estadísticas *}
+                        {* v2.4.2 — País del jugador: bandera en la tabla de estadísticas *}
                         <div class="astros_row">
                                 <span class="astros_lbl">País (bandera en estadísticas)</span>
                                 <span class="astros_field wide">{html_options name=country options=$countryList selected=$userCountry id="country" class="astros_input" onchange="astroioFlagPreview()"}</span>
@@ -258,7 +263,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
                         <div class="astros_row">
                                 <span class="astros_lbl">&nbsp;</span>
                                 <span class="astros_field wide">
-                                        {* ✅ v2.4.11 — los archivos son MAYÚSCULAS (ES.png); antes se pedía
+                                        {* v2.4.11 — los archivos son MAYÚSCULAS (ES.png); antes se pedía
                                            {$userCountry|lower}.png y en Linux no existía → imagen rota. *}
                                         <img id="astroio_flag_prev" src="styles/theme/gow/images/flags/{$userCountry|upper}.png" alt=""
                                              style="width:40px;height:27px;vertical-align:middle;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2);{if empty($userCountry)}display:none;{/if}">
@@ -296,7 +301,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
         </div>
 
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">📊</span> Estadísticas</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg></span> Estadísticas</div>
                 <div class="astros_stats">
                         <div class="astros_stat">
                                 <div class="astros_stat_l">Puntos</div>
@@ -310,7 +315,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
         </div>
 
         <div class="astros_card">
-                <div class="astros_card_t astros_t_danger"><span class="astros_ico">⚠️</span> Zona de Peligro</div>
+                <div class="astros_card_t astros_t_danger"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span> Zona de Peligro</div>
                 <div class="astros_card_b">
                         <div class="astros_row astros_danger">
                                 <span class="astros_lbl"><a title="{$LNG.op_dlte_account_descrip}" style="color:#00e0ff;cursor:help">{$LNG.op_dlte_account}</a><span class="astros_hint">Marca la casilla y guarda para programar el borrado de la cuenta</span></span>
@@ -321,7 +326,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
 
         {if isModuleAvailable($smarty.const.MODULE_BANNER)}
         <div class="astros_card">
-                <div class="astros_card_t"><span class="astros_ico">🖼️</span> {$LNG.ov_userbanner}</div>
+                <div class="astros_card_t"><span class="astros_ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span> {$LNG.ov_userbanner}</div>
                 <div class="astros_banner">
                         <img src="userpic.php?id={$userid}" alt="" id="userpic">
                         <table>
@@ -339,7 +344,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
         {/if}
 
         <div class="astros_save_row">
-                <button type="submit" class="astros_save">💾 {$LNG.op_save_changes}</button>
+                <button type="submit" class="astros_save"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> {$LNG.op_save_changes}</button>
         </div>
 </div>
 </form>
@@ -369,5 +374,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
 })();
 {/literal}
 </script>
+
+</div>
 
 {/block}

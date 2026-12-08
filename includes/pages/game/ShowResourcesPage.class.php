@@ -101,7 +101,7 @@ class ShowResourcesPage extends AbstractGamePage
 				'plus'	=> 0,
 				'minus'	=> 0,
 			),
-			// 🆕 v2.4.14 — Recursos nuevos en la tabla de producción
+			// v2.4.14 — Recursos nuevos en la tabla de producción
 			932	=> array(
 				'plus'	=> 0,
 				'minus'	=> 0,
@@ -183,7 +183,7 @@ class ShowResourcesPage extends AbstractGamePage
 		$resource902 = isset($resource[902]) ? $resource[902] : '';
 		$resource903 = isset($resource[903]) ? $resource[903] : '';
 		$resource911 = isset($resource[911]) ? $resource[911] : '';
-		// 🆕 v2.4.14 — Recursos nuevos y sus procesados
+		// v2.4.14 — Recursos nuevos y sus procesados
 		$resource932 = isset($resource[932]) ? $resource[932] : 'norium';
 		$resource933 = isset($resource[933]) ? $resource[933] : 'germanium';
 		$resource134 = isset($resource[134]) && isset($USER[$resource[134]]) ? $USER[$resource[134]] : 0;
@@ -193,7 +193,7 @@ class ShowResourcesPage extends AbstractGamePage
 			901 => isset($PLANET[$resource901.'_max']) ? shortly_number($PLANET[$resource901.'_max']) : '0',
 			902 => isset($PLANET[$resource902.'_max']) ? shortly_number($PLANET[$resource902.'_max']) : '0',
 			903 => isset($PLANET[$resource903.'_max']) ? shortly_number($PLANET[$resource903.'_max']) : '0',
-			// 🆕 v2.4.14 — Almacenes de Norio y Germanio
+			// v2.4.14 — Almacenes de Norio y Germanio
 			932 => isset($PLANET[$resource932.'_max']) ? shortly_number($PLANET[$resource932.'_max']) : '0',
 			933 => isset($PLANET[$resource933.'_max']) ? shortly_number($PLANET[$resource933.'_max']) : '0',
 		);
@@ -203,7 +203,7 @@ class ShowResourcesPage extends AbstractGamePage
 			902 => $basicIncome[902] * $config->resource_multiplier,
 			903	=> $basicIncome[903] * $config->resource_multiplier,
 			911	=> $basicIncome[911] * $config->energySpeed,
-			// 🆕 v2.4.14 — Norio y Germanio no tienen producción básica
+			// v2.4.14 — Norio y Germanio no tienen producción básica
 			932	=> 0,
 			933	=> 0,
 		);
@@ -213,7 +213,7 @@ class ShowResourcesPage extends AbstractGamePage
 			902 => (isset($PLANET[$resource902.'_perhour']) ? $PLANET[$resource902.'_perhour'] : 0) + $basicProduction[902],
 			903	=> (isset($PLANET[$resource903.'_perhour']) ? $PLANET[$resource903.'_perhour'] : 0) + $basicProduction[903],
 			911	=> (isset($PLANET[$resource911]) ? $PLANET[$resource911] : 0) + $basicProduction[911] + (isset($PLANET[$resource911.'_used']) ? $PLANET[$resource911.'_used'] : 0),
-			// 🆕 v2.4.14 — Totales de Norio y Germanio (producción/hora real del motor)
+			// v2.4.14 — Totales de Norio y Germanio (producción/hora real del motor)
 			932	=> (isset($PLANET[$resource932.'_perhour']) ? $PLANET[$resource932.'_perhour'] : 0) + $basicProduction[932],
 			933	=> (isset($PLANET[$resource933.'_perhour']) ? $PLANET[$resource933.'_perhour'] : 0) + $basicProduction[933],
 		);
@@ -230,7 +230,7 @@ class ShowResourcesPage extends AbstractGamePage
 			902 => (isset($temp[902]['plus']) ? $temp[902]['plus'] : 0) * ($factorResource + 0.02 * $resource132),
 			903	=> (isset($temp[903]['plus']) ? $temp[903]['plus'] : 0) * ($factorResource + 0.02 * $resource133),
 			911	=> (isset($temp[911]['plus']) ? $temp[911]['plus'] : 0) * $factorEnergy,
-			// 🆕 v2.4.14 — Bonus con las tecnologías de procesado 134/135
+			// v2.4.14 — Bonus con las tecnologías de procesado 134/135
 			932	=> (isset($temp[932]['plus']) ? $temp[932]['plus'] : 0) * ($factorResource + 0.02 * $resource134),
 			933	=> (isset($temp[933]['plus']) ? $temp[933]['plus'] : 0) * ($factorResource + 0.02 * $resource135),
 		);
@@ -240,7 +240,7 @@ class ShowResourcesPage extends AbstractGamePage
 			902 => $totalProduction[902] * 24,
 			903	=> $totalProduction[903] * 24,
 			911	=> $totalProduction[911],
-			// 🆕 v2.4.14
+			// v2.4.14
 			932	=> $totalProduction[932] * 24,
 			933	=> $totalProduction[933] * 24,
 		);
@@ -250,7 +250,7 @@ class ShowResourcesPage extends AbstractGamePage
 			902 => $totalProduction[902] * 168,
 			903	=> $totalProduction[903] * 168,
 			911	=> $totalProduction[911],
-			// 🆕 v2.4.14
+			// v2.4.14
 			932	=> $totalProduction[932] * 168,
 			933	=> $totalProduction[933] * 168,
 		);
@@ -262,24 +262,29 @@ class ShowResourcesPage extends AbstractGamePage
 		}
 
 		// ═══════════════════════════════════════════════════════════
-		// 🆕 v4.0 — Datos para la interfaz nueva "Mi planeta"
+		// v4.0 — Datos para la interfaz nueva "Mi planeta"
 		//   (Balance Energético, Capacidad de Almacenes, recurso
 		//    principal por instalación y Oficiales)
 		// ═══════════════════════════════════════════════════════════
 
-		// Almacenes: cantidad actual y % de llenado (Metal, Cristal, Deuterio)
+		// Almacenes: cantidad actual y % de llenado (Metal, Cristal, Deuterio, Norio, Germanio)
 		$currentStorage	= array(
 			901	=> isset($PLANET[$resource901]) ? (float) $PLANET[$resource901] : 0,
 			902	=> isset($PLANET[$resource902]) ? (float) $PLANET[$resource902] : 0,
 			903	=> isset($PLANET[$resource903]) ? (float) $PLANET[$resource903] : 0,
+			// v2.7 — Norio y Germanio en la capacidad de almacenes
+			932	=> ($resource932 !== '' && isset($PLANET[$resource932])) ? (float) $PLANET[$resource932] : 0,
+			933	=> ($resource933 !== '' && isset($PLANET[$resource933])) ? (float) $PLANET[$resource933] : 0,
 		);
 		$storageMax	= array(
 			901	=> isset($PLANET[$resource901.'_max']) ? (float) $PLANET[$resource901.'_max'] : 0,
 			902	=> isset($PLANET[$resource902.'_max']) ? (float) $PLANET[$resource902.'_max'] : 0,
 			903	=> isset($PLANET[$resource903.'_max']) ? (float) $PLANET[$resource903.'_max'] : 0,
+			932	=> ($resource932 !== '' && isset($PLANET[$resource932.'_max'])) ? (float) $PLANET[$resource932.'_max'] : 0,
+			933	=> ($resource933 !== '' && isset($PLANET[$resource933.'_max'])) ? (float) $PLANET[$resource933.'_max'] : 0,
 		);
 		$storagePercent	= array();
-		foreach(array(901, 902, 903) as $storageResID)
+		foreach(array(901, 902, 903, 932, 933) as $storageResID)
 		{
 			$storagePercent[$storageResID]	= $storageMax[$storageResID] > 0
 				? min(100, (int) round($currentStorage[$storageResID] / $storageMax[$storageResID] * 100))
@@ -359,7 +364,7 @@ class ShowResourcesPage extends AbstractGamePage
 			'dailyProduction'	=> $dailyProduction,
 			'weeklyProduction'	=> $weeklyProduction,
 			'storage'			=> $storage,
-			// 🆕 v4.0 — Interfaz nueva
+			// v4.0 — Interfaz nueva
 			'currentStorage'			=> $currentStorage,
 			'storageMax'				=> $storageMax,
 			'storagePercent'			=> $storagePercent,

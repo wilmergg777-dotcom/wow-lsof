@@ -318,7 +318,7 @@ class ShowPvpPage extends AbstractGamePage
             } catch (Exception $e) {}
         }
 
-        // 🆕 Saldo del banco de alianza en el riel del jugador (líder paga)
+        // Saldo del banco de alianza en el riel del jugador (líder paga)
         $allianceBankBalance = 0;
         $allianceBankMoneda  = PVPHelper::getCurrencyLabel($userId);
         $bankCol             = PVPHelper::getPhysicalColumn($userId);
@@ -333,7 +333,7 @@ class ShowPvpPage extends AbstractGamePage
             } catch (Exception $e) {}
         }
 
-        // 🆕 Precios de entrada en el riel del jugador
+        // Precios de entrada en el riel del jugador
         $entryFeeBase        = $active ? (int) $active['entry_fee'] : 0;
         $allianceEntryFeeBase = $active ? (int) $active['alliance_entry_fee'] : 0;
 
@@ -476,7 +476,7 @@ class ShowPvpPage extends AbstractGamePage
                 foreach ($rows as $r) {
                     $r['position'] = $pos++;
 
-                    // 🆕 Saldo del riel de cada jugador del ranking
+                    // Saldo del riel de cada jugador del ranking
                     $isIntlRow  = (isset($r['metodo_retiro']) && $r['metodo_retiro'] === 'QVAPAY');
                     $r['moneda']       = $isIntlRow ? 'UNTX-20' : 'NTX-20';
                     $r['saldo_riel']   = $isIntlRow ? (int) $r['untx20'] : (int) $r['ntx20'];
@@ -841,14 +841,14 @@ class ShowPvpPage extends AbstractGamePage
         $arena['mode_label'] = strtoupper($arena['mode']);
         $arena['team_size']  = PVPHelper::getModeTeamSize($arena['mode']);
 
-        // 🆕 Fee en el riel del jugador
+        // Fee en el riel del jugador
         $feeBase        = (int) $arena['entry_fee'];
         $feeReal        = PVPHelper::getPrecioParaJugador($feeBase, $userId);
         $arena['fee_base'] = $feeBase;
         $arena['fee_real'] = $feeReal;
         $arena['fee_fmt']  = number_format($feeReal);
 
-        // 🆕 Pool en el riel del jugador
+        // Pool en el riel del jugador
         $isIntl     = PVPHelper::isIntl($userId);
         $myPoolReal = $isIntl
             ? (int) (isset($arena['pool_untx20']) ? $arena['pool_untx20'] : 0)
@@ -889,7 +889,7 @@ class ShowPvpPage extends AbstractGamePage
                 }
             }
 
-            // 🆕 Contar solo ganadores del MISMO riel (para reparto justo)
+            // Contar solo ganadores del MISMO riel (para reparto justo)
             if ($arena['status'] === 'finished') {
                 $winnersAll = $db->select(
                     "SELECT `user_id` FROM %%PVP_ARENA_PLAYERS%%
@@ -956,7 +956,7 @@ class ShowPvpPage extends AbstractGamePage
             );
             $stats['points'] = empty($row) ? 0 : (int) $row['pvp_points'];
 
-            // 🆕 Victorias + NTX ganados por riel
+            // Victorias + NTX ganados por riel
             $rows = $db->select(
                 "SELECT a.`mode`, a.`prize_pool`, a.`pool_ntx20`, a.`pool_untx20`
                  FROM %%PVP_ARENAS%% a
@@ -974,7 +974,7 @@ class ShowPvpPage extends AbstractGamePage
                 if ($mode === '2v2') $stats['arena_wins_2v2']++;
                 if ($mode === '3v3') $stats['arena_wins_3v3']++;
 
-                // 🆕 Pool del riel del jugador
+                // Pool del riel del jugador
                 $poolRiel = $isIntl
                     ? (int) $r['pool_untx20']
                     : (int) $r['pool_ntx20'];
@@ -1031,7 +1031,7 @@ class ShowPvpPage extends AbstractGamePage
             }
             $stats['best_streak'] = $best;
 
-            // 🆕 Entrada pagada en el riel del jugador (×2 si QVAPAY)
+            // Entrada pagada en el riel del jugador (×2 si QVAPAY)
             $row = $db->selectSingle(
                 "SELECT COALESCE(SUM(`entry_fee`),0) AS total 
                  FROM %%PVP_ARENA_PLAYERS%% ap

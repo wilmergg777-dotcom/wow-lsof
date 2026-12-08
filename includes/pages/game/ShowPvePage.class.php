@@ -424,7 +424,7 @@ class ShowPvePage extends AbstractGamePage
 				$e['time_left_fmt'] = pretty_time($e['time_left']);
 				$e['faction_name']  = PveFleetHelper::getFactionName((int) $e['faction']);
 
-				// 🔧 v3.0: asegurar ghost_planet_id numérico para el botón "Atacar"
+				// v3.0: asegurar ghost_planet_id numérico para el botón "Atacar"
 				$e['ghost_planet_id'] = !empty($e['ghost_planet_id']) ? (int) $e['ghost_planet_id'] : 0;
 
 				// ─── Preview del botín (v3.2) ───
@@ -617,7 +617,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 ACCIÓN: PREPARAR ATAQUE (v3.3)
+	 * ACCIÓN: PREPARAR ATAQUE (v3.3)
 	 *
 	 *  Guarda el target del imperio en sesión y redirige a fleetTable.
 	 *  Esto permite que el flujo nativo (fleetTable → fleetStep1 → 2 → 3)
@@ -944,7 +944,7 @@ class ShowPvePage extends AbstractGamePage
 		$_SESSION['pve_acs_empire_id']   = $empireId;
 		$_SESSION['pve_acs_visibility']  = $visibility;
 
-		// 🆕 v3.3: También guardar el target para que fleetStep1 lo use
+		// v3.3: También guardar el target para que fleetStep1 lo use
 		$_SESSION['pve_attack_target'] = array(
 			'empire_id' => (int) $empireId,
 			'galaxy'    => (int) $empire['galaxy'],
@@ -957,7 +957,7 @@ class ShowPvePage extends AbstractGamePage
 		);
 
 		// ─── Mensaje flash ───
-		$msgText = '✅ ACS #' . $acsId . ' creado. ';
+		$msgText = ' ACS #' . $acsId . ' creado. ';
 		if ($invitesCreated > 0) {
 			$msgText .= 'Se enviaron ' . $invitesCreated . ' invitaciones. ';
 		}
@@ -1076,7 +1076,7 @@ class ShowPvePage extends AbstractGamePage
 				$empire = PVEEmpireHelper::getEmpire($targetEmpireId);
 
 				$_SESSION['pve_empire_result'] = array(
-					'message' => '✅ Has aceptado la invitación al ACS #' . $resultAcsId . '. Ahora selecciona tus naves y únete.',
+					'message' => ' Has aceptado la invitación al ACS #' . $resultAcsId . '. Ahora selecciona tus naves y únete.',
 					'details' => array(
 						'acs_id'    => $resultAcsId,
 						'empire_id' => $targetEmpireId,
@@ -1087,7 +1087,7 @@ class ShowPvePage extends AbstractGamePage
 				$_SESSION['pve_acs_id']        = $resultAcsId;
 				$_SESSION['pve_acs_empire_id'] = $targetEmpireId;
 
-				// 🆕 v3.3: Guardar target para que fleetStep1 lo use
+				// v3.3: Guardar target para que fleetStep1 lo use
 				if (!empty($empire)) {
 					$_SESSION['pve_attack_target'] = array(
 						'empire_id' => (int) $targetEmpireId,
@@ -1101,14 +1101,14 @@ class ShowPvePage extends AbstractGamePage
 					);
 				}
 
-				// 🆕 v3.3: redirigir a fleetTable (selección de naves)
+				// v3.3: redirigir a fleetTable (selección de naves)
 				HTTP::redirectTo('game.php?page=fleetTable');
 				exit;
 			} else {
-				$_SESSION['pve_empire_error'] = '❌ Invitación no encontrada o ya procesada.';
+				$_SESSION['pve_empire_error'] = ' Invitación no encontrada o ya procesada.';
 			}
 		} catch (Exception $e) {
-			$_SESSION['pve_empire_error'] = '❌ Error: ' . $e->getMessage();
+			$_SESSION['pve_empire_error'] = ' Error: ' . $e->getMessage();
 		}
 
 		HTTP::redirectTo('game.php?page=pve&mode=empire');
@@ -1131,7 +1131,7 @@ class ShowPvePage extends AbstractGamePage
 			try {
 				PveFleetHelper::rejectInvite($inviteId, $userId);
 				$_SESSION['pve_empire_result'] = array(
-					'message' => 'ℹ️ Invitación rechazada.',
+					'message' => ' Invitación rechazada.',
 					'details' => array(),
 				);
 			} catch (Exception $e) {}
@@ -1229,7 +1229,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v3.4 — TORNEO DEL DEVORADOR: PANEL PRINCIPAL
+	 * v3.4 — TORNEO DEL DEVORADOR: PANEL PRINCIPAL
 	 * ============================================================ */
 
 	/**
@@ -1485,7 +1485,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v3.4 — TORNEO DEL DEVORADOR: INSCRIBIR ALIANZA
+	 * v3.4 — TORNEO DEL DEVORADOR: INSCRIBIR ALIANZA
 	 * ============================================================ */
 
 	/**
@@ -1539,7 +1539,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v3.4 — TORNEO DEL DEVORADOR: INVOCAR (ADMIN)
+	 * v3.4 — TORNEO DEL DEVORADOR: INVOCAR (ADMIN)
 	 * ============================================================ */
 
 	/**
@@ -1586,7 +1586,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v3.4 — TORNEO DEL DEVORADOR: RANKING EN VIVO (AJAX)
+	 * v3.4 — TORNEO DEL DEVORADOR: RANKING EN VIVO (AJAX)
 	 * ============================================================ */
 
 	/**
@@ -1805,7 +1805,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v3.4 — TORNEO DEL DEVORADOR: PREPARAR ATAQUE
+	 * v3.4 — TORNEO DEL DEVORADOR: PREPARAR ATAQUE
 	 * ============================================================ */
 
 	/**
@@ -1890,7 +1890,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v6.0 — BASTIÓN ASEDIADO: PANEL PRINCIPAL
+	 * v6.0 — BASTIÓN ASEDIADO: PANEL PRINCIPAL
 	 * ============================================================ */
 
 	/**
@@ -2162,7 +2162,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v6.0 — BASTIÓN ASEDIADO: INSCRIBIR ALIANZA
+	 * v6.0 — BASTIÓN ASEDIADO: INSCRIBIR ALIANZA
 	 * ============================================================ */
 
 	/**
@@ -2216,7 +2216,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v6.0 — BASTIÓN ASEDIADO: RANKING EN VIVO (AJAX)
+	 * v6.0 — BASTIÓN ASEDIADO: RANKING EN VIVO (AJAX)
 	 * ============================================================ */
 
 	/**
@@ -2437,7 +2437,7 @@ class ShowPvePage extends AbstractGamePage
 
 
 	/* ============================================================
-	 *  🆕 v6.0 — BASTIÓN ASEDIADO: PREPARAR REFUERZOS
+	 * v6.0 — BASTIÓN ASEDIADO: PREPARAR REFUERZOS
 	 * ============================================================ */
 
 	/**

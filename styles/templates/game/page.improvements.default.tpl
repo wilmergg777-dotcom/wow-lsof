@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* ============================================================
    ASTROIO v2.4.26 - MEJORAS DE NAVES: REDESIGN COMPLETO
    - 10 ranuras de equipacion (antes 4)
@@ -516,9 +521,9 @@
 <div class="astroimp2_container">
 
     <div class="astroimp2_title">
-        🔧 MEJORAS &mdash; {$unit_name}
-        <a href="javascript:void(0);" onclick="document.getElementById('infoModal').style.display='block';" class="imp_info">ℹ INFO</a>
-        <a href="game.php?page=hangar" class="imp_back">← Volver al Hangar</a>
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> MEJORAS &mdash; {$unit_name}
+        <a href="javascript:void(0);" onclick="document.getElementById('infoModal').style.display='block';" class="imp_info"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> INFO</a>
+        <a href="game.php?page=hangar" class="imp_back"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al Hangar</a>
     </div>
 
     {* ── MENSAJES ── *}
@@ -535,14 +540,14 @@
                 </div>
                 <select class="upanel_sel" onchange="if(this.value) window.location.href='game.php?page=improvements&unit_id='+this.value;">
                     <option value="">-- Seleccionar unidad --</option>
-                    <optgroup label="🚀 Naves">
+                    <optgroup label="Naves">
                         {foreach $selector as $s}
                             {if $s.cat == 'ship'}
                                 <option value="{$s.id}" {if $s.id == $unit_id}selected{/if}>{$s.name}</option>
                             {/if}
                         {/foreach}
                     </optgroup>
-                    <optgroup label="🛡️ Defensas">
+                    <optgroup label="Defensas">
                         {foreach $selector as $s}
                             {if $s.cat == 'defense'}
                                 <option value="{$s.id}" {if $s.id == $unit_id}selected{/if}>{$s.name}</option>
@@ -554,7 +559,7 @@
             <div class="upanel_right">
                 <div class="upanel_cat">
                     {$unit_name}
-                    <span class="catbadge {if $category == 'ship'}ship{else}defense{/if}">{if $category == 'ship'}🚀 NAVE{else}🛡️ DEFENSA{/if}</span>
+                    <span class="catbadge {if $category == 'ship'}ship{else}defense{/if}">{if $category == 'ship'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> NAVE{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> DEFENSA{/if}</span>
                 </div>
 
                 {if $unit_info.rf_to || $unit_info.rf_from}
@@ -572,13 +577,13 @@
                     {if $unit_info.engine_tech}
                         <div class="engine_label">{$LNG.tech[$unit_info.engine_tech]}</div>
                     {/if}
-                    <div class="stat_row"><span class="stat_l">💠 {$LNG.in_struct_pt}</span><span class="stat_v">{$unit_info.structure|number_format:0:",":"."}</span></div>
-                    <div class="stat_row"><span class="stat_l">⚔️ {$LNG.in_attack_pt}</span><span class="stat_v">{$unit_info.attack|number_format:0:",":"."}</span></div>
-                    <div class="stat_row"><span class="stat_l">🔵 {$LNG.in_shield_pt}</span><span class="stat_v">{$unit_info.shield|number_format:0:",":"."}</span></div>
+                    <div class="stat_row"><span class="stat_l"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg> {$LNG.in_struct_pt}</span><span class="stat_v">{$unit_info.structure|number_format:0:",":"."}</span></div>
+                    <div class="stat_row"><span class="stat_l"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> {$LNG.in_attack_pt}</span><span class="stat_v">{$unit_info.attack|number_format:0:",":"."}</span></div>
+                    <div class="stat_row"><span class="stat_l"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#3b82f6"/></svg> {$LNG.in_shield_pt}</span><span class="stat_v">{$unit_info.shield|number_format:0:",":"."}</span></div>
                     {if $category == 'ship'}
-                        <div class="stat_row"><span class="stat_l">📦 {$LNG.in_capacity}</span><span class="stat_v">{$unit_info.capacity|number_format:0:",":"."}</span></div>
-                        <div class="stat_row"><span class="stat_l">🚀 {$LNG.in_base_speed}</span><span class="stat_v">{$unit_info.speed|number_format:0:",":"."}</span></div>
-                        <div class="stat_row"><span class="stat_l">⛽ {$LNG.in_consumption}</span><span class="stat_v">{$unit_info.consumption|number_format:0:",":"."}</span></div>
+                        <div class="stat_row"><span class="stat_l"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> {$LNG.in_capacity}</span><span class="stat_v">{$unit_info.capacity|number_format:0:",":"."}</span></div>
+                        <div class="stat_row"><span class="stat_l"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> {$LNG.in_base_speed}</span><span class="stat_v">{$unit_info.speed|number_format:0:",":"."}</span></div>
+                        <div class="stat_row"><span class="stat_l"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M2 21h12"/><path d="M14 9h2a2 2 0 0 1 2 2v7a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-9l-3-3"/><path d="M7 7h4"/></svg> {$LNG.in_consumption}</span><span class="stat_v">{$unit_info.consumption|number_format:0:",":"."}</span></div>
                     {/if}
                 </div>
             </div>
@@ -586,13 +591,13 @@
 
         <!-- Bonificaciones activas -->
         <div class="bonchips">
-            <span class="bonchip">⚔️ Ataque <b>x{$bonuses.ataque|number_format:2}</b></span>
-            <span class="bonchip">🛡️ Defensa <b>x{$bonuses.defensa|number_format:2}</b></span>
-            <span class="bonchip">🔵 Escudo <b>x{$bonuses.escudo|number_format:2}</b></span>
-            <span class="bonchip">💨 Motriz <b>x{$bonuses.motriz|number_format:2}</b></span>
-            <span class="bonchip">📦 Logística <b>x{$bonuses.logistica|number_format:2}</b></span>
-            <span class="bonchip">🔄 Cadencia <b>x{$bonuses.cadencia|number_format:2}</b></span>
-            <span class="bonchip">🎯 Precisión <b>x{$bonuses.precision|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Ataque <b>x{$bonuses.ataque|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensa <b>x{$bonuses.defensa|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#3b82f6"/></svg> Escudo <b>x{$bonuses.escudo|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/></svg> Motriz <b>x{$bonuses.motriz|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Logística <b>x{$bonuses.logistica|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Cadencia <b>x{$bonuses.cadencia|number_format:2}</b></span>
+            <span class="bonchip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Precisión <b>x{$bonuses.precision|number_format:2}</b></span>
         </div>
 
         <!-- ════════ SLOTS: 10 RANURAS ════════ -->
@@ -609,18 +614,18 @@
                     <div class="slot2 empty" onclick="impShowPicker({$slot});" title="Ranura {$slot} libre — clic para instalar una mejora del Stock"></div>
                 {/if}
             {/for}
-            <span class="slot_hint" onclick="impShowPicker(0);">➕ Instalar</span>
+            <span class="slot_hint" onclick="impShowPicker(0);"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Instalar</span>
         </div>
 
         <!-- ════════ STOCK DE MEJORAS ════════ -->
         <div class="stockbar">
-            <span class="stockbar_title">📦 Stock de Mejoras <span class="cnt">({$inv_slots}/30 espacios)</span></span>
+            <span class="stockbar_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Stock de Mejoras <span class="cnt">({$inv_slots}/30 espacios)</span></span>
             <span class="stockbar_actions">
-                <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar" class="imp_bar_btn buy">🛒 Comprar</a>
-                <a href="game.php?page=improvements&unit_id={$unit_id}&tab=vender" class="imp_bar_btn sell">💰 Vender</a>
+                <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar" class="imp_bar_btn buy"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</a>
+                <a href="game.php?page=improvements&unit_id={$unit_id}&tab=vender" class="imp_bar_btn sell"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Vender</a>
                 <form method="post" action="game.php?page=improvements&mode=doUninstallAll" class="imp_inline_form">
                     <input type="hidden" name="unit_id" value="{$unit_id}">
-                    <button type="submit" class="imp_bar_btn uninstall">🧰 Desinstalar todo</button>
+                    <button type="submit" class="imp_bar_btn uninstall"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M7 12h4M7 15h8"/></svg> Desinstalar todo</button>
                 </form>
             </span>
         </div>
@@ -643,14 +648,14 @@
 
     {if $tab == 'comprar'}
         <div class="imp_mo_bar">
-            <span>🌌 Materia Oscura: <b>{$mo|number_format:0:",":"."}</b></span>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Materia Oscura: <b>{$mo|number_format:0:",":"."}</b></span>
             <span>Compras hoy: <b>{$compras_hoy}/7</b> · Disponibles: <b>{$compras_disponibles}</b></span>
         </div>
 
         <div class="imp_filters">
-            <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar&filter=all" class="{if $filter == 'all'}active{/if}">🌐 Todas</a>
-            <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar&filter=ship" class="{if $filter == 'ship'}active{/if}">🚀 Naves</a>
-            <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar&filter=defense" class="{if $filter == 'defense'}active{/if}">🛡️ Defensas</a>
+            <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar&filter=all" class="{if $filter == 'all'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Todas</a>
+            <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar&filter=ship" class="{if $filter == 'ship'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Naves</a>
+            <a href="game.php?page=improvements&unit_id={$unit_id}&tab=comprar&filter=defense" class="{if $filter == 'defense'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensas</a>
         </div>
 
         {if $catalog|@count == 0}
@@ -661,12 +666,12 @@
                 <div class="shopcard">
                     <img src="{$item.img}" alt="" title="{$item.chain_name} Nv {$item.level}">
                     <span class="imp_name">{$item.chain_name}</span>
-                    <span class="imp_lvl">Nivel {$item.level} ({$item.roman}) · {if $item.category == 'ship'}🚀 Nave{else}🛡️ Defensa{/if}</span>
+                    <span class="imp_lvl">Nivel {$item.level} ({$item.roman}) · {if $item.category == 'ship'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Nave{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensa{/if}</span>
                     <span class="imp_spec">{$item.spec}</span>
-                    <span class="imp_price">🌌 {$item.price|number_format:0:",":"."} MO</span>
+                    <span class="imp_price"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> {$item.price|number_format:0:",":"."} MO</span>
                     <form method="post" action="game.php?page=improvements&mode=doBuy">
                         <input type="hidden" name="item_id" value="{$item.id}">
-                        <button type="submit" class="imp_btn buy">🛒 Comprar</button>
+                        <button type="submit" class="imp_btn buy"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</button>
                     </form>
                 </div>
             {/foreach}
@@ -677,7 +682,7 @@
 
     {if $tab == 'vender'}
         <div class="sellnote">
-            💰 El precio de venta es el <b>40% del precio de compra</b> y es el <b>mismo si la mejora esta equipada o desequipada</b> (ya no hay penalizacion).
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> El precio de venta es el <b>40% del precio de compra</b> y es el <b>mismo si la mejora esta equipada o desequipada</b> (ya no hay penalizacion).
             Si vendes una mejora equipada, se desequipa sola de su ranura.
         </div>
 
@@ -690,18 +695,18 @@
                 <div class="sellcard">
                     <img src="{$inv.img}" alt="" title="{$inv.chain_name} Nv {$inv.level}">
                     <span class="imp_name">{$inv.chain_name} <span class="imp_m_roman">{$inv.roman}</span></span>
-                    <span style="color:#8fa3bd;">Nivel {$inv.level} · x{$inv.quantity} · {if $inv.category == 'ship'}🚀 Nave{else}🛡️ Defensa{/if}</span>
+                    <span style="color:#8fa3bd;">Nivel {$inv.level} · x{$inv.quantity} · {if $inv.category == 'ship'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Nave{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensa{/if}</span>
                     <span class="imp_spec">{$inv.spec}</span>
                     {if $inv.level < 7 && $inv.quantity >= 3}
                         <form method="post" action="game.php?page=improvements&mode=doFuse" class="imp_row_form">
                             <input type="hidden" name="item_id" value="{$inv.item_id}">
-                            <button type="submit" class="imp_btn fuse">🔄 Fusionar 3 → 1 (Nv {$inv.level + 1})</button>
+                            <button type="submit" class="imp_btn fuse"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Fusionar 3 <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> 1 (Nv {$inv.level + 1})</button>
                         </form>
                     {/if}
                     <form method="post" action="game.php?page=improvements&mode=doSell" class="imp_row_form">
                         <input type="hidden" name="item_id" value="{$inv.item_id}">
                         <input type="number" name="quantity" value="1" min="1" max="{$inv.quantity}" class="imp_qty">
-                        <button type="submit" class="imp_btn sell">💰 Vender · {$inv.sell_price|number_format:0:",":"."} MO c/u</button>
+                        <button type="submit" class="imp_btn sell"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Vender · {$inv.sell_price|number_format:0:",":"."} MO c/u</button>
                     </form>
                 </div>
             {/foreach}
@@ -723,7 +728,7 @@
                             <input type="hidden" name="item_id" value="{$equipped[$slot].item_id}">
                             <input type="hidden" name="prefer_eq" value="1">
                             <input type="hidden" name="quantity" value="1">
-                            <button type="submit" class="imp_btn sell">💰 Vender · {$equipped[$slot].sell_price|number_format:0:",":"."} MO</button>
+                            <button type="submit" class="imp_btn sell"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Vender · {$equipped[$slot].sell_price|number_format:0:",":"."} MO</button>
                         </form>
                     </div>
                 {/if}
@@ -806,13 +811,13 @@ function impShowInv(id) {
     h += '<form method="post" action="game.php?page=improvements&mode=doSell" class="imp_row_form">'
         + '<input type="hidden" name="item_id" value="' + it.item_id + '">'
         + '<input type="number" name="quantity" value="1" min="1" max="' + it.qty + '" class="imp_qty">'
-        + '<button type="submit" class="imp_btn sell">💰 Vender · ' + impNum(it.sell_price) + ' MO c/u</button>'
+        + '<button type="submit" class="imp_btn sell"> Vender · ' + impNum(it.sell_price) + ' MO c/u</button>'
         + '</form>';
 
     if (it.can_fuse) {
         h += '<form method="post" action="game.php?page=improvements&mode=doFuse" class="imp_row_form">'
             + '<input type="hidden" name="item_id" value="' + it.item_id + '">'
-            + '<button type="submit" class="imp_btn fuse">🔄 Fusionar 3 → 1 de Nv ' + (it.level + 1) + '</button>'
+            + '<button type="submit" class="imp_btn fuse"> Fusionar 3 → 1 de Nv ' + (it.level + 1) + '</button>'
             + '</form>';
     }
 
@@ -833,12 +838,12 @@ function impShowEq(slot) {
     h += '<div class="imp_tip">' + it.spec + '</div>';
 
     h += '<div class="imp_m_label">Acciones</div>';
-    h += '<a class="imp_btn uneq" href="game.php?page=improvements&mode=doUnequip&unit_id=' + ASTRO_UNIT + '&slot=' + slot + '">🧤 Desequipar (vuelve al Stock sin penalizacion)</a>';
+    h += '<a class="imp_btn uneq" href="game.php?page=improvements&mode=doUnequip&unit_id=' + ASTRO_UNIT + '&slot=' + slot + '"> Desequipar (vuelve al Stock sin penalizacion)</a>';
     h += '<form method="post" action="game.php?page=improvements&mode=doSell" class="imp_row_form" style="margin-top:8px;">'
         + '<input type="hidden" name="item_id" value="' + it.item_id + '">'
         + '<input type="hidden" name="prefer_eq" value="1">'
         + '<input type="hidden" name="quantity" value="1">'
-        + '<button type="submit" class="imp_btn sell">💰 Vender esta unidad · ' + impNum(it.sell_price) + ' MO</button>'
+        + '<button type="submit" class="imp_btn sell"> Vender esta unidad · ' + impNum(it.sell_price) + ' MO</button>'
         + '</form>';
     h += '<div class="imp_m_note">Si la desequipas conservas la mejora con toda su durabilidad y puedes equiparla de nuevo cuando quieras. Al vender da igual si esta equipada o no: mismo precio.</div>';
 
@@ -891,61 +896,63 @@ document.addEventListener('keyup', function(e) {
 <div id="infoModal" class="imp_modal">
     <div class="imp_info_content">
         <span class="imp_modal_close" onclick="document.getElementById('infoModal').style.display='none';">&times;</span>
-        <h2>📖 Guía de Mejoras (v2.4.26)</h2>
+        <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg> Guía de Mejoras (v2.4.26)</h2>
         <ul class="astroimp_modal_list">
             <li>
-                <strong>🧩 10 Ranuras (Slots)</strong>
-                Cada nave y defensa tiene ahora <b>10 ranuras</b> de mejora (antes 4). Instala mejoras desde el Stock con clic en una ranura vacía o con el botón ➕ Instalar.
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4V4a1.5 1.5 0 0 1 3 0v3h4v4h3a1.5 1.5 0 0 1 0 3h-3v4h-4v-3a1.5 1.5 0 0 0-3 0v3H4z"/></svg> 10 Ranuras (Slots)</strong>
+                Cada nave y defensa tiene ahora <b>10 ranuras</b> de mejora (antes 4). Instala mejoras desde el Stock con clic en una ranura vacía o con el botón <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Instalar.
             </li>
             <li>
-                <strong>🧤 Desequipar conserva la durabilidad</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.5-1-6-3.5L2.5 13A1.6 1.6 0 0 1 5 11l3 2"/></svg> Desequipar conserva la durabilidad</strong>
                 Si quitas una mejora de una ranura vuelve a tu Stock <b>sin ninguna penalización</b>, conservando su nivel y su durabilidad. Puedes equiparla de nuevo en la misma o en otra unidad cuando quieras.
             </li>
             <li>
-                <strong>💰 Vender (mismo precio)</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Vender (mismo precio)</strong>
                 El precio de venta es el <b>40% del precio de compra</b> y es el mismo aunque la mejora esté equipada o desequipada. Si vendes una mejora equipada se desequipa sola.
             </li>
             <li>
-                <strong>📈 Progresión escalonada</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Progresión escalonada</strong>
                 Entre las ranuras equipadas solo puede haber <b>1 nivel de diferencia</b> como máximo. En una ranura ocupada solo se puede colocar la mejora del siguiente nivel (la mejora anterior vuelve al Stock completa, no se destruye).
             </li>
             <li>
-                <strong>🛒 Comprar</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</strong>
                 Máximo <b>7 compras por día</b> y <b>5 unidades</b> de cada mejora. El Stock admite hasta <b>30 espacios</b>.
             </li>
             <li>
-                <strong>🔄 Fusionar</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Fusionar</strong>
                 Une 3 mejoras iguales del Stock para obtener 1 mejora de nivel superior (hasta nivel 7).
             </li>
             <li>
-                <strong>⚔️ Ataque</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Ataque</strong>
                 Aumenta el daño base de las armas de tus naves y defensas en combate.
             </li>
             <li>
-                <strong>🛡️ Defensa (Blindaje)</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensa (Blindaje)</strong>
                 Refuerza la estructura de tus unidades y reduce el daño recibido cuando el escudo ya ha sido superado.
             </li>
             <li>
-                <strong>🔵 Escudo</strong>
+                <strong><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#3b82f6"/></svg> Escudo</strong>
                 Aumenta la capacidad de tus escudos: absorben el daño antes de que afecte al blindaje.
             </li>
             <li>
-                <strong>💨 Motriz (Velocidad)</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/></svg> Motriz (Velocidad)</strong>
                 Mejora los motores y reduce el tiempo de vuelo de tus flotas.
             </li>
             <li>
-                <strong>📦 Logística (Capacidad de Carga)</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Logística (Capacidad de Carga)</strong>
                 Amplía la bodega de carga: transporta más recursos en cada viaje.
             </li>
             <li>
-                <strong>🔄 Cadencia</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Cadencia</strong>
                 Aumenta la velocidad de recarga y la probabilidad de disparos adicionales en la misma ronda.
             </li>
             <li>
-                <strong>🎯 Precisión</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Precisión</strong>
                 Mejora la puntería de los artilleros y reduce el desperdicio de daño contra escudos enemigos.
             </li>
         </ul>
     </div>
 </div>
+</div>
+
 {/block}

@@ -12,7 +12,7 @@
  *   - Launcher para Linux + el script instalar-linux.sh
  *     (AstroIO-Launcher-linux / instalar-linux.sh)
  *
- * ✅ La versión de la APK y de los launchers se lee DIRECTO de
+ * La versión de la APK y de los launchers se lee DIRECTO de
  *    apk/version.json (igual que la página de descargas del login,
  *    ShowDownloadsPage: las dos trabajan a la par). El workflow de
  *    GitHub Actions genera ese archivo con versiones, URLs y
@@ -48,7 +48,7 @@ class ShowDescargasPage extends AbstractGamePage
 	public function __construct()
 	{
 		parent::__construct();
-		// ✅ BORRADA LA LÍNEA $this->setWindow('normal'); 
+		// BORRADA LA LÍNEA $this->setWindow('normal'); 
         // para que herede el menú de la izquierda y la barra de recursos
 	}
 
@@ -101,7 +101,7 @@ class ShowDescargasPage extends AbstractGamePage
 
 		// instalar-linux.sh vive en la MISMA carpeta del servidor que el
 		// launcher Linux: se deriva de su URL (no está en version.json).
-		// 🔧 FIX: Cambiado el delimitador de '#' a '~' para evitar el error
+		// FIX: Cambiado el delimitador de '#' a '~' para evitar el error
 		// "Unknown modifier ']'" causado por el '#' dentro de [?#].
 		$data['linuxShUrl'] = preg_replace(
 			'~/AstroIO-Launcher-linux([?#].*)?$~',

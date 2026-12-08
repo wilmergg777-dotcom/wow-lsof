@@ -501,30 +501,30 @@ class MissionCasePveBastion extends MissionFunctions implements Mission
             $coord = "{$ghost['galaxy']}:{$ghost['system']}:{$ghost['planet']}";
 
             $body  = "<div style='padding:12px;background:#0a1a2e;border-left:4px solid #44aaff;border-radius:6px;color:#e0e0e0;'>";
-            $body .= "<h2 style='color:#99ddff;margin:0 0 10px;'>⚓ REFUERZOS ENTREGADOS</h2>";
+            $body .= "<h2 style='color:#99ddff;margin:0 0 10px;'> REFUERZOS ENTREGADOS</h2>";
             $body .= "<p>Tus naves han llegado al bastión de <b>[" . htmlspecialchars($allyTag) . "] " . htmlspecialchars($allyName) . "</b>.</p>";
             $body .= "<div style='background:#0a0a1a;border-left:3px solid #ffaa33;padding:10px;margin:12px 0;border-radius:4px;'>";
-            $body .= "<p style='margin:0 0 6px;font-size:11px;color:#9ca3af;'>📍 BASTIÓN</p>";
+            $body .= "<p style='margin:0 0 6px;font-size:11px;color:#9ca3af;'> BASTIÓN</p>";
             $body .= "<p style='font-size:18px;color:#ffaa33;font-weight:bold;margin:0;'>{$coord}</p>";
             $body .= "</div>";
             $body .= "<table style='width:100%;font-size:12px;color:#d1d5db;'>";
-            $body .= "<tr><td>🚀 Naves enviadas:</td><td align='right'><b>" . number_format($shipsSent) . "</b></td></tr>";
+            $body .= "<tr><td> Naves enviadas:</td><td align='right'><b>" . number_format($shipsSent) . "</b></td></tr>";
             if ($metal > 0 || $crystal > 0 || $deuterium > 0) {
-                $body .= "<tr><td>💰 Recursos:</td><td align='right'>";
-                if ($metal > 0)     $body .= "🔩 " . number_format($metal) . " ";
-                if ($crystal > 0)   $body .= "💠 " . number_format($crystal) . " ";
-                if ($deuterium > 0) $body .= "⚗️ " . number_format($deuterium);
+                $body .= "<tr><td> Recursos:</td><td align='right'>";
+                if ($metal > 0) $body .= " " . number_format($metal) . " ";
+                if ($crystal > 0) $body .= " " . number_format($crystal) . " ";
+                if ($deuterium > 0) $body .= " " . number_format($deuterium);
                 $body .= "</td></tr>";
             }
-            $body .= "<tr><td>💚 HP del Bastión:</td><td align='right'><b>" . number_format((int) $ghost['hp_current']) . " / " . number_format((int) $ghost['hp_max']) . "</b></td></tr>";
+            $body .= "<tr><td> HP del Bastión:</td><td align='right'><b>" . number_format((int) $ghost['hp_current']) . " / " . number_format((int) $ghost['hp_max']) . "</b></td></tr>";
             $body .= "</table>";
-            $body .= "<p style='font-size:11px;color:#9ca3af;margin-top:12px;'>🛡️ Tus naves defenderán el bastión hasta el final del torneo. Los sobrevivientes serán devueltos a tu planeta principal al terminar el evento.</p>";
+            $body .= "<p style='font-size:11px;color:#9ca3af;margin-top:12px;'> Tus naves defenderán el bastión hasta el final del torneo. Los sobrevivientes serán devueltos a tu planeta principal al terminar el evento.</p>";
             $body .= "<p style='font-size:10px;color:#6b7280;margin-top:10px;'>Panel: <a href='game.php?page=pve&mode=bastion' style='color:#99ddff;'>game.php?page=pve&mode=bastion</a></p>";
             $body .= "</div>";
 
             PlayerUtil::sendMessage(
                 (int) $user['id'], 0, 'Bastión Asediado', 3,
-                '⚓ Refuerzos entregados — [' . $coord . ']',
+                ' Refuerzos entregados — [' . $coord . ']',
                 $body,
                 TIMESTAMP, null, 1, $user['universe'] ?? Universe::current()
             );

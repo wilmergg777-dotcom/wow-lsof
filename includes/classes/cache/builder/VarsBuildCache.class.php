@@ -104,7 +104,7 @@ class VarsBuildCache implements BuildCache
                                 902     => $varsRow['production902'],
                                 903     => $varsRow['production903'],
                                 911     => $varsRow['production911'],
-                                // 🆕 v2.4.0 — Recursos nuevos (mina de Norio 7 / Mina de Germanio 17)
+                                // v2.4.0 — Recursos nuevos (mina de Norio 7 / Mina de Germanio 17)
                                 932     => $varsRow['production932'],
                                 933     => $varsRow['production933'],
                         );
@@ -113,12 +113,12 @@ class VarsBuildCache implements BuildCache
                                 901     => $varsRow['storage901'],
                                 902     => $varsRow['storage902'],
                                 903     => $varsRow['storage903'],
-                                // 🆕 v2.4.0 — Almacenes de Norio (25) / Germanio (26)
+                                // v2.4.0 — Almacenes de Norio (25) / Germanio (26)
                                 932     => $varsRow['storage932'],
                                 933     => $varsRow['storage933'],
                         );
                         
-                        // 🆕 FIX: Forzar que las minas 7 (Norio) y 17 (Germanio) se consideren productoras
+                        // FIX: Forzar que las minas 7 (Norio) y 17 (Germanio) se consideren productoras
                         // para que consuman energía y salgan en la lista de producción.
                         if(array_filter($ProdGrid[$varsRow['elementID']]['production']) || in_array($varsRow['elementID'], array(7, 17)))
                                 $reslist['prod'][]              = $varsRow['elementID'];
@@ -178,13 +178,13 @@ class VarsBuildCache implements BuildCache
                         'resource'              => $resource,
                         'pricelist'             => $pricelist,
                         'requeriments'  => $requeriments,
-                        // ✅ AstroIO v2.4.30 — firma de la BD guardada DENTRO de la caché
+                        // AstroIO v2.4.30 — firma de la BD guardada DENTRO de la caché
                         'astrosig'      => self::dbSignature(),
                 );
         }
         
         /* ═════════════════════════════════════════════════════════════
-           ✅ AstroIO v2.4.30 — FIRMA ligera de las tablas de VARS
+           AstroIO v2.4.30 — FIRMA ligera de las tablas de VARS
            2 consultas minúsculas (tabla vars ~100 filas): si cambia
            cualquier elemento, nivel o requisito, la firma cambia y el
            juego regenera la caché automáticamente (includes/vars.php).
@@ -199,7 +199,7 @@ class VarsBuildCache implements BuildCache
                 $req    = $db->nativeQuery('SELECT COUNT(*) AS rc, COALESCE(SUM(requireLevel),0) AS rl FROM %%VARS_REQUIRE%%;');
                 $req    = $req[0];
 
-                // 🆕 v2.4.31 — incluir vars_rapidfire en la firma: si se añaden
+                // v2.4.31 — incluir vars_rapidfire en la firma: si se añaden
                 // filas de fuego rápido (ej. Taladrador de Norio 234 con las
                 // mismas entradas que el Satélite Solar 212), la caché debe
                 // regenerarse sola o el combate seguiría usando los 'sd' viejos.

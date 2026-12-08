@@ -25,7 +25,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 {include file="overall_header.tpl"}
 
 {* ================================================== *}
-{* ⚔️ ADMIN — GESTIÓN DE GUERRA WAR                    *}
+{*  ADMIN — GESTIÓN DE GUERRA WAR                    *}
 {* ================================================== *}
 
 <style>
@@ -294,31 +294,31 @@ select option { background:#0f172a; color:#cbd5e1 }
 <div class="astrowara_wrap">
 <div class="astrowara_panel">
 
-    <div class="astrowara_title">⚔️ Gestión de Guerra WAR</div>
+    <div class="astrowara_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Gestión de Guerra WAR</div>
 
     <div style="text-align:center;padding:4px 0 8px;">
         <a href="admin.php?page=warconfig" class="astrowara_tab" style="display:inline-block;padding:6px 14px;border:1px solid rgba(0,224,255,.4);border-radius:6px;color:#00e0ff;text-decoration:none;font-weight:700;">
-            ⚙️ Configuración completa WAR (canje, reglas, inscripción, tienda, emblemas)
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Configuración completa WAR (canje, reglas, inscripción, tienda, emblemas)
         </a>
     </div>
 
     {if $war_msg}
-        <div class="astrowara_msg">✅ {$war_msg}</div>
+        <div class="astrowara_msg"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> {$war_msg}</div>
     {/if}
 
     {* ============================================ *}
     {* ESTADO DE LA TEMPORADA                       *}
     {* ============================================ *}
-    <div class="astrowara_section">📌 Estado de la Temporada</div>
+    <div class="astrowara_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 2 2v2H6v-2l2-2z"/></svg> Estado de la Temporada</div>
 
     <div class="astrowara_row">
         Estado:
         {if $war_season.estado == 'activa' && !$war_season.pausada}
-            <span class="astrowara_badge astrowara_badge-activa">✅ ACTIVA</span>
+            <span class="astrowara_badge astrowara_badge-activa"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ACTIVA</span>
         {elseif $war_season.estado == 'activa' && $war_season.pausada}
-            <span class="astrowara_badge astrowara_badge-pausada">⏸️ PAUSADA</span>
+            <span class="astrowara_badge astrowara_badge-pausada"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> PAUSADA</span>
         {else}
-            <span class="astrowara_badge astrowara_badge-cerrada">❌ SIN TEMPORADA</span>
+            <span class="astrowara_badge astrowara_badge-cerrada"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> SIN TEMPORADA</span>
         {/if}
     </div>
 
@@ -326,13 +326,13 @@ select option { background:#0f172a; color:#cbd5e1 }
         Nombre: <b>{if $war_season.nombre_temporada}{$war_season.nombre_temporada}{else}—{/if}</b>
     </div>
     <div class="astrowara_row">
-        🗓️ Duración temporada: <b>{$war_season.duracion_horas} horas</b>
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M13 14h3"/></svg> Duración temporada: <b>{$war_season.duracion_horas} horas</b>
     </div>
     <div class="astrowara_row">
-        ⚔️ Duración de cada batalla: <b>{$war_season.duracion_batalla_horas} horas</b>
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Duración de cada batalla: <b>{$war_season.duracion_batalla_horas} horas</b>
     </div>
     <div class="astrowara_row">
-        ⏱️ Cooldown entre guerras: <b>{$war_season.cooldown_horas} horas</b>
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Cooldown entre guerras: <b>{$war_season.cooldown_horas} horas</b>
     </div>
 
     {if $war_season.fecha_inicio}
@@ -346,31 +346,31 @@ select option { background:#0f172a; color:#cbd5e1 }
             Finaliza: <b>{$war_season.fecha_fin|date_format:"%d/%m/%Y %H:%M"}</b>
         </div>
         <div class="astrowara_row">
-            ⏳ Faltan: <b id="astrowara_countdown">calculando...</b>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Faltan: <b id="astrowara_countdown">calculando...</b>
         </div>
     {/if}
 
     <div class="astrowara_row">
-        🏦 Retiros habilitados:
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Retiros habilitados:
         <b>{if $war_season.retiros_habilitados}SÍ{else}NO{/if}</b>
     </div>
 
     {* ============================================ *}
     {* ACCIONES                                     *}
     {* ============================================ *}
-    <div class="astrowara_section">🎮 Acciones</div>
+    <div class="astrowara_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="6"/><path d="M6 13h4M8 11v4"/><path d="M15 11h.01M18 13h.01"/></svg> Acciones</div>
 
     {if $war_season.estado != 'activa'}
         {* FORMULARIO: Activar temporada con 3 duraciones *}
         <form method="post" action="admin.php?page=war&mode=activate" class="astrowara_form">
 
             <div class="astrowara_form_row">
-                <label>📛 Nombre de la temporada</label>
+                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Nombre de la temporada</label>
                 <input type="text" name="nombre" value="Guerra Galactica" maxlength="80" placeholder="Ej: Guerra Galactica">
             </div>
 
             <div class="astrowara_form_row">
-                <label>🗓️ Duración de la TEMPORADA</label>
+                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M13 14h3"/></svg> Duración de la TEMPORADA</label>
                 <select name="horas" id="astrowara_horas_select" onchange="astrowara_toggleCustom();">
                     <option value="7">7 horas (default)</option>
                     <option value="24">24 horas (1 día)</option>
@@ -390,32 +390,32 @@ select option { background:#0f172a; color:#cbd5e1 }
             </div>
 
             <div class="astrowara_form_row">
-                <label>⚔️ Duración de cada BATALLA (horas)</label>
+                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Duración de cada BATALLA (horas)</label>
                 <input type="number" name="dur_batalla" value="7" min="1" max="168" placeholder="7">
                 <div class="astrowara_form_row_hint">Default: 7h · Rango: 1h a 168h (7 días)</div>
             </div>
 
             <div class="astrowara_form_row">
-                <label>⏱️ COOLDOWN entre guerras por alianza (horas)</label>
+                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> COOLDOWN entre guerras por alianza (horas)</label>
                 <input type="number" name="cooldown" value="7" min="0" max="168" placeholder="7">
                 <div class="astrowara_form_row_hint">Default: 7h · Rango: 0h a 168h (7 días)</div>
             </div>
 
             <div style="text-align:center;margin-top:12px;">
-                <button type="submit" class="astrowara_btn astrowara_btn-ok">▶️ Activar temporada</button>
+                <button type="submit" class="astrowara_btn astrowara_btn-ok"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg> Activar temporada</button>
             </div>
         </form>
     {else}
         {* BOTONES: Pausar / Reanudar / Cerrar *}
         <div style="text-align:center;">
             {if $war_season.pausada}
-                <a href="admin.php?page=war&mode=resume" class="astrowara_btn astrowara_btn-ok">▶️ Reanudar</a>
+                <a href="admin.php?page=war&mode=resume" class="astrowara_btn astrowara_btn-ok"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg> Reanudar</a>
             {else}
-                <a href="admin.php?page=war&mode=pause" class="astrowara_btn astrowara_btn-warn">⏸️ Pausar</a>
+                <a href="admin.php?page=war&mode=pause" class="astrowara_btn astrowara_btn-warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> Pausar</a>
             {/if}
             <a href="admin.php?page=war&mode=close" class="astrowara_btn astrowara_btn-danger"
                onclick="return confirm('¿Cerrar la temporada? Se habilitaran los retiros.');">
-                ⛔ Cerrar temporada
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> Cerrar temporada
             </a>
         </div>
     {/if}
@@ -424,14 +424,14 @@ select option { background:#0f172a; color:#cbd5e1 }
     <div style="text-align:center;margin-top:6px;">
         <a href="admin.php?page=war&mode=reset" class="astrowara_btn astrowara_btn-danger"
            onclick="return confirm('¿RESETEAR TODO? Se borraran puntos, cofres, batallas e historial. NO se puede deshacer.');">
-            🔄 Resetear todo
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Resetear todo
         </a>
     </div>
 
     {* ============================================ *}
     {* BATALLAS EN CURSO                            *}
     {* ============================================ *}
-    <div class="astrowara_section">⚔️ Batallas en curso</div>
+    <div class="astrowara_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Batallas en curso</div>
 
     {if count($war_battles) > 0}
         <table class="astrowara_table">
@@ -449,27 +449,27 @@ select option { background:#0f172a; color:#cbd5e1 }
                 {foreach $war_battles as $b}
                     <tr>
                         <td>#{$b.id}</td>
-                        <td>🏰 {$b.atacante_nombre}</td>
-                        <td>🏰 {$b.defensor_nombre}</td>
+                        <td><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> {$b.atacante_nombre}</td>
+                        <td><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> {$b.defensor_nombre}</td>
                         <td style="font-size:10px;">{if $b.clima_nombre}{$b.clima_nombre}{else}—{/if}</td>
                         <td style="font-size:10px;">{$b.fin|date_format:"%d/%m %H:%M"}</td>
                         <td>
                             <a href="admin.php?page=war&view={$b.id}#participants"
                                class="astrowara_btn astrowara_btn-tiny"
                                title="Ver participantes">
-                                👁️ Ver ({$b.participants_count})
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> Ver ({$b.participants_count})
                             </a>
                             <a href="admin.php?page=war&mode=finish_battle&id={$b.id}"
                                class="astrowara_btn astrowara_btn-ok astrowara_btn-tiny"
                                onclick="return confirm('¿Forzar el fin de la batalla #{$b.id}? Se ejecutara el combate AHORA.');"
                                title="Forzar finalizacion inmediata">
-                                ⚡ Finalizar
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Finalizar
                             </a>
                             <a href="admin.php?page=war&mode=cancel_battle&id={$b.id}"
                                class="astrowara_btn astrowara_btn-danger astrowara_btn-tiny"
                                onclick="return confirm('¿Cancelar la batalla #{$b.id}? No se devolveran naves.');"
                                title="Cancelar batalla">
-                                ❌ Cancelar
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar
                             </a>
                         </td>
                     </tr>
@@ -487,11 +487,11 @@ select option { background:#0f172a; color:#cbd5e1 }
         <a name="participants"></a>
         <div class="astrowara_participants_box">
             <div class="astrowara_participants_title">
-                👥 Participantes de la batalla #{$war_view_battle.id}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> Participantes de la batalla #{$war_view_battle.id}
             </div>
 
             <div class="astrowara_row" style="margin-bottom:8px;">
-                🏰 <b>{$war_view_battle.atacante_nombre}</b> vs 🏰 <b>{$war_view_battle.defensor_nombre}</b>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> <b>{$war_view_battle.atacante_nombre}</b> vs <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> <b>{$war_view_battle.defensor_nombre}</b>
                 &nbsp;·&nbsp;
                 Estado:
                 {if $war_view_battle.estado == 'en_curso'}
@@ -508,18 +508,18 @@ select option { background:#0f172a; color:#cbd5e1 }
                     <div class="astrowara_participant_row {if $vp.es_atacante}atacante{else}defensor{/if}">
                         <div class="astrowara_participant_head">
                             <span class="astrowara_participant_user">
-                                👤 {if $vp.username}{$vp.username}{else}User #{$vp.user_id}{/if}
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {if $vp.username}{$vp.username}{else}User #{$vp.user_id}{/if}
                             </span>
                             <span class="astrowara_participant_side {if $vp.es_atacante}atacante{else}defensor{/if}">
                                 {if $vp.es_atacante}ATACANTE{else}DEFENSOR{/if}
                             </span>
                         </div>
                         <div class="astrowara_participant_totals">
-                            📦 Naves: <b>{$vp.total_naves}</b>
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Naves: <b>{$vp.total_naves}</b>
                             &nbsp;·&nbsp;
-                            🛡️ Defensas: <b>{$vp.total_defensas}</b>
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensas: <b>{$vp.total_defensas}</b>
                             &nbsp;·&nbsp;
-                            📅 {$vp.fecha_envio|date_format:"%d/%m %H:%M"}
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$vp.fecha_envio|date_format:"%d/%m %H:%M"}
                         </div>
 
                         {if count($vp.naves_arr) > 0}
@@ -546,7 +546,7 @@ select option { background:#0f172a; color:#cbd5e1 }
             {/if}
 
             <div style="text-align:center;margin-top:10px;">
-                <a href="admin.php?page=war" class="astrowara_btn astrowara_btn-tiny">❌ Cerrar vista</a>
+                <a href="admin.php?page=war" class="astrowara_btn astrowara_btn-tiny"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cerrar vista</a>
             </div>
         </div>
     {/if}
@@ -554,7 +554,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     {* ============================================ *}
     {* BATALLAS FINALIZADAS RECIENTES               *}
     {* ============================================ *}
-    <div class="astrowara_section">📜 Batallas finalizadas (últimas 10)</div>
+    <div class="astrowara_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Batallas finalizadas (últimas 10)</div>
 
     {if count($war_battles_fin) > 0}
         <table class="astrowara_table">
@@ -572,8 +572,8 @@ select option { background:#0f172a; color:#cbd5e1 }
                 {foreach $war_battles_fin as $b}
                     <tr>
                         <td>#{$b.id}</td>
-                        <td>🏰 {$b.atacante_nombre}</td>
-                        <td>🏰 {$b.defensor_nombre}</td>
+                        <td><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> {$b.atacante_nombre}</td>
+                        <td><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> {$b.defensor_nombre}</td>
                         <td>
                             {if $b.resultado_final == 'victoria_atacante'}
                                 <span class="astrowara_badge astrowara_badge-win">Victoria A.</span>
@@ -591,7 +591,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                         <td>
                             <a href="admin.php?page=war&view={$b.id}#participants"
                                class="astrowara_btn astrowara_btn-tiny">
-                                👁️ Ver
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> Ver
                             </a>
                         </td>
                     </tr>
@@ -605,7 +605,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     {* ============================================ *}
     {* TOP 10 RANKING                               *}
     {* ============================================ *}
-    <div class="astrowara_section">🏆 Top 10 Ranking (temporada actual)</div>
+    <div class="astrowara_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Top 10 Ranking (temporada actual)</div>
 
     {if count($war_ranking) > 0}
         <table class="astrowara_table">
@@ -635,7 +635,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     {* ============================================ *}
     {* HISTORIAL DE TEMPORADAS                      *}
     {* ============================================ *}
-    <div class="astrowara_section">📜 Historial de temporadas</div>
+    <div class="astrowara_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de temporadas</div>
 
     {if count($war_historial) > 0}
         <table class="astrowara_table">
@@ -668,7 +668,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     {* BOTÓN VOLVER                                 *}
     {* ============================================ *}
     <div class="astrowara_actions">
-        <a href="admin.php" class="astrowara_btn">◀️ Volver al panel</a>
+        <a href="admin.php" class="astrowara_btn"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4 6 12l12 8z"/></svg> Volver al panel</a>
     </div>
 
 </div>

@@ -6,13 +6,13 @@
  *  Compatible con 2Moons 2.0.git (PDO)
  *
  *  Pestañas:
- *   - 📦 Ofertas (CRUD + activar/desactivar + duración)
- *   - 💾 Plantillas (guardar/cargar/renombrar/borrar)
- *   - 📜 Historial (compras de todos los jugadores)
+ * - Ofertas (CRUD + activar/desactivar + duración)
+ * - Plantillas (guardar/cargar/renombrar/borrar)
+ * - Historial (compras de todos los jugadores)
  *
  *  Extras:
- *   - 🔄 Rollback del último cambio (auto-snapshot)
- *   - ⏰ Soporte para ofertas temporales (7, 15, 29 días)
+ * - Rollback del último cambio (auto-snapshot)
+ * - Soporte para ofertas temporales (7, 15, 29 días)
  *
  *  FIX 2026-10-18:
  *   - HTTP::_GP ahora recibe `true` como tercer parámetro para forzar
@@ -62,7 +62,7 @@ function ShowShopAdmin()
             'orden'       => (int)HTTP::_GP('orden', 0),
             'duracion'    => (int)HTTP::_GP('duracion', 0),
         ));
-        $message = '✅ Oferta creada correctamente.';
+        $message = ' Oferta creada correctamente.';
         $msgType = 'success';
     }
 
@@ -84,7 +84,7 @@ function ShowShopAdmin()
                 'orden'       => (int)HTTP::_GP('orden', 0),
                 'duracion'    => (int)HTTP::_GP('duracion', 0),
             ));
-            $message = '✅ Oferta actualizada.';
+            $message = ' Oferta actualizada.';
             $msgType = 'success';
         }
     }
@@ -95,7 +95,7 @@ function ShowShopAdmin()
         if ($id > 0) {
             ShopHelper::createAutosave('Antes de borrar oferta #'.$id, (int)$USER['id']);
             ShopHelper::deleteOffer($id);
-            $message = '🗑️ Oferta borrada.';
+            $message = ' Oferta borrada.';
             $msgType = 'success';
         }
     }
@@ -106,7 +106,7 @@ function ShowShopAdmin()
         if ($id > 0) {
             ShopHelper::createAutosave('Antes de toggle oferta #'.$id, (int)$USER['id']);
             ShopHelper::toggleOffer($id);
-            $message = '🔄 Oferta actualizada.';
+            $message = ' Oferta actualizada.';
             $msgType = 'success';
         }
     }
@@ -117,10 +117,10 @@ function ShowShopAdmin()
         $desc   = HTTP::_GP('template_desc', '', true);
         if (!empty($nombre)) {
             ShopHelper::saveTemplate($nombre, $desc, (int)$USER['id']);
-            $message = '💾 Plantilla guardada: '.htmlspecialchars($nombre);
+            $message = ' Plantilla guardada: '.htmlspecialchars($nombre);
             $msgType = 'success';
         } else {
-            $message = '❌ El nombre de la plantilla no puede estar vacío.';
+            $message = ' El nombre de la plantilla no puede estar vacío.';
             $msgType = 'error';
         }
     }
@@ -129,10 +129,10 @@ function ShowShopAdmin()
     if ($mode === 'loadTemplate') {
         $id = (int)HTTP::_GP('id', 0);
         if ($id > 0 && ShopHelper::loadTemplate($id)) {
-            $message = '📥 Plantilla cargada. Todas las ofertas fueron reemplazadas.';
+            $message = ' Plantilla cargada. Todas las ofertas fueron reemplazadas.';
             $msgType = 'success';
         } else {
-            $message = '❌ No se pudo cargar la plantilla.';
+            $message = ' No se pudo cargar la plantilla.';
             $msgType = 'error';
         }
     }
@@ -144,7 +144,7 @@ function ShowShopAdmin()
         $desc = HTTP::_GP('template_desc', '', true);
         if ($id > 0 && !empty($nom)) {
             ShopHelper::renameTemplate($id, $nom, $desc);
-            $message = '✏️ Plantilla renombrada.';
+            $message = ' Plantilla renombrada.';
             $msgType = 'success';
         }
     }
@@ -154,7 +154,7 @@ function ShowShopAdmin()
         $id = (int)HTTP::_GP('id', 0);
         if ($id > 0) {
             ShopHelper::deleteTemplate($id);
-            $message = '🗑️ Plantilla borrada.';
+            $message = ' Plantilla borrada.';
             $msgType = 'success';
         }
     }
@@ -162,10 +162,10 @@ function ShowShopAdmin()
     // ---------- ROLLBACK ----------
     if ($mode === 'rollback') {
         if (ShopHelper::restoreLastAutosave()) {
-            $message = '🔄 Rollback aplicado correctamente.';
+            $message = ' Rollback aplicado correctamente.';
             $msgType = 'success';
         } else {
-            $message = '❌ No hay auto-snapshot disponible.';
+            $message = ' No hay auto-snapshot disponible.';
             $msgType = 'error';
         }
     }
@@ -282,7 +282,7 @@ function ShowShopAdmin()
         if ($editId > 0) {
             $editOffer = ShopHelper::getOffer($editId);
 
-            // ✅ FIX: Calcular expira_fmt para la oferta en edición
+            // FIX: Calcular expira_fmt para la oferta en edición
             if ($editOffer) {
                 $expEn = (int)($editOffer['expira_en'] ?? 0);
                 $editOffer['expira_fmt'] = '—';

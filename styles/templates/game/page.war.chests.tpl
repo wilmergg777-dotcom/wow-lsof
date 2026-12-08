@@ -23,10 +23,10 @@
 {/literal}
 
 {* ============================================ *}
-{* ⚔️ TAB: MIS COFRES DE GUERRA                 *}
+{*  TAB: MIS COFRES DE GUERRA                 *}
 {* ============================================ *}
 
-<div class="astrowar_section">🎁 Mis Cofres de Guerra</div>
+<div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Mis Cofres de Guerra</div>
 
 {* ============================================ *}
 {* INFO TOTAL                                    *}
@@ -48,14 +48,14 @@
 
             {* Icono del cofre *}
             <div class="astrowar_chest_img">
-                {if $c.tipo == 'I'}📦
-                {elseif $c.tipo == 'II'}📦
-                {elseif $c.tipo == 'III'}📦
-                {elseif $c.tipo == 'IV'}🎁
-                {elseif $c.tipo == 'V'}🎁
-                {elseif $c.tipo == 'VI'}💎
-                {elseif $c.tipo == 'VII'}👑
-                {else}📦
+                {if $c.tipo == 'I'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                {elseif $c.tipo == 'II'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                {elseif $c.tipo == 'III'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                {elseif $c.tipo == 'IV'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+                {elseif $c.tipo == 'V'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+                {elseif $c.tipo == 'VI'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg>
+                {elseif $c.tipo == 'VII'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg>
+                {else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
                 {/if}
             </div>
 
@@ -63,7 +63,7 @@
             <div class="astrowar_chest_name">
                 Cofre {$c.tipo}
                 {if $c.rarro}
-                    <span class="astrowar_chest_rare" title="¡Contiene al menos 1 cofre raro!">⭐</span>
+                    <span class="astrowar_chest_rare" title="¡Contiene al menos 1 cofre raro!"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span>
                 {/if}
             </div>
 
@@ -96,7 +96,7 @@
                             class="astrowar_chest_btn"
                             disabled
                             title="Próximamente podrás abrir tus cofres">
-                        🔒 ABRIR
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ABRIR
                     </button>
                 {else}
                     <span class="astrowar_chest_none">—</span>
@@ -111,7 +111,7 @@
 {* AVISO — Próximamente abrir cofres             *}
 {* ============================================ *}
 <div class="astrowar_warn" style="margin-top:14px;text-align:center;">
-    🔧 <b>Función de abrir cofres próximamente.</b><br>
+    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> <b>Función de abrir cofres próximamente.</b><br>
     <span style="font-size:10.5px;">
         Los cofres se acumulan por ahora y se podrán abrir en una próxima actualización.
         Contendrán recursos según su tier.
@@ -121,7 +121,7 @@
 {* ============================================ *}
 {* TABLA DE CONTENIDO POR TIER (informativo)    *}
 {* ============================================ *}
-<div class="astrowar_section" style="margin-top:16px;">📋 Contenido estimado por tier</div>
+<div class="astrowar_section" style="margin-top:16px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Contenido estimado por tier</div>
 
 <table class="astrowar_table astrowar_chest_table">
     <thead>
@@ -145,7 +145,7 @@
 </table>
 
 <div class="astrowar_empty" style="margin-top:10px;font-size:10px;">
-    💡 Los valores son estimados. El contenido final puede variar.
+    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Los valores son estimados. El contenido final puede variar.
 </div>
 
 <style>

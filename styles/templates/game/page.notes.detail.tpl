@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_notes}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO NOTES DETAIL v2.1 — Estilo FleetTable compacto
@@ -199,7 +204,7 @@
 	<div class="astrontd_panel">
 
 		<span class="astrontd_section_title">
-			{if $noteDetail.id == 0}📝 {$LNG.nt_create_note}{else}✏ {$LNG.nt_edit_note}{/if}
+			{if $noteDetail.id == 0}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> {$LNG.nt_create_note}{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg> {$LNG.nt_edit_note}{/if}
 		</span>
 
 		<form action="?page=notes&amp;mode=insert" method="post">
@@ -236,7 +241,7 @@
 			<div class="astrontd_footer">
 				<div style="flex-grow:1; align-self:center;">
 					<a href="game.php?page=notes" class="astrontd_label" style="padding:0;">
-						<span style="display:inline-block;color:#66ff99;text-decoration:none;font-weight:700;font-size:10.5px;padding:3px 10px;border:1px solid rgba(102,255,153,0.35);border-radius:4px;background:rgba(102,255,153,0.05);">← {$LNG.nt_back}</span>
+						<span style="display:inline-block;color:#66ff99;text-decoration:none;font-weight:700;font-size:10.5px;padding:3px 10px;border:1px solid rgba(102,255,153,0.35);border-radius:4px;background:rgba(102,255,153,0.05);"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> {$LNG.nt_back}</span>
 					</a>
 				</div>
 				<input type="reset" value="{$LNG.nt_reset}" class="astrontd_reset_btn">
@@ -246,6 +251,8 @@
 		</form>
 
 	</div>
+
+</div>
 
 </div>
 

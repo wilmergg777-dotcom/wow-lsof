@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.bugreport.new.tpl === *}
 {literal}
 <style>
@@ -27,7 +32,7 @@
 {* ══════════════════════════════════════════════════════════════
    ASTRO BUG REPORT v3.0 — Nuevo Reporte (Paso 1: Categoría)
    Prefijo: .astrobug_
-   Acento del módulo: 🟡 Dorado (#ffaa33)
+   Acento del módulo: Dorado (#ffaa33)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Sub-cajas con borde cyan sutil + hover translateY
@@ -233,7 +238,7 @@
 
     <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-bug"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13.12H3"/><path d="M21 5c0 2.1-1.6 3.8-3.53 4"/><path d="M21 13.12h-3"/></svg></div>
         <div class="aui_hero_title">
             <h2>NUEVO REPORTE DE BUG</h2>
             <div class="sub">Paso 1 de 2 &mdash; &iquest;D&oacute;nde encontraste el bug? Seleccion&aacute; el &aacute;rea</div>
@@ -251,8 +256,10 @@
     </div>
 
     <div class="astrobug_actions">
-        <a href="game.php?page=bugreport" class="astrobug_btn_gris">← Cancelar</a>
+        <a href="game.php?page=bugreport" class="astrobug_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Cancelar</a>
     </div>
+
+</div>
 
 </div>
 

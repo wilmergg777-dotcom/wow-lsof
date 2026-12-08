@@ -20,7 +20,7 @@ function ShowMenuPage()
         global $USER, $LNG;
         $template       = new template();
 
-        /* v2.5.1 — Contador del botón único "🛠️ Centro de Soporte":
+        /* v2.5.1 — Contador del botón único " Centro de Soporte":
            tickets abiertos + bugs pendientes + sugerencias en revisión.
            Si las tablas de bugs/sugerencias aún no existen (SQL sin ejecutar),
            no rompe el menú: cuenta solo los tickets. */

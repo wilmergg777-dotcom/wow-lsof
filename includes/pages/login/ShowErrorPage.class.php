@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v2.9 — Fix orden de argumentos en printError()
+ * AstroIO v2.9 — Fix orden de argumentos en printError()
  *    Antes: printMessage($Message, $fullSide, $redirect)
  *    Ahora: printMessage($Message, null, $redirect, $fullSide)
  */
@@ -35,7 +35,7 @@ class ShowErrorPage extends AbstractLoginPage
 	static function printError($Message, $fullSide = true, $redirect = NULL)
 	{
 		$pageObj	= new self;
-		// ✅ FIX: pasar argumentos en el ORDEN CORRECTO
+		// FIX: pasar argumentos en el ORDEN CORRECTO
 		// printMessage($message, $redirectButtons, $redirect, $fullSide)
 		$pageObj->printMessage($Message, null, $redirect, $fullSide);
 	}

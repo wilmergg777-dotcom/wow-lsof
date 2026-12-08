@@ -522,7 +522,7 @@ class PVEEmpireHelper
 	 * Si el imperio tiene un fantasma con naves reales, esas mandan.
 	 * Si no, se usa el método legacy (basado en HP).
 	 *
-	 * ✅ FIX v3.3: Las naves se leen desde %%PLANETS%% (columnas directas)
+	 * FIX v3.3: Las naves se leen desde %%PLANETS%% (columnas directas)
 	 *              ya que NO existe una tabla uni1_ships en este fork.
 	 */
 	public static function buildEmpireFleet($empire)
@@ -533,7 +533,7 @@ class PVEEmpireHelper
 		if (!empty($empire['ghost_user_id'])) {
 			$db = Database::get();
 			
-			// ✅ Las naves están como COLUMNAS en la tabla %%PLANETS%%
+			// Las naves están como COLUMNAS en la tabla %%PLANETS%%
 			$row = $db->selectSingle(
 				"SELECT * FROM %%PLANETS%% 
 				 WHERE id_owner = :uid AND planet_type = 1 
@@ -542,7 +542,7 @@ class PVEEmpireHelper
 			);
 
 			if (!empty($row)) {
-				// ✅ Mapeo de columna → ID de nave (2Moons estándar)
+				// Mapeo de columna → ID de nave (2Moons estándar)
 				$shipColumns = array(
 					202 => 'small_ship_cargo',
 					203 => 'big_ship_cargo',
@@ -625,7 +625,7 @@ class PVEEmpireHelper
 			return array('new_hp' => 0, 'destroyed' => false);
 		}
 
-		// ✅ v3.8 — UPDATE atómico:
+		// v3.8 — UPDATE atómico:
 		//  - GREATEST(0, current_hp - :dmg) hace el decremento en SQL: antes
 		//    el HP se leía en PHP y se escribía el resultado (read-modify-
 		//    write), así que dos ataques concurrentes perdían uno de los dos
@@ -664,7 +664,7 @@ class PVEEmpireHelper
 		$destroyed = ($newHp <= 0);
 
 		if ($destroyed) {
-			// ✅ v3.8 — Destrucción condicional: solo el primer proceso la
+			// v3.8 — Destrucción condicional: solo el primer proceso la
 			// aplica (rowCount=1); el segundo ya no vuelve a llamar
 			// destroyGhost() (antes un imperio podía "destruirse" dos veces).
 			$sql = "UPDATE %%PVE_EMPIRES%% SET
@@ -678,7 +678,7 @@ class PVEEmpireHelper
 			));
 
 			if ($db->rowCount() === 1) {
-				// 🔥 Eliminar el fantasma (borrado limpio en cascada)
+				// Eliminar el fantasma (borrado limpio en cascada)
 				try {
 					if (class_exists('PVEGhostHelper')) {
 						PVEGhostHelper::destroyGhost((int) $empireId, 'empire');
@@ -798,7 +798,7 @@ class PVEEmpireHelper
 			return;
 		}
 
-		// ✅ v3.8 — GUARD anti-duplicado: dos ataques concurrentes que
+		// v3.8 — GUARD anti-duplicado: dos ataques concurrentes que
 		// derrumban el HP a cero a la vez ejecutan grantEmpireRewards()
 		// dos veces (MissionCasePveEmpire lo llama ANTES de applyDamage
 		// para repartir con el fantasma vivo). Sin este guard, cada

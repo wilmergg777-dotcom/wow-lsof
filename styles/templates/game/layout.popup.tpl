@@ -4,7 +4,7 @@
 /* ═══════════════════════════════════════════════
    AstroIO v3.0 — Layout Popup (versión minimal)
    Prefijo: .astrolaypp_
-   Acento: 🔷 Cyan (#00e0ff)
+   Acento: Cyan (#00e0ff)
    FIX v3.0:
      - Glassmorphism real (backdrop-filter + rgba)
      - border-radius 12px

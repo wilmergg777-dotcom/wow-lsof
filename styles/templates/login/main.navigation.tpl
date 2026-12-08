@@ -1,6 +1,6 @@
 {* ============================================================
    ASTROIO v8.3 — NAV LOGIN (Menú unificado)
-   - ✅ FIX: Enlace de Descargas corregido para usar el motor.
+   - FIX: Enlace de Descargas corregido para usar el motor.
    ============================================================ *}
 <header>
 	<div class="dark-blur-bg menu-container box-shadow-large">
@@ -37,7 +37,7 @@
 						<a class="uk-preserve-width {if $page == 'buglist'}uk-active{/if}" href="index.php?page=buglist">Reportes de Bug</a>
 					</li>
 					<li class="menu-item">
-						{* ✅ FIX: Enlace correcto para el motor del juego *}
+						{* FIX: Enlace correcto para el motor del juego *}
 						<a class="uk-preserve-width {if $page == 'downloads'}uk-active{/if}" href="index.php?page=downloads">Descargas</a>
 					</li>
 					<li class="menu-item">
@@ -87,7 +87,7 @@
 					<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'buglist'}active{/if}" href="index.php?page=buglist">Reportes de Bug</a>
 				</li>
 				<li class="menu-item">
-					{* ✅ FIX: Enlace correcto para el motor del juego *}
+					{* FIX: Enlace correcto para el motor del juego *}
 					<a class="fs-6 w-100 hover-color-yellow text-decoration-none py-2 border-light {if $page == 'downloads'}active{/if}" href="index.php?page=downloads">Descargas</a>
 				</li>
 			</ul>

@@ -24,7 +24,7 @@ class ShowIndexPage extends AbstractLoginPage
                 }
         
                 // ═══════════════════════════════════════════════════════════
-                // ✅ LECTURA DINÁMICA DE TODOS LOS UNIVERSOS Y SUS ESTADÍSTICAS
+                // LECTURA DINÁMICA DE TODOS LOS UNIVERSOS Y SUS ESTADÍSTICAS
                 // ═══════════════════════════════════════════════════════════
                 $universeSelect = array();
                 $allUniversesStats = array();
@@ -80,7 +80,7 @@ class ShowIndexPage extends AbstractLoginPage
                                 }
 
                                 // ═══════════════════════════════════════════════════════════
-                                // ✅ EDAD DEL UNIVERSO — CÁLCULO EN DB + CONGELACIÓN AUTOMÁTICA
+                                // EDAD DEL UNIVERSO — CÁLCULO EN DB + CONGELACIÓN AUTOMÁTICA
                                 // ═══════════════════════════════════════════════════════════
                                 // La edad NO se guarda: se calcula en SQL con una resta.
                                 // La tabla solo guarda: cuándo nació, cuándo se pausó y cuánto
@@ -186,7 +186,7 @@ class ShowIndexPage extends AbstractLoginPage
         }
 
         // ═══════════════════════════════════════════════════════════
-        // ✅ DATOS PARA EL UNIVERSO ACTUAL (Mantenemos esto por compatibilidad)
+        // DATOS PARA EL UNIVERSO ACTUAL (Mantenemos esto por compatibilidad)
         // ═══════════════════════════════════════════════════════════
         $config = Config::get();
         $isOnlineCurrent = ($config->game_disable == 0);
@@ -216,12 +216,12 @@ class ShowIndexPage extends AbstractLoginPage
 
         // Enviamos TODO a la plantilla
         $this->assign(array(
-            // 🟢 NUEVO ARRAY CON LAS ESTADÍSTICAS DE TODOS LOS UNIVERSOS
+            // NUEVO ARRAY CON LAS ESTADÍSTICAS DE TODOS LOS UNIVERSOS
             'allUniversesStats' => $allUniversesStats,
 
             // Stats del universo actual
             'newsList'                  => $newsList,
-            // ✅ v2.4.14 — La última noticia publicada en el juego (para la
+            // v2.4.14 — La última noticia publicada en el juego (para la
             // tarjeta izquierda del login; $newsList ya trae ORDER BY id DESC LIMIT 1)
             'ultimaNoticia'             => !empty($newsList) ? $newsList[0] : null,
             'isOnline'                  => $isOnlineCurrent,
@@ -230,7 +230,7 @@ class ShowIndexPage extends AbstractLoginPage
             'universeName'              => $universeNameCurrent,
             'universeAge'               => $universeAgeCurrent,
 
-            // ✅ FIX v5.6 — PHP 8.2: definir 'page' para evitar
+            // FIX v5.6 — PHP 8.2: definir 'page' para evitar
             // "Undefined array key 'page'" en el template index.default.tpl
             'page'                              => 'index',
             

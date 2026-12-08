@@ -738,23 +738,27 @@
         transform: translateY(-1px);
 }
 
+/* v3.9 — Admin Wallet con el MISMO estilo de item de menú (Edificios):
+   fino, transparente, una fila; conserva su icono de alerta naranja. */
 #leftmenu .menu_content_full a.adminwallet_btn,
 #leftmenu .menu_bottom a.adminwallet_btn {
-        color: #66ddff !important;
-        background: rgba(0, 170, 255, 0.12);
-        border: 1px solid rgba(0, 170, 255, 0.45);
-        margin-bottom: 3px;
-        font-weight: 800;
-        letter-spacing: 0.5px;
+        color: #a8b3cf !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        margin-bottom: 2px !important;
+        font-weight: 600 !important;
+        letter-spacing: .2px !important;
+        padding: 6px 10px !important;
+        border-radius: 8px !important;
         position: relative;
 }
 #leftmenu .menu_content_full a.adminwallet_btn:hover,
 #leftmenu .menu_bottom a.adminwallet_btn:hover {
-        color: #ffffff !important;
-        background: linear-gradient(135deg, rgba(0, 153, 255, 0.95), rgba(0, 204, 255, 0.95));
-        box-shadow: 0 0 14px rgba(0, 204, 255, 0.8);
-        border-color: #66ddff;
-        transform: translateY(-1px);
+        color: #e6f0ff !important;
+        background: rgba(56, 132, 255, .10) !important;
+        box-shadow: inset 3px 0 0 rgba(0, 240, 255, .55) !important;
+        border-color: transparent !important;
+        transform: none !important;
 }
 
 #leftmenu .menu_content_full a.adminwallet_btn .adminwallet_badge_icon,
@@ -986,7 +990,7 @@
 		<a class="msec_direct" href="game.php?page=overview" data-navpage="overview"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg> Centro de Mando</a>
 		{* 2) Mi planeta — al abrirlo muestra Edificios y Producción *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 3.5 9A14 14 0 0 1 12 21a14 14 0 0 1-3.5-9A14 14 0 0 1 12 3z"/></svg> Mi planeta<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 3.5 9A14 14 0 0 1 12 21a14 14 0 0 1-3.5-9A14 14 0 0 1 12 3z"/></svg> Mi planeta<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_BUILDING)}<a href="game.php?page=buildings" data-navpage="buildings"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="9" y1="8" x2="10" y2="8"/><line x1="14" y1="8" x2="15" y2="8"/><line x1="9" y1="13" x2="10" y2="13"/><line x1="14" y1="13" x2="15" y2="13"/><path d="M9 21v-4h6v4"/></svg> {$LNG.lm_buildings}</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_RESSOURCE_LIST)}<a href="game.php?page=resources" data-navpage="resources"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3.5" height="8"/><rect x="10.5" y="8" width="3.5" height="12"/><rect x="15" y="4" width="3.5" height="16"/></svg> Producción y almacenes</a>{/if}
@@ -995,7 +999,7 @@
 
 		{* 3) Tecnología — al abrirlo muestra Investigación y Árbol tecnológico *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v6L4.5 18a3 3 0 0 0 2.7 4.5h9.6a3 3 0 0 0 2.7-4.5L14 8V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="7" y1="14" x2="17" y2="14"/></svg> Tecnolog&iacute;a<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v6L4.5 18a3 3 0 0 0 2.7 4.5h9.6a3 3 0 0 0 2.7-4.5L14 8V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="7" y1="14" x2="17" y2="14"/></svg> Tecnolog&iacute;a<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_RESEARCH)}<a href="game.php?page=research" data-navpage="research"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v6L4.5 18a3 3 0 0 0 2.7 4.5h9.6a3 3 0 0 0 2.7-4.5L14 8V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="7" y1="14" x2="17" y2="14"/></svg> {$LNG.lm_research}</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_TECHTREE)}<a href="game.php?page=techtree" data-navpage="techtree"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M18 8.5a8.5 8.5 0 0 1-8 8.4"/></svg> Árbol tecnológico</a>{/if}
@@ -1005,7 +1009,7 @@
 		{* 4) Flotas y defensa — al abrirlo muestra Hangar, Defensas,
 		      Base de flotas y Simulador de batalla *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c4 2 6 6 6 10.5l-3 2h-6l-3-2c0-4.5 2-8.5 6-10.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M8.5 15.5L7 21l3.2-1.8M15.5 15.5L17 21l-3.2-1.8"/></svg> Flotas y defensa<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c4 2 6 6 6 10.5l-3 2h-6l-3-2c0-4.5 2-8.5 6-10.5z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M8.5 15.5L7 21l3.2-1.8M15.5 15.5L17 21l-3.2-1.8"/></svg> Flotas y defensa<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_SHIPYARD_FLEET)}<a href="game.php?page=shipyard&amp;mode=fleet" data-navpage="shipyard" data-navmode="fleet"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> {$LNG.lm_shipshard}</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_SHIPYARD_DEFENSIVE)}<a href="game.php?page=shipyard&amp;mode=defense" data-navpage="shipyard" data-navmode="defense"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> {$LNG.lm_defenses}</a>{/if}
@@ -1017,7 +1021,7 @@
 		{* 5) Galaxia — grupo plegable con Mapa, PvE y PvP (v7.0: antes era enlace
 		   directo y el PvE/PvP vivía dentro de 'MOP y eventos') *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="19.5" cy="7.5" r="1"/><circle cx="4.5" cy="16.5" r="1"/></svg> Galaxia<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="19.5" cy="7.5" r="1"/><circle cx="4.5" cy="16.5" r="1"/></svg> Galaxia<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_GALAXY)}<a href="game.php?page=galaxy" data-navpage="galaxy"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><line x1="9" y1="4" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="20"/></svg> Mapa</a>{/if}
 
@@ -1084,6 +1088,9 @@
 						<span class="pvp_countdown_badge state-off" id="pvp_mop_badge">--</span>
 					</a>
 				{/if}
+
+				{* v3.5 (petición del propietario): botón de GUERRAS DE CLANES (módulo WAR) *}
+				{if isModuleAvailable($smarty.const.MODULE_WAR)}<a href="game.php?page=war" data-navpage="war"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l6 6M21 4l-6 6"/><path d="M3 4l2-1 5 7-2 2L3 6z"/><path d="M21 4l-2-1-5 7 2 2 5-6z"/><path d="M5 20l7-7M19 20l-7-7"/><circle cx="12" cy="15" r="2"/></svg> Guerras de clanes</a>{/if}
 			</div>
 		</div>
 
@@ -1092,7 +1099,7 @@
 		   vivía suelto y TODO debe ir dentro de un submenú; el submenú se llama
 		   "Alianza", igual que el botón que guarda dentro *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg> Alianza<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg> Alianza<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_ALLIANCE)}<a href="game.php?page=alliance" data-navpage="alliance"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15 3.13a4 4 0 0 1 0 7.75"/></svg> {$LNG.lm_alliance}</a>{/if}
 			</div>
@@ -1103,7 +1110,7 @@
 
 		{* 7) Comercio (cerrado por defecto) — los comerciantes de siempre *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Comercio<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Comercio<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_FLEET_TRADER)}<a href="game.php?page=fleetDealer"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> {$LNG.lm_fleettrader}</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_RESOURCE_TRADER)}<a href="game.php?page=resourceTrader"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Comerciante</a>{/if}
@@ -1112,7 +1119,7 @@
 
 		{* 8) Competencia — rankings (v7.0: sustituye al grupo 'Soporte y reglas') *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0V3z"/><path d="M6 5H3.5v1A3.5 3.5 0 0 0 7 9.5M18 5h2.5v1A3.5 3.5 0 0 1 17 9.5"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="21" x2="16" y2="21"/></svg> Competencia<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0V3z"/><path d="M6 5H3.5v1A3.5 3.5 0 0 0 7 9.5M18 5h2.5v1A3.5 3.5 0 0 1 17 9.5"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="21" x2="16" y2="21"/></svg> Competencia<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_STATISTICS)}<a href="game.php?page=statistics" data-navpage="statistics"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg> Puntuación</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_BATTLEHALL)}<a href="game.php?page=battleHall" data-navpage="battleHall"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="21" x2="21" y2="21"/><rect x="4" y="13" width="4.5" height="8"/><rect x="9.75" y="8" width="4.5" height="13"/><rect x="15.5" y="10.5" width="4.5" height="10.5"/></svg> Salón de la Fama</a>{/if}
@@ -1127,7 +1134,7 @@
 		   de contadores PvE/PvP/Tareas y los colores especiales).
 		   ════════════════════════════════════════════════════════════ *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M15 12.7L16.5 22 12 19l-4.5 3L9 12.7"/></svg> Oficiales<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M15 12.7L16.5 22 12 19l-4.5 3L9 12.7"/></svg> Oficiales<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_OFFICIER) && isModuleAvailable($smarty.const.MODULE_DMEXTRAS)}<a href="game.php?page=officier" data-navpage="officier"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M15 12.7L16.5 22 12 19l-4.5 3L9 12.7"/></svg> {$LNG.lm_officiers}</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_RACES)}<a href="game.php?page=race"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3c0 5.5 14 7.5 14 18M19 3c0 5.5-14 7.5-14 18"/><line x1="8.3" y1="6.3" x2="15.7" y2="6.3"/><line x1="7.5" y1="12" x2="16.5" y2="12"/><line x1="9" y1="17.7" x2="15" y2="17.7"/></svg> Raza</a>{/if}
@@ -1136,24 +1143,25 @@
 		</div>
 		{* v7.4 — el submenú MERCADO se traslada aquí, DEBAJO de 'Oficiales' (antes vivía en la barra inferior). Botones intactos. *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2.5l2.6 12.5h9.9L21 7H6"/></svg> Mercado<span class="msec_arrow">▾</span></button>
-			<div class="msec_body menu_content_full">
-				{if isModuleAvailable($smarty.const.MODULE_MARKET)}<a href="game.php?page=market" class="market_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2.5l2.6 12.5h9.9L21 7H6"/></svg> Mercado</a>{/if}
-				{if isModuleAvailable($smarty.const.MODULE_SHOP)}<a href="game.php?page=shop" class="shop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg> Tienda NTX-20</a>{/if}
-				{if isModuleAvailable($smarty.const.MODULE_WALLET)}<a href="game.php?page=wallet" class="wallet_mop_btn" data-navpage="wallet"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><line x1="4.5" y1="10" x2="4.5" y2="19"/><line x1="9.5" y1="10" x2="9.5" y2="19"/><line x1="14.5" y1="10" x2="14.5" y2="19"/><line x1="19.5" y1="10" x2="19.5" y2="19"/><line x1="3" y1="21" x2="21" y2="21"/></svg> Banco</a>{/if}
-				{if isModuleAvailable($smarty.const.MODULE_VIP)}<a href="game.php?page=vip" class="vip_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17.2 6.4 20l1.2-6.1L3 9.6l6.3-.8z"/></svg> VIP Prime</a>{/if}
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2.5l2.6 12.5h9.9L21 7H6"/></svg> Mercado<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
+			{* v3.4: sin menu_content_full ni clases de botón — mismo estilo limpio que Oficiales (petición del propietario) *}
+				<div class="msec_body">
+				{if isModuleAvailable($smarty.const.MODULE_MARKET)}<a href="game.php?page=market"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2.5l2.6 12.5h9.9L21 7H6"/></svg> Mercado</a>{/if}
+				{if isModuleAvailable($smarty.const.MODULE_SHOP)}<a href="game.php?page=shop"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.5 13.5a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg> Tienda NTX-20</a>{/if}
+				{if isModuleAvailable($smarty.const.MODULE_WALLET)}<a href="game.php?page=wallet" data-navpage="wallet"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5"/><line x1="4.5" y1="10" x2="4.5" y2="19"/><line x1="9.5" y1="10" x2="9.5" y2="19"/><line x1="14.5" y1="10" x2="14.5" y2="19"/><line x1="19.5" y1="10" x2="19.5" y2="19"/><line x1="3" y1="21" x2="21" y2="21"/></svg> Banco</a>{/if}
+				{if isModuleAvailable($smarty.const.MODULE_VIP)}<a href="game.php?page=vip"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17.2 6.4 20l1.2-6.1L3 9.6l6.3-.8z"/></svg> VIP Prime</a>{/if}
 			</div>
 		</div>
 		{* v7.4 — NUEVO submenú MISIÓN: reúne Tareas y Eventos (salen de 'MOP y eventos' por petición del propietario). *}
 		<div class="msec">
-			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/></svg> Misión<span class="msec_arrow">▾</span></button>
+			<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="1.5" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22.5" y2="12"/></svg> Misión<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 			<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_TASKS)}<a href="game.php?page=tasks" class="tasks_mop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Tareas</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_EVENTS)}<a href="game.php?page=events"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 15 8.3 21.5 9.3 16.7 13.7 18 20.5 12 17.3 6 20.5 7.3 13.7 2.5 9.3 9 8.3 12 2.5"/></svg> Eventos</a>{/if}
 			</div>
 		</div>
 				<div class="msec">
-						<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="17" rx="2"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="3" y1="10.5" x2="21" y2="10.5"/></svg> MOP y eventos<span class="msec_arrow">▾</span></button>
+						<button class="msec_head" type="button" onclick="astroio_toggleMsec(this)"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="17" rx="2"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="3" y1="10.5" x2="21" y2="10.5"/></svg> MOP<span class="msec_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 5 9 5-9z"/></svg></span></button>
 						<div class="msec_body">
 				{if isModuleAvailable($smarty.const.MODULE_BATTLEPASS)}<a href="game.php?page=battlepass" class="battlepass_btn" data-navpage="battlepass"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8l1.2 2.4 2.6.4-1.9 1.8.4 2.6L12 14l-2.3 1.2.4-2.6L8.2 10.8l2.6-.4z"/></svg> Pase de Batalla</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_TOURNEY)}<a href="game.php?page=tourney" class="tourney_mop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0V3z"/><path d="M6 5H3.5v1A3.5 3.5 0 0 0 7 9.5M18 5h2.5v1A3.5 3.5 0 0 1 17 9.5"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="21" x2="16" y2="21"/></svg> Mini Torneos</a>{/if}
@@ -1162,7 +1170,7 @@
 				{if isModuleAvailable($smarty.const.MODULE_LOTTERY)}<a href="game.php?page=lottery" class="lottery_mop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a3 3 0 0 0 0 6v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a3 3 0 0 0 0-6z"/><line x1="13.5" y1="6" x2="13.5" y2="18" stroke-dasharray="2 2"/></svg> Lotería</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_MINIJUEGOTOPO)}<a href="game.php?page=minijuegotopo" class="minijuegotopo_mop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5.5" y1="19.5" x2="11.5" y2="13.5"/><path d="M10.5 12.5l7-7 3.5 3.5-7 7z"/><line x1="13.5" y1="4.5" x2="17" y2="8"/></svg> Golpea al Topo</a>{/if}
 				{if isModuleAvailable($smarty.const.MODULE_MINIJUEGONAVIDAD)}<a href="game.php?page=minijuegonavidad" class="minijuegonavidad_mop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> Memoria Navideña</a>{/if}
-				{if isModuleAvailable($smarty.const.MODULE_BUGREPORT)}<a href="game.php?page=soporte&tab=bugs&mode=bugNuevo" class="bugreport_mop_btn"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="5" ry="6.5"/><line x1="12" y1="6.5" x2="12" y2="4"/><path d="M7 9L4.5 7M17 9l2.5-2M6.5 13H3.5M20.5 13h-3M7 17l-2.5 2M17 17l2.5 2"/><path d="M9 6.5a3 3 0 0 1 6 0"/></svg> Reportar Bug</a>{/if}
+				{* v3.4: el Reportar Bug de este submenú se retiró por petición del propietario (queda solo el de la barra superior). *}
 			</div>
 		</div>
 
@@ -1750,32 +1758,42 @@
 	#leftmenu .msec_body.menu_content_full a[href="./admin.php"] { color: #ffb347 !important; border-color: rgba(255,179,71,.35) !important; }
 }
 
+
 	/* ═══════════════════════════════════════════════════════════════
 	   ASTROIO v5.0 — ACCESOS DIRECTOS del menú (Vista principal,
 	   Galaxia, Alianza, Oficiales) con el MISMO estilo que las
 	   cabezas de grupo, y ESTADO ACTIVO (.nav_active) para saber
 	   en qué sección estás aunque los grupos sigan cerrados.
 	   ═══════════════════════════════════════════════════════════════ */
+	/* ═══════════════════════════════════════════════════════════════
+	   ASTROIO v3.9 — ACCESOS DIRECTOS (Centro de Mando, Admin Wallet,
+	   Administración, Contenedores, Referidos, Ayuda) con el MISMO
+	   estilo y el MISMO tamaño que los items del menú (Edificios/
+	   Producción): fondo transparente, borde invisible, padding 6px
+	   10px y hover con fondo suave + barra cian a la izquierda. Cada
+	   uno en su propia fila. El CSS es GLOBAL: la vista móvil y el PC
+	   se ven IGUAL (petición del propietario).
+	   ═══════════════════════════════════════════════════════════════ */
 	#leftmenu a.msec_direct {
 		display: flex !important;
 		align-items: center !important;
 		width: 100% !important;
-		background: #0d1426 !important;
-		border: 1px solid #1e2a44 !important;
-		border-radius: 10px !important;
-		color: #cfe0ff !important;
+		background: transparent !important;
+		border: 1px solid transparent !important;
+		border-radius: 8px !important;
+		color: #a8b3cf !important;
 		font-size: 12px !important;
-		font-weight: 800 !important;
+		font-weight: 600 !important;
 		letter-spacing: .2px !important;
-		padding: 9px 12px !important;
+		padding: 6px 10px !important;
 		margin: 0 0 2px !important;
 		text-decoration: none !important;
 		box-shadow: none !important;
 		text-shadow: none !important;
 		transition: background .15s ease !important;
 	}
-	#leftmenu a.msec_direct:hover { background: #14203a !important; color: #e6f0ff !important; }
-	#leftmenu a.msec_direct.nav_active { color: #7ee9ff !important; border-color: rgba(0,240,255,.45) !important; background: #12203d !important; }
+	#leftmenu a.msec_direct:hover { background: rgba(56,132,255,.10) !important; color: #e6f0ff !important; box-shadow: inset 3px 0 0 rgba(0,240,255,.55) !important; }
+	#leftmenu a.msec_direct.nav_active { color: #7ee9ff !important; border-color: transparent !important; background: rgba(56,132,255,.10) !important; box-shadow: inset 3px 0 0 rgba(0,240,255,.55) !important; }
 	#leftmenu .msec_head.nav_active { color: #7ee9ff !important; border-color: rgba(0,240,255,.4) !important; background: #12203d !important; }
 	#leftmenu .msec_body a.nav_active {
 		background: linear-gradient(135deg, rgba(0,90,160,.9), rgba(0,140,220,.85)) !important;
@@ -2046,4 +2064,72 @@ function astroio_toggleMsec(head) {
 })();
 
 </script>
+{/literal}
+
+{literal}
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ASTROIO v3.4 — MÓVIL: submenús con tarjetas en columna (petición
+   del propietario). Las reglas de tarjeta vivían solo en desktop
+   (min-width:769) y en móvil los enlaces quedaban sueltos en filas
+   horizontales amontonadas. Mismo estilo de tarjeta que el PC. ═════
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+#leftmenu { overflow-x: hidden !important; box-sizing: border-box !important; }
+#leftmenu .menu_scroll { overflow-x: hidden !important; }
+#leftmenu .msec { margin: 4px 8px !important; width: auto !important; }
+#leftmenu .msec_head { width: 100% !important; box-sizing: border-box !important; }
+#leftmenu .msec_body {
+	display: none !important;
+	flex-direction: column !important;
+	flex-wrap: nowrap !important;
+	gap: 3px !important;
+	padding: 5px 8px 8px 12px !important;
+	box-sizing: border-box !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+#leftmenu .msec.open .msec_body { display: flex !important; }
+/* v3.9 — en móvil el item de menú (Edificios, Producción, ...) se ve
+   IGUAL que en el PC: fondo transparente, fino, padding 6px 10px. */
+#leftmenu .msec_body a {
+	display: flex !important;
+	align-items: center !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	padding: 6px 10px !important;
+	margin: 0 !important;
+	border-radius: 8px !important;
+	border: 1px solid transparent !important;
+	background: transparent !important;
+	color: #a8b3cf !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	text-align: left !important;
+	line-height: 1.35 !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	text-decoration: none !important;
+}
+#leftmenu .msec_body a .mico { width: 15px !important; height: 15px !important; flex: 0 0 auto !important; }
+#leftmenu .msec_body a span { flex: 0 1 auto !important; }
+#leftmenu .msec_body a:hover {
+	background: rgba(56,132,255,.10) !important;
+	border-color: transparent !important;
+	color: #e6f0ff !important;
+	box-shadow: inset 3px 0 0 rgba(0,240,255,.55) !important;
+}
+/* los especiales conservan su color de acento */
+#leftmenu .msec_body a.battlepass_btn,
+#leftmenu .msec_body a.cueva_mop_btn,
+#leftmenu .msec_body a.raffle_mop_btn,
+#leftmenu .msec_body a.lottery_mop_btn,
+#leftmenu .msec_body a.minijuegotopo_mop_btn,
+#leftmenu .msec_body a.minijuegonavidad_mop_btn { color: #ffd166 !important; }
+/* badges de cuenta regresiva (PvE/PvP) alineados a la derecha */
+#leftmenu .msec_body a .pve_countdown_badge,
+#leftmenu .msec_body a .pvp_countdown_badge { margin-left: auto !important; font-size: 9.5px !important; }
+}
+</style>
 {/literal}

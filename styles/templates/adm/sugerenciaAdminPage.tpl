@@ -64,10 +64,10 @@ details.astrosuga_rech button { margin-top:8px }
     </div>
 
     <div class="astrosuga_nav">
-        <a href="admin.php?page=sugerenciaadmin&mode=pendientes" class="{if $action == 'pendientes' || ($vista == 'dashboard' && $action == 'show')}activo{/if}">🟡 En votación</a>
-        <a href="admin.php?page=sugerenciaadmin&mode=aceptadas" class="{if $action == 'aceptadas'}activo{/if}">🔵 Aceptadas</a>
-        <a href="admin.php?page=sugerenciaadmin&mode=implementadas" class="{if $action == 'implementadas'}activo{/if}">🟢 Implementadas</a>
-        <a href="admin.php?page=sugerenciaadmin&mode=rechazadas" class="{if $action == 'rechazadas'}activo{/if}">🔴 Rechazadas</a>
+        <a href="admin.php?page=sugerenciaadmin&mode=pendientes" class="{if $action == 'pendientes' || ($vista == 'dashboard' && $action == 'show')}activo{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#eab308"/></svg> En votación</a>
+        <a href="admin.php?page=sugerenciaadmin&mode=aceptadas" class="{if $action == 'aceptadas'}activo{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#3b82f6"/></svg> Aceptadas</a>
+        <a href="admin.php?page=sugerenciaadmin&mode=implementadas" class="{if $action == 'implementadas'}activo{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> Implementadas</a>
+        <a href="admin.php?page=sugerenciaadmin&mode=rechazadas" class="{if $action == 'rechazadas'}activo{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> Rechazadas</a>
     </div>
 
     {if $vista == 'detalle' && $sugerencia}
@@ -79,22 +79,22 @@ details.astrosuga_rech button { margin-top:8px }
                 <span class="astrosuga_pill" style="background: {$sugerencia.estado_info.color}22; color: {$sugerencia.estado_info.color}; border: 1px solid {$sugerencia.estado_info.color};">{$sugerencia.estado_info.icono} {$sugerencia.estado_info.texto}</span>
             </div>
             <div class="astrosuga_meta">
-                <span>👤 {$sugerencia.autor}</span>
-                <span>▲ {$sugerencia.votos} votos</span>
-                <span>📅 {$sugerencia.fecha_creacion|date_format:"%d/%m/%Y %H:%M"}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$sugerencia.autor}</span>
+                <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$sugerencia.votos} votos</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$sugerencia.fecha_creacion|date_format:"%d/%m/%Y %H:%M"}</span>
             </div>
             <div class="astrosuga_desc">{$sugerencia.descripcion}</div>
             {if $sugerencia.nota_admin}
-                <div class="astrosuga_nota">💬 Nota del equipo: {$sugerencia.nota_admin} {if $sugerencia.admin_nombre}({$sugerencia.admin_nombre}){/if}</div>
+                <div class="astrosuga_nota"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Nota del equipo: {$sugerencia.nota_admin} {if $sugerencia.admin_nombre}({$sugerencia.admin_nombre}){/if}</div>
             {/if}
             <div class="astrosuga_acciones">
                 {if $sugerencia.estado == 'pendiente'}
                     <form method="post" action="admin.php?page=sugerenciaadmin&mode=aceptar">
                         <input type="hidden" name="id" value="{$sugerencia.id}">
-                        <button type="submit" class="astrosuga_btn">✔ Aceptar</button>
+                        <button type="submit" class="astrosuga_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Aceptar</button>
                     </form>
                     <details class="astrosuga_rech">
-                        <summary>✖ Rechazar (motivo)</summary>
+                        <summary><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Rechazar (motivo)</summary>
                         <form method="post" action="admin.php?page=sugerenciaadmin&mode=rechazar">
                             <input type="hidden" name="id" value="{$sugerencia.id}">
                             <textarea name="nota" placeholder="Motivo del rechazo (mínimo 5 caracteres, lo ve el jugador)"></textarea>
@@ -105,10 +105,10 @@ details.astrosuga_rech button { margin-top:8px }
                     <form method="post" action="admin.php?page=sugerenciaadmin&mode=implementar">
                         <input type="hidden" name="id" value="{$sugerencia.id}">
                         <input type="text" name="nota" placeholder="Nota opcional al implementar" style="max-width:300px">
-                        <button type="submit" class="astrosuga_btn verde">🚀 Marcar implementada</button>
+                        <button type="submit" class="astrosuga_btn verde"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Marcar implementada</button>
                     </form>
                     <details class="astrosuga_rech">
-                        <summary>✖ Rechazar ahora (motivo)</summary>
+                        <summary><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Rechazar ahora (motivo)</summary>
                         <form method="post" action="admin.php?page=sugerenciaadmin&mode=rechazar">
                             <input type="hidden" name="id" value="{$sugerencia.id}">
                             <textarea name="nota" placeholder="Motivo del rechazo"></textarea>
@@ -116,11 +116,11 @@ details.astrosuga_rech button { margin-top:8px }
                         </form>
                     </details>
                 {/if}
-                <a href="admin.php?page=sugerenciaadmin&mode=pendientes" class="astrosuga_btn gris">↩ Volver</a>
+                <a href="admin.php?page=sugerenciaadmin&mode=pendientes" class="astrosuga_btn gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Volver</a>
             </div>
             {if $log}
                 <div class="astrosuga_log">
-                    📜 Historial:
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial:
                     {foreach $log as $l}
                         <div>• [{$l.fecha|date_format:"%d/%m/%Y %H:%M"}] {$l.accion}{if $l.detalle} — {$l.detalle}{/if}{if $l.admin_name} ({$l.admin_name}){elseif $l.user_name} ({$l.user_name}){/if}</div>
                     {/foreach}
@@ -139,29 +139,29 @@ details.astrosuga_rech button { margin-top:8px }
                         <span class="astrosuga_pill" style="background: {$s.estado_info.color}22; color: {$s.estado_info.color}; border: 1px solid {$s.estado_info.color};">{$s.estado_info.icono} {$s.estado_info.texto}</span>
                     </div>
                     <div class="astrosuga_meta">
-                        <span>👤 {$s.autor}</span>
-                        <span>▲ {$s.votos} votos</span>
-                        <span>📅 {$s.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$s.autor}</span>
+                        <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos} votos</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$s.fecha_creacion|date_format:"%d/%m/%Y"}</span>
                     </div>
                     <div class="astrosuga_desc">{$s.descripcion}</div>
                     {if $s.nota_admin && ($s.estado == 'rechazada' || $s.estado == 'implementada')}
-                        <div class="astrosuga_nota">💬 {$s.nota_admin} {if $s.admin_nombre}({$s.admin_nombre}){/if}</div>
+                        <div class="astrosuga_nota"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$s.nota_admin} {if $s.admin_nombre}({$s.admin_nombre}){/if}</div>
                     {/if}
                     <div class="astrosuga_acciones">
-                        <span class="astrosuga_voto">▲ {$s.votos}</span>
+                        <span class="astrosuga_voto"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 18 8-12 8 12z"/></svg> {$s.votos}</span>
                         {if $s.estado == 'pendiente' || $s.estado == 'aceptada'}
                             {if $s.estado == 'pendiente'}
                                 <form method="post" action="admin.php?page=sugerenciaadmin&mode=aceptar">
                                     <input type="hidden" name="id" value="{$s.id}">
-                                    <button type="submit" class="astrosuga_btn">✔ Aceptar</button>
+                                    <button type="submit" class="astrosuga_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Aceptar</button>
                                 </form>
                             {/if}
                             <form method="post" action="admin.php?page=sugerenciaadmin&mode=implementar">
                                 <input type="hidden" name="id" value="{$s.id}">
-                                <button type="submit" class="astrosuga_btn verde">🚀 Implementada</button>
+                                <button type="submit" class="astrosuga_btn verde"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Implementada</button>
                             </form>
                             <details class="astrosuga_rech">
-                                <summary>✖ Rechazar</summary>
+                                <summary><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Rechazar</summary>
                                 <form method="post" action="admin.php?page=sugerenciaadmin&mode=rechazar">
                                     <input type="hidden" name="id" value="{$s.id}">
                                     <textarea name="nota" placeholder="Motivo (lo ve el jugador)"></textarea>
@@ -175,7 +175,7 @@ details.astrosuga_rech button { margin-top:8px }
             {/foreach}
         {else}
             <div class="astrosuga_empty">
-                💡 No hay sugerencias en esta categoría.
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> No hay sugerencias en esta categoría.
             </div>
         {/if}
     {/if}

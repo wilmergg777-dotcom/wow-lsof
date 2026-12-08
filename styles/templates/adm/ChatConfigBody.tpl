@@ -34,13 +34,13 @@ select option { background:#0f172a; color:#cbd5e1 }
 		<div style="width:70%; margin:10px auto; padding:10px 14px; border-radius:6px;
 		            background:rgba(0,180,90,0.18); border:1px solid #00cc66;
 		            color:#aaffcc; font-weight:600; font-size:13px;">
-			✅ Chat vaciado correctamente. Se eliminaron <strong>{$wipe_result.count}</strong> mensajes.
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Chat vaciado correctamente. Se eliminaron <strong>{$wipe_result.count}</strong> mensajes.
 		</div>
 	{else}
 		<div style="width:70%; margin:10px auto; padding:10px 14px; border-radius:6px;
 		            background:rgba(200,0,0,0.18); border:1px solid #ff4444;
 		            color:#ffbbbb; font-weight:600; font-size:13px;">
-			❌ Error al vaciar el chat: {$wipe_result.error}
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Error al vaciar el chat: {$wipe_result.error}
 		</div>
 	{/if}
 {/if}
@@ -111,8 +111,8 @@ select option { background:#0f172a; color:#cbd5e1 }
 		               color:#fff; border:1px solid #ff7744; border-radius:5px;
 		               padding:4px 14px; font-weight:700; cursor:pointer;
 		               font-size:12px; letter-spacing:0.4px;"
-		        onclick="return confirm('⚠️ ¿Borrar TODOS los mensajes del chat?\n\nEsta acción NO se puede deshacer.\n\n¿Continuar?');">
-			🗑️ Vaciar chat ahora
+		        onclick="return confirm('¿Borrar TODOS los mensajes del chat?\n\nEsta acción NO se puede deshacer.\n\n¿Continuar?');">
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Vaciar chat ahora
 		</button>
 	</td>
 </tr>

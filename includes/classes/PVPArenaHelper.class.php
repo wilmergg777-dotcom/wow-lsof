@@ -369,7 +369,7 @@ class PVPArenaHelper
         $moneda  = PVPHelper::getCurrencyLabel($userId);
         $isIntl  = ($riel === 'QVAPAY');
 
-        // ✅ v3.8 — GATE atómico de cupo ANTES de cobrar: el check previo era
+        // v3.8 — GATE atómico de cupo ANTES de cobrar: el check previo era
         // lectura obsoleta — dos joins concurrentes superaban `max_players` y
         // ambos calculaban el mismo equipo (3 en un equipo de 2v2). El UPDATE
         // condicional reclama el cupo (rowCount) y falla si está lleno.
@@ -383,7 +383,7 @@ class PVPArenaHelper
         }
 
         $releaseSlot = function () use ($db, $arenaId) {
-            // ✅ v3.8 — Devolver el cupo reclamado si algo falla después
+            // v3.8 — Devolver el cupo reclamado si algo falla después
             try {
                 $db->update(
                     "UPDATE %%PVP_ARENAS%% SET `current_players` = `current_players` - 1
@@ -412,7 +412,7 @@ class PVPArenaHelper
         $now      = TIMESTAMP;
         $teamSize = PVPHelper::getModeTeamSize($arena['mode']);
 
-        // ✅ v3.8 — Equipo calculado por COUNT real (no por el contador
+        // v3.8 — Equipo calculado por COUNT real (no por el contador
         // obsoleto): primeros teamSize jugadores → equipo 0, resto → 1.
         $playersSoFar = (int) $db->selectSingle(
             "SELECT COUNT(*) AS c FROM %%PVP_ARENA_PLAYERS%% WHERE `arena_id` = :aid;",
@@ -473,7 +473,7 @@ class PVPArenaHelper
 
             return array('ok' => true, 'msg' => 'Te uniste a la arena #' . $arenaId . '.');
         } catch (Exception $e) {
-            // ✅ v3.8 — Devolver en su riel + devolver el cupo reclamado
+            // v3.8 — Devolver en su riel + devolver el cupo reclamado
             $releaseSlot();
             PVPHelper::addRealAmount($userId, $realPaid, $riel, 'pvp_arena_refund', 'Error al unirse');
             if (!$isIntl) {
@@ -512,7 +512,7 @@ class PVPArenaHelper
             return array('ok' => false, 'msg' => 'Solo puedes cancelar antes de que arranque.');
         }
 
-        // ✅ v3.8 — Lock atómico ANTES de reembolsar: solo el primer proceso
+        // v3.8 — Lock atómico ANTES de reembolsar: solo el primer proceso
         // cancela (rowCount). Antes un doble click (o cron + usuario) pasaban
         // ambos el check de estado y reembolsaban DOS veces.
         $db->update(
@@ -535,7 +535,7 @@ class PVPArenaHelper
                 $rielP     = PVPHelper::getPlayerMethod($puid);
                 $realPaid  = self::getRealPaidByPlayer($feeBase, $puid);
 
-                // ✅ v3.8 — Contar solo reembolsos reales (si addRealAmount
+                // v3.8 — Contar solo reembolsos reales (si addRealAmount
                 // falla, el jugador no cobró pero antes contaba igual)
                 if (PVPHelper::addRealAmount($puid, $realPaid, $rielP, 'pvp_arena_refund', 'Arena #' . $arenaId . ' cancelada')) {
                     $refunded++;
@@ -651,7 +651,7 @@ class PVPArenaHelper
             $arenaId = (int) $row['id'];
             $feeBase = (int) $row['entry_fee'];
 
-            // ✅ v3.8 — Claim atómico ANTES de reembolsar: solo el primer
+            // v3.8 — Claim atómico ANTES de reembolsar: solo el primer
             // proceso expira esta arena (rowCount). Antes dos runs del cron
             // solapados leían las mismas arenas 'waiting' y reembolsaban DOS
             // veces a todos sus jugadores.
@@ -873,7 +873,7 @@ class PVPArenaHelper
         $days     = self::getClaimDeadlineDays();
         $deadline = $now + ($days * 86400);
 
-        // ✅ v3.8 — UPDATE condicional + rowCount: solo el primer proceso
+        // v3.8 — UPDATE condicional + rowCount: solo el primer proceso
         // finaliza la arena. Antes dos runs concurrentes aplicaban +1
         // pvp_points a los ganadores y enviaban notificaciones DOS veces.
         self::db()->update(
@@ -1022,7 +1022,7 @@ class PVPArenaHelper
             return array('ok' => false, 'msg' => 'El bote está vacío.');
         }
 
-        // ✅ v3.8 — CLAIM del flag ANTES de pagar (UPDATE condicional +
+        // v3.8 — CLAIM del flag ANTES de pagar (UPDATE condicional +
         // rowCount): antes era check-then-act — dos requests concurrentes
         // leían paid=1, ambos pasaban y cobraban el premio DOS veces. Si el
         // pago falla después, se revierte el flag para poder reintentar.

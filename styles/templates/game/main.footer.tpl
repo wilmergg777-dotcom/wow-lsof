@@ -1,6 +1,6 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Footer del Juego
-   Acento: 🔷 Cyan (#00e0ff)
+   Acento: Cyan (#00e0ff)
    FIX v3.0:
      - Estilo mínimo para #footer con variables del design system
      - Google Analytics intacto ({if $ga_active})

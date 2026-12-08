@@ -34,22 +34,22 @@ function ShowImprovementsAdmin()
     if (isset($_GET['msg'])) {
         switch ($_GET['msg']) {
             case 'activada':
-                $msgSuccess = '✅ Temporada activada correctamente.';
+                $msgSuccess = ' Temporada activada correctamente.';
                 break;
             case 'desactivada':
-                $msgSuccess = '✅ Temporada desactivada correctamente.';
+                $msgSuccess = ' Temporada desactivada correctamente.';
                 break;
             case 'modo_ok':
-                $msgSuccess = '✅ Modo de temporada actualizado.';
+                $msgSuccess = ' Modo de temporada actualizado.';
                 break;
             case 'fechas_ok':
-                $msgSuccess = '✅ Fechas guardadas correctamente.';
+                $msgSuccess = ' Fechas guardadas correctamente.';
                 break;
             case 'error':
-                $msgError = '❌ No se pudo completar la acción.';
+                $msgError = ' No se pudo completar la acción.';
                 break;
             case 'error_fechas':
-                $msgError = '❌ Las fechas son incorrectas (fin debe ser mayor que inicio).';
+                $msgError = ' Las fechas son incorrectas (fin debe ser mayor que inicio).';
                 break;
         }
     }

@@ -61,7 +61,7 @@ class ShopHelper
     // CONSTANTES
     // ============================================================
     const VIP_DISCOUNT = 0.25; // 25% descuento para VIP
-    const UNTX_MULTIPLIER = 2; // 🆕 UNTX-20 cuesta el doble que NTX-20
+    const UNTX_MULTIPLIER = 2; // UNTX-20 cuesta el doble que NTX-20
 
     /**
      * Duraciones disponibles (días) para ofertas temporales
@@ -88,7 +88,7 @@ class ShopHelper
     }
 
     // ============================================================
-    // 🆕 DOBLE RIEL — MÉTODOS AUXILIARES
+    // DOBLE RIEL — MÉTODOS AUXILIARES
     // ============================================================
 
     /**
@@ -504,7 +504,7 @@ class ShopHelper
     }
 
     /**
-     * 🆕 v1.8 — Calcula el precio final con doble riel.
+     * v1.8 — Calcula el precio final con doble riel.
      *
      * Regla:
      *   1. Aplica descuento VIP (25%) al precio base.
@@ -533,7 +533,7 @@ class ShopHelper
     // ============================================================
 
     /**
-     * 🆕 v1.8 — Devuelve el saldo del jugador según su método de pago.
+     * v1.8 — Devuelve el saldo del jugador según su método de pago.
      * Lee de la columna correcta (`ntx20` o `untx20`).
      */
     public static function getBalance($userId): int
@@ -580,7 +580,7 @@ class ShopHelper
             return array('ok' => false, 'msg' => 'Esta oferta temporal ya expiró.');
         }
 
-        // 3) 🆕 Detectar método de pago
+        // 3) Detectar método de pago
         $method  = self::getPlayerMethod($userId);
         $moneda  = self::getCurrencyLabel($method);
         $columna = self::getCurrencyColumn($method);
@@ -674,7 +674,7 @@ class ShopHelper
                 self::giveChest($userId, $cantidad, 'cofre_legendary');
                 break;
 
-            // 🆕 v1.9 — Cofres Climáticos
+            // v1.9 — Cofres Climáticos
             case 'cofre_climate_minor':
                 self::giveChest($userId, $cantidad, 'cofre_climate_minor');
                 break;
@@ -800,7 +800,7 @@ class ShopHelper
             'cofre_common'             => 'box_common',
             'cofre_rare'               => 'box_rare',
             'cofre_legendary'          => 'box_legendary',
-            // 🆕 v1.9 — Cofres Climáticos
+            // v1.9 — Cofres Climáticos
             'cofre_climate_minor'      => 'box_climate_minor',
             'cofre_climate_major'      => 'box_climate_major',
             'cofre_climate_dominion'   => 'box_climate_dominion',
@@ -1138,7 +1138,7 @@ class ShopHelper
             'cofre_common'             => 'Cofre Común',
             'cofre_rare'               => 'Cofre Raro',
             'cofre_legendary'          => 'Cofre Legendario',
-            // 🆕 v1.9 — Cofres Climáticos
+            // v1.9 — Cofres Climáticos
             'cofre_climate_minor'      => 'Cofre Climático Menor',
             'cofre_climate_major'      => 'Cofre Climático Mayor',
             'cofre_climate_dominion'   => 'Cofre Climático Legendario',
@@ -1151,21 +1151,21 @@ class ShopHelper
     public static function getTypeIcon($tipo): string
     {
         $map = array(
-            'recurso'                  => '💰',
-            'nave'                     => '🚀',
-            'defensa'                  => '🛡️',
-            'misil'                    => '🎯',
-            'cofre_common'             => '📦',
-            'cofre_rare'               => '💎',
-            'cofre_legendary'          => '👑',
-            // 🆕 v1.9 — Cofres Climáticos
-            'cofre_climate_minor'      => '🌤️',
-            'cofre_climate_major'      => '🌈',
-            'cofre_climate_dominion'   => '⚡',
-            'cofre'                    => '📦',
-            'booster'                  => '⚡',
+            'recurso' => '',
+            'nave' => '',
+            'defensa' => '',
+            'misil' => '',
+            'cofre_common' => '',
+            'cofre_rare' => '',
+            'cofre_legendary' => '',
+            // v1.9 — Cofres Climáticos
+            'cofre_climate_minor' => '',
+            'cofre_climate_major' => '',
+            'cofre_climate_dominion' => '',
+            'cofre' => '',
+            'booster' => '',
         );
-        return isset($map[$tipo]) ? $map[$tipo] : '📦';
+        return isset($map[$tipo]) ? $map[$tipo] : '';
     }
 
     public static function getItemName($tipo, $itemId, $fallback = '')
@@ -1187,7 +1187,7 @@ class ShopHelper
             return $map[$tipo];
         }
 
-        // 🆕 v1.9 — Cofres Climáticos
+        // v1.9 — Cofres Climáticos
         if ($tipo === 'cofre_climate_minor' || $tipo === 'cofre_climate_major' || $tipo === 'cofre_climate_dominion') {
             $map = array(
                 'cofre_climate_minor'    => 'Cofre Climático Menor',

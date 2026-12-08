@@ -3,7 +3,7 @@
 
 {* ============================================================
    ASTROIO BAN LIST (site) v3.1 — Estilo Xnova (glassmorphism)
-   ✅ FIX: Fondo oscuro, borde naranja y tabla adaptada.
+   FIX: Fondo oscuro, borde naranja y tabla adaptada.
    ============================================================ *}
 
 <style>
@@ -230,7 +230,7 @@
 
 	<div class="astrobans_panel">
 
-		<span class="astrobans_section_title">🚫 {$LNG.bn_players_banned_list}</span>
+		<span class="astrobans_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> {$LNG.bn_players_banned_list}</span>
 
 		{* ============ SELECTOR DE UNIVERSO ============ *}
 		{if $isMultiUniverse}
@@ -278,7 +278,7 @@
 		{if $banCount}
 		<div class="astrobans_pagination">
 			{if $page|intval != 1}
-				<a href="index.php?page=banList&amp;side={$page|intval - 1}">◀ Prev</a>
+				<a href="index.php?page=banList&amp;side={$page|intval - 1}"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4 6 12l12 8z"/></svg> Prev</a>
 			{/if}
 			{for $site=1 to $maxPage|intval}
 				{if $site == $page|intval}
@@ -288,7 +288,7 @@
 				{/if}
 			{/for}
 			{if $page|intval != $maxPage|intval}
-				<a href="index.php?page=banList&amp;side={$page|intval + 1}">Next ▶</a>
+				<a href="index.php?page=banList&amp;side={$page|intval + 1}">Next <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg></a>
 			{/if}
 		</div>
 		{/if}

@@ -20,7 +20,7 @@ button:active, input[type=submit]:active, input[type=button]:active { transform:
 input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 select option { background:#0f172a; color:#cbd5e1 }
 .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-/* ✅ FIX: Corregido el error de sintaxis del doble corchete */
+/* FIX: Corregido el error de sintaxis del doble corchete */
 @media (max-width:760px) { body { padding:6px; overflow-x:auto; } table { font-size:11px; } table th, table td { padding:5px 7px; } }
 </style>
 {/literal}
@@ -29,8 +29,8 @@ select option { background:#0f172a; color:#cbd5e1 }
 <style>
 /* ═══════════════════════════════════════════════
    AstroIO v3.1 — Contacto Modernizado
-   ✅ FIX: Eliminada la barra azul superior.
-   ✅ FIX: Borde naranja y fondo oscuro igual al index.
+   FIX: Eliminada la barra azul superior.
+   FIX: Borde naranja y fondo oscuro igual al index.
    ═══════════════════════════════════════════════ */
 
 :root {
@@ -62,7 +62,7 @@ select option { background:#0f172a; color:#cbd5e1 }
     overflow: hidden;
 }
 
-/* ✅ FIX: Ocultar la barra azul de "CONTACTO" */
+/* FIX: Ocultar la barra azul de "CONTACTO" */
 .astrodisc_heading {
     display: none !important;
 }
@@ -218,39 +218,39 @@ select option { background:#0f172a; color:#cbd5e1 }
                 
                 <!-- Contacto 1 -->
                 <div class="astrodisc_card">
-                    <strong class="astrodisc_role">👨‍💻 Desarrollador</strong>
+                    <strong class="astrodisc_role"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/><path d="M2 15h20" opacity="0"/><path d="M2 15h20"/></svg> Desarrollador</strong>
                     <div class="astrodisc_contact-item">
-                        <span>📧</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
                         <a href="mailto:wilmer777gg@gmail.com">wilmer777gg@gmail.com</a>
                     </div>
                     <div class="astrodisc_contact-item">
-                        <span>💬</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span>
                         <a href="https://wa.me/5358631855" target="_blank">WhatsApp: +53 58631855</a>
                     </div>
                 </div>
                 
                 <!-- Contacto 2 -->
                 <div class="astrodisc_card">
-                    <strong class="astrodisc_role">👨‍💻 Desarrollador</strong>
+                    <strong class="astrodisc_role"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/><path d="M2 15h20" opacity="0"/><path d="M2 15h20"/></svg> Desarrollador</strong>
                     <div class="astrodisc_contact-item">
-                        <span>📧</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
                         <a href="mailto:danyer9712@gmail.com">danyer9712@gmail.com</a>
                     </div>
                     <div class="astrodisc_contact-item">
-                        <span>💬</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span>
                         <a href="https://wa.me/5355882116" target="_blank">WhatsApp: +53 55882116</a>
                     </div>
                 </div>
                 
                 <!-- Contacto 3 -->
                 <div class="astrodisc_card">
-                    <strong class="astrodisc_role">👑 Administrador</strong>
+                    <strong class="astrodisc_role"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg> Administrador</strong>
                     <div class="astrodisc_contact-item">
-                        <span>📧</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
                         <a href="mailto:ernestodeltoro41@gmail.com">ernestodeltoro41@gmail.com</a>
                     </div>
                     <div class="astrodisc_contact-item">
-                        <span>💬</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg></span>
                         <a href="https://wa.me/5354923027" target="_blank">WhatsApp: +53 54923027</a>
                     </div>
                 </div>

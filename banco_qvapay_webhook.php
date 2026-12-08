@@ -38,7 +38,7 @@ if (!file_exists($classFile)) {
 }
 require_once $classFile;
 
-// 🆕 Cargar WalletFundHelper para la doble escritura y matemática correcta
+// Cargar WalletFundHelper para la doble escritura y matemática correcta
 $fundHelperFile = ROOT_PATH . 'includes/classes/WalletFundHelper.class.php';
 if (file_exists($fundHelperFile)) {
     require_once $fundHelperFile;
@@ -152,7 +152,7 @@ try {
                         VALUES ({$walletId}, {$userId}, 'UNTX20_INT', {$amountKyber}, 'deposit', '{$uuid}', '{\"source\":\"qvapay\"}')");
         }
 
-        // 🆕 CORRECCIÓN: Usar WalletFundHelper para la matemática correcta (solo 70% al banco)
+        // CORRECCIÓN: Usar WalletFundHelper para la matemática correcta (solo 70% al banco)
         if (class_exists('WalletFundHelper')) {
             // Solo el 70% entra al banco como respaldo real
             $montoAlBanco = (int)floor($amountKyber * 0.70);

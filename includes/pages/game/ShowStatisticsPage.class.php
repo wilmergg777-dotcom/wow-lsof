@@ -123,7 +123,7 @@ class ShowStatisticsPage extends AbstractGamePage
                 $start = max(floor(($range - 1) / 100) * 100, 0);
 
                                 if ($config->stat == 2) {
-                                        // ✅ v2.4.11 — añadido u.race_id para mostrar la foto de la raza elegida en el ranking
+                                        // v2.4.11 — añadido u.race_id para mostrar la foto de la raza elegida en el ranking
                                         $sql = "SELECT DISTINCT s.*, u.id, u.username, u.avatar, u.ally_id, u.country, u.race_id, a.ally_name FROM %%STATPOINTS%% as s
                                         INNER JOIN %%USERS%% as u ON u.id = s.id_owner
                                         LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
@@ -137,7 +137,7 @@ class ShowStatisticsPage extends AbstractGamePage
                                                 ':limit'        => 100,
                                         ));
                                 } else {
-                                        // ✅ v2.4.11 — añadido u.race_id para mostrar la foto de la raza elegida en el ranking
+                                        // v2.4.11 — añadido u.race_id para mostrar la foto de la raza elegida en el ranking
                                         $sql = "SELECT DISTINCT s.*, u.id, u.username, u.avatar, u.ally_id, u.country, u.race_id, a.ally_name FROM %%STATPOINTS%% as s
                                         INNER JOIN %%USERS%% as u ON u.id = s.id_owner
                                         LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
@@ -158,14 +158,14 @@ class ShowStatisticsPage extends AbstractGamePage
                     $RangeList[]        = array(
                         'id'            => $StatRow['id'],
                         'name'          => $StatRow['username'],
-                        // ✅ AstroIO — avatar del jugador en el ranking
+                        // AstroIO — avatar del jugador en el ranking
                         'avatar'        => self::astroio_avatarPath(isset($StatRow['avatar']) ? (string)$StatRow['avatar'] : ''),
-                        // ✅ v6.0/v2.4.11 — país del jugador para la bandera en el ranking.
+                        // v6.0/v2.4.11 — país del jugador para la bandera en el ranking.
                         // IMPORTANTE: los archivos de banderas son MAYÚSCULAS (ES.png, AR.png...)
                         // y el país se guarda en mayúsculas (strtoupper en registro/ajustes).
                         // Se normaliza aquí para que la ruta del img SIEMPRE coincida en Linux.
                         'country'       => isset($StatRow['country']) ? strtoupper(trim((string)$StatRow['country'])) : '',
-                        // ✅ v2.4.11 — raza elegida por el jugador (para la foto de raza del ranking)
+                        // v2.4.11 — raza elegida por el jugador (para la foto de raza del ranking)
                         'race_id'       => isset($StatRow['race_id']) ? (int)$StatRow['race_id'] : 0,
                         'points'        => pretty_number($StatRow[$Points]),
                         'allyid'        => $StatRow['ally_id'],
@@ -176,14 +176,14 @@ class ShowStatisticsPage extends AbstractGamePage
                     );
                 }
 
-                // ✅ v2.4.11 — Foto de la raza elegida por cada jugador (tabla races)
+                // v2.4.11 — Foto de la raza elegida por cada jugador (tabla races)
                 // Cada fila del ranking lleva race_img (ruta relativa al tema, ej.
                 // 'razas/raza_predators.jpg') y race_name para el tooltip.
                 if (!empty($RangeList)) {
                     $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
                     $raceMap = array();
                     try {
-                        $raceRows = $db->select("SELECT race_id, race_name, race_icon, race_img FROM `".$prefix."races`;");
+                        $raceRows = $db->select("SELECT race_id, race_name, race_icon, race_img, race_color FROM `".$prefix."races`;");
                         if (!empty($raceRows)) {
                             foreach ($raceRows as $r) {
                                 $img = isset($r['race_img']) ? trim((string)$r['race_img']) : '';
@@ -193,6 +193,7 @@ class ShowStatisticsPage extends AbstractGamePage
                                 $raceMap[(int)$r['race_id']] = array(
                                     'img'  => $img,
                                     'name' => isset($r['race_name']) ? (string)$r['race_name'] : '',
+                                    'color' => isset($r['race_color']) ? trim((string)$r['race_color']) : '',
                                 );
                             }
                         }
@@ -204,6 +205,7 @@ class ShowStatisticsPage extends AbstractGamePage
                         $rid = (int)$row['race_id'];
                         $RangeList[$key]['race_img']  = ($rid > 0 && isset($raceMap[$rid])) ? $raceMap[$rid]['img'] : '';
                         $RangeList[$key]['race_name'] = ($rid > 0 && isset($raceMap[$rid])) ? $raceMap[$rid]['name'] : '';
+                        $RangeList[$key]['race_color'] = ($rid > 0 && isset($raceMap[$rid])) ? $raceMap[$rid]['color'] : '';
                     }
                 }
 

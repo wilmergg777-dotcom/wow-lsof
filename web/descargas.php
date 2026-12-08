@@ -230,27 +230,27 @@
         <p class="subtitle">Elige cómo quieres conquistar la galaxia</p>
 
         <div class="web-play-container">
-            <a href="index.php" class="btn-web">🌐 Jugar Directo en el Navegador</a>
+            <a href="index.php" class="btn-web"> Jugar Directo en el Navegador</a>
             <p style="color: #64748B; font-size: 0.85rem; margin-top: 10px;">No necesitas descargar nada, juega al instante.</p>
         </div>
 
         <div class="download-grid">
             <!-- Opción PC -->
             <div class="download-card">
-                <h3>💻 Launcher (PC)</h3>
+                <h3> Launcher (PC)</h3>
 
                 <div class="changelog">
-                    <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — Launcher v2.4.13</strong></p>
-                    <p>⚙️ Versión: 2.4.13 (build 10)</p>
-                    <p>🤖 Sistema: Windows</p>
-                    <p>📱 Compatible: W7, W8, W8.1, W10 y W11</p>
-                    <p>🛂 Desarrollo: @Holows</p>
-                    <p>♻️ <strong>Errores corregidos:</strong></p>
+                    <p> <strong>¡NUEVA ACTUALIZACIÓN! — Launcher v2.4.13</strong></p>
+                    <p> Versión: 2.4.13 (build 10)</p>
+                    <p> Sistema: Windows</p>
+                    <p> Compatible: W7, W8, W8.1, W10 y W11</p>
+                    <p> Desarrollo: @Holows</p>
+                    <p> <strong>Errores corregidos:</strong></p>
                     <ul>
                         <li>Reconexión automática: ya no hay que dar a Reintentar varias veces.</li>
                         <li>“Sin conexión” desaparece con el servidor online.</li>
                     </ul>
-                    <p class="warning-text">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                    <p class="warning-text"> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
                 </div>
 
                 <!-- Descarga SIEMPRE la versión publicada en /launcher/ (version.json) -->
@@ -259,20 +259,20 @@
 
             <!-- Opción Android APK -->
             <div class="download-card">
-                <h3>📱 APK (Android)</h3>
+                <h3> APK (Android)</h3>
 
                 <div class="changelog">
-                    <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — APK v2.4.6</strong></p>
-                    <p>⚙️ Versión: 2.4.6 (versionCode 8)</p>
-                    <p>🤖 Sistema: Android</p>
-                    <p>📱 Compatible: Android 5.0+</p>
-                    <p>🛂 Desarrollo: @Holows</p>
-                    <p>♻️ <strong>Errores corregidos:</strong></p>
+                    <p> <strong>¡NUEVA ACTUALIZACIÓN! — APK v2.4.6</strong></p>
+                    <p> Versión: 2.4.6 (versionCode 8)</p>
+                    <p> Sistema: Android</p>
+                    <p> Compatible: Android 5.0+</p>
+                    <p> Desarrollo: @Holows</p>
+                    <p> <strong>Errores corregidos:</strong></p>
                     <ul>
                         <li>Reconexión automática: la app entra sola cuando vuelve la señal.</li>
                         <li>Reintento silencioso si el juego no carga a la primera.</li>
                     </ul>
-                    <p class="warning-text">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                    <p class="warning-text"> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
                 </div>
 
                 <!-- Descarga SIEMPRE la versión publicada en /apk/ (version.json) -->
@@ -281,7 +281,7 @@
         </div>
 
         <div class="qvapay-section">
-            <h3>💳 Recargas y Pagos con QvaPay</h3>
+            <h3> Recargas y Pagos con QvaPay</h3>
             <p>Descarga la aplicación oficial de QvaPay para gestionar tus fondos, comprar recursos o adquirir mejoras en AstroIO de forma segura.</p>
 
             <a href="https://www.qvapay.com/app" target="_blank" class="qvapay-btn">Descargar App de QvaPay</a>

@@ -63,11 +63,11 @@ function ShowTourneyAdmin()
 			}
 
 			$message = $enabled
-				? '✅ Mini Torneos <strong>ACTIVADOS</strong>.'
-				: '⏸️ Mini Torneos <strong>DESACTIVADOS</strong>.';
+				? ' Mini Torneos <strong>ACTIVADOS</strong>.'
+				: ' Mini Torneos <strong>DESACTIVADOS</strong>.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al guardar: ' . $e->getMessage();
+			$message = ' Error al guardar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'dashboard';
@@ -82,14 +82,14 @@ function ShowTourneyAdmin()
 				$cronjob = new TournamentCronjob();
 				// Llamamos a run() directamente. Como el tourneyEnd ya venció o lo forzamos, va a rotar.
 				$cronjob->run();
-				$message = '🔄 Rotación de Mini Torneos ejecutada manualmente. Revisá los torneos activos.';
+				$message = ' Rotación de Mini Torneos ejecutada manualmente. Revisá los torneos activos.';
 				$msgType = 'success';
 			} else {
-				$message = '⚠️ TournamentCronjob no está instalado.';
+				$message = ' TournamentCronjob no está instalado.';
 				$msgType = 'error';
 			}
 		} catch (Throwable $e) {
-			$message = '❌ Error al forzar rotación: ' . $e->getMessage();
+			$message = ' Error al forzar rotación: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'actions';
@@ -106,10 +106,10 @@ function ShowTourneyAdmin()
 				array(':cutoff' => TIMESTAMP - ($days * 86400))
 			);
 
-			$message = '🧹 Historial limpiado (registros con más de ' . $days . ' días).';
+			$message = ' Historial limpiado (registros con más de ' . $days . ' días).';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al limpiar: ' . $e->getMessage();
+			$message = ' Error al limpiar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'actions';
@@ -140,10 +140,10 @@ function ShowTourneyAdmin()
 				$cronjob->run();
 			}
 
-			$message = '🔄 Ciclo reseteado y Torneos sorteados con éxito.';
+			$message = ' Ciclo reseteado y Torneos sorteados con éxito.';
 			$msgType = 'success';
 		} catch (Throwable $e) {
-			$message = '❌ Error al resetear: ' . $e->getMessage();
+			$message = ' Error al resetear: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'actions';
@@ -180,16 +180,16 @@ function ShowTourneyAdmin()
 		if (!is_array($tourneys)) $tourneys = array();
 
 		$eventNames = array(
-			1  => '💎 Más Materia Oscura',
-			2  => '🕳️ Agujero Negro',
-			3  => '💥 Destrucción de Unidades',
-			4  => '⚔️ Batallas Ganadas',
-			5  => '🚀 Expediciones Exitosas',
-			6  => '🛸 Naves Encontradas',
-			7  => '🌌 DM > 700',
-			8  => '👽 Aliens / Piratas',
-			9  => '🌑 Destrucción de Lunas',
-			10 => '🌕 Creación de Lunas',
+			1 => ' Más Materia Oscura',
+			2 => ' Agujero Negro',
+			3 => ' Destrucción de Unidades',
+			4 => ' Batallas Ganadas',
+			5 => ' Expediciones Exitosas',
+			6 => ' Naves Encontradas',
+			7 => ' DM > 700',
+			8 => ' Aliens / Piratas',
+			9 => ' Destrucción de Lunas',
+			10 => ' Creación de Lunas',
 		);
 
 		foreach ($tourneys as &$t) {

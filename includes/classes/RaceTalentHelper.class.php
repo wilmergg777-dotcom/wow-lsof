@@ -564,7 +564,7 @@ class RaceTalentHelper
         // =========================================================
         return array(
             'ok' => false,
-            'msg' => '⛔ Los puntos puestos son DEFINITIVOS: con tu misma raza no puedes quitar ni rehacer puntos. Solo puedes AÑADIR puntos nuevos. Si quieres rehacer todo el arbol, cambia de raza (perderas TODOS los puntos y talentos y empezarás desde 0 ganándolos de nuevo con misiones).'
+            'msg' => ' Los puntos puestos son DEFINITIVOS: con tu misma raza no puedes quitar ni rehacer puntos. Solo puedes AÑADIR puntos nuevos. Si quieres rehacer todo el arbol, cambia de raza (perderas TODOS los puntos y talentos y empezarás desde 0 ganándolos de nuevo con misiones).'
         );
     }
 

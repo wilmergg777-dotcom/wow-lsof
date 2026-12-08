@@ -217,12 +217,42 @@
 </style>
 {/literal}
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: Árbol de Talentos de la Raza (estilo Cartas de Héroe / NTX-20) ═══ */
+.rtln_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.rtln_nav{background:#0d1124; border:1px solid rgba(143,163,200,.2); border-radius:14px; padding:10px 14px}
+.rtln_nav a{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px;
+	padding:5px 13px; color:#8fa3c8; font-weight:700; transition:.2s}
+.rtln_nav a:hover{color:#fff; border-color:rgba(0,240,255,.5); transform:translateY(-2px)}
+.rtln_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.rtln_bonus{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:12px}
+.rtln_fragbar_track{background:#0a0f20; border:1px solid rgba(143,163,200,.25); border-radius:999px}
+.rtln_fragbar_fill{background:linear-gradient(90deg,#00f0ff,#38bdf8); box-shadow:0 0 10px rgba(0,240,255,.5)}
+.nname{color:#eaf2ff; font-weight:800}
+.ndesc{color:#8fa3c8}
+.nstate{border-radius:999px}
+.pick{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
+	border-radius:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+.pick:hover{transform:translateY(-2px)}
+.rmv{background:linear-gradient(180deg,#fecdd3,#fb7185 55%,#e11d48); color:#fff; font-weight:800;
+	border-radius:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 #9f1239, 0 6px 14px rgba(251,113,133,.3); transition:.2s}
+.rmv:hover{transform:translateY(-2px)}
+@media (max-width:520px){ .rtln_wrap{padding:11px} }
+</style>
+{/literal}
+
 <div class="rtln_wrap">
 
     {* ============ NAVEGACION ============ *}
     <div class="rtln_nav">
-        <a href="game.php?page=race"><i class="fas fa-space-shuttle"></i> Volver a Razas</a>
-        <a href="game.php?page=overview"><i class="fas fa-arrow-left"></i> Base</a>
+        <a href="game.php?page=race"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Volver a Razas</a>
+        <a href="game.php?page=overview"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Base</a>
     </div>
 
     {* ============ MENSAJES ============ *}
@@ -267,26 +297,26 @@
         {* ASTROIO v2.5.8 — progreso de fragmentos de misiones (50 fragmentos = 1 punto) *}
         <div class="rtln_fragbar">
             <div class="rtln_fragbar_lbl">
-                <span><i class="fas fa-puzzle-piece"></i> Fragmentos de misiones: <b>{$fragments} / {$fragments_max}</b></span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5 9 12l-3.5 3.5L2 12l3.5-3.5Z"/><path d="m12 2 3.5 3.5L12 9 8.5 5.5 12 2Z"/><path d="M18.5 8.5 22 12l-3.5 3.5L15 12l3.5-3.5Z"/><path d="m12 15 3.5 3.5L12 22l-3.5-3.5L12 15Z"/></svg> Fragmentos de misiones: <b>{$fragments} / {$fragments_max}</b></span>
                 <span class="rtln_fragbar_hint">cada {$fragments_max} fragmentos = 1 punto de talento</span>
             </div>
             <div class="rtln_fragbar_track"><div class="rtln_fragbar_fill" style="width:{$fragments_pct}%"></div></div>
         </div>
 
         <div class="rtln_warn">
-            <i class="fas fa-exclamation-triangle"></i>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
             <b>Si cambias de raza pierdes TODOS los puntos y talentos</b> (los talentos son exclusivos de cada raza).
             Con tu misma raza <b>no puedes quitar</b> y volver a poner puntos libremente.
         </div>
         <div class="rtln_warn" style="margin-top:8px; border-color:rgba(251,191,36,.4); background:rgba(251,191,36,.07); color:#ffe08a;">
-            <i class="fas fa-coins"></i>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
             Los puntos NO salen de regalo: se ganan jugando misiones y eventos (fragmentos). Al dar los {$total_points} puntos ya no puedes dar más, y si cambias de raza todo vuelve a <b>0</b>: tendrás que hacer misiones de nuevo para acumular desde cero.
         </div>
     </div>
 
     {* ============ ARBOL ============ *}
     <div class="rtln_box" style="padding-bottom:8px;">
-        <div class="rtln_title"><i class="fas fa-tree"></i> Arbol de talentos de la raza {$race_name}</div>
+        <div class="rtln_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg> Arbol de talentos de la raza {$race_name}</div>
         <div class="rtln_subtitle">
             Click en un nodo para poner 1 punto. Fila 2 se desbloquea con {$gate_2} puntos en la Fila 1;
             la Fila 3 con {$gate_3} puntos en la Fila 2. El camino activo se ilumina en <span style="color:#fbbf24;font-weight:800;">DORADO</span>.
@@ -300,13 +330,13 @@
                     {if $row.unlocked}
                         <div class="rtln_rowlabel open">
                             <span class="rn">FILA {$row.num}</span>
-                            <span><i class="fas fa-unlock-alt"></i> Desbloqueada</span>
+                            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg> Desbloqueada</span>
                             <span class="st">{$row.spent} pts</span>
                         </div>
                     {else}
                         <div class="rtln_rowlabel closed">
                             <span class="rn">FILA {$row.num}</span>
-                            <span><i class="fas fa-lock"></i> Requiere {$row.gate} pts en la fila anterior</span>
+                            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Requiere {$row.gate} pts en la fila anterior</span>
                             <span class="st">tiene {$row.spent_prev}</span>
                         </div>
                     {/if}
@@ -351,7 +381,7 @@
                                         </form>
                                     {else}
                                         <i class="fas {$t.icon}"></i>
-                                        {if $nstate == 'locked'}<span class="lockmark" style="position:absolute; right:-6px; top:-6px; width:18px; height:18px; border-radius:50%; background:rgba(15,23,42,.95); color:#ff9966; border:1px solid rgba(255,153,102,.5); display:flex; align-items:center; justify-content:center; font-size:8px;"><i class="fas fa-lock"></i></span>{/if}
+                                        {if $nstate == 'locked'}<span class="lockmark" style="position:absolute; right:-6px; top:-6px; width:18px; height:18px; border-radius:50%; background:rgba(15,23,42,.95); color:#ff9966; border:1px solid rgba(255,153,102,.5); display:flex; align-items:center; justify-content:center; font-size:8px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>{/if}
                                     {/if}
                                 </div>
 
@@ -391,7 +421,7 @@
                                     {if $available > 0}
                                         <form method="post" action="game.php?page=raceTalent&mode=doAdd" style="margin:5px 0 0;">
                                             <input type="hidden" name="talent" value="{$t.key}">
-                                            <button type="submit" class="rmv" style="color:#00e0ff; border-color:rgba(0,224,255,.4); background:rgba(0,224,255,.08);"><i class="fas fa-plus"></i> +1</button>
+                                            <button type="submit" class="rmv" style="color:#00e0ff; border-color:rgba(0,224,255,.4); background:rgba(0,224,255,.08);"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> +1</button>
                                         </form>
                                     {else}
                                         <div class="nstate no">PUNTOS DEFINITIVOS</div>
@@ -420,7 +450,7 @@
 
     {* ============ BONUS ============ *}
     <div class="rtln_box">
-        <div class="rtln_title"><i class="fas fa-chart-line"></i> Bonus de tus talentos (personales)</div>
+        <div class="rtln_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg> Bonus de tus talentos (personales)</div>
 
         {if $talent_bonus && $talent_bonus|@count > 0}
             <div class="rtln_bonusgrid">
@@ -433,14 +463,14 @@
             </div>
         {else}
             <div class="rtln_subtitle" style="text-align:center;padding:14px;">
-                <i class="fas fa-inbox" style="font-size:20px;opacity:.4;display:block;margin-bottom:6px;"></i>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
                 Todavia no has puesto puntos. Click en un nodo del arbol para empezar.
             </div>
         {/if}
     </div>
 
     <div class="rtln_box">
-        <div class="rtln_title"><i class="fas fa-space-shuttle"></i> Bonus de tu raza (de base)</div>
+        <div class="rtln_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Bonus de tu raza (de base)</div>
         {if $race_bonus && $race_bonus|@count > 0}
             <div class="rtln_bonusgrid">
                 {foreach from=$race_bonus item=b}
@@ -455,6 +485,7 @@
         {/if}
     </div>
 
+</div>
 </div>
 
 {/block}

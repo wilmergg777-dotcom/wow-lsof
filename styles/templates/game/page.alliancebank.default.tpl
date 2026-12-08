@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliancebank.default.tpl === *}
 {literal}
 <style>
@@ -126,7 +131,7 @@
     margin-bottom: 12px;
 }
 
-/* 🆕 v2.0 — Badge de saldo del jugador */
+/* v2.0 — Badge de saldo del jugador */
 .astrobank_balance_box {
     text-align: center;
     margin-bottom: 12px;
@@ -491,10 +496,10 @@
         <a href="game.php?page=allianceTalent" class="astrobank_talent_btn" style="margin-left:8px;">Arbol de Talentos</a>
     </div>
 
-    {* 🆕 v2.0 — BADGE DE SALDO DEL JUGADOR *}
+    {* v2.0 — BADGE DE SALDO DEL JUGADOR *}
     <div class="astrobank_balance_box">
         <span class="astrobank_balance_badge">
-            💲 Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
         </span>
     </div>
 
@@ -557,7 +562,7 @@
                 </div>
             </div>
 
-            {* 🆕 v2.4.14 — Norium en el pozo *}
+            {* v2.4.14 — Norium en el pozo *}
             {assign var="pct_norium" value=0}
             {if $capacity > 0}{assign var="pct_norium" value=($bank.norium/$capacity*100)}{/if}
             <div class="astrobank_res_card">
@@ -569,7 +574,7 @@
                 </div>
             </div>
 
-            {* 🆕 v2.4.14 — Germanio en el pozo *}
+            {* v2.4.14 — Germanio en el pozo *}
             {assign var="pct_germanium" value=0}
             {if $capacity > 0}{assign var="pct_germanium" value=($bank.germanium/$capacity*100)}{/if}
             <div class="astrobank_res_card">
@@ -581,7 +586,7 @@
                 </div>
             </div>
 
-            {* 🆕 v2.0 — Moneda del jugador (NTX-20 o UNTX-20) *}
+            {* v2.0 — Moneda del jugador (NTX-20 o UNTX-20) *}
             {assign var="pct_ntx" value=0}
             {if $capacity > 0}{assign var="pct_ntx" value=($bank_visible/$capacity*100)}{/if}
             <div class="astrobank_res_card">
@@ -622,7 +627,7 @@
                         <option value="norium" {if $current_planet.norium < 1}style="color:#888"{/if}>Norium (planeta: {$current_planet.norium|number_format:0:',':'.'})</option>
                         <option value="germanium" {if $current_planet.germanium < 1}style="color:#888"{/if}>Germanio (planeta: {$current_planet.germanium|number_format:0:',':'.'})</option>
                         <option value="darkmatter">Materia Oscura (tienes: {$user_darkmatter|number_format:0:',,':'.'})</option>
-                        {* 🆕 v2.0 — Moneda dinámica del jugador *}
+                        {* v2.0 — Moneda dinámica del jugador *}
                         <option value="ntx20">{$moneda} (tienes: {$saldo_actual|number_format:0:',,':'.'})</option>
                     </select>
                     <input type="number" name="cantidad" class="astrobank_input" min="1" placeholder="Cantidad" required>
@@ -654,7 +659,7 @@
                         <option value="norium">Norium (pozo: {$bank.norium|number_format:0:',':'.'})</option>
                         <option value="germanium">Germanio (pozo: {$bank.germanium|number_format:0:',':'.'})</option>
                         <option value="darkmatter">Materia Oscura (pozo: {$bank.darkmatter|number_format:0:',,':'.'})</option>
-                        {* 🆕 v2.0 — Moneda dinámica del jugador *}
+                        {* v2.0 — Moneda dinámica del jugador *}
                         <option value="ntx20">{$moneda} (pozo: {$bank_visible|number_format:0:',,':'.'})</option>
                     </select>
                     <input type="number" name="cantidad" class="astrobank_input" min="1" placeholder="Cantidad" required>
@@ -703,7 +708,7 @@
                 {if !$is_max_level}
                 <div style="display:flex; gap:10px;">
 
-                    {* 🆕 v2.0 — Boton "Pagar del Banco" con moneda dinámica *}
+                    {* v2.0 — Boton "Pagar del Banco" con moneda dinámica *}
                     <form method="post" action="game.php?page=allianceBank&mode=upgrade" style="flex:1; margin:0;">
                         <input type="hidden" name="source" value="bank">
                         <button type="submit" class="astrobank_btn astrobank_btn_ok"
@@ -716,7 +721,7 @@
                         </button>
                     </form>
 
-                    {* 🆕 v2.0 — Boton "Pagar de mi Cuenta" con moneda dinámica *}
+                    {* v2.0 — Boton "Pagar de mi Cuenta" con moneda dinámica *}
                     <form method="post" action="game.php?page=allianceBank&mode=upgrade" style="flex:1; margin:0;">
                         <input type="hidden" name="source" value="user">
                         <button type="submit" class="astrobank_btn"
@@ -818,7 +823,7 @@
                                 <td>{$h.fecha|date_format:"%d/%m/%Y %H:%M"}</td>
                                 <td>{$h.username|default:'-'}</td>
                                 <td><span class="tag {$h.accion}">{$h.accion}</span></td>
-                                {* 🆕 v2.0 — recurso_label dinámico (NTX-20 o UNTX-20) *}
+                                {* v2.0 — recurso_label dinámico (NTX-20 o UNTX-20) *}
                                 <td>{$h.recurso_label|default:$h.recurso}</td>
                                 <td>{$h.cantidad|number_format:0:',,':'.'}</td>
                                 <td>{$h.balance_after|number_format:0:',,':'.'}</td>
@@ -857,5 +862,7 @@
     });
 })();
 </script>
+
+</div>
 
 {/block}

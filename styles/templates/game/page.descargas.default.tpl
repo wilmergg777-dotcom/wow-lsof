@@ -1,5 +1,10 @@
 {* Eliminado {extends file="layout.normal.tpl"} para que use el layout del juego (menú y recursos) *}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {literal}
 <style>
 /* ═══════════════════════════════════════════════════════════
@@ -7,7 +12,7 @@
    Estilo unificado (look Banco de Alianza: vidrio navy + cian)
    Usa los componentes .aui_* de astroio-ui.css
 
-   ✅ Las versiones y URLs salen DIRECTO de apk/version.json
+   Las versiones y URLs salen DIRECTO de apk/version.json
       (ShowDescargasPage las asigna, igual que la página del login)
    ═══════════════════════════════════════════════════════════ */
 body#descargas #content { color:#cbd5e1; }
@@ -280,7 +285,7 @@ body#descargas #content { color:#cbd5e1; }
     {* ══════════ HERO (estilo unificado Banco) ══════════ *}
     <div class="aui_hero">
         <div class="aui_hero_row">
-            <div class="aui_hero_icon"><i class="fas fa-download"></i></div>
+            <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
             <div class="aui_hero_title">
                 <h2>DESCARGA ASTROIO</h2>
                 <div class="sub">Versi&oacute;n del juego: <b>v{$apkVersion}</b> &mdash; elige tu plataforma</div>
@@ -292,9 +297,9 @@ body#descargas #content { color:#cbd5e1; }
                     {elseif $device == 'linux'}
                         <span class="aui_chip green"><i class="fab fa-linux"></i> Detectado: <b>PC Linux</b></span>
                     {else}
-                        <span class="aui_chip"><i class="fas fa-globe"></i> Dispositivo: <b>otro</b></span>
+                        <span class="aui_chip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Dispositivo: <b>otro</b></span>
                     {/if}
-                    <span class="aui_chip"><i class="fas fa-sync-alt"></i> <b>Auto-actualizable</b></span>
+                    <span class="aui_chip"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg> <b>Auto-actualizable</b></span>
                 </div>
             </div>
         </div>
@@ -303,7 +308,7 @@ body#descargas #content { color:#cbd5e1; }
     <div class="dsc_grid">
         <!-- ══════════ APK ANDROID ══════════ -->
         <div class="dsc-card {if $device == 'android'}dsc-reco{/if}">
-            {if $device == 'android'}<span class="dsc-badge"><i class="fas fa-check-circle"></i> Recomendado para tu m&oacute;vil</span>{/if}
+            {if $device == 'android'}<span class="dsc-badge"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Recomendado para tu m&oacute;vil</span>{/if}
             <h3><i class="fab fa-android"></i> APK (Android)</h3>
             <div class="dsc-info">
                 <p><strong>Juego completo en tu tel&eacute;fono o tablet.</strong></p>
@@ -317,7 +322,7 @@ body#descargas #content { color:#cbd5e1; }
                     para esta app e instala con confianza.
                 </p>
             </div>
-            <a href="{$apkUrl}" class="dsc-btn" download><i class="fas fa-download"></i> Descargar APK</a>
+            <a href="{$apkUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar APK</a>
         </div>
 
         <!-- ══════════ WINDOWS: SETUP RECOMENDADO + PORTABLE ══════════
@@ -327,7 +332,7 @@ body#descargas #content { color:#cbd5e1; }
              "Desinstalar". Lleva las im&aacute;genes del juego dentro.
              El launcher portable es la alternativa sin instalar nada. -->
         <div class="dsc-card {if $device == 'windows'}dsc-reco{/if}">
-            {if $device == 'windows'}<span class="dsc-badge"><i class="fas fa-check-circle"></i> Recomendado para tu PC</span>{/if}
+            {if $device == 'windows'}<span class="dsc-badge"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Recomendado para tu PC</span>{/if}
             <h3><i class="fab fa-windows"></i> Windows — Instalador</h3>
             <div class="dsc-info">
                 <p><strong>Instalador completo del juego</strong> (Setup).</p>
@@ -341,14 +346,14 @@ body#descargas #content { color:#cbd5e1; }
                     <li>A&ntilde;ade <strong>"AstroIO - Borrar datos"</strong> (sesi&oacute;n, cach&eacute; y ajustes) y <strong>"Desinstalar AstroIO"</strong>.</li>
                 </ul>
                 <p class="dsc-aviso">
-                    👀 La primera vez puede salir el aviso azul de SmartScreen
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s2.8-5 7-5 7 5 7 5-2.8 5-7 5-7-5-7-5z"/><circle cx="9" cy="12" r="2"/><path d="M15 9s2-2 5 0"/><path d="M15 12s2 4 6.5 3" opacity="0"/><path d="M15 12s.5 5 5 5" opacity="0"/><circle cx="17.5" cy="12" r="0" opacity="0"/></svg> La primera vez puede salir el aviso azul de SmartScreen
                     ("Windows protegi&oacute; tu PC"): pulsa <strong>M&aacute;s informaci&oacute;n
                     &rarr; Ejecutar de todas formas</strong>. Es normal porque el
                     instalador no est&aacute; firmado con certificado de pago.
                 </p>
             </div>
-            <a href="{$setupUrl}" class="dsc-btn" download><i class="fas fa-download"></i> Descargar instalador (Setup)</a>
-            <a href="{$winUrl}" class="dsc-btn-sec" download><i class="fas fa-file-archive"></i> Alternativa: launcher portable sin instalar{if $winSize} ({$winSize}){/if}</a>
+            <a href="{$setupUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar instalador (Setup)</a>
+            <a href="{$winUrl}" class="dsc-btn-sec" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6"/><path d="M9 17h6"/></svg> Alternativa: launcher portable sin instalar{if $winSize} ({$winSize}){/if}</a>
         </div>
 
         <!-- ══════════ LINUX: BINARIO + INSTALADOR ══════════
@@ -357,7 +362,7 @@ body#descargas #content { color:#cbd5e1; }
              ~/.local/bin, instala el icono y crea las entradas del men&uacute;
              de aplicaciones. Sin permisos de administrador. -->
         <div class="dsc-card {if $device == 'linux'}dsc-reco{/if}">
-            {if $device == 'linux'}<span class="dsc-badge"><i class="fas fa-check-circle"></i> Recomendado para tu PC</span>{/if}
+            {if $device == 'linux'}<span class="dsc-badge"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg> Recomendado para tu PC</span>{/if}
             <h3><i class="fab fa-linux"></i> Linux (64 bits)</h3>
             <div class="dsc-info">
                 <p><strong>Launcher oficial de AstroIO</strong>.</p>
@@ -374,18 +379,18 @@ body#descargas #content { color:#cbd5e1; }
                     por usuario. El launcher se auto-actualiza al abrirse.
                 </p>
             </div>
-            <a href="{$linuxUrl}" class="dsc-btn" download><i class="fas fa-download"></i> 1) Descargar el juego (Linux)</a>
-            <a href="{$linuxShUrl}" class="dsc-btn-sec" download><i class="fas fa-terminal"></i> 2) Descargar instalar-linux.sh{if $linuxShSize} ({$linuxShSize}){/if}</a>
+            <a href="{$linuxUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 1) Descargar el juego (Linux)</a>
+            <a href="{$linuxShUrl}" class="dsc-btn-sec" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> 2) Descargar instalar-linux.sh{if $linuxShSize} ({$linuxShSize}){/if}</a>
         </div>
     </div>
 
     <div class="dsc-btn-web">
-        <a href="game.php?page=overview"><i class="fas fa-play-circle"></i> Jugar directo en el navegador</a>
+        <a href="game.php?page=overview"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Jugar directo en el navegador</a>
         <p>Sin descargar nada: entra y juega al instante desde cualquier dispositivo.</p>
     </div>
 
     <div class="dsc_req_box">
-        <div class="dsc_req_title"><i class="fas fa-info-circle"></i> Requisitos m&iacute;nimos</div>
+        <div class="dsc_req_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Requisitos m&iacute;nimos</div>
         <div class="dsc-req-grid">
             <div>
                 <strong><i class="fab fa-android"></i> Android (APK)</strong>
@@ -420,7 +425,7 @@ body#descargas #content { color:#cbd5e1; }
     </div>
 
     <div class="dsc-nota-final">
-        <i class="fas fa-sync-alt"></i>
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
         <span>La APK y los launchers se actualizan autom&aacute;ticamente: cuando sale una
         versi&oacute;n nueva, la app te avisa (Continuar / Actualizar con barra de progreso)
         y se actualiza sola al abrirla. Los instaladores de PC ya traen las
@@ -428,4 +433,6 @@ body#descargas #content { color:#cbd5e1; }
         Descarga SIEMPRE desde esta p&aacute;gina oficial del juego.</span>
     </div>
 </div>
+</div>
+
 {/block}

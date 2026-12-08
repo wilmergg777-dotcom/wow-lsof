@@ -3,7 +3,7 @@
 <style>
 /* ============================================================== */
 /* ====== ASTROIO ADMIN — Mini Torneos v1.1 ===================== */
-/* Prefijo: .trn_  |  Acento: 🏆 Dorado + Cyan                   */
+/* Prefijo: .trn_ | Acento: Dorado + Cyan */
 /* Estilo: glassmorphism, idéntico a PvP/PvE admin               */
 /* ============================================================== */
 
@@ -349,7 +349,7 @@
 
 <div class="trn_wrap">
 
-	<div class="trn_title"><i>🏆</i> ADMIN — MINI TORNEOS <i>🏆</i></div>
+	<div class="trn_title"><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></i> ADMIN — MINI TORNEOS <i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></i></div>
 
 	{* ═══════════════════════════════════════════════════════ *}
 	{* MENSAJES                                                 *}
@@ -362,10 +362,10 @@
 	{* TABS                                                     *}
 	{* ═══════════════════════════════════════════════════════ *}
 	<div class="trn_tabs">
-		<a href="?page=tourneyadmin&amp;tab=dashboard" class="trn_tab {if $active_tab == 'dashboard'}active{/if}">📊 Dashboard</a>
-		<a href="?page=tourneyadmin&amp;tab=tourneys"  class="trn_tab {if $active_tab == 'tourneys'}active{/if}">🏆 Torneos Activos</a>
-		<a href="?page=tourneyadmin&amp;tab=history"   class="trn_tab {if $active_tab == 'history'}active{/if}">📜 Historial</a>
-		<a href="?page=tourneyadmin&amp;tab=actions"   class="trn_tab {if $active_tab == 'actions'}active{/if}">⚙️ Acciones</a>
+		<a href="?page=tourneyadmin&amp;tab=dashboard" class="trn_tab {if $active_tab == 'dashboard'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Dashboard</a>
+		<a href="?page=tourneyadmin&amp;tab=tourneys"  class="trn_tab {if $active_tab == 'tourneys'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Torneos Activos</a>
+		<a href="?page=tourneyadmin&amp;tab=history"   class="trn_tab {if $active_tab == 'history'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
+		<a href="?page=tourneyadmin&amp;tab=actions"   class="trn_tab {if $active_tab == 'actions'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Acciones</a>
 	</div>
 
 {* ═══════════════════════════════════════════════════════════ *}
@@ -397,7 +397,7 @@
 
 	{* Estado del ciclo *}
 	<div class="trn_card">
-		<h3><i>⏱️</i> Estado del Ciclo Actual</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg></i> Estado del Ciclo Actual</h3>
 		<div class="trn_stats">
 			<div class="trn_stat_box">
 				<div class="trn_stat_label">Fin del Ciclo</div>
@@ -412,19 +412,19 @@
 
 	{* Toggle del módulo *}
 	<div class="trn_card">
-		<h3><i>🔌</i> Estado del Módulo</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></i> Estado del Módulo</h3>
 		<div class="trn_toggle_row">
 			<div class="trn_toggle_label">
 				Mini Torneos (rotativos cada 7 días)
 			</div>
 			<div class="trn_toggle_status {if $cycle_info.module_enabled}on{else}off{/if}">
-				{if $cycle_info.module_enabled}✅ ACTIVADO{else}⏸️ DESACTIVADO{/if}
+				{if $cycle_info.module_enabled}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ACTIVADO{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> DESACTIVADO{/if}
 			</div>
 		</div>
 		<form method="post" action="?page=tourneyadmin&amp;mode=saveConfig">
 			<input type="hidden" name="tourney_enabled" value="{if $cycle_info.module_enabled}0{else}1{/if}">
 			<button type="submit" class="trn_btn {if $cycle_info.module_enabled}danger{else}gold{/if}">
-				{if $cycle_info.module_enabled}⏸️ Desactivar Módulo{else}✅ Activar Módulo{/if}
+				{if $cycle_info.module_enabled}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> Desactivar Módulo{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Activar Módulo{/if}
 			</button>
 		</form>
 	</div>
@@ -437,10 +437,10 @@
 {if $active_tab == 'tourneys'}
 
 	<div class="trn_card">
-		<h3><i>🏆</i> Torneos Activos ({$stats.total_tourneys})</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></i> Torneos Activos ({$stats.total_tourneys})</h3>
 
 		{if $tourneys|@count == 0}
-			<div class="trn_empty">📭 No hay torneos activos actualmente. El cronjob los sorteará en el próximo ciclo.</div>
+			<div class="trn_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> No hay torneos activos actualmente. El cronjob los sorteará en el próximo ciclo.</div>
 		{else}
 			{foreach $tourneys as $t}
 				<div class="trn_tourney">
@@ -453,9 +453,9 @@
 
 					{* Premios *}
 					<div class="trn_tourney_prizes">
-						<span class="trn_prize">🥇 1º: {$t.priceOne_fmt} MO</span>
-						<span class="trn_prize">🥈 2º: {$t.priceTwo_fmt} MO</span>
-						<span class="trn_prize">🥉 3º: {$t.priceThree_fmt} MO</span>
+						<span class="trn_prize"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 1º: {$t.priceOne_fmt} MO</span>
+						<span class="trn_prize"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 2º: {$t.priceTwo_fmt} MO</span>
+						<span class="trn_prize"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 3º: {$t.priceThree_fmt} MO</span>
 					</div>
 
 					{* Top 3 *}
@@ -472,9 +472,9 @@
 								{foreach $t.top3 as $p name=top3loop}
 									<tr>
 										<td>
-											{if $smarty.foreach.top3loop.index == 0}<span class="rank1">🥇 1</span>
-											{elseif $smarty.foreach.top3loop.index == 1}<span class="rank2">🥈 2</span>
-											{elseif $smarty.foreach.top3loop.index == 2}<span class="rank3">🥉 3</span>
+											{if $smarty.foreach.top3loop.index == 0}<span class="rank1"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 1</span>
+											{elseif $smarty.foreach.top3loop.index == 1}<span class="rank2"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 2</span>
+											{elseif $smarty.foreach.top3loop.index == 2}<span class="rank3"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg> 3</span>
 											{else}{$smarty.foreach.top3loop.index + 1}{/if}
 										</td>
 										<td>{$p.username}</td>
@@ -499,10 +499,10 @@
 {if $active_tab == 'history'}
 
 	<div class="trn_card">
-		<h3><i>📜</i> Historial de Ganadores (últimos 30)</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></i> Historial de Ganadores (últimos 30)</h3>
 
 		{if $history|@count == 0}
-			<div class="trn_empty">📭 Todavía no hay registros en el historial.</div>
+			<div class="trn_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> Todavía no hay registros en el historial.</div>
 		{else}
 			<table class="trn_table">
 				<thead>
@@ -538,20 +538,20 @@
 
 	{* Forzar rotación *}
 	<div class="trn_card">
-		<h3><i>🔄</i> Forzar Rotación de Torneos</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></i> Forzar Rotación de Torneos</h3>
 		<p style="font-size:12px;color:#94a3b8;margin:0 0 12px 0;">
 			Ejecuta manualmente la rotación de los 5 torneos activos. Esta acción <strong>reparte los premios actuales</strong>,
 			borra los torneos viejos y sortea 5 nuevos, igual que si el cronjob hubiera terminado el ciclo.
 		</p>
 		<form method="post" action="?page=tourneyadmin&amp;mode=forceRotation"
 			  onsubmit="return confirm('¿Forzar la rotación de torneos ahora? Se repartirán los premios y se sortearán nuevos torneos.');">
-			<button type="submit" class="trn_btn gold">🔄 Forzar Rotación</button>
+			<button type="submit" class="trn_btn gold"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Forzar Rotación</button>
 		</form>
 	</div>
 
 	{* Limpiar historial *}
 	<div class="trn_card">
-		<h3><i>🧹</i> Limpiar Historial Antiguo</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4 12 11"/><path d="M9.5 13.5 3 20l1 1 6.5-6.5"/><path d="M11 9l4 4"/><path d="M19 4l1-1"/></svg></i> Limpiar Historial Antiguo</h3>
 		<p style="font-size:12px;color:#94a3b8;margin:0 0 12px 0;">
 			Elimina registros de <strong>uni1_tourney_logs</strong> con más antigüedad de la indicada.
 			Los registros activos de participantes <strong>NO</strong> se ven afectados.
@@ -562,26 +562,26 @@
 				<label>Días a conservar</label>
 				<input type="number" name="days" value="30" min="1" max="365" class="trn_input">
 			</div>
-			<button type="submit" class="trn_btn">🧹 Limpiar Historial</button>
+			<button type="submit" class="trn_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4 12 11"/><path d="M9.5 13.5 3 20l1 1 6.5-6.5"/><path d="M11 9l4 4"/><path d="M19 4l1-1"/></svg> Limpiar Historial</button>
 		</form>
 	</div>
 
 	{* Resetear ciclo *}
 	<div class="trn_card">
-		<h3><i>⚠️</i> Resetear Ciclo Actual</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></i> Resetear Ciclo Actual</h3>
 		<p style="font-size:12px;color:#ef4444;margin:0 0 12px 0;font-weight:700;">
-			⚠️ <strong>ACCIÓN PELIGROSA:</strong> Elimina TODOS los torneos activos y sus participantes actuales.
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <strong>ACCIÓN PELIGROSA:</strong> Elimina TODOS los torneos activos y sus participantes actuales.
 			Los jugadores perderán su progreso en el ciclo en curso. Úsalo solo si hay un bug o corrupción de datos.
 		</p>
 		<form method="post" action="?page=tourneyadmin&amp;mode=resetCycle"
-			  onsubmit="return confirm('⚠️ ¿Estás SEGURO de resetear el ciclo actual? Se borrarán los torneos y participantes.');">
-			<button type="submit" class="trn_btn danger">🗑️ Resetear Ciclo Actual</button>
+			  onsubmit="return confirm('¿Estás SEGURO de resetear el ciclo actual? Se borrarán los torneos y participantes.');">
+			<button type="submit" class="trn_btn danger"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Resetear Ciclo Actual</button>
 		</form>
 	</div>
 
 	{* Info *}
 	<div class="trn_card">
-		<h3><i>ℹ️</i> Información del Sistema</h3>
+		<h3><i><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></i> Información del Sistema</h3>
 		<table class="trn_table">
 			<tbody>
 				<tr>
@@ -590,7 +590,7 @@
 				</tr>
 				<tr>
 					<td><strong>Módulo activo</strong></td>
-					<td>{if $cycle_info.module_enabled}<span style="color:#4aff88;">✅ SÍ</span>{else}<span style="color:#ef4444;">⏸️ NO</span>{/if}</td>
+					<td>{if $cycle_info.module_enabled}<span style="color:#4aff88;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> SÍ</span>{else}<span style="color:#ef4444;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> NO</span>{/if}</td>
 				</tr>
 				<tr>
 					<td><strong>Tabla de torneos</strong></td>

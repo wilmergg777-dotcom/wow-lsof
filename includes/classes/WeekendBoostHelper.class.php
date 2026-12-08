@@ -12,7 +12,7 @@
  *   - Mapeo confirmado con ShowConfigUniPage.php / ConfigBodyUni.tpl
  *
  * Cambios v3 (FIX CRÍTICO):
- *   - ✅ FIX bug de DESACTIVACIÓN AUTOMÁTICA
+ * - FIX bug de DESACTIVACIÓN AUTOMÁTICA
  *   - El sistema ya NO se queda atascado cuando se desactiva desde el panel
  *   - Detecta el "estado zombie": enabled=0 PERO is_weekend_active=1
  *   - Cuando eso ocurre, revierte las velocidades a NORMAL automáticamente
@@ -203,7 +203,7 @@ class WeekendBoostHelper
         );
 
         // ───────────────────────────────────────────────────────────
-        // ✅ FIX v3: Lógica de desactivación automática
+        // FIX v3: Lógica de desactivación automática
         // ───────────────────────────────────────────────────────────
         // Antes:
         //   if (!$c['enabled'] && !$force) return false;
@@ -370,7 +370,7 @@ class WeekendBoostHelper
 
     /**
      * Devuelve la lista REAL de columnas de uni1_config
-     * ✅ USA INFORMATION_SCHEMA (NO SHOW COLUMNS, que no sustituye %%CONFIG%%)
+     * USA INFORMATION_SCHEMA (NO SHOW COLUMNS, que no sustituye %%CONFIG%%)
      */
     public static function getRealColumns()
     {

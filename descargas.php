@@ -291,92 +291,92 @@ foreach (array(__DIR__ . '/apk/version.json', __DIR__ . '/apk/server/version.jso
         <p class="subtitle">Elige cómo quieres conquistar la galaxia</p>
 
         <div class="web-play-container">
-            <a href="index.php" class="btn-web">🌐 Jugar Directo en el Navegador</a>
+            <a href="index.php" class="btn-web"> Jugar Directo en el Navegador</a>
             <p style="color: #64748b; font-size: 0.85rem; margin-top: 10px;">No necesitas descargar nada, juega al instante.</p>
         </div>
 
         <div class="download-grid">
             <!-- Opción Windows — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija en /launcher) -->
             <div class="download-card">
-                <h3>💻 Launcher Windows (PC)</h3>
+                <h3> Launcher Windows (PC)</h3>
 
                 <div class="changelog">
-                    <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v<?php echo htmlspecialchars($dlVersion['launcher']); ?></strong></p>
-                    <p>⚙️ Versión: v<?php echo htmlspecialchars($dlVersion['launcher']); ?></p>
-                    <p>🤖 Sistema: Windows</p>
-                    <p>📱 Compatible: W7, W8, W8.1, W10 y W11</p>
-                    <p>🛂 Desarrollo: @Holows</p>
-                    <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
-                    <p>♻️ <strong>Errores corregidos:</strong></p>
+                    <p> <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v<?php echo htmlspecialchars($dlVersion['launcher']); ?></strong></p>
+                    <p> Versión: v<?php echo htmlspecialchars($dlVersion['launcher']); ?></p>
+                    <p> Sistema: Windows</p>
+                    <p> Compatible: W7, W8, W8.1, W10 y W11</p>
+                    <p> Desarrollo: @Holows</p>
+                    <p> Nota: Modo BETA, todavía en desarrollo.</p>
+                    <p> <strong>Errores corregidos:</strong></p>
                     <ul>
                         <li>Reanudación de la interfaz.</li>
                         <li>Correcciones mínimas.</li>
                     </ul>
-                    <p class="warning-text">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                    <p class="warning-text"> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
                 </div>
 
                 <?php if ($dlOK['win']): ?>
                 <a href="launcher/AstroIO-Launcher-windows" class="download-btn" download>Descargar para Windows</a>
                 <?php else: ?>
-                <span class="download-btn nodisp">⛔ No disponible por el momento</span>
+                <span class="download-btn nodisp"> No disponible por el momento</span>
                 <?php endif; ?>
             </div>
 
             <!-- Opción Linux — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija en /launcher) -->
             <div class="download-card">
-                <h3>🐧 Launcher Linux (PC)</h3>
+                <h3> Launcher Linux (PC)</h3>
 
                 <div class="changelog">
-                    <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v<?php echo htmlspecialchars($dlVersion['launcher']); ?></strong></p>
-                    <p>⚙️ Versión: v<?php echo htmlspecialchars($dlVersion['launcher']); ?></p>
-                    <p>🤖 Sistema: Linux</p>
-                    <p>📱 Compatible: Distribuciones de 64 bits</p>
-                    <p>🛂 Desarrollo: @Holows</p>
-                    <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
-                    <p>♻️ <strong>Errores corregidos:</strong></p>
+                    <p> <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v<?php echo htmlspecialchars($dlVersion['launcher']); ?></strong></p>
+                    <p> Versión: v<?php echo htmlspecialchars($dlVersion['launcher']); ?></p>
+                    <p> Sistema: Linux</p>
+                    <p> Compatible: Distribuciones de 64 bits</p>
+                    <p> Desarrollo: @Holows</p>
+                    <p> Nota: Modo BETA, todavía en desarrollo.</p>
+                    <p> <strong>Errores corregidos:</strong></p>
                     <ul>
                         <li>Reanudación de la interfaz.</li>
                         <li>Correcciones mínimas.</li>
                     </ul>
-                    <p class="warning-text">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                    <p class="warning-text"> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
                 </div>
 
                 <?php if ($dlOK['linux']): ?>
                 <a href="launcher/AstroIO-Launcher-linux" class="download-btn" download>Descargar para Linux</a>
                 <?php else: ?>
-                <span class="download-btn nodisp">⛔ No disponible por el momento</span>
+                <span class="download-btn nodisp"> No disponible por el momento</span>
                 <?php endif; ?>
             </div>
 
             <!-- Opción Android APK — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija /apk) -->
             <div class="download-card">
-                <h3>📱 APK (Android)</h3>
+                <h3> APK (Android)</h3>
 
                 <div class="changelog">
-                    <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v<?php echo htmlspecialchars($dlVersion['apk']); ?></strong></p>
-                    <p>⚙️ Versión: v<?php echo htmlspecialchars($dlVersion['apk']); ?></p>
-                    <p>🤖 Sistema: Android</p>
-                    <p>📱 Compatible: Android 5.0+</p>
-                    <p>🛂 Desarrollo: @Holows</p>
-                    <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
-                    <p>♻️ <strong>Errores corregidos:</strong></p>
+                    <p> <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v<?php echo htmlspecialchars($dlVersion['apk']); ?></strong></p>
+                    <p> Versión: v<?php echo htmlspecialchars($dlVersion['apk']); ?></p>
+                    <p> Sistema: Android</p>
+                    <p> Compatible: Android 5.0+</p>
+                    <p> Desarrollo: @Holows</p>
+                    <p> Nota: Modo BETA, todavía en desarrollo.</p>
+                    <p> <strong>Errores corregidos:</strong></p>
                     <ul>
                         <li>Reanudación de la interfaz móvil.</li>
                         <li>Correcciones mínimas.</li>
                     </ul>
-                    <p class="warning-text">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                    <p class="warning-text"> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
                 </div>
 
                 <?php if ($dlOK['apk']): ?>
                 <a href="apk/AstroIO.apk" class="download-btn" download>Descargar APK</a>
                 <?php else: ?>
-                <span class="download-btn nodisp">⛔ No disponible por el momento</span>
+                <span class="download-btn nodisp"> No disponible por el momento</span>
                 <?php endif; ?>
             </div>
         </div>
 
         <div class="qvapay-section">
-            <h3>💳 Recargas y Pagos con QvaPay</h3>
+            <h3> Recargas y Pagos con QvaPay</h3>
             <p>Descarga la aplicación oficial de QvaPay para gestionar tus fondos, comprar recursos o adquirir mejoras en AstroIO de forma segura.</p>
 
             <a href="https://www.qvapay.com/app" target="_blank" class="qvapay-btn">Descargar App de QvaPay</a>

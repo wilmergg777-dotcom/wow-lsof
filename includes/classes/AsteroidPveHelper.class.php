@@ -670,7 +670,7 @@ class AsteroidPveHelper
 
     /**
      * ASTROIO v2.4.18 — FIJAR LA FECHA/HORA EXACTA DE ACTIVACIÓN del Evento 2
-     * (panel admin → "📅 Rellenar el día"). Acepta el formato del input
+     * (panel admin → " Rellenar el día"). Acepta el formato del input
      * datetime-local ("YYYY-MM-DDTHH:MM") y también "YYYY-MM-DD HH:MM".
      * Si la fecha ya pasó, rellena en el próximo ciclo del cron (≤5 min).
      */

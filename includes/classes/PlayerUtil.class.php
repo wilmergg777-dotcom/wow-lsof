@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO FIX v1.0 (IDs de fantasmas):
+ * AstroIO FIX v1.0 (IDs de fantasmas):
  *   - createPlayer() ahora calcula manualmente el próximo ID disponible
  *     en el rango de jugadores reales (2-899,999,999), ignorando el
  *     AUTO_INCREMENT que pueda estar atascado en el rango de fantasmas.
@@ -144,7 +144,7 @@ class PlayerUtil
 		$db = Database::get();
 
 		// ═══════════════════════════════════════════════════════════
-		// ✅ ASTROIO FIX v1.0: Calcular próximo ID en rango de jugadores reales
+		// ASTROIO FIX v1.0: Calcular próximo ID en rango de jugadores reales
 		// ────────────────────────────────────────────────────────────
 		// El AUTO_INCREMENT puede estar atascado en 900M+ (rango de fantasmas PvE).
 		// Para evitarlo, calculamos manualmente el próximo ID disponible
@@ -179,7 +179,7 @@ class PlayerUtil
 			':darkmatter_start'		=> $config->darkmatter_start,
 		);
 
-		// ✅ FIX: Añadido `id` explícito en el INSERT para usar el ID calculado
+		// FIX: Añadido `id` explícito en el INSERT para usar el ID calculado
 		$sql = 'INSERT INTO %%USERS%% SET
 		id				= :newUserId,
 		username		= :username,
@@ -199,7 +199,7 @@ class PlayerUtil
 
 		$db->insert($sql, $params);
 		
-		// ✅ FIX: Usar el ID que calculamos manualmente en lugar de lastInsertId()
+		// FIX: Usar el ID que calculamos manualmente en lugar de lastInsertId()
 		$userId		= $newUserId;
 		$planetId	= self::createPlanet($galaxy, $system, $position, $universe, $userId, $name, true, $authlevel);
 				

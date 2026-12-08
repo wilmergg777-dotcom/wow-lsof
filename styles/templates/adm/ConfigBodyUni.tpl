@@ -93,7 +93,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 	<td><input name="max_fleet_per_build" maxlength="20" size="15" value="{$max_fleet_per_build}" type="text"></td>
 	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$se_max_fleet_per_build_info}"></td>
 </tr>
-{* ✅ v5.5: ELIMINADO el bloque completo de "Enlace de Referido" (se_ref) *}
+{* v5.5: ELIMINADO el bloque completo de "Enlace de Referido" (se_ref) *}
 {* El sistema de referidos ahora es SOLO por código (ReferralHelper v5.0) *}
 {* y se gestiona en game.php?page=referral, no en la config del universo. *}
 <tr>
@@ -268,7 +268,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 	<td>&nbsp;</td>
 </tr>
 
-{* === ✅ BLOQUE DE RECAPTCHA AÑADIDO === *}
+{* === BLOQUE DE RECAPTCHA AÑADIDO === *}
 <tr>
 	<th colspan="2">{$se_recaptcha_head}</th><th>&nbsp;</th>
 </tr><tr>

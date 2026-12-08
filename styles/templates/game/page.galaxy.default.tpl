@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_galaxy}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    GALAXIA 3D (rama xnova3d) — la galaxia es un visor 3D a
@@ -80,8 +85,18 @@
 .ag3d_panel::before { top: -1px; left: -1px; border-top: 2px solid #00e0ff; border-left: 2px solid #00e0ff; border-top-left-radius: 10px; }
 .ag3d_panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00e0ff; border-right: 2px solid #00e0ff; border-bottom-right-radius: 10px; }
 
-#ag3d_pos { top: 56px; left: 12px; bottom: 12px; width: clamp(300px, 25vw, 356px); display: flex; flex-direction: column; }
-#ag3d_det { top: 56px; right: 12px; width: clamp(272px, 22vw, 322px); max-height: calc(100% - 70px); }
+/* v2.4.34 (petición del propietario): la cabecera verde y el panel rojo se
+   eliminan; queda SOLO la barra de navegación G/S flotante arriba-izquierda */
+#ag3d_navbar {
+    position: absolute; top: 12px; left: 12px; z-index: 40;
+    background: rgba(11,16,30,0.78); border: 1px solid rgba(0,204,255,.4); border-radius: 10px;
+    padding: 8px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.5);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#ag3d_navbar .ag3d_nav { margin-bottom: 0; flex-wrap: nowrap; }
+#ag3d_det { top: 14px; right: 12px; width: clamp(272px, 22vw, 322px); max-height: calc(100% - 26px); display: none; }
+/* el panel OBJETIVO SOLO se abre al marcar un planeta */
+#ag3d_app.det-open #ag3d_det { display: block; }
 
 .ag3d_pt-titulo {
     font-size: 11px; letter-spacing: 2px; color: #00e0ff;
@@ -264,9 +279,9 @@ tr.vacia td { color: #475569; font-style: italic; }
     .ag3d_nav .sep { width: 3px; }
     .ag3d_ir { font-size: calc(9px * var(--fz, 1)); line-height: 1.2; padding: 2px 9px; }
     /* panel de posiciones ALTO: caben las 16 posiciones sin scroll */
-    #ag3d_pos { top: auto; bottom: 5px; left: 5px; right: 5px; width: auto; max-height: 68%; padding: 8px; }
+    #ag3d_navbar { top: 5px; left: 5px; padding: 4px 6px; }
     #ag3d_det { top: auto; bottom: 5px; left: 5px; right: 5px; width: auto; max-height: 62%; display: none; }
-    #ag3d_toasts { top: 56px; }
+    #ag3d_toasts { top: 46px; }
     /* la leyenda de colores se quita en móvil (robaba 3 filas) */
     .ag3d_leyenda { display: none; }
     /* títulos y pestañas compactos */
@@ -312,26 +327,32 @@ tr.vacia td { color: #475569; font-style: italic; }
 
     <div id="ag3d_canvas"></div>
 
-    <!-- ====== TOPBAR HUD ====== -->
-    <div id="ag3d_top">
-        <div id="ag3d_marca"><span class="cian">▲ ASTRO</span>IO<span class="sub">GALAXIA 3D</span></div>
-        <span class="ag3d_chip">💰 {$astro3d.me.pts|number_format} pts · #{$astro3d.me.rank}</span>
-        <div class="ag3d_cnts">
-            <span>👁 <b id="elementID210">{$spyprobes|number_format}</b></span>
-            <span>♻ <b id="elementID209">{$recyclers|number_format}</b></span>
-            <span>♻️ <b id="elementID219">{$grecyclers|number_format}</b></span>
-            <span>🚀 <b id="slots">{$maxfleetcount}</b>/{$fleetmax}</span>
-            <span>💣 <b id="missiles">{$currentmip|number_format}</b></span>
-        </div>
-        <div class="der">
-            <button class="ag3d_btn ag3d_btn-oro" id="ag3d_home" title="Ir al sistema de tu planeta">⌂ MI PLANETA [{$current_galaxy}:{$current_system}:{$current_planet}]</button>
-            <button class="ag3d_btn" id="ag3d_clasico" title="Cambiar a la vista clásica (tabla) conservando galaxia:sistema">🖥 CLÁSICO</button>
-            <button class="ag3d_btn ag3d_toggle" id="ag3d_tgl_pos">☰ POSICIONES</button>
-            <button class="ag3d_btn ag3d_toggle" id="ag3d_tgl_det">ℹ DETALLE</button>
+    <!-- ====== v2.4.34 BARRA DE NAVEGACIÓN G/S (la cabecera verde se elimina
+         por petición del propietario; estos controles suben donde estaba) ====== -->
+    <div id="ag3d_navbar">
+        <div class="ag3d_nav">
+            <button class="ag3d_mini" id="ag3d_gm" title="Galaxia anterior">G«</button>
+            <input id="ag3d_in_g" value="{$galaxy}" inputmode="numeric" aria-label="Galaxia">
+            <button class="ag3d_mini" id="ag3d_gp" title="Galaxia siguiente">G»</button>
+            <span class="sep"></span>
+            <button class="ag3d_mini" id="ag3d_sm" title="Sistema anterior">S«</button>
+            <input id="ag3d_in_s" value="{$system}" inputmode="numeric" aria-label="Sistema">
+            <button class="ag3d_mini" id="ag3d_sp" title="Sistema siguiente">S»</button>
+            <button class="ag3d_ir" id="ag3d_ir">IR</button>
         </div>
     </div>
 
-    <!-- ====== FORMULARIO DE MISILES (acción sendMissle clásica) ====== -->
+    <!-- contadores que galaxy.js (fleetAjax) actualiza al enviar flotas; ocultos
+         porque la cabecera se eliminó, pero galaxy.js necesita que las IDs existan -->
+    <div style="display:none">
+        <span id="elementID210">{$spyprobes|number_format}</span>
+        <span id="elementID209">{$recyclers|number_format}</span>
+        <span id="elementID219">{$grecyclers|number_format}</span>
+        <span id="slots">{$maxfleetcount}</span>
+        <span id="missiles">{$currentmip|number_format}</span>
+    </div>
+
+    <!-- ====== FORMULARIO DE MISILES (acción sendMissle clásica) ====== -->    <!-- ====== FORMULARIO DE MISILES (acción sendMissle clásica) ====== -->
     {if $action == 'sendMissle'}
     <div id="ag3d_mis">
         <form action="?page=fleetMissile" method="post">
@@ -341,7 +362,7 @@ tr.vacia td { color: #475569; font-style: italic; }
             <input type="hidden" name="type" value="{$type}">
             <table class="table569">
                 <tr>
-                    <th colspan="2">🚀 {$LNG.gl_missil_launch} [{$galaxy}:{$system}:{$planet}]</th>
+                    <th colspan="2"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> {$LNG.gl_missil_launch} [{$galaxy}:{$system}:{$planet}]</th>
                 </tr>
                 <tr>
                     <td>{$missile_count} <input type="text" name="SendMI" size="2" maxlength="7"></td>
@@ -359,75 +380,15 @@ tr.vacia td { color: #475569; font-style: italic; }
     </div>
     {/if}
 
-    <!-- ====== PANEL IZQUIERDO: NAV + DOS TABLAS ====== -->
-    <div class="ag3d_panel" id="ag3d_pos">
-        <div class="ag3d_pt-titulo">
-            <span>GALAXIA · <span class="mono" id="ag3d_tit_sistema">{$galaxy}:{$system}</span></span>
-        </div>
-        <div class="ag3d_nav">
-            <button class="ag3d_mini" id="ag3d_gm" title="Galaxia anterior">G«</button>
-            <input id="ag3d_in_g" value="{$galaxy}" inputmode="numeric" aria-label="Galaxia">
-            <button class="ag3d_mini" id="ag3d_gp" title="Galaxia siguiente">G»</button>
-            <span class="sep"></span>
-            <button class="ag3d_mini" id="ag3d_sm" title="Sistema anterior">S«</button>
-            <input id="ag3d_in_s" value="{$system}" inputmode="numeric" aria-label="Sistema">
-            <button class="ag3d_mini" id="ag3d_sp" title="Sistema siguiente">S»</button>
-            <button class="ag3d_ir" id="ag3d_ir">IR</button>
-        </div>
-        <div class="ag3d_tabsmv">
-            <button class="ag3d_mini activo" id="ag3d_tab_gal">GALAXIA</button>
-            <button class="ag3d_mini" id="ag3d_tab_score">PUNTUACIÓN</button>
-        </div>
-        <div class="ag3d_bloque" id="ag3d_bloque_gal">
-            <div class="ag3d_sub">
-                <span>TABLA DE GALAXIA · POSICIONES 1-{$max_planets}</span>
-                <span class="ag3d_orden">
-                    <button class="ag3d_mini activo" id="ag3d_ord_pos" title="Orden por posición">1-{$max_planets}</button>
-                    <button class="ag3d_mini" id="ag3d_ord_pts" title="Cambiar a orden por puntuación">Pts</button>
-                </span>
-            </div>
-            <div class="ag3d_twrap">
-                <table class="ag3d_table">
-                    <thead><tr><th>Pos</th><th>Planeta</th><th>Jugador</th><th>Puntos</th><th>#</th></tr></thead>
-                    <tbody id="ag3d_tbody"></tbody>
-                </table>
-            </div>
-        </div>
-        <div class="ag3d_bloque" id="ag3d_bloque_score">
-            <div class="ag3d_sub"><span>PUNTUACIÓN · TOP DEL UNIVERSO</span></div>
-            <div class="ag3d_twrap wrap-score">
-                <table class="ag3d_table">
-                    <thead><tr><th>#</th><th>Jugador</th><th>Alianza</th><th>Puntos</th></tr></thead>
-                    <tbody id="ag3d_score_tbody"></tbody>
-                </table>
-            </div>
-        </div>
-        <div class="ag3d_leyenda">
-            <span><i style="background:#4a9eff"></i>Propio</span>
-            <span><i style="background:#66ff99"></i>Novato</span>
-            <span><i style="background:#ff4488"></i>Fuerte</span>
-            <span><i style="background:#8899aa"></i>Inactivo</span>
-            <span><i style="background:#ffaa33"></i>Vacaciones</span>
-            <span><span class="ico">🌙</span>Luna</span>
-            <span><span class="ico">♻️</span>Escombros</span>
-            <span><span class="ico">☄️</span>Asteroide</span>
-            <span><span class="ico">🚀</span>Libre · colonizable</span>
-            <span><span class="ico">👁️</span>Espiar vacío</span>
-            <span><span class="ico">⭐</span>Gigante (azul)</span>
-            <span><span class="ico">☠️/⏳/✔️</span>PVE</span>
-            <span><span class="ico">💀</span>Ruinas</span>
-            <span><span class="ico">⚔️</span>Ataque</span>
-            <span><span class="ico">🏦</span>Depósito</span>
-        </div>
-    </div>
+    <!-- v2.4.34: el panel izquierdo (tablas GALAXIA/PUNTUACIÓN, leyenda y
+         contadores) se elimina por petición del propietario -->
 
     <!-- ====== PANEL DERECHO: DETALLE + ACCIONES REALES ====== -->
     <div class="ag3d_panel" id="ag3d_det">
-        <button class="ag3d_back" id="ag3d_back">← Volver a posiciones</button>
         <div id="ag3d_detbody"></div>
     </div>
 
-    <div id="ag3d_hint">Arrastrar: girar · Rueda / pellizco: zoom · ← → cambiar sistema · Clic: seleccionar</div>
+    <div id="ag3d_hint">Arrastrar: girar · Rueda / pellizco: zoom · <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> cambiar sistema · Clic: seleccionar</div>
     <div id="ag3d_toasts"></div>
     <div id="ag3d_carga"><div class="ag3d_aro"></div><div>CARGANDO GALAXIA…</div></div>
 
@@ -450,6 +411,8 @@ tr.vacia td { color: #475569; font-style: italic; }
 
 {* v2.4.17 — FIX CRÍTICO: el visor no arrancaba porque este <script> faltaba.
    Sube ?v= cada vez que cambies galaxy3d.js para forzar la descarga nueva. *}
-<script type="text/javascript" src="scripts/game/galaxy3d.js?v=xn3d28"></script>
+<script type="text/javascript" src="scripts/game/galaxy3d.js?v=astro3d34"></script>
+
+</div>
 
 {/block}

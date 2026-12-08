@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.setbankdata.tpl === *}
 {literal}
 <style>
@@ -293,19 +298,19 @@
             {if isset($es_edicion)}
                 {* MODO ADMIN *}
                 {if $es_edicion}
-                    <h2 class="astrowalbnk_title">🏦 Mis Datos Bancarios</h2>
+                    <h2 class="astrowalbnk_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Mis Datos Bancarios</h2>
                     <div class="astrowalbnk_subtitle">Actualizá tus datos cuando quieras</div>
                 {else}
-                    <h2 class="astrowalbnk_title">⚠️ Datos Bancarios Requeridos</h2>
+                    <h2 class="astrowalbnk_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Datos Bancarios Requeridos</h2>
                     <div class="astrowalbnk_subtitle">Completalos para poder operar el banco</div>
                 {/if}
             {else}
                 {* MODO USER *}
                 {if isset($bank_data) && isset($bank_data.tarjeta_magnetica) && $bank_data.tarjeta_magnetica != ''}
-                    <h2 class="astrowalbnk_title">🏦 Tus Datos Bancarios</h2>
+                    <h2 class="astrowalbnk_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Tus Datos Bancarios</h2>
                     <div class="astrowalbnk_subtitle">Si los cambiás, se enviará una solicitud al admin</div>
                 {else}
-                    <h2 class="astrowalbnk_title">⚠️ Datos Bancarios Requeridos</h2>
+                    <h2 class="astrowalbnk_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Datos Bancarios Requeridos</h2>
                     <div class="astrowalbnk_subtitle">Completalos para poder invertir y retirar</div>
                 {/if}
             {/if}
@@ -316,7 +321,7 @@
             {* ADMIN *}
             {if !$es_edicion}
                 <div class="astrowalbnk_alerta astrowalbnk_alerta_obligatorio">
-                    <strong>🚨 Acción obligatoria</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v5h12V9a6 6 0 0 0-6-6z"/><path d="M4 21h16"/><path d="M2 17h20"/></svg> Acción obligatoria</strong>
                     Antes de poder tomar solicitudes de inversión, necesitás registrar tu tarjeta
                     magnética y tu teléfono. Estos datos se enviarán automáticamente a los usuarios
                     cuando aceptes una solicitud.
@@ -327,7 +332,7 @@
             {if !isset($bank_data) || !isset($bank_data.tarjeta_magnetica) || $bank_data.tarjeta_magnetica == ''}
                 {if !isset($solicitud_cambio) || !$solicitud_cambio}
                     <div class="astrowalbnk_alerta astrowalbnk_alerta_obligatorio">
-                        <strong>🚨 Acción obligatoria</strong>
+                        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v5h12V9a6 6 0 0 0-6-6z"/><path d="M4 21h16"/><path d="M2 17h20"/></svg> Acción obligatoria</strong>
                         Antes de poder invertir o retirar NXT-20, necesitás registrar tu tarjeta
                         magnética y tu teléfono. El admin usará estos datos para hacerte la
                         transferencia cuando retires.
@@ -341,7 +346,7 @@
             {* ADMIN *}
             {if $es_edicion}
                 <div class="astrowalbnk_alerta astrowalbnk_alerta_edicion">
-                    <strong>💡 Datos ya cargados</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Datos ya cargados</strong>
                     Podés modificar tus datos en cualquier momento. Los cambios se aplicarán
                     a las <strong>próximas</strong> solicitudes que tomes (las actuales mantienen
                     los datos anteriores por seguridad).
@@ -352,7 +357,7 @@
             {if isset($bank_data) && isset($bank_data.tarjeta_magnetica) && $bank_data.tarjeta_magnetica != ''}
                 {if !isset($solicitud_cambio) || !$solicitud_cambio}
                     <div class="astrowalbnk_alerta astrowalbnk_alerta_edicion">
-                        <strong>💡 Datos ya cargados</strong>
+                        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Datos ya cargados</strong>
                         Podés modificar tus datos. Al guardar, se enviará una <strong>solicitud
                         al admin</strong> para que la apruebe. Hasta entonces, tus datos actuales
                         siguen vigentes.
@@ -365,7 +370,7 @@
         {if !isset($es_edicion)}
             {if isset($solicitud_cambio) && $solicitud_cambio}
                 <div class="astrowalbnk_alerta astrowalbnk_alerta_pendiente">
-                    <strong>⏳ Tenés una solicitud de cambio pendiente</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Tenés una solicitud de cambio pendiente</strong>
                     El admin debe aprobarla o rechazarla antes de que puedas solicitar otro cambio.
                     Mientras tanto, tus datos actuales siguen vigentes.
                 </div>
@@ -375,14 +380,14 @@
         {* ─── FEEDBACK ────────────────────────────────────── *}
         {if isset($feedback_error) && $feedback_error}
             <div class="astrowalbnk_alerta astrowalbnk_alerta_error">
-                <strong>❌ Error</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Error</strong>
                 {$feedback_error|escape:'html'}
             </div>
         {/if}
 
         {if isset($feedback_ok) && $feedback_ok == 'datos_guardados'}
             <div class="astrowalbnk_alerta astrowalbnk_alerta_ok">
-                <strong>✅ Datos guardados correctamente</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Datos guardados correctamente</strong>
                 {if isset($es_edicion)}
                     Ya podés operar el banco con normalidad.
                 {else}
@@ -393,7 +398,7 @@
 
         {if isset($feedback_ok) && $feedback_ok == 'cambio_solicitado'}
             <div class="astrowalbnk_alerta astrowalbnk_alerta_ok">
-                <strong>✅ Solicitud de cambio enviada</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitud de cambio enviada</strong>
                 El admin la revisará pronto. Tus datos actuales siguen vigentes hasta que sea aprobada.
             </div>
         {/if}
@@ -405,7 +410,7 @@
             {* ─── Tarjeta magnética ───────────────────────── *}
             <div class="astrowalbnk_field">
                 <label class="astrowalbnk_label">
-                    💳 Tarjeta magnética
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Tarjeta magnética
                     <span class="req">*</span>
                 </label>
                 <input 
@@ -432,7 +437,7 @@
             {* ─── Teléfono ────────────────────────────────── *}
             <div class="astrowalbnk_field">
                 <label class="astrowalbnk_label">
-                    📱 Teléfono
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Teléfono
                     <span class="req">*</span>
                 </label>
                 <input 
@@ -461,7 +466,7 @@
             {* ─── Titular (opcional) ──────────────────────── *}
             <div class="astrowalbnk_field">
                 <label class="astrowalbnk_label">
-                    👤 Titular de la tarjeta
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Titular de la tarjeta
                     <span class="opt">(opcional)</span>
                 </label>
                 <input 
@@ -481,7 +486,7 @@
             {* ─── Banco (opcional) ────────────────────────── *}
             <div class="astrowalbnk_field">
                 <label class="astrowalbnk_label">
-                    🏛️ Banco
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Banco
                     <span class="opt">(opcional)</span>
                 </label>
                 <input 
@@ -502,12 +507,12 @@
             <div class="astrowalbnk_actions">
                 <button type="submit" class="astrowalbnk_btn">
                     {if isset($es_edicion)}
-                        {if $es_edicion}💾 Actualizar datos{else}✅ Guardar datos{/if}
+                        {if $es_edicion}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Actualizar datos{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Guardar datos{/if}
                     {else}
                         {if isset($bank_data) && isset($bank_data.tarjeta_magnetica) && $bank_data.tarjeta_magnetica != ''}
-                            📤 Enviar solicitud de cambio
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Enviar solicitud de cambio
                         {else}
-                            ✅ Guardar datos
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Guardar datos
                         {/if}
                     {/if}
                 </button>
@@ -515,13 +520,13 @@
                 {if isset($es_edicion)}
                     {if $es_edicion}
                         <a href="game.php?page=walletadmin" class="astrowalbnk_btn astrowalbnk_btn_volver">
-                            ← Volver al panel
+                            <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al panel
                         </a>
                     {/if}
                 {else}
                     {if isset($bank_data) && isset($bank_data.tarjeta_magnetica) && $bank_data.tarjeta_magnetica != ''}
                         <a href="game.php?page=wallet" class="astrowalbnk_btn astrowalbnk_btn_volver">
-                            ← Volver al wallet
+                            <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al wallet
                         </a>
                     {/if}
                 {/if}
@@ -532,12 +537,14 @@
             {* USER con solicitud pendiente: solo botón volver *}
             <div class="astrowalbnk_actions">
                 <a href="game.php?page=wallet" class="astrowalbnk_btn astrowalbnk_btn_volver">
-                    ← Volver al wallet
+                    <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al wallet
                 </a>
             </div>
         {/if}
 
     </div>
+</div>
+
 </div>
 
 {/block}

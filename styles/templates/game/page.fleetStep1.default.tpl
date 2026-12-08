@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_fleet}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO FLEET STEP 1 v3.0 — Estilo Xnova moderno (glassmorphism)
@@ -310,7 +315,7 @@
 
 	<div class="astrofs_panel">
 
-		<span class="astrofs_section_title">🚀 {$LNG.fl_send_fleet}</span>
+		<span class="astrofs_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> {$LNG.fl_send_fleet}</span>
 
 		<form action="game.php?page=fleetStep2" method="post" onsubmit="return CheckTarget()" id="form">
 			<input type="hidden" name="token" value="{$token}">
@@ -499,4 +504,6 @@ data			= {$fleetdata|json};
 shortCutRows	= {$themeSettings.SHORTCUT_ROWS_ON_FLEET1};
 fl_no_shortcuts	= '{$LNG.fl_no_shortcuts}';
 </script>
+</div>
+
 {/block}

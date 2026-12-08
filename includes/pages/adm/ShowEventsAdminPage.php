@@ -54,7 +54,7 @@ function ShowEventsAdmin()
 		}
 		
 		if ($name === '' || $desc === '' || $target <= 0 || $rewardValue <= 0) {
-			$message = '❌ Rellena todos los campos correctamente (target y reward > 0).';
+			$message = ' Rellena todos los campos correctamente (target y reward > 0).';
 			$msgType = 'error';
 		} else {
 			$db->insert(
@@ -80,7 +80,7 @@ function ShowEventsAdmin()
 					':active' => $active,
 				)
 			);
-			$message = '✅ Evento <strong>'.$name.'</strong> creado correctamente.';
+			$message = ' Evento <strong>'.$name.'</strong> creado correctamente.';
 			$msgType = 'success';
 		}
 	}
@@ -106,7 +106,7 @@ function ShowEventsAdmin()
 		}
 		
 		if ($eventId <= 0 || $name === '' || $target <= 0 || $rewardValue <= 0) {
-			$message = '❌ Datos inválidos para editar.';
+			$message = ' Datos inválidos para editar.';
 			$msgType = 'error';
 		} else {
 			$db->update(
@@ -138,7 +138,7 @@ function ShowEventsAdmin()
 					':eid'    => $eventId,
 				)
 			);
-			$message = '✅ Evento <strong>#'.$eventId.'</strong> actualizado.';
+			$message = ' Evento <strong>#'.$eventId.'</strong> actualizado.';
 			$msgType = 'success';
 		}
 	}
@@ -156,7 +156,7 @@ function ShowEventsAdmin()
 				"DELETE FROM `".$prefix."users_events` WHERE event_id = :eid;",
 				array(':eid' => $eventId)
 			);
-			$message = '✅ Evento <strong>#'.$eventId.'</strong> y sus progresos borrados.';
+			$message = ' Evento <strong>#'.$eventId.'</strong> y sus progresos borrados.';
 			$msgType = 'success';
 		}
 	}
@@ -172,7 +172,7 @@ function ShowEventsAdmin()
 				 WHERE event_id = :eid;",
 				array(':eid' => $eventId)
 			);
-			$message = '✅ Estado del evento <strong>#'.$eventId.'</strong> cambiado.';
+			$message = ' Estado del evento <strong>#'.$eventId.'</strong> cambiado.';
 			$msgType = 'success';
 		}
 	}
@@ -186,7 +186,7 @@ function ShowEventsAdmin()
 				"DELETE FROM `".$prefix."users_events` WHERE event_id = :eid;",
 				array(':eid' => $eventId)
 			);
-			$message = '✅ Progreso de todos los jugadores reseteado para el evento <strong>#'.$eventId.'</strong>.';
+			$message = ' Progreso de todos los jugadores reseteado para el evento <strong>#'.$eventId.'</strong>.';
 			$msgType = 'success';
 		}
 	}
@@ -234,50 +234,50 @@ function ShowEventsAdmin()
 	
 	// Iconos emoji
 	$iconMap = array(
-		'ATK'  => '⚔️',
-		'REC'  => '♻️',
-		'EXP'  => '🧭',
-		'RES'  => '💰',
-		'SHIP' => '🚀',
-		'TEC'  => '🔬',
-		'ELT'  => '👑',
+		'ATK' => '',
+		'REC' => '',
+		'EXP' => '',
+		'RES' => '',
+		'SHIP' => '',
+		'TEC' => '',
+		'ELT' => '',
 	);
 	
 	foreach ($events as &$e) {
-		$e['icon_emoji'] = isset($iconMap[$e['event_icon']]) ? $iconMap[$e['event_icon']] : '🎯';
+		$e['icon_emoji'] = isset($iconMap[$e['event_icon']]) ? $iconMap[$e['event_icon']] : '';
 		$e['stats']      = isset($stats[(int)$e['event_id']]) ? $stats[(int)$e['event_id']] : array('started' => 0, 'claimed' => 0);
 	}
 	unset($e);
 	
 	if ($editing) {
-		$editing['icon_emoji'] = isset($iconMap[$editing['event_icon']]) ? $iconMap[$editing['event_icon']] : '🎯';
+		$editing['icon_emoji'] = isset($iconMap[$editing['event_icon']]) ? $iconMap[$editing['event_icon']] : '';
 	}
 	
 	// Tipos de eventos disponibles
 	$eventTypes = array(
-		'destroy_units'    => '⚔️ Destruir unidades',
-		'recycle_debris'   => '♻️ Reciclar escombros',
-		'expeditions'      => '🧭 Expediciones',
-		'get_resources'    => '💰 Conseguir recursos',
-		'build_ships'      => '🚀 Construir naves',
-		'research_techs'   => '🔬 Investigar tecnologías',
-		'recycle_asteroid' => '☄️ Reciclar asteroides', // <--- LÍNEA AÑADIDA
+		'destroy_units' => ' Destruir unidades',
+		'recycle_debris' => ' Reciclar escombros',
+		'expeditions' => ' Expediciones',
+		'get_resources' => ' Conseguir recursos',
+		'build_ships' => ' Construir naves',
+		'research_techs' => ' Investigar tecnologías',
+		'recycle_asteroid' => ' Reciclar asteroides', // <--- LÍNEA AÑADIDA
 	);
 	
 	// Tipos de recompensa permitidos
 	$rewardTypes = array(
-		'metal'      => '🪙 Metal',
-		'crystal'    => '💎 Cristal',
-		'deuterium'  => '🧪 Deuterio',
-		'containers' => '📦 Contenedores',
+		'metal' => ' Metal',
+		'crystal' => ' Cristal',
+		'deuterium' => ' Deuterio',
+		'containers' => ' Contenedores',
 	);
 	
 	// Clases de evento
 	$eventClasses = array(
-		'daily'  => '📅 Diario',
-		'weekly' => '📆 Semanal',
-		'elite'  => '👑 Élite',
-		'admin'  => '🛠️ Admin',
+		'daily' => ' Diario',
+		'weekly' => ' Semanal',
+		'elite' => ' Élite',
+		'admin' => ' Admin',
 	);
 	
 	$template->assign_vars(array(

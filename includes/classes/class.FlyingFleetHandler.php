@@ -19,28 +19,28 @@
  *  - Detección automática de fantasmas: si mission=1 (ATTACK solo)
  *    o mission=2 (ACS ATTACK) y el destino es un fantasma (ID >= 900M),
  *    se redirige a MissionCasePveEmpire SIN tocar el flujo PvP.
- *  - 🆕 v3.2: null-check defensivo en $fleetResult
- *  - 🆕 v3.3 (FASE 9): detección de ataques PvP en arena/torneo
+ * - v3.2: null-check defensivo en $fleetResult
+ * - v3.3 (FASE 9): detección de ataques PvP en arena/torneo
  *    y marcado de flota con pvp_type/pvp_ref_id/pvp_match_id
  *
  * AstroIO v3.3:
- *  - 🆕 Añadida misión 23 (MISSION_PVE_BOSS) → MissionCasePveBossTournament
- *  - 🆕 Detección de fantasmas mejorada: ahora lee el event_type del ghost
+ * - Añadida misión 23 (MISSION_PVE_BOSS) → MissionCasePveBossTournament
+ * - Detección de fantasmas mejorada: ahora lee el event_type del ghost
  *    ('empire' → MissionCasePveEmpire, 'boss' → MissionCasePveBossTournament)
  *    para que los ataques con UI nativa a fantasmas del torneo se enruten bien.
  *
  * AstroIO v3.4 (Bastión Asediado):
- *  - 🆕 Añadidas misiones 24 (MISSION_PVE_BASTION) y 25 (MISSION_PIRATE_ATTACK)
- *  - 🆕 Detección de fantasmas amplía a 'bastion' → MissionCasePveBastion
- *  - 🆕 Los piratas del bastión (mission=25) se enrutan a MissionCasePirateAttack
+ * - Añadidas misiones 24 (MISSION_PVE_BASTION) y 25 (MISSION_PIRATE_ATTACK)
+ * - Detección de fantasmas amplía a 'bastion' → MissionCasePveBastion
+ * - Los piratas del bastión (mission=25) se enrutan a MissionCasePirateAttack
  *
  * AstroIO v3.5 (ASTEROIDES - FIX):
- *  - 🆕 Añadida misión 32 (RECICLAJE DE ASTEROIDE) → MissionCaseRecycling
+ * - Añadida misión 32 (RECICLAJE DE ASTEROIDE) → MissionCaseRecycling
  *    Sin esta entrada, las flotas con misión 32 eran BORRADAS silenciosamente
  *    por el bloque "misión desconocida" (DELETE FROM %%FLEETS%%).
  *    Ahora se enrutan correctamente a MissionCaseRecycling, que detecta
  *    el asteroide por coordenadas y lo recicla.
- *  - 🆕 Añadido log defensivo en cache/asteroid_error.log para trazar
+ * - Añadido log defensivo en cache/asteroid_error.log para trazar
  *    qué misión llega y si está o no en el pattern.
  *
  * NOTA PvE (crisis):
@@ -127,7 +127,7 @@ class FlyingFleetHandler
 			':token'	=> $this->token
 		));
 
-		// ✅ NUEVO v3.2: si no hay flotas listas, salir limpiamente
+		// NUEVO v3.2: si no hay flotas listas, salir limpiamente
 		if (empty($fleetResult)) {
 			return;
 		}
@@ -190,7 +190,7 @@ class FlyingFleetHandler
 						if (class_exists('PVEGhostHelper')) {
 							$ghost = PVEGhostHelper::getGhostByUserId($fleetEndId);
 							if (!empty($ghost)) {
-								// ✅ Determinar qué tipo de fantasma es
+								// Determinar qué tipo de fantasma es
 								$ghostType = isset($ghost['event_type']) ? (string) $ghost['event_type'] : 'empire';
 
 								// Enrutar según tipo de fantasma
@@ -323,7 +323,7 @@ class FlyingFleetHandler
 					// ============================================
 					@file_put_contents(
 						$logDir . 'cache/asteroid_error.log',
-						'[' . date('Y-m-d H:i:s') . '] ⚠️ MISIÓN DESCONOCIDA, BORRANDO FLOTA: fleet_id='
+						'[' . date('Y-m-d H:i:s') . '] MISIÓN DESCONOCIDA, BORRANDO FLOTA: fleet_id='
 						. $fleetRow['fleet_id'] . ' mission=' . $fleetRow['fleet_mission'] . PHP_EOL,
 						FILE_APPEND
 					);
@@ -370,7 +370,7 @@ class FlyingFleetHandler
 				// ═══════════════════════════════════════════════════════════
 				@file_put_contents(
 					$logDir . 'cache/asteroid_error.log',
-					'[' . date('Y-m-d H:i:s') . '] ⚠️ ERROR procesando flota fleet_id=' . $fleetRow['fleet_id']
+					'[' . date('Y-m-d H:i:s') . '] ERROR procesando flota fleet_id=' . $fleetRow['fleet_id']
 					. ' mission=' . $fleetRow['fleet_mission'] . ' mess=' . $fleetRow['fleet_mess']
 					. ': ' . $e->getMessage()
 					. ' en ' . $e->getFile() . ':' . $e->getLine() . PHP_EOL,
@@ -423,13 +423,13 @@ class FlyingFleetHandler
 		// ═══ 3 fallos seguidos → AUTO-RESCATE: forzar regreso a casa ═══
 		@file_put_contents(
 			$logDir . 'cache/asteroid_error.log',
-			'[' . date('Y-m-d H:i:s') . '] 🚑 AUTO-RESCATE flota fleet_id=' . $fleetId
+			'[' . date('Y-m-d H:i:s') . '] AUTO-RESCATE flota fleet_id=' . $fleetId
 			. ' (falló ' . $veces . ' veces): forzando regreso a casa para salvar las naves.' . PHP_EOL,
 			FILE_APPEND
 		);
 
 		try {
-			// ✅ FIX v2.4.14: aquí faltaban las comillas de cierre de las
+			// FIX v2.4.14: aquí faltaban las comillas de cierre de las
 			// dos SQL (parse error fatal: el motor de flotas entero no
 			// compilaba). Restauradas.
 			$sql	= 'UPDATE %%FLEETS%%
@@ -461,7 +461,7 @@ class FlyingFleetHandler
 				':now3'		=> TIMESTAMP,
 			));
 
-			// ✅ FIX v2.4.14: fleet_mess = 1 (REGRESANDO) en lugar de 0.
+			// FIX v2.4.14: fleet_mess = 1 (REGRESANDO) en lugar de 0.
 			// Antes el rescate dejaba fleet_mess en 0 con fleet_mission = 1,
 			// es decir, un ATAQUE contra su propio destino (o el de otro).
 			// Con fleet_mess = 1 la flota pasa por ReturnEvent y vuelve a

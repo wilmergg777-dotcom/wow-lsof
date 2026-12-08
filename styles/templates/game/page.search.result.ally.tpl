@@ -1,14 +1,19 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO SEARCH RESULT ALLY v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astrosrchra_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado (tabla glassmorphism, header cyan)
      - Wrapper con class
-     - ⚠️ CRÍTICO: id="resulttable" intacto (usado por JS)
-     - ⚠️ CRÍTICO: foreach, href, {$searchRow.*}, {$LNG.sh_*} intactos
+     - CRÍTICO: id="resulttable" intacto (usado por JS)
+     - CRÍTICO: foreach, href, {$searchRow.*}, {$LNG.sh_*} intactos
    ============================================================ *}
 
 <style>
@@ -118,4 +123,6 @@
 	</tr>
 	{/foreach}
 </table>
+</div>
+
 {/block}

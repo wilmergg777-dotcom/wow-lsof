@@ -219,7 +219,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 <div class="boa_wrap">
 
-	<div class="boa_title">⚡ Regalar Potenciadores</div>
+	<div class="boa_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Regalar Potenciadores</div>
 	<div class="boa_subtitle">Da uno o varios potenciadores a un jugador o a TODOS los jugadores.</div>
 
 	{if $message}
@@ -231,9 +231,9 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 		{* ============ SELECTOR DE JUGADOR ============ *}
 		<div class="boa_field">
-			<label class="boa_label">👤 Destinatario</label>
+			<label class="boa_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Destinatario</label>
 			<select name="user_id" class="boa_select" required>
-				<option value="-1">🌟 TODOS LOS JUGADORES</option>
+				<option value="-1"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/><path d="M12 6.5l1.5 3 3 .5-2.3 2.2"/></svg> TODOS LOS JUGADORES</option>
 				<option value="0" disabled>-- Elegir jugador específico --</option>
 				{foreach $users as $user}
 					<option value="{$user.id}">{$user.username} (ID: {$user.id})</option>
@@ -243,7 +243,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 		{* ============ SELECTOR DE POTENCIADORES ============ *}
 		<div class="boa_field">
-			<label class="boa_label">🎁 Potenciadores a Regalar</label>
+			<label class="boa_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Potenciadores a Regalar</label>
 			<div class="boa_grid">
 				{foreach $boosters as $booster}
 				<div class="boa_card" data-id="{$booster.booster_id}" onclick="boa_toggle(this)">
@@ -252,18 +252,18 @@ select option { background:#0f172a; color:#cbd5e1 }
 						<div class="boa_card_name">{$booster.booster_name}</div>
 						<div class="boa_card_desc">+{$booster.booster_value}% bono</div>
 					</div>
-					<div class="boa_card_check">✓</div>
+					<div class="boa_card_check"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg></div>
 					<input type="checkbox" name="boosters[]" value="{$booster.booster_id}" style="display:none;">
 				</div>
 				{foreachelse}
-					<div style="color:#ff4488;">⚠️ No hay potenciadores configurados en la BD</div>
+					<div style="color:#ff4488;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> No hay potenciadores configurados en la BD</div>
 				{/foreach}
 			</div>
 		</div>
 
 		{* ============ DURACIÓN ============ *}
 		<div class="boa_field">
-			<label class="boa_label">⏰ Duración (en horas)</label>
+			<label class="boa_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Duración (en horas)</label>
 			<input type="number" name="hours" class="boa_input" value="24" min="1" max="720" required>
 			<div style="font-size:11px;color:#7a8ba3;margin-top:4px;">
 				(1 = 1 hora · 24 = 1 día · 168 = 1 semana · máx 720 = 30 días)
@@ -272,7 +272,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 		{* ============ BOTÓN ============ *}
 		<div style="text-align:center;">
-			<button type="submit" class="boa_submit">🎁 Enviar Potenciadores</button>
+			<button type="submit" class="boa_submit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Enviar Potenciadores</button>
 		</div>
 	</form>
 

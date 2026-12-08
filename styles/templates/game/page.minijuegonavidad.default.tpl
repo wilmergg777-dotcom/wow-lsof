@@ -1,4 +1,18 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+    {* v2.8 — navegación entre los 6 mini juegos (un botón solo si su módulo está activo) *}
+    <div class="ws-cats commnav gamestopnav">
+        {if isModuleAvailable($smarty.const.MODULE_TOURNEY)}<a href="game.php?page=tourney" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Mini Torneos</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_CUEVA)}<a href="game.php?page=cueva" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></svg> Cueva Pirata</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_RAFFLES)}<a href="game.php?page=raffles" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> Rifas</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_LOTTERY)}<a href="game.php?page=lottery" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/></svg> Lotería</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_MINIJUEGOTOPO)}<a href="game.php?page=minijuegotopo" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg> Golpe de Topo</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_MINIJUEGONAVIDAD)}<a href="game.php?page=minijuegonavidad" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg> Memoria Navideña</a>{/if}
+    </div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.minijuegonavidad.default.tpl === *}
 {literal}
 <style>
@@ -171,23 +185,35 @@
     box-shadow: none;
     opacity: 0.6;
 }
+/* v2.4.36 (petición del propietario, foto): tablero con marco dorado */
 .astronavidad_board {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
-    max-width: 500px;
+    max-width: 540px;
     margin: 0 auto;
     padding: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
+    background: rgba(4, 10, 20, 0.5);
+    border: 1px solid rgba(217, 169, 60, 0.28);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 18px rgba(0,0,0,.55), 0 4px 16px rgba(0,0,0,.4);
 }
+/* ─── v2.4.36 REDISEÑO DE CARTAS (petición del propietario, foto): el
+       reverso.png se veía recortado/descentrado dentro de las cartas, así
+       que el reverso ahora se DIBUJA POR CÓDIGO (SVG navideño dorado sobre
+       verde profundo) y las caras llevan marco dorado con tapete azul noche
+       para que las imágenes 1.75:1 (norio/germanio) floten sin bandas feas.
+       Formato apaisado 1.5:1 de v2.4.33 se conserva (es el de las imágenes
+       1248x832). CERO emojis: todo SVG por código según convención. ─── */
 .astronavidad_card {
     position: relative;
     width: 100%;
-    padding-bottom: 100%;
+    padding-bottom: 66.66%;
     perspective: 600px;
     cursor: pointer;
+    transition: transform .2s ease;
 }
+.astronavidad_card:not(.flipped):not(.matched):hover { transform: translateY(-2px); }
 .astronavidad_card_inner {
     position: absolute;
     inset: 0;
@@ -201,29 +227,32 @@
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
+    overflow: hidden;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 32px;
-    border: 2px solid #334155;
-    box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
-    background-size: cover;
+    border: 2px solid #d9a93c;
+    box-shadow: inset 0 0 0 1px rgba(247,215,116,.25), inset 0 5px 16px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.5);
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
 }
+/* reverso: verde navideño + SVG dorado dibujado por código (lo inyecta el JS) */
 .astronavidad_card_back {
-    background-color: #1e293b;
+    background: linear-gradient(160deg, #10341f, #0a2415 55%, #10341f);
     color: #64748b;
 }
+.astronavidad_card_back svg { display: block; width: 100%; height: 100%; }
+/* cara: tapete azul noche tras la ilustración */
 .astronavidad_card_front {
-    background-color: #2d1b00;
+    background-color: #0a1626;
     transform: rotateY(180deg);
-    border-color: #fbbf24;
 }
 .astronavidad_card.matched .astronavidad_card_front {
     border-color: #4aff88;
-    box-shadow: 0 0 20px rgba(74, 255, 136, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(74,255,136,.35), inset 0 5px 16px rgba(0,0,0,.6), 0 0 18px rgba(74,255,136,.55);
 }
 .astronavidad_result {
     background: linear-gradient(135deg, rgba(74, 255, 136, 0.15), rgba(0, 200, 100, 0.15));
@@ -269,7 +298,7 @@
 
 <div class="astronavidad_wrap">
 
-    <div class="astronavidad_header">🎄 Memoria Navideña</div>
+    <div class="astronavidad_header"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h12z"/><path d="M12 7 5 16h14z"/><path d="M12 22v-4"/></svg> Memoria Navideña</div>
 
     <div class="astronavidad_stats">
         <div class="astronavidad_stat_card">
@@ -293,7 +322,7 @@
     </div>
 
     <div id="navidad_cooldown_box" class="astronavidad_cooldown {if $navidad_stats.can_play}hidden{/if}">
-        <div class="astronavidad_cooldown_title">⏰ Cooldown activo</div>
+        <div class="astronavidad_cooldown_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Cooldown activo</div>
         <div class="astronavidad_cooldown_time" id="navidad_cooldown_timer">{$navidad_stats.cooldown_text}</div>
         <div style="font-size: 11px; margin-top: 8px; color: #94a3b8;">Podés volver a jugar cuando termine el contador</div>
     </div>
@@ -301,12 +330,12 @@
     <div class="astronavidad_game_panel">
         <div class="astronavidad_controls">
             <div class="astronavidad_control_item">
-                ⏱️ Tiempo: <span class="astronavidad_control_value" id="navidad_timer">{$navidad_config.duration}</span>s
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Tiempo: <span class="astronavidad_control_value" id="navidad_timer">{$navidad_config.duration}</span>s
             </div>
             <div class="astronavidad_control_item">
-                🎯 Parejas: <span class="astronavidad_control_value" id="navidad_pairs">0</span>/10
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Parejas: <span class="astronavidad_control_value" id="navidad_pairs">0</span>/10
             </div>
-            <button id="navidad_start_btn" class="astronavidad_start_btn" {if !$navidad_stats.can_play}disabled{/if}>▶ Iniciar Juego</button>
+            <button id="navidad_start_btn" class="astronavidad_start_btn" {if !$navidad_stats.can_play}disabled{/if}><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg> Iniciar Juego</button>
         </div>
 
         <div class="astronavidad_board" id="navidad_board"></div>
@@ -342,7 +371,9 @@
         9: BASE_PATH + 'norio.png', 
         10: BASE_PATH + 'germanio.png'
     };
-    var IMAGE_REVERSO = BASE_PATH + 'reverso.png';
+    /* v2.4.36: el reverso ya no carga reverso.png (se veía recortado y
+       descentrado en las cartas); se dibuja por código, imposible de romper */
+    var SVG_REVERSO = '<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"> <defs> <radialGradient id="anr_glow" cx="50%" cy="50%" r="55%"> <stop offset="0" stop-color="rgba(247,215,116,0.16)"/><stop offset="1" stop-color="rgba(247,215,116,0)"/> </radialGradient> <linearGradient id="anr_gold" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#f7d774"/><stop offset=".5" stop-color="#dcae44"/><stop offset="1" stop-color="#b8862b"/> </linearGradient> <filter id="anr_soft" x="-40%" y="-40%" width="180%" height="180%"> <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge> </filter> </defs> <rect width="300" height="200" fill="url(#anr_glow)"/> <rect x="8" y="8" width="284" height="184" rx="9" fill="none" stroke="url(#anr_gold)" stroke-width="2.4"/> <rect x="15" y="15" width="270" height="170" rx="6" fill="none" stroke="url(#anr_gold)" stroke-width="1" opacity=".65"/> <g stroke="url(#anr_gold)" stroke-width="1.6" fill="none" opacity=".9"> <path d="M26 34 q0 -10 10 -10"/><path d="M274 34 q0 -10 -10 -10"/> <path d="M26 166 q0 10 10 10"/><path d="M274 166 q0 10 -10 10"/> </g> <g fill="url(#anr_gold)" opacity=".95"> <circle cx="36" cy="24" r="1.8"/><circle cx="264" cy="24" r="1.8"/> <circle cx="36" cy="176" r="1.8"/><circle cx="264" cy="176" r="1.8"/> <circle cx="150" cy="26" r="1.5"/><circle cx="150" cy="174" r="1.5"/> </g> <g filter="url(#anr_soft)" stroke="url(#anr_gold)" stroke-width="2.6" stroke-linecap="round" fill="none"> <g><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(60 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(120 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(180 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(240 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(300 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> </g> <circle cx="150" cy="100" r="6.5" fill="url(#anr_gold)"/> <circle cx="150" cy="100" r="3" fill="#fff3d0"/> <g stroke="rgba(247,215,116,0.55)" stroke-width="1.3" stroke-linecap="round" fill="none"> <g transform="translate(66 52) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> <g transform="translate(234 52) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> <g transform="translate(66 148) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> <g transform="translate(234 148) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> </g> <g transform="translate(150 17)"><path d="M0 0 q-7 -6 -13 -1 q-6 5 2 8 q7 3 11 -7 z" fill="#2f9e44" stroke="#1e7a33" stroke-width="1"/><path d="M0 0 q7 -6 13 -1 q6 5 -2 8 q-7 3 -11 -7 z" fill="#37b24d" stroke="#1e7a33" stroke-width="1"/><circle cx="-3.5" cy="2" r="2.6" fill="#e03131"/><circle cx="1.5" cy="3.5" r="2.6" fill="#f03e3e"/><circle cx="3" cy="-.5" r="2.4" fill="#c92a2a"/></g> <g transform="translate(150 183) rotate(180)"><path d="M0 0 q-7 -6 -13 -1 q-6 5 2 8 q7 3 11 -7 z" fill="#2f9e44" stroke="#1e7a33" stroke-width="1"/><path d="M0 0 q7 -6 13 -1 q6 5 -2 8 q-7 3 -11 -7 z" fill="#37b24d" stroke="#1e7a33" stroke-width="1"/><circle cx="-3.5" cy="2" r="2.6" fill="#e03131"/><circle cx="1.5" cy="3.5" r="2.6" fill="#f03e3e"/><circle cx="3" cy="-.5" r="2.4" fill="#c92a2a"/></g> </svg>';
 
     // Copiado exactamente del Topo: cooldownTimer dentro de gameState
     var gameState = {
@@ -405,7 +436,7 @@
             var inner = document.createElement('div'); inner.className = 'astronavidad_card_inner';
             
             var back = document.createElement('div'); back.className = 'astronavidad_card_face astronavidad_card_back';
-            back.style.backgroundImage = 'url(' + IMAGE_REVERSO + ')';
+            back.innerHTML = SVG_REVERSO;
             
             var front = document.createElement('div'); front.className = 'astronavidad_card_face astronavidad_card_front';
             if (IMAGES[pairId]) {
@@ -463,7 +494,7 @@
 
     function startGame() {
         elStartBtn.disabled = true;
-        elStartBtn.textContent = '⏳ Cargando...';
+        elStartBtn.textContent = ' Cargando...';
         hideResult();
         var xhr = new XMLHttpRequest();
         xhr.open('GET', 'game.php?page=minijuegonavidad&mode=start', true);
@@ -485,7 +516,7 @@
     function onStartError(msg) {
         elStartBtn.disabled = false;
         elStartBtn.textContent = '▶ Iniciar Juego';
-        showResult('❌ Error', msg, '', true);
+        showResult(' Error', msg, '', true);
     }
 
     function beginGame() {
@@ -495,7 +526,7 @@
         elTimer.textContent = CONFIG.duration;
         elPairs.textContent = '0';
         elTimer.classList.remove('warning', 'danger');
-        elStartBtn.textContent = '🎮 Jugando...';
+        elStartBtn.textContent = ' Jugando...';
         createBoard();
         startTimer();
     }
@@ -505,7 +536,7 @@
         gameState.running = false;
         stopTimers();
         elStartBtn.disabled = true;
-        elStartBtn.textContent = '⏳ Guardando...';
+        elStartBtn.textContent = ' Guardando...';
         var parejas = gameState.matched;
         var xhr = new XMLHttpRequest();
         xhr.open('POST', 'game.php?page=minijuegonavidad&mode=finish', true);
@@ -524,7 +555,7 @@
 
     function onEndError(msg) {
         elStartBtn.textContent = '▶ Iniciar Juego';
-        showResult('❌ Error al guardar', msg, '', true);
+        showResult(' Error al guardar', msg, '', true);
         startCooldownCountdown(CONFIG.cooldownHours * 3600);
     }
 
@@ -533,16 +564,16 @@
         var rewardHtml = '';
         if (data.recompensas && data.recompensas.length > 0) {
             rewardHtml = '<div style="margin-top:8px;">';
-            for (var i = 0; i < data.recompensas.length; i++) rewardHtml += '<div style="color:#fbbf24; font-weight:700;">🎁 ' + data.recompensas[i].texto + '</div>';
+            for (var i = 0; i < data.recompensas.length; i++) rewardHtml += '<div style="color:#fbbf24; font-weight:700;"> ' + data.recompensas[i].texto + '</div>';
             rewardHtml += '</div>';
         } else {
             rewardHtml = '<span style="color:#94a3b8;">No encontraste ninguna pareja</span>';
         }
-        var title = won ? '🎉 ¡Completaste todas las parejas!' : '⏰ ¡Fin del tiempo!';
+        var title = won ? ' ¡Completaste todas las parejas!' : ' ¡Fin del tiempo!';
         showResult(title, bodyHtml, rewardHtml, false);
         startCooldownCountdown(CONFIG.cooldownHours * 3600);
         setTimeout(function() { window.location.reload(); }, 5000);
-        elStartBtn.textContent = '✅ Completado';
+        elStartBtn.textContent = ' Completado';
     }
 
     // ─── FUNCIÓN DEL COOLDOWN EXACTAMENTE IGUAL AL TOPO ───
@@ -616,4 +647,5 @@
     else init();
 })();
 </script>
+
 {/block}

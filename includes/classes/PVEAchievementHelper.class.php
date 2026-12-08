@@ -44,7 +44,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_1m',
 			'field_date' => 'achievement_1m_at',
 			'label'      => 'Superviviente',
-			'icon'       => '🥉',
+			'icon' => '',
 			'color'      => '#cd7f32',
 			'reward_dm'  => 100,
 		),
@@ -54,7 +54,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_6m',
 			'field_date' => 'achievement_6m_at',
 			'label'      => 'Veterano',
-			'icon'       => '🥈',
+			'icon' => '',
 			'color'      => '#c0c0c0',
 			'reward_dm'  => 800,
 		),
@@ -64,7 +64,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_12m',
 			'field_date' => 'achievement_12m_at',
 			'label'      => 'Leyenda',
-			'icon'       => '🥇',
+			'icon' => '',
 			'color'      => '#ffd700',
 			'reward_dm'  => 2500,
 		),
@@ -77,7 +77,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_hunter',
 			'field_date' => 'achievement_hunter_at',
 			'label'      => 'Cazador del Devorador',
-			'icon'       => '👻',
+			'icon' => '',
 			'color'      => '#9b59b6',
 			'reward_dm'  => 200,
 		),
@@ -88,7 +88,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_slayer',
 			'field_date' => 'achievement_slayer_at',
 			'label'      => 'Verdugo Estelar',
-			'icon'       => '💀',
+			'icon' => '',
 			'color'      => '#7f8c8d',
 			'reward_dm'  => 600,
 		),
@@ -99,7 +99,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_contributor',
 			'field_date' => 'achievement_contributor_at',
 			'label'      => 'Contribuyente Épico',
-			'icon'       => '⚔️',
+			'icon' => '',
 			'color'      => '#e67e22',
 			'reward_dm'  => 1000,
 		),
@@ -110,7 +110,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_champion',
 			'field_date' => 'achievement_champion_at',
 			'label'      => 'Campeón del Torneo',
-			'icon'       => '🏆',
+			'icon' => '',
 			'color'      => '#f1c40f',
 			'reward_dm'  => 4000,
 		),
@@ -123,7 +123,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_bastion_veteran',
 			'field_date' => 'achievement_bastion_veteran_at',
 			'label'      => 'Veterano del Bastión',
-			'icon'       => '🛡️',
+			'icon' => '',
 			'color'      => '#3498db',
 			'reward_dm'  => 300,
 		),
@@ -134,7 +134,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_bastion_pirate_legend',
 			'field_date' => 'achievement_bastion_pirate_legend_at',
 			'label'      => 'Leyenda Pirata',
-			'icon'       => '☠️',
+			'icon' => '',
 			'color'      => '#2ecc71',
 			'reward_dm'  => 1000,
 		),
@@ -145,7 +145,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_bastion_boss_hunter',
 			'field_date' => 'achievement_bastion_boss_hunter_at',
 			'label'      => 'Cazador de Capitanes',
-			'icon'       => '💀',
+			'icon' => '',
 			'color'      => '#e74c3c',
 			'reward_dm'  => 1500,
 		),
@@ -156,7 +156,7 @@ class PVEAchievementHelper
 			'field_flag' => 'achievement_bastion_dynasty',
 			'field_date' => 'achievement_bastion_dynasty_at',
 			'label'      => 'Dinastía del Bastión',
-			'icon'       => '👑',
+			'icon' => '',
 			'color'      => '#f1c40f',
 			'reward_dm'  => 3000,
 		),
@@ -229,13 +229,13 @@ class PVEAchievementHelper
 					)
 				);
 			} catch (Throwable $eDup) {
-				// ✅ v3.8 — Carrera: otro proceso ya creó la fila → caer a la
+				// v3.8 — Carrera: otro proceso ya creó la fila → caer a la
 				// vía UPDATE condicional de abajo (en vez de reventar).
 			}
 		}
 
 		if (!empty($row) || !empty($eDup ?? null)) {
-			// ✅ v3.8 — Guard anti-doble: `last_survived_month <> :mes` hace
+			// v3.8 — Guard anti-doble: `last_survived_month <> :mes` hace
 			// que solo el PRIMER proceso del mes cuente. Antes dos cierres de
 			// crisis concurrentes para el mismo usuario incrementaban
 			// consecutive_months/total_months dos veces.
@@ -386,7 +386,7 @@ class PVEAchievementHelper
 
 		$now = TIMESTAMP;
 
-		// ✅ v3.8 — UPSERT atómico en una sola sentencia: antes era
+		// v3.8 — UPSERT atómico en una sola sentencia: antes era
 		// check-then-act y dos procesos que inicializaban al mismo usuario
 		// lanzaban duplicate-key SIN capturar (abortaba a mitad de resolución
 		// en recordBossKill/recordBossDamage del torneo). La tabla tiene
@@ -622,7 +622,7 @@ class PVEAchievementHelper
 		}
 
 		try {
-			// ✅ v3.8 — Flag condicional + rowCount: solo el primer proceso
+			// v3.8 — Flag condicional + rowCount: solo el primer proceso
 			// que desbloquea el logro acredita la DM. Antes el UPDATE era
 			// incondicional: dos procesos concurrentes pasaban ambos el
 			// check de la bandera y daban la DM DOS veces.

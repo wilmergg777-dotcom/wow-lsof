@@ -80,7 +80,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 <tr><td style="text-align:left">Resetear Logros (progreso del jugador)</td><td style="text-align:right"><input type="checkbox" name="astroio_achievements"></td></tr>
 <tr><td style="text-align:left">Resetear Discord (OAuth + vinculaciones)</td><td style="text-align:right"><input type="checkbox" name="astroio_discord"></td></tr>
 <tr><td style="text-align:left">Resetear Boosters (activos de jugadores)</td><td style="text-align:right"><input type="checkbox" name="astroio_boosters"></td></tr>
-<tr><td style="text-align:left"><b style="color:#ffcc00;">⭐ Restaurar Catálogo de Potenciadores (7 base)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_boosters_catalog"></td></tr>
+<tr><td style="text-align:left"><b style="color:#ffcc00;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> Restaurar Catálogo de Potenciadores (7 base)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_boosters_catalog"></td></tr>
 <tr><td style="text-align:left">Resetear Contenedores (historial de aperturas)</td><td style="text-align:right"><input type="checkbox" name="astroio_containers"></td></tr>
 <tr><td style="text-align:left">Resetear Razas/Facciones (eleccion del jugador)</td><td style="text-align:right"><input type="checkbox" name="astroio_races"></td></tr>
 <tr><td style="text-align:left"><b>Resetear Sistema PvE (Crisis + Imperio + Fantasmas)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_pve"></td></tr>
@@ -97,10 +97,10 @@ select option { background:#0f172a; color:#cbd5e1 }
 <tr><td style="text-align:left">Resetear Auth Externa (users_auth)</td><td style="text-align:right"><input type="checkbox" name="astroio_users_auth"></td></tr>
 <tr><td style="text-align:left">Resetear Misiles nuevos (Antimateria + Interceptor Av.)</td><td style="text-align:right"><input type="checkbox" name="astroio_misiles"></td></tr>
 <tr><td style="text-align:left">Resetear Planetario (droides + teleport + rename)</td><td style="text-align:right"><input type="checkbox" name="astroio_planetario"></td></tr>
-<tr><td style="text-align:left"><b style="color:#88ff88;">🎉 Resetear Boost Fin de Semana (config a defaults)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_weekend_boost"></td></tr>
+<tr><td style="text-align:left"><b style="color:#88ff88;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Resetear Boost Fin de Semana (config a defaults)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_weekend_boost"></td></tr>
 
 <tr><th colspan="2" style="color:#ffaa33;">ASTROIO v3.4 - MINI TORNEOS</th></tr>
-<tr><td style="text-align:left"><b style="color:#ffcc66;">🏆 Resetear Mini Torneos (torneos + inscripciones + historial)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_tourney"></td></tr>
+<tr><td style="text-align:left"><b style="color:#ffcc66;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Resetear Mini Torneos (torneos + inscripciones + historial)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_tourney"></td></tr>
 
 <tr><th style="text-align:left;">{$re_reset_all}</th><th style="text-align:right;margin-right:2px;padding-right:5px;width:10px;"><input type="checkbox" name="resetall" onclick="$('input').attr('checked', this.checked ? 'checked' : false)"></th></tr>
 

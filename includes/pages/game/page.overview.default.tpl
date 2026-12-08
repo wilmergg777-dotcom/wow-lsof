@@ -127,7 +127,7 @@ html, body {
 }
 
 /* ============================================================== */
-/* ============ 🆕 BANNER BOOST FIN DE SEMANA ================== */
+/* ============ BANNER BOOST FIN DE SEMANA ================== */
 /* ============================================================== */
 .xb_banner {
     margin: 0 0 15px 0;
@@ -596,7 +596,7 @@ html, body {
 }
 
 /* ============================================================== */
-/* ============ 🆕 ASTROIO v6.5 - BLOQUE DE CLIMA ============== */
+/* ============ ASTROIO v6.5 - BLOQUE DE CLIMA ============== */
 /* ============================================================== */
 .xnova-clima-block {
     background: linear-gradient(135deg, rgba(15, 30, 50, 0.9), rgba(8, 20, 35, 0.95));
@@ -1194,7 +1194,7 @@ html, body {
     </div>
 
     {* ═══════════════════════════════════════════════════════════
-     * 🆕 ASTROIO - BANNER BOOST FIN DE SEMANA
+     * ASTROIO - BANNER BOOST FIN DE SEMANA
      * ═══════════════════════════════════════════════════════════ *}
     {if isset($weekend_boost) && $weekend_boost.show == 1}
     <div class="xb_banner"
@@ -1203,7 +1203,7 @@ html, body {
          data-seconds="{$weekend_boost.seconds_left}"
          data-multiplier="{$weekend_boost.multiplier}">
         <div class="xb_content">
-            <span class="xb_icon">🎉</span>
+            <span class="xb_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg></span>
             <span class="xb_text">
                 {if $weekend_boost.phase == 'active'}
                     Boost Activo ×{$weekend_boost.multiplier} &mdash; Termina en: <span id="xb_timer">--</span>
@@ -1212,7 +1212,7 @@ html, body {
                 {/if}
             </span>
         </div>
-        <button type="button" class="xb_close" onclick="xbDismiss(); return false;" title="Cerrar">✖</button>
+        <button type="button" class="xb_close" onclick="xbDismiss(); return false;" title="Cerrar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg></button>
     </div>
     {/if}
 
@@ -1271,33 +1271,33 @@ html, body {
                 </div>
 
                 {* ═══════════════════════════════════════════════════════════
-                 * 🆕 ASTROIO v6.5 - BLOQUE DE CLIMA
+                 * ASTROIO v6.5 - BLOQUE DE CLIMA
                  * Muestra el clima actual y la predicción del planeta y la luna.
-                 * 🆕 ASTROIO v6.6 - BUFF CLIMÁTICO (Añadido al final del bloque)
+                 * ASTROIO v6.6 - BUFF CLIMÁTICO (Añadido al final del bloque)
                  * ═══════════════════════════════════════════════════════════ *}
                 {if isset($clima_planeta) && $clima_planeta}
                 <div class="xnova-clima-block">
                     <div class="xnova-clima-header">
-                        🌦️ Clima del Planeta
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg> Clima del Planeta
                     </div>
 
                     {* ─── Clima actual del planeta ─── *}
                     <div class="xnova-clima-section">
-                        {assign var="cp_emoji" value="❓"}
-                        {if $clima_planeta.clave == 'despejado'}{assign var="cp_emoji" value="☀️"}
-                        {elseif $clima_planeta.clave == 'brisa_solar'}{assign var="cp_emoji" value="🌤️"}
-                        {elseif $clima_planeta.clave == 'viento_estelar'}{assign var="cp_emoji" value="🍃"}
-                        {elseif $clima_planeta.clave == 'cristalino'}{assign var="cp_emoji" value="✨"}
-                        {elseif $clima_planeta.clave == 'niebla'}{assign var="cp_emoji" value="🌫️"}
-                        {elseif $clima_planeta.clave == 'tormenta_solar'}{assign var="cp_emoji" value="⚡"}
-                        {elseif $clima_planeta.clave == 'meteoros'}{assign var="cp_emoji" value="☄️"}
-                        {elseif $clima_planeta.clave == 'nebulosa'}{assign var="cp_emoji" value="💰"}
-                        {elseif $clima_planeta.clave == 'plasma'}{assign var="cp_emoji" value="🌌"}
-                        {elseif $clima_planeta.clave == 'eclipse'}{assign var="cp_emoji" value="🌓"}
-                        {elseif $clima_planeta.clave == 'campo_mag'}{assign var="cp_emoji" value="🌀"}
-                        {elseif $clima_planeta.clave == 'aurora'}{assign var="cp_emoji" value="🌈"}
-                        {elseif $clima_planeta.clave == 'agujero'}{assign var="cp_emoji" value="🕳️"}
-                        {elseif $clima_planeta.clave == 'singularidad'}{assign var="cp_emoji" value="⚫"}
+                        {assign var="cp_emoji" value=""}
+                        {if $clima_planeta.clave == 'despejado'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'brisa_solar'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'viento_estelar'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'cristalino'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'niebla'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'tormenta_solar'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'meteoros'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'nebulosa'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'plasma'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'eclipse'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'campo_mag'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'aurora'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'agujero'}{assign var="cp_emoji" value=""}
+                        {elseif $clima_planeta.clave == 'singularidad'}{assign var="cp_emoji" value=""}
                         {/if}
                         <div class="xnova-clima-emoji">{$cp_emoji}</div>
                         <div class="xnova-clima-info">
@@ -1305,16 +1305,16 @@ html, body {
                             <div class="xnova-clima-desc">"{$clima_planeta.descripcion}"</div>
                             <div class="xnova-clima-factors">
                                 <span class="xnova-clima-factor {if $clima_planeta.factor_ataque > 1}positive{elseif $clima_planeta.factor_ataque < 1}negative{else}neutral{/if}">
-                                    ⚔️ {if $clima_planeta.factor_ataque > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_ataque format="%d"}%
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> {if $clima_planeta.factor_ataque > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_ataque format="%d"}%
                                 </span>
                                 <span class="xnova-clima-factor {if $clima_planeta.factor_defensa > 1}positive{elseif $clima_planeta.factor_defensa < 1}negative{else}neutral{/if}">
-                                    🛡️ {if $clima_planeta.factor_defensa > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_defensa format="%d"}%
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> {if $clima_planeta.factor_defensa > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_defensa format="%d"}%
                                 </span>
                                 <span class="xnova-clima-factor {if $clima_planeta.factor_bajas > 1}negative{elseif $clima_planeta.factor_bajas < 1}positive{else}neutral{/if}">
-                                    💀 {if $clima_planeta.factor_bajas > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_bajas format="%d"}%
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M9 20v-2M12 21v-2M15 20v-2"/><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 2.2 1 3.9 2.5 5V19h10v-4.5c1.5-1.1 2.5-2.8 2.5-5A7.5 7.5 0 0 0 12 2z"/></svg> {if $clima_planeta.factor_bajas > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_bajas format="%d"}%
                                 </span>
                                 <span class="xnova-clima-factor {if $clima_planeta.factor_botin > 1}positive{elseif $clima_planeta.factor_botin < 1}negative{else}neutral{/if}">
-                                    💰 {if $clima_planeta.factor_botin > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_botin format="%d"}%
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> {if $clima_planeta.factor_botin > 1}+{/if}{math equation="round((x-1)*100)" x=$clima_planeta.factor_botin format="%d"}%
                                 </span>
                             </div>
                         </div>
@@ -1323,99 +1323,99 @@ html, body {
                     {* ─── Predicción para mañana ─── *}
                     {if isset($clima_planeta_previsto) && $clima_planeta_previsto}
                     <div class="xnova-clima-predict">
-                        {assign var="cpp_emoji" value="❓"}
-                        {if $clima_planeta_previsto.clave == 'despejado'}{assign var="cpp_emoji" value="☀️"}
-                        {elseif $clima_planeta_previsto.clave == 'brisa_solar'}{assign var="cpp_emoji" value="🌤️"}
-                        {elseif $clima_planeta_previsto.clave == 'viento_estelar'}{assign var="cpp_emoji" value="🍃"}
-                        {elseif $clima_planeta_previsto.clave == 'cristalino'}{assign var="cpp_emoji" value="✨"}
-                        {elseif $clima_planeta_previsto.clave == 'niebla'}{assign var="cpp_emoji" value="🌫️"}
-                        {elseif $clima_planeta_previsto.clave == 'tormenta_solar'}{assign var="cpp_emoji" value="⚡"}
-                        {elseif $clima_planeta_previsto.clave == 'meteoros'}{assign var="cpp_emoji" value="☄️"}
-                        {elseif $clima_planeta_previsto.clave == 'nebulosa'}{assign var="cpp_emoji" value="💰"}
-                        {elseif $clima_planeta_previsto.clave == 'plasma'}{assign var="cpp_emoji" value="🌌"}
-                        {elseif $clima_planeta_previsto.clave == 'eclipse'}{assign var="cpp_emoji" value="🌓"}
-                        {elseif $clima_planeta_previsto.clave == 'campo_mag'}{assign var="cpp_emoji" value="🌀"}
-                        {elseif $clima_planeta_previsto.clave == 'aurora'}{assign var="cpp_emoji" value="🌈"}
-                        {elseif $clima_planeta_previsto.clave == 'agujero'}{assign var="cpp_emoji" value="🕳️"}
-                        {elseif $clima_planeta_previsto.clave == 'singularidad'}{assign var="cpp_emoji" value="⚫"}
+                        {assign var="cpp_emoji" value=""}
+                        {if $clima_planeta_previsto.clave == 'despejado'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'brisa_solar'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'viento_estelar'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'cristalino'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'niebla'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'tormenta_solar'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'meteoros'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'nebulosa'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'plasma'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'eclipse'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'campo_mag'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'aurora'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'agujero'}{assign var="cpp_emoji" value=""}
+                        {elseif $clima_planeta_previsto.clave == 'singularidad'}{assign var="cpp_emoji" value=""}
                         {/if}
                         <span class="pred-emoji">{$cpp_emoji}</span>
-                        <span><b>🔮 Mañana:</b> {$clima_planeta_previsto.nombre}</span>
+                        <span><b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8l1.5 2"/></svg> Mañana:</b> {$clima_planeta_previsto.nombre}</span>
                     </div>
                     {/if}
 
                     {* ─── Aviso si el clima es malo para defender ─── *}
                     {if $clima_planeta.factor_defensa < 1}
                     <div class="xnova-clima-alert danger">
-                        ⚠️ Tu defensa está debilitada hoy. Refuerza o haz fleetsave.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Tu defensa está debilitada hoy. Refuerza o haz fleetsave.
                     </div>
                     {elseif $clima_planeta.factor_defensa > 1}
                     <div class="xnova-clima-alert success">
-                        ✅ Tu defensa está reforzada hoy. Buen día para resistir ataques.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Tu defensa está reforzada hoy. Buen día para resistir ataques.
                     </div>
                     {/if}
 
                     {* ─── Clima de la Luna (si existe) ─── *}
                     {if isset($clima_luna) && $clima_luna}
                     <div class="xnova-clima-section" style="border-top: 1px dashed rgba(0,224,255,0.2); padding-top: 10px; margin-top: 4px;">
-                        {assign var="cl_emoji" value="❓"}
-                        {if $clima_luna.clave == 'despejado'}{assign var="cl_emoji" value="☀️"}
-                        {elseif $clima_luna.clave == 'brisa_solar'}{assign var="cl_emoji" value="🌤️"}
-                        {elseif $clima_luna.clave == 'viento_estelar'}{assign var="cl_emoji" value="🍃"}
-                        {elseif $clima_luna.clave == 'cristalino'}{assign var="cl_emoji" value="✨"}
-                        {elseif $clima_luna.clave == 'niebla'}{assign var="cl_emoji" value="🌫️"}
-                        {elseif $clima_luna.clave == 'tormenta_solar'}{assign var="cl_emoji" value="⚡"}
-                        {elseif $clima_luna.clave == 'meteoros'}{assign var="cl_emoji" value="☄️"}
-                        {elseif $clima_luna.clave == 'nebulosa'}{assign var="cl_emoji" value="💰"}
-                        {elseif $clima_luna.clave == 'plasma'}{assign var="cl_emoji" value="🌌"}
-                        {elseif $clima_luna.clave == 'eclipse'}{assign var="cl_emoji" value="🌓"}
-                        {elseif $clima_luna.clave == 'campo_mag'}{assign var="cl_emoji" value="🌀"}
-                        {elseif $clima_luna.clave == 'aurora'}{assign var="cl_emoji" value="🌈"}
-                        {elseif $clima_luna.clave == 'agujero'}{assign var="cl_emoji" value="🕳️"}
-                        {elseif $clima_luna.clave == 'singularidad'}{assign var="cl_emoji" value="⚫"}
+                        {assign var="cl_emoji" value=""}
+                        {if $clima_luna.clave == 'despejado'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'brisa_solar'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'viento_estelar'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'cristalino'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'niebla'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'tormenta_solar'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'meteoros'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'nebulosa'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'plasma'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'eclipse'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'campo_mag'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'aurora'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'agujero'}{assign var="cl_emoji" value=""}
+                        {elseif $clima_luna.clave == 'singularidad'}{assign var="cl_emoji" value=""}
                         {/if}
                         <div class="xnova-clima-emoji" style="font-size: 28px;">{$cl_emoji}</div>
                         <div class="xnova-clima-info">
-                            <div class="xnova-clima-name">🌑 Luna: {$clima_luna.nombre}</div>
+                            <div class="xnova-clima-name"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Luna: {$clima_luna.nombre}</div>
                             <div class="xnova-clima-desc">"{$clima_luna.descripcion}"</div>
                             {if isset($clima_luna_previsto) && $clima_luna_previsto}
-                                {assign var="clp_emoji" value="❓"}
-                                {if $clima_luna_previsto.clave == 'despejado'}{assign var="clp_emoji" value="☀️"}
-                                {elseif $clima_luna_previsto.clave == 'brisa_solar'}{assign var="clp_emoji" value="🌤️"}
-                                {elseif $clima_luna_previsto.clave == 'viento_estelar'}{assign var="clp_emoji" value="🍃"}
-                                {elseif $clima_luna_previsto.clave == 'cristalino'}{assign var="clp_emoji" value="✨"}
-                                {elseif $clima_luna_previsto.clave == 'niebla'}{assign var="clp_emoji" value="🌫️"}
-                                {elseif $clima_luna_previsto.clave == 'tormenta_solar'}{assign var="clp_emoji" value="⚡"}
-                                {elseif $clima_luna_previsto.clave == 'meteoros'}{assign var="clp_emoji" value="☄️"}
-                                {elseif $clima_luna_previsto.clave == 'nebulosa'}{assign var="clp_emoji" value="💰"}
-                                {elseif $clima_luna_previsto.clave == 'plasma'}{assign var="clp_emoji" value="🌌"}
-                                {elseif $clima_luna_previsto.clave == 'eclipse'}{assign var="clp_emoji" value="🌓"}
-                                {elseif $clima_luna_previsto.clave == 'campo_mag'}{assign var="clp_emoji" value="🌀"}
-                                {elseif $clima_luna_previsto.clave == 'aurora'}{assign var="clp_emoji" value="🌈"}
-                                {elseif $clima_luna_previsto.clave == 'agujero'}{assign var="clp_emoji" value="🕳️"}
-                                {elseif $clima_luna_previsto.clave == 'singularidad'}{assign var="clp_emoji" value="⚫"}
+                                {assign var="clp_emoji" value=""}
+                                {if $clima_luna_previsto.clave == 'despejado'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'brisa_solar'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'viento_estelar'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'cristalino'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'niebla'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'tormenta_solar'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'meteoros'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'nebulosa'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'plasma'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'eclipse'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'campo_mag'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'aurora'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'agujero'}{assign var="clp_emoji" value=""}
+                                {elseif $clima_luna_previsto.clave == 'singularidad'}{assign var="clp_emoji" value=""}
                                 {/if}
                                 <div class="xnova-clima-predict" style="padding-top: 4px;">
                                     <span class="pred-emoji">{$clp_emoji}</span>
-                                    <span><b>🔮 Mañana:</b> {$clima_luna_previsto.nombre}</span>
+                                    <span><b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8l1.5 2"/></svg> Mañana:</b> {$clima_luna_previsto.nombre}</span>
                                 </div>
                             {/if}
                         </div>
                     </div>
                     {/if}
 
-                    {* 🆕 ASTROIO v6.6 - BUFF CLIMÁTICO ACTIVO *}
+                    {* ASTROIO v6.6 - BUFF CLIMÁTICO ACTIVO *}
                     {if isset($buff_activo) && $buff_activo}
                     <div class="xnova-clima-buff-box" style="margin-top: 10px; padding: 10px; background: rgba(74, 255, 136, 0.1); border: 1px solid rgba(74, 255, 136, 0.4); border-radius: 8px; box-shadow: inset 0 0 10px rgba(74, 255, 136, 0.05); display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <span style="font-size: 24px; filter: drop-shadow(0 0 8px rgba(74, 255, 136, 0.8));">
-                                {if $buff_activo.buff_type == 'estabilizador_menor'}🌤️
-                                {elseif $buff_activo.buff_type == 'estabilizador_mayor'}🌈
-                                {elseif $buff_activo.buff_type == 'dominio'}⚡
-                                {else}✨{/if}
+                                {if $buff_activo.buff_type == 'estabilizador_menor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg>
+                                {elseif $buff_activo.buff_type == 'estabilizador_mayor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>
+                                {elseif $buff_activo.buff_type == 'dominio'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+                                {else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg>{/if}
                             </span>
                             <div>
-                                <div style="font-size: 13px; font-weight: 800; color: #4aff88; text-shadow: 0 0 8px rgba(74, 255, 136, 0.5); text-transform: uppercase;">⚡ Buff Climático Activo</div>
+                                <div style="font-size: 13px; font-weight: 800; color: #4aff88; text-shadow: 0 0 8px rgba(74, 255, 136, 0.5); text-transform: uppercase;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Buff Climático Activo</div>
                                 <div style="font-size: 11px; color: #fff;">{$buff_nombre_legible}</div>
                             </div>
                         </div>
@@ -1446,7 +1446,7 @@ html, body {
                                 {$LNG.ov_free}
                             {/if}
                         </div>
-                        <a href="game.php?page=buildings" class="xnova-action-btn">Descubrir →</a>
+                        <a href="game.php?page=buildings" class="xnova-action-btn">Descubrir <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     </div>
                 </div>
 
@@ -1462,7 +1462,7 @@ html, body {
                                 {$LNG.ov_free}
                             {/if}
                         </div>
-                        <a href="game.php?page=research" class="xnova-action-btn">Investigar →</a>
+                        <a href="game.php?page=research" class="xnova-action-btn">Investigar <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     </div>
                 </div>
 
@@ -1478,7 +1478,7 @@ html, body {
                                 {$LNG.ov_free}
                             {/if}
                         </div>
-                        <a href="game.php?page=shipyard" class="xnova-action-btn">Descubrir →</a>
+                        <a href="game.php?page=shipyard" class="xnova-action-btn">Descubrir <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     </div>
                 </div>
 
@@ -1494,21 +1494,21 @@ html, body {
                                 {$LNG.ov_free}
                             {/if}
                         </div>
-                        <a href="game.php?page=shipyard&amp;mode=defense" class="xnova-action-btn">Descubrir →</a>
+                        <a href="game.php?page=shipyard&amp;mode=defense" class="xnova-action-btn">Descubrir <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     </div>
                 </div>
             </div>
 
             {* ============ FLOTAS ACTIVAS (RADAR TÁCTICO) ============ *}
             <div class="xnova-fleet-card" style="padding: 0; background: transparent; border: none; box-shadow: none;">
-                <div class="astroftbl_section_title" style="font-size: 12px; margin-bottom: 8px; color: #fff;">🚀 Flotas Activas</div>
+                <div class="astroftbl_section_title" style="font-size: 12px; margin-bottom: 8px; color: #fff;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Flotas Activas</div>
                 {if $fleets}
                     {foreach $fleets as $index => $fleet}
 
                         {* Lógica de Misión, Iconos, Colores y Fase *}
                         {assign var="fleetClass" value="is-transport"}
-                        {assign var="shipIcon"   value="🚀"}
-                        {assign var="destIcon"   value="🪐"}
+                        {assign var="shipIcon"   value=""}
+                        {assign var="destIcon"   value=""}
                         {assign var="fase"       value="IDA"}
 
                         {if $fleet.is_incoming}
@@ -1517,35 +1517,35 @@ html, body {
 
                         {if $fleet.mission == 1 || $fleet.mission == 2 || ($fleet.mission >= 20 && $fleet.mission <= 23)}
                             {assign var="fleetClass" value="is-attack"}
-                            {assign var="shipIcon"   value="⚔️"}
+                            {assign var="shipIcon"   value=""}
                         {elseif $fleet.mission == 15}
                             {assign var="fleetClass" value="is-expedition"}
-                            {assign var="shipIcon"   value="🚀"}
-                            {assign var="destIcon"   value="🌌"}
+                            {assign var="shipIcon"   value=""}
+                            {assign var="destIcon"   value=""}
                         {elseif $fleet.mission == 8}
                             {assign var="fleetClass" value="is-transport"}
-                            {assign var="destIcon"   value="♻️"}
+                            {assign var="destIcon"   value=""}
                         {elseif $fleet.mission == 6}
                             {assign var="fleetClass" value="is-espionage"}
-                            {assign var="shipIcon"   value="🕵️"}
+                            {assign var="shipIcon"   value=""}
                         {elseif $fleet.mission == 4}
                             {assign var="fleetClass" value="is-deploy"}
-                            {assign var="shipIcon"   value="🛡️"}
+                            {assign var="shipIcon"   value=""}
                         {/if}
 
                         {* Si es vuelta, forzamos cohete de retorno *}
                         {if $fleet.state == 1}
                             {assign var="fase"     value="VUELTA"}
-                            {assign var="shipIcon" value="🚀"}
+                            {assign var="shipIcon" value=""}
                         {/if}
 
                         {* Icono origen/destino por tipo *}
-                        {assign var="startIcon" value="🪐"}
-                        {if isset($fleet.start_type) && $fleet.start_type == 3}{assign var="startIcon" value="🌑"}{/if}
+                        {assign var="startIcon" value=""}
+                        {if isset($fleet.start_type) && $fleet.start_type == 3}{assign var="startIcon" value=""}{/if}
                         {if isset($fleet.end_type) && $fleet.end_type == 3}
-                            {assign var="destIcon" value="🌑"}
+                            {assign var="destIcon" value=""}
                         {elseif isset($fleet.end_type) && $fleet.end_type == 2}
-                            {assign var="destIcon" value="☄️"}
+                            {assign var="destIcon" value=""}
                         {/if}
 
                         <div class="fleet-card {$fleetClass}">
@@ -1632,36 +1632,36 @@ html, body {
             {if isset($pve_widget) && $pve_widget.enabled && $pve_widget.show_widget}
             <div class="ov_pve_section" id="ov_pve_section">
                 <div class="ov_pve_title">
-                    <span>⚔️ Eventos PvE</span>
-                    <a href="game.php?page=pve" class="ov_pve_all">Ver todos →</a>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Eventos PvE</span>
+                    <a href="game.php?page=pve" class="ov_pve_all">Ver todos <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 </div>
                 <div class="ov_pve_grid">
                     {if $pve_widget.crisis_active || $pve_widget.crisis_time > 0}
                     <a href="game.php?page=pve" class="ov_pve_card ov_pve_crisis" id="ov_pve_crisis_card" data-active="{$pve_widget.crisis_active|default:0}" data-time="{$pve_widget.crisis_time|default:0}" data-end="{$pve_widget.crisis_end|default:0}">
-                        <div class="ov_pve_header"><span class="ov_pve_icon">🌌</span><span class="ov_pve_name">Crisis de Fin de Mes</span></div>
+                        <div class="ov_pve_header"><span class="ov_pve_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></span><span class="ov_pve_name">Crisis de Fin de Mes</span></div>
                         <div class="ov_pve_status" data-role="status">Cargando…</div>
                         <div class="ov_pve_footer"><span class="ov_pve_time off" data-role="time">--</span></div>
                     </a>
                     {/if}
                     {if $pve_widget.boss_active || $pve_widget.boss_time > 0}
                     <a href="game.php?page=pve&mode=boss" class="ov_pve_card ov_pve_boss {if $pve_widget.boss_active}state-active{/if}" id="ov_pve_boss_card" data-active="{$pve_widget.boss_active|default:0}" data-status="{$pve_widget.boss_status|default:''}" data-time="{$pve_widget.boss_time|default:0}" data-end="{$pve_widget.boss_end|default:0}" data-ghosts="{$pve_widget.boss_ghosts|default:0}">
-                        <div class="ov_pve_header"><span class="ov_pve_icon">🌌</span><span class="ov_pve_name">Torneo del Devorador</span></div>
+                        <div class="ov_pve_header"><span class="ov_pve_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></span><span class="ov_pve_name">Torneo del Devorador</span></div>
                         <div class="ov_pve_status" data-role="status">Cargando…</div>
                         <div class="ov_pve_footer"><span class="ov_pve_time off" data-role="time">--</span></div>
                     </a>
                     {/if}
                     {if $pve_widget.empire_active || $pve_widget.empire_time > 0}
                     <a href="game.php?page=pve&mode=empire" class="ov_pve_card ov_pve_empire" id="ov_pve_empire_card" data-active="{$pve_widget.empire_active|default:0}" data-time="{$pve_widget.empire_time|default:0}" data-end="{$pve_widget.empire_end|default:0}" data-count="{$pve_widget.empire_count|default:0}">
-                        <div class="ov_pve_header"><span class="ov_pve_icon">🏛️</span><span class="ov_pve_name">Imperio Caído</span></div>
+                        <div class="ov_pve_header"><span class="ov_pve_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg></span><span class="ov_pve_name">Imperio Caído</span></div>
                         <div class="ov_pve_status" data-role="status">Cargando…</div>
                         <div class="ov_pve_footer"><span class="ov_pve_time off" data-role="time">--</span></div>
                     </a>
                     {/if}
                     {if $pve_widget.pending_rewards > 0}
                     <a href="game.php?page=pve" class="ov_pve_card ov_pve_rewards">
-                        <div class="ov_pve_header"><span class="ov_pve_icon">🎁</span><span class="ov_pve_name">Recompensas PvE</span></div>
+                        <div class="ov_pve_header"><span class="ov_pve_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="ov_pve_name">Recompensas PvE</span></div>
                         <div class="ov_pve_status highlight">{$pve_widget.pending_rewards} pendiente(s)</div>
-                        <div class="ov_pve_footer"><span class="ov_pve_time">Reclamar →</span></div>
+                        <div class="ov_pve_footer"><span class="ov_pve_time">Reclamar <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
                     </a>
                     {/if}
                 </div>
@@ -1674,34 +1674,34 @@ html, body {
             {if isset($pvp_widget) && $pvp_widget.enabled && $pvp_widget.show_widget}
             <div class="ov_pvp_section" id="ov_pvp_section">
                 <div class="ov_pvp_title">
-                    <span>⚔️ Sistema PvP</span>
-                    <a href="game.php?page=pvp" class="ov_pvp_all">Ver todo →</a>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Sistema PvP</span>
+                    <a href="game.php?page=pvp" class="ov_pvp_all">Ver todo <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 </div>
                 <div class="ov_pvp_grid">
                     {if $pvp_widget.arenas_waiting > 0}
                     <a href="game.php?page=pvp&mode=arenas" class="ov_pvp_card ov_pvp_arenas">
-                        <div class="ov_pvp_header"><span class="ov_pvp_icon">🏟️</span><span class="ov_pvp_name">Arenas abiertas</span></div>
+                        <div class="ov_pvp_header"><span class="ov_pvp_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg></span><span class="ov_pvp_name">Arenas abiertas</span></div>
                         <div class="ov_pvp_status highlight">{$pvp_widget.arenas_waiting} esperando</div>
-                        <div class="ov_pvp_footer"><span class="ov_pvp_time">Unirse →</span></div>
+                        <div class="ov_pvp_footer"><span class="ov_pvp_time">Unirse <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
                     </a>
                     {/if}
                     {if $pvp_widget.arenas_active > 0}
                     <a href="game.php?page=pvp&mode=arenas" class="ov_pvp_card ov_pvp_arenas state-active">
-                        <div class="ov_pvp_header"><span class="ov_pvp_icon">⚔️</span><span class="ov_pvp_name">Arenas activas</span></div>
+                        <div class="ov_pvp_header"><span class="ov_pvp_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg></span><span class="ov_pvp_name">Arenas activas</span></div>
                         <div class="ov_pvp_status highlight">{$pvp_widget.arenas_active} en curso</div>
-                        <div class="ov_pvp_footer"><span class="ov_pvp_time danger">Ver →</span></div>
+                        <div class="ov_pvp_footer"><span class="ov_pvp_time danger">Ver <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
                     </a>
                     {/if}
                     {if $pvp_widget.my_arena}
                     <a href="game.php?page=pvp&mode=viewArena&arena_id={$pvp_widget.my_arena.id}" class="ov_pvp_card ov_pvp_myarena" id="ov_pvp_myarena_card" data-end="{$pvp_widget.my_arena.time_left}" data-status="{$pvp_widget.my_arena.status}">
-                        <div class="ov_pvp_header"><span class="ov_pvp_icon">🎯</span><span class="ov_pvp_name">Mi arena</span></div>
+                        <div class="ov_pvp_header"><span class="ov_pvp_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="ov_pvp_name">Mi arena</span></div>
                         <div class="ov_pvp_status">{$pvp_widget.my_arena.mode_label} · {$pvp_widget.my_arena.players}/{$pvp_widget.my_arena.max}</div>
                         <div class="ov_pvp_footer"><span class="ov_pvp_time" data-role="time">{$pvp_widget.my_arena.time_fmt}</span></div>
                     </a>
                     {/if}
                     {if $pvp_widget.tournament_active === 1}
                     <a href="game.php?page=pvp&mode=tournaments" class="ov_pvp_card ov_pvp_tournament {if $pvp_widget.tournament_status == 'running'}state-active{/if}" id="ov_pvp_tournament_card" data-status="{$pvp_widget.tournament_status}" data-time="{$pvp_widget.tournament_time}">
-                        <div class="ov_pvp_header"><span class="ov_pvp_icon">🏆</span><span class="ov_pvp_name">Torneo</span></div>
+                        <div class="ov_pvp_header"><span class="ov_pvp_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></span><span class="ov_pvp_name">Torneo</span></div>
                         <div class="ov_pvp_status">
                             {if $pvp_widget.tournament_status == 'registration'}Inscripción abierta · {$pvp_widget.tournament_players}/{$pvp_widget.tournament_max}
                             {elseif $pvp_widget.tournament_status == 'running'}En curso · {$pvp_widget.tournament_players} jugadores
@@ -1712,9 +1712,9 @@ html, body {
                     {/if}
                     {if $pvp_widget.my_pvp_points > 0 || $pvp_widget.my_pvp_wins > 0}
                     <a href="game.php?page=pvp&mode=profile" class="ov_pvp_card ov_pvp_stats">
-                        <div class="ov_pvp_header"><span class="ov_pvp_icon">📊</span><span class="ov_pvp_name">Mis stats PvP</span></div>
+                        <div class="ov_pvp_header"><span class="ov_pvp_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg></span><span class="ov_pvp_name">Mis stats PvP</span></div>
                         <div class="ov_pvp_status">{$pvp_widget.my_pvp_points} pts · {$pvp_widget.my_pvp_wins}V/{$pvp_widget.my_pvp_losses}D</div>
-                        <div class="ov_pvp_footer"><span class="ov_pvp_time">Logros {$pvp_widget.ach_unlocked}/{$pvp_widget.ach_total} →</span></div>
+                        <div class="ov_pvp_footer"><span class="ov_pvp_time">Logros {$pvp_widget.ach_unlocked}/{$pvp_widget.ach_total} <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
                     </a>
                     {/if}
                 </div>
@@ -1725,8 +1725,8 @@ html, body {
             {if $ovEvents && ($ovEvents.daily || $ovEvents.weekly || $ovEvents.elite)}
             <div class="ov_events_section">
                 <div class="ov_events_title">
-                    <span>🎉 Eventos en Curso</span>
-                    <a href="game.php?page=events" class="ov_events_all">Ver todos →</a>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Eventos en Curso</span>
+                    <a href="game.php?page=events" class="ov_events_all">Ver todos <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 </div>
                 <div class="ov_events_grid">
                     {foreach $ovEvents as $ev}
@@ -1754,18 +1754,18 @@ html, body {
             {if $raffles_hay}
             <div class="ov_raffles_section">
                 <div class="ov_raffles_title">
-                    <span>🎰 Rifas Activas {if $raffles_count > 0}<span class="ov_raffles_count">· {$raffles_count}</span>{/if}</span>
-                    <a href="game.php?page=raffles" class="ov_raffles_all">Ver todas →</a>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M12 2v3"/></svg> Rifas Activas {if $raffles_count > 0}<span class="ov_raffles_count">· {$raffles_count}</span>{/if}</span>
+                    <a href="game.php?page=raffles" class="ov_raffles_all">Ver todas <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 </div>
                 <div class="ov_raffles_grid">
                     {foreach $raffles_widget as $r}
                     <a href="game.php?page=raffles&mode=view&id={$r.id}" class="ov_raf_card">
-                        <div class="ov_raf_header"><span class="ov_raf_icon">🎰</span><span class="ov_raf_name">{$r.titulo}</span></div>
-                        <div class="ov_raf_prize">🏆 {$r.premio_texto}</div>
+                        <div class="ov_raf_header"><span class="ov_raf_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/><path d="M12 2v3"/></svg></span><span class="ov_raf_name">{$r.titulo}</span></div>
+                        <div class="ov_raf_prize"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> {$r.premio_texto}</div>
                         <div class="ov_raf_progress_bar"><div class="ov_raf_progress_fill" style="width:{$r.pct}%;"></div></div>
                         <div class="ov_raf_footer">
                             <span class="ov_raf_time" data-fin="{$r.fecha_fin}">{$r.tiempo_restante}</span>
-                            <span class="ov_raf_price">🎟️ {$r.precio_boleto} {$r.moneda_nombre}</span>
+                            <span class="ov_raf_price"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> {$r.precio_boleto} {$r.moneda_nombre}</span>
                         </div>
                     </a>
                     {/foreach}
@@ -1777,13 +1777,13 @@ html, body {
             {if $lottery_hay && $lottery_widget}
             <div class="ov_lottery_section">
                 <div class="ov_lottery_title">
-                    <span>🎫 Loteria <span class="ov_lottery_num">· Sorteo #{$lottery_widget.numero_sorteo}</span></span>
-                    <a href="game.php?page=lottery" class="ov_lottery_all">Ver loteria →</a>
+                    <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> Loteria <span class="ov_lottery_num">· Sorteo #{$lottery_widget.numero_sorteo}</span></span>
+                    <a href="game.php?page=lottery" class="ov_lottery_all">Ver loteria <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                 </div>
                 <div class="ov_lottery_grid">
                     <a href="game.php?page=lottery" class="ov_lot_card">
-                        <div class="ov_lot_header"><span class="ov_lot_icon">🎫</span><span class="ov_lot_name">Sorteo #{$lottery_widget.numero_sorteo}</span></div>
-                        <div class="ov_lot_jackpot">🏆 {$lottery_widget.jackpot_fmt} NTX-20</div>
+                        <div class="ov_lot_header"><span class="ov_lot_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg></span><span class="ov_lot_name">Sorteo #{$lottery_widget.numero_sorteo}</span></div>
+                        <div class="ov_lot_jackpot"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> {$lottery_widget.jackpot_fmt} NTX-20</div>
                         <div class="ov_lot_progress_bar">
                             {assign var=lot_pct value=0}
                             {if $lottery_widget.max_tickets > 0}
@@ -1793,7 +1793,7 @@ html, body {
                         </div>
                         <div class="ov_lot_footer">
                             <span class="ov_lot_time" data-fin="{$lottery_widget.fecha_sorteo}">{$lottery_widget.tiempo_restante}</span>
-                            <span class="ov_lot_price">🎟️ {$lottery_widget.precio_ticket} NTX-20</span>
+                            <span class="ov_lot_price"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> {$lottery_widget.precio_ticket} NTX-20</span>
                         </div>
                     </a>
                 </div>
@@ -1804,7 +1804,7 @@ html, body {
             {if $is_news}
             <div class="xnova-card" style="margin-top: 0;">
                 <div class="xnova-card-header">
-                    <span><span class="icon">📰</span> {$LNG.ov_news}</span>
+                    <span><span class="icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13a1 1 0 0 1 1 1v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M20 8h1v10a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h5"/></svg></span> {$LNG.ov_news}</span>
                 </div>
                 <div class="xnova-card-body" style="text-align: left; color: var(--text-main); font-size: 12px; line-height: 1.6;">
                     {$news}
@@ -1849,7 +1849,7 @@ html, body {
             {if $allBoosters}
             <div class="boosters_section">
                 <div class="boosters_title">
-                    ⚡ POTENCIADORES {if $activeBoosters > 0}· <span class="active-count">{$activeBoosters} activos</span>{/if}
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> POTENCIADORES {if $activeBoosters > 0}· <span class="active-count">{$activeBoosters} activos</span>{/if}
                 </div>
                 <div class="boosters_grid">
                     {foreach $allBoosters as $booster}
@@ -1862,7 +1862,7 @@ html, body {
                             </div>
                             <div class="booster_state">
                                 {if $booster.active}
-                                    <span class="state_active">⏰ {$booster.remaining_str}</span>
+                                    <span class="state_active"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> {$booster.remaining_str}</span>
                                 {else}
                                     <span class="state_inactive">Inactivo</span>
                                 {/if}
@@ -1926,29 +1926,29 @@ html, body {
 		var active = parseInt(crisis.getAttribute('data-active') || '0', 10), time = parseInt(crisis.getAttribute('data-time') || '0', 10), end = parseInt(crisis.getAttribute('data-end') || '0', 10);
 		var status = crisis.querySelector('[data-role="status"]'), tEl = crisis.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
 		if (active === 1) {
-			crisis.classList.add('state-active'); status.textContent = '🔴 ACTIVA';
-			if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'En curso'; tEl.className = 'ov_pve_time danger'; } return;
+			crisis.classList.add('state-active'); status.textContent = ' ACTIVA';
+			if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = ' Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'En curso'; tEl.className = 'ov_pve_time danger'; } return;
 		}
 		crisis.classList.remove('state-active');
-		if (time > now) { var diff = time - now; if (diff < 3600) { status.textContent = '⚡ Inminente'; tEl.className = 'ov_pve_time danger'; } else if (diff < 86400) { status.textContent = '⏰ Próxima'; tEl.className = 'ov_pve_time warn'; } else { status.textContent = '✅ Programada'; tEl.className = 'ov_pve_time'; } tEl.textContent = 'Empieza en ' + fmt(diff); } else { status.textContent = '— Sin programar'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
+		if (time > now) { var diff = time - now; if (diff < 3600) { status.textContent = ' Inminente'; tEl.className = 'ov_pve_time danger'; } else if (diff < 86400) { status.textContent = ' Próxima'; tEl.className = 'ov_pve_time warn'; } else { status.textContent = ' Programada'; tEl.className = 'ov_pve_time'; } tEl.textContent = 'Empieza en ' + fmt(diff); } else { status.textContent = '— Sin programar'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
 	}
 	function updateBoss() {
 		if (!boss) return;
 		var active = parseInt(boss.getAttribute('data-active') || '0', 10), status = (boss.getAttribute('data-status') || '').trim(), time = parseInt(boss.getAttribute('data-time') || '0', 10), end = parseInt(boss.getAttribute('data-end') || '0', 10), ghosts = parseInt(boss.getAttribute('data-ghosts') || '0', 10);
 		var statusE = boss.querySelector('[data-role="status"]'), tEl = boss.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
-		if (active === 1) { boss.classList.add('state-active'); statusE.textContent = ghosts > 0 ? ('🔴 EN CURSO · ' + ghosts + ' jefe' + (ghosts === 1 ? '' : 's')) : '🔴 EN CURSO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
+		if (active === 1) { boss.classList.add('state-active'); statusE.textContent = ghosts > 0 ? (' EN CURSO · ' + ghosts + ' jefe' + (ghosts === 1 ? '' : 's')) : ' EN CURSO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = ' Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
 		boss.classList.remove('state-active');
-		if (status === 'registration') { if (time > now) { var diffReg = time - now; statusE.textContent = '📝 Inscripción abierta'; tEl.textContent = 'Cierra en ' + fmt(diffReg); tEl.className = diffReg < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { statusE.textContent = '📝 Cerrando…'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
-		if (status === 'scheduled') { if (time > now) { var diffSch = time - now; statusE.textContent = diffSch < 3600 ? '⚡ Inminente' : '✅ Programado'; tEl.textContent = 'Comienza en ' + fmt(diffSch); tEl.className = diffSch < 3600 ? 'ov_pve_time danger' : 'ov_pve_time'; } else { statusE.textContent = '✅ Programado'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
-		if (time > now) { var diffFut = time - now; statusE.textContent = '✅ Próximo evento'; tEl.textContent = 'Comienza en ' + fmt(diffFut); tEl.className = 'ov_pve_time'; } else { statusE.textContent = '— Sin torneo'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
+		if (status === 'registration') { if (time > now) { var diffReg = time - now; statusE.textContent = ' Inscripción abierta'; tEl.textContent = 'Cierra en ' + fmt(diffReg); tEl.className = diffReg < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { statusE.textContent = ' Cerrando…'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
+		if (status === 'scheduled') { if (time > now) { var diffSch = time - now; statusE.textContent = diffSch < 3600 ? ' Inminente' : ' Programado'; tEl.textContent = 'Comienza en ' + fmt(diffSch); tEl.className = diffSch < 3600 ? 'ov_pve_time danger' : 'ov_pve_time'; } else { statusE.textContent = ' Programado'; tEl.textContent = 'Iniciando…'; tEl.className = 'ov_pve_time warn'; } return; }
+		if (time > now) { var diffFut = time - now; statusE.textContent = ' Próximo evento'; tEl.textContent = 'Comienza en ' + fmt(diffFut); tEl.className = 'ov_pve_time'; } else { statusE.textContent = '— Sin torneo'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
 	}
 	function updateEmpire() {
 		if (!empire) return;
 		var active = parseInt(empire.getAttribute('data-active') || '0', 10), time = parseInt(empire.getAttribute('data-time') || '0', 10), end = parseInt(empire.getAttribute('data-end') || '0', 10), count = parseInt(empire.getAttribute('data-count') || '0', 10);
 		var status = empire.querySelector('[data-role="status"]'), tEl = empire.querySelector('[data-role="time"]'), now = Math.floor(Date.now() / 1000);
-		if (active === 1) { empire.classList.add('state-active'); status.textContent = count > 0 ? ('🏛️ ' + count + ' imperio' + (count === 1 ? '' : 's') + ' activo' + (count === 1 ? '' : 's')) : '🏛️ ACTIVO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = '⏱ Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
+		if (active === 1) { empire.classList.add('state-active'); status.textContent = count > 0 ? (' ' + count + ' imperio' + (count === 1 ? '' : 's') + ' activo' + (count === 1 ? '' : 's')) : ' ACTIVO'; if (end > 0) { var rem = end - now; if (rem > 0) { tEl.textContent = ' Termina en ' + fmt(rem); tEl.className = 'ov_pve_time danger'; } else { tEl.textContent = 'Finalizando…'; tEl.className = 'ov_pve_time warn'; } } else { tEl.textContent = 'Atacar ya →'; tEl.className = 'ov_pve_time danger'; } return; }
 		empire.classList.remove('state-active');
-		if (time > now) { var diff = time - now; status.textContent = '⏰ Programado'; tEl.textContent = 'Empieza en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { status.textContent = '— Sin imperios'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
+		if (time > now) { var diff = time - now; status.textContent = ' Programado'; tEl.textContent = 'Empieza en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pve_time danger' : 'ov_pve_time warn'; } else { status.textContent = '— Sin imperios'; tEl.textContent = '--'; tEl.className = 'ov_pve_time off'; }
 	}
 	function tickPvE() { updateCrisis(); updateBoss(); updateEmpire(); }
 	tickPvE(); setInterval(tickPvE, 1000);
@@ -1976,7 +1976,7 @@ html, body {
 		if (!tEl) return;
 		var now = Math.floor(Date.now() / 1000);
 		if (status === 'registration') { if (time > now) { var diff = time - now; tEl.textContent = 'Cierra en ' + fmt(diff); tEl.className = diff < 3600 ? 'ov_pvp_time danger' : 'ov_pvp_time warn'; } else { tEl.textContent = 'Cerrando…'; tEl.className = 'ov_pvp_time warn'; } return; }
-		if (status === 'running') { tEl.textContent = 'En curso ⚔️'; tEl.className = 'ov_pvp_time danger'; return; }
+		if (status === 'running') { tEl.textContent = 'En curso '; tEl.className = 'ov_pvp_time danger'; return; }
 		tEl.textContent = '--'; tEl.className = 'ov_pvp_time off';
 	}
 	function tickPvP() { updateMyArena(); updateTournament(); }
@@ -1984,7 +1984,7 @@ html, body {
 })();
 
 /* ============================================================
- * 🆕 BANNER BOOST FIN DE SEMANA
+ * BANNER BOOST FIN DE SEMANA
  * ============================================================ */
 (function() {
     var banner = document.getElementById('xb_banner');
@@ -2055,7 +2055,7 @@ function xbDismiss() {
 }
 
 /* ============================================================
- * 🚀 RADAR DE FLOTAS EN EL OVERVIEW (v4 - ANTI-BUCLE)
+ * RADAR DE FLOTAS EN EL OVERVIEW (v4 - ANTI-BUCLE)
  * ------------------------------------------------------------
  * - Usa SOLO 'resttime' (totalTime) para el contador.
  * - Evita desincronización de reloj.
@@ -2168,7 +2168,7 @@ function xbDismiss() {
 })();
 
 /* ============================================================
- * 🆕 ASTROIO v6.6 - BUFF CLIMÁTICO (Cuenta atrás)
+ * ASTROIO v6.6 - BUFF CLIMÁTICO (Cuenta atrás)
  * ============================================================ */
 (function() {
     var timerEl = document.getElementById('ov_buff_timer');
@@ -2180,7 +2180,7 @@ function xbDismiss() {
         var now = Math.floor(Date.now() / 1000);
         var diff = expiresAt - now;
         if (diff <= 0) {
-            timerEl.textContent = '❌ Expirado';
+            timerEl.textContent = ' Expirado';
             timerEl.style.color = '#ef4444';
             timerEl.style.textShadow = '0 0 8px rgba(239, 68, 68, 0.5)';
             return;

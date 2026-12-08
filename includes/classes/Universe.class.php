@@ -175,7 +175,7 @@ class Universe {
 
 	static public function availableUniverses()
 	{
-		// ✅ FIX ASTROIO: Forzar lectura directa desde la base de datos
+		// FIX ASTROIO: Forzar lectura directa desde la base de datos
 		// para que SIEMPRE devuelva todos los universos (abiertos o cerrados).
 		// Ignora la caché interna que a veces se queda con un solo universo.
 		try {

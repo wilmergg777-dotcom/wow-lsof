@@ -117,7 +117,7 @@ class PveBattleReportHelper
         }
 
         // ─── 2) Normalizar stealResource ───
-        // ⚠️ Estos son SIEMPRE recursos universales (metal/crystal/deuterium).
+        // Estos son SIEMPRE recursos universales (metal/crystal/deuterium).
         //    No hay NTX-20 ni UNTX-20 aquí. Sin ×2, sin detección de riel.
         $steal = array(
             901 => isset($stealResource[901]) ? (int) $stealResource[901] : 0,

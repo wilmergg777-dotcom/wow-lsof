@@ -3,15 +3,15 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO MESSAGE LIST (admin) v3.0
    Prefijo: .astroml_
-   Acento del módulo: 🔵 Azul (#3b82f6)
+   Acento del módulo: Azul (#3b82f6)
    FIX v3.0:
      - Patrón fleetDealer aplicado vía overrides !important (admin con clases core)
      - Tablas con header azul + hover + radius
      - Inputs con radius 8px + focus translateY
-     - ⚠️ CRÍTICO: overall_header/footer intactos
-     - ⚠️ CRÍTICO: id="form"/"side"/"sender"/"receiver"/"dateStart*"/"dateEnd*" intactos
-     - ⚠️ CRÍTICO: data-messageID + class="toggle" + id="contentID*" + gotoPage() intactos
-     - ⚠️ CRÍTICO: colspan dinámico {if $Selected == 100}6{else}5{/if} intacto
+     - CRÍTICO: overall_header/footer intactos
+     - CRÍTICO: id="form"/"side"/"sender"/"receiver"/"dateStart*"/"dateEnd*" intactos
+     - CRÍTICO: data-messageID + class="toggle" + id="contentID*" + gotoPage() intactos
+     - CRÍTICO: colspan dinámico {if $Selected == 100}6{else}5{/if} intacto
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

@@ -2,7 +2,7 @@ $(function() {
         $('#tabs').tabs();
 });
 
-/* ✅ FIX v2.4.29: nombre con encodeURIComponent (antes un nombre con espacio
+/* FIX v2.4.29: nombre con encodeURIComponent (antes un nombre con espacio
    o caracteres especiales rompia la llamada) + trim antes de enviar */
 function checkrename()
 {

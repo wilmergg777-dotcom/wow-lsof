@@ -157,7 +157,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
     <td>Discord Client ID</td>
     <td><input name="discord_apikey" size="60" maxlength="64" value="{$discord_apikey}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="El Client ID de tu aplicación de Discord (Developer Portal → OAuth2)."></td>
+	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="El Client ID de tu aplicación de Discord (Developer Portal OAuth2)."></td>
 </tr><tr>
     <td>Discord Client Secret</td>
     <td><input name="discord_skey" size="60" maxlength="128" value="{$discord_skey}" type="text"></td>

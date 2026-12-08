@@ -28,7 +28,7 @@
  * GALAXIA 3D (rama xnova3d) v2.0:
  *   - La lógica de datos vive en Galaxy3dService (compartida con la API).
  *   - SELECTOR DE VISTA: pulsar GALAXIA en el menú abre SIEMPRE el
- *     visor 3D. La tabla clásica solo con 🖥 CLÁSICO
+ * visor 3D. La tabla clásica solo con CLÁSICO
  *     (?page=galaxy&vista=clasico) y se mantiene mientras se navega
  *     dentro de ella. Es la MISMA
  *     instalación y la MISMA base de datos: solo cambia la forma de jugar.
@@ -57,7 +57,7 @@ class ShowGalaxyPage extends AbstractGamePage
         // parámetros) abre SIEMPRE el visor 3D. La tabla clásica solo se
         // mantiene mientras el jugador navega DENTRO de ella (flechas <->
         // y MOSTRAR, que envían galaxy/system); al pulsar el menú otra
-        // vez vuelve al 3D. Los botones 🖥 CLÁSICO / 🌐 GALAXIA 3D fijan
+        // vez vuelve al 3D. Los botones CLÁSICO / GALAXIA 3D fijan
         // la vista explícitamente (vista=3d|clasico).
         // ============================================================
         private function elegirVista()
@@ -136,7 +136,7 @@ class ShowGalaxyPage extends AbstractGamePage
                 FROM %%STATPOINTS%%
                 WHERE id_owner = :userId AND stat_type = :statType';
 
-                // ✅ FIX: selectSingle() puede devolver false si no hay fila en statpoints
+                // FIX: selectSingle() puede devolver false si no hay fila en statpoints
                 $statPoints = Database::get()->selectSingle($sql, array(
                         ':userId'       => $USER['id'],
                         ':statType'     => 1
@@ -155,7 +155,7 @@ class ShowGalaxyPage extends AbstractGamePage
                 $datos = Galaxy3dService::cargarGalaxia($galaxy, $system);
 
                 // ============================================
-                // 🆕 v2.4.16 — PLANETAS SIN COLONIZAR: imagen previa del
+                // v2.4.16 — PLANETAS SIN COLONIZAR: imagen previa del
                 // planeta potencial (determinística, igual a la del reporte)
                 // + permiso de sondeo con el oficial Cartógrafo (620).
                 // Los datos reales (campos, diámetro, temperatura) SOLO se
@@ -212,8 +212,8 @@ class ShowGalaxyPage extends AbstractGamePage
                                 'planet_type'                           => $PLANET['planet_type'],
                     'max_planets'               => $config->max_planets,
                                 'missileSelector'                       => $missileSelector,
-                                'emptyPlanets'          => $emptyPlanets, // 🆕 v2.4.16
-                                'canSpyEmpty'           => $canSpyEmpty,  // 🆕 v2.4.16
+                                'emptyPlanets' => $emptyPlanets, // v2.4.16
+                                'canSpyEmpty' => $canSpyEmpty, // v2.4.16
                                 'ShortStatus'                           => array(
                                         'vacation'                                      => $LNG['gl_short_vacation'],
                                         'banned'                                        => $LNG['gl_short_ban'],
@@ -267,8 +267,8 @@ class ShowGalaxyPage extends AbstractGamePage
                         'current_planet'                        => $PLANET['planet'],
                         'planet_type'                           => $PLANET['planet_type'],
             'max_planets'               => $config->max_planets,
-                                'emptyPlanets'          => $emptyPlanets, // 🆕 v2.4.16
-                                'canSpyEmpty'           => $canSpyEmpty,  // 🆕 v2.4.16
+                                'emptyPlanets' => $emptyPlanets, // v2.4.16
+                                'canSpyEmpty' => $canSpyEmpty, // v2.4.16
                         'missileSelector'                       => $missileSelector,
                 ));
 

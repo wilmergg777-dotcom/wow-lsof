@@ -1,0 +1,79 @@
+/* ============================================================
+   WAR 3D — capa de adaptación GENÉRICA (war3d-adapt.css)
+   AstroIO v2.8: aplica el tema 3D a los módulos convertidos en
+   masa. Va DESPUÉS de war3d.css y ANTES de los estilos propios
+   de cada plantilla; usa el prefijo #content .war3d-wrap para
+   ganar especificidad a los estilos viejos #content tabla/etc.
+   ============================================================ */
+
+/* ---------- Elementos genéricos ---------- */
+#content .war3d-wrap table { background: rgba(10,16,32,.62); border: 1px solid rgba(143,163,200,.3);
+  border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; color: #cbd5e1 }
+#content .war3d-wrap table th { background: linear-gradient(180deg,#161b36,#0e1226); color: #ffd166;
+  font-weight: 800; letter-spacing: .4px; border-bottom: 1px solid rgba(143,163,200,.35); padding: 7px 10px; text-align: left }
+#content .war3d-wrap table td { padding: 6px 10px; border-bottom: 1px solid rgba(143,163,200,.14); color: #cbd5e1 }
+#content .war3d-wrap table tr:last-child td { border-bottom: none }
+#content .war3d-wrap table tr:hover td { background: rgba(0,240,255,.05) }
+#content .war3d-wrap button, #content .war3d-wrap input[type=submit], #content .war3d-wrap input[type=button] {
+  background: linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color: #031018; font-weight: 800;
+  border: none; border-radius: 10px; padding: 7px 16px; cursor: pointer; font-family: inherit; transition: .2s;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3) }
+#content .war3d-wrap button:hover, #content .war3d-wrap input[type=submit]:hover, #content .war3d-wrap input[type=button]:hover { transform: translateY(-2px) }
+#content .war3d-wrap input[type=text], #content .war3d-wrap input[type=password], #content .war3d-wrap input[type=email],
+#content .war3d-wrap input[type=number], #content .war3d-wrap input[type=date], #content .war3d-wrap select,
+#content .war3d-wrap textarea { background: #0d1124; color: #eaf2ff; border: 1px solid rgba(143,163,200,.35);
+  border-radius: 10px; padding: 6px 10px; font-family: inherit; box-sizing: border-box; max-width: 100% }
+#content .war3d-wrap input[type=text]:focus, #content .war3d-wrap select:focus, #content .war3d-wrap textarea:focus {
+  outline: none; border-color: rgba(0,240,255,.6); box-shadow: 0 0 12px rgba(0,240,255,.35) }
+#content .war3d-wrap a { color: #00e0ff; text-decoration: none; transition: .2s }
+#content .war3d-wrap a:hover { color: #fff; text-shadow: 0 0 10px rgba(0,224,255,.5) }
+#content .war3d-wrap h1, #content .war3d-wrap h2, #content .war3d-wrap h3, #content .war3d-wrap h4 { color: #eaf2ff }
+#content .war3d-wrap .war3d-wrap-inner > p { color: #cbd5e1 }
+
+/* ---------- Bloque AUI compartido (héroe, pestañas, botones, cajas) ---------- */
+.war3d-wrap .aui_hero { background: linear-gradient(180deg,#161b36,#0e1226); border: 1px solid rgba(143,163,200,.3);
+  border-radius: 14px; box-shadow: 0 14px 30px rgba(0,0,0,.45) }
+.war3d-wrap .aui_hero_icon { background: radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color: #2c1c00;
+  border-radius: 12px; box-shadow: 0 6px 14px rgba(255,209,102,.35) }
+.war3d-wrap .aui_hero_title h2 { color: #eaf2ff }
+.war3d-wrap .aui_hero_title .sub { color: #8fa3c8 }
+.war3d-wrap .aui_title { color: #ffd166; font-weight: 800 }
+.war3d-wrap .aui_chip { background: rgba(10,16,32,.7); border: 1px solid rgba(143,163,200,.3); border-radius: 999px }
+.war3d-wrap .aui_tab { background: rgba(10,16,32,.7); border: 1px solid rgba(143,163,200,.3); border-radius: 999px;
+  font-weight: 700; transition: .2s; display: inline-flex; align-items: center; gap: 6px }
+.war3d-wrap .aui_tab:hover { transform: translateY(-2px); border-color: rgba(0,240,255,.5) }
+.war3d-wrap .aui_tab.active { background: rgba(255,122,24,.18); border-color: #ff7a18; color: #fff; box-shadow: 0 0 12px rgba(255,122,24,.3) }
+.war3d-wrap .aui_btn { background: linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color: #031018; font-weight: 800;
+  border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition: .2s }
+.war3d-wrap .aui_btn:hover { transform: translateY(-2px) }
+.war3d-wrap .aui_btn_ghost { background: rgba(10,16,32,.7); color: #8fa3c8; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(143,163,200,.2) }
+.war3d-wrap .aui_box { background: rgba(10,16,32,.6); border: 1px solid rgba(143,163,200,.3); border-radius: 14px }
+
+/* ---------- Familias de clases por módulo (paneles/tarjetas/títulos) ---------- */
+.war3d-wrap [class*="_panel"], .war3d-wrap [class*="_card"], .war3d-wrap [class*="-card"],
+.war3d-wrap [class*="_box"]:not(.aui_hero_icon):not(.astroft_img_box),
+.war3d-wrap [class*="_wrap"] > [class*="_head"], .war3d-wrap [class*="-modal"], .war3d-wrap [class*="modal-"] {
+  background: rgba(10,16,32,.62); border: 1px solid rgba(143,163,200,.3); border-radius: 14px }
+.war3d-wrap [class*="_title"], .war3d-wrap [class*="-title"], .war3d-wrap [class*="_name"] { color: #ffd166; font-weight: 800 }
+.war3d-wrap [class*="_desc"], .war3d-wrap [class*="-sub"], .war3d-wrap [class*="_sub"], .war3d-wrap [class*="_hint"], .war3d-wrap [class*="_label"] { color: #8fa3c8 }
+.war3d-wrap [class*="_stat_value"], .war3d-wrap [class*="-stat-value"], .war3d-wrap [class*="_value"] { color: #eaf2ff; font-weight: 800 }
+.war3d-wrap a[class*="btn"], .war3d-wrap a[class*="-btn"], .war3d-wrap a[class*="_btn"] {
+  background: rgba(10,16,32,.7); border: 1px solid rgba(143,163,200,.35); border-radius: 10px; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 8px rgba(0,0,0,.4); transition: .2s }
+.war3d-wrap a[class*="btn"]:hover, .war3d-wrap a[class*="-btn"]:hover, .war3d-wrap a[class*="_btn"]:hover { transform: translateY(-2px); border-color: rgba(0,240,255,.5) }
+.war3d-wrap input[type=submit][class*="btn"], .war3d-wrap button[class*="btn"] { background: linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8) }
+
+/* ---------- Navegación compartida (Comercio/mercados y mini juegos) ---------- */
+.war3d-wrap .ws-cats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.war3d-wrap .commnav { margin: 0 0 12px; padding: 12px 16px; border: 1px solid rgba(143,163,200,.2); border-radius: 14px;
+  background: #0d1124; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px) }
+.war3d-wrap .ws-cat { font-size: clamp(11px,2.5vw,12.5px); font-weight: 700; color: #8fa3c8; padding: 6px 13px;
+  border-radius: 999px; border: 1px solid rgba(143,163,200,.3); cursor: pointer; user-select: none; transition: .2s }
+.war3d-wrap .ws-cat:hover { color: #fff; border-color: rgba(0,240,255,.5); transform: translateY(-2px) }
+.war3d-wrap .ws-cat.here { color: #fff; border-color: #ff7a18; background: rgba(255,122,24,.15); box-shadow: 0 0 12px rgba(255,122,24,.25) }
+.war3d-wrap .commnav .ws-cat { display: inline-flex; align-items: center; gap: 6px; text-decoration: none }
+@media (max-width:520px){ .war3d-wrap .commnav { padding: 8px 9px } }
+
+/* ---------- Formularios viejos envueltos ---------- */
+#content .war3d-wrap form { color: #cbd5e1 }
+#content .war3d-wrap label { color: #8fa3c8 }

@@ -649,16 +649,49 @@
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: adaptación de las Herramientas de Flota (estilo Cartas de Héroe) ═══ */
+.astroft_container{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.astroft_title{color:#ffd166; font-weight:800}
+.astroft_subtitle{color:#8fa3c8}
+/* v2.7 — pestañas internas (Dashboard · Reunir Flotas · Reunir Recursos · Distribuir · Multi-Exped) en 3D */
+.astroft_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px;
+	font-weight:700; transition:.2s; display:inline-flex; align-items:center; gap:6px}
+.astroft_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
+.astroft_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
+/* v2.7 — botones internos en 3D */
+.astroft_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
+	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+.astroft_btn:hover{transform:translateY(-2px)}
+.astroft_btn.gold{background:linear-gradient(180deg,#ffe9a8,#ffd166 55%,#d9a013); color:#2c1c00;
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #8a5c10, 0 6px 14px rgba(255,209,102,.3)}
+</style>
+{/literal}
+
 <div class="astroft_container">
 
-    <div class="astroft_title">🛠️ HERRAMIENTAS DE FLOTA</div>
+    <div class="astroft_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/><path d="m3 3 4 4"/></svg> HERRAMIENTAS DE FLOTA</div>
+
+    {* v2.7 — navegación entre las 4 secciones de flota (misma barra que Hangar/Base/Simulador) *}
+    <div class="aui_tabs" style="margin-bottom:10px;">
+        {if isModuleAvailable($smarty.const.MODULE_SHIPYARD_FLEET)}<a href="game.php?page=shipyard" class="aui_tab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Hangar</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_SHIPYARD_DEFENSIVE)}<a href="game.php?page=shipyard&amp;mode=defense" class="aui_tab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> Defensas</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_FLEET_TABLE)}<a href="game.php?page=fleetTable" class="aui_tab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Base de flotas</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_SIMULATOR)}<a href="game.php?page=battleSimulator" class="aui_tab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg> Simulador</a>{/if}
+    </div>
 
     <div class="astroft_tabs">
-        <a href="game.php?page=fleettools&tab=dashboard" class="astroft_tab {if $tab_active=='dashboard'}active{/if}">📊 Dashboard</a>
-        <a href="game.php?page=fleettools&tab=reunir-flotas" class="astroft_tab {if $tab_active=='reunir-flotas'}active{/if}">🚀 Reunir Flotas</a>
-        <a href="game.php?page=fleettools&tab=reunir-recursos" class="astroft_tab {if $tab_active=='reunir-recursos'}active{/if}">📦 Reunir Recursos</a>
-        <a href="game.php?page=fleettools&tab=distribuir" class="astroft_tab {if $tab_active=='distribuir'}active{/if}">🔄 Distribuir</a>
-        <a href="game.php?page=fleettools&tab=multi-exped" class="astroft_tab {if $tab_active=='multi-exped'}active{/if}">🌌 Multi-Exped</a>
+        <a href="game.php?page=fleettools&tab=dashboard" class="astroft_tab {if $tab_active=='dashboard'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Dashboard</a>
+        <a href="game.php?page=fleettools&tab=reunir-flotas" class="astroft_tab {if $tab_active=='reunir-flotas'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Reunir Flotas</a>
+        <a href="game.php?page=fleettools&tab=reunir-recursos" class="astroft_tab {if $tab_active=='reunir-recursos'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Reunir Recursos</a>
+        <a href="game.php?page=fleettools&tab=distribuir" class="astroft_tab {if $tab_active=='distribuir'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Distribuir</a>
+        <a href="game.php?page=fleettools&tab=multi-exped" class="astroft_tab {if $tab_active=='multi-exped'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Multi-Exped</a>
     </div>
 
     {* ============================================ *}
@@ -666,7 +699,7 @@
     {* ============================================ *}
     {if $tab_active == 'dashboard'}
         <div class="astroft_panel">
-            <h3>📊 Resumen</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</h3>
             <p>Planeta actual: <strong>{$planeta_actual.name}</strong> [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]</p>
             <p>Slots de expedición libres: <strong>{$slots_libres}</strong></p>
             <p>Planetas tuyos: <strong>{$todos_planetas|count}</strong></p>
@@ -675,7 +708,7 @@
 
         {if $todos_planetas}
         <div class="astroft_panel">
-            <h3>💎 Recursos de tus planetas</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Recursos de tus planetas</h3>
             {foreach $todos_planetas as $p}
                 <div class="astroft_planet_row">
                     <span>
@@ -683,9 +716,9 @@
                         [{$p.galaxy}:{$p.system}:{$p.planet}]
                     </span>
                     <span class="astroft_res">
-                        <span>🔩 {$p.metal|number_format:0:',':'.'}</span>
-                        <span>💎 {$p.crystal|number_format:0:',':'.'}</span>
-                        <span>⚗️ {$p.deuterium|number_format:0:',':'.'}</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> {$p.metal|number_format:0:',':'.'}</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$p.crystal|number_format:0:',':'.'}</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$p.deuterium|number_format:0:',':'.'}</span>
                     </span>
                 </div>
             {/foreach}
@@ -699,11 +732,11 @@
     {* ============================================ *}
     {if $tab_active == 'reunir-flotas'}
         <div class="astroft_panel">
-            <h3>🚀 Reunir Flotas</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Reunir Flotas</h3>
             <p>Todas las flotas de los planetas seleccionados se enviarán al planeta donde estás ubicado.</p>
 
             <div class="astroft_destino_badge">
-                📍 DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirFlotas">
@@ -735,8 +768,8 @@
                                                                         <th>Planeta</th>
                                                                         <th>Coords</th>
                                                                         <th>Naves</th>
-                                                                        <th>⚗️ Deuterio</th>
-                                                                        <th>⚗️ Consumo</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Consumo</th>
                                                                         <th>Tiempo</th>
                                                                 </tr>
                                                         </thead>
@@ -749,18 +782,18 @@
                                                                                 <td class="astroft_col_left astroft_col_name">{$p.name}</td>
                                                                                 <td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
                                                                                 <td class="astroft_col_naves">
-                                                                                        <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves en {$p.name}</th></tr>{foreach $p.naves_por_id as $shipId => $qty}<tr><td class='transparent'>{$LNG.tech.{$shipId}}:</td><td class='transparent'>{$qty}</td></tr>{/foreach}<tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves}</b></td></tr></table>">{$p.total_naves} ⓘ</a>
+                                                                                        <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves en {$p.name}</th></tr>{foreach $p.naves_por_id as $shipId => $qty}<tr><td class='transparent'>{$LNG.tech.{$shipId}}:</td><td class='transparent'>{$qty}</td></tr>{/foreach}<tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves}</b></td></tr></table>">{$p.total_naves} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a>
                                                                                 </td>
                                                                                 <td class="astroft_col_deut {if !$p.tiene_suficiente}astroft_insuf{/if}">
-                                                                                        ⚗️{$p.deuterio|number_format:0:',':'.'}
+                                                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{$p.deuterio|number_format:0:',':'.'}
                                                                                         {if !$p.tiene_suficiente}
-                                                                                                <span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio">⚠️</span>
+                                                                                                <span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
                                                                                         {/if}
                                                                                 </td>
                                                                                 <td class="astroft_col_cons {if !$p.tiene_suficiente}astroft_insuf{/if}">
-                                                                                        ⚗️{$p.consumo|number_format:0:',':'.'}
+                                                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{$p.consumo|number_format:0:',':'.'}
                                                                                 </td>
-                                                                                <td class="astroft_col_time">⏱️ {$p.tiempo_str}</td>
+                                                                                <td class="astroft_col_time"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$p.tiempo_str}</td>
                                                                         </tr>
                                                                 {/foreach}
                                                         </tbody>
@@ -769,14 +802,14 @@
                     <div class="astroft_totales">
                         Total: <b>{$total_planetas_naves}</b> planetas ·
                         <b>{$total_naves_global}</b> naves ·
-                        Consumo total: <span class="astroft_tot_deut">⚗️ {$total_consumo_global|number_format:0:',':'.'}</span>
+                        Consumo total: <span class="astroft_tot_deut"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$total_consumo_global|number_format:0:',':'.'}</span>
                     </div>
                 {else}
                     <div class="astroft_empty">No hay planetas con naves disponibles</div>
                 {/if}
 
                 <div class="astroft_submit_row">
-                    <button type="submit" class="astroft_btn">🚀 Reunir Todas las Flotas</button>
+                    <button type="submit" class="astroft_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Reunir Todas las Flotas</button>
                 </div>
             </form>
         </div>
@@ -787,11 +820,11 @@
     {* ============================================ *}
     {if $tab_active == 'reunir-recursos'}
         <div class="astroft_panel">
-            <h3>📦 Reunir Recursos</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Reunir Recursos</h3>
             <p>Todos los recursos de los planetas seleccionados se enviarán al planeta donde estás ubicado.</p>
 
             <div class="astroft_destino_badge">
-                📍 DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirRecursos">
@@ -822,14 +855,14 @@
                                                                         <th style="width:40px;">&nbsp;</th>
                                                                         <th>Planeta</th>
                                                                         <th>Coords</th>
-                                                                        <th>🔩 Metal</th>
-                                                                        <th>💎 Cristal</th>
-                                                                        <th>⚗️ Deuterio</th>
-                                                                        <th>🟠 Norio</th>
-                                                                        <th>⚪ Germanio</th>
-                                                                        <th>🚚 Naves</th>
-                                                                        <th>⏱️ Tiempo</th>
-                                                                        <th>⚗️ Consumo</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cristal</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio</th>
+                                                                        <th><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> Norio</th>
+                                                                        <th><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Germanio</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg> Naves</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Tiempo</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Consumo</th>
                                                                 </tr>
                                                         </thead>
                                                         <tbody>
@@ -837,17 +870,17 @@
                                                                         {if $p.es_destino}
                                                                                 <tr class="astroft_destino">
                                                                                         <td>
-                                                                                                <span class="astroft_destino_label" title="Este es tu planeta actual (destino)">📍</span>
+                                                                                                <span class="astroft_destino_label" title="Este es tu planeta actual (destino)"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                                                                                         </td>
                                                                                         <td class="astroft_col_left astroft_col_name">{$p.name}</td>
                                                                                         <td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
-                                                                                        <td class="astroft_col_metal">🔩 {$p.metal|number_format:0:',':'.'}</td>
-                                                                                        <td class="astroft_col_crystal">💎 {$p.crystal|number_format:0:',':'.'}</td>
-                                                                                        <td class="astroft_col_deut">⚗️ {$p.deuterium|number_format:0:',':'.'}</td>
-                                                                                        <td class="astroft_col_norium">🟠 {$p.norium|default:0|number_format:0:',':'.'}</td>
-                                                                                        <td class="astroft_col_germanium">⚪ {$p.germanium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_metal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> {$p.metal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_crystal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$p.crystal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_deut"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$p.deuterium|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_norium"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> {$p.norium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_germanium"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> {$p.germanium|default:0|number_format:0:',':'.'}</td>
                                                                                         <td class="astroft_col_naves">
-                                                                                                <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} ⓘ</a>
+                                                                                                <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a>
                                                                                         </td>
                                                                                         <td class="astroft_col_time">—</td>
                                                                                         <td class="astroft_col_cons">—</td>
@@ -859,22 +892,22 @@
                                                                                         </td>
                                                                                         <td class="astroft_col_left astroft_col_name">{$p.name}</td>
                                                                                         <td class="astroft_col_coords">[{$p.galaxy}:{$p.system}:{$p.planet}]</td>
-                                                                                        <td class="astroft_col_metal">🔩 {$p.metal|number_format:0:',':'.'}</td>
-                                                                                        <td class="astroft_col_crystal">💎 {$p.crystal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_metal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> {$p.metal|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_crystal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$p.crystal|number_format:0:',':'.'}</td>
                                                                                         <td class="astroft_col_deut {if !$p.tiene_suficiente}astroft_insuf{/if}">
-                                                                                                ⚗️ {$p.deuterium|number_format:0:',':'.'}
+                                                                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$p.deuterium|number_format:0:',':'.'}
                                                                                                 {if !$p.tiene_suficiente}
-                                                                                                        <span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio">⚠️</span>
+                                                                                                        <span class="astroft_warn_icon" title="Falta {$p.falta|number_format:0:',':'.'} deuterio"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
                                                                                                 {/if}
                                                                                         </td>
-                                                                                        <td class="astroft_col_norium">🟠 {$p.norium|default:0|number_format:0:',':'.'}</td>
-                                                                                        <td class="astroft_col_germanium">⚪ {$p.germanium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_norium"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> {$p.norium|default:0|number_format:0:',':'.'}</td>
+                                                                                        <td class="astroft_col_germanium"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> {$p.germanium|default:0|number_format:0:',':'.'}</td>
                                                                                         <td class="astroft_col_naves">
-                                                                                                <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} ⓘ</a>
+                                                                                                <a class="astroft_tooltip_link tooltip_sticky" data-tooltip-content="<table width='100%'><tr><th colspan='2' style='text-align:center;'>Naves de carga en {$p.name}</th></tr><tr><td class='transparent'>Nave pequeña de carga:</td><td class='transparent'>{$p.small_ship_cargo}</td></tr><tr><td class='transparent'>Nave grande de carga:</td><td class='transparent'>{$p.big_ship_cargo}</td></tr><tr><td class='transparent'>Transporte Espacial:</td><td class='transparent'>{$p.ev_transporter}</td></tr><tr><td class='transparent'><b>TOTAL:</b></td><td class='transparent'><b>{$p.total_naves_carga}</b></td></tr><tr><td class='transparent'>Capacidad:</td><td class='transparent'>{$p.capacidad_total|number_format:0:',':'.'}</td></tr></table>">{$p.total_naves_carga} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></a>
                                                                                         </td>
-                                                                                        <td class="astroft_col_time">⏱️ {$p.tiempo_str}</td>
+                                                                                        <td class="astroft_col_time"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$p.tiempo_str}</td>
                                                                                         <td class="astroft_col_cons {if !$p.tiene_suficiente}astroft_insuf{/if}">
-                                                                                                ⚗️{$p.consumo|number_format:0:',':'.'}
+                                                                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{$p.consumo|number_format:0:',':'.'}
                                                                                         </td>
                                                                                 </tr>
                                                                         {/if}
@@ -884,20 +917,20 @@
                                         </div>
                     <div class="astroft_totales" id="astroft_totales_recursos">
                         Total: <b>{$total_planetas_rec}</b> planetas ·
-                        🔩 <span class="astroft_tot_metal">{$total_rec_metal|number_format:0:',':'.'}</span> ·
-                        💎 <span class="astroft_tot_crystal">{$total_rec_crystal|number_format:0:',':'.'}</span> ·
-                        ⚗️ <span class="astroft_tot_deut">{$total_rec_deut|number_format:0:',':'.'}</span> ·
-                        🟠 <span class="astroft_tot_norium">{$total_rec_norium|default:0|number_format:0:',':'.'}</span> ·
-                        ⚪ <span class="astroft_tot_germanium">{$total_rec_germanium|default:0|number_format:0:',':'.'}</span> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> <span class="astroft_tot_metal">{$total_rec_metal|number_format:0:',':'.'}</span> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> <span class="astroft_tot_crystal">{$total_rec_crystal|number_format:0:',':'.'}</span> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> <span class="astroft_tot_deut">{$total_rec_deut|number_format:0:',':'.'}</span> ·
+                        <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> <span class="astroft_tot_norium">{$total_rec_norium|default:0|number_format:0:',':'.'}</span> ·
+                        <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> <span class="astroft_tot_germanium">{$total_rec_germanium|default:0|number_format:0:',':'.'}</span> ·
                         <b>{$total_rec_naves}</b> naves ·
-                        Consumo: <span class="astroft_tot_deut">⚗️ {$total_rec_consumo|number_format:0:',':'.'}</span>
+                        Consumo: <span class="astroft_tot_deut"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$total_rec_consumo|number_format:0:',':'.'}</span>
                     </div>
                 {else}
                     <div class="astroft_empty">No hay planetas adecuados</div>
                 {/if}
 
                 <div class="astroft_submit_row">
-                    <button type="submit" class="astroft_btn gold">📦 Reunir Todos los Recursos</button>
+                    <button type="submit" class="astroft_btn gold"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Reunir Todos los Recursos</button>
                 </div>
             </form>
         </div>
@@ -908,32 +941,32 @@
     {* ============================================ *}
     {if $tab_active == 'distribuir'}
         <div class="astroft_panel">
-            <h3>🔄 Distribuir Recursos</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Distribuir Recursos</h3>
             <p>Distribuye recursos desde este planeta hacia los planetas seleccionados.</p>
 
             {if $distribuir_info.origen && $distribuir_info.destinos}
                 <div class="astroft_destino_badge">
-                    📍 ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
                 </div>
 
                 <div class="astroft_dist_info">
-                    <p><strong>💰 Recursos disponibles:</strong></p>
+                    <p><strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Recursos disponibles:</strong></p>
                     <p>
-                        🔩 Metal: <strong>{$distribuir_info.origen.metal|number_format:0:',':'.'}</strong> ·
-                        💎 Cristal: <strong>{$distribuir_info.origen.crystal|number_format:0:',':'.'}</strong> ·
-                        ⚗️ Deuterio: <strong>{$distribuir_info.origen.deuterium|number_format:0:',':'.'}</strong>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal: <strong>{$distribuir_info.origen.metal|number_format:0:',':'.'}</strong> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cristal: <strong>{$distribuir_info.origen.crystal|number_format:0:',':'.'}</strong> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio: <strong>{$distribuir_info.origen.deuterium|number_format:0:',':'.'}</strong>
                     </p>
                     <p>
-                        🟠 Norio: <strong>{$distribuir_info.origen.norium|default:0|number_format:0:',':'.'}</strong> ·
-                        ⚪ Germanio: <strong>{$distribuir_info.origen.germanium|default:0|number_format:0:',':'.'}</strong>
+                        <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> Norio: <strong>{$distribuir_info.origen.norium|default:0|number_format:0:',':'.'}</strong> ·
+                        <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Germanio: <strong>{$distribuir_info.origen.germanium|default:0|number_format:0:',':'.'}</strong>
                     </p>
-                    <p><strong>🚚 Naves de carga disponibles:</strong></p>
+                    <p><strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg> Naves de carga disponibles:</strong></p>
                     <p>
-                        🚚 Nave pequeña: <strong>{$distribuir_info.origen.small_ship_cargo}</strong> ·
-                        🚛 Nave grande: <strong>{$distribuir_info.origen.big_ship_cargo}</strong> ·
-                        📦 Transporte: <strong>{$distribuir_info.origen.ev_transporter}</strong>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg> Nave pequeña: <strong>{$distribuir_info.origen.small_ship_cargo}</strong> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg> Nave grande: <strong>{$distribuir_info.origen.big_ship_cargo}</strong> ·
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Transporte: <strong>{$distribuir_info.origen.ev_transporter}</strong>
                     </p>
-                    <p>📦 Capacidad total de carga: <strong>{$distribuir_info.origen.capacidad_total|number_format:0:',':'.'}</strong></p>
+                    <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Capacidad total de carga: <strong>{$distribuir_info.origen.capacidad_total|number_format:0:',':'.'}</strong></p>
                 </div>
 
                 <form method="post" action="game.php?page=fleettools&mode=distribuirRecursos">
@@ -960,24 +993,24 @@
 
                     <div class="astroft_recursos_inputs" style="flex-wrap: wrap; justify-content: center; gap: 15px;">
                         <div>
-                            <label>🔩 Metal:</label>
+                            <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal:</label>
                             <input type="number" name="metal" id="astroft_metal" value="0" min="0" oninput="astroftActualizarRecibe()">
                         </div>
                         <div>
-                            <label>💎 Cristal:</label>
+                            <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cristal:</label>
                             <input type="number" name="crystal" id="astroft_crystal" value="0" min="0" oninput="astroftActualizarRecibe()">
                         </div>
                         <div>
-                            <label>⚗️ Deuterio:</label>
+                            <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio:</label>
                             <input type="number" name="deuterium" id="astroft_deuterium" value="0" min="0" oninput="astroftActualizarRecibe()">
                         </div>
                         {* ASTROIO v2.4.12 — Inputs de los recursos nuevos *}
                         <div>
-                            <label>🟠 Norio:</label>
+                            <label><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f97316"/></svg> Norio:</label>
                             <input type="number" name="norium" id="astroft_norium" value="0" min="0" oninput="astroftActualizarRecibe()">
                         </div>
                         <div>
-                            <label>⚪ Germanio:</label>
+                            <label><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Germanio:</label>
                             <input type="number" name="germanium" id="astroft_germanium" value="0" min="0" oninput="astroftActualizarRecibe()">
                         </div>
                         <div style="width: 100%; text-align: center; margin-top: 10px;">
@@ -996,9 +1029,9 @@
                                                                         <th style="width:40px;">&nbsp;</th>
                                                                         <th>Planeta</th>
                                                                         <th>Coords</th>
-                                                                        <th>📦 Recibe</th>
-                                                                        <th>⏱️ Tiempo</th>
-                                                                        <th>⚗️ Consumo</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Recibe</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Tiempo</th>
+                                                                        <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Consumo</th>
                                                                 </tr>
                                                         </thead>
                                                         <tbody>
@@ -1010,19 +1043,19 @@
                                                                                 <td class="astroft_col_left astroft_col_name">{$d.name}</td>
                                                                                 <td class="astroft_col_coords">[{$d.galaxy}:{$d.system}:{$d.planet}]</td>
                                                                                 <td class="astroft_col_recibe">—</td>
-                                                                                <td class="astroft_col_time">⏱️ {$d.tiempo_str}</td>
-                                                                                <td class="astroft_col_cons">⚗️{$d.consumo|number_format:0:',':'.'}</td>
+                                                                                <td class="astroft_col_time"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$d.tiempo_str}</td>
+                                                                                <td class="astroft_col_cons"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{$d.consumo|number_format:0:',':'.'}</td>
                                                                         </tr>
                                                                 {/foreach}
                                                         </tbody>
                                                 </table>
                                         </div>
                     <div class="astroft_totales" id="astroft_totales_dist">
-                        Total: <b>0</b> planetas · 🔩 <span class="astroft_tot_metal">0</span> · 💎 <span class="astroft_tot_crystal">0</span> · ⚗️ <span class="astroft_tot_deut">0</span> · Consumo: <span class="astroft_tot_deut">⚗️ 0</span>
+                        Total: <b>0</b> planetas · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> <span class="astroft_tot_metal">0</span> · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> <span class="astroft_tot_crystal">0</span> · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> <span class="astroft_tot_deut">0</span> · Consumo: <span class="astroft_tot_deut"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> 0</span>
                     </div>
 
                     <div class="astroft_submit_row">
-                        <button type="submit" class="astroft_btn">🔄 Distribuir Recursos</button>
+                        <button type="submit" class="astroft_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Distribuir Recursos</button>
                     </div>
                 </form>
             {else}
@@ -1036,12 +1069,12 @@
     {* ============================================ *}
     {if $tab_active == 'multi-exped'}
         <div class="astroft_panel">
-            <h3>🌌 Multi-Expediciones</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Multi-Expediciones</h3>
 
             {if !$vip_activo}
                 {* ════════ BLOQUE VIP REQUERIDO ════════ *}
                 <div class="astroft_vip_required">
-                    <div class="astroft_vip_title">🌟 MÓDULO EXCLUSIVO VIP 🌟</div>
+                    <div class="astroft_vip_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/><path d="M12 6.5l1.5 3 3 .5-2.3 2.2"/></svg> MÓDULO EXCLUSIVO VIP <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/><path d="M12 6.5l1.5 3 3 .5-2.3 2.2"/></svg></div>
                     <p class="astroft_vip_desc">
                         Para usar <strong>Multi-Expediciones</strong> necesitas tener una <strong>suscripción VIP activa</strong>.
                     </p>
@@ -1050,7 +1083,7 @@
                         ahorrando tiempo y maximizando tus ganancias.
                     </p>
                     <div class="astroft_vip_btn_wrap">
-                        <a href="game.php?page=vip" class="astroft_vip_btn">💎 Ver Packs VIP</a>
+                        <a href="game.php?page=vip" class="astroft_vip_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Ver Packs VIP</a>
                     </div>
                 </div>
             {else}
@@ -1058,13 +1091,13 @@
                 <p>Envía múltiples misiones de expedición con un solo clic. Las naves se reparten automáticamente entre las expediciones.</p>
 
                 <div class="astroft_destino_badge">
-                    📍 ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
                 </div>
 
                 {if $multi_exped_info.slots_libres > 0}
 
                     <div class="astroft_exped_info">
-                        <p><strong>🛰️ Slots de expedición:</strong></p>
+                        <p><strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7 9 3 5 7l4 4z"/><path d="m17 11 4 4-4 4-4-4z"/><path d="m8 12 4 4"/><path d="m16 8-4 4"/><path d="M9 21H6a3 3 0 0 1-3-3v-3"/></svg> Slots de expedición:</strong></p>
                         <p>
                             Disponibles: <strong>{$multi_exped_info.slots_libres}</strong> /
                             Máximo: <strong>{$multi_exped_info.slots_max}</strong>
@@ -1075,7 +1108,7 @@
                     <form method="post" action="game.php?page=fleettools&mode=multiExpediciones" id="astroft_exped_form">
                         <div class="astroft_exped_options">
                             <div>
-                                <label>⚡ Velocidad:</label>
+                                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Velocidad:</label>
                                 <select name="velocidad" class="astroft_select" onchange="astroftCambiarVelocidad(this.value)">
                                     <option value="10" {if $velocidad_actual==10}selected{/if}>100%</option>
                                     <option value="9"  {if $velocidad_actual==9}selected{/if}>90%</option>
@@ -1090,7 +1123,7 @@
                                 </select>
                             </div>
                             <div>
-                                                                <label>🔢 Cantidad de expediciones:</label>
+                                                                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> Cantidad de expediciones:</label>
                                                                 <select name="cantidad" id="astroft_exped_cantidad" class="astroft_select" onchange="astroftRecalcularExped()" style="width: 80px; text-align: center;">
                                                                         {for $i=1 to $multi_exped_info.slots_libres}
                                                                                 <option value="{$i}" {if $i == $multi_exped_info.slots_libres}selected{/if}>{$i}</option>
@@ -1099,13 +1132,13 @@
                                                                 <span style="color:#66ff99; font-size:7.5px; font-weight:bold; margin-left:6px;">(máx: {$multi_exped_info.slots_libres})</span>
                                                         </div>
                             <div>
-                                                                <label>⏰ Tiempo de estacionamiento:</label>
+                                                                <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Tiempo de estacionamiento:</label>
                                                                 {html_options name=estacionamiento options=$multi_exped_info.stay_selector selected=$multi_exped_info.stay_selected class="astroft_select"}
                                                                 <span style="color:#8899aa; font-size:10.5px; margin-left:6px;">{$LNG.fl_hours}</span>
                                                         </div>
                         </div>
 
-                        <h3 style="color:#00ccff; margin-top:16px;">🚀 NAVES TOTALES A REPARTIR ENTRE EXPEDICIONES</h3>
+                        <h3 style="color:#00ccff; margin-top:16px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> NAVES TOTALES A REPARTIR ENTRE EXPEDICIONES</h3>
                                                 
                                                 <div class="astroft_table_wrapper">
                         <table class="astroft_fleet_table">
@@ -1276,21 +1309,21 @@
                         </table>
                                                 </div>
                         <div class="astroft_exped_totales" id="astroft_exped_totales">
-                                                        ⏱️ Tiempo por expedición: <span class="astroft_tot_time" id="astroft_exped_time">—</span><br>
-                                                        🚀 Naves por expedición: <strong id="astroft_exped_naves_dist">—</strong><br>
-                                                        ⚗️ Consumo por expedición: <span class="astroft_tot_deut" id="astroft_exped_consumo_por">0</span><br>
-                                                        🔢 Expediciones a enviar: <strong id="astroft_exped_cantidad_show">{$multi_exped_info.slots_libres}</strong><br>
-                                                        ⚗️ Consumo total: <span class="astroft_tot_deut" id="astroft_exped_consumo_total">0</span>
+                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Tiempo por expedición: <span class="astroft_tot_time" id="astroft_exped_time">—</span><br>
+                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Naves por expedición: <strong id="astroft_exped_naves_dist">—</strong><br>
+                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Consumo por expedición: <span class="astroft_tot_deut" id="astroft_exped_consumo_por">0</span><br>
+                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> Expediciones a enviar: <strong id="astroft_exped_cantidad_show">{$multi_exped_info.slots_libres}</strong><br>
+                                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Consumo total: <span class="astroft_tot_deut" id="astroft_exped_consumo_total">0</span>
                                                 </div>
 
                         <div class="astroft_submit_row">
-                            <button type="submit" class="astroft_btn">🌌 Enviar Expediciones</button>
+                            <button type="submit" class="astroft_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Enviar Expediciones</button>
                         </div>
                     </form>
 
                 {else}
                     <div class="astroft_empty">
-                        ⚠️ No tienes slots de expedición disponibles.<br>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> No tienes slots de expedición disponibles.<br>
                         Necesitas investigar <strong>Astrofísica</strong> o esperar a que vuelvan tus flotas actuales.
                     </div>
                 {/if}
@@ -1586,7 +1619,7 @@ function astroftActualizarTotales() {
 
     var totalDiv = document.querySelector('.astroft_totales');
     if (totalDiv && document.querySelector('.astroft_chk_flotas')) {
-        totalDiv.innerHTML = 'Total: <b>' + planetas + '</b> planetas · <b>' + navesStr + '</b> naves · Consumo total: <span class="astroft_tot_deut">⚗️ ' + consumoStr + '</span>';
+        totalDiv.innerHTML = 'Total: <b>' + planetas + '</b> planetas · <b>' + navesStr + '</b> naves · Consumo total: <span class="astroft_tot_deut"> ' + consumoStr + '</span>';
     }
 }
 
@@ -1628,13 +1661,13 @@ function astroftActualizarTotalesRecursos() {
     var totalDiv = document.getElementById('astroft_totales_recursos');
     if (totalDiv) {
         totalDiv.innerHTML = 'Total: <b>' + planetas + '</b> planetas · ' +
-            '🔩 <span class="astroft_tot_metal">' + metalStr + '</span> · ' +
-            '💎 <span class="astroft_tot_crystal">' + crystalStr + '</span> · ' +
-            '⚗️ <span class="astroft_tot_deut">' + deutStr + '</span> · ' +
-            '🟠 <span class="astroft_tot_norium">' + noriumStr + '</span> · ' +
-            '⚪ <span class="astroft_tot_germanium">' + germaniumStr + '</span> · ' +
+            ' <span class="astroft_tot_metal">' + metalStr + '</span> · ' +
+            ' <span class="astroft_tot_crystal">' + crystalStr + '</span> · ' +
+            ' <span class="astroft_tot_deut">' + deutStr + '</span> · ' +
+            ' <span class="astroft_tot_norium">' + noriumStr + '</span> · ' +
+            ' <span class="astroft_tot_germanium">' + germaniumStr + '</span> · ' +
             '<b>' + naves + '</b> naves · ' +
-            'Consumo: <span class="astroft_tot_deut">⚗️ ' + consumoStr + '</span>';
+            'Consumo: <span class="astroft_tot_deut"> ' + consumoStr + '</span>';
     }
 }
 
@@ -1777,7 +1810,7 @@ function astroftActualizarRecibe() {
         var dF = dPer + (idx < dRest ? 1 : 0);
         var nF = nPer + (idx < nRest ? 1 : 0);
         var gF = gPer + (idx < gRest ? 1 : 0);
-        row.querySelector('.astroft_col_recibe').innerHTML = '🔩 ' + mF.toLocaleString() + '<br>💎 ' + cF.toLocaleString() + '<br>⚗️ ' + dF.toLocaleString() + '<br>🟠 ' + nF.toLocaleString() + '<br>⚪ ' + gF.toLocaleString();
+        row.querySelector('.astroft_col_recibe').innerHTML = ' ' + mF.toLocaleString() + '<br> ' + cF.toLocaleString() + '<br> ' + dF.toLocaleString() + '<br> ' + nF.toLocaleString() + '<br> ' + gF.toLocaleString();
 
         var distance = parseFloat(checks[i].getAttribute('data-distancia')) || 0;
         var ships = shipsPerDest[idx];
@@ -1789,8 +1822,8 @@ function astroftActualizarRecibe() {
             var duration = astroftCalcTime(distance, maxSpeed);
             var fuel = astroftCalcFuel(ships, duration, distance, maxSpeed);
             
-            row.querySelector('.astroft_col_time').innerHTML = '⏱️ ' + astroftFormatTime(duration);
-            row.querySelector('.astroft_col_cons').innerHTML = '⚗️ ' + fuel.toLocaleString();
+            row.querySelector('.astroft_col_time').innerHTML = ' ' + astroftFormatTime(duration);
+            row.querySelector('.astroft_col_cons').innerHTML = ' ' + fuel.toLocaleString();
             totalFuel += fuel;
         }
         idx++;
@@ -1822,12 +1855,12 @@ function astroftActualizarTotalesDist() {
     var totalDiv = document.getElementById('astroft_totales_dist');
     if (totalDiv) {
         totalDiv.innerHTML = 'Total: <b>' + planetas + '</b> planetas · ' +
-            '🔩 <span class="astroft_tot_metal">' + metal.toLocaleString() + '</span> · ' +
-            '💎 <span class="astroft_tot_crystal">' + crystal.toLocaleString() + '</span> · ' +
-            '⚗️ <span class="astroft_tot_deut">' + deut.toLocaleString() + '</span> · ' +
-            '🟠 <span class="astroft_tot_norium">' + norium.toLocaleString() + '</span> · ' +
-            '⚪ <span class="astroft_tot_germanium">' + germanium.toLocaleString() + '</span> · ' +
-            'Consumo: <span class="astroft_tot_deut">⚗️ ' + consumo.toLocaleString() + '</span>';
+            ' <span class="astroft_tot_metal">' + metal.toLocaleString() + '</span> · ' +
+            ' <span class="astroft_tot_crystal">' + crystal.toLocaleString() + '</span> · ' +
+            ' <span class="astroft_tot_deut">' + deut.toLocaleString() + '</span> · ' +
+            ' <span class="astroft_tot_norium">' + norium.toLocaleString() + '</span> · ' +
+            ' <span class="astroft_tot_germanium">' + germanium.toLocaleString() + '</span> · ' +
+            'Consumo: <span class="astroft_tot_deut"> ' + consumo.toLocaleString() + '</span>';
     }
 }
 
@@ -1933,5 +1966,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+</div>
 
 {/block}

@@ -105,7 +105,7 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
 }
 .uxn_noticia_texto img { max-width: 100%; }
 
-/* ✅ FIX v2.4.31 — LA TARJETA DE ÚLTIMA NOTICIA YA NO SE ESTIRA SIEMPRE:
+/* FIX v2.4.31 — LA TARJETA DE ÚLTIMA NOTICIA YA NO SE ESTIRA SIEMPRE:
    antes el contenedor forzaba align-items:stretch y la tarjeta de noticia
    crecía hasta igualar la tarjeta de Iniciar Sesión aunque la noticia fue-
    ra corta, quedando un hueco enorme entre el texto y "Ver todas las
@@ -140,7 +140,7 @@ body, html, #content, .content, .uk-container, section, .astrolay_box_out, .astr
     box-sizing: border-box;
 }
 
-/* ✅ FIX v2.4.31 (parte 2) — va DESPUÉS de la regla base a propósito para
+/* FIX v2.4.31 (parte 2) — va DESPUÉS de la regla base a propósito para
    ganarle: en PC cada tarjeta del login mide lo que pide su contenido, así
    la tarjeta de ÚLTIMA NOTICIA no se estira hasta igualar a la de Iniciar
    Sesión cuando la noticia es corta. */
@@ -400,8 +400,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 <input class="form-control w-100" id="username" type="text" name="username" placeholder="{$LNG.loginUsername}">
                 <input class="form-control w-100" id="password" type="password" name="password" placeholder="{$LNG.loginPassword}">
 
-                <!-- ✅ CAPTCHA v2.4.28: imagen propia (por sesión) o Cloudflare Turnstile, según el panel admin.
-                     ✅ v2.4.30: flex-wrap en la fila — en pantallas angostas (APK) el botón Refrescar baja
+                <!-- CAPTCHA v2.4.28: imagen propia (por sesión) o Cloudflare Turnstile, según el panel admin.
+                     v2.4.30: flex-wrap en la fila — en pantallas angostas (APK) el botón Refrescar baja
                      DEBAJO de la imagen en vez de cortarse a la derecha; en PC la fila completa cabe y no
                      cambia nada (padding del botón algo menor para asegurar que siga en una sola línea). -->
                 {if $capaktiv == 1 && $captipo == 'imagen'}
@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 <div class="cf-turnstile" data-sitekey="{$cappublic}" data-theme="dark" data-language="es" data-retry="auto" data-refresh-expired="auto" data-error-callback="astroTurnstileError" data-expired-callback="astroTurnstileExpired" style="margin: 5px 0 15px; display: flex; justify-content: center;"></div>
                 {literal}
                 <script>
-                // ✅ FIX v2.4.21 — CAPTCHA SILENCIOSO CON AUTO-RECUPERACIÓN:
+                // FIX v2.4.21 — CAPTCHA SILENCIOSO CON AUTO-RECUPERACIÓN:
                 // · Ya NO se muestra NINGÚN mensaje de error en pantalla (el
                 //   aviso naranja con el código de Cloudflare desaparece).
                 // · Si el widget falla o la verificación caduca, se reinicia solo

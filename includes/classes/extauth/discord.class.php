@@ -5,7 +5,7 @@
  * Auto-registro reutilizando el sistema de validación de 2Moons
  * + Vinculación de cuenta existente (link mode)
  * 
- * ✅ OPCIÓN B: Identificación por discord_ID (no por email)
+ * OPCIÓN B: Identificación por discord_ID (no por email)
  *    - account en uni1_users_to_extauth = "discord_<ID>"
  *    - El ID de Discord NUNCA cambia
  *    - No depende del email del usuario
@@ -357,7 +357,7 @@ class DiscordAuth implements externalAuth
     }
 
     /**
-     * ✅ OPCIÓN B: SIEMPRE devuelve "discord_<ID>"
+     * OPCIÓN B: SIEMPRE devuelve "discord_<ID>"
      * El ID de Discord nunca cambia, así que es más robusto que el email.
      */
     private function buildAccountName()

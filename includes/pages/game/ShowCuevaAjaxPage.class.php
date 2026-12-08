@@ -355,7 +355,7 @@ class ShowCuevaAjaxPage extends AbstractGamePage
             return ['status' => 'matched', 'sala_id' => (int)$match['id']];
         }
 
-        return ['status' => 'waiting', 'time_left' => 300 - $timePassed];
+        return ['status' => 'waiting', 'time_left' => 300 - $timePassed, 'sala_id' => (int)$sala['id']];
     }
 
     private static function checkEstado($userId, $salaId)

@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.crossmarket.default.tpl === *}
 {literal}
 <style>
@@ -327,7 +332,7 @@
     {* ── CABECERA + BALANCES ── *}
     <div class="astrocross_panel">
         <div class="astrocross_header">
-            <div class="astrocross_title">🌐 Mercado Cruzado (Internacional)</div>
+            <div class="astrocross_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Mercado Cruzado (Internacional)</div>
             <div class="astrocross_balances">
                 <div class="astrocross_balance_box">
                     NTX-20: <span class="astrocross_balance_nac">{$balance_nac}</span>
@@ -347,19 +352,19 @@
         {* ── PESTAÑAS ── *}
         <div class="astrocross_tabs">
             <a class="astrocross_tab {if $tab_active == 'explore'}active{/if}"
-               href="{$action_url}&tab=explore">🔍 Explorar</a>
+               href="{$action_url}&tab=explore"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Explorar</a>
             <a class="astrocross_tab {if $tab_active == 'sell'}active{/if}"
-               href="{$action_url}&tab=sell">📤 Vender</a>
+               href="{$action_url}&tab=sell"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Vender</a>
             <a class="astrocross_tab {if $tab_active == 'buy'}active{/if}"
-               href="{$action_url}&tab=buy">📥 Comprar</a>
+               href="{$action_url}&tab=buy"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Comprar</a>
             <a class="astrocross_tab {if $tab_active == 'mine'}active{/if}"
-               href="{$action_url}&tab=mine">📋 Mis órdenes</a>
+               href="{$action_url}&tab=mine"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Mis órdenes</a>
             <a class="astrocross_tab {if $tab_active == 'history'}active{/if}"
-               href="{$action_url}&tab=history">📜 Historial</a>
+               href="{$action_url}&tab=history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
             
             {* BOTÓN DE UNIFICACIÓN *}
             <a class="astrocross_tab astrocross_tab_nacional" href="game.php?page=market">
-                🌍 Ir al Mercado Nacional
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Ir al Mercado Nacional
             </a>
         </div>
     </div>
@@ -369,7 +374,7 @@
     {* ══════════════════════════════════════════════════════ *}
     {if $tab_active == 'explore'}
         <div class="astrocross_panel">
-            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;">🔍 Órdenes abiertas</div>
+            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Órdenes abiertas</div>
 
             {if $orders|@count > 0}
                 <table class="astrocross_table">
@@ -425,7 +430,7 @@
     {* ══════════════════════════════════════════════════════ *}
     {if $tab_active == 'sell'}
         <div class="astrocross_panel">
-            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;">📤 Publicar orden de venta</div>
+            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Publicar orden de venta</div>
 
             <div class="astrocross_warning">
                 Tus items NO se guardan en el mercado. Siguen en tu planeta y son vulnerables a ataques.
@@ -438,13 +443,13 @@
                         <label>¿Qué quieres vender?</label>
                         <select id="cross_sell_type" class="astrocross_select" onchange="crossUpdateHiddenFields('sell')">
                             <option value="">--- Selecciona un ítem ---</option>
-                            <optgroup label="💎 Recursos">
+                            <optgroup label="Recursos">
                                 <option value="metal|0">Metal</option>
                                 <option value="crystal|0">Cristal</option>
                                 <option value="deuterium|0">Deuterio</option>
                                 <option value="dark_matter|0">Materia Oscura</option>
                             </optgroup>
-                            <optgroup label="🚀 Naves">
+                            <optgroup label="Naves">
                                 <option value="ship|202">Nave pequeña de carga</option>
                                 <option value="ship|203">Nave grande de carga</option>
                                 <option value="ship|204">Cazador ligero</option>
@@ -469,7 +474,7 @@
                                 <option value="ship|223">Acorazado de Elite</option>
                                 <option value="ship|224">Fragata Pesada</option>
                             </optgroup>
-                            <optgroup label="🛡️ Defensas">
+                            <optgroup label="Defensas">
                                 <option value="defense|401">Lanzamisiles</option>
                                 <option value="defense|402">Láser pequeño</option>
                                 <option value="defense|403">Láser grande</option>
@@ -486,7 +491,7 @@
                                 <option value="defense|414">Bastión Estelar</option>
                                 <option value="defense|415">Escudo Deflector</option>
                             </optgroup>
-                            <optgroup label="📦 Cofres">
+                            <optgroup label="Cofres">
                                 <option value="box|1">Cofre Común</option>
                                 <option value="box|2">Cofre Raro</option>
                                 <option value="box|3">Cofre Legendario</option>
@@ -528,7 +533,7 @@
     {* ══════════════════════════════════════════════════════ *}
     {if $tab_active == 'buy'}
         <div class="astrocross_panel">
-            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;">📥 Publicar orden de compra</div>
+            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Publicar orden de compra</div>
 
             <div class="astrocross_warning">
                 Tu UNTX-20 NO se guarda en el mercado. Sigue en tu cuenta.
@@ -541,13 +546,13 @@
                         <label>¿Qué quieres comprar?</label>
                         <select id="cross_buy_type" class="astrocross_select" onchange="crossUpdateHiddenFields('buy')">
                             <option value="">--- Selecciona un ítem ---</option>
-                            <optgroup label="💎 Recursos">
+                            <optgroup label="Recursos">
                                 <option value="metal|0">Metal</option>
                                 <option value="crystal|0">Cristal</option>
                                 <option value="deuterium|0">Deuterio</option>
                                 <option value="dark_matter|0">Materia Oscura</option>
                             </optgroup>
-                            <optgroup label="🚀 Naves">
+                            <optgroup label="Naves">
                                 <option value="ship|202">Nave pequeña de carga</option>
                                 <option value="ship|203">Nave grande de carga</option>
                                 <option value="ship|204">Cazador ligero</option>
@@ -572,7 +577,7 @@
                                 <option value="ship|223">Acorazado de Elite</option>
                                 <option value="ship|224">Fragata Pesada</option>
                             </optgroup>
-                            <optgroup label="🛡️ Defensas">
+                            <optgroup label="Defensas">
                                 <option value="defense|401">Lanzamisiles</option>
                                 <option value="defense|402">Láser pequeño</option>
                                 <option value="defense|403">Láser grande</option>
@@ -589,7 +594,7 @@
                                 <option value="defense|414">Bastión Estelar</option>
                                 <option value="defense|415">Escudo Deflector</option>
                             </optgroup>
-                            <optgroup label="📦 Cofres">
+                            <optgroup label="Cofres">
                                 <option value="box|1">Cofre Común</option>
                                 <option value="box|2">Cofre Raro</option>
                                 <option value="box|3">Cofre Legendario</option>
@@ -628,7 +633,7 @@
     {* ══════════════════════════════════════════════════════ *}
     {if $tab_active == 'mine'}
         <div class="astrocross_panel">
-            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;">📋 Mis órdenes</div>
+            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Mis órdenes</div>
 
             {if $my_orders|@count > 0}
                 <table class="astrocross_table">
@@ -678,7 +683,7 @@
     {* ══════════════════════════════════════════════════════ *}
     {if $tab_active == 'history'}
         <div class="astrocross_panel">
-            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;">📜 Historial de cruces</div>
+            <div class="astrocross_title" style="font-size:13px; margin-bottom:10px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de cruces</div>
 
             {if $trades|@count > 0}
                 <table class="astrocross_table">
@@ -744,5 +749,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 {/literal}
+
+</div>
 
 {/block}

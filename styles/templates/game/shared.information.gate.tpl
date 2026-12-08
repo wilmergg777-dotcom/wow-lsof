@@ -10,7 +10,7 @@
      - box-sizing global
      - breakpoints 1200px / 720px
      - font-family monospace en inputs numéricos
-     - 🔒 TODOS los hooks JS preservados:
+     - TODOS los hooks JS preservados:
        * class="countdown" + data-time
        * id="ship{$fleetID}_value" + id="ship{$fleetID}_input"
        * class="jumpgate" + name="ship[{$fleetID}]"

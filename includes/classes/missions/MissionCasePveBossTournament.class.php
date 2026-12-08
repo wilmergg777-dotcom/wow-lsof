@@ -17,7 +17,7 @@
  *   - Reparte daño por jugador proporcional al aporte de naves
  *   - Registra daño en el ranking del torneo (PVEBossTournamentHelper::registerDamage)
  *   - Aplica daño al HP del fantasma (PVEBossTournamentHelper::applyDamage)
- *   - 🆕 v1.1 — Pasa $topContributorId a applyDamage() para que disparen
+ * - v1.1 — Pasa $topContributorId a applyDamage() para que disparen
  *     los logros "Cazador del Devorador" (1 kill) y "Verdugo Estelar" (10 kills).
  *   - Detecta fase 3 → triplica las naves supervivientes del fantasma
  *   - Genera informe de batalla nativo (PveBattleReportHelper)
@@ -447,7 +447,7 @@ class MissionCasePveBossTournament extends MissionFunctions implements Mission
         // ═══════════════════════════════════════════════════════════
         // 11) Registrar daño POR JUGADOR (proporcional al aporte)
         //
-        // 🆕 v1.1 — Mientras repartimos el daño, también detectamos
+        // v1.1 — Mientras repartimos el daño, también detectamos
         //           quién ha aportado MÁS naves en este ataque. Ese
         //           jugador (topContributorId) recibirá el logro de
         //           "fantasma matado" si el boss muere en este combate.
@@ -474,7 +474,7 @@ class MissionCasePveBossTournament extends MissionFunctions implements Mission
             $userShips = is_array($userUnits) ? array_sum($userUnits) : 0;
             if ($userShips <= 0) continue;
 
-            // 🆕 v1.1 — Seguimiento del mayor contribuyente
+            // v1.1 — Seguimiento del mayor contribuyente
             if ($userShips > $topContributorShips) {
                 $topContributorShips = $userShips;
                 $topContributorId    = $ownerId;
@@ -501,7 +501,7 @@ class MissionCasePveBossTournament extends MissionFunctions implements Mission
         // ═══════════════════════════════════════════════════════════
         // 12) Aplicar daño al fantasma (HP + fase + posible kill)
         //
-        // 🆕 v1.1 — Se pasa $topContributorId para que, si el boss
+        // v1.1 — Se pasa $topContributorId para que, si el boss
         //           muere en este ataque, PVEAchievementHelper reciba
         //           el kill y desbloquee "Cazador del Devorador" /
         //           "Verdugo Estelar".
@@ -799,16 +799,16 @@ class MissionCasePveBossTournament extends MissionFunctions implements Mission
                 $resultText = 'Derrota';
             }
 
-            $title = '🌌 Torneo del Devorador — ' . $event['boss_name'];
+            $title = ' Torneo del Devorador — ' . $event['boss_name'];
 
             $body  = "<div style='padding:12px;background:#1a0a2e;border-left:4px solid #aa44ff;border-radius:6px;color:#e0e0e0;'>";
-            $body .= "<h2 style='color:#dd99ff;margin:0 0 10px;'>🌌 Combate contra el Devorador</h2>";
+            $body .= "<h2 style='color:#dd99ff;margin:0 0 10px;'> Combate contra el Devorador</h2>";
             $body .= "<p>Alianza: <b>[" . htmlspecialchars($allyTag) . "] " . htmlspecialchars($allyName) . "</b></p>";
             $body .= "<p><b>Resultado:</b> " . $resultText . "</p>";
             $body .= "<p><b>Daño causado:</b> " . number_format((int) $damage) . "</p>";
 
             if ($killed) {
-                $body .= "<p style='color:#88ffbb;font-size:14px;'><b>🏆 ¡HABÉIS DERROTADO AL DEVORADOR!</b></p>";
+                $body .= "<p style='color:#88ffbb;font-size:14px;'><b> ¡HABÉIS DERROTADO AL DEVORADOR!</b></p>";
                 $cooldown = (int) PVEHelper::get('boss_respawn_cooldown_min', 5);
                 $body .= "<p style='color:#ffee88;'>Un nuevo Devorador aparecerá en ~" . $cooldown . " minutos.</p>";
             } else {
@@ -820,7 +820,7 @@ class MissionCasePveBossTournament extends MissionFunctions implements Mission
                         3 => 'III — Último Aliento',
                     );
                     $phaseLabel = isset($phaseNames[$newPhase]) ? $phaseNames[$newPhase] : ('Fase ' . $newPhase);
-                    $body .= "<p style='color:#ff8888;'><b>⚠️ ¡El Devorador ha entrado en FASE {$phaseLabel}!</b></p>";
+                    $body .= "<p style='color:#ff8888;'><b> ¡El Devorador ha entrado en FASE {$phaseLabel}!</b></p>";
                 }
             }
 

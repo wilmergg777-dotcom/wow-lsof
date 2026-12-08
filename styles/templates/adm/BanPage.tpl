@@ -266,7 +266,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 	function showAviso(nombre, cual) {
 		var aviso = document.createElement('div');
-		aviso.innerHTML = '✅ Jugador <b>' + nombre + '</b> pre-seleccionado en <b>' + cual + '</b>.';
+		aviso.innerHTML = ' Jugador <b>' + nombre + '</b> pre-seleccionado en <b>' + cual + '</b>.';
 		aviso.style.cssText =
 			'position:fixed;top:20px;left:50%;transform:translateX(-50%);' +
 			'background:linear-gradient(135deg,#006633,#009955);color:#fff;' +

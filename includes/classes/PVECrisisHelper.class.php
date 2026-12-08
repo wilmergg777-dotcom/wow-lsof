@@ -229,7 +229,7 @@ class PVECrisisHelper
 				WHERE id = :id AND processing = 0 AND status IN ('scheduled','active');";
 		$db->update($sql, array(':id' => $crisisId));
 
-		// ─── 2) ✅ v3.8 — Verificar lock vía rowCount del UPDATE condicional ───
+		// ─── 2) v3.8 — Verificar lock vía rowCount del UPDATE condicional ───
 		// El patrón anterior (UPDATE + SELECT) no distinguía quién ganó la
 		// carrera: dos procesos concurrentes veían ambos processing=1 y
 		// ejecutaban la oleada DOS veces (flotas duplicadas a todos los
@@ -303,7 +303,7 @@ class PVECrisisHelper
 
 				$waveId = (int) $db->lastInsertId();
 
-				// ✅ v3.8 — Si el INSERT no devolvió ID, NO seguir: la wave
+				// v3.8 — Si el INSERT no devolvió ID, NO seguir: la wave
 				// fantasma (id=0) haría que el UPDATE "executed" no afecte a
 				// nada y el siguiente tick re-enviara la oleada completa.
 				// El catch de arriba ya loguea y el finally libera el lock.
@@ -394,8 +394,8 @@ class PVECrisisHelper
 
 		$db = Database::get();
 
-		// ✅ Excluir fantasmas (is_pve = 1) de los objetivos de Crisis
-		// ✅ v3.4 — La Crisis ataca a TODO EL MUNDO, incluidos mods/ops/admins
+		// Excluir fantasmas (is_pve = 1) de los objetivos de Crisis
+		// v3.4 — La Crisis ataca a TODO EL MUNDO, incluidos mods/ops/admins
 		//          (antes se excluyía con u.authlevel < 3). Se mantienen las
 		//          exclusiones razonables: vacaciones, baneados y fantasmas.
 		$sql = "SELECT u.id AS user_id, u.username, u.urlaubs_modus, u.bana,
@@ -451,7 +451,7 @@ class PVECrisisHelper
 					continue;
 				}
 
-				// ✅ Enviar flota REAL
+				// Enviar flota REAL
 				$fleetId = PveFleetHelper::sendCrisisFleet(
 					$crisis['id'],
 					$wave['id'],
@@ -606,7 +606,7 @@ class PVECrisisHelper
 			WHERE id = :id AND status != 'finished';";
 		$db->update($sql, array(':id' => $crisisId, ':now' => TIMESTAMP));
 
-		// ─── 2) ✅ v3.8 — rowCount del UPDATE condicional ──────
+		// ─── 2) v3.8 — rowCount del UPDATE condicional ──────
 		// Solo el proceso que realmente cambió el estado otorga recompensas.
 		// Antes se re-leía el estado con SELECT: dos procesos concurrentes
 		// veían ambos 'finished' y ambos llegaban a grantRewards() →
@@ -733,7 +733,7 @@ class PVECrisisHelper
 			$userId = (int) $row['user_id'];
 
 			// Construir reward_data según tipo
-			// ⚠️ SIEMPRE en BASE NTX-20 (sin multiplicador).
+			// SIEMPRE en BASE NTX-20 (sin multiplicador).
 			//    El ×2 para QVAPAY se aplica al reclamar en
 			//    PVEHelper::claimAllRewards().
 			if ($rewardType === 'ntx') {
@@ -1009,7 +1009,7 @@ class PVECrisisHelper
 				foreach ($zombies as $z) {
 					$zid = (int) $z['id'];
 
-					// ✅ v3.8 — Si todas las oleadas ya se enviaron, NO cerrar
+					// v3.8 — Si todas las oleadas ya se enviaron, NO cerrar
 					// en seco: finalizar por la vía normal (finishCrisis) para
 					// que los supervivientes reciban recompensas. Antes el
 					// cierre zombie borraba pve_crisis_attacks sin dar premios.
@@ -1162,7 +1162,7 @@ class PVECrisisHelper
 		}
 
 		// Cache de 24h para no ejecutarla en cada request.
-		// ✅ v3.8 — Persistido en pve_config: antes se usaba $_SESSION, que no
+		// v3.8 — Persistido en pve_config: antes se usaba $_SESSION, que no
 		// existe en el cron (CLI) → $lastRun siempre era 0 y la limpieza
 		// profunda se ejecutaba en CADA tick (cada 5 min).
 		$cacheKey = 'pve_cleanup_deep_last';
@@ -1247,7 +1247,7 @@ class PVECrisisHelper
 			$stats['acs_invites_deleted'] = $db->rowCount();
 
 			// Guardar timestamp de última ejecución en pve_config
-			// ✅ v3.8 (mismo patrón que markAsScheduledThisMonth)
+			// v3.8 (mismo patrón que markAsScheduledThisMonth)
 			$cfgRow = $db->selectSingle(
 				"SELECT id FROM %%PVE_CONFIG%% WHERE config_key = :key LIMIT 1;",
 				array(':key' => $cacheKey)
@@ -1285,7 +1285,7 @@ class PVECrisisHelper
 
 	public static function getDifficultyLevel($points)
 	{
-		// ✅ v3.8 — Puntos negativos (stats corruptas/reset parcial) → nivel
+		// v3.8 — Puntos negativos (stats corruptas/reset parcial) → nivel
 		// mínimo, no el máximo (antes ningún rango casaba y caía en el 5).
 		if ((int) $points < self::DIFFICULTY[1]['min']) {
 			return 1;

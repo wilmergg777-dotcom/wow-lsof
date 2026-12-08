@@ -153,7 +153,7 @@
     margin-right: auto;
 }
 
-/* ✅ v1.2 — BADGES DE RIEL */
+/* v1.2 — BADGES DE RIEL */
 .ntx_badge {
     padding: 4px 10px;
     border-radius: 6px;
@@ -175,7 +175,7 @@
     box-shadow: 0 0 10px rgba(0, 224, 255, 0.3);
 }
 
-/* ✅ v1.2 — AVISO QVAPAY */
+/* v1.2 — AVISO QVAPAY */
 .ntx_warning_box {
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid #ef4444;
@@ -384,7 +384,7 @@
     }
 }
 
-/* ═══ 🆕 v1.1 — FLASH MESSAGES ═══ */
+/* ═══ v1.1 — FLASH MESSAGES ═══ */
 .ntx_flash {
     padding: 12px 15px;
     margin-bottom: 15px;
@@ -409,7 +409,7 @@
     color: #00e0ff;
 }
 
-/* ═══ 🆕 v1.1 — CONFIG BOX ═══ */
+/* ═══ v1.1 — CONFIG BOX ═══ */
 .ntx_config_box {
     background: rgba(0, 0, 0, 0.25);
     border-radius: 10px;
@@ -442,7 +442,7 @@
     box-shadow: 0 0 16px rgba(255, 170, 51, 0.7) !important;
 }
 
-/* ═══ 🆕 v1.1 — DANGER ZONE ═══ */
+/* ═══ v1.1 — DANGER ZONE ═══ */
 .ntx_danger {
     background: rgba(239, 68, 68, 0.08);
     border: 1px solid #ef4444;
@@ -500,9 +500,9 @@
 
 <div class="ntx_wrap">
 
-    <div class="ntx_title">👑 Auditoría NTX-20 — Historial por Jugador</div>
+    <div class="ntx_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg> Auditoría NTX-20 — Historial por Jugador</div>
 
-    {* 🆕 v1.1 — Flash message *}
+    {* v1.1 — Flash message *}
     {if isset($flashMessage) && $flashMessage}
         <div class="ntx_flash {$flashType}">
             {$flashMessage}
@@ -513,7 +513,7 @@
        SELECTOR DE JUGADOR
        ═══════════════════════════════════════════════ *}
     <div class="ntx_panel">
-        <div class="ntx_panel_title">🔍 Seleccionar Jugador</div>
+        <div class="ntx_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Seleccionar Jugador</div>
 
         <form method="get" action="admin.php" class="ntx_selector_row">
             <input type="hidden" name="page" value="ntx20admin">
@@ -527,7 +527,7 @@
                 {/foreach}
             </select>
 
-            <button type="submit" class="ntx_btn">🔍 Ver</button>
+            <button type="submit" class="ntx_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Ver</button>
         </form>
 
         <form method="get" action="admin.php" class="ntx_selector_row">
@@ -537,10 +537,10 @@
             <input type="number" name="user_id" class="ntx_input" placeholder="Ej: 2"
                    value="{if $selectedUser}{$selectedUser}{/if}" style="width:120px;">
 
-            <button type="submit" class="ntx_btn">🔍 Buscar</button>
+            <button type="submit" class="ntx_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Buscar</button>
 
             {if $selectedUser}
-                <a href="admin.php?page=ntx20admin" class="ntx_btn ntx_btn_clear">✕ Limpiar</a>
+                <a href="admin.php?page=ntx20admin" class="ntx_btn ntx_btn_clear"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Limpiar</a>
             {/if}
         </form>
     </div>
@@ -552,10 +552,10 @@
 
         {* Header con nombre + ID + RIEL *}
         <div class="ntx_user_header">
-            <span class="ntx_user_header_name">👤 {$userData.username}</span>
+            <span class="ntx_user_header_name"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$userData.username}</span>
             <span class="ntx_user_header_id">#{$userData.id}</span>
             
-            {* ✅ v1.2 — Badge del Riel (Blindado con isset) *}
+            {* v1.2 — Badge del Riel (Blindado con isset) *}
             {if isset($isQvapay) && $isQvapay}
                 <span class="ntx_badge ntx_badge_untx">UNTX-20 (QVAPAY)</span>
             {else}
@@ -563,10 +563,10 @@
             {/if}
         </div>
 
-        {* ✅ v1.2 — Aviso especial si el jugador es QVAPAY (Blindado) *}
+        {* v1.2 — Aviso especial si el jugador es QVAPAY (Blindado) *}
         {if isset($isQvapay) && $isQvapay}
             <div class="ntx_warning_box">
-                ⚠️ <b>Atención:</b> Este jugador opera en el riel <b>UNTX-20</b> (QVAPAY). 
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <b>Atención:</b> Este jugador opera en el riel <b>UNTX-20</b> (QVAPAY). 
                 La auditoría actual <b>solo registra movimientos del riel CUP (NTX-20)</b>, 
                 por lo que este historial puede aparecer vacío o no reflejar sus movimientos reales en UNTX-20.
             </div>
@@ -575,21 +575,21 @@
         {* Cards de stats *}
         <div class="ntx_stats">
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">💰 Total Gastado</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Total Gastado</div>
                 <div class="ntx_stat_val red">{$stats.total_spent_fmt}</div>
             </div>
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">📈 Total Ganado</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Total Ganado</div>
                 <div class="ntx_stat_val green">{$stats.total_earned_fmt}</div>
             </div>
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">⚖️ Balance</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="M7 21h10"/></svg> Balance</div>
                 <div class="ntx_stat_val {if $stats.balance < 0}red{else}green{/if}">
                     {$stats.balance_fmt}
                 </div>
             </div>
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">📊 Movimientos</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Movimientos</div>
                 <div class="ntx_stat_val cyan">{$stats.total_movements}</div>
             </div>
         </div>
@@ -598,7 +598,7 @@
            FILTROS + TABLA DE HISTORIAL
            ═══════════════════════════════════════════════ *}
         <div class="ntx_panel">
-            <div class="ntx_panel_title">📜 Historial ({$totalRows} registros)</div>
+            <div class="ntx_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial ({$totalRows} registros)</div>
 
             <form method="get" action="admin.php" class="ntx_filters">
                 <input type="hidden" name="page"    value="ntx20admin">
@@ -636,11 +636,11 @@
                     <option value="earn"  {if $filterDir=="earn"}selected{/if}>Solo ingresos</option>
                 </select>
 
-                <button type="submit" class="ntx_btn">🔍 Aplicar</button>
+                <button type="submit" class="ntx_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Aplicar</button>
 
                 {if $filterType || $filterDir || $filterDays}
                     <a href="admin.php?page=ntx20admin&user_id={$selectedUser}"
-                       class="ntx_btn ntx_btn_clear">✕ Limpiar</a>
+                       class="ntx_btn ntx_btn_clear"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Limpiar</a>
                 {/if}
             </form>
 
@@ -648,7 +648,7 @@
                 <table class="ntx_table">
                     <thead>
                         <tr>
-                            <th style="width:130px;">📅 Fecha</th>
+                            <th style="width:130px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Fecha</th>
                             <th style="width:50px;text-align:center;">Icono</th>
                             <th style="width:180px;">Categoría</th>
                             <th>Descripción</th>
@@ -665,7 +665,7 @@
                             <td><b>{$h.label}</b></td>
                             <td style="color:#94a3b8;font-size:11px;">{$h.description}</td>
                             <td class="num {if $h.is_spend}spend{else}earn{/if}">
-                                {* ✅ v1.2 — Aclaramos que este monto siempre es NTX-20 *}
+                                {* v1.2 — Aclaramos que este monto siempre es NTX-20 *}
                                 {$h.sign}{$h.amount_fmt} NTX-20
                             </td>
                             <td class="balance">{$h.balance_fmt}</td>
@@ -679,13 +679,13 @@
                 {if $totalPages > 1}
                 <div class="ntx_pagination">
                     {if $page > 1}
-                        <a href="admin.php?page=ntx20admin&user_id={$selectedUser}&type={$filterType}&direction={$filterDir}&days={$filterDays}&page_num={$page-1}">← Anterior</a>
+                        <a href="admin.php?page=ntx20admin&user_id={$selectedUser}&type={$filterType}&direction={$filterDir}&days={$filterDays}&page_num={$page-1}"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Anterior</a>
                     {/if}
 
                     <span class="cur">{$page} / {$totalPages}</span>
 
                     {if $page < $totalPages}
-                        <a href="admin.php?page=ntx20admin&user_id={$selectedUser}&type={$filterType}&direction={$filterDir}&days={$filterDays}&page_num={$page+1}">Siguiente →</a>
+                        <a href="admin.php?page=ntx20admin&user_id={$selectedUser}&type={$filterType}&direction={$filterDir}&days={$filterDays}&page_num={$page+1}">Siguiente <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     {/if}
 
                     <br>
@@ -695,7 +695,7 @@
 
             {else}
                 <div class="ntx_empty">
-                    📭 Sin movimientos para mostrar con los filtros aplicados
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> Sin movimientos para mostrar con los filtros aplicados
                 </div>
             {/if}
         </div>
@@ -703,44 +703,44 @@
     {else}
         <div class="ntx_panel">
             <div class="ntx_empty">
-                👆 Seleccioná un jugador para ver su historial
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg> Seleccioná un jugador para ver su historial
             </div>
         </div>
     {/if}
 
     {* ═══════════════════════════════════════════════════════
-       🆕 v1.1 — CONFIGURACIÓN DE RETENCIÓN + MANTENIMIENTO
+       v1.1 — CONFIGURACIÓN DE RETENCIÓN + MANTENIMIENTO
        ═══════════════════════════════════════════════════════ *}
     <div class="ntx_panel" style="margin-top: 20px;">
-        <div class="ntx_panel_title">⚙️ Configuración de Retención y Mantenimiento</div>
+        <div class="ntx_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Configuración de Retención y Mantenimiento</div>
 
         {* Stats del log actual *}
         <div class="ntx_stats" style="margin-bottom: 20px;">
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">📊 Total Registros</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Total Registros</div>
                 <div class="ntx_stat_val cyan">{$logStats.total|number_format}</div>
             </div>
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">📅 Más Antiguo</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Más Antiguo</div>
                 <div class="ntx_stat_val" style="font-size: 12px; color: #94a3b8;">
                     {$logStats.oldest_fmt}
                 </div>
             </div>
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">📅 Más Reciente</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Más Reciente</div>
                 <div class="ntx_stat_val" style="font-size: 12px; color: #94a3b8;">
                     {$logStats.newest_fmt}
                 </div>
             </div>
             <div class="ntx_stat">
-                <div class="ntx_stat_lbl">💾 Tamaño Aprox.</div>
+                <div class="ntx_stat_lbl"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Tamaño Aprox.</div>
                 <div class="ntx_stat_val gold">{$logStats.size_mb} MB</div>
             </div>
         </div>
 
         {* Formulario: Retención *}
         <div class="ntx_config_box">
-            <h4 class="ntx_config_title">🗓️ Retención automática</h4>
+            <h4 class="ntx_config_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M13 14h3"/></svg> Retención automática</h4>
 
             <p class="ntx_config_note">
                 Los registros más antiguos que esta cantidad serán <b style="color: #ef4444;">eliminados automáticamente</b>
@@ -765,18 +765,18 @@
                     <option value="0"  {if $retentionMonths == 0}selected{/if}>∞ Ilimitado (nunca borrar)</option>
                 </select>
 
-                <button type="submit" class="ntx_btn">💾 Guardar</button>
+                <button type="submit" class="ntx_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar</button>
 
                 <button type="submit" name="action" value="cleanupNow"
                         class="ntx_btn ntx_btn_warn"
                         onclick="return confirm('¿Ejecutar limpieza manual AHORA? Se borrarán los logs viejos según la configuración actual.');">
-                    🔄 Limpiar ahora
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Limpiar ahora
                 </button>
             </form>
 
             {if $retentionMonths == 0}
                 <p style="color: #fbbf24; font-size: 11px; margin: 10px 0 0 0;">
-                    ⚠️ <b>Modo ilimitado activo:</b> los logs NUNCA se borrarán automáticamente.
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <b>Modo ilimitado activo:</b> los logs NUNCA se borrarán automáticamente.
                     El tamaño de la BD crecerá con el tiempo.
                 </p>
             {/if}
@@ -784,7 +784,7 @@
 
         {* Formulario: Borrar TODO *}
         <div class="ntx_danger">
-            <h4 class="ntx_danger_title">⚠️ Zona Peligrosa</h4>
+            <h4 class="ntx_danger_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Zona Peligrosa</h4>
 
             <p class="ntx_danger_note">
                 <b>Borra TODOS los registros del log de NTX-20</b> de forma permanente.
@@ -793,7 +793,7 @@
             </p>
 
             <form method="post" action="admin.php?page=ntx20admin"
-                  onsubmit="return confirm('⚠️ ÚLTIMA ADVERTENCIA ⚠️\n\n¿Estás SEGURO de borrar TODOS los registros?\n\nEsta acción NO se puede deshacer.');">
+                  onsubmit="return confirm('ÚLTIMA ADVERTENCIA \n\n¿Estás SEGURO de borrar TODOS los registros?\n\nEsta acción NO se puede deshacer.');">
                 <input type="hidden" name="action" value="clearAll">
 
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;">
@@ -807,7 +807,7 @@
                 </div>
 
                 <button type="submit" class="ntx_btn_danger">
-                    🗑️ BORRAR TODO EL LOG
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> BORRAR TODO EL LOG
                 </button>
             </form>
         </div>

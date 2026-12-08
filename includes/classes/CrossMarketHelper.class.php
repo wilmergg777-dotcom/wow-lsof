@@ -874,7 +874,7 @@ class CrossMarketHelper
             [':id' => (int)$sellOrderId]
         );
 
-        // ✅ v3.9 — Solo el proceso que GANA el lock ejecuta el cruce (rowCount):
+        // v3.9 — Solo el proceso que GANA el lock ejecuta el cruce (rowCount):
         // antes el resultado del UPDATE no se comprobaba y dos compradores
         // concurrentes ejecutaban el cruce COMPLETO dos veces (doble pago,
         // doble entrega de items).
@@ -882,7 +882,7 @@ class CrossMarketHelper
             return ['error' => 'La orden acaba de ser ejecutada por otro jugador'];
         }
 
-        // ✅ v3.9 — Tracking de pasos para compensación en cascada
+        // v3.9 — Tracking de pasos para compensación en cascada
         $done = array();
 
         try {
@@ -967,7 +967,7 @@ class CrossMarketHelper
             return ['ok' => true, 'trade_id' => $tradeId, 'calc' => $calc];
 
         } catch (Exception $e) {
-            // ✅ v3.9 — Compensación en cascada SOLO de lo que llegó a moverse
+            // v3.9 — Compensación en cascada SOLO de lo que llegó a moverse
             // (antes el catch solo re-abría la orden: dinero/items descontados
             // sin entrega ni devolución). Los asientos de ledger se dejan como
             // rastro de auditoría (no se revierten).
@@ -1026,7 +1026,7 @@ class CrossMarketHelper
         if ((int)$order['user_id'] === (int)$acceptorId) return ['error' => 'No puedes aceptar tu propia orden'];
 
         $buyerId    = (int)$order['user_id'];   // internacional
-        // 🆕 CORRECCIÓN: Leer untx_amount en lugar de amount
+        // CORRECCIÓN: Leer untx_amount en lugar de amount
         $untxAmount = (int)$order['untx_amount'];
         $itemAmount = (int)$order['amount'];
         $itemType   = $order['item_type'];
@@ -1077,12 +1077,12 @@ class CrossMarketHelper
             [':id' => (int)$buyOrderId]
         );
 
-        // ✅ v3.9 — Solo el proceso que GANA el lock ejecuta el cruce (rowCount)
+        // v3.9 — Solo el proceso que GANA el lock ejecuta el cruce (rowCount)
         if (self::db()->rowCount() !== 1) {
             return ['error' => 'La orden acaba de ser ejecutada por otro jugador'];
         }
 
-        // ✅ v3.9 — Tracking de pasos para compensación en cascada
+        // v3.9 — Tracking de pasos para compensación en cascada
         $done = array();
 
         try {
@@ -1174,7 +1174,7 @@ class CrossMarketHelper
             return ['ok' => true, 'trade_id' => $tradeId, 'calc' => $calc];
 
         } catch (Exception $e) {
-            // ✅ v3.9 — Compensación en cascada SOLO de lo que llegó a moverse
+            // v3.9 — Compensación en cascada SOLO de lo que llegó a moverse
             try {
                 if (in_array('item_b', $done, true)) {
                     self::removeUserItem($buyerId, $buyerPlanet, $itemType, $itemId, $itemAmount);

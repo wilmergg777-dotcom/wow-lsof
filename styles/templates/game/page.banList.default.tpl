@@ -1,18 +1,23 @@
 {block name="title" prepend}{$LNG.lm_banned}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO BAN LIST v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astroban_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🔴 Rojo (#ef4444) — Sanciones/Peligro
+   Acento del módulo: Rojo (#ef4444) — Sanciones/Peligro
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, radius 12px)
      - Sub-cajas con borde rojo sutil + hover
      - Paginación con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: #result_search intacto
-     - ⚠️ CRÍTICO: {if $banCount} + {foreach $banList} + {for $site=1 to $maxPage} intactos
-     - ⚠️ CRÍTICO: href side=X + mailto + colspan=5 + nth-child anchos intactos
+     - CRÍTICO: #result_search intacto
+     - CRÍTICO: {if $banCount} + {foreach $banList} + {for $site=1 to $maxPage} intactos
+     - CRÍTICO: href side=X + mailto + colspan=5 + nth-child anchos intactos
    ============================================================ *}
 
 <style>
@@ -231,7 +236,7 @@
 
 	<div class="astroban_panel">
 
-		<span class="astroban_section_title">🚫 {$LNG.bn_players_banned_list}</span>
+		<span class="astroban_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> {$LNG.bn_players_banned_list}</span>
 
 		<div id="result_search">
 		<table class="astroban_table">
@@ -305,6 +310,8 @@
 		</div>
 
 	</div>
+
+</div>
 
 </div>
 

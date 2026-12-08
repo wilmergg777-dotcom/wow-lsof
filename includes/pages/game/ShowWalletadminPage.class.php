@@ -75,7 +75,7 @@ class ShowWalletadminPage extends AbstractGamePage
     }
 
     /* ════════════════════════════════════════════════════════════
-     * 🆕 v9.1: CSRF HELPERS
+     * v9.1: CSRF HELPERS
      * ════════════════════════════════════════════════════════════ */
 
     private function getCsrfToken()
@@ -426,7 +426,7 @@ class ShowWalletadminPage extends AbstractGamePage
         $reserveIntBalance    = $reserveInt ? (int)$reserveInt['balance']      : 0;
         $reserveIntProject    = $reserveInt ? (int)$reserveInt['project_fund'] : 0;
 		
-		// 🆕 Calcular Spread para el Dashboard
+		// Calcular Spread para el Dashboard
         $spreadNacQuery = $db->selectSingle("SELECT SUM(spread_amount) AS total FROM `".$this->prefix()."cross_trades` WHERE spread_currency = 'NTX20_NAC'");
         $spreadIntQuery = $db->selectSingle("SELECT SUM(spread_amount) AS total FROM `".$this->prefix()."cross_trades` WHERE spread_currency = 'UNTX20_INT'");
         $totalSpreadNac = $spreadNacQuery ? (int)$spreadNacQuery['total'] : 0;
@@ -442,7 +442,7 @@ class ShowWalletadminPage extends AbstractGamePage
         $dispCup   = $saldoCup - $marcaCup;
         $bank = AdminBankDataHelper::getBankData($this->userId);
 
-        // 🆕 Totales de NTX-20 y UNTX-20 en juego
+        // Totales de NTX-20 y UNTX-20 en juego
         $totalNtx20Query = $db->selectSingle("SELECT SUM(ntx20 + ntx20_bloqueado) as total FROM " . $this->prefix() . "users");
         $totalNtx20Juego = $totalNtx20Query ? (int)$totalNtx20Query['total'] : 0;
 
@@ -668,7 +668,7 @@ class ShowWalletadminPage extends AbstractGamePage
             'user_tiene_datos'   => ($userBank !== null && !empty($userBank['tarjeta_magnetica'])) ? 1 : 0
         ];
 
-        // 🆕 v9.2: Intentar tasa automática de QvaPay, fallback a manual
+        // v9.2: Intentar tasa automática de QvaPay, fallback a manual
         $db = Database::get();
         $prefix = $this->prefix();
         $globalCfg = $db->selectSingle(
@@ -698,7 +698,7 @@ class ShowWalletadminPage extends AbstractGamePage
                     $tasaCupPorUsd = (float)$averages[$cupKey]['average'];
                     $tasaFuente = 'p2p_average';
                     
-                    // 🆕 GUARDAR LA TASA REAL EN LA BASE DE DATOS (Auto-actualización)
+                    // GUARDAR LA TASA REAL EN LA BASE DE DATOS (Auto-actualización)
                     try {
                         $db->update(
                             "UPDATE ".$prefix."config SET qvapay_tasa_cup_por_kyber = ? WHERE uni = 1",
@@ -739,7 +739,7 @@ class ShowWalletadminPage extends AbstractGamePage
 
     public function aceptarRetiro()
     {
-        // 🆕 v9.1: validar CSRF
+        // v9.1: validar CSRF
         if (!$this->validarCsrf()) {
             $this->redirect('game.php?page=walletadmin&mode=investments&error='.urlencode('Token de seguridad inválido. Recargá la página.'));
         }
@@ -753,7 +753,7 @@ class ShowWalletadminPage extends AbstractGamePage
 
     public function confirmarRetiro()
     {
-        // 🆕 v9.1: validar CSRF
+        // v9.1: validar CSRF
         if (!$this->validarCsrf()) {
             $this->redirect('game.php?page=walletadmin&mode=investments&error='.urlencode('Token de seguridad inválido. Recargá la página.'));
         }
@@ -1111,7 +1111,7 @@ class ShowWalletadminPage extends AbstractGamePage
                     qvapay_habilitado_retiro = '{$hab_ret}'
                 ");
 
-                $qp_msg = "✅ Configuración Global de QvaPay guardada correctamente.";
+                $qp_msg = " Configuración Global de QvaPay guardada correctamente.";
             }
             
             if ($_POST['qvapay_action'] === 'test') {
@@ -1149,16 +1149,16 @@ class ShowWalletadminPage extends AbstractGamePage
                             
                             $msgTasa = " | Tasa actualizada a: <b>" . number_format($tasaReal, 2) . " CUP/USD</b>";
                         } else {
-                            $msgTasa = " | ⚠️ No se pudo obtener la tasa P2P (usando la manual)";
+                            $msgTasa = " | No se pudo obtener la tasa P2P (usando la manual)";
                         }
                     } catch (Exception $eTasa) {
-                        $msgTasa = " | ⚠️ Error obteniendo tasa P2P: " . htmlspecialchars($eTasa->getMessage());
+                        $msgTasa = " | Error obteniendo tasa P2P: " . htmlspecialchars($eTasa->getMessage());
                     }
 
-                    $qp_msg = "🔌 Conexión exitosa. App: <b>" . htmlspecialchars($info['data']['name'] ?? 'OK') . "</b> | Balance: <b>$" . htmlspecialchars($bal['data']['balance'] ?? '0.00') . "</b>" . $msgTasa;
+                    $qp_msg = " Conexión exitosa. App: <b>" . htmlspecialchars($info['data']['name'] ?? 'OK') . "</b> | Balance: <b>$" . htmlspecialchars($bal['data']['balance'] ?? '0.00') . "</b>" . $msgTasa;
 
                 } catch (Exception $e) {
-                    $qp_err = "❌ Error: " . htmlspecialchars($e->getMessage());
+                    $qp_err = " Error: " . htmlspecialchars($e->getMessage());
                 }
             }
         }
@@ -1511,7 +1511,7 @@ class ShowWalletadminPage extends AbstractGamePage
     }
 
     /* ════════════════════════════════════════════════════════════
-     * 🆕 MERCADO CRUZADO — Dashboard y Conciliación
+     * MERCADO CRUZADO — Dashboard y Conciliación
      * ════════════════════════════════════════════════════════════ */
 
     public function crossMarket()
@@ -1634,7 +1634,7 @@ class ShowWalletadminPage extends AbstractGamePage
     }
 
     /* ════════════════════════════════════════════════════════════
-     * 🆕 AJUSTE MANUAL UNTX-20 (Control Total)
+     * AJUSTE MANUAL UNTX-20 (Control Total)
      * ════════════════════════════════════════════════════════════ */
 
     public function ajusteManualUntx()

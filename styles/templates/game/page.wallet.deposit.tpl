@@ -1,5 +1,10 @@
 {block name="title" prepend}Invertir{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.deposit.tpl === *}
 {literal}
 <style>
@@ -341,7 +346,7 @@
 
     {* ─── HEADER ─────────────────────────────────────── *}
     <div class="rn-dep-title">
-        <h2>📥 Invertir Cristales Kyber</h2>
+        <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Invertir Cristales Kyber</h2>
         <span class="counter {if $solicitudes_count >= $max_solicitudes}limit{/if}">
             Solicitudes activas: <strong>{$solicitudes_count} / {$max_solicitudes}</strong>
         </span>
@@ -349,20 +354,20 @@
 
     {* ─── TABS ───────────────────────────────────────── *}
     <div class="rn-dep-tabs">
-        <a class="rn-dep-tab" href="game.php?page=wallet">📊 Resumen</a>
-        <a class="rn-dep-tab active" href="game.php?page=wallet&mode=deposit">📥 Invertir</a>
-        <a class="rn-dep-tab" href="game.php?page=wallet&mode=history">📜 Historial</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</a>
+        <a class="rn-dep-tab active" href="game.php?page=wallet&mode=deposit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Invertir</a>
+        <a class="rn-dep-tab" href="game.php?page=wallet&mode=history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
         <a class="rn-dep-tab rn-dep-tab-bank" 
            href="game.php?page=wallet&mode=setbankdata"
            title="Ver o editar tus datos bancarios">
-            💳 Datos Bancarios
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Datos Bancarios
         </a>
     </div>
 
     {* ─── FEEDBACK ERROR ─────────────────────────────── *}
     {if $feedback_error != ''}
         <div class="rn-alert err">
-            <strong>❌ Error</strong>
+            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Error</strong>
             {$feedback_error|escape:'html'}
         </div>
     {/if}
@@ -370,7 +375,7 @@
     {* ─── AVISO DE LÍMITE ALCANZADO ──────────────────── *}
     {if !$puede_crear}
         <div class="rn-alert warn">
-            <strong>⚠️ Límite de solicitudes alcanzado</strong>
+            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Límite de solicitudes alcanzado</strong>
             Ya tenés <strong>{$max_solicitudes} solicitudes activas</strong> 
             (el máximo permitido). Para poder crear otra, primero tenés que:
             <br>• <strong>Esperar</strong> a que se resuelvan (completada / rechazada), o
@@ -381,16 +386,16 @@
 
     {* ─── INFO MODELO v6.0 ───────────────────────────── *}
     <div class="rn-alert purp">
-        <strong>💹 Modelo 1:1 SIN AMM</strong><br>
-        · Inversión: <strong>100 💎 Kyber = 100 💲 NXT-20</strong> (retirables).<br>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Modelo 1:1 SIN AMM</strong><br>
+        · Inversión: <strong>100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber = 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20</strong> (retirables).<br>
         · El banco <strong>nunca quiebra</strong>: los fondos siempre están disponibles.<br>
-        · Los 💲 NXT-20 que recibís son <strong>retirables</strong> (a diferencia de los que ganás en el juego).<br>
+        · Los <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 que recibís son <strong>retirables</strong> (a diferencia de los que ganás en el juego).<br>
         · El pago lo hacés con <strong>transferencia bancaria real (CUP)</strong> al admin.
     </div>
 
     {* ─── INFO IMPORTANTE ────────────────────────────── *}
     <div class="rn-alert info">
-        <strong>ℹ️ ¿Cómo pagás?</strong>
+        <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Cómo pagás?</strong>
         El banco NO usa tu Kyber in-game. Una vez que un admin tome tu solicitud,
         te enviará sus <strong>datos bancarios</strong> (tarjeta + teléfono) para que hagas 
         una <strong>transferencia real en CUP</strong>. Después subís el ID de la transferencia 
@@ -399,7 +404,7 @@
 
     {* ─── FLUJO DE 6 PASOS ───────────────────────────── *}
     <div class="rn-dep-flow">
-        <h3 class="rn-dep-flow-title">📋 ¿Cómo funciona la inversión?</h3>
+        <h3 class="rn-dep-flow-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> ¿Cómo funciona la inversión?</h3>
         <ol class="rn-dep-flow-list">
             <li><strong>Solicitás</strong> la inversión desde acá</li>
             <li><strong>Un admin</strong> la toma y bloquea</li>
@@ -413,7 +418,7 @@
     {* ─── INFO REFERIDOR ─────────────────────────────── *}
     {if $tiene_referidor}
         <div class="rn-alert info" style="border-color: rgba(139, 92, 246, 0.4); color: var(--rn-purple); background: rgba(139, 92, 246, 0.08);">
-            <strong>🔗 Tenés un referidor vinculado</strong>
+            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Tenés un referidor vinculado</strong>
             Tu referidor recibirá una comisión en <strong>NXT-20</strong> por tu inversión. 
             ¡Seguí invitando amigos para ganar vos también!
         </div>
@@ -426,7 +431,7 @@
             <form method="POST" action="{$action_url}" id="astrowaldep_form">
 
                 <label class="rn-dep-label">
-                    💎 Cantidad de Kyber a invertir
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cantidad de Kyber a invertir
                 </label>
 
                 <div class="rn-dep-input-group">
@@ -451,25 +456,25 @@
                 {* ─── Resumen de cálculo (se llena con JS) ─── *}
                 <div class="rn-dep-calc" id="astrowaldep_calc" style="display:none;">
                     <div class="rn-dep-calc-row">
-                        <span class="rn-dep-calc-label">💰 Vas a invertir</span>
+                        <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Vas a invertir</span>
                         <span class="rn-dep-calc-value cyan" id="astrowaldep_r_kyber">0 Kyber</span>
                     </div>
                     <div class="rn-dep-calc-row">
-                        <span class="rn-dep-calc-label">💲 NXT-20 que recibirás (100%)</span>
+                        <span class="rn-dep-calc-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 que recibirás (100%)</span>
                         <span class="rn-dep-calc-value purple" id="astrowaldep_r_nxt">0 NXT-20</span>
                     </div>
                 </div>
 
                 <button type="submit" class="rn-dep-btn"
                         onclick="return confirm('¿Confirmar la solicitud de inversión?\n\nPodrás cancelarla después si cambiás de opinión.');">
-                    ✅ Solicitar inversión
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitar inversión
                 </button>
 
             </form>
         {else}
             {* ─── Formulario bloqueado ─── *}
             <div style="text-align:center; padding: 20px 0;">
-                <div style="font-size: 32px; margin-bottom: 10px;">🔒</div>
+                <div style="font-size: 32px; margin-bottom: 10px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
                 <div style="color:var(--rn-gold); font-size:14px; font-weight:bold; margin-bottom:6px;">
                     No podés crear nuevas solicitudes
                 </div>
@@ -478,7 +483,7 @@
                     Cancelá una o esperá a que se resuelvan.
                 </div>
                 <a href="game.php?page=wallet" class="rn-dep-btn-gray">
-                    ← Volver al panel
+                    <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al panel
                 </a>
             </div>
         {/if}
@@ -533,5 +538,7 @@
 })();
 </script>
 {/if}
+
+</div>
 
 {/block}

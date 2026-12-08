@@ -33,10 +33,10 @@ select option { background:#0f172a; color:#cbd5e1 }
 </style>
 
 <div class="admin_box" style="background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #cbd5e1; padding: 20px; min-height: 100vh; font-family: Arial, sans-serif; box-sizing: border-box;">
-    <h2 style="color: #00e0ff; border-bottom: 2px solid rgba(0, 224, 255, 0.3); padding-bottom: 10px; margin-top: 0;">🚀 Clonador de Universos</h2>
+    <h2 style="color: #00e0ff; border-bottom: 2px solid rgba(0, 224, 255, 0.3); padding-bottom: 10px; margin-top: 0;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Clonador de Universos</h2>
     
     <p style="color: #ef4444; font-weight: bold; margin-bottom: 20px;">
-        ⚠️ ADVERTENCIA: Si el Universo Destino ya tiene jugadores, sus tablas serán borradas y recreadas desde cero.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> ADVERTENCIA: Si el Universo Destino ya tiene jugadores, sus tablas serán borradas y recreadas desde cero.
     </p>
 
     {if $message}
@@ -79,7 +79,7 @@ select option { background:#0f172a; color:#cbd5e1 }
         </fieldset>
 
         <button type="submit" style="background: linear-gradient(135deg, #0066cc, #0099ff); color: #ffffff; padding: 12px 25px; border: 1px solid #00e0ff; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; box-shadow: 0 0 15px rgba(0, 224, 255, 0.4); transition: all 0.2s;" onclick="return confirm('¿Estás SEGURO de sobrescribir el universo destino? Esto puede tardar unos minutos.');">
-            🚀 Iniciar Clonación
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Iniciar Clonación
         </button>
     </form>
 </div>

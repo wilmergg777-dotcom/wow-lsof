@@ -165,7 +165,7 @@ class FleetToolsHelper
             return array();
         }
 
-        // 🔥 FIX: Buscar en planetas Y lunas (sin planet_type = 1)
+        // FIX: Buscar en planetas Y lunas (sin planet_type = 1)
         $sql = "SELECT * FROM `".$prefix."planets` WHERE `id_owner` = :uid AND `id` != :origen ORDER BY `galaxy`, `system`, `planet`";
         $planetas = $db->select($sql, array(':uid' => $userId, ':origen' => $origenPlanetId));
 
@@ -182,7 +182,7 @@ class FleetToolsHelper
             $navesPorId = array();
             $tieneNaves = false;
 
-            // 🔥 FIX: Iterar dinámicamente sobre TODAS las naves del juego
+            // FIX: Iterar dinámicamente sobre TODAS las naves del juego
             foreach ($reslist['fleet'] as $shipId) {
                 $col = isset($resource[$shipId]) ? $resource[$shipId] : '';
                 
@@ -693,7 +693,7 @@ class FleetToolsHelper
 
         $slotsLibres = max(0, $maxSlots - $usedSlots);
 
-        // 🔥 FIX: Iterar dinámicamente sobre TODAS las naves del juego
+        // FIX: Iterar dinámicamente sobre TODAS las naves del juego
         global $resource, $reslist, $pricelist;
         
         $navesDisponibles = array();

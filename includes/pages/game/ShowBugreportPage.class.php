@@ -7,7 +7,7 @@
  *
  * v2.4.30 — CENTRO DE SOPORTE UNIFICADO:
  *   Todas las vistas de esta página redirigen al hub game.php?page=soporte
- *   (pestaña 🐛 Bugs). Se mantiene SOLO ver() y cancelar() porque el hub
+ * (pestaña Bugs). Se mantiene SOLO ver() y cancelar() porque el hub
  *   enlaza el detalle completo ahí (game.php?page=bugreport&mode=ver&id=X).
  *   Los datos NO se duplican: usa la misma tabla uni1_bug_reports vía
  *   BugReportHelper.
@@ -52,7 +52,7 @@ class ShowBugreportPage extends AbstractGamePage
 
         $userId = (int)$USER['id'];
 
-        // ✅ CAMBIO: usar getReportesPublicos() en vez de getMisReportes()
+        // CAMBIO: usar getReportesPublicos() en vez de getMisReportes()
         //    Esto trae TODOS los reportes de TODOS los jugadores
         $reportes = BugReportHelper::getReportesPublicos(100);
 
@@ -156,7 +156,7 @@ class ShowBugreportPage extends AbstractGamePage
         $descripcion= isset($_POST['descripcion']) ? trim($_POST['descripcion']) : '';
 
         if ($categoria === '' || $titulo === '' || $descripcion === '') {
-            $_SESSION['soporte_error'] = '❌ Completá todos los campos obligatorios.';
+            $_SESSION['soporte_error'] = ' Completá todos los campos obligatorios.';
             $this->bpRedirect('game.php?page=soporte&mode=bugNuevo');
             return;
         }
@@ -164,7 +164,7 @@ class ShowBugreportPage extends AbstractGamePage
         $result = BugReportHelper::crearReporte($userId, $categoria, $titulo, $descripcion);
 
         if ($result['success']) {
-            $_SESSION['soporte_success'] = '✅ Reporte enviado. Será revisado por un admin.';
+            $_SESSION['soporte_success'] = ' Reporte enviado. Será revisado por un admin.';
             $this->bpRedirect('game.php?page=soporte&tab=bugs');
         } else {
             $_SESSION['soporte_error'] = $result['message'];
@@ -209,7 +209,7 @@ class ShowBugreportPage extends AbstractGamePage
             return;
         }
 
-        // ✅ CAMBIO: ya no verificamos que sea del usuario actual
+        // CAMBIO: ya no verificamos que sea del usuario actual
         //    Todos pueden ver los reportes en estado aceptado/solucionado
 
         // Log del historial
@@ -237,17 +237,17 @@ class ShowBugreportPage extends AbstractGamePage
         $msg = $_GET['msg'];
 
         $success = [
-            'enviado' => '✅ Reporte enviado. Será revisado por un admin.'
+            'enviado' => ' Reporte enviado. Será revisado por un admin.'
         ];
 
         $error = [
-            'error_vacio'      => '❌ Completá todos los campos obligatorios.',
-            'error_crear'      => '❌ No se pudo crear el reporte. Revisá los datos.',
-            'error_cat'        => '❌ Categoría no válida.',
-            'error_permiso'    => '❌ No tenés permiso para ver este reporte.',
-            'error_pendiente'  => '❌ Este reporte aún está siendo revisado.',
-            'error_cancelado'  => '❌ Este reporte fue cancelado.',
-            'error_limite'     => '❌ Alcanzaste el límite de reportes activos.',
+            'error_vacio' => ' Completá todos los campos obligatorios.',
+            'error_crear' => ' No se pudo crear el reporte. Revisá los datos.',
+            'error_cat' => ' Categoría no válida.',
+            'error_permiso' => ' No tenés permiso para ver este reporte.',
+            'error_pendiente' => ' Este reporte aún está siendo revisado.',
+            'error_cancelado' => ' Este reporte fue cancelado.',
+            'error_limite' => ' Alcanzaste el límite de reportes activos.',
         ];
 
         if ($type === 'success' && isset($success[$msg])) return $success[$msg];

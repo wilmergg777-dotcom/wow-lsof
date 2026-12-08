@@ -14,25 +14,25 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.0 (Bonos integrados):
+ * AstroIO v1.0 (Bonos integrados):
  *   - Boosters (potenciadores) en hash + producción
  *   - Razas/Facciones en hash + producción
  *   - VIP Prime en hash + producción
  *   - Arbol de Talentos de Alianza en hash + producción
  *
- * ✅ AstroIO v1.1 (POTENCIADORES - FALLBACK DIRECTO):
+ * AstroIO v1.1 (POTENCIADORES - FALLBACK DIRECTO):
  *   - Nuevo método privado getDirectBoosterBonus() que lee DIRECTAMENTE
  *     de `uni1_users_boosters` + `uni1_boosters` (sin depender de BoosterHelper)
  *   - Si BoosterHelper existe → se usa (comportamiento original)
  *   - Si NO existe → se usa el fallback directo
  *   - Aplica para:
- *       ⛏️ Pot. Minero   → booster_type = 'resources'  (+20% recursos)
- *       ⚡ Pot. Energía  → booster_type = 'energy'     (+20% energía)
+ * Pot. Minero → booster_type = 'resources' (+20% recursos)
+ * Pot. Energía → booster_type = 'energy' (+20% energía)
  *   - Se aplica en DOS lugares:
  *       1) CreateHash()      → invalida caché al cambiar potenciadores
  *       2) ReBuildCache()    → aplica el bonus a la producción real
  *
- * ✅ AstroIO v1.2 (FIX CRÍTICO - Módulo de Ataque):
+ * AstroIO v1.2 (FIX CRÍTICO - Módulo de Ataque):
  *   - BUG: SetNextQueueElementOnTop() crasheaba con "Trying to access
  *     array offset on value of type null" cuando `b_building_id` contenía
  *     datos corruptos o una cola vacía serializada ("a:0:{}").
@@ -47,13 +47,13 @@
  *   - Comportamiento: si la cola es inválida, se limpia a estado vacío
  *     (b_building=0, b_building_id='') y se retorna false sin crashear.
  *
- * ✅ AstroIO v1.3 (COLAS SEPARADAS - NAVES Y DEFENSAS):
+ * AstroIO v1.3 (COLAS SEPARADAS - NAVES Y DEFENSAS):
  *   - Ahora las NAVES se construyen en `b_hangar_id` / `b_hangar`
  *     y las DEFENSAS/MISILES en `b_defense_id` / `b_defense`.
  *   - ShipyardQueue() procesa AMBAS colas de forma independiente.
  *   - SavePlanetToDB() guarda AMBAS colas en la BD.
  *
- * ✅ AstroIO v1.4 (MÍSTICOS):
+ * AstroIO v1.4 (MÍSTICOS):
  *   - Se integra MisticHelper para aplicar los bonus de producción
  *     de recursos y energía (EARTH, CORRUPT, BENEFIT, VOID).
  */
@@ -108,7 +108,7 @@ class ResourceUpdate
         }
 
         /**
-         * 🆕 AstroIO v1.1 - Fallback directo si BoosterHelper no existe
+         * AstroIO v1.1 - Fallback directo si BoosterHelper no existe
          * ------------------------------------------------------------
          * Lee el valor total de un potenciador activo del jugador,
          * filtrando por su `booster_type`, DIRECTAMENTE de la BD.
@@ -171,7 +171,7 @@ class ResourceUpdate
                 
                 $ressource      = array_merge(array(), $reslist['resstype'][1], $reslist['resstype'][2]);
                 foreach($ressource as $ID) {
-                        // 🆕 v2.4.0 — Norium/Germanium no tienen ingreso básico de configuración
+                        // v2.4.0 — Norium/Germanium no tienen ingreso básico de configuración
                         if ($ID == 932 || $ID == 933) { $Hash[] = 0; continue; }
                         $Hash[] = $this->config->{$resource[$ID].'_basic_income'};
                 }
@@ -184,18 +184,18 @@ class ResourceUpdate
                 $Hash[] = $this->PLANET[$resource[22]];
                 $Hash[] = $this->PLANET[$resource[23]];
                 $Hash[] = $this->PLANET[$resource[24]];
-                // 🆕 v2.4.0 — Almacenes de Norio (25) / Germanio (26) en el hash
+                // v2.4.0 — Almacenes de Norio (25) / Germanio (26) en el hash
                 $Hash[] = isset($resource[25])  && isset($this->PLANET[$resource[25]])  ? $this->PLANET[$resource[25]]  : 0;
                 $Hash[] = isset($resource[26])  && isset($this->PLANET[$resource[26]])  ? $this->PLANET[$resource[26]]  : 0;
                 $Hash[] = $this->USER[$resource[131]];
                 $Hash[] = $this->USER[$resource[132]];
                 $Hash[] = $this->USER[$resource[133]];
-                // 🆕 v2.4.0 — Técnicas de procesado de Norium (134) / Germanium (135)
+                // v2.4.0 — Técnicas de procesado de Norium (134) / Germanium (135)
                 if (isset($resource[134]) && isset($this->USER[$resource[134]]))
                         $Hash[] = $this->USER[$resource[134]];
                 if (isset($resource[135]) && isset($this->USER[$resource[135]]))
                         $Hash[] = $this->USER[$resource[135]];
-                // 🆕 v2.4.0 — Taladrador de Norio (234): +0.02% de producción por nave
+                // v2.4.0 — Taladrador de Norio (234): +0.02% de producción por nave
                 if (isset($resource[234]) && isset($this->PLANET[$resource[234]]))
                         $Hash[] = $this->PLANET[$resource[234]];
                 
@@ -208,7 +208,7 @@ class ResourceUpdate
                 // se recalcule automáticamente en el siguiente request.
                 // ============================================
                 
-                // ⛏️ Pot. Minero (+20% recursos) y ⚡ Pot. Energía (+20% energía)
+                // Pot. Minero (+20% recursos) y Pot. Energía (+20% energía)
                 if (class_exists('BoosterHelper')) {
                         $Hash[] = BoosterHelper::getBonus($this->USER['id'], 'resources');
                         $Hash[] = BoosterHelper::getBonus($this->USER['id'], 'energy');
@@ -311,7 +311,7 @@ class ResourceUpdate
                 $MaxMetalStorage                = $this->PLANET['metal_max']     * $this->config->max_overflow;
                 $MaxCristalStorage              = $this->PLANET['crystal_max']   * $this->config->max_overflow;
                 $MaxDeuteriumStorage    = $this->PLANET['deuterium_max'] * $this->config->max_overflow;
-                // 🆕 v2.4.0 — Capacidad máxima de Norium y Germanium
+                // v2.4.0 — Capacidad máxima de Norium y Germanium
                 $MaxNoriumStorage               = $this->PLANET['norium_max']     * $this->config->max_overflow;
                 $MaxGermaniumStorage    = $this->PLANET['germanium_max'] * $this->config->max_overflow;
 
@@ -361,7 +361,7 @@ class ResourceUpdate
                 $this->PLANET['deuterium']      = max($this->PLANET['deuterium'], 0);
 
                 // ============================================
-                // 🆕 v2.4.0 — Producción de Norium y Germanium
+                // v2.4.0 — Producción de Norium y Germanium
                 // (sin ingreso básico de configuración: solo minas 7/17;
                 //  con tope de almacén igual que los recursos clásicos)
                 // ============================================
@@ -466,7 +466,7 @@ class ResourceUpdate
                                 'plus'  => 0,
                                 'minus' => 0,
                         ),
-                        // 🆕 v2.4.0 — Recursos nuevos Norium (932) y Germanium (933)
+                        // v2.4.0 — Recursos nuevos Norium (932) y Germanium (933)
                         932     => array(
                                 'max'   => 0,
                                 'plus'  => 0,
@@ -482,7 +482,7 @@ class ResourceUpdate
                 $BuildTemp              = $this->PLANET['temp_max'];
                 $BuildEnergy    = $this->USER[$resource[113]];
 
-                // 🆕 v2.4.0 — los recursos nuevos participan del mismo bucle de
+                // v2.4.0 — los recursos nuevos participan del mismo bucle de
                 // almacenaje y producción (minas 7/17, almacenes 25/26, proc. 134/135).
                 // resstype[1] ya incluye 932/933, no hay que añadirlos aquí.
                 $ressIDs        = array_merge(array(), $reslist['resstype'][1], $reslist['resstype'][2]);
@@ -536,8 +536,8 @@ class ResourceUpdate
                 // ASTROIO v1.1 - Cargar TODOS los bonos
                 // (potenciadores + razas/facciones + VIP + Arbol de Talentos)
                 // ------------------------------------------------------------
-                // ⛏️ Pot. Minero   → booster_type = 'resources'  (+20% recursos)
-                // ⚡ Pot. Energía  → booster_type = 'energy'     (+20% energía)
+                // Pot. Minero → booster_type = 'resources' (+20% recursos)
+                // Pot. Energía → booster_type = 'energy' (+20% energía)
                 // ============================================
                 $boosterResources       = 0;
                 $boosterEnergy          = 0;
@@ -548,7 +548,7 @@ class ResourceUpdate
                 $vipEnergy                      = 0;
                 $bankResources          = 0;
                 
-                // ⛏️ Pot. Minero + ⚡ Pot. Energía
+                // Pot. Minero + Pot. Energía
                 if (class_exists('BoosterHelper')) {
                         $boosterResources       = BoosterHelper::getBonus($this->USER['id'], 'resources') / 100;
                         $boosterEnergy          = BoosterHelper::getBonus($this->USER['id'], 'energy') / 100;
@@ -590,7 +590,7 @@ class ResourceUpdate
                 $misticMetal = 0;
                 $misticCrystal = 0;
                 $misticDeuterium = 0;
-                $misticStorage = 0; // 🆕 NUEVO: Almacenamiento Mecric
+                $misticStorage = 0; // NUEVO: Almacenamiento Mecric
 
                 if (class_exists('MisticHelper')) {
                         $misticBonuses = MisticHelper::getBonuses($this->USER['id']);
@@ -599,7 +599,7 @@ class ResourceUpdate
                         $misticMetal = isset($misticBonuses['produccion_metal']) ? ($misticBonuses['produccion_metal'] / 100) : 0;
                         $misticCrystal = isset($misticBonuses['produccion_cristal']) ? ($misticBonuses['produccion_cristal'] / 100) : 0;
                         $misticDeuterium = isset($misticBonuses['produccion_deuterio']) ? ($misticBonuses['produccion_deuterio'] / 100) : 0;
-                        $misticStorage = isset($misticBonuses['almacenamiento']) ? ($misticBonuses['almacenamiento'] / 100) : 0; // 🆕 NUEVO
+                        $misticStorage = isset($misticBonuses['almacenamiento']) ? ($misticBonuses['almacenamiento'] / 100) : 0; // NUEVO
                 }
                 // ============================================
                 
@@ -611,20 +611,20 @@ class ResourceUpdate
                                 $this->PLANET['metal_max']                      = $temp[901]['max'] * $this->config->storage_multiplier * (1 + $this->USER['factor']['ResourceStorage'] + $raceStorage + $misticStorage);
                 $this->PLANET['crystal_max']            = $temp[902]['max'] * $this->config->storage_multiplier * (1 + $this->USER['factor']['ResourceStorage'] + $raceStorage + $misticStorage);
                 $this->PLANET['deuterium_max']          = $temp[903]['max'] * $this->config->storage_multiplier * (1 + $this->USER['factor']['ResourceStorage'] + $raceStorage + $misticStorage);
-                // 🆕 v2.4.0 — Almacenaje de Norium y Germanium (almacenes 25/26, mismo patrón)
+                // v2.4.0 — Almacenaje de Norium y Germanium (almacenes 25/26, mismo patrón)
                 $this->PLANET['norium_max']                     = $temp[932]['max'] * $this->config->storage_multiplier * (1 + $this->USER['factor']['ResourceStorage'] + $raceStorage + $misticStorage);
                 $this->PLANET['germanium_max']          = $temp[933]['max'] * $this->config->storage_multiplier * (1 + $this->USER['factor']['ResourceStorage'] + $raceStorage + $misticStorage);
 
                 // ============================================
                 // ASTROIO - Aplicar bonos a la producción de energía
-                // (⚡ Pot. Energía incluido en $totalEnergy)
+                // ( Pot. Energía incluido en $totalEnergy)
                 // ============================================
                 $this->PLANET['energy']                         = round($temp[911]['plus'] * $this->config->energySpeed * (1 + $this->USER['factor']['Energy'] + $totalEnergy + $misticEnergy));
                 // ============================================
                 
                 $this->PLANET['energy_used']            = $temp[911]['minus'] * $this->config->energySpeed;
 
-                // 🆕 v2.4.0 — Taladrador de Norio (234): +0.02% de producción por nave
+                // v2.4.0 — Taladrador de Norio (234): +0.02% de producción por nave
                 // del planeta (factor de planeta, nunca dentro de la fórmula de la mina).
                 $drillBonus     = 0.0002 * (float) (isset($resource[234]) && isset($this->PLANET[$resource[234]]) ? $this->PLANET[$resource[234]] : 0);
 
@@ -639,12 +639,12 @@ class ResourceUpdate
 
                         // ============================================
                         // ASTROIO - Aplicar bonos a la producción de recursos
-                        // (⛏️ Pot. Minero incluido en $totalResources)
+                        // ( Pot. Minero incluido en $totalResources)
                         // ============================================
                         $this->PLANET['metal_perhour']          = (($temp[901]['plus'] * (1 + $this->USER['factor']['Resource'] + 0.02 * $this->USER[$resource[131]] + $totalResources + $misticGeneralResources + $misticMetal) * $prodLevel + $temp[901]['minus']) * $this->config->resource_multiplier) * (1 + $drillBonus);
                         $this->PLANET['crystal_perhour']        = (($temp[902]['plus'] * (1 + $this->USER['factor']['Resource'] + 0.02 * $this->USER[$resource[132]] + $totalResources + $misticGeneralResources + $misticCrystal) * $prodLevel + $temp[902]['minus']) * $this->config->resource_multiplier) * (1 + $drillBonus);
                         $this->PLANET['deuterium_perhour']      = (($temp[903]['plus'] * (1 + $this->USER['factor']['Resource'] + 0.02 * $this->USER[$resource[133]] + $totalResources + $misticGeneralResources + $misticDeuterium) * $prodLevel + $temp[903]['minus']) * $this->config->resource_multiplier) * (1 + $drillBonus);
-                        // 🆕 v2.4.0 — Producción de Norium (mina 7 + proc. 134) y Germanium (mina 17 + proc. 135):
+                        // v2.4.0 — Producción de Norium (mina 7 + proc. 134) y Germanium (mina 17 + proc. 135):
                         // heredan bonus de razas (bonus_resources), potenciadores, VIP y árbol de talentos igual que los clásicos.
                         $this->PLANET['norium_perhour']         = (($temp[932]['plus'] * (1 + $this->USER['factor']['Resource'] + (isset($resource[134]) && isset($this->USER[$resource[134]]) ? 0.02 * $this->USER[$resource[134]] : 0) + $totalResources + $misticGeneralResources) * $prodLevel + $temp[932]['minus']) * $this->config->resource_multiplier) * (1 + $drillBonus);
                         $this->PLANET['germanium_perhour']      = (($temp[933]['plus'] * (1 + $this->USER['factor']['Resource'] + (isset($resource[135]) && isset($this->USER[$resource[135]]) ? 0.02 * $this->USER[$resource[135]] : 0) + $totalResources + $misticGeneralResources) * $prodLevel + $temp[933]['minus']) * $this->config->resource_multiplier) * (1 + $drillBonus);
@@ -653,7 +653,7 @@ class ResourceUpdate
         }
         
         /**
-         * ✅ AstroIO v1.3 - Cola de Astillero separada
+         * AstroIO v1.3 - Cola de Astillero separada
          * ------------------------------------------------------------
          * Procesa DOS colas independientes:
          *   - b_hangar_id  / b_hangar   → NAVES (fleet)
@@ -747,7 +747,7 @@ class ResourceUpdate
                                 // ============================================
                                 // ASTROIO - Actualizar progreso del evento
                                 // (solo para naves: 'build_ships')
-                                // 🆕 v2.4.31 — FIX: EventHelper casi NUNCA estaba
+                                // v2.4.31 — FIX: EventHelper casi NUNCA estaba
                                 // cargado aquí (no hay autoloader y solo lo cargan
                                 // Recycling/Expedition/EventsPage), por lo que el
                                 // progreso de "construye N naves" casi nunca se
@@ -910,7 +910,7 @@ class ResourceUpdate
                                 if(isset($costResources[902])) { $this->PLANET[$resource[902]]  -= $costResources[902]; }
                                 if(isset($costResources[903])) { $this->PLANET[$resource[903]]  -= $costResources[903]; }
                                 if(isset($costResources[921])) { $this->USER[$resource[921]]    -= $costResources[921]; }
-                                // 🆕 v2.4.0 — Pago en Norium (932) y Germanium (933)
+                                // v2.4.0 — Pago en Norium (932) y Germanium (933)
                                 if(isset($costResources[932])) { $this->PLANET['norium']        -= $costResources[932]; }
                                 if(isset($costResources[933])) { $this->PLANET['germanium']     -= $costResources[933]; }
                                 $NewQueue                       = serialize($CurrentQueue);
@@ -1075,7 +1075,7 @@ class ResourceUpdate
                                 if(isset($costResources[902])) { $PLANET[$resource[902]]                -= $costResources[902]; }
                                 if(isset($costResources[903])) { $PLANET[$resource[903]]                -= $costResources[903]; }
                                 if(isset($costResources[921])) { $this->USER[$resource[921]]    -= $costResources[921]; }
-                                // 🆕 v2.4.0 — Pago en Norium (932) y Germanium (933)
+                                // v2.4.0 — Pago en Norium (932) y Germanium (933)
                                 if(isset($costResources[932])) { $PLANET['norium']              -= $costResources[932]; }
                                 if(isset($costResources[933])) { $PLANET['germanium']   -= $costResources[933]; }
                                 $this->USER['b_tech_id']                = $Element;
@@ -1150,7 +1150,7 @@ class ResourceUpdate
                         ':metal'                                => $PLANET['metal'],
                         ':crystal'                              => $PLANET['crystal'],
                         ':deuterium'                    => $PLANET['deuterium'],
-                        // 🆕 v2.4.0 — Norium y Germanium (recursos, tope y producción por hora)
+                        // v2.4.0 — Norium y Germanium (recursos, tope y producción por hora)
                         ':norium'                               => isset($PLANET['norium'])          ? $PLANET['norium']          : 0,
                         ':germanium'                    => isset($PLANET['germanium'])       ? $PLANET['germanium']       : 0,
                         ':noriumMax'                    => isset($PLANET['norium_max'])      ? $PLANET['norium_max']      : 0,
@@ -1213,7 +1213,7 @@ class ResourceUpdate
                 p.metal                         = :metal,
                 p.crystal                       = :crystal,
                 p.deuterium                     = :deuterium,
-                -- 🆕 v2.4.0 — Norium y Germanium
+                -- v2.4.0 — Norium y Germanium
                 p.norium                        = :norium,
                 p.germanium                     = :germanium,
                 p.norium_max            = :noriumMax,

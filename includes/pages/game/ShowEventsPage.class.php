@@ -34,15 +34,15 @@ class ShowEventsPage extends AbstractGamePage
     private function getIconEmoji($icon)
     {
         $map = array(
-            'ATK'  => '⚔️',
-            'REC'  => '♻️',
-            'EXP'  => '🧭',
-            'RES'  => '💰',
-            'SHIP' => '🚀',
-            'TEC'  => '🔬',
-            'ELT'  => '👑',
+            'ATK' => '',
+            'REC' => '',
+            'EXP' => '',
+            'RES' => '',
+            'SHIP' => '',
+            'TEC' => '',
+            'ELT' => '',
         );
-        return isset($map[$icon]) ? $map[$icon] : '🎯';
+        return isset($map[$icon]) ? $map[$icon] : '';
     }
 
     /**
@@ -53,11 +53,11 @@ class ShowEventsPage extends AbstractGamePage
     {
         $value = (int)$value;
         switch ($type) {
-            case 'metal':     return '🪙 '.number_format($value).' Metal';
-            case 'crystal':   return '💎 '.number_format($value).' Cristal';
-            case 'deuterium': return '🧪 '.number_format($value).' Deuterio';
-            case 'containers':return '📦 '.number_format($value).' Contenedores';
-            default:          return '🎁 '.number_format($value).' '.$type;
+            case 'metal': return ' '.number_format($value).' Metal';
+            case 'crystal': return ' '.number_format($value).' Cristal';
+            case 'deuterium': return ' '.number_format($value).' Deuterio';
+            case 'containers':return ' '.number_format($value).' Contenedores';
+            default: return ' '.number_format($value).' '.$type;
         }
     }
 

@@ -145,7 +145,7 @@ class MissionFunctions
                         );
                 }
 
-                // ✅ FIX v2.4.14: columnas calificadas con su alias (p. / u.).
+                // FIX v2.4.14: columnas calificadas con su alias (p. / u.).
                 // En un UPDATE multi-tabla, las columnas sin calificar son una
                 // fuente clásica de error SQL si alguna migración añade una
                 // columna con el mismo nombre en la otra tabla; y si el UPDATE

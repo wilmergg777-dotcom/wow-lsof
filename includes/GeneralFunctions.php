@@ -682,7 +682,7 @@ if (!function_exists('array_replace_recursive'))
 /**
  * Mini Torneos — Suma puntos a un usuario en un torneo activo.
  *
- * ⚠️ ASTROIO FIX v1.0 — BLINDAJE CONTRA EXCEPCIONES:
+ * ASTROIO FIX v1.0 — BLINDAJE CONTRA EXCEPCIONES:
  *   Esta función es llamada desde misiones críticas (ataques, expediciones,
  *   destrucción de lunas). Si cualquiera de las 4 consultas SQL falla
  *   (tabla no existe, columna faltante, conexión caída, etc.), la excepción
@@ -691,7 +691,7 @@ if (!function_exists('array_replace_recursive'))
  *   Ahora TODO el cuerpo está envuelto en try/catch(Throwable):
  *   - Si algo falla, se registra en cache/tournement_error.log
  *   - Y la función devuelve false SIN propagar el error
- *   - La misión que la llamó CONTINÚA normalmente ✅
+ * - La misión que la llamó CONTINÚA normalmente 
  *
  * @param int   $playerId      ID del usuario
  * @param int   $tourneyEvent  Tipo de torneo (1..10)

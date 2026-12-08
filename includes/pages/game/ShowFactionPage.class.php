@@ -98,11 +98,11 @@ class ShowFactionPage extends AbstractGamePage
                     }
 
                     $nombreRes = ($resType === 'all') ? 'todos los recursos' : $resType;
-                    $message = "✅ Has entregado " . number_format($amount, 0, ',', '.') . " de " . $nombreRes . " a tu facción.";
+                    $message = " Has entregado " . number_format($amount, 0, ',', '.') . " de " . $nombreRes . " a tu facción.";
                     $msgType = 'success';
                 } else {
                     $nombreRes = ($resType === 'all') ? 'todos los recursos (metal, cristal y deuterio)' : $resType;
-                    $message = "❌ No tienes suficiente " . $nombreRes . " en este planeta.";
+                    $message = " No tienes suficiente " . $nombreRes . " en este planeta.";
                     $msgType = 'error';
                 }
             }
@@ -126,24 +126,24 @@ class ShowFactionPage extends AbstractGamePage
         if ($tab === 'default' && $action === 'select' && $factionId > 0) {
             $factionExists = $db->selectSingle("SELECT COUNT(*) as cnt FROM `".$prefix."factions` WHERE faction_id = :fid;", array(':fid' => $factionId), 'cnt');
             if (!$factionExists) {
-                $message = '❌ Facción inválida.';
+                $message = ' Facción inválida.';
                 $msgType = 'error';
             } else {
                 if (!$alreadyChosen) {
                     $db->update("UPDATE `".$prefix."users` SET faction_id = :fid WHERE id = :uid;", array(':fid' => $factionId, ':uid' => $USER['id']));
                     $USER['faction_id'] = $factionId;
-                    $message = '✅ ¡Facción elegida!';
+                    $message = ' ¡Facción elegida!';
                     $msgType = 'success';
                 } else {
                     $currentDM = isset($USER['darkmatter']) ? (int)$USER['darkmatter'] : 0;
                     if ($currentDM < self::CHANGE_COST_DM) {
-                        $message = '❌ Necesitas '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de MO.';
+                        $message = ' Necesitas '.number_format(self::CHANGE_COST_DM, 0, ',', '.').' de MO.';
                         $msgType = 'error';
                     } else {
                         $db->update("UPDATE `".$prefix."users` SET faction_id = :fid, darkmatter = darkmatter - :cost WHERE id = :uid;", array(':fid' => $factionId, ':cost' => self::CHANGE_COST_DM, ':uid' => $USER['id']));
                         $USER['faction_id'] = $factionId;
                         $USER['darkmatter'] = $currentDM - self::CHANGE_COST_DM;
-                        $message = '✅ ¡Facción cambiada!';
+                        $message = ' ¡Facción cambiada!';
                         $msgType = 'success';
                     }
                 }
@@ -183,17 +183,17 @@ class ShowFactionPage extends AbstractGamePage
         // PREPARAR VARIABLES DE MISIONES
         // ==========================================
         $personalMission = array(
-            'id' => 0, 'icon' => '🎯', 'name' => 'Misión no asignada', 
+            'id' => 0, 'icon' => '', 'name' => 'Misión no asignada', 
             'description' => 'No hay misión disponible hoy.', 'target_amount' => 1, 'reward_type' => '', 'action_type' => ''
         );
         $personalProgress = array('progress' => 0, 'claimed' => 0);
         
-        // 🆕 Variables para la recompensa exacta
+        // Variables para la recompensa exacta
         $personalRewardAmount = 0; 
         $personalRewardData   = array(); 
         
         $globalMission = array(
-            'status' => 'none', 'icon' => '🌍', 'name' => 'Misión Global', 
+            'status' => 'none', 'icon' => '', 'name' => 'Misión Global', 
             'description' => 'No hay misión global activa.', 'progress' => 0, 'target' => 1, 
             'bonus_type' => '', 'bonus_value' => 0, 'bonus_end' => 0, 'action_type' => ''
         );
@@ -210,7 +210,7 @@ class ShowFactionPage extends AbstractGamePage
             if (is_array($m) && !empty($m)) {
                 $personalMission = array_merge($personalMission, $m); 
                 
-                // 🆕 Extraemos todos los datos del JSON (para recursos, naves, defensas, etc.)
+                // Extraemos todos los datos del JSON (para recursos, naves, defensas, etc.)
                 if (!empty($personalMission['reward_json'])) {
                     $personalRewardData = json_decode($personalMission['reward_json'], true);
                     if (isset($personalRewardData['amount'])) {
@@ -229,7 +229,7 @@ class ShowFactionPage extends AbstractGamePage
             if (is_array($g) && !empty($g)) {
                 $globalMission = array_merge($globalMission, $g);
                 
-                // 🆕 Buscamos los nombres de los 5 buffs posibles de esta facción
+                // Buscamos los nombres de los 5 buffs posibles de esta facción
                 $buffQuery = $db->select("SELECT buff_name FROM `".$prefix."faction_buff_pool` WHERE faction_id = :fid AND active = 1", array(':fid' => $USER['faction_id']));
                 if (is_array($buffQuery) && count($buffQuery) > 0) {
                     $names = array();
@@ -264,7 +264,7 @@ class ShowFactionPage extends AbstractGamePage
             'personalMission'      => $personalMission,
             'personalProgress'     => $personalProgress,
             'personalRewardAmount' => $personalRewardAmount,
-            'personalRewardData'   => $personalRewardData, // 🆕 Enviamos todo el array decodificado
+            'personalRewardData' => $personalRewardData, // Enviamos todo el array decodificado
             'globalMission'        => $globalMission,
             'globalBuffPool'       => $globalBuffPool,
             'activeBuffs'          => $activeBuffs,

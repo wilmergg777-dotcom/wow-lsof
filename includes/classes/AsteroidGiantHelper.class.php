@@ -520,7 +520,7 @@ class AsteroidGiantHelper
 
     /**
      * ASTROIO v2.4.18 — FIJAR LA FECHA/HORA EXACTA DE ACTIVACIÓN del Evento 1
-     * (panel admin → "📅 Activar el día"). Acepta el formato del input
+     * (panel admin → " Activar el día"). Acepta el formato del input
      * datetime-local ("YYYY-MM-DDTHH:MM") y también "YYYY-MM-DD HH:MM".
      * Si la fecha ya pasó, se activa en el próximo ciclo del cron (≤5 min).
      */

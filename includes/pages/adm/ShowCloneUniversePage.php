@@ -14,7 +14,7 @@ function ShowCloneUniversePage()
         $destino = (int)$_POST['destino'];
         
         if ($origen == $destino) {
-            $message = "<div style='color:#ff4444; font-weight:bold; padding:10px; background:#2a0000; border:1px solid #ff4444; border-radius:5px;'>❌ El universo Origen y Destino no pueden ser el mismo.</div>";
+            $message = "<div style='color:#ff4444; font-weight:bold; padding:10px; background:#2a0000; border:1px solid #ff4444; border-radius:5px;'> El universo Origen y Destino no pueden ser el mismo.</div>";
         } else {
             // Quitamos el límite de tiempo para que no se caiga el servidor
             set_time_limit(0); 
@@ -43,14 +43,14 @@ function procesarClonacion($origen, $destino)
     $dbName = !empty($_POST['db_name']) ? $_POST['db_name'] : (isset($GLOBALS['database']['dbname']) ? $GLOBALS['database']['dbname'] : '');
 
     if (empty($dbHost) || empty($dbUser) || empty($dbName)) {
-        return "<div style='color:#ff4444; padding:10px; background:#2a0000; border:1px solid #ff4444; border-radius:5px;'>❌ No se pudieron obtener las credenciales de la base de datos. Por favor, rellena los campos de conexión en el formulario.</div>";
+        return "<div style='color:#ff4444; padding:10px; background:#2a0000; border:1px solid #ff4444; border-radius:5px;'> No se pudieron obtener las credenciales de la base de datos. Por favor, rellena los campos de conexión en el formulario.</div>";
     }
 
     try {
         $pdo = new PDO("mysql:host=$dbHost;dbname=$dbName;charset=utf8mb4", $dbUser, $dbPass);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
-        return "<div style='color:#ff4444; padding:10px; background:#2a0000; border:1px solid #ff4444; border-radius:5px;'>❌ Error de conexión a la BD: " . $e->getMessage() . "</div>";
+        return "<div style='color:#ff4444; padding:10px; background:#2a0000; border:1px solid #ff4444; border-radius:5px;'> Error de conexión a la BD: " . $e->getMessage() . "</div>";
     }
     
     // --- LISTAS PARA EL RESUMEN ---
@@ -66,7 +66,7 @@ function procesarClonacion($origen, $destino)
     $tablas = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
     if (empty($tablas)) {
-        return "<div style='color:#ff4444;'>❌ No se encontraron tablas del Universo $origen.</div>";
+        return "<div style='color:#ff4444;'> No se encontraron tablas del Universo $origen.</div>";
     }
 
     // LISTA NEGRA DE TUS TABLAS (Vacías)
@@ -119,7 +119,7 @@ function procesarClonacion($origen, $destino)
 
         if (in_array($sufijo, $tablasIgnorar)) {
             $omitidas[] = $tablaNueva;
-            $log .= "<div style='color:#888;'>⏭️ Ignorada: $tablaNueva</div>";
+            $log .= "<div style='color:#888;'> Ignorada: $tablaNueva</div>";
             continue;
         }
 
@@ -130,14 +130,14 @@ function procesarClonacion($origen, $destino)
             if (!in_array($sufijo, $tablasVacias)) {
                 $pdo->exec("INSERT INTO {$tablaNueva} SELECT * FROM {$tablaVieja}");
                 $copiadas[] = $tablaNueva;
-                $log .= "<div style='color:#00ff00;'>✅ $tablaNueva (Copiada con datos)</div>";
+                $log .= "<div style='color:#00ff00;'> $tablaNueva (Copiada con datos)</div>";
             } else {
                 $copiadas[] = $tablaNueva; // También cuenta como copiada (pero vacía)
-                $log .= "<div style='color:#ffff00;'>🟢 $tablaNueva (Creada vacía)</div>";
+                $log .= "<div style='color:#ffff00;'> $tablaNueva (Creada vacía)</div>";
             }
         } catch (Exception $e) {
             $errores[] = $tablaNueva . " - " . $e->getMessage();
-            $log .= "<div style='color:#ff4444;'>❌ $tablaNueva (ERROR: " . $e->getMessage() . ")</div>";
+            $log .= "<div style='color:#ff4444;'> $tablaNueva (ERROR: " . $e->getMessage() . ")</div>";
         }
 
         // Forzar a que el navegador muestre el progreso en tiempo real
@@ -149,29 +149,29 @@ function procesarClonacion($origen, $destino)
     try {
         $pdo->exec("UPDATE uni{$destino}_config SET uni_name = 'Nuevo Universo {$destino}', game_disable = 1");
     } catch (Exception $e) {
-        $log .= "<div style='color:#ff4444;'>❌ Error al actualizar configuración: " . $e->getMessage() . "</div>";
+        $log .= "<div style='color:#ff4444;'> Error al actualizar configuración: " . $e->getMessage() . "</div>";
     }
 
     $log .= "</div>";
 
     // --- RESUMEN FINAL ---
     $log .= "<div style='margin-top:20px; padding:15px; background:rgba(0,224,255,0.1); border:1px solid #00e0ff; border-radius:8px;'>";
-    $log .= "<h4 style='color:#00e0ff; margin-top:0;'>📊 Resumen de la operación</h4>";
-    $log .= "<p style='color:#00ff00;'><b>✅ Tablas copiadas correctamente:</b> " . count($copiadas) . "</p>";
+    $log .= "<h4 style='color:#00e0ff; margin-top:0;'> Resumen de la operación</h4>";
+    $log .= "<p style='color:#00ff00;'><b> Tablas copiadas correctamente:</b> " . count($copiadas) . "</p>";
     if (count($copiadas) > 0) {
         $log .= "<ul style='color:#00ff00; margin-top:5px;'>";
         foreach ($copiadas as $t) { $log .= "<li>$t</li>"; }
         $log .= "</ul>";
     }
 
-    $log .= "<p style='color:#ff4444;'><b>❌ Tablas con errores:</b> " . count($errores) . "</p>";
+    $log .= "<p style='color:#ff4444;'><b> Tablas con errores:</b> " . count($errores) . "</p>";
     if (count($errores) > 0) {
         $log .= "<ul style='color:#ff4444; margin-top:5px;'>";
         foreach ($errores as $t) { $log .= "<li>$t</li>"; }
         $log .= "</ul>";
     }
 
-    $log .= "<p style='color:#888;'><b>⏭️ Tablas omitidas:</b> " . count($omitidas) . "</p>";
+    $log .= "<p style='color:#888;'><b> Tablas omitidas:</b> " . count($omitidas) . "</p>";
     if (count($omitidas) > 0) {
         $log .= "<ul style='color:#888; margin-top:5px;'>";
         foreach ($omitidas as $t) { $log .= "<li>$t</li>"; }

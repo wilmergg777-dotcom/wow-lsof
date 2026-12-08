@@ -1,15 +1,20 @@
 {block name="title" prepend}{$LNG.lm_faq}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ══════════════════════════════════════════════════════════════
    ASTROIO FAQ (default) v3.0 — Estilo Xnova (glassmorphism)
    Prefijo: .astrofaq_
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado vía overrides !important (core .content_page / .title)
      - Estilos extendidos para h2, ul, li, a del índice
-     - ⚠️ CRÍTICO: {foreach $LNG.questions} + {if is_numeric($questionID)} intactos
-     - ⚠️ CRÍTICO: href categoryID/questionID + class="left" intactos
+     - CRÍTICO: {foreach $LNG.questions} + {if is_numeric($questionID)} intactos
+     - CRÍTICO: href categoryID/questionID + class="left" intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <style>
@@ -186,4 +191,6 @@
 		</table>
 	</div>
 </div>
+</div>
+
 {/block}

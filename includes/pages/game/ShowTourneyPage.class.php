@@ -4,7 +4,7 @@
  *  2Moons
  *   by Jan-Otto Kröpke 2009-2016
  *
- * ✅ AstroIO v1.4 (PHP 8.2 — Fix Timer & Username):
+ * AstroIO v1.4 (PHP 8.2 — Fix Timer & Username):
  *   - Fix getUsername() inexistente reemplazado por helper interno.
  *   - Fix $timeLeft: aseguramos que el tiempo enviado al TPL no sea negativo.
  */

@@ -158,7 +158,7 @@ class QvaPay
     }
 
     /**
-     * 🆕 v1.1: Obtiene los promedios de tasas de cambio P2P por moneda.
+     * v1.1: Obtiene los promedios de tasas de cambio P2P por moneda.
      * Endpoint público (no requiere autenticación).
      * Devuelve un array asociativo con las monedas como claves.
      * Cada moneda tiene campos: name, average, average_buy, average_sell,

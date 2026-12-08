@@ -4,7 +4,7 @@
    v4.7 — NUEVO (Unificación con Mercado Cruzado)
    v4.8 — NUEVO (Soporte Cofres Climáticos)
    v4.9 — NUEVO (Mercado Negro de Colonias):
-      - Añadida pestaña "🏴‍☠️ Colonias"
+      - Añadida pestaña " Colonias"
       - Bloque {if $tab_active == 'colonies'} con:
         · Formulario publicar colonia
         · Tabla "mis colonias en venta"
@@ -1459,51 +1459,116 @@
 </style>
 
 
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 <div class="astromkt_wrap">
 <div class="astromkt_panel">
 
-	{* ===== HEADER ===== *}
-	{* ===== HEADER (v2.4.3 — estilo unificado Banco) ===== *}
-<div class="aui_hero">
-    <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-balance-scale"></i></div>
-        <div class="aui_hero_title">
-            <h2>Mercado Negro</h2>
-            <div class="sub">Compra &middot; Intercambia &middot; Vende</div>
-            <div class="aui_chips"><span class="aui_chip green"><i class="fas fa-money-bill-alt"></i> Saldo NTX-20: <b>{$balance_ntx}</b></span>
-			{if $balance_frozen != '0'}
-			<span class="aui_chip purple"><i class="fas fa-snowflake"></i> Congelado: <b>{$balance_frozen}</b></span>
-			{/if}
-			<span class="aui_chip gold"><i class="fas fa-chart-line"></i> Ofertas hoy: <b>{$offers_today} / {$daily_limit_txt}</b></span></div>
-        </div>
-    </div>
+	{* ===== HEADER (v2.5 — mini tienda web 3D, mismo estilo que la Tienda NTX-20) ===== *}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+{literal}
+<style>
+/* ═══ Sistema de comercio 3D: cabezal y navegación compartida (Tienda · Mercado · Banco · VIP) ═══ */
+.ws-shophead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+	padding:12px 16px; background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.ws-shophead .brand{font-weight:900; font-size:clamp(14px,3.4vw,17px); display:flex; align-items:center; gap:8px; color:#eaf2ff; flex-wrap:wrap}
+.ws-shophead .brand .dot{width:10px; height:10px; border-radius:50%; background:#ff7a18; box-shadow:0 0 10px #ff7a18}
+.ws-shophead .brand .brand-sub{font-style:normal; font-weight:600; font-size:clamp(10px,2.2vw,11.5px); color:#8fa3c8}
+.ws-shophead .wallet{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.ws-coins{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); font-weight:900;
+	padding:6px 12px; border-radius:999px; font-size:clamp(11.5px,2.6vw,12.5px); font-variant-numeric:tabular-nums;
+	display:inline-flex; align-items:center; gap:6px}
+.ws-chip{font-size:clamp(11px,2.4vw,12.5px); font-weight:700; padding:5px 12px; border-radius:999px; white-space:nowrap;
+	color:#8fa3c8; border:1px solid rgba(143,163,200,.35); background:rgba(10,16,32,.6);
+	display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.ws-chip.gold{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); border-color:transparent; box-shadow:0 0 12px rgba(255,209,102,.45)}
+.ws-chip.cyan{color:#7ee9ff; border-color:rgba(0,240,255,.4)}
+.ws-chip.off{color:#fb7185; border-color:rgba(251,113,133,.45)}
+.ws-cats{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.commnav{margin:0 0 14px; padding:12px 16px; border:1px solid rgba(143,163,200,.2); border-radius:14px;
+	background:#0d1124; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.ws-cat{font-size:clamp(11px,2.5vw,12.5px); font-weight:700; color:#8fa3c8; padding:6px 13px; border-radius:999px;
+	border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
+.ws-cat.here{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
+.commnav .ws-cat{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+
+/* ═══ Adaptación WAR 3D del Mercado Negro ═══ */
+.astromkt_panel{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.astromkt_section_title{color:#eaf2ff}
+.astromkt_tab{padding:8px 15px; background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:999px; transition:.2s}
+.astromkt_tab:hover{color:#fff; border-color:rgba(0,240,255,.5)}
+.astromkt_tab.active{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
+.astromkt_card{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.astromkt_card:hover{border-color:rgba(0,240,255,.55); box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 12px rgba(0,240,255,.18); transform:translateY(-4px)}
+.astromkt_cat{border-radius:999px; transition:.2s}
+.astromkt_field, .astromkt_input, .astromkt_search, .astromkt_sort{background:rgba(10,16,32,.65); border:1px solid rgba(143,163,200,.35); border-radius:10px; color:#eaf2ff}
+.astromkt_input::placeholder, .astromkt_search::placeholder{color:#8fa3c8}
+.astromkt_btn_full{border-radius:10px; font-weight:900;
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 5px 0 rgba(0,0,0,.45), 0 9px 20px rgba(0,0,0,.35)}
+.astromkt_btn_full--cyan{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018}
+.astromkt_btn_full--gold{background:linear-gradient(180deg,#ffe9a8,#ffd166 55%,#d9a013); color:#2c1c00}
+.astromkt_btn_full--green{background:linear-gradient(180deg,#a9ffc8,#4aff88 55%,#1fae5c); color:#032012}
+.astromkt_btn_full--purple{background:linear-gradient(180deg,#cdb4ff,#8b5cf6 55%,#5b34b8); color:#fff}
+.astromkt_btn_full--disabled{background:linear-gradient(180deg,#2a3352,#1a2142); color:#8fa3c8; box-shadow:none; cursor:not-allowed}
+.astromkt_box{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.astromkt_hrow{background:rgba(18,23,51,.85); border:1px solid rgba(143,163,200,.25); border-radius:12px}
+.astromkt_widget{background:rgba(18,23,51,.85); border:1px solid rgba(143,163,200,.25); border-radius:14px}
+.astromkt_empty{color:#8fa3c8}
+.astromkt_counter{color:#8fa3c8}
+.astromkt_imgwrap img, .astromkt_imgwrap svg{max-width:84%; max-height:86%; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.astromkt_card:hover .astromkt_imgwrap svg{transform:scale(1.08)}
+.astromkt_box_img img, .astromkt_box_img svg{max-width:72%; max-height:72%; filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.astromkt_trend_img img, .astromkt_trend_img svg{width:26px; height:26px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.astromkt_hrow_img img, .astromkt_hrow_img svg{max-width:88%; max-height:88%}
+@media (max-width:520px){ .commnav{padding:8px 9px} .astromkt_panel{padding:11px} }
+</style>
+{/literal}
+
+<div class="ws-shophead">
+	<span class="brand"><span class="dot"></span> Mercado Negro <em class="brand-sub">Compra · Intercambia · Vende</em></span>
+	<span class="wallet">
+		<span class="ws-coins"><svg class="mico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.5 9.3a3.6 3.6 0 0 0-5 0c-1.4 1.5.7 2.7 2.5 2.7s3.9 1.2 2.5 2.7a3.6 3.6 0 0 1-5 0"/></svg> {$balance_ntx} NTX-20</span>
+		{if $balance_frozen != '0'}<span class="ws-chip cyan">Congelado: {$balance_frozen}</span>{/if}
+		<span class="ws-chip">Ofertas hoy: {$offers_today} / {$daily_limit_txt}</span>
+	</span>
+</div>
+
+	{* ===== NAVEGACIÓN DEL SISTEMA DE COMERCIO (Tienda · Mercado · Banco · VIP) ===== *}
+<div class="ws-cats commnav">
+	{if isModuleAvailable($smarty.const.MODULE_SHOP)}<a href="game.php?page=shop" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Tienda NTX-20</a>{/if}
+	<a href="game.php?page=market" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.9.7-2 1-3 1s-2.1-.3-3-1Z"/><path d="m16 16 3-8 3 8c-.9.7-2 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10"/></svg> Mercado</a>
+	{if isModuleAvailable($smarty.const.MODULE_WALLET)}<a href="game.php?page=wallet" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Banco</a>{/if}
+	{if isModuleAvailable($smarty.const.MODULE_VIP)}<a href="game.php?page=vip" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP Prime</a>{/if}
 </div>
 
 	{* ===== FEEDBACK ===== *}
 	{if $feedback_ok}
-		<div class="astromkt_feedback ok">✅ {$feedback_ok}</div>
+		<div class="astromkt_feedback ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> {$feedback_ok}</div>
 	{/if}
 	{if $feedback_error}
 		{if $feedback_error_type == 'autocancelled'}
-			<div class="astromkt_feedback warn">⚠️ {$feedback_error}</div>
+			<div class="astromkt_feedback warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> {$feedback_error}</div>
 		{else}
-			<div class="astromkt_feedback err">⚠️ {$feedback_error}</div>
+			<div class="astromkt_feedback err"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> {$feedback_error}</div>
 		{/if}
 	{/if}
 
 	{* ===== TABS ===== *}
 	<div class="astromkt_tabs">
-		<a href="game.php?page=market&tab=explore" class="astromkt_tab {if $tab_active=='explore'}active{/if}">🔍 Explorar</a>
-		<a href="game.php?page=market&tab=sell"    class="astromkt_tab {if $tab_active=='sell'}active{/if}">➕ Vender</a>
-		<a href="game.php?page=market&tab=buy"     class="astromkt_tab {if $tab_active=='buy'}active{/if}">🛒 Comprar</a>
-		<a href="game.php?page=market&tab=boxes"   class="astromkt_tab {if $tab_active=='boxes'}active{/if}">📦 Cajas</a>
-		<a href="game.php?page=market&tab=trends"  class="astromkt_tab {if $tab_active=='trends'}active{/if}">📈 Tendencias</a>
-		<a href="game.php?page=market&tab=mine"    class="astromkt_tab {if $tab_active=='mine'}active{/if}">📋 Mis Listados</a>
-		<a href="game.php?page=market&tab=history" class="astromkt_tab {if $tab_active=='history'}active{/if}">📜 Historial</a>
-		<a href="game.php?page=market&tab=colonies" class="astromkt_tab astromkt_tab--colonies {if $tab_active=='colonies'}active{/if}">🏴‍☠️ Colonias</a>
+		<a href="game.php?page=market&tab=explore" class="astromkt_tab {if $tab_active=='explore'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Explorar</a>
+		<a href="game.php?page=market&tab=sell"    class="astromkt_tab {if $tab_active=='sell'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Vender</a>
+		<a href="game.php?page=market&tab=buy"     class="astromkt_tab {if $tab_active=='buy'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</a>
+		<a href="game.php?page=market&tab=boxes"   class="astromkt_tab {if $tab_active=='boxes'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Cajas</a>
+		<a href="game.php?page=market&tab=trends"  class="astromkt_tab {if $tab_active=='trends'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Tendencias</a>
+		<a href="game.php?page=market&tab=mine"    class="astromkt_tab {if $tab_active=='mine'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Mis Listados</a>
+		<a href="game.php?page=market&tab=history" class="astromkt_tab {if $tab_active=='history'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
+		<a href="game.php?page=market&tab=colonies" class="astromkt_tab astromkt_tab--colonies {if $tab_active=='colonies'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Colonias</a>
 		
 		{* BOTÓN DE UNIFICACIÓN AL MERCADO INTERNACIONAL *}
-		<a href="game.php?page=crossmarket" class="astromkt_tab astromkt_tab--cross">🌐 Mercado Internacional</a>
+		<a href="game.php?page=crossmarket" class="astromkt_tab astromkt_tab--cross"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Mercado Internacional</a>
 	</div>
 
 	{* ============================================================
@@ -1512,10 +1577,10 @@
 	{if $tab_active == 'explore'}
 		{if $widget.top_sold || $widget.top_demanded}
 		<div class="astromkt_widget">
-			<div class="astromkt_widget_title">🔥 Tendencias hoy</div>
+			<div class="astromkt_widget_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 3z"/></svg> Tendencias hoy</div>
 			{if $widget.top_sold}
 			<div class="astromkt_widget_item">
-				<span class="name">💰 Más vendido:</span>
+				<span class="name"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Más vendido:</span>
 				<span class="val">{$widget.top_sold.name} ({$widget.top_sold.total})</span>
 				<span class="astromkt_trend_{$widget.top_sold.trend.class}">
 					{$widget.top_sold.trend.icon} {$widget.top_sold.trend.pct}%
@@ -1524,7 +1589,7 @@
 			{/if}
 			{if $widget.top_demanded}
 			<div class="astromkt_widget_item">
-				<span class="name">🔥 Más demandado:</span>
+				<span class="name"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 3z"/></svg> Más demandado:</span>
 				<span class="val">{$widget.top_demanded.name} ({$widget.top_demanded.total})</span>
 				<span class="astromkt_trend_{$widget.top_demanded.trend.class}">
 					{$widget.top_demanded.trend.icon} {$widget.top_demanded.trend.pct}%
@@ -1537,19 +1602,19 @@
 		<form method="get" action="game.php" class="astromkt_filters">
 			<input type="hidden" name="page" value="market">
 			<input type="hidden" name="tab" value="explore">
-			<input type="text" name="q" value="{$filters.q}" placeholder="🔍 Buscar por ítem o vendedor..." class="astromkt_search">
+			<input type="text" name="q" value="{$filters.q}" placeholder="Buscar por ítem o vendedor..." class="astromkt_search">
 			<div class="astromkt_cats">
 				<a href="game.php?page=market&tab=explore&cat=all"          class="astromkt_cat {if $filters.cat=='all'}active{/if}">Todos</a>
 				<a href="game.php?page=market&tab=explore&cat=resource"     class="astromkt_cat {if $filters.cat=='resource'}active{/if}">Recursos</a>
 				<a href="game.php?page=market&tab=explore&cat=ship"         class="astromkt_cat {if $filters.cat=='ship'}active{/if}">Naves</a>
 				<a href="game.php?page=market&tab=explore&cat=defense"      class="astromkt_cat {if $filters.cat=='defense'}active{/if}">Defensas</a>
 				<a href="game.php?page=market&tab=explore&cat=box"          class="astromkt_cat {if $filters.cat=='box'}active{/if}">Cofres</a>
-				<a href="game.php?page=market&tab=explore&cat=improvement"  class="astromkt_cat {if $filters.cat=='improvement'}active{/if}">🔧 Mejoras</a>
+				<a href="game.php?page=market&tab=explore&cat=improvement"  class="astromkt_cat {if $filters.cat=='improvement'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> Mejoras</a>
 			</div>
 			<select name="sort" class="astromkt_sort" onchange="this.form.submit()">
 				<option value="recent"     {if $filters.sort=='recent'}selected{/if}>Más recientes</option>
-				<option value="price_asc"  {if $filters.sort=='price_asc'}selected{/if}>Precio ↑</option>
-				<option value="price_desc" {if $filters.sort=='price_desc'}selected{/if}>Precio ↓</option>
+				<option value="price_asc"  {if $filters.sort=='price_asc'}selected{/if}>Precio <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></option>
+				<option value="price_desc" {if $filters.sort=='price_desc'}selected{/if}>Precio <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></option>
 				<option value="expires"    {if $filters.sort=='expires'}selected{/if}>Expira antes</option>
 			</select>
 			<button type="submit" class="astromkt_cat">Buscar</button>
@@ -1565,29 +1630,20 @@
 			{foreach $offers as $o}
 			<div class="astromkt_card {if $o.is_admin}is-admin{/if}{if $o.is_improvement} is-improvement{/if}{if $o.item_type == 'container' || $o.item_type == 'box_climate'} is-container{/if}">
 				<div class="astromkt_imgwrap">
-					{if $o.item_type == 'metal'}
-						<img src="styles/theme/gow/mercado/metal.gif" alt="{$o.item_name}">
-					{elseif $o.item_type == 'crystal'}
-						<img src="styles/theme/gow/mercado/cristal.gif" alt="{$o.item_name}">
-					{elseif $o.item_type == 'deuterium'}
-						<img src="styles/theme/gow/mercado/dulterio.gif" alt="{$o.item_name}">
-					{elseif $o.item_type == 'dark_matter' || $o.item_type == 'mo'}
-						<img src="styles/theme/gow/mercado/materia oscura.gif" alt="{$o.item_name}">
-					{else}
-						<img src="{$o.image}" alt="{$o.item_name}">
-					{/if}
+					{*$ v2.7 — arte por código (mismo estilo que la Tienda NTX-20) *}
+					{$o.arte nofilter}
 					{if $o.is_admin}
-						<span class="astromkt_badge_tl admin">🛡️ ADMIN</span>
+						<span class="astromkt_badge_tl admin"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> ADMIN</span>
 					{elseif $o.is_buy}
 						<span class="astromkt_badge_tl buy">COMPRA</span>
 					{elseif $o.is_improvement}
-						<span class="astromkt_badge_tl improvement">🔧 {$o.category}</span>
+						<span class="astromkt_badge_tl improvement"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> {$o.category}</span>
 					{else}
 						<span class="astromkt_badge_tl {$o.item_type}">{$o.category}</span>
 					{/if}
 					<span class="astromkt_badge_tr">x{$o.amount_fmt}</span>
 					{if !$o.is_admin}
-						<span class="astromkt_timer_badge {$o.timer_cls}" data-expires="{$o.expires}" data-duration="{$o.duration}">⏱ {$o.timer_text}</span>
+						<span class="astromkt_timer_badge {$o.timer_cls}" data-expires="{$o.expires}" data-duration="{$o.duration}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$o.timer_text}</span>
 					{/if}
 				</div>
 				<div class="astromkt_body">
@@ -1598,7 +1654,7 @@
 					{if $o.is_improvement && $o.stat_text}
 						<span class="astromkt_stat_text {if $o.item_cat == 'defense'}defense{/if}">
 							{$o.stat_text}
-							{if $o.item_cat == 'ship'} · 🚀 NAVE{else} · 🛡️ DEF{/if}
+							{if $o.item_cat == 'ship'} · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> NAVE{else} · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> DEF{/if}
 						</span>
 					{/if}
 					<div class="astromkt_price_row">
@@ -1610,24 +1666,24 @@
 						</div>
 					{/if}
 					{if $o.is_mine && !$o.is_buy && !$o.is_admin && $o.show_fee_info}
-						<div class="astromkt_total_text">✅ Recibirás al vender: <b style="color:#66ff99;">{$o.net_receive_fmt} NTX-20</b></div>
+						<div class="astromkt_total_text"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Recibirás al vender: <b style="color:#66ff99;">{$o.net_receive_fmt} NTX-20</b></div>
 					{elseif !$o.is_mine && $o.is_buy && !$o.is_admin && $o.show_fee_info}
-						<div class="astromkt_total_text">✅ Recibirás si aceptás: <b style="color:#66ff99;">{$o.net_receive_fmt} NTX-20</b></div>
+						<div class="astromkt_total_text"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Recibirás si aceptás: <b style="color:#66ff99;">{$o.net_receive_fmt} NTX-20</b></div>
 					{else}
 						<div class="astromkt_total_text">Total a pagar: <b>{$o.buyer_pays_fmt} NTX-20</b></div>
 					{/if}
 					{if $o.is_mine}
 						<span class="astromkt_btn_full astromkt_btn_full--disabled">Tu oferta</span>
 					{elseif $o.is_buy}
-						<a href="game.php?page=market&mode=fulfill&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--green" onclick="return confirm('¿Entregar {$o.amount_fmt} x {$o.item_name}?');">💰 Aceptar</a>
+						<a href="game.php?page=market&mode=fulfill&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--green" onclick="return confirm('¿Entregar {$o.amount_fmt} x {$o.item_name}?');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Aceptar</a>
 					{elseif $o.is_admin}
-						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--gold" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');">🛒 Comprar</a>
+						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--gold" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</a>
 					{elseif $o.item_type == 'ship' || $o.item_type == 'defense'}
-						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--green" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');">🛒 Comprar</a>
+						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--green" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</a>
 					{elseif $o.item_type == 'box' || $o.item_type == 'mo' || $o.is_improvement || $o.item_type == 'container' || $o.item_type == 'box_climate'}
-						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--purple" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');">🛒 Comprar</a>
+						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--purple" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</a>
 					{else}
-						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--cyan" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');">🛒 Comprar</a>
+						<a href="game.php?page=market&mode=buy&id={$o.offer_id}" class="astromkt_btn_full astromkt_btn_full--cyan" onclick="return confirm('¿Comprar {$o.item_name} por {$o.buyer_pays_fmt} NTX-20?');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar</a>
 					{/if}
 				</div>
 			</div>
@@ -1643,7 +1699,7 @@
 		</div>
 		{/if}
 		{else}
-			<div class="astromkt_empty">😕 No hay ofertas disponibles con esos filtros.</div>
+			<div class="astromkt_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 9.5h.01M15.5 9.5h.01"/><path d="M9 16c1-.8 2-1 3-1s2 .2 3 1"/></svg> No hay ofertas disponibles con esos filtros.</div>
 		{/if}
 	{/if}
 
@@ -1652,15 +1708,15 @@
 	   ============================================================ *}
 	{if $tab_active == 'sell'}
 		<div class="astromkt_form">
-			<div class="astromkt_section_title">➕ Publicar Oferta de Venta</div>
+			<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Publicar Oferta de Venta</div>
 			{if $warning_no_storage}
 			<div class="astromkt_warning_banner">
-				<span class="astromkt_warning_icon">⚠️</span> <b>ATENCIÓN:</b> {$warning_text}
+				<span class="astromkt_warning_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span> <b>ATENCIÓN:</b> {$warning_text}
 			</div>
 			{/if}
-			<div class="astromkt_hint--miles" style="margin-bottom:16px;">💡 <b>Publicar es GRATIS.</b> La comisión se descuenta solo cuando alguien compre tu oferta.</div>
+			<div class="astromkt_hint--miles" style="margin-bottom:16px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> <b>Publicar es GRATIS.</b> La comisión se descuenta solo cuando alguien compre tu oferta.</div>
 			{if $offers_remaining == 0}
-				<div class="astromkt_feedback err">⚠️ Has alcanzado el límite diario de ofertas. Hazte <a href="game.php?page=vip" style="color:#ff88aa;">⭐ VIP</a> para más.</div>
+				<div class="astromkt_feedback err"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Has alcanzado el límite diario de ofertas. Hazte <a href="game.php?page=vip" style="color:#ff88aa;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP</a> para más.</div>
 			{/if}
 			<form method="post" action="game.php?page=market&mode=publishSell" id="astromktSellForm">
 				<input type="hidden" name="item_type" id="sellItemType" value="metal">
@@ -1670,7 +1726,7 @@
 					<label>¿Qué quieres vender?</label>
 					<select id="sellType" class="astromkt_select">
 						<option value="">--- Selecciona un recurso ---</option>
-						<optgroup label="💎 Recursos">
+						<optgroup label="Recursos">
 							{foreach $sell_items as $item}
 								{if $item.type == 'metal' || $item.type == 'crystal' || $item.type == 'deuterium' || $item.type == 'norium' || $item.type == 'germanium'}
 									<option value="{$item.type}|{$item.id}" data-avail="{$item.available}" data-name="{$item.name}" data-pen="0" data-resource="1">{$item.name} ({$item.available|number_format:0:',':'.'})</option>
@@ -1679,21 +1735,21 @@
 								{/if}
 							{/foreach}
 						</optgroup>
-						<optgroup label="🚀 Naves">
+						<optgroup label="Naves">
 							{foreach $sell_items as $item}
 								{if $item.type == 'ship'}
 									<option value="{$item.type}|{$item.id}" data-avail="{$item.available}" data-name="{$item.name}" data-pen="0" data-resource="0">{$item.name} ({$item.available|number_format:0:',':'.'})</option>
 								{/if}
 							{/foreach}
 						</optgroup>
-						<optgroup label="🛡️ Defensas">
+						<optgroup label="Defensas">
 							{foreach $sell_items as $item}
 								{if $item.type == 'defense'}
 									<option value="{$item.type}|{$item.id}" data-avail="{$item.available}" data-name="{$item.name}" data-pen="0" data-resource="0">{$item.name} ({$item.available|number_format:0:',':'.'})</option>
 								{/if}
 							{/foreach}
 						</optgroup>
-						<optgroup label="📦 Cofres">
+						<optgroup label="Cofres">
 							{foreach $sell_items as $item}
 								{if $item.type == 'box' || $item.type == 'container' || $item.type == 'box_climate'}
 									<option value="{$item.type}|{$item.id}" data-avail="{$item.available}" data-name="{$item.name}" data-pen="0" data-resource="0">{$item.name} ({$item.available|number_format:0:',':'.'})</option>
@@ -1701,10 +1757,10 @@
 							{/foreach}
 						</optgroup>
 						{if $has_improvements}
-						<optgroup label="🔧 Mejoras">
+						<optgroup label="Mejoras">
 							{foreach $improvement_items as $imp}
 								<option value="improvement|{$imp.id}" data-avail="{$imp.available}" data-name="{$imp.name}" data-pen="{$imp.is_penalized}" data-cat="{$imp.category}" data-stat="{$imp.stat_text}" data-resource="0">
-									{if $imp.category == 'ship'}🚀{else}🛡️{/if} {$imp.name} ({$imp.available}) — {$imp.stat_text}
+									{if $imp.category == 'ship'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg>{/if} {$imp.name} ({$imp.available}) — {$imp.stat_text}
 								</option>
 							{/foreach}
 						</optgroup>
@@ -1721,12 +1777,12 @@
 						<button type="button" onclick="astromkt_setAmount(1)">MAX</button>
 					</div>
 					<div class="astromkt_hint">Disponible: <b id="sellAvail">0</b></div>
-					<div class="astromkt_hint--miles" id="sellMilesHint" style="display:none;">💡 <b>Recursos en miles:</b> Escribe <b>1</b> para vender <b>1.000 unidades</b>, <b>10</b> para <b>10.000</b>, etc.</div>
+					<div class="astromkt_hint--miles" id="sellMilesHint" style="display:none;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> <b>Recursos en miles:</b> Escribe <b>1</b> para vender <b>1.000 unidades</b>, <b>10</b> para <b>10.000</b>, etc.</div>
 				</div>
 				<div class="astromkt_field">
 					<label>Precio (NTX-20)</label>
 					<div class="astromkt_row"><input type="number" name="price_ntx" id="sellPrice" min="1" value="1" class="astromkt_input"></div>
-					<div class="astromkt_quick"><button type="button" onclick="astromkt_suggestPrice()">💡 Sugerir precio</button></div>
+					<div class="astromkt_quick"><button type="button" onclick="astromkt_suggestPrice()"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Sugerir precio</button></div>
 					<div class="astromkt_hint" id="sellPriceHint">Precio mínimo: calculando...</div>
 				</div>
 				<div class="astromkt_field">
@@ -1741,9 +1797,9 @@
 					<div class="astromkt_summary_row"><span>Precio de venta:</span><span id="sumPrice">1 NTX-20</span></div>
 					<div class="astromkt_summary_row"><span>Comisión al vender:</span><span id="sumFee" style="color:#ef4444;">-0 NTX-20</span></div>
 					<div class="astromkt_summary_row total"><span>Recibirás al vender:</span><span id="sumNet">1 NTX-20</span></div>
-					<div class="astromkt_summary_note">💰 Publicar es gratis. La comisión se cobra solo al vender.</div>
+					<div class="astromkt_summary_note"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Publicar es gratis. La comisión se cobra solo al vender.</div>
 				</div>
-				<button type="submit" class="astromkt_submit" {if $offers_remaining == 0}disabled{/if}>✅ Publicar Oferta (Gratis)</button>
+				<button type="submit" class="astromkt_submit" {if $offers_remaining == 0}disabled{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Publicar Oferta (Gratis)</button>
 			</form>
 		</div>
 	{/if}
@@ -1753,15 +1809,15 @@
 	   ============================================================ *}
 	{if $tab_active == 'buy'}
 		<div class="astromkt_form">
-			<div class="astromkt_section_title">🛒 Publicar Orden de Compra</div>
+			<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Publicar Orden de Compra</div>
 			{if $warning_no_storage}
 			<div class="astromkt_warning_banner">
-				<span class="astromkt_warning_icon">⚠️</span> <b>ATENCIÓN:</b> {$warning_text}
+				<span class="astromkt_warning_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span> <b>ATENCIÓN:</b> {$warning_text}
 			</div>
 			{/if}
-			<div class="astromkt_hint--miles" style="margin-bottom:16px;">💡 <b>Publicar es GRATIS.</b> La comisión la paga el aceptador cuando te entregue el ítem.</div>
+			<div class="astromkt_hint--miles" style="margin-bottom:16px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> <b>Publicar es GRATIS.</b> La comisión la paga el aceptador cuando te entregue el ítem.</div>
 			{if $offers_remaining == 0}
-				<div class="astromkt_feedback err">⚠️ Has alcanzado el límite diario. Hazte <a href="game.php?page=vip" style="color:#ff88aa;">⭐ VIP</a> para más.</div>
+				<div class="astromkt_feedback err"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Has alcanzado el límite diario. Hazte <a href="game.php?page=vip" style="color:#ff88aa;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP</a> para más.</div>
 			{/if}
 			<form method="post" action="game.php?page=market&mode=publishBuy" id="astromktBuyForm">
 				<input type="hidden" name="item_type" id="buyItemType" value="metal">
@@ -1770,7 +1826,7 @@
 					<label>Quiero comprar</label>
 					<select id="buyType" class="astromkt_select">
 						<option value="">--- Selecciona un recurso ---</option>
-						<optgroup label="💎 Recursos">
+						<optgroup label="Recursos">
 							{foreach $buy_items as $item}
 								{if $item.type == 'metal' || $item.type == 'crystal' || $item.type == 'deuterium' || $item.type == 'norium' || $item.type == 'germanium'}
 									<option value="{$item.type}|{$item.id}" data-name="{$item.name}" data-resource="1">{$item.name}</option>
@@ -1779,21 +1835,21 @@
 								{/if}
 							{/foreach}
 						</optgroup>
-						<optgroup label="🚀 Naves">
+						<optgroup label="Naves">
 							{foreach $buy_items as $item}
 								{if $item.type == 'ship'}
 									<option value="{$item.type}|{$item.id}" data-name="{$item.name}" data-resource="0">{$item.name}</option>
 								{/if}
 							{/foreach}
 						</optgroup>
-						<optgroup label="🛡️ Defensas">
+						<optgroup label="Defensas">
 							{foreach $buy_items as $item}
 								{if $item.type == 'defense'}
 									<option value="{$item.type}|{$item.id}" data-name="{$item.name}" data-resource="0">{$item.name}</option>
 								{/if}
 							{/foreach}
 						</optgroup>
-						<optgroup label="📦 Cofres">
+						<optgroup label="Cofres">
 							{foreach $buy_items as $item}
 								{if $item.type == 'box' || $item.type == 'container' || $item.type == 'box_climate'}
 									<option value="{$item.type}|{$item.id}" data-name="{$item.name}" data-resource="0">{$item.name}</option>
@@ -1801,10 +1857,10 @@
 							{/foreach}
 						</optgroup>
 						{if $has_improvement_catalog}
-						<optgroup label="🔧 Mejoras">
+						<optgroup label="Mejoras">
 							{foreach $improvement_catalog as $imp}
 								<option value="improvement|{$imp.id}" data-name="{$imp.name}" data-resource="0">
-									{if $imp.category == 'ship'}🚀{else}🛡️{/if} {$imp.name} — {$imp.stat_text}
+									{if $imp.category == 'ship'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg>{/if} {$imp.name} — {$imp.stat_text}
 								</option>
 							{/foreach}
 						</optgroup>
@@ -1814,7 +1870,7 @@
 				<div class="astromkt_field">
 					<label id="buyAmountLabel">Cantidad</label>
 					<input type="number" name="amount" id="buyAmount" min="1" value="1" class="astromkt_input">
-					<div class="astromkt_hint--miles" id="buyMilesHint" style="display:none;">💡 <b>Recursos en miles:</b> Escribe <b>1</b> para comprar <b>1.000 unidades</b>, <b>10</b> para <b>10.000</b>, etc.</div>
+					<div class="astromkt_hint--miles" id="buyMilesHint" style="display:none;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> <b>Recursos en miles:</b> Escribe <b>1</b> para comprar <b>1.000 unidades</b>, <b>10</b> para <b>10.000</b>, etc.</div>
 				</div>
 				<div class="astromkt_field">
 					<label>Precio que ofrezco (NTX-20)</label>
@@ -1832,9 +1888,9 @@
 				<div class="astromkt_summary">
 					<div class="astromkt_summary_row"><span>Saldo disponible:</span><span>{$balance_available} NTX-20</span></div>
 					<div class="astromkt_summary_row total"><span>Se verificará al ejecutar:</span><span id="buyFrozen">1 NTX-20</span></div>
-					<div class="astromkt_summary_note">💰 Publicar es gratis. El NTX-20 sigue en tu cuenta y se verifica al momento en que alguien acepte tu orden. La comisión la paga el vendedor que te entregue el ítem.</div>
+					<div class="astromkt_summary_note"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Publicar es gratis. El NTX-20 sigue en tu cuenta y se verifica al momento en que alguien acepte tu orden. La comisión la paga el vendedor que te entregue el ítem.</div>
 				</div>
-				<button type="submit" class="astromkt_submit buy" {if $offers_remaining == 0}disabled{/if}>💰 Publicar Orden de Compra</button>
+				<button type="submit" class="astromkt_submit buy" {if $offers_remaining == 0}disabled{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Publicar Orden de Compra</button>
 			</form>
 		</div>
 	{/if}
@@ -1843,38 +1899,34 @@
 	   PESTAÑA CAJAS
 	   ============================================================ *}
 	{if $tab_active == 'boxes'}
-		<div class="astromkt_section_title">📦 Cajas de Suministro</div>
+		<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Cajas de Suministro</div>
 		<div class="astromkt_boxes">
 			{foreach $boxes as $box}
 			<div class="astromkt_box {$box.color}">
-				<div class="astromkt_box_img"><img src="{$box.image}" alt="{$box.name}"></div>
+				<div class="astromkt_box_img">{$box.arte nofilter}</div>
 				<div class="astromkt_box_name">{$box.name}</div>
 				<div class="astromkt_box_desc">{$box.desc}</div>
 				<div class="astromkt_box_count">x{$box.count}</div>
 			</div>
 			{/foreach}
 		</div>
-		<div class="astromkt_empty">💡 Las cajas se pueden vender o comprar en el mercado. ¡Próximamente abrir cajas!</div>
+		<div class="astromkt_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Las cajas se pueden vender o comprar en el mercado. ¡Próximamente abrir cajas!</div>
 	{/if}
 
 	{* ============================================================
 	   PESTAÑA TENDENCIAS
 	   ============================================================ *}
 	{if $tab_active == 'trends'}
-		<div class="astromkt_section_title">📈 Tendencias del Mercado (7 días)</div>
+		<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Tendencias del Mercado (7 días)</div>
 		<div class="astromkt_trends_grid">
 			<div class="astromkt_trend_box">
-				<div class="astromkt_trend_head">💰 Más vendidos</div>
+				<div class="astromkt_trend_head"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Más vendidos</div>
 				{if $top_sold|@count > 0}
 					{foreach $top_sold as $i => $t}
 					<div class="astromkt_trend_row">
 						<span class="astromkt_trend_pos">{$i+1}.</span>
 						<span class="astromkt_trend_img">
-							{if isset($t.item_type) && $t.item_type == 'metal'}<img src="styles/theme/gow/mercado/metal.gif">
-							{elseif isset($t.item_type) && $t.item_type == 'crystal'}<img src="styles/theme/gow/mercado/cristal.gif">
-							{elseif isset($t.item_type) && $t.item_type == 'deuterium'}<img src="styles/theme/gow/mercado/dulterio.gif">
-							{elseif isset($t.item_type) && ($t.item_type == 'dark_matter' || $t.item_type == 'mo')}<img src="styles/theme/gow/mercado/materia oscura.gif">
-							{else}<img src="{$t.image}">{/if}
+							{$t.arte nofilter}
 						</span>
 						<span class="astromkt_trend_name">{$t.item_name}</span>
 						<span class="astromkt_trend_bar"><span class="astromkt_trend_fill" style="width:{$t.pct}%"></span></span>
@@ -1884,17 +1936,13 @@
 				{else}<div class="astromkt_empty">Sin datos aún</div>{/if}
 			</div>
 			<div class="astromkt_trend_box">
-				<div class="astromkt_trend_head">🔥 Más demandados</div>
+				<div class="astromkt_trend_head"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 3z"/></svg> Más demandados</div>
 				{if $top_demanded|@count > 0}
 					{foreach $top_demanded as $i => $t}
 					<div class="astromkt_trend_row">
 						<span class="astromkt_trend_pos">{$i+1}.</span>
 						<span class="astromkt_trend_img">
-							{if isset($t.item_type) && $t.item_type == 'metal'}<img src="styles/theme/gow/mercado/metal.gif">
-							{elseif isset($t.item_type) && $t.item_type == 'crystal'}<img src="styles/theme/gow/mercado/cristal.gif">
-							{elseif isset($t.item_type) && $t.item_type == 'deuterium'}<img src="styles/theme/gow/mercado/dulterio.gif">
-							{elseif isset($t.item_type) && ($t.item_type == 'dark_matter' || $t.item_type == 'mo')}<img src="styles/theme/gow/mercado/materia oscura.gif">
-							{else}<img src="{$t.image}">{/if}
+							{$t.arte nofilter}
 						</span>
 						<span class="astromkt_trend_name">{$t.item_name}</span>
 						<span class="astromkt_trend_bar"><span class="astromkt_trend_fill" style="width:{$t.pct}%"></span></span>
@@ -1907,7 +1955,7 @@
 		{if $chart_item}
 		<div class="astromkt_chart_box">
 			<div class="astromkt_chart_head">
-				<div style="font-weight:800; color:#00e0ff; font-size:13px;">📊 Evolución de precios: <b style="color:#fff;">{$chart_item.name}</b></div>
+				<div style="font-weight:800; color:#00e0ff; font-size:13px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Evolución de precios: <b style="color:#fff;">{$chart_item.name}</b></div>
 				<select class="astromkt_sort" onchange="location.href='game.php?page=market&tab=trends&ct='+this.value.split('|')[0]+'&ci='+this.value.split('|')[1];">
 					{foreach $trendable_items as $t}
 						<option value="{$t.item_type}|{$t.item_id}" {if $t.item_type==$chart_item.type && $t.item_id==$chart_item.id}selected{/if}>{$t.item_name}</option>
@@ -1927,13 +1975,13 @@
 	   PESTAÑA MIS LISTADOS
 	   ============================================================ *}
 	{if $tab_active == 'mine'}
-		<div class="astromkt_section_title">📋 Mis Listados ({$my_offers|@count})</div>
+		<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Mis Listados ({$my_offers|@count})</div>
 		{if $my_offers|@count > 0}
 			{foreach $my_offers as $o}
 			<div class="astromkt_mycard astromkt_mycard--{$o.urgency}{if $o.is_autocancelled} astromkt_mycard--autocancelled{/if}">
 				<div class="astromkt_myhead">
 					{if $o.status == 'active'}
-						<span class="astromkt_timer_badge {$o.timer_cls}" style="position:static;" data-expires="{$o.expires}" data-duration="{$o.duration}">⏱ {$o.timer_text}</span>
+						<span class="astromkt_timer_badge {$o.timer_cls}" style="position:static;" data-expires="{$o.expires}" data-duration="{$o.duration}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$o.timer_text}</span>
 					{else}
 						<span class="astromkt_status_badge {$o.status}">{$o.status_label}</span>
 					{/if}
@@ -1942,28 +1990,24 @@
 				</div>
 				<div style="display:flex; gap:14px; align-items:center;">
 					<div class="astromkt_imgwrap" style="width:90px; height:90px; border-radius:10px; flex-shrink:0;">
-						{if $o.item_type == 'metal'}<img src="styles/theme/gow/mercado/metal.gif" style="max-height:75px;">
-						{elseif $o.item_type == 'crystal'}<img src="styles/theme/gow/mercado/cristal.gif" style="max-height:75px;">
-						{elseif $o.item_type == 'deuterium'}<img src="styles/theme/gow/mercado/dulterio.gif" style="max-height:75px;">
-						{elseif $o.item_type == 'dark_matter' || $o.item_type == 'mo'}<img src="styles/theme/gow/mercado/materia oscura.gif" style="max-height:75px;">
-						{else}<img src="{$o.image}" style="max-height:75px;">{/if}
+						{$o.arte nofilter}
 					</div>
 					<div style="flex:1;">
 						<div class="astromkt_name">{$o.item_name}</div>
 						<div style="color:#00e0ff; font-weight:800; font-family:'Courier New', monospace; font-size:18px; text-shadow: 0 0 12px rgba(0,224,255,0.4);">{$o.price_fmt} NTX-20</div>
 						{if $o.is_admin}
-							<div style="font-size:11px; color:#fbbf24; margin-top:4px;">🛡️ Oferta admin — sin comisión</div>
+							<div style="font-size:11px; color:#fbbf24; margin-top:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Oferta admin — sin comisión</div>
 						{elseif $o.is_buy}
-							<div style="font-size:11px; color:#94a3b8; margin-top:4px;">💰 Orden de compra — el aceptador pagará {$o.fee_pct}% de comisión</div>
+							<div style="font-size:11px; color:#94a3b8; margin-top:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Orden de compra — el aceptador pagará {$o.fee_pct}% de comisión</div>
 						{elseif $o.show_fee_info}
 							<div style="font-size:11px; color:#94a3b8; margin-top:4px;">{$o.fee_label}: {$o.fee_pct}% ({$o.fee_amt_fmt} NTX-20)</div>
-							<div style="font-size:11.5px; color:#66ff99; margin-top:2px; font-weight:700;">✅ Recibirás al vender: {$o.net_receive_fmt} NTX-20</div>
+							<div style="font-size:11.5px; color:#66ff99; margin-top:2px; font-weight:700;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Recibirás al vender: {$o.net_receive_fmt} NTX-20</div>
 						{/if}
 					</div>
 				</div>
 				{if $o.cancel_reason_label}
 					<div class="astromkt_cancel_reason {if $o.is_autocancelled}autocancelled{/if}">
-						<span class="astromkt_cancel_icon">ℹ️</span> {$o.cancel_reason_label}
+						<span class="astromkt_cancel_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span> {$o.cancel_reason_label}
 					</div>
 				{/if}
 				{if $o.status == 'active'}
@@ -1972,13 +2016,13 @@
 						<span class="astromkt_progress_text">{$o.progress}% restante</span>
 					</div>
 					<div style="text-align:right; margin-top:10px;">
-						<a href="game.php?page=market&mode=cancel&id={$o.offer_id}" class="astromkt_cancel" onclick="return confirm('¿Cancelar esta oferta? Tus naves y recursos siguen en tu planeta (nunca se quitaron). No perderás nada.');">❌ Cancelar</a>
+						<a href="game.php?page=market&mode=cancel&id={$o.offer_id}" class="astromkt_cancel" onclick="return confirm('¿Cancelar esta oferta? Tus naves y recursos siguen en tu planeta (nunca se quitaron). No perderás nada.');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar</a>
 					</div>
 				{/if}
 			</div>
 			{/foreach}
 		{else}
-			<div class="astromkt_empty">📭 No tienes ofertas. <a href="game.php?page=market&tab=sell" style="color:#00e0ff;">Publicar una</a></div>
+			<div class="astromkt_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> No tienes ofertas. <a href="game.php?page=market&tab=sell" style="color:#00e0ff;">Publicar una</a></div>
 		{/if}
 	{/if}
 
@@ -1986,17 +2030,13 @@
 	   PESTAÑA HISTORIAL
 	   ============================================================ *}
 	{if $tab_active == 'history'}
-		<div class="astromkt_section_title">📜 Historial de Operaciones</div>
+		<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Operaciones</div>
 		{if $history|@count > 0}
 		<div class="astromkt_history">
 			{foreach $history as $h}
 			<div class="astromkt_hrow">
 				<div class="astromkt_hrow_img">
-					{if isset($h.item_type) && $h.item_type == 'metal'}<img src="styles/theme/gow/mercado/metal.gif">
-					{elseif isset($h.item_type) && $h.item_type == 'crystal'}<img src="styles/theme/gow/mercado/cristal.gif">
-					{elseif isset($h.item_type) && $h.item_type == 'deuterium'}<img src="styles/theme/gow/mercado/dulterio.gif">
-					{elseif isset($h.item_type) && ($h.item_type == 'dark_matter' || $h.item_type == 'mo')}<img src="styles/theme/gow/mercado/materia oscura.gif">
-					{else}<img src="{$h.image}">{/if}
+					{$h.arte nofilter}
 				</div>
 				<div class="astromkt_hrow_main">
 					<div class="astromkt_hrow_name">{$h.item_name} x{$h.amount_fmt}</div>
@@ -2008,7 +2048,7 @@
 			{/foreach}
 		</div>
 		{else}
-			<div class="astromkt_empty">📭 Aún no has hecho ninguna operación.</div>
+			<div class="astromkt_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> Aún no has hecho ninguna operación.</div>
 		{/if}
 	{/if}
 
@@ -2018,21 +2058,21 @@
 	{if $tab_active == 'colonies'}
 		{* HERO *}
 		<div style="background:linear-gradient(135deg, rgba(80,20,20,0.4), rgba(30,10,10,0.4)); border:1px solid rgba(255,215,0,0.4); border-radius:12px; padding:18px 22px; margin-bottom:20px; text-align:center;">
-			<h2 style="margin:0 0 8px; color:#ffd700; font-size:20px; font-weight:800; letter-spacing:1px; text-shadow:0 0 14px rgba(255,215,0,0.5);">🏴‍☠️ Mercado Negro de Colonias</h2>
+			<h2 style="margin:0 0 8px; color:#ffd700; font-size:20px; font-weight:800; letter-spacing:1px; text-shadow:0 0 14px rgba(255,215,0,0.5);"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Mercado Negro de Colonias</h2>
 			<p style="margin:0 0 12px; color:#b8a878; font-size:11.5px; line-height:1.5;">
 				Compra y vende colonias entre jugadores. El <b style="color:#ffd700;">planeta principal nunca se vende</b>.
 				Al comprar, recibes <b style="color:#ffd700;">todo</b>: edificios, defensas, naves y recursos.
 			</p>
 			<div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; font-size:11px; color:#cbd5e1;">
-				<span>💰 Saldo: <b style="color:#ffd700;">{$balance_available} NTX-20</b></span>
-				<span>🪐 Planetas: <b style="color:#ffd700;">{$col_my_planets}/{$col_max_planets}</b></span>
-				<span>📊 Comisión: <b style="color:#ffd700;">{$col_fee_pct}%</b></span>
+				<span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo: <b style="color:#ffd700;">{$balance_available} NTX-20</b></span>
+				<span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-20 12 12)"/></svg> Planetas: <b style="color:#ffd700;">{$col_my_planets}/{$col_max_planets}</b></span>
+				<span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Comisión: <b style="color:#ffd700;">{$col_fee_pct}%</b></span>
 			</div>
 		</div>
 
 		{* PUBLICAR *}
 		<div class="astromkt_form" style="max-width:100%; margin-bottom:20px;">
-			<div class="astromkt_section_title">📤 Poner una colonia en venta</div>
+			<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Poner una colonia en venta</div>
 
 			{if $col_sellable|@count == 0}
 				<div class="astromkt_empty">No tienes colonias vendibles. Solo se venden colonias, nunca el planeta principal.</div>
@@ -2052,13 +2092,13 @@
 							<input type="number" name="price" min="{$col_min_price}" max="{$col_max_price}" required class="astromkt_input" placeholder="{$col_min_price}-{$col_max_price}">
 						</div>
 						<div style="flex:1;">
-							<button type="submit" class="astromkt_submit" style="background:linear-gradient(135deg,#b8860b,#ffd700); border-color:#ffd700; color:#1a1000;">🏴‍☠️ Publicar</button>
+							<button type="submit" class="astromkt_submit" style="background:linear-gradient(135deg,#b8860b,#ffd700); border-color:#ffd700; color:#1a1000;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Publicar</button>
 						</div>
 					</div>
 					<div class="astromkt_hint--miles" style="margin-top:12px;">
-						⚠️ Se vende TODO lo que hay dentro: edificios, defensas, naves y recursos.<br>
-						💡 Asegúrate de no tener flotas en vuelo ni estacionadas en esa colonia.<br>
-						💰 Comisión del servidor: <b>{$col_fee_pct}%</b> (menos si eres VIP).
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Se vende TODO lo que hay dentro: edificios, defensas, naves y recursos.<br>
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Asegúrate de no tener flotas en vuelo ni estacionadas en esa colonia.<br>
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Comisión del servidor: <b>{$col_fee_pct}%</b> (menos si eres VIP).
 					</div>
 				</form>
 			{/if}
@@ -2067,12 +2107,12 @@
 		{* MIS COLONIAS EN VENTA *}
 		{if $col_my_listings|@count > 0}
 		<div style="margin-bottom:20px;">
-			<div class="astromkt_section_title">📋 Mis colonias en venta ({$col_my_listings|@count})</div>
+			<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Mis colonias en venta ({$col_my_listings|@count})</div>
 			{foreach $col_my_listings as $l}
 			<div class="astromkt_mycard astromkt_mycard--colony">
 				<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
 					<div style="flex:1; min-width:180px;">
-						<div class="astromkt_name" style="color:#ffd700;">🪐 {$l.planet_name}</div>
+						<div class="astromkt_name" style="color:#ffd700;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-20 12 12)"/></svg> {$l.planet_name}</div>
 						<div style="color:#00e0ff; font-family:'Courier New', monospace; font-size:11px;">{$l.coords}</div>
 						<div style="font-size:10.5px; color:#94a3b8; margin-top:4px;">Publicada: {$l.created|date_format:"%d/%m/%Y"}</div>
 					</div>
@@ -2080,7 +2120,7 @@
 						<div style="color:#ffd700; font-weight:800; font-family:'Courier New', monospace; font-size:20px; text-shadow:0 0 14px rgba(255,215,0,0.5);">{$l.price_fmt} NTX-20</div>
 						<div style="font-size:10.5px; color:#94a3b8;">Fee {$l.fee_pct}% · Recibirás <b style="color:#66ff99;">{$l.net|number_format:0:',"':'.'} NTX-20</b></div>
 					</div>
-					<a href="game.php?page=market&mode=cancelColony&id={$l.id}" class="astromkt_cancel" onclick="return confirm('¿Cancelar la venta de {$l.planet_name}? Tu colonia seguirá siendo tuya.');">❌ Cancelar</a>
+					<a href="game.php?page=market&mode=cancelColony&id={$l.id}" class="astromkt_cancel" onclick="return confirm('¿Cancelar la venta de {$l.planet_name}? Tu colonia seguirá siendo tuya.');"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar</a>
 				</div>
 			</div>
 			{/foreach}
@@ -2089,23 +2129,23 @@
 
 		{* COLONIAS DISPONIBLES *}
 		<div style="margin-bottom:20px;">
-			<div class="astromkt_section_title">🛒 Colonias en venta</div>
+			<div class="astromkt_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Colonias en venta</div>
 
 			{if $col_listings|@count > 0}
 				<div class="astromkt_grid">
 					{foreach $col_listings as $l}
 					<div class="astromkt_card is-colony">
 						<div class="astromkt_imgwrap" style="height:130px;">
-							<span style="font-size:70px; filter:drop-shadow(0 0 22px rgba(255,215,0,0.6));">🪐</span>
+							<span style="font-size:70px; filter:drop-shadow(0 0 22px rgba(255,215,0,0.6));"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-20 12 12)"/></svg></span>
 							<span class="astromkt_badge_tl colony">Colonia</span>
 							{if $l.seller_vip}
-								<span class="astromkt_badge_tr">⭐ VIP</span>
+								<span class="astromkt_badge_tr"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP</span>
 							{/if}
 						</div>
 						<div class="astromkt_body">
 							<div class="astromkt_name" style="color:#ffd700;">{$l.planet_name}</div>
 							<div class="astromkt_seller">
-								📍 <b style="color:#00e0ff;">{$l.coords}</b> · Vendedor: <b>{$l.seller_name}</b>
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> <b style="color:#00e0ff;">{$l.coords}</b> · Vendedor: <b>{$l.seller_name}</b>
 							</div>
 
 							<div class="astromkt_price_row" style="border-bottom:1px solid rgba(255,215,0,0.2);">
@@ -2114,13 +2154,13 @@
 
 							{if $l.preview}
 							<details style="margin-bottom:10px; font-size:11px;">
-								<summary style="cursor:pointer; color:#00e0ff; font-weight:700; padding:6px 0;">🔍 Ver qué incluye</summary>
+								<summary style="cursor:pointer; color:#00e0ff; font-weight:700; padding:6px 0;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Ver qué incluye</summary>
 								<div style="padding:8px 0 4px; border-top:1px dashed rgba(255,255,255,0.1); margin-top:4px;">
-									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span>🔩 Metal:</span><b style="color:#00e0ff;">{$l.preview.metal|number_format:0:',"':'.'}</b></div>
-									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span>💎 Cristal:</span><b style="color:#00e0ff;">{$l.preview.crystal|number_format:0:',"':'.'}</b></div>
-									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span>⚗️ Deuterio:</span><b style="color:#00e0ff;">{$l.preview.deuterium|number_format:0:',"':'.'}</b></div>
-									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span>🚀 Naves:</span><b style="color:#00e0ff;">{$l.preview.ships_count|number_format:0:',"':'.'}</b></div>
-									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span>🛡️ Defensas:</span><b style="color:#00e0ff;">{$l.preview.defs_count|number_format:0:',"':'.'}</b></div>
+									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal:</span><b style="color:#00e0ff;">{$l.preview.metal|number_format:0:',"':'.'}</b></div>
+									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cristal:</span><b style="color:#00e0ff;">{$l.preview.crystal|number_format:0:',"':'.'}</b></div>
+									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio:</span><b style="color:#00e0ff;">{$l.preview.deuterium|number_format:0:',"':'.'}</b></div>
+									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Naves:</span><b style="color:#00e0ff;">{$l.preview.ships_count|number_format:0:',"':'.'}</b></div>
+									<div style="display:flex; justify-content:space-between; padding:3px 0;"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensas:</span><b style="color:#00e0ff;">{$l.preview.defs_count|number_format:0:',"':'.'}</b></div>
 								</div>
 							</details>
 							{/if}
@@ -2128,14 +2168,14 @@
 							<a href="game.php?page=market&mode=buyColony&id={$l.id}"
 							   class="astromkt_btn_full astromkt_btn_full--gold"
 							   onclick="return confirm('¿Comprar {$l.planet_name} por {$l.price_fmt} NTX-20? Se te cobrarán ahora.');">
-								🛒 Comprar
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Comprar
 							</a>
 						</div>
 					</div>
 					{/foreach}
 				</div>
 			{else}
-				<div class="astromkt_empty">🏴‍☠️ No hay colonias en venta ahora mismo. ¡Sé el primero en publicar una!</div>
+				<div class="astromkt_empty"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> No hay colonias en venta ahora mismo. ¡Sé el primero en publicar una!</div>
 			{/if}
 		</div>
 	{/if}
@@ -2163,7 +2203,7 @@ function astromkt_tickCountdown() {
 		var rem = expires - now;
 
 		if (rem <= 0) {
-			el.textContent = '⏱ Expirada';
+			el.textContent = ' Expirada';
 			el.className = 'astromkt_timer_badge expired';
 			return;
 		}
@@ -2172,7 +2212,7 @@ function astromkt_tickCountdown() {
 		var m = Math.floor((rem % 3600) / 60);
 		var s = rem % 60;
 
-		el.textContent = '⏱ ' +
+		el.textContent = ' ' +
 			String(h).padStart(2,'0') + 'h ' +
 			String(m).padStart(2,'0') + 'm ' +
 			String(s).padStart(2,'0') + 's';
@@ -2265,7 +2305,7 @@ function astromkt_onItemChange() {
 	if (infoBox && statEl) {
 		if (parts[0] === 'improvement' && opt.dataset.stat) {
 			statEl.textContent = opt.dataset.stat + ' · ' +
-				(opt.dataset.cat === 'ship' ? '🚀 NAVE' : '🛡️ DEFENSA');
+				(opt.dataset.cat === 'ship' ? ' NAVE' : ' DEFENSA');
 			statEl.className = 'astromkt_stat_text ' +
 				(opt.dataset.cat === 'defense' ? 'defense' : 'ship');
 			infoBox.style.display = 'block';
@@ -2354,7 +2394,7 @@ function astromkt_checkMinPrice() {
 		.then(function(data){
 			if (data.min > 0) {
 				var minPrice = data.min;
-				hintEl.textContent = '💡 Precio mínimo: ' + astromkt_fmt(minPrice) +
+				hintEl.textContent = ' Precio mínimo: ' + astromkt_fmt(minPrice) +
 				                     ' NTX-20 · Sugerido: ' + astromkt_fmt(data.avg);
 				hintEl.className = 'astromkt_hint';
 				if (parseInt(priceEl.value) < minPrice) {
@@ -2364,7 +2404,7 @@ function astromkt_checkMinPrice() {
 					priceEl.classList.remove('error');
 				}
 			} else {
-				hintEl.textContent = '💡 Sé el primero en vender este ítem';
+				hintEl.textContent = ' Sé el primero en vender este ítem';
 				hintEl.className = 'astromkt_hint';
 				priceEl.classList.remove('error');
 			}
@@ -2467,4 +2507,5 @@ document.addEventListener('DOMContentLoaded', function() {
 	}
 });
 </script>
+</div>
 {/block}

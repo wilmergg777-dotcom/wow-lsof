@@ -1,5 +1,10 @@
 {block name="title" prepend}Historial{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.history.tpl === *}
 {literal}
 <style>
@@ -152,15 +157,15 @@
 
 <div class="wallet-wrapper">
 
-    <div class="wallet-title">📜 Historial de Movimientos</div>
+    <div class="wallet-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Movimientos</div>
 
     <div class="wallet-tabs">
-        <a class="wallet-tab" href="game.php?page=wallet">📊 Resumen</a>
-        <a class="wallet-tab" href="game.php?page=wallet&mode=deposit">📥 Invertir</a>
+        <a class="wallet-tab" href="game.php?page=wallet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Resumen</a>
+        <a class="wallet-tab" href="game.php?page=wallet&mode=deposit"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Invertir</a>
         {if $es_vip && $retiros_abiertos}
-            <a class="wallet-tab" href="game.php?page=wallet&mode=withdraw">📤 Retirar</a>
+            <a class="wallet-tab" href="game.php?page=wallet&mode=withdraw"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Retirar</a>
         {/if}
-        <a class="wallet-tab active" href="game.php?page=wallet&mode=history">📜 Historial</a>
+        <a class="wallet-tab active" href="game.php?page=wallet&mode=history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
     </div>
 
     <div class="wallet-section">
@@ -211,6 +216,8 @@
         {/if}
 
     </div>
+
+</div>
 
 </div>
 

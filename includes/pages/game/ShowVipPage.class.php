@@ -20,7 +20,7 @@ class ShowVipPage extends AbstractGamePage
         parent::__construct();
         require_once ROOT_PATH . 'includes/classes/VIPHelper.class.php';
 
-        // 🆕 ASTROIO v2.5 — Helper de auditoría NTX-20
+        // ASTROIO v2.5 — Helper de auditoría NTX-20
         if (file_exists(ROOT_PATH . 'includes/classes/NTX20LogHelper.class.php')) {
             require_once ROOT_PATH . 'includes/classes/NTX20LogHelper.class.php';
         }
@@ -47,7 +47,7 @@ class ShowVipPage extends AbstractGamePage
         $message = '';
         $msgType = 'info';
 
-        // 🆕 v2.6: Detectar el método de pago y el saldo actual
+        // v2.6: Detectar el método de pago y el saldo actual
         $metodo = isset($USER['metodo_retiro']) ? $USER['metodo_retiro'] : 'CUP';
         $vipMoneda = ($metodo === 'QVAPAY') ? 'UNTX-20' : 'NTX-20';
         $vipSaldo = ($metodo === 'QVAPAY') ? (int)($USER['untx20'] ?? 0) : (int)($USER['ntx20'] ?? 0);
@@ -60,16 +60,16 @@ class ShowVipPage extends AbstractGamePage
             if (isset($packs[$packId])) {
                 $price = (int)$packs[$packId]['ntx'];
 
-                // 🆕 v2.6: Llamar al nuevo método del Helper que maneja el Doble Riel
+                // v2.6: Llamar al nuevo método del Helper que maneja el Doble Riel
                 $result = VIPHelper::buyVIP($userId, $packId);
 
                 if (isset($result['error'])) {
-                    $message = '❌ ' . $result['error'];
+                    $message = ' ' . $result['error'];
                     $msgType = 'error';
                 } else {
                     // Éxito: El Helper ya descontó el saldo y activó el VIP
 
-                    // 🆕 ASTROIO v2.5 — Registrar el gasto (solo si es NTX-20)
+                    // ASTROIO v2.5 — Registrar el gasto (solo si es NTX-20)
                     if ($metodo === 'CUP' && class_exists('NTX20LogHelper')) {
                         try {
                             NTX20LogHelper::log(
@@ -84,7 +84,7 @@ class ShowVipPage extends AbstractGamePage
                         }
                     }
 
-                    // 🆕 ASTROIO v2.4 — Dar la recompensa diaria AL INSTANTE al comprar
+                    // ASTROIO v2.4 — Dar la recompensa diaria AL INSTANTE al comprar
                     $firstReward = null;
                     try {
                         $firstReward = VIPHelper::claimDailyReward($userId);
@@ -93,10 +93,10 @@ class ShowVipPage extends AbstractGamePage
                     }
 
                     // Construir mensaje de éxito
-                    $message = '✅ ¡VIP ' . $packs[$packId]['name'] . ' activado! Pagaste ' . $result['paid'] . ' ' . $result['currency'] . '.';
+                    $message = ' ¡VIP ' . $packs[$packId]['name'] . ' activado! Pagaste ' . $result['paid'] . ' ' . $result['currency'] . '.';
                     
                     if ($firstReward) {
-                        $message .= ' 🎁 Recompensa inicial: ';
+                        $message .= ' Recompensa inicial: ';
                         $message .= number_format($firstReward['metal'])     . ' Metal · ';
                         $message .= number_format($firstReward['crystal'])   . ' Cristal · ';
                         $message .= number_format($firstReward['deuterium']) . ' Deuterio';
@@ -110,7 +110,7 @@ class ShowVipPage extends AbstractGamePage
                     $msgType = 'success';
                 }
             } else {
-                $message = '❌ Pack inválido.';
+                $message = ' Pack inválido.';
                 $msgType = 'error';
             }
         }
@@ -121,7 +121,7 @@ class ShowVipPage extends AbstractGamePage
         if ($action === 'daily') {
             $r = VIPHelper::claimDailyReward($userId);
             if ($r) {
-                $msg = '🎁 Has recibido: ';
+                $msg = ' Has recibido: ';
                 $msg .= number_format($r['metal']) . ' Metal, ';
                 $msg .= number_format($r['crystal']) . ' Cristal, ';
                 $msg .= number_format($r['deuterium']) . ' Deuterio';
@@ -136,7 +136,7 @@ class ShowVipPage extends AbstractGamePage
                 $message = $msg;
                 $msgType = 'success';
             } else {
-                $message = '⏳ Aún no han pasado 24h desde tu última recompensa. Revisa el temporizador.';
+                $message = ' Aún no han pasado 24h desde tu última recompensa. Revisa el temporizador.';
                 $msgType = 'info';
             }
         }
@@ -172,7 +172,7 @@ class ShowVipPage extends AbstractGamePage
             'vipMsgType'          => $msgType,
             'vipDaysLeft'         => $daysLeft,
             
-            // 🆕 v2.6: Variables para el Doble Riel
+            // v2.6: Variables para el Doble Riel
             'vipSaldo'            => $vipSaldo,
             'vipMoneda'           => $vipMoneda,
 

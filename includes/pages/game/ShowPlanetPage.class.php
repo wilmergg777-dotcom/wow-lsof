@@ -54,7 +54,7 @@ class ShowPlanetPage extends AbstractGamePage
         $error   = '';
 
         // ==========================================
-        // 🆕 v4.0 — DETECTAR RIEL DEL JUGADOR
+        // v4.0 — DETECTAR RIEL DEL JUGADOR
         // ==========================================
         $isIntl      = PlanetHelper::isIntl($userId);
         $moneda      = $isIntl ? 'UNTX-20' : 'NTX-20';
@@ -116,7 +116,7 @@ class ShowPlanetPage extends AbstractGamePage
                         exit;
 
                     case 'abandon':
-                        // 🆕 v2.4.15 — Confirmación por contraseña de la cuenta
+                        // v2.4.15 — Confirmación por contraseña de la cuenta
                         $password = HTTP::_GP('password', '', true);
                         if ($password === '' || PlayerUtil::cryptPassword($password) != $USER['password']) {
                             throw new Exception('Contraseña incorrecta. El planeta NO fue eliminado.');
@@ -129,7 +129,7 @@ class ShowPlanetPage extends AbstractGamePage
                 $error = $e->getMessage();
             }
 
-            // 🆕 v4.0 — Refrescar saldo tras acción exitosa
+            // v4.0 — Refrescar saldo tras acción exitosa
             // (El Helper ya actualizó $GLOBALS['USER'], pero re-leemos por seguridad)
             if (empty($error)) {
                 $saldoActual = $isIntl ? (int) ($USER['untx20'] ?? 0) : (int) ($USER['ntx20'] ?? 0);
@@ -170,7 +170,7 @@ class ShowPlanetPage extends AbstractGamePage
         $engineerPriceBase = ($nextEngineerLevel <= PlanetHelper::ENGINEER_MAX) ? (int) PlanetHelper::ENGINEER_PRICES[$nextEngineerLevel] : null;
         $moonPriceBase     = (int) PlanetHelper::MOON_PRICE_NTX;
 
-        // 🆕 v4.0 — PRECIOS FINALES (×2 si QVAPAY)
+        // v4.0 — PRECIOS FINALES (×2 si QVAPAY)
         $mult               = $isIntl ? (int) PlanetHelper::UNTX_MULTIPLIER : 1;
         $builderPriceFinal  = ($builderPriceBase  !== null) ? (int) ($builderPriceBase  * $mult) : null;
         $engineerPriceFinal = ($engineerPriceBase !== null) ? (int) ($engineerPriceBase * $mult) : null;
@@ -198,7 +198,7 @@ class ShowPlanetPage extends AbstractGamePage
             // v3.8 — ¿Ya tiene luna?
             'has_moon'         => $hasMoon,
 
-            // 🆕 v4.0 — DUAL RIEL (variables canónicas)
+            // v4.0 — DUAL RIEL (variables canónicas)
             'moneda'           => $moneda,           // 'NTX-20' | 'UNTX-20'
             'moneda_fiat'      => $monedaFiat,       // 'CUP' | 'USD'
             'es_internacional' => $isIntl,           // bool
@@ -207,7 +207,7 @@ class ShowPlanetPage extends AbstractGamePage
             // Recursos del jugador (MO — sin cambios)
             'user_mo'          => (int) $USER['darkmatter'],
 
-            // 🆕 v2.4.15 — Recursos del planeta (panel visible en el Planetario)
+            // v2.4.15 — Recursos del planeta (panel visible en el Planetario)
             'planet_metal'       => (float) ($planet['metal'] ?? 0),
             'planet_crystal'     => (float) ($planet['crystal'] ?? 0),
             'planet_deuterium'   => (float) ($planet['deuterium'] ?? 0),
@@ -221,13 +221,13 @@ class ShowPlanetPage extends AbstractGamePage
             'droid_engineer'   => (int) $planet['droids_engineer'],
             'builder_max'      => PlanetHelper::BUILDER_MAX,
             'engineer_max'     => PlanetHelper::ENGINEER_MAX,
-            'builder_price'    => $builderPriceFinal,   // ⚠️ YA multiplicado por ×2 si QVAPAY
-            'engineer_price'   => $engineerPriceFinal,  // ⚠️ YA multiplicado por ×2 si QVAPAY
+            'builder_price' => $builderPriceFinal, // YA multiplicado por ×2 si QVAPAY
+            'engineer_price' => $engineerPriceFinal, // YA multiplicado por ×2 si QVAPAY
             'build_queues'     => $buildQueues,
             'tech_queues'      => $techQueues,
 
             // Precios MO (sin cambios — MO no se ve afectado por el riel)
-            'moon_price'       => $moonPriceFinal,      // ⚠️ YA multiplicado por ×2 si QVAPAY
+            'moon_price' => $moonPriceFinal, // YA multiplicado por ×2 si QVAPAY
             'field_price'      => PlanetHelper::FIELD_PRICE_MO,
             'diameter_price'   => PlanetHelper::DIAMETER_PRICE_MO,
             'teleport_price'   => PlanetHelper::TELEPORT_PRICE_MO,

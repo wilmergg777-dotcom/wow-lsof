@@ -10,7 +10,7 @@
      - box-sizing global
      - breakpoints 1200px / 720px
      - font-family monospace en números
-     - 🔒 TODOS los hooks JS preservados:
+     - TODOS los hooks JS preservados:
        * id="missile_502" + id="missile_503"
        * class="missile" (en los 2 inputs)
        * name="missile[502]" + name="missile[503]"

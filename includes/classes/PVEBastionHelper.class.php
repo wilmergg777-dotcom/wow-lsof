@@ -46,7 +46,7 @@
  *   · `total_pool_ntx` se mantiene actualizado como "suma de base
  *     equivalente" (para display legacy del admin). Los pools reales
  *     son `pool_ntx20` y `pool_untx20`.
- *   · ⚠️ Edge case (migración en caliente): si un evento tiene
+ * · Edge case (migración en caliente): si un evento tiene
  *     registros previos pagados en NTX y el líder es QVAPAY, el refund
  *     aplicará ×2 sobre `paid_ntx`. Recomendado cancelar eventos
  *     abiertos antes de aplicar el ALTER.
@@ -87,7 +87,7 @@ class PVEBastionHelper
 
 
     /* ============================================================
-     *  ✅ v2.0 — HELPERS DE DOBLE RIEL
+     * v2.0 — HELPERS DE DOBLE RIEL
      * ============================================================ */
 
     /**
@@ -150,7 +150,7 @@ class PVEBastionHelper
                 array(':amt' => $realAmount, ':uid' => $userId, ':amt2' => $realAmount)
             );
 
-            // ✅ v3.8 — rowCount: el guard SQL (`>= :amt2`) puede dejar el
+            // v3.8 — rowCount: el guard SQL (`>= :amt2`) puede dejar el
             // UPDATE en 0 filas si otro request concurrente ya gastó el saldo.
             // Antes se devolvía true igualmente → inscripción sin pago efectivo.
             if ($db->rowCount() !== 1) return false;
@@ -564,7 +564,7 @@ class PVEBastionHelper
         $winnerPctTotal = (float) $winner['pct_hp_preserved'] + $extraPct;
         if ($winnerPctTotal > 100) $winnerPctTotal = 100;
 
-        // ✅ v3.8 — UPDATE condicional + rowCount: solo el proceso que
+        // v3.8 — UPDATE condicional + rowCount: solo el proceso que
         // realmente cambia el estado reparte el premio. Antes dos llamadas
         // concurrentes (cron + admin) pasaban ambas el check de estado y
         // ejecutaban distributePrize() dos veces → premios duplicados.
@@ -667,7 +667,7 @@ class PVEBastionHelper
 
         $refundedCount = 0;
         if ($refund && $event['entry_mode'] === 'paid' && (int) $event['entry_cost_ntx'] > 0) {
-            // ✅ v3.8 — Incluir 'active': startEvent() marca las registraciones
+            // v3.8 — Incluir 'active': startEvent() marca las registraciones
             // como 'active' al spawnear; antes un evento pagado cancelado tras
             // arrancar excluía a esas alianzas del reembolso (dinero perdido).
             $regs = $db->select(
@@ -694,7 +694,7 @@ class PVEBastionHelper
                 }
             }
 
-            // ✅ v3.8 — Solo marcar 'refunded' las que SE reembolsaron de
+            // v3.8 — Solo marcar 'refunded' las que SE reembolsaron de
             // verdad. Antes el UPDATE era incondicional: si addRealAmount
             // fallaba (excepción tragada), el líder no cobraba pero su
             // registro quedaba 'refunded' → imposible reintentar.
@@ -971,14 +971,14 @@ class PVEBastionHelper
         $defensesJson = self::getDefaultDefensesJson();
 
         // Crear el fantasma con ID custom de bastión
-        // ✅ v3.8 — Se pasa ID_BASE_BASTION (950.000.000): antes
+        // v3.8 — Se pasa ID_BASE_BASTION (950.000.000): antes
         // createGhostForBoss() usaba siempre la base 900.000.000 y un Bastión
         // y un Boss con el mismo (eventId, registrationId) colisionaban en
         // uni*_users.id (el comentario del "rango distinto" era código muerto;
         // el segundo INSERT fallaba y la alianza se quedaba sin evento).
         try {
             $ghost = PVEGhostHelper::createGhostForBoss($eventId, $registrationId, array(
-                'name'      => '⚓ Bastión [' . $allyTag . ']',
+                'name' => ' Bastión [' . $allyTag . ']',
                 'galaxy'    => $coords['galaxy'],
                 'system'    => $coords['system'],
                 'planet'    => $coords['planet'],
@@ -1087,7 +1087,7 @@ class PVEBastionHelper
                 'error' => $e->getMessage(),
             ));
 
-            // ✅ v3.8 — El fantasma (users+planets+statpoints+pve_ghosts) ya
+            // v3.8 — El fantasma (users+planets+statpoints+pve_ghosts) ya
             // existe pero el INSERT en pve_bastion_ghosts falló: sin esta
             // limpieza, el planeta fantasma quedaba huérfano en la galaxia
             // para siempre (destroyAllGhosts/cleanup trabajan sobre
@@ -1124,7 +1124,7 @@ class PVEBastionHelper
             $key = "{$g}:{$s}:{$p}";
             if (in_array($key, $taken, true)) continue;
 
-            // ✅ v3.8 — Filtro por universo: los fantasmas se crean con
+            // v3.8 — Filtro por universo: los fantasmas se crean con
             // universe = Universe::current() (PVEGhostHelper), pero este
             // SELECT miraba TODOS los universos → coordenadas libres aquí
             // se rechazaban por estar ocupadas en otro universo.
@@ -1140,7 +1140,7 @@ class PVEBastionHelper
             return array('galaxy' => $g, 'system' => $s, 'planet' => $p);
         }
 
-        // ✅ v3.8 — El fallback ANTES devolvía coordenadas sin validar (si
+        // v3.8 — El fallback ANTES devolvía coordenadas sin validar (si
         // estaban ocupadas, se creaban dos planetas en la misma posición).
         // Ahora intenta validarlas; si no puede tras otros 30 intentos,
         // devuelve las últimas generadas (comportamiento previo).
@@ -1192,7 +1192,7 @@ class PVEBastionHelper
     private static function destroyAllGhosts(int $eventId): void
     {
         $db = Database::get();
-        // ✅ v3.8 — Incluir 'breached': al ser conquistado, el fantasma pasa
+        // v3.8 — Incluir 'breached': al ser conquistado, el fantasma pasa
         // a 'breached' SIN destruirse; antes los únicos destruidores
         // filtraban status='active' → los planetas-bastión caídos quedaban
         // en la galaxia para siempre con sus defensas.
@@ -1754,7 +1754,7 @@ class PVEBastionHelper
                 $multiplier = max(1, $count);
             }
 
-            // ⚠️ NTX en BASE (claim aplica ×2 para QVAPAY)
+            // NTX en BASE (claim aplica ×2 para QVAPAY)
             $prize['net'] = array(
                 'ntx'         => (int) $event['prize_ntx'] * $multiplier,
                 'metal'       => (int) $event['prize_metal'] * $multiplier,
@@ -2215,14 +2215,14 @@ class PVEBastionHelper
             $costBase = (int) $event['entry_cost_ntx'];
             $costReal = ($riel === 'QVAPAY') ? ($costBase * self::UNTX_MULTIPLIER) : $costBase;
 
-            $body  = "<b>⚓ ¡Bastión Asediado disponible!</b><br><br>";
+            $body = "<b> ¡Bastión Asediado disponible!</b><br><br>";
             $body .= "Tu alianza <b>" . $ally['ally_name'] . "</b> puede inscribirse.<br><br>";
             $body .= "<b>Modo:</b> " . ($event['entry_mode'] === 'paid' ? 'Pago (' . $costReal . ' ' . $moneda . ')' : 'Gratis') . "<br>";
             $body .= "<b>Registro cierra:</b> " . date('d/m/Y H:i', (int) $event['registration_end']) . "<br>";
             $body .= "<b>Premio:</b> " . self::describePrize($event) . "<br><br>";
             $body .= "<a href=\"game.php?page=pve&mode=bastion\">→ Ir al panel del Bastión</a>";
 
-            self::sendMessageToUser($leaderId, '⚓ Bastión Asediado — Inscripción abierta', $body);
+            self::sendMessageToUser($leaderId, ' Bastión Asediado — Inscripción abierta', $body);
         }
     }
 
@@ -2232,55 +2232,55 @@ class PVEBastionHelper
         $coord = "{$coords['galaxy']}:{$coords['system']}:{$coords['planet']}";
 
         $body  = "<div style='padding:12px;background:#0a1a2e;border-left:4px solid #44aaff;border-radius:6px;color:#e0e0e0;'>";
-        $body .= "<h2 style='color:#99ddff;margin:0 0 10px;'>⚓ BASTIÓN ASEDIADO — #{$spawnNumber}</h2>";
+        $body .= "<h2 style='color:#99ddff;margin:0 0 10px;'> BASTIÓN ASEDIADO — #{$spawnNumber}</h2>";
         $body .= "<p>Vuestro Bastión ha sido desplegado. Los piratas vendrán a asediarlo.</p>";
         $body .= "<div style='background:#0a0a1a;border-left:3px solid #ffaa33;padding:10px;margin:12px 0;border-radius:4px;'>";
-        $body .= "<p style='margin:0 0 6px;font-size:11px;color:#9ca3af;'>📍 COORDENADAS</p>";
+        $body .= "<p style='margin:0 0 6px;font-size:11px;color:#9ca3af;'> COORDENADAS</p>";
         $body .= "<p style='font-size:22px;color:#ffaa33;font-weight:bold;margin:0;'>{$coord}</p>";
         $body .= "</div>";
         $body .= "<table style='width:100%;font-size:12px;color:#d1d5db;'>";
-        $body .= "<tr><td>💚 HP del Bastión:</td><td align='right'><b>" . number_format($hpMax) . "</b></td></tr>";
-        $body .= "<tr><td>⚔️ Fase:</td><td align='right'><b>I — Calma</b></td></tr>";
+        $body .= "<tr><td> HP del Bastión:</td><td align='right'><b>" . number_format($hpMax) . "</b></td></tr>";
+        $body .= "<tr><td> Fase:</td><td align='right'><b>I — Calma</b></td></tr>";
         $body .= "</table>";
         $body .= "<p style='font-size:11px;color:#9ca3af;margin-top:14px;'>Envía refuerzos con la misión <b>Reforzar Bastión</b>.</p>";
         $body .= "<p style='font-size:10px;color:#6b7280;'>Panel: <a href='game.php?page=pve&mode=bastion' style='color:#99ddff;'>game.php?page=pve&mode=bastion</a></p>";
         $body .= "</div>";
 
-        self::sendMessageToAlly($allyId, '⚓ Bastión desplegado [' . $coord . ']', $body);
+        self::sendMessageToAlly($allyId, ' Bastión desplegado [' . $coord . ']', $body);
     }
 
     private static function notifyPhaseChange(int $eventId, int $allyId, int $newPhase, array $ghost): void
     {
         $phaseNames = array(
-            2 => '⚡ II — OLEADA',
-            3 => '💀 III — ASEDIO',
+            2 => ' II — OLEADA',
+            3 => ' III — ASEDIO',
         );
         $phaseName = $phaseNames[$newPhase] ?? ('Fase ' . $newPhase);
 
         $body  = "<div style='padding:12px;background:#1a0a2e;border-left:4px solid #ff4444;border-radius:6px;'>";
-        $body .= "<h2 style='color:#ff88ff;margin:0 0 10px;'>⚠️ CAMBIO DE FASE</h2>";
+        $body .= "<h2 style='color:#ff88ff;margin:0 0 10px;'> CAMBIO DE FASE</h2>";
         $body .= "<p>Vuestro Bastión ha entrado en <b style='color:#ff4444;'>{$phaseName}</b>.</p>";
         $body .= "<p style='font-size:11px;color:#9ca3af;margin-top:10px;'>HP actual: " . number_format((int) $ghost['hp_current']) . " / " . number_format((int) $ghost['hp_max']) . "</p>";
         $body .= "</div>";
 
-        self::sendMessageToAlly($allyId, '⚠️ Bastión — ' . $phaseName, $body);
+        self::sendMessageToAlly($allyId, ' Bastión — ' . $phaseName, $body);
     }
 
     private static function notifyBastionBreached(int $eventId, int $allyId, array $ghost): void
     {
         $body  = "<div style='padding:12px;background:#2e0a0a;border-left:4px solid #ff2200;border-radius:6px;'>";
-        $body .= "<h2 style='color:#ff8888;margin:0 0 10px;'>💥 ¡BASTIÓN CAÍDO!</h2>";
+        $body .= "<h2 style='color:#ff8888;margin:0 0 10px;'> ¡BASTIÓN CAÍDO!</h2>";
         $body .= "<p>Vuestro Bastión ha sido superado por los piratas. Quedáis fuera del torneo.</p>";
         $body .= "<p style='font-size:11px;color:#9ca3af;'>Podéis seguir apoyando a otras alianzas si el admin lo permite.</p>";
         $body .= "</div>";
 
-        self::sendMessageToAlly($allyId, '💥 Bastión caído — Alianza eliminada', $body);
+        self::sendMessageToAlly($allyId, ' Bastión caído — Alianza eliminada', $body);
     }
 
     private static function announceGlobalSpawn(int $eventId, int $count): void
     {
         $db = Database::get();
-        // ✅ v3.8 — Antes se enviaba SOLO al staff (authlevel >= 1): el aviso
+        // v3.8 — Antes se enviaba SOLO al staff (authlevel >= 1): el aviso
         // "¡EL ASEDIO HA COMENZADO!" nunca llegaba a los jugadores. Ahora va
         // a todos los usuarios reales activos; el universo correcto de cada
         // destinatario lo resuelve sendMessageToUser() (getUniverseForUser).
@@ -2292,16 +2292,16 @@ class PVEBastionHelper
         if (!is_array($users)) return;
 
         $body  = "<div style='padding:14px;background:linear-gradient(135deg,#0a1a2e,#1b2d4e);border-radius:8px;text-align:center;color:#e0e0e0;'>";
-        $body .= "<h2 style='color:#44aaff;margin:0 0 10px;'>⚓ ¡EL ASEDIO HA COMENZADO!</h2>";
+        $body .= "<h2 style='color:#44aaff;margin:0 0 10px;'> ¡EL ASEDIO HA COMENZADO!</h2>";
         $body .= "<p style='font-size:14px;'>{$count} Bastiones han sido desplegados.</p>";
         $body .= "<p style='font-size:12px;color:#9ca3af;'>Las alianzas inscritas ya conocen sus coordenadas. ¡Enviad refuerzos!</p>";
         $body .= "<div style='margin-top:12px;'>";
-        $body .= "<a href='game.php?page=pve&mode=bastion' style='display:inline-block;background:#44aaff;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:bold;'>⚓ Ver ranking en vivo</a>";
+        $body .= "<a href='game.php?page=pve&mode=bastion' style='display:inline-block;background:#44aaff;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:bold;'> Ver ranking en vivo</a>";
         $body .= "</div>";
         $body .= "</div>";
 
         foreach ($users as $u) {
-            self::sendMessageToUser((int) $u['id'], '⚓ Bastión Asediado — ¡Comenzó!', $body);
+            self::sendMessageToUser((int) $u['id'], ' Bastión Asediado — ¡Comenzó!', $body);
         }
     }
 
@@ -2322,7 +2322,7 @@ class PVEBastionHelper
 
             $body  = "<div style='padding:12px;border-radius:6px;background:" . ($isWinner ? '#0a2e1a;border-left:4px solid #00cc66' : '#2e0a0a;border-left:4px solid #cc2200') . ";'>";
             $body .= "<h2 style='margin:0 0 10px;color:" . ($isWinner ? '#88ffbb' : '#ff8888') . ";'>";
-            $body .= $isWinner ? '🏆 ¡GANADORES!' : '🏁 Bastión finalizado';
+            $body .= $isWinner ? ' ¡GANADORES!' : ' Bastión finalizado';
             $body .= "</h2>";
             $body .= "<p>Alianza <b>" . $reg['ally_name'] . "</b></p>";
 
@@ -2336,7 +2336,7 @@ class PVEBastionHelper
 
             $body .= "</div>";
             self::sendMessageToAlly((int) $reg['ally_id'],
-                $isWinner ? '🏆 Bastión Asediado — ¡Habéis ganado!' : '🏁 Bastión Asediado finalizado',
+                $isWinner ? ' Bastión Asediado — ¡Habéis ganado!' : ' Bastión Asediado finalizado',
                 $body);
         }
     }
@@ -2351,7 +2351,7 @@ class PVEBastionHelper
         if (!is_array($regs)) return;
 
         $body  = "<div style='padding:12px;background:#2e1a00;border-left:4px solid #ffaa33;border-radius:6px;'>";
-        $body .= "<h2 style='color:#ffaa33;margin:0 0 10px;'>🛑 Bastión cancelado</h2>";
+        $body .= "<h2 style='color:#ffaa33;margin:0 0 10px;'> Bastión cancelado</h2>";
         $body .= "<p>Motivo: <b>" . htmlspecialchars($reason, ENT_QUOTES, 'UTF-8') . "</b></p>";
         if ($refundedCount > 0) {
             $body .= "<p style='color:#88ffbb;font-size:12px;'>Se han reembolsado " . $refundedCount . " líderes en su riel.</p>";
@@ -2359,7 +2359,7 @@ class PVEBastionHelper
         $body .= "</div>";
 
         foreach ($regs as $r) {
-            self::sendMessageToAlly((int) $r['ally_id'], '🛑 Bastión Asediado cancelado', $body);
+            self::sendMessageToAlly((int) $r['ally_id'], ' Bastión Asediado cancelado', $body);
         }
     }
 
@@ -2452,7 +2452,7 @@ class PVEBastionHelper
         return max(1, $count);
     }
 
-    // ⚠️ v2.0 — addNtx / subtractNtx ELIMINADOS.
+    // v2.0 — addNtx / subtractNtx ELIMINADOS.
     // Reemplazados por addRealAmount / subtractBalance (helpers dual-riel del inicio).
 
     private static function sendMessageToUser(int $userId, string $title, string $body): bool
@@ -2492,7 +2492,7 @@ class PVEBastionHelper
         if ($event['entry_mode'] === 'paid') {
             $poolNtx  = (int) ($event['pool_ntx20']  ?? 0);
             $poolUntx = (int) ($event['pool_untx20'] ?? 0);
-            return '💰 Pool dual (' . $poolNtx . ' NTX + ' . $poolUntx . ' UNTX) - ' . (int) $event['project_fee_pct'] . '% fee';
+            return ' Pool dual (' . $poolNtx . ' NTX + ' . $poolUntx . ' UNTX) - ' . (int) $event['project_fee_pct'] . '% fee';
         }
 
         $rewards = array();
@@ -2506,7 +2506,7 @@ class PVEBastionHelper
             return 'Sin premio configurado';
         }
 
-        return '🎁 ' . implode(' + ', $rewards);
+        return ' ' . implode(' + ', $rewards);
     }
 
     private static function formatPrize(array $prize): string
@@ -2647,7 +2647,7 @@ class PVEBastionHelper
             }
 
             // 6) Flotas huérfanas de misión 24 (refuerzos que nunca llegaron)
-            // ✅ v3.8 — La misión 24 entrega las naves al planeta fantasma al
+            // v3.8 — La misión 24 entrega las naves al planeta fantasma al
             // llegar (la flota se elimina en TargetEvent), así que un DELETE
             // directo de una flota atascada DESTRUIA las naves (y la carga)
             // del jugador para siempre. Ahora se devuelven al planeta de
@@ -2732,7 +2732,7 @@ class PVEBastionHelper
             'waves_deleted'         => 0,
         );
 
-        // ✅ v3.8 — Persistido en pve_config: antes $_SESSION (no existe en
+        // v3.8 — Persistido en pve_config: antes $_SESSION (no existe en
         // el cron CLI) → la limpieza profunda corría en cada tick.
         $cacheKey = 'pve_bastion_cleanup_deep_last';
         $lastRun  = (int) PVEHelper::get($cacheKey, 0);
@@ -2779,7 +2779,7 @@ class PVEBastionHelper
             );
             $stats['events_deleted'] = $db->rowCount();
 
-            // ✅ v3.8 — Guardar en pve_config (antes $_SESSION, sin efecto en CLI)
+            // v3.8 — Guardar en pve_config (antes $_SESSION, sin efecto en CLI)
             $cfgRow = $db->selectSingle(
                 "SELECT id FROM %%PVE_CONFIG%% WHERE config_key = :key LIMIT 1;",
                 array(':key' => $cacheKey)

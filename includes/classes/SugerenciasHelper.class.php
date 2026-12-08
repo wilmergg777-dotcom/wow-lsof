@@ -36,7 +36,7 @@ class SugerenciasHelper
     const TITULO_MAX              = 200;
     const DESCRIPCION_MIN         = 30;
 
-    /* 🆕 v2.5.1 — Límites anti-spam de los comentarios tipo foro */
+    /* v2.5.1 — Límites anti-spam de los comentarios tipo foro */
     const COMENTARIO_MIN          = 5;
     const COMENTARIO_MAX          = 1000;
     const MAX_COMENTARIOS_POR_DIA = 20;
@@ -72,12 +72,12 @@ class SugerenciasHelper
     {
         /* v2.5.1: pendiente = esperando aprobación del admin (ya no vota la comunidad) */
         $mapa = [
-            'pendiente'    => ['color' => '#ffdd88', 'icono' => '🟡', 'texto' => 'En Revisión'],
-            'aceptada'     => ['color' => '#00ccff', 'icono' => '🔵', 'texto' => 'Aprobada'],
-            'implementada' => ['color' => '#4aff88', 'icono' => '🟢', 'texto' => 'Implementada'],
-            'rechazada'    => ['color' => '#ff4488', 'icono' => '🔴', 'texto' => 'Rechazada']
+            'pendiente' => ['color' => '#ffdd88', 'icono' => '', 'texto' => 'En Revisión'],
+            'aceptada' => ['color' => '#00ccff', 'icono' => '', 'texto' => 'Aprobada'],
+            'implementada' => ['color' => '#4aff88', 'icono' => '', 'texto' => 'Implementada'],
+            'rechazada' => ['color' => '#ff4488', 'icono' => '', 'texto' => 'Rechazada']
         ];
-        return isset($mapa[$estado]) ? $mapa[$estado] : ['color' => '#888', 'icono' => '❓', 'texto' => 'Desconocido'];
+        return isset($mapa[$estado]) ? $mapa[$estado] : ['color' => '#888', 'icono' => '', 'texto' => 'Desconocido'];
     }
 
     /* ============================================================
@@ -91,15 +91,15 @@ class SugerenciasHelper
 
         $titulo = trim($titulo);
         if (strlen($titulo) < self::TITULO_MIN) {
-            return ['success' => false, 'message' => '❌ El título es demasiado corto (mínimo '.self::TITULO_MIN.' caracteres).'];
+            return ['success' => false, 'message' => ' El título es demasiado corto (mínimo '.self::TITULO_MIN.' caracteres).'];
         }
         if (strlen($titulo) > self::TITULO_MAX) {
-            return ['success' => false, 'message' => '❌ El título es demasiado largo (máximo '.self::TITULO_MAX.' caracteres).'];
+            return ['success' => false, 'message' => ' El título es demasiado largo (máximo '.self::TITULO_MAX.' caracteres).'];
         }
 
         $descripcion = trim($descripcion);
         if (strlen($descripcion) < self::DESCRIPCION_MIN) {
-            return ['success' => false, 'message' => '❌ Explicá un poco más la idea (mínimo '.self::DESCRIPCION_MIN.' caracteres).'];
+            return ['success' => false, 'message' => ' Explicá un poco más la idea (mínimo '.self::DESCRIPCION_MIN.' caracteres).'];
         }
 
         // ¿Cuántas sugerencias activas tiene? (pendiente, aceptada)
@@ -113,7 +113,7 @@ class SugerenciasHelper
         );
         $activas = (int)($row['total'] ?? 0);
         if ($activas >= self::MAX_SUGERENCIAS_ACTIVAS) {
-            return ['success' => false, 'message' => '❌ Tenés '.$activas.' sugerencias activas. Máximo: '.self::MAX_SUGERENCIAS_ACTIVAS.'.'];
+            return ['success' => false, 'message' => ' Tenés '.$activas.' sugerencias activas. Máximo: '.self::MAX_SUGERENCIAS_ACTIVAS.'.'];
         }
 
         // ¿Cuántas creó hoy?
@@ -126,7 +126,7 @@ class SugerenciasHelper
             [':uid' => $userId, ':hace24h' => $hace24h]
         );
         if ((int)($row['total'] ?? 0) >= self::MAX_SUGERENCIAS_POR_DIA) {
-            return ['success' => false, 'message' => '❌ Ya enviaste '.self::MAX_SUGERENCIAS_POR_DIA.' sugerencias hoy. Esperá a mañana.'];
+            return ['success' => false, 'message' => ' Ya enviaste '.self::MAX_SUGERENCIAS_POR_DIA.' sugerencias hoy. Esperá a mañana.'];
         }
 
         // Cooldown entre sugerencias
@@ -142,7 +142,7 @@ class SugerenciasHelper
             $diff = self::now() - (int)$row['fecha_creacion'];
             if ($diff < self::COOLDOWN_SEGUNDOS) {
                 $mins = ceil((self::COOLDOWN_SEGUNDOS - $diff) / 60);
-                return ['success' => false, 'message' => '⏳ Esperá '.$mins.' minuto(s) antes de enviar otra sugerencia.'];
+                return ['success' => false, 'message' => ' Esperá '.$mins.' minuto(s) antes de enviar otra sugerencia.'];
             }
         }
 
@@ -184,7 +184,7 @@ class SugerenciasHelper
 
         return [
             'success'      => true,
-            'message'      => '✅ Sugerencia enviada. La comunidad puede votarla ahora.',
+            'message' => ' Sugerencia enviada. La comunidad puede votarla ahora.',
             'sugerencia_id' => $sugerenciaId
         ];
     }
@@ -264,17 +264,17 @@ class SugerenciasHelper
         );
 
         if (!$row || (int)$row['eliminada'] === 1) {
-            return ['success' => false, 'message' => '❌ La sugerencia no existe.'];
+            return ['success' => false, 'message' => ' La sugerencia no existe.'];
         }
         if (!in_array($row['estado'], ['aceptada', 'implementada'])) {
-            return ['success' => false, 'message' => '❌ Solo se puede comentar en sugerencias aprobadas por el equipo.'];
+            return ['success' => false, 'message' => ' Solo se puede comentar en sugerencias aprobadas por el equipo.'];
         }
 
         if (strlen($texto) < self::COMENTARIO_MIN) {
-            return ['success' => false, 'message' => '❌ El comentario es demasiado corto (mínimo '.self::COMENTARIO_MIN.' caracteres).'];
+            return ['success' => false, 'message' => ' El comentario es demasiado corto (mínimo '.self::COMENTARIO_MIN.' caracteres).'];
         }
         if (strlen($texto) > self::COMENTARIO_MAX) {
-            return ['success' => false, 'message' => '❌ El comentario es demasiado largo (máximo '.self::COMENTARIO_MAX.' caracteres).'];
+            return ['success' => false, 'message' => ' El comentario es demasiado largo (máximo '.self::COMENTARIO_MAX.' caracteres).'];
         }
 
         // Anti-spam: máximo por día
@@ -285,7 +285,7 @@ class SugerenciasHelper
             [':uid' => $userId, ':h24' => $hace24h]
         );
         if ((int)($cnt['total'] ?? 0) >= self::MAX_COMENTARIOS_POR_DIA) {
-            return ['success' => false, 'message' => '❌ Ya escribiste '.self::MAX_COMENTARIOS_POR_DIA.' comentarios hoy. Vuelve mañana.'];
+            return ['success' => false, 'message' => ' Ya escribiste '.self::MAX_COMENTARIOS_POR_DIA.' comentarios hoy. Vuelve mañana.'];
         }
 
         // Cooldown entre comentarios
@@ -297,7 +297,7 @@ class SugerenciasHelper
             $diff = self::now() - (int)$last['fecha'];
             if ($diff < self::COMENTARIO_COOLDOWN) {
                 $secs = self::COMENTARIO_COOLDOWN - $diff;
-                return ['success' => false, 'message' => '⏳ Espera '.$secs.' segundo(s) antes de comentar otra vez.'];
+                return ['success' => false, 'message' => ' Espera '.$secs.' segundo(s) antes de comentar otra vez.'];
             }
         }
 
@@ -315,7 +315,7 @@ class SugerenciasHelper
             self::notificarComentario($id, (int)$row['user_id'], $userId);
         }
 
-        return ['success' => true, 'message' => '💬 Comentario publicado.'];
+        return ['success' => true, 'message' => ' Comentario publicado.'];
     }
 
     public static function getComentarios($sugerenciaId)
@@ -355,7 +355,7 @@ class SugerenciasHelper
 
         $row = self::getComentarioById($cid);
         if (!$row || (int)$row['eliminado'] === 1) {
-            return ['success' => false, 'message' => '❌ El comentario no existe o ya está borrado.'];
+            return ['success' => false, 'message' => ' El comentario no existe o ya está borrado.'];
         }
 
         $db->update(
@@ -364,7 +364,7 @@ class SugerenciasHelper
         );
 
         self::log((int)$row['sugerencia_id'], null, (int)$adminId, 'comentario_borrado', 'Comentario #'.$cid.' eliminado por moderación');
-        return ['success' => true, 'message' => '🗑 Comentario eliminado.'];
+        return ['success' => true, 'message' => ' Comentario eliminado.'];
     }
 
     /* Conteo de comentarios por sugerencia (para los badges de la lista) */
@@ -479,15 +479,15 @@ class SugerenciasHelper
         );
 
         if (!$row || (int)$row['eliminada'] === 1) {
-            return ['success' => false, 'message' => '❌ La sugerencia no existe.'];
+            return ['success' => false, 'message' => ' La sugerencia no existe.'];
         }
         if ((int)$row['user_id'] === $userId) {
-            return ['success' => false, 'message' => '❌ No podés votar tu propia sugerencia.'];
+            return ['success' => false, 'message' => ' No podés votar tu propia sugerencia.'];
         }
         /* v2.5.1: solo se vota lo APROBADO y público (aceptada).
            pendiente no es pública; rechazada/implementada están cerradas. */
         if ($row['estado'] !== 'aceptada') {
-            return ['success' => false, 'message' => '❌ Esta sugerencia no está abierta a votación.'];
+            return ['success' => false, 'message' => ' Esta sugerencia no está abierta a votación.'];
         }
 
         $yaVoto = $db->selectSingle(
@@ -502,14 +502,14 @@ class SugerenciasHelper
                  WHERE sugerencia_id = :sid AND user_id = :uid",
                 [':sid' => $id, ':uid' => $userId]
             );
-            $msg = '👍 Voto retirado.';
+            $msg = ' Voto retirado.';
         } else {
             $db->insert(
                 "INSERT INTO ".$prefix."sugerencias_votos (sugerencia_id, user_id, fecha)
                  VALUES (:sid, :uid, :now)",
                 [':sid' => $id, ':uid' => $userId, ':now' => self::now()]
             );
-            $msg = '✅ ¡Voto sumado! Gracias por participar.';
+            $msg = ' ¡Voto sumado! Gracias por participar.';
         }
 
         // Recalcular el contador (fuente de verdad: la tabla de votos)
@@ -637,7 +637,7 @@ class SugerenciasHelper
     {
         $motivo = trim($motivo);
         if (strlen($motivo) < 5) {
-            return ['success' => false, 'message' => '❌ El motivo del rechazo es obligatorio (mínimo 5 caracteres).'];
+            return ['success' => false, 'message' => ' El motivo del rechazo es obligatorio (mínimo 5 caracteres).'];
         }
         return self::cambiarEstado($id, $adminId, 'rechazada', $motivo, ['pendiente', 'aceptada'], 'rechazada');
     }
@@ -656,10 +656,10 @@ class SugerenciasHelper
 
         $row = self::getSugerenciaById($id);
         if (!$row) {
-            return ['success' => false, 'message' => '❌ Sugerencia no encontrada.'];
+            return ['success' => false, 'message' => ' Sugerencia no encontrada.'];
         }
         if (!in_array($row['estado'], $estadosPermitidos)) {
-            return ['success' => false, 'message' => '❌ La sugerencia no está en un estado que permita esa acción.'];
+            return ['success' => false, 'message' => ' La sugerencia no está en un estado que permita esa acción.'];
         }
 
         $now = self::now();
@@ -683,7 +683,7 @@ class SugerenciasHelper
         self::log($id, null, $adminId, $nuevoEstado, $nota !== '' ? $nota : 'Sin nota');
         self::notificarJugador($id, (int)$row['user_id'], $tipoAviso, $nota);
 
-        return ['success' => true, 'message' => '✅ Sugerencia marcada como '.$row['estado_info']['texto'].' → '.$nuevoEstado.'.'];
+        return ['success' => true, 'message' => ' Sugerencia marcada como '.$row['estado_info']['texto'].' → '.$nuevoEstado.'.'];
     }
 
     /* ============================================================

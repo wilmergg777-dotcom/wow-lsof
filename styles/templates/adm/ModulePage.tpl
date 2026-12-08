@@ -3,15 +3,15 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO MODULE PAGE (admin) v3.0
    Prefijo: .astromod_
-   Acento del módulo: 🟢 Verde (#4aff88)
+   Acento del módulo: Verde (#4aff88)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Tabla con header gradiente cyan + hover
      - Estados con badges (verde activo / rojo inactivo)
      - Links con hover translateY
-     - ⚠️ CRÍTICO: overall_header/footer intactos (admin)
-     - ⚠️ CRÍTICO: foreach, if, links mode=aktiv/deaktiv, {$ID} intactos
-     - ⚠️ CRÍTICO: estructura <table> preservada
+     - CRÍTICO: overall_header/footer intactos (admin)
+     - CRÍTICO: foreach, if, links mode=aktiv/deaktiv, {$ID} intactos
+     - CRÍTICO: estructura <table> preservada
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

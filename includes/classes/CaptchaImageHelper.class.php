@@ -135,7 +135,7 @@ class CaptchaImageHelper
         }
 
         /**
-         * ✅ COMPATIBILIDAD v2.4.28 — validación de Cloudflare Turnstile como
+         * COMPATIBILIDAD v2.4.28 — validación de Cloudflare Turnstile como
          * método estático (la página de recuperación de contraseña la llamaba
          * CaptchaImageHelper::validarTurnstile() en la entrega v2.4.14).
          * Misma lógica que el método privado validateTurnstile() de los

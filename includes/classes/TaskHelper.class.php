@@ -19,7 +19,7 @@ class TaskHelper
     }
 
     /**
-     * 🆕 ASTROIO v1.1 — Carga el helper de auditoría NTX-20 (si existe)
+     * ASTROIO v1.1 — Carga el helper de auditoría NTX-20 (si existe)
      */
     private static function loadNtxLogHelper()
     {
@@ -38,7 +38,7 @@ class TaskHelper
     }
 
     /**
-     * 🆕 ASTROIO v1.1 — Wrapper seguro para el log (no rompe si falla)
+     * ASTROIO v1.1 — Wrapper seguro para el log (no rompe si falla)
      */
     private static function logNtx20($userId, $amount, $type, $description = '', $refId = 0)
     {
@@ -141,7 +141,7 @@ class TaskHelper
                     $GLOBALS['USER']['ntx20'] += $rewardAmount;
                 }
 
-                // 🆕 ASTROIO v1.1 — Registrar ingreso por tarea completada
+                // ASTROIO v1.1 — Registrar ingreso por tarea completada
                 self::logNtx20(
                     $userId,
                     +$rewardAmount,

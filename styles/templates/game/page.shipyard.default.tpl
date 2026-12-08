@@ -341,20 +341,46 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: adaptación de Hangar / Defensas (estilo Cartas de Héroe) — las fotos de naves y defensas se mantienen ═══ */
+.aui_hero{background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.aui_hero_icon{background:radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color:#2c1c00; border-radius:12px;
+	box-shadow:0 6px 14px rgba(255,209,102,.35)}
+.aui_title{color:#ffd166; font-weight:800}
+.aui_chip{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
+.aui_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px; font-weight:700; transition:.2s}
+.aui_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
+.aui_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
+.aui_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
+	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+.aui_btn:hover{transform:translateY(-2px)}
+.aui_hbtn{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:10px}
+.nexus-wrap .aui_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.nexus-card{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.nexus-card:hover{border-color:rgba(0,240,255,.45)}
+</style>
+{/literal}
+
 <div class="nexus-wrap">
 
     {* ================== HERO (estilo Banco v2.4.3) ================== *}
     <div class="aui_hero">
         <div class="aui_hero_row">
-            <div class="aui_hero_icon"><i class="fas {if $mode == 'defense'}fa-shield-alt{else}fa-rocket{/if}"></i></div>
+            <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{if $mode == 'defense'}<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>{else}<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>{/if}</svg></div>
             <div class="aui_hero_title">
                 <h2>{if $mode == 'defense'}Defensas{else}Hangar{/if}</h2>
                 <div class="sub">{if $mode == 'defense'}Construye las defensas de tu planeta{else}Construye las naves de tu flota{/if}</div>
             </div>
             {* ==== v5.9.1: MEJORAS al lado de PLANETARIO (Hangar y Defensas) ==== *}
             <div class="aui_hero_actions">
-                <a href="game.php?page=improvements" class="aui_hbtn aui_hbtn_mejoras" title="Abrir el sistema de Mejoras"><i class="fas fa-tools"></i> Mejoras</a>
-                <a href="game.php?page=planet" class="aui_hbtn aui_hbtn_planetario" title="Abrir Planetario"><i class="fas fa-globe"></i> Planetario</a>
+                <a href="game.php?page=improvements" class="aui_hbtn aui_hbtn_mejoras" title="Abrir el sistema de Mejoras"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Mejoras</a>
+                <a href="game.php?page=planet" class="aui_hbtn aui_hbtn_planetario" title="Abrir Planetario"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Planetario</a>
             </div>
         </div>
     </div>
@@ -364,30 +390,30 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
        desde cualquiera (Hangar, Defensas, Base de flotas, Simulador)
        se puede navegar entre todas, igual que Edificio/Recursos. *}
     <div class="aui_tabs">
-        <a href="game.php?page=shipyard" class="aui_tab {if $mode != 'defense'}active{/if}"><i class="fas fa-rocket"></i> Hangar</a>
-        <a href="game.php?page=shipyard&amp;mode=defense" class="aui_tab {if $mode == 'defense'}active{/if}"><i class="fas fa-shield-alt"></i> Defensas</a>
-        <a href="game.php?page=fleetTable" class="aui_tab"><i class="fas fa-anchor"></i> Base de flotas</a>
-        <a href="game.php?page=battleSimulator" class="aui_tab"><i class="fas fa-crosshairs"></i> Simulador</a>
+        <a href="game.php?page=shipyard" class="aui_tab {if $mode != 'defense'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Hangar</a>
+        <a href="game.php?page=shipyard&amp;mode=defense" class="aui_tab {if $mode == 'defense'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg> Defensas</a>
+        <a href="game.php?page=fleetTable" class="aui_tab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Base de flotas</a>
+        <a href="game.php?page=battleSimulator" class="aui_tab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg> Simulador</a>
     </div>
 
     {* ================== SUB-BOTONES (SOLO EN HANGAR) ================== *}
     {if $mode != 'defense'}
     <div class="aui_tabs" id="shipyard-tabs">
-        <div class="aui_tab active" data-filter="civil"><i class="fas fa-space-shuttle"></i> Naves Civiles</div>
-        <div class="aui_tab" data-filter="combat"><i class="fas fa-fighter-jet"></i> Naves de Combate</div>
+        <div class="aui_tab active" data-filter="civil"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg> Naves Civiles</div>
+        <div class="aui_tab" data-filter="combat"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Naves de Combate</div>
     </div>
     {/if}
 
     {* ============ Aviso: hangar en construcción ============ *}
     {if !$NotBuilding}
-    <div class="aui_msg_warn" style="margin-bottom:20px;"><i class="fas fa-exclamation-triangle"></i> {$LNG.bd_building_shipyard}</div>
+    <div class="aui_msg_warn" style="margin-bottom:20px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> {$LNG.bd_building_shipyard}</div>
     {/if}
 
     {* ================== COLA DE CONSTRUCCIÓN ================== *}
     {if !empty($BuildList)}
     <div class="aui_box" style="margin-bottom:20px;">
         <div class="aui_title" style="display:flex; justify-content:space-between; align-items:center;">
-            <span><i class="fas fa-hourglass-half"></i> {$LNG.bd_operating}</span>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg> {$LNG.bd_operating}</span>
             <span id="timeleft"></span>
         </div>
 
@@ -450,8 +476,8 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
                     <div class="nexus-costs">
                         {foreach $Element.costResources as $RessID => $RessAmount}
                         <div class="nexus-cost-item {if $Element.costOverflow[$RessID] > 0}no{/if}" title="{$LNG.tech.{$RessID}}: {$RessAmount|number}">
-                            {* ACTUALIZACIÓN DE ICONOS: Norio 💠 (ID 932) y Germanio 🧱 (ID 933) *}
-                            <span>{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 922}💰{elseif $RessID == 932}💠{elseif $RessID == 933}🧱{else}💠{/if}</span>
+                            {* ACTUALIZACIÓN DE ICONOS: Norio (ID 932) y Germanio (ID 933) *}
+                            <span>{if $RessID == 901}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg>{elseif $RessID == 902}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg>{elseif $RessID == 903}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{elseif $RessID == 911}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>{elseif $RessID == 921}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>{elseif $RessID == 922}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg>{elseif $RessID == 932}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg>{elseif $RessID == 933}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg>{/if}</span>
                             <span>{shortly_number($RessAmount)}</span>
                         </div>
                         {/foreach}
@@ -459,7 +485,7 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 
                     {* Tiempo *}
                     <div class="nexus-time">
-                        <span>⏱ {$LNG.fgf_time}:</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$LNG.fgf_time}:</span>
                         <span>
                             {assign var="totalSecs" value=$Element.elementTime}
                             {math equation="floor(s/86400)" s=$totalSecs assign="tDays"}
@@ -491,7 +517,7 @@ select#auftr:focus { border-color: #00e0ff; box-shadow: 0 0 12px rgba(0, 224, 25
 
                         {* Botón de mejoras *}
                         <a href="game.php?page=improvements&amp;unit_id={$ID}" class="nexus-btn-improve">
-                            🔧 {$LNG.improvements_btn|default:'MEJORA'}
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> {$LNG.improvements_btn|default:'MEJORA'}
                         </a>
                     </div>
                 </div>
@@ -576,4 +602,6 @@ bd_available    = '{$LNG.bd_available}';
 });
 </script>
 {/if}
+</div>
+
 {/block}

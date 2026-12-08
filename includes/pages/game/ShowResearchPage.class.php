@@ -14,14 +14,14 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.0 (Planetario - Droides Ingenieros):
+ * AstroIO v1.0 (Planetario - Droides Ingenieros):
  *   - Suma los Droides Ingenieros (droids_engineer) al límite base
  *     de colas de investigación (max_elements_tech)
  *   - Se aplica en DOS lugares:
  *       1) AddBuildingToQueue()  → validación al encolar
  *       2) show()                → cálculo visual de $maxTechQueues
  *
- * ✅ AstroIO v1.1 (Potenciador "Pot. Investigaciones"):
+ * AstroIO v1.1 (Potenciador "Pot. Investigaciones"):
  *   - Suma el bonus del potenciador activo tipo 'research_slots'
  *     (Pot. Investigaciones) al límite de colas de investigación
  *   - Se aplica en los MISMOS DOS lugares que los droides
@@ -43,7 +43,7 @@ class ShowResearchPage extends AbstractGamePage
         }
         
         /**
-         * 🆕 AstroIO v1.1 - Obtener bonus de un potenciador por tipo
+         * AstroIO v1.1 - Obtener bonus de un potenciador por tipo
          * ------------------------------------------------------------
          * Lee el valor total de un potenciador activo del jugador,
          * filtrado por su `booster_type`. Devuelve 0 si no tiene ninguno.
@@ -118,7 +118,7 @@ class ShowResearchPage extends AbstractGamePage
                         if(isset($costResources[901])) { $PLANET[$resource[901]]        += $costResources[901]; }
                         if(isset($costResources[902])) { $PLANET[$resource[902]]        += $costResources[902]; }
                         if(isset($costResources[903])) { $PLANET[$resource[903]]        += $costResources[903]; }
-                        // 🆕 v2.4.x — Reembolso de Norium (932) y Germanium (933) al cancelar investigación
+                        // v2.4.x — Reembolso de Norium (932) y Germanium (933) al cancelar investigación
                         if(isset($costResources[932])) { $PLANET['norium']              += $costResources[932]; }
                         if(isset($costResources[933])) { $PLANET['germanium']           += $costResources[933]; }
                 }
@@ -138,7 +138,7 @@ class ShowResearchPage extends AbstractGamePage
                                 $sql    .= $resource[903]." = ".$resource[903]." + :".$resource[903].", ";
                                 $params[':'.$resource[903]] = $costResources[903];
                         }
-                        // 🆕 v2.4.x — Reembolso remoto de Norium (932) y Germanium (933)
+                        // v2.4.x — Reembolso remoto de Norium (932) y Germanium (933)
                         if(isset($costResources[932])) {
                                 $sql    .= $resource[932]." = ".$resource[932]." + :".$resource[932].", ";
                                 $params[':'.$resource[932]] = $costResources[932];
@@ -299,7 +299,7 @@ class ShowResearchPage extends AbstractGamePage
                         // Planetario: sumar Droides Ingenieros
                         $maxTechQueues += (int) $PLANET['droids_engineer'];
 
-                        // 🆕 AstroIO v1.1: sumar Potenciador "Pot. Investigaciones"
+                        // AstroIO v1.1: sumar Potenciador "Pot. Investigaciones"
                         $boosterSlots = $this->getBoosterBonus($USER['id'], 'research_slots');
                         if ($boosterSlots > 0) {
                                 $maxTechQueues += $boosterSlots;
@@ -330,7 +330,7 @@ class ShowResearchPage extends AbstractGamePage
                         if(isset($costResources[902])) { $PLANET[$resource[902]]        -= $costResources[902]; }
                         if(isset($costResources[903])) { $PLANET[$resource[903]]        -= $costResources[903]; }
                         if(isset($costResources[921])) { $USER[$resource[921]]          -= $costResources[921]; }
-                        // 🆕 v2.4.x — Pago en Norium (932) y Germanium (933) al iniciar investigación
+                        // v2.4.x — Pago en Norium (932) y Germanium (933) al iniciar investigación
                         if(isset($costResources[932])) { $PLANET['norium']              -= $costResources[932]; }
                         if(isset($costResources[933])) { $PLANET['germanium']           -= $costResources[933]; }
                         
@@ -490,7 +490,7 @@ class ShowResearchPage extends AbstractGamePage
                         // Planetario: sumar Droides Ingenieros
                         $maxTechQueues += (int) $PLANET['droids_engineer'];
 
-                        // 🆕 AstroIO v1.1: sumar Potenciador "Pot. Investigaciones"
+                        // AstroIO v1.1: sumar Potenciador "Pot. Investigaciones"
                         $boosterSlots = $this->getBoosterBonus($USER['id'], 'research_slots');
                         if ($boosterSlots > 0) {
                                 $maxTechQueues += $boosterSlots;

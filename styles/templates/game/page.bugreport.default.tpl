@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.bugreport.default.tpl === *}
 {literal}
 <style>
@@ -27,13 +32,13 @@
 {* ══════════════════════════════════════════════════════════════
    ASTRO BUG REPORT v3.0 — Lista de reportes del jugador
    Prefijo: .astrobug_
-   Acento del módulo: 🟡 Dorado (#ffaa33)
+   Acento del módulo: Dorado (#ffaa33)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Sub-cajas con borde cyan sutil + hover
      - Botones con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: styles inline dinámicos de estado intactos
+     - CRÍTICO: styles inline dinámicos de estado intactos
      - IDs, foreach, if, Smarty y clases funcionales intactos
    ══════════════════════════════════════════════════════════════ *}
 
@@ -338,7 +343,7 @@
     {* ===== HEADER (v2.4.3 — estilo unificado Banco) ===== *}
 <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-bug"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13.12H3"/><path d="M21 5c0 2.1-1.6 3.8-3.53 4"/><path d="M21 13.12h-3"/></svg></div>
         <div class="aui_hero_title">
             <h2>REPORTES DE BUG</h2>
             <div class="sub">Historial de bugs reportados por la comunidad</div>
@@ -347,7 +352,7 @@
 </div>
 
 <div class="aui_nav">
-    <a href="game.php?page=bugreport&mode=new" class="war"><i class="fas fa-plus-circle"></i> Crear Nuevo Reporte</a>
+    <a href="game.php?page=bugreport&mode=new" class="war"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg> Crear Nuevo Reporte</a>
 </div>
 
     {if $reportes}
@@ -365,24 +370,24 @@
 
                     <div class="astrobug_card_meta">
                         <span>{$r.categoria_emoji} {$r.categoria_nombre}</span>
-                        <span>📅 {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$r.fecha_creacion|date_format:"%d/%m/%Y"}</span>
                     </div>
 
                     {if $r.respuesta_admin}
                         <div class="astrobug_card_respuesta">
-                            💬 <strong>Respuesta del admin:</strong> {$r.respuesta_admin}
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> <strong>Respuesta del admin:</strong> {$r.respuesta_admin}
                         </div>
                     {/if}
 
                     <div class="astrobug_card_footer">
-                        <a href="game.php?page=bugreport&mode=ver&id={$r.id}" class="astrobug_btn_ver">Ver Detalle →</a>
+                        <a href="game.php?page=bugreport&mode=ver&id={$r.id}" class="astrobug_btn_ver">Ver Detalle <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
                     </div>
                 </div>
             {/foreach}
         </div>
     {else}
         <div class="astrobug_empty">
-            <span class="astrobug_empty_icon">📭</span>
+            <span class="astrobug_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg></span>
             <strong>No tenés reportes visibles.</strong><br>
             <span style="font-size: 11px; margin-top: 8px; display: inline-block;">
                 Los reportes en revisión aparecerán aquí una vez que un admin los acepte.
@@ -391,8 +396,10 @@
     {/if}
 
     <div class="astrobug_actions">
-        <a href="game.php?page=overview" class="astrobug_btn_gris">↩ Volver al Inicio</a>
+        <a href="game.php?page=overview" class="astrobug_btn_gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg> Volver al Inicio</a>
     </div>
+
+</div>
 
 </div>
 

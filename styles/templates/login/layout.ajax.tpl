@@ -44,7 +44,7 @@ input[type=reset]:hover { background:#222; border-color:#555; }
 select option { background:#0f172a; color:#cbd5e1 }
 .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
 
-/* ✅ FIX: Corregido el error de sintaxis del doble corchete */
+/* FIX: Corregido el error de sintaxis del doble corchete */
 @media (max-width:760px) { body { padding:6px; overflow-x:auto; } table { font-size:11px; } table th, table td { padding:5px 7px; } }
 </style>
 {/literal}

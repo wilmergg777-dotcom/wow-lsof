@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pve.empire.tpl === *}
 {literal}
 <style>
@@ -684,12 +689,12 @@
 </style>
 
 <div class="astropve_wrap">
-    <h1 class="astropve_title">🏛️ IMPERIO CAÍDO</h1>
+    <h1 class="astropve_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> IMPERIO CAÍDO</h1>
 
     <p class="astropve_subtitle">
         Ataca los imperios caídos usando el sistema nativo de flotas de XNova.<br>
-        <b class="warn">⚠️ Coordina con tu alianza usando ACS para maximizar el daño.</b><br>
-        <b class="green">💰 Al destruir un imperio, sus recursos se reparten entre los atacantes según el daño hecho.</b>
+        <b class="warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Coordina con tu alianza usando ACS para maximizar el daño.</b><br>
+        <b class="green"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Al destruir un imperio, sus recursos se reparten entre los atacantes según el daño hecho.</b>
     </p>
 
     {* ═══════════════════════════════════════════════════════════
@@ -697,13 +702,13 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_tabs">
         <a href="game.php?page=pve" class="astropve_tab main">
-            🏠 Panel Principal
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel Principal
         </a>
         <a href="game.php?page=pve&mode=empire" class="astropve_tab empire">
-            🏛️ Imperio Caído
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Imperio Caído
         </a>
         <a href="game.php?page=pve&mode=achievements" class="astropve_tab achievements">
-            🏆 Logros
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Logros
         </a>
     </div>
 
@@ -728,7 +733,7 @@
     {if $pendingInvitesCount > 0}
         <div class="astropve_invites">
             <div class="astropve_invites_title">
-                📥 Tienes <span class="astropve_invites_count">{$pendingInvitesCount}</span> invitación{if $pendingInvitesCount != 1}es{/if} pendiente{if $pendingInvitesCount != 1}s{/if} a ACS
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Tienes <span class="astropve_invites_count">{$pendingInvitesCount}</span> invitación{if $pendingInvitesCount != 1}es{/if} pendiente{if $pendingInvitesCount != 1}s{/if} a ACS
             </div>
 
             {foreach $pendingInvites as $inv}
@@ -736,28 +741,28 @@
                     <div class="astropve_invite_row">
                         <div>
                             <div class="astropve_invite_name">
-                                🏛️ {$inv.empire_name} [{$inv.empire_galaxy}:{$inv.empire_system}:{$inv.empire_planet}]
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> {$inv.empire_name} [{$inv.empire_galaxy}:{$inv.empire_system}:{$inv.empire_planet}]
                             </div>
                             <div class="astropve_invite_info">
-                                👤 Invitado por: <b class="inviter">{$inv.inviter_name}</b><br>
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Invitado por: <b class="inviter">{$inv.inviter_name}</b><br>
                                 {if $inv.invite_type == 'ally'}
-                                    🏰 <b>Invitación de alianza</b><br>
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> <b>Invitación de alianza</b><br>
                                 {else}
-                                    👥 <b>Invitación privada</b><br>
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> <b>Invitación privada</b><br>
                                 {/if}
-                                ⏰ Unirse antes de: <b class="deadline">{$inv.ankunft|date_format:"%d/%m/%Y %H:%M"}</b>
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Unirse antes de: <b class="deadline">{$inv.ankunft|date_format:"%d/%m/%Y %H:%M"}</b>
                             </div>
                         </div>
                         <div style="display: flex; gap: 8px;">
                             <a href="game.php?page=pve&mode=acceptInvite&invite_id={$inv.id}"
                                onclick="return confirm('¿Aceptar esta invitación?\n\nLuego podrás seleccionar tus naves y unirte al ataque.');"
                                class="astropve_btn_accept">
-                                ✅ Aceptar
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Aceptar
                             </a>
                             <a href="game.php?page=pve&mode=rejectInvite&invite_id={$inv.id}"
                                onclick="return confirm('¿Rechazar esta invitación?');"
                                class="astropve_btn_reject">
-                                ❌ Rechazar
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Rechazar
                             </a>
                         </div>
                     </div>
@@ -771,7 +776,7 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_empires">
         <h2 class="astropve_empires_title">
-            ⚔️ Imperios Activos
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Imperios Activos
             {if $empiresCount > 0}
                 <span class="astropve_empires_count">{$empiresCount}</span>
             {/if}
@@ -785,10 +790,10 @@
                     <div class="astropve_empire_head">
                         <div>
                             <div class="astropve_empire_name">
-                                🏛️ {$e.name}
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> {$e.name}
                             </div>
                             <div class="astropve_empire_coords">
-                                📍 [{$e.galaxy}:{$e.system}:{$e.planet}] • Facción: <b class="faction">{$e.faction_name}</b>
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> [{$e.galaxy}:{$e.system}:{$e.planet}] • Facción: <b class="faction">{$e.faction_name}</b>
                             </div>
                         </div>
                         <div class="astropve_empire_attacks">
@@ -805,7 +810,7 @@
                     {* ─── Barra HP ─── *}
                     <div class="astropve_hp_wrap">
                         <div class="astropve_hp_head">
-                            <span>❤️ HP del Imperio</span>
+                            <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#ef4444" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg> HP del Imperio</span>
                             <span><b class="hp_val">{$e.hp_fmt}</b> / {$e.hp_max_fmt} ({$e.hp_percent}%)</span>
                         </div>
                         <div class="astropve_hp_bar">
@@ -815,27 +820,27 @@
 
                     {* ─── Stats del imperio ─── *}
                     <div class="astropve_empire_stats">
-                        <div>⚔️ Daño recibido: <b class="dmg">{$e.dmg_fmt}</b></div>
-                        <div>🎯 Ataques totales: <b class="total">{$e.total_attacks}</b></div>
+                        <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Daño recibido: <b class="dmg">{$e.dmg_fmt}</b></div>
+                        <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Ataques totales: <b class="total">{$e.total_attacks}</b></div>
                     </div>
 
-                    {* ─── 💰 BOTÍN DEL IMPERIO ─── *}
+                    {* ─── BOTÍN DEL IMPERIO ─── *}
                     <div class="astropve_loot">
                         <div class="astropve_loot_title">
-                            💰 Botín del Imperio
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Botín del Imperio
                         </div>
 
                         {* Preview opcional — solo si el controller pasa $e.loot_preview *}
                         {if isset($e.loot_preview) && ($e.loot_preview.metal > 0 || $e.loot_preview.crystal > 0 || $e.loot_preview.deuterium > 0)}
                             <div class="astropve_loot_preview">
                                 {if $e.loot_preview.metal > 0}
-                                    <div>🔩 Metal: <b class="metal">{$e.loot_preview.metal|number_format:0:',':'.'}</b></div>
+                                    <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal: <b class="metal">{$e.loot_preview.metal|number_format:0:',':'.'}</b></div>
                                 {/if}
                                 {if $e.loot_preview.crystal > 0}
-                                    <div>💎 Cristal: <b class="crystal">{$e.loot_preview.crystal|number_format:0:',':'.'}</b></div>
+                                    <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Cristal: <b class="crystal">{$e.loot_preview.crystal|number_format:0:',':'.'}</b></div>
                                 {/if}
                                 {if $e.loot_preview.deuterium > 0}
-                                    <div>⚗️ Deuterio: <b class="deut">{$e.loot_preview.deuterium|number_format:0:',':'.'}</b></div>
+                                    <div><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio: <b class="deut">{$e.loot_preview.deuterium|number_format:0:',':'.'}</b></div>
                                 {/if}
                             </div>
                         {/if}
@@ -850,13 +855,13 @@
                     {if isset($openAcsByEmpire[$e.id]) && $openAcsByEmpire[$e.id]|@count > 0}
                         <div class="astropve_acs">
                             <div class="astropve_acs_title">
-                                🤝 Ataques ACS abiertos:
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 1 0-2.8l.8-.8a2 2 0 0 1 2.8 0L21 8"/><path d="M3 8l4.5-2.5a2 2 0 0 1 2.5.5L14 10"/><path d="m3 8 4 4 2-2"/></svg> Ataques ACS abiertos:
                             </div>
                             {foreach $openAcsByEmpire[$e.id] as $acs}
                                 <div class="astropve_acs_item">
                                     <div>
                                         <b class="astropve_acs_name">{$acs.name}</b> •
-                                        {if $acs.visibility == 'public'}🌍 Público{elseif $acs.visibility == 'ally'}🏰 Alianza{else}👥 Invitados{/if} •
+                                        {if $acs.visibility == 'public'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Público{elseif $acs.visibility == 'ally'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> Alianza{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> Invitados{/if} •
                                         {$acs.participants} jugador{if $acs.participants != 1}es{/if} •
                                         {$acs.total_ships|number_format:0:',':'.'} naves
                                     </div>
@@ -864,7 +869,7 @@
                                         {* v4.4: URL directa a fleetTable con coords del imperio *}
                                         <a href="game.php?page=fleetTable&galaxy={$e.galaxy}&system={$e.system}&planet={$e.planet}&planettype=1&target_mission=1&acs_id={$acs.id}"
                                            class="astropve_btn_join">
-                                            🤝 Unirse
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 1 0-2.8l.8-.8a2 2 0 0 1 2.8 0L21 8"/><path d="M3 8l4.5-2.5a2 2 0 0 1 2.5.5L14 10"/><path d="m3 8 4 4 2-2"/></svg> Unirse
                                         </a>
                                     </div>
                                 </div>
@@ -881,17 +886,17 @@
                                 {if isset($e.ghost_planet_id) && $e.ghost_planet_id > 0}
                                     <a href="game.php?page=fleetTable&galaxy={$e.galaxy}&system={$e.system}&planet={$e.planet}&planettype=1&target_mission=1"
                                        class="astropve_btn_attack">
-                                        🚀 Atacar
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Atacar
                                     </a>
 
                                     {* Botón: Atacar con ACS (abre configurador) — sin cambios *}
                                     <a href="game.php?page=pve&mode=acsSetup&empire_id={$e.id}"
                                        class="astropve_btn_acs">
-                                        🤝 Atacar con ACS
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 1 0-2.8l.8-.8a2 2 0 0 1 2.8 0L21 8"/><path d="M3 8l4.5-2.5a2 2 0 0 1 2.5.5L14 10"/><path d="m3 8 4 4 2-2"/></svg> Atacar con ACS
                                     </a>
                                 {else}
                                     <div class="astropve_warning">
-                                        ⚠️ Este imperio aún no tiene cuenta fantasma asignada. Contacta al administrador.
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Este imperio aún no tiene cuenta fantasma asignada. Contacta al administrador.
                                     </div>
                                 {/if}
 
@@ -899,7 +904,7 @@
                         </div>
                     {elseif !$e.can_attack}
                         <div class="astropve_limit">
-                            ⛔ Has alcanzado el límite de ataques a este imperio.
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> Has alcanzado el límite de ataques a este imperio.
                         </div>
                     {/if}
 
@@ -907,7 +912,7 @@
             {/foreach}
         {else}
             <div class="astropve_empty">
-                <span class="astropve_empty_icon">🏛️</span>
+                <span class="astropve_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg></span>
                 <div class="astropve_empty_text">
                     No hay imperios activos en este momento.
                 </div>
@@ -924,13 +929,15 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_nav_back">
         <a href="game.php?page=pve" class="astropve_btn_back">
-            ← Volver al Panel PvE
+            <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al Panel PvE
         </a>
     </div>
 
     <p class="astropve_footer">
-        🚧 Módulo Imperio Caído — AstroIO v4.4
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9M19 20V9"/><rect x="5" y="4" width="14" height="5"/><path d="M9 4v5M13 4v5"/></svg> Módulo Imperio Caído — AstroIO v4.4
     </p>
+</div>
+
 </div>
 
 {/block}

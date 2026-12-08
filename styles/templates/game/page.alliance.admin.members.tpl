@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.admin.members.tpl === *}
 {literal}
 <style>
@@ -28,14 +33,14 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Admin · Miembros
    Prefijo: .astroalm_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, sub-cajas 10px)
      - Tabla con header púrpura + hover
      - Selects con radius 8px + focus translateY
-     - ⚠️ CRÍTICO: id="memberList", class="tablesorter", headerSortUp/Down intactos
-     - ⚠️ CRÍTICO: AJAX .rankSelect + NotifyBox intactos
-     - ⚠️ CRÍTICO: onclick Playercard/PM/kick + confirm + shortly_number + html_options intactos
+     - CRÍTICO: id="memberList", class="tablesorter", headerSortUp/Down intactos
+     - CRÍTICO: AJAX .rankSelect + NotifyBox intactos
+     - CRÍTICO: onclick Playercard/PM/kick + confirm + shortly_number + html_options intactos
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -333,4 +338,6 @@
             });
         });
     </script>
+</div>
+
 {/block}

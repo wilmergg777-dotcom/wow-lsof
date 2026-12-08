@@ -1,22 +1,28 @@
 {block name="content"}
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 <div class="astrovip_wrap">
   <div class="astrovip_panel">
 
-    <!-- ═══════════ HEADER ═══════════ -->
-    <!-- ═══════════ HEADER (v2.4.3 — estilo unificado Banco) ═══════════ -->
-<div class="aui_hero">
-    <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-gem"></i></div>
-        <div class="aui_hero_title">
-            <h2>VIP Prime</h2>
-            <div class="sub">Recibe comisiones mensuales del pool de transacciones del jugador</div>
-            <div class="aui_chips"><span class="aui_chip gold"><i class="fas fa-money-bill-alt"></i> Saldo: <b>{$vipSaldo|number_format} {$vipMoneda}</b></span>
-        {if $isVip}
-        <span class="aui_chip green"><i class="fas fa-star"></i> VIP activo &mdash; <b>{$vipDaysLeft} d&iacute;as restantes</b> &mdash; {$vipData.vip_type|capitalize}</span>
-        {/if}</div>
-        </div>
-    </div>
+    <!-- ═══════════ HEADER (v2.5 — mini tienda web 3D, mismo estilo que la Tienda NTX-20) ═══════════ -->
+<div class="ws-shophead">
+	<span class="brand"><span class="dot"></span> VIP Prime <em class="brand-sub">Comisiones mensuales del pool de transacciones</em></span>
+	<span class="wallet">
+		{if $isVip}<span class="ws-chip gold"><svg class="mico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP activo · {$vipDaysLeft} días restantes · {$vipData.vip_type|capitalize}</span>
+		{else}<span class="ws-chip off">SIN VIP</span>{/if}
+		<span class="ws-coins"><svg class="mico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.5 9.3a3.6 3.6 0 0 0-5 0c-1.4 1.5.7 2.7 2.5 2.7s3.9 1.2 2.5 2.7a3.6 3.6 0 0 1-5 0"/></svg> {$vipSaldo|number_format} {$vipMoneda}</span>
+	</span>
+</div>
+
+    <!-- ═══════════ NAVEGACIÓN DEL SISTEMA DE COMERCIO (Tienda · Mercado · Banco · VIP) ═══════════ -->
+<div class="ws-cats commnav">
+	{if isModuleAvailable($smarty.const.MODULE_SHOP)}<a href="game.php?page=shop" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Tienda NTX-20</a>{/if}
+	{if isModuleAvailable($smarty.const.MODULE_MARKET)}<a href="game.php?page=market" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.9.7-2 1-3 1s-2.1-.3-3-1Z"/><path d="m16 16 3-8 3 8c-.9.7-2 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10"/></svg> Mercado</a>{/if}
+	{if isModuleAvailable($smarty.const.MODULE_WALLET)}<a href="game.php?page=wallet" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Banco</a>{/if}
+	<a href="game.php?page=vip" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP Prime</a>
 </div>
 
     {if $vipMessage}
@@ -25,7 +31,7 @@
 
     <!-- ═══════════ BENEFICIOS ═══════════ -->
     <div class="astrovip_section">
-      <h2 class="astrovip_section_title">⚡ Beneficios VIP</h2>
+      <h2 class="astrovip_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Beneficios VIP</h2>
       <div class="astrovip_benefits_grid">
         {foreach $vipBenefits as $b}
           <div class="astrovip_benefit_item">
@@ -42,9 +48,9 @@
       <div class="astrovip_plans_grid">
         {foreach $vipPacks as $p}
           <div class="astrovip_plan {if $p.popular}astrovip_plan_popular{/if}">
-            {if $p.popular}<div class="astrovip_plan_badge">⭐ POPULAR</div>{/if}
+            {if $p.popular}<div class="astrovip_plan_badge"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> POPULAR</div>{/if}
 
-            <div class="astrovip_plan_name">⭐ {$p.name}</div>
+            <div class="astrovip_plan_name"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> {$p.name}</div>
 
             <div class="astrovip_plan_row">
               <span class="astrovip_plan_label">Duración</span>
@@ -64,14 +70,14 @@
             <a href="game.php?page=vip&action=buy&pack={$p.id}" class="astrovip_plan_buy_link">
               <div class="astrovip_plan_price_box">
 
-                {* 🆕 ETIQUETA DE OFERTA — solo si hay precio antiguo *}
+                {* ETIQUETA DE OFERTA — solo si hay precio antiguo *}
                 {if $p.ntx_old}
                   {math equation="round((o-n)/o*100)" o=$p.ntx_old n=$p.ntx assign=vip_pct}
-                  <div class="astrovip_plan_offer_tag">🔥 OFERTA -{$vip_pct}%</div>
+                  <div class="astrovip_plan_offer_tag"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 3z"/></svg> OFERTA -{$vip_pct}%</div>
                 {/if}
 
                 {if $vipMoneda == 'UNTX-20'}
-                    {* 🆕 PRECIO ANTIGUO TACHADO (UNTX-20 = x2) *}
+                    {* PRECIO ANTIGUO TACHADO (UNTX-20 = x2) *}
                     {if $p.ntx_old}
                       <div class="astrovip_plan_price_old">{$p.ntx_old * 2|number_format} {$vipMoneda}</div>
                     {/if}
@@ -79,7 +85,7 @@
                     <div class="astrovip_plan_price_main">{$p.ntx * 2|number_format} {$vipMoneda}</div>
                     <div class="astrovip_plan_price_cup">≈ {$p.ntx * 2|number_format} USD</div>
                 {else}
-                    {* 🆕 PRECIO ANTIGUO TACHADO (NTX-20 normal) *}
+                    {* PRECIO ANTIGUO TACHADO (NTX-20 normal) *}
                     {if $p.ntx_old}
                       <div class="astrovip_plan_price_old">{$p.ntx_old|number_format} {$vipMoneda}</div>
                     {/if}
@@ -112,54 +118,54 @@
     {if $isVip}
     <div class="astrovip_section">
       <div class="astrovip_daily_box">
-        <div class="astrovip_daily_icon">🎁</div>
+        <div class="astrovip_daily_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
         <div class="astrovip_daily_text">
           <b>Recompensa diaria automática</b><br>
           Recibes <b>recursos, bonus pasivo y cofres</b> automáticamente cada día al entrar al juego.<br>
-          Los cofres se acumulan en tu inventario — ábrelos en <a href="game.php?page=containers" class="astrovip_link_containers">📦 Contenedores</a>.
+          Los cofres se acumulan en tu inventario — ábrelos en <a href="game.php?page=containers" class="astrovip_link_containers"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores</a>.
         </div>
         <div class="astrovip_daily_status {if $vipCanClaim}astrovip_status_pending{else}astrovip_status_done{/if}">
           {if $vipCanClaim}
-            ⏳ Pendiente hoy
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Pendiente hoy
           {else}
-            ✅ Recibido hoy
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Recibido hoy
           {/if}
         </div>
       </div>
 
-      {* 🆕 ÚLTIMA RECOMPENSA RECIBIDA *}
+      {* ÚLTIMA RECOMPENSA RECIBIDA *}
       {if $lastReward}
       <div class="astrovip_last_reward">
         <div class="astrovip_lr_title">
-          <span>📜</span>
+          <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span>
           <span>Última recompensa recibida</span>
         </div>
         <div class="astrovip_lr_grid">
           <div class="astrovip_lr_item">
-            <span class="astrovip_lr_icon">🔩</span>
+            <span class="astrovip_lr_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg></span>
             <span class="astrovip_lr_val">{$lastReward.metal|number_format}</span>
             <span class="astrovip_lr_label">Metal</span>
           </div>
           <div class="astrovip_lr_item">
-            <span class="astrovip_lr_icon">💎</span>
+            <span class="astrovip_lr_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg></span>
             <span class="astrovip_lr_val">{$lastReward.crystal|number_format}</span>
             <span class="astrovip_lr_label">Cristal</span>
           </div>
           <div class="astrovip_lr_item">
-            <span class="astrovip_lr_icon">⚗️</span>
+            <span class="astrovip_lr_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg></span>
             <span class="astrovip_lr_val">{$lastReward.deuterium|number_format}</span>
             <span class="astrovip_lr_label">Deuterio</span>
           </div>
           {if $lastReward.bonus_applied}
           <div class="astrovip_lr_item astrovip_lr_bonus">
-            <span class="astrovip_lr_icon">💎</span>
+            <span class="astrovip_lr_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg></span>
             <span class="astrovip_lr_val">+{$lastReward.bonus_value}%</span>
             <span class="astrovip_lr_label">Bonus (24h)</span>
           </div>
           {/if}
           {if $lastReward.chests > 0}
           <div class="astrovip_lr_item astrovip_lr_chest">
-            <span class="astrovip_lr_icon">🎁</span>
+            <span class="astrovip_lr_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
             <span class="astrovip_lr_val">+{$lastReward.chests}</span>
             <span class="astrovip_lr_label">Cofres</span>
           </div>
@@ -168,10 +174,10 @@
       </div>
       {/if}
 
-      {* 🆕 COUNTDOWN PRÓXIMA RECOMPENSA *}
+      {* COUNTDOWN PRÓXIMA RECOMPENSA *}
       {if $nextRewardTime > 0}
       <div class="astrovip_next_reward" data-next-reward="{$nextRewardTime}">
-        <span class="astrovip_nr_icon">⏰</span>
+        <span class="astrovip_nr_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg></span>
         <span class="astrovip_nr_label">Próxima recompensa automática en:</span>
         <span class="astrovip_nr_countdown" id="astrovip_countdown">--:--:--</span>
       </div>
@@ -181,7 +187,7 @@
 
     <!-- ═══════════ FOOTER NOTE ═══════════ -->
     <div class="astrovip_footer_note">
-      💡 Se utiliza para realizar los pagos de <b>guerras WAR</b> y <b>mantenimiento al servidor</b>.
+      <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Se utiliza para realizar los pagos de <b>guerras WAR</b> y <b>mantenimiento al servidor</b>.
     </div>
 
   </div>
@@ -424,7 +430,7 @@
     transition: all 0.2s ease;
 }
 
-/* 🆕 ETIQUETA DE OFERTA (dentro de la caja de precio) */
+/* ETIQUETA DE OFERTA (dentro de la caja de precio) */
 .astrovip_plan_offer_tag {
     display: inline-block;
     margin: 0 auto 6px;
@@ -443,7 +449,7 @@
     50%      { transform: scale(1.08); box-shadow: 0 3px 16px rgba(239, 68, 68, 0.90); }
 }
 
-/* 🆕 PRECIO ANTIGUO TACHADO */
+/* PRECIO ANTIGUO TACHADO */
 .astrovip_plan_price_old {
     font-size: 10.5px;
     color: #94a3b8;
@@ -773,7 +779,7 @@
     .astrovip_plan_price_main { font-size: 9px !important; }
     .astrovip_plan_price_cup { font-size: 7px !important; margin-top: 2px !important; }
 
-    /* 🆕 Oferta en móvil — compacta */
+    /* Oferta en móvil — compacta */
     .astrovip_plan_offer_tag { font-size: 6.5px !important; padding: 2px 5px !important; margin-bottom: 3px !important; }
     .astrovip_plan_price_old { font-size: 7.5px !important; margin-bottom: 1px !important; }
 
@@ -824,7 +830,7 @@
         var now = Math.floor(Date.now() / 1000);
         var diff = nextTime - now;
         if (diff <= 0) {
-            el.textContent = '✅ ¡Disponible ahora!';
+            el.textContent = ' ¡Disponible ahora!';
             el.classList.add('ready');
             return;
         }
@@ -869,4 +875,55 @@
 </style>
 {/literal}
 
+{literal}
+<style>
+/* ═══ Sistema de comercio 3D: cabezal y navegación compartida (Tienda · Mercado · Banco · VIP) ═══ */
+.ws-shophead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+	padding:12px 16px; background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45); margin-bottom:12px}
+.ws-shophead .brand{font-weight:900; font-size:clamp(14px,3.4vw,17px); display:flex; align-items:center; gap:8px; color:#eaf2ff; flex-wrap:wrap}
+.ws-shophead .brand .dot{width:10px; height:10px; border-radius:50%; background:#ff7a18; box-shadow:0 0 10px #ff7a18}
+.ws-shophead .brand .brand-sub{font-style:normal; font-weight:600; font-size:clamp(10px,2.2vw,11.5px); color:#8fa3c8}
+.ws-shophead .wallet{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.ws-coins{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); font-weight:900;
+	padding:6px 12px; border-radius:999px; font-size:clamp(11.5px,2.6vw,12.5px); font-variant-numeric:tabular-nums;
+	display:inline-flex; align-items:center; gap:6px}
+.ws-chip{font-size:clamp(11px,2.4vw,12.5px); font-weight:700; padding:5px 12px; border-radius:999px; white-space:nowrap;
+	color:#8fa3c8; border:1px solid rgba(143,163,200,.35); background:rgba(10,16,32,.6);
+	display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.ws-chip.gold{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); border-color:transparent; box-shadow:0 0 12px rgba(255,209,102,.45)}
+.ws-chip.cyan{color:#7ee9ff; border-color:rgba(0,240,255,.4)}
+.ws-chip.off{color:#fb7185; border-color:rgba(251,113,133,.45)}
+.ws-cats{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.commnav{margin:0 0 14px; padding:12px 16px; border:1px solid rgba(143,163,200,.2); border-radius:14px;
+	background:#0d1124; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.ws-cat{font-size:clamp(11px,2.5vw,12.5px); font-weight:700; color:#8fa3c8; padding:6px 13px; border-radius:999px;
+	border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
+.ws-cat.here{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
+.commnav .ws-cat{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+
+/* ═══ Adaptación WAR 3D de VIP Prime ═══ */
+.astrovip_panel{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.astrovip_section_title{color:#eaf2ff; border-bottom:1px solid rgba(143,163,200,.25)}
+.astrovip_plan{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:14px;
+	box-shadow:0 12px 24px rgba(0,0,0,.45); transition:.25s}
+.astrovip_plan:hover{transform:translateY(-4px); border-color:rgba(255,209,102,.55)}
+.astrovip_plan_popular{border:2px solid rgba(255,209,102,.75); box-shadow:0 12px 24px rgba(0,0,0,.45), 0 0 14px rgba(255,209,102,.3)}
+.astrovip_plan_price_box{background:linear-gradient(180deg,#ffe9a8,#ffd166 55%,#d9a013); color:#2c1c00;
+	border:1px solid rgba(255,209,102,.7); border-radius:10px;
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 5px 0 #8a6a0a, 0 9px 20px rgba(255,209,102,.3); transition:.2s}
+.astrovip_plan_buy_link:hover .astrovip_plan_price_box{background:linear-gradient(180deg,#fff3cf,#ffdf85 55%,#e6ac1d);
+	transform:translateY(-2px); border-color:rgba(255,209,102,.9); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 6px 0 #8a6a0a, 0 12px 24px rgba(255,209,102,.4)}
+.astrovip_plan_price_main{color:#2c1c00; text-shadow:none}
+.astrovip_plan_price_cup{color:rgba(44,28,0,.85)}
+.astrovip_benefit_item{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:12px; padding:10px 12px}
+.astrovip_daily_box{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.astrovip_lr_item{background:rgba(18,23,51,.85); border:1px solid rgba(143,163,200,.25); border-radius:12px}
+.astrovip_ntx_balance{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px;
+	background:linear-gradient(90deg,#ffd166,#ffb347); color:#2c1c00; font-weight:900}
+@media (max-width:520px){ .commnav{padding:8px 9px} .astrovip_panel{padding:11px} }
+</style>
+{/literal}
+</div>
 {/block}

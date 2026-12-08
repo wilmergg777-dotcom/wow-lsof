@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.resourcetrader.default.tpl === *}
 {literal}
 <style>
@@ -26,7 +31,7 @@
 
 {* ============================================================
    RESOURCE TRADER v2.4 — Estilo Xnova moderno + Doble Riel
-   - Icono 💲 fijo
+   - Icono fijo
    - Texto dinámico: NTX-20 o UNTX-20
    - Coste fallback ajustado al doble si es internacional
    ============================================================ *}
@@ -279,7 +284,7 @@
 
             <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-handshake"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L20 4"/><path d="m21 3 1 1h-2.5"/><path d="m3 1 6 6"/></svg></div>
         <div class="aui_hero_title">
             <h2>Comerciante de Recursos</h2>
             <div class="sub">Intercambio con tasas fijas &middot; Planeta: <b>{$planet_name|escape:'html'}</b></div>
@@ -336,9 +341,9 @@
                     <div class="rt_val_item" title="Materia Oscura: {$recursos.darkmatter|number_format:0:',':'.'}">
                         Materia Oscura: <span class="res_mo">{shortly_number($recursos.darkmatter)}</span>
                     </div>
-                    {* 🆕 v2.4 — Saldo dinámico según método *}
+                    {* v2.4 — Saldo dinámico según método *}
                     <div class="rt_val_item" title="{$moneda}: {$ntx_actual|number_format:0:',':'.'}">
-                        💲 {$moneda}: <span class="res_ntx">{shortly_number($ntx_actual)}</span>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> {$moneda}: <span class="res_ntx">{shortly_number($ntx_actual)}</span>
                     </div>
                 </div>
             </div>
@@ -364,13 +369,13 @@
                 <button type="submit" class="rt_submit" id="btn_submit" disabled>Enviar</button>
             </div>
 
-            {* 🆕 v2.4 — Texto del coste con moneda dinámica *}
+            {* v2.4 — Texto del coste con moneda dinámica *}
             <div class="rt_charge">
                 Coste: <b>{$coste_mo} MO</b>{if $descuento_vip > 0} (VIP -{$descuento_vip}%){/if} &middot; Fallback: <b>{$coste_ntx20} {$moneda}</b>
             </div>
 
             {if $comerciante_nivel > 0}
-            <div class="rt_charge">💼 Oficial Comerciante nivel <b>{$comerciante_nivel}</b>: <b>+{$comerciante_pct}%</b> de recursos en cada intercambio</div>
+            <div class="rt_charge"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Oficial Comerciante nivel <b>{$comerciante_nivel}</b>: <b>+{$comerciante_pct}%</b> de recursos en cada intercambio</div>
             {/if}
 
         </div>
@@ -387,7 +392,7 @@ var ResourceTrader = (function () {
     var COSTE_MO   = {$coste_mo};
     var COSTE_NTX  = {$coste_ntx20};
     var MONEDA     = '{$moneda}';
-    var COMERCIANTE_MULTI = {$comerciante_multi}; {* 🆕 v2.5 — Oficial Comerciante (ID 617) *}
+    var COMERCIANTE_MULTI = {$comerciante_multi}; {* v2.5 — Oficial Comerciante (ID 617) *}
 
     var selectedDar = null;
     var selectedRec = null;
@@ -450,7 +455,7 @@ var ResourceTrader = (function () {
         if (!selectedDar || !selectedRec || cant <= 0) return;
 
         var tasa = (TASAS[selectedDar] && TASAS[selectedDar][selectedRec]) || 0;
-        var ganancia = Math.floor(cant * tasa * COMERCIANTE_MULTI); {* 🆕 v2.5 — bonus Oficial Comerciante, igual que en ejecutarIntercambio *}
+        var ganancia = Math.floor(cant * tasa * COMERCIANTE_MULTI); {* v2.5 — bonus Oficial Comerciante, igual que en ejecutarIntercambio *}
         if (ganancia <= 0) return;
 
         q('tot_dar').textContent = '-' + cant.toLocaleString() + ' ' + NOMBRES[selectedDar];
@@ -489,7 +494,7 @@ var ResourceTrader = (function () {
     };
 })();
 
-/* Preselección desde GET (flechas ⇄ del topnav) */
+/* Preselección desde GET (flechas <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M21 7H8"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h13"/></svg> del topnav) */
 (function() {
     var preseleccion = '{$preseleccion_dar|default:""|escape:"javascript"}';
     if (!preseleccion) return;
@@ -514,5 +519,7 @@ var ResourceTrader = (function () {
     }
 })();
 </script>
+
+</div>
 
 {/block}

@@ -27,7 +27,7 @@ function ShowNtx20Admin()
     require_once ROOT_PATH . 'includes/classes/NTX20LogHelper.class.php';
 
     // ═══════════════════════════════════════════════
-    // 🆕 ACCIONES DE MANTENIMIENTO (POST)
+    // ACCIONES DE MANTENIMIENTO (POST)
     // ═══════════════════════════════════════════════
 
     $flashMessage = '';
@@ -44,10 +44,10 @@ function ShowNtx20Admin()
         }
 
         if (NTX20LogHelper::setRetentionMonths($months)) {
-            $flashMessage = '✅ Configuración guardada. Los logs se limpiarán automáticamente.';
+            $flashMessage = ' Configuración guardada. Los logs se limpiarán automáticamente.';
             $flashType    = 'success';
         } else {
-            $flashMessage = '❌ Error al guardar la configuración.';
+            $flashMessage = ' Error al guardar la configuración.';
             $flashType    = 'error';
         }
     }
@@ -58,16 +58,16 @@ function ShowNtx20Admin()
         $confirm = isset($_POST['confirm_text']) ? trim($_POST['confirm_text']) : '';
 
         if ($confirm !== 'BORRAR TODO') {
-            $flashMessage = '❌ Debes escribir exactamente "BORRAR TODO" para confirmar.';
+            $flashMessage = ' Debes escribir exactamente "BORRAR TODO" para confirmar.';
             $flashType    = 'error';
         } else {
             $deleted = NTX20LogHelper::clearAllLogs();
 
             if ($deleted >= 0) {
-                $flashMessage = '🗑️ Se borraron ' . number_format($deleted) . ' registros del log.';
+                $flashMessage = ' Se borraron ' . number_format($deleted) . ' registros del log.';
                 $flashType    = 'success';
             } else {
-                $flashMessage = '❌ Error al borrar los logs.';
+                $flashMessage = ' Error al borrar los logs.';
                 $flashType    = 'error';
             }
         }
@@ -77,7 +77,7 @@ function ShowNtx20Admin()
     if (isset($_POST['action']) && $_POST['action'] === 'cleanupNow') {
         $deleted = NTX20LogHelper::cleanupOldLogs();
 
-        $flashMessage = '🔄 Limpieza ejecutada: se borraron ' . number_format($deleted) . ' registros viejos.';
+        $flashMessage = ' Limpieza ejecutada: se borraron ' . number_format($deleted) . ' registros viejos.';
         $flashType    = 'success';
     }
 
@@ -172,7 +172,7 @@ function ShowNtx20Admin()
     }
 
     // ═══════════════════════════════════════════════
-    // 🆕 DATOS DE RETENCIÓN Y STATS DEL LOG
+    // DATOS DE RETENCIÓN Y STATS DEL LOG
     // ═══════════════════════════════════════════════
 
     $retentionMonths = NTX20LogHelper::getRetentionMonths();
@@ -197,7 +197,7 @@ function ShowNtx20Admin()
         'totalPages'   => $totalPages,
         'totalRows'    => $totalRows,
 
-        // 🆕 v1.1 — Config de retención + stats + mensajes flash
+        // v1.1 — Config de retención + stats + mensajes flash
         'retentionMonths' => $retentionMonths,
         'logStats'        => $logStats,
         'flashMessage'    => $flashMessage,

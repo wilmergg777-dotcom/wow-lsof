@@ -711,7 +711,7 @@
     }
     .astroofc_mistic_grid {
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 12px !important; /* 🆕 Subimos de 8px a 12px para que se note la separación */
+        gap: 12px !important; /* Subimos de 8px a 12px para que se note la separación */
     }
 
     /* ============================================
@@ -875,18 +875,107 @@
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ Sistema de reclutamiento 3D: cabezal y navegación compartida (Oficiales · Raza · Facción) ═══ */
+.ws-shophead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+	padding:12px 16px; background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45); margin-bottom:12px}
+.ws-shophead .brand{font-weight:900; font-size:clamp(14px,3.4vw,17px); display:flex; align-items:center; gap:8px; color:#eaf2ff; flex-wrap:wrap}
+.ws-shophead .brand .dot{width:10px; height:10px; border-radius:50%; background:#ff7a18; box-shadow:0 0 10px #ff7a18}
+.ws-shophead .brand .brand-sub{font-style:normal; font-weight:600; font-size:clamp(10px,2.2vw,11.5px); color:#8fa3c8}
+.ws-shophead .wallet{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.ws-cats{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.commnav{margin:0 0 12px; padding:12px 16px; border:1px solid rgba(143,163,200,.2); border-radius:14px;
+	background:#0d1124; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.ws-cat{font-size:clamp(11px,2.5vw,12.5px); font-weight:700; color:#8fa3c8; padding:6px 13px; border-radius:999px;
+	border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
+.ws-cat.here{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
+.commnav .ws-cat{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+
+/* ═══ Adaptación WAR 3D de Oficiales (estilo Cartas de Héroe) ═══ */
+.astroofc_main_panel{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.astroofc_header{color:#eaf2ff}
+.astroofc_subtitle{color:#8fa3c8}
+.astroofc_balance_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:12px}
+.astroofc_balance_badge{background:linear-gradient(90deg,#ffd166,#ffb347); color:#2c1c00; font-weight:900; border-radius:999px}
+.astroofc_divider{border-color:rgba(143,163,200,.25)}
+.astroofc_tab{border:1px solid rgba(143,163,200,.3); border-radius:999px; background:rgba(10,16,32,.6);
+	color:#8fa3c8; font-weight:700; transition:.2s; display:inline-flex; align-items:center; gap:6px}
+.astroofc_tab:hover{color:#eaf2ff; border-color:rgba(0,240,255,.5)}
+.astroofc_tab.astroofc_tab_active{color:#fff !important; border-color:#ff7a18 !important;
+	background:rgba(255,122,24,.15) !important; box-shadow:0 0 12px rgba(255,122,24,.25)}
+.astroofc_card, .astroofc_mistic_card{position:relative; overflow:hidden}
+.astroofc_card{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:14px; transition:.25s;
+	box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.astroofc_card::before{content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(255,255,255,.07), transparent 45%); pointer-events:none; z-index:0}
+.astroofc_card:hover{transform:translateY(-4px); border-color:rgba(0,240,255,.55)}
+.astroofc_card_img{background:radial-gradient(circle at center, rgba(30,41,59,.5), rgba(0,0,0,.5)); border-bottom:1px solid rgba(143,163,200,.2);
+	display:flex; align-items:center; justify-content:center; overflow:hidden}
+.astroofc_card_svg{width:min(72%,110px); height:auto; filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+.astroofc_card_title{color:#eaf2ff; font-weight:800}
+.astroofc_card_lvl_badge{background:linear-gradient(90deg,#ffd166,#ffb347); color:#2c1c00; font-weight:900; border-radius:999px}
+.astroofc_bonus_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:10px; color:#8fa3c8}
+.astroofc_cost_label{color:#8fa3c8}
+.astroofc_cost_value{color:#ffd166; font-weight:900}
+.astroofc_btn{display:inline-block; background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018;
+	font-weight:900; border-radius:10px; border:none; cursor:pointer;
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 5px 0 #0b7290, 0 9px 20px rgba(0,240,255,.35); transition:.2s}
+.astroofc_btn:hover{transform:translateY(-2px); filter:brightness(1.05)}
+.astroofc_no_money{background:linear-gradient(180deg,#3d1d28,#271018); color:#fb7185; border:1px solid rgba(251,113,133,.4);
+	border-radius:10px; font-weight:800}
+.astroofc_mistic_card{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:14px; transition:.25s;
+	box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.astroofc_mistic_card:hover{transform:translateY(-4px); border-color:rgba(192,132,252,.6); box-shadow:0 14px 30px rgba(192,132,252,.25)}
+.astroofc_mistic_icon{background:radial-gradient(circle at center, rgba(88,28,135,.5), rgba(0,0,0,.5)); border:1px solid rgba(192,132,252,.4); border-radius:50%}
+.astroofc_mistic_name{color:#eaf2ff; font-weight:800}
+.astroofc_mistic_lvl{color:#c4b5fd; font-weight:800}
+.astroofc_mistic_buffs{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:10px; color:#8fa3c8}
+.astroofc_mistic_cost{color:#ffd166; font-weight:900}
+.astroofc_mistic_btn{display:inline-block; background:linear-gradient(180deg,#d8b4fe,#a855f7 55%,#7e22ce); color:#180a26;
+	font-weight:900; border-radius:10px; border:none; cursor:pointer;
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 5px 0 #4c1d95, 0 9px 20px rgba(168,85,247,.35); transition:.2s}
+.astroofc_mistic_btn:hover{transform:translateY(-2px)}
+.astroofc_active_box{background:rgba(10,16,32,.6); border:1px solid rgba(102,255,153,.35); border-radius:12px}
+.astroofc_active_label{color:#66ff99; font-weight:800}
+.astroofc_active_timer{color:#eaf2ff; font-weight:800}
+.astroofc_empty{color:#8fa3c8}
+.astroofc_footer_note{color:#8fa3c8}
+.astroofc_modal_content{background:#121733; border:1px solid rgba(143,163,200,.35); border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,.6)}
+@media (max-width:520px){ .commnav{padding:8px 9px} .astroofc_main_panel{padding:11px} }
+</style>
+{/literal}
+
 <div class="astroofc_wrap">
+
+    {* ===== CABEZAL (v2.6 — mini tienda web 3D, mismo estilo que la Tienda NTX-20) ===== *}
+    <div class="ws-shophead">
+        <span class="brand"><span class="dot"></span> Oficiales <em class="brand-sub">Recluta oficiales permanentes, míticos y bonos</em></span>
+        <span class="wallet"></span>
+    </div>
+
+    {* ===== NAVEGACIÓN COMPARTIDA (Oficiales · Raza · Facción) ===== *}
+    <div class="ws-cats commnav">
+        <a href="game.php?page=officier" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Oficiales</a>
+        {if isModuleAvailable($smarty.const.MODULE_RACES)}<a href="game.php?page=race" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Raza</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_FACTIONS)}<a href="game.php?page=faction" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Facción</a>{/if}
+    </div>
 
     <div class="astroofc_main_panel">
 
         {* ===== HEADER ===== *}
-        <div class="astroofc_header">⭐ {$LNG.lm_officiers} ⭐</div>
-        <div class="astroofc_subtitle">Recluta oficiales permanentes y compra bonos temporales con 💲</div>
+        <div class="astroofc_header"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> {$LNG.lm_officiers} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+        <div class="astroofc_subtitle">Recluta oficiales permanentes y compra bonos temporales con <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
 
         {* ===== SALDO DINÁMICO ===== *}
         <div class="astroofc_balance_box">
             <span class="astroofc_balance_badge">
-                💲 Tu saldo: <strong>{$ntx_actual|number_format}</strong> {$moneda}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$ntx_actual|number_format}</strong> {$moneda}
             </span>
         </div>
 
@@ -895,13 +984,13 @@
         {* ===== PESTAÑAS ===== *}
         <div class="astroofc_tabs">
             <button type="button" class="astroofc_tab" data-tab="dm">
-                💲 Tienda de Bonus
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tienda de Bonus
             </button>
             <button type="button" class="astroofc_tab" data-tab="mistic">
-                🔮 Místicos
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8l1.5 2"/></svg> Místicos
             </button>
             <button type="button" class="astroofc_tab astroofc_tab_active" data-tab="offi">
-                🎖 {$LNG.of_offi}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M12 8V2M8 3l4 2 4-2"/></svg> {$LNG.of_offi}
             </button>
         </div>
 
@@ -911,7 +1000,7 @@
         <div class="astroofc_tab_content" id="astroofc_tab_dm">
             {if !empty($darkmatterList)}
 
-                <div class="astroofc_section_header astroofc_dm_header">💲 Tienda de Bonus</div>
+                <div class="astroofc_section_header astroofc_dm_header"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tienda de Bonus</div>
 
                 <div class="astroofc_grid">
                     {foreach $darkmatterList as $ID => $Element}
@@ -940,8 +1029,8 @@
                         </div>
 
                         <div class="astroofc_card_img"
-                             style="background-image:url('{$dpath}gebaeude/{$ID}.gif');"
                              onclick="return astroofcShowInfo({$ID}, '{$LNG.tech.{$ID}|escape:'javascript'}');">
+                            <svg class="astroofc_card_svg" viewBox="0 0 64 64" role="img" aria-label="{$LNG.tech.{$ID}}"><defs><linearGradient id="ocd{$ID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><rect x="10" y="6" width="44" height="52" rx="10" fill="url(#ocd{$ID})" stroke="rgba(216,180,254,.6)" stroke-width="2"/><path d="M34 14 L22 36 h9 l-3 14 14-22h-9z" fill="rgba(255,255,255,.92)"/></svg>
                             <div class="astroofc_card_overlay">
                                 <a class="astroofc_card_title" href="#" onclick="return astroofcShowInfo({$ID}, '{$LNG.tech.{$ID}|escape:'javascript'}');">
                                     {$LNG.tech.{$ID}}
@@ -955,7 +1044,7 @@
                                 {assign var="fullAmount" value=$RessAmount|number}
                                 <div class="astroofc_cost {if $Element.costOverflow[$RessID] == 0}ok{else}no{/if}"
 									title="{if $RessID == 931}{$moneda}{else}{$LNG.tech.{$RessID}}{/if}: {$fullAmount}">
-                                    <span class="astroofc_cost_icon">{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 931}💲{else}▪️{/if}</span>
+                                    <span class="astroofc_cost_icon">{if $RessID == 901}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg>{elseif $RessID == 902}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg>{elseif $RessID == 903}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{elseif $RessID == 911}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>{elseif $RessID == 921}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>{elseif $RessID == 931}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>{else}<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="16" height="16" rx="1.5" fill="currentColor"/></svg>{/if}</span>
                                     <span class="astroofc_cost_value">{shortly_number($RessAmount)}</span>
                                     {if $RessID == 921 || $RessID == 931}<span class="astroofc_cost_label">{if $RessID == 921}MO{else}{$moneda}{/if}</span>{/if}
                                 </div>
@@ -977,7 +1066,7 @@
                             {/if}
 
                             <div class="astroofc_time_row">
-                                <span>⏱ {$LNG.in_dest_durati}</span>
+                                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$LNG.in_dest_durati}</span>
                                 <span class="astroofc_val" title="{$Element.time} segundos">
                                     {assign var="totalSecs" value=$Element.time}
                                     {math equation="floor(s/86400)" s=$totalSecs assign="tDays"}
@@ -991,7 +1080,7 @@
 
                         <div class="astroofc_card_footer">
                             {if $Element.is_active}
-                                <span class="astroofc_active_label">⏱ {$LNG.of_active}</span>
+                                <span class="astroofc_active_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> {$LNG.of_active}</span>
                             {else}
                                 {if $Element.buyable}
                                 <form action="game.php?page=officier" method="post" class="astroofc_form">
@@ -999,7 +1088,7 @@
                                     <button type="submit" class="astroofc_btn">{$LNG.of_recruit}</button>
                                 </form>
                                 {else}
-                                <span class="astroofc_no_money">💲 Sin saldo suficiente</span>
+                                <span class="astroofc_no_money"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Sin saldo suficiente</span>
                                 {/if}
                             {/if}
                         </div>
@@ -1017,7 +1106,7 @@
            TAB 2 — MÍSTICOS (BUCLE DINÁMICO)
            ============================================================ *}
         <div class="astroofc_tab_content" id="astroofc_tab_mistic">
-            <div class="astroofc_section_header astroofc_mistic_header">🔮 Elementos Místicos</div>
+            <div class="astroofc_section_header astroofc_mistic_header"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8l1.5 2"/></svg> Elementos Místicos</div>
             
             <div class="astroofc_mistic_grid">
                 
@@ -1025,7 +1114,7 @@
                 <div class="astroofc_card astroofc_mistic">
                     
                     <div class="astroofc_mistic_icon">
-                        {if $item.name == 'FIRE'}🛕{elseif $item.name == 'WATER'}⚙️{elseif $item.name == 'EARTH'}🪨{elseif $item.name == 'MECRIC'}🔨{elseif $item.name == 'CHAOS'}🔻{elseif $item.name == 'MAGIC'}⚒️{elseif $item.name == 'ENERGY'}🌀{elseif $item.name == 'MIND'}🧠{elseif $item.name == 'NATURE'}🛡️{elseif $item.name == 'DESTRICT'}🔺{elseif $item.name == 'HOLY'}⚜️{elseif $item.name == 'CORRUPT'}⭕{elseif $item.name == 'BENEFIT'}🥚{elseif $item.name == 'VOID'}🕳️{elseif $item.name == 'ELEMENTAL'}🌪️{else}🔮{/if}
+                        {if $item.name == 'FIRE'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V10l6-5 6 5v11"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>{elseif $item.name == 'WATER'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>{elseif $item.name == 'EARTH'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20 3 13l4-6 6-4 8 6-2 11z"/><path d="m9 9 3 4"/></svg>{elseif $item.name == 'MECRIC'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9"/><path d="m13 7 4 4"/><path d="M13 7 9 3h6l4 4z"/></svg>{elseif $item.name == 'CHAOS'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4 6h16z"/></svg>{elseif $item.name == 'MAGIC'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v13"/><path d="M8 4h8v4H8z"/><path d="M8 21h8"/></svg>{elseif $item.name == 'ENERGY'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3 3 0 1 1 3 3 6 6 0 1 1-6-6 9 9 0 0 1 9 9"/></svg>{elseif $item.name == 'MIND'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v.6A3.5 3.5 0 0 0 4.5 8.5c0 .6.2 1.2.5 1.7A3.5 3.5 0 0 0 3 13.5 3.5 3.5 0 0 0 6 17c0 2 1.5 3.5 3.5 3.5H12V2z"/><path d="M14.5 2A2.5 2.5 0 0 1 17 4.5v.6a3.5 3.5 0 0 1 2.5 3.4c0 .6-.2 1.2-.5 1.7a3.5 3.5 0 0 1 2 3.3A3.5 3.5 0 0 1 18 17c0 2-1.5 3.5-3.5 3.5H12"/></svg>{elseif $item.name == 'NATURE'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg>{elseif $item.name == 'DESTRICT'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 4 18h16z"/></svg>{elseif $item.name == 'HOLY'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M12 8c-3 0-5-2-5-5 2.5 0 5 2 5 5z"/><path d="M12 8c3 0 5-2 5-5-2.5 0-5 2-5 5z"/><path d="M12 13c-2.5-1-5-.5-7 1.5 2.5 1.5 5 1 7-1.5z"/><path d="M12 13c2.5-1 5-.5 7 1.5-2.5 1.5-5 1-7-1.5z"/><path d="M9 21h6"/></svg>{elseif $item.name == 'CORRUPT'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>{elseif $item.name == 'BENEFIT'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="6" ry="8"/><path d="M10 9c0-1 .5-2 1-2.5"/></svg>{elseif $item.name == 'VOID'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="4"/><path d="M4 13c0 2.6 3.6 4.5 8 4.5s8-1.9 8-4.5"/></svg>{elseif $item.name == 'ELEMENTAL'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M6 9h12M8 13h8M10 17h5M11 21h3"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M10 8l1.5 2"/></svg>{/if}
                         <div class="astroofc_mistic_lvl">{$item.level}/10</div>
                     </div>
 
@@ -1073,7 +1162,7 @@
         <div class="astroofc_tab_content astroofc_tab_content_active" id="astroofc_tab_offi">
             {if !empty($officierList)}
 
-                <div class="astroofc_section_header">🎖 {$LNG.of_offi}</div>
+                <div class="astroofc_section_header"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M12 8V2M8 3l4 2 4-2"/></svg> {$LNG.of_offi}</div>
 
                 <div class="astroofc_grid">
                     {foreach $officierList as $ID => $Element}
@@ -1082,8 +1171,8 @@
                         <div id="astroofc_desc_{$ID}" style="display:none;">{$LNG.longDescription.{$ID}}</div>
 
                         <div class="astroofc_card_img"
-                             style="background-image:url('{$dpath}gebaeude/{$ID}.jpg');"
                              onclick="return astroofcShowInfo({$ID}, '{$LNG.tech.{$ID}|escape:'javascript'}');">
+                            <svg class="astroofc_card_svg" viewBox="0 0 64 64" role="img" aria-label="{$LNG.tech.{$ID}}"><defs><linearGradient id="oco{$ID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient></defs><path d="M24 4 h16 l-4 14 h-8 z" fill="#0ea5e9" opacity=".85"/><circle cx="32" cy="38" r="18" fill="url(#oco{$ID})" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M32 26 l3.2 7 7.6 .7 -5.7 5 1.7 7.4 -6.8 -4 -6.8 4 1.7 -7.4 -5.7 -5 7.6 -.7z" fill="rgba(255,255,255,.94)"/></svg>
 
                             {if $Element.level > 0}
                             <span class="astroofc_card_lvl_badge">{$LNG.of_lvl} {$Element.level}</span>
@@ -1105,7 +1194,7 @@
                                 {assign var="fullAmount" value=$RessAmount|number}
                                 <div class="astroofc_cost {if $Element.costOverflow[$RessID] == 0}ok{else}no{/if}"
                                      title="{$LNG.tech.{$RessID}}: {$fullAmount}">
-                                    <span class="astroofc_cost_icon">{if $RessID == 901}🔩{elseif $RessID == 902}💎{elseif $RessID == 903}⚗️{elseif $RessID == 911}⚡{elseif $RessID == 921}🌌{elseif $RessID == 931}💲{else}▪️{/if}</span>
+                                    <span class="astroofc_cost_icon">{if $RessID == 901}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg>{elseif $RessID == 902}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg>{elseif $RessID == 903}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>{elseif $RessID == 911}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>{elseif $RessID == 921}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>{elseif $RessID == 931}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>{else}<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="16" height="16" rx="1.5" fill="currentColor"/></svg>{/if}</span>
                                     <span class="astroofc_cost_value">{shortly_number($RessAmount)}</span>
                                     {if $RessID == 921 || $RessID == 931}<span class="astroofc_cost_label">{if $RessID == 921}MO{else}{$moneda}{/if}</span>{/if}
                                 </div>
@@ -1145,11 +1234,12 @@
         </div>
 
         <div class="astroofc_footer_note">
-            ✦ Los bonos temporales duran 24 horas reales ✦
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/></svg> Los bonos temporales duran 24 horas reales <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/></svg>
         </div>
 
     </div>
 
+</div>
 </div>
 
 {/block}

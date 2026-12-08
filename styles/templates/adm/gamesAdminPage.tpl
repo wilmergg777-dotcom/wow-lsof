@@ -622,9 +622,9 @@
                     </label>
                 </div>
                 <small style="color:#8899aa;font-size:10px;display:block;margin-top:6px;">
-                    🎁 <b>Varios regalos:</b> defines una lista de regalos y cada LUGAR recibe el suyo
-                    (1º → regalo 1, 2º → regalo 2...). Se sortea un boleto ganador por lugar.<br>
-                    🏆 <b>Un regalo específico:</b> defines UN solo regalo y TODOS los ganadores
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> <b>Varios regalos:</b> defines una lista de regalos y cada LUGAR recibe el suyo
+                    (1º <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> regalo 1, 2º <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> regalo 2...). Se sortea un boleto ganador por lugar.<br>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> <b>Un regalo específico:</b> defines UN solo regalo y TODOS los ganadores
                     (los lugares que marque "Cantidad de lugares") reciben el mismo regalo.
                 </small>
             </div>
@@ -663,7 +663,7 @@
                     <button type="button" class="astrogames_btn green" id="astrogames_add_premio">+ Agregar Premio</button>
                 </div>
                 <small style="color:#8899aa;font-size:10px;display:block;margin-top:8px;">
-                    ✅ v4.0 — Modo "Varios regalos": cada premio lleva su número de LUGAR. Puedes poner VARIOS
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> v4.0 — Modo "Varios regalos": cada premio lleva su número de LUGAR. Puedes poner VARIOS
                     premios con el MISMO lugar: todos se los lleva el mismo ganador de ese lugar.
                     Los jugadores ven estos premios ANTES de comprar el boleto.
                 </small>
@@ -698,7 +698,7 @@
                 var lug = rows[i].querySelector('input[name="premio_lugar[]"]');
                 if (lug && (parseInt(lug.value, 10) < 1 || isNaN(parseInt(lug.value, 10)))) lug.value = 1;
             }
-            // ✅ v4.0 — Cantidad de lugares = cantidad de lugares DISTINTOS
+            // v4.0 — Cantidad de lugares = cantidad de lugares DISTINTOS
             // (varios premios pueden compartir el mismo lugar)
             var lugaresSet = {};
             var allLug = wrap.querySelectorAll('input[name="premio_lugar[]"]');

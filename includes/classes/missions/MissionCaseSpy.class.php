@@ -52,7 +52,7 @@ class MissionCaseSpy extends MissionFunctions implements Mission
         }
 
         /**
-         * 🆕 AstroIO v1.1 - Fallback directo si BoosterHelper no existe
+         * AstroIO v1.1 - Fallback directo si BoosterHelper no existe
          * ------------------------------------------------------------
          * Lee el valor total de un potenciador activo del jugador,
          * filtrando por su `booster_type`, DIRECTAMENTE de la BD.
@@ -301,7 +301,7 @@ class MissionCaseSpy extends MissionFunctions implements Mission
                         $spyReport, $this->_fleet['fleet_start_time'], NULL, 1, $this->_fleet['fleet_universe']);
 
                 // ============================================
-                // 🆕 v2.4.31 — Misiones de facción: espionage
+                // v2.4.31 — Misiones de facción: espionage
                 // ("Ojo de Halcón: Espía 3 planetas", "Sabueso: Espía 10 planetas").
                 // Antes el espionaje nunca recibía progreso. Cada informe de
                 // espionaje generado cuenta como 1 espionaje del propietario.
@@ -429,7 +429,7 @@ class MissionCaseSpy extends MissionFunctions implements Mission
                 PlayerUtil::sendMessage($this->_fleet['fleet_owner'], 0, $LNG['sys_mess_qg'], 0, $LNG['sys_mess_spy_report'],
                         $spyReport, $this->_fleet['fleet_start_time'], NULL, 1, $this->_fleet['fleet_universe']);
 
-                // 🆕 v2.4.31 — Sondear posiciones libres TAMBIÉN cuenta como
+                // v2.4.31 — Sondear posiciones libres TAMBIÉN cuenta como
                 // espionaje para las misiones de facción (misma mecánica que
                 // el informe normal). Blindado: nunca rompe el informe.
                 try {

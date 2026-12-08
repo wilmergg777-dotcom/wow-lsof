@@ -453,7 +453,7 @@
     position: relative;
 }
 .astrorap_moon_box::before {
-    content: "🌑";
+    content: "";
     position: absolute;
     top: -12px;
     left: 50%;
@@ -506,22 +506,22 @@
     {* ═══════════ CLIMA DE LA BATALLA (NUEVO) ═══════════ *}
     {if isset($climaInfo) && $climaInfo}
     <div style="margin: 10px auto 20px; padding: 12px; background: linear-gradient(135deg, rgba(15,30,50,0.9), rgba(8,20,35,0.95)); border: 1px solid #4a9eff; border-radius: 8px; max-width: 680px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
-        <b style="color: #4a9eff; font-size: 14px; letter-spacing: 1px;">🌦️ CLIMA DURANTE LA BATALLA</b><br>
+        <b style="color: #4a9eff; font-size: 14px; letter-spacing: 1px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg> CLIMA DURANTE LA BATALLA</b><br>
         <span style="font-size: 16px; font-weight: bold; color: #fff; display: block; margin: 6px 0;">
-            {if $climaInfo.clave == 'despejado'}☀️ Cielo Despejado
-            {elseif $climaInfo.clave == 'brisa_solar'}🌤️ Brisa Solar
-            {elseif $climaInfo.clave == 'viento_estelar'}🍃 Viento Estelar Suave
-            {elseif $climaInfo.clave == 'cristalino'}✨ Cielo Cristalino
-            {elseif $climaInfo.clave == 'niebla'}🌫️ Niebla Densísima
-            {elseif $climaInfo.clave == 'tormenta_solar'}⚡ Tormenta Solar
-            {elseif $climaInfo.clave == 'meteoros'}☄️ Lluvia de Meteoros
-            {elseif $climaInfo.clave == 'nebulosa'}💰 Nebulosa Mineral
-            {elseif $climaInfo.clave == 'plasma'}🌌 Nube de Plasma
-            {elseif $climaInfo.clave == 'eclipse'}🌓 Eclipse Solar
-            {elseif $climaInfo.clave == 'campo_mag'}🌀 Campo Magnético
-            {elseif $climaInfo.clave == 'aurora'}🌈 Aurora Cósmica
-            {elseif $climaInfo.clave == 'agujero'}🕳️ Agujero de Gusano
-            {elseif $climaInfo.clave == 'singularidad'}⚫ Singularidad
+            {if $climaInfo.clave == 'despejado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Cielo Despejado
+            {elseif $climaInfo.clave == 'brisa_solar'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg> Brisa Solar
+            {elseif $climaInfo.clave == 'viento_estelar'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 10-10 3 6 2 12-3 17z"/><path d="M4 21c3-5 7-9 12-12"/></svg> Viento Estelar Suave
+            {elseif $climaInfo.clave == 'cristalino'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg> Cielo Cristalino
+            {elseif $climaInfo.clave == 'niebla'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M6 12h13M4 16h15M8 20h9"/></svg> Niebla Densísima
+            {elseif $climaInfo.clave == 'tormenta_solar'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Tormenta Solar
+            {elseif $climaInfo.clave == 'meteoros'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="4.5"/><path d="M12 12 3 3"/><path d="M10 15H6M12.5 18.5 10 21M15 11V7M18 9l3-3"/></svg> Lluvia de Meteoros
+            {elseif $climaInfo.clave == 'nebulosa'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Nebulosa Mineral
+            {elseif $climaInfo.clave == 'plasma'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Nube de Plasma
+            {elseif $climaInfo.clave == 'eclipse'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg> Eclipse Solar
+            {elseif $climaInfo.clave == 'campo_mag'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3 3 0 1 1 3 3 6 6 0 1 1-6-6 9 9 0 0 1 9 9"/></svg> Campo Magnético
+            {elseif $climaInfo.clave == 'aurora'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Aurora Cósmica
+            {elseif $climaInfo.clave == 'agujero'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="4"/><path d="M4 13c0 2.6 3.6 4.5 8 4.5s8-1.9 8-4.5"/></svg> Agujero de Gusano
+            {elseif $climaInfo.clave == 'singularidad'}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#111827"/></svg> Singularidad
             {/if}
         </span>
         <i style="font-size: 11px; color: #9ca3af;">"{$climaInfo.descripcion}"</i><br>
@@ -533,13 +533,13 @@
             <b>Botín:</b> {if $climaInfo.factor_botin > 1}+{/if}{math equation="round((x-1)*100)" x=$climaInfo.factor_botin format="%d"}%
         </div>
 
-        {* 🆕 v1.2 — BUFF CLIMÁTICO APLICADO *}
+        {* v1.2 — BUFF CLIMÁTICO APLICADO *}
         {if isset($buffInfo) && $buffInfo}
         <div style="margin-top: 8px; padding: 8px; background: rgba(74,255,136,0.1); border: 1px solid rgba(74,255,136,0.3); border-radius: 4px; font-size: 12px; color: #4aff88; text-align: center; box-shadow: inset 0 0 10px rgba(74,255,136,0.05);">
-            <b>⚡ BUFF APLICADO:</b> 
-            {if $buffInfo.clave == 'estabilizador_menor'}🌤️ Estabilizador Menor (-50% penalización)
-            {elseif $buffInfo.clave == 'estabilizador_mayor'}🌈 Estabilizador Mayor (Neutraliza penalización)
-            {elseif $buffInfo.clave == 'dominio'}⚡ Dominio Climático (Invierte penalización a bonus)
+            <b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> BUFF APLICADO:</b> 
+            {if $buffInfo.clave == 'estabilizador_menor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg> Estabilizador Menor (-50% penalización)
+            {elseif $buffInfo.clave == 'estabilizador_mayor'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Estabilizador Mayor (Neutraliza penalización)
+            {elseif $buffInfo.clave == 'dominio'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Dominio Climático (Invierte penalización a bonus)
             {else}{$buffInfo.nombre}{/if}
         </div>
         {/if}
@@ -724,7 +724,7 @@
         
         {* 1. Tarjeta: Pérdidas Atacante *}
         <div class="astrorap_stat_card card-attacker">
-            <div class="astrorap_stat_icon">⚔️</div>
+            <div class="astrorap_stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg></div>
             <div class="astrorap_stat_title">{$LNG.sys_attacker_lostunits}</div>
             <div class="astrorap_stat_value red">
                 <b>{$Raport['units'][0]|number}</b> {$LNG.sys_units}
@@ -733,7 +733,7 @@
 
         {* 2. Tarjeta: Pérdidas Defensor *}
         <div class="astrorap_stat_card card-defender">
-            <div class="astrorap_stat_icon">🛡️</div>
+            <div class="astrorap_stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg></div>
             <div class="astrorap_stat_title">{$LNG.sys_defender_lostunits}</div>
             <div class="astrorap_stat_value red">
                 <b>{$Raport['units'][1]|number}</b> {$LNG.sys_units}
@@ -742,7 +742,7 @@
 
         {* 3. Tarjeta: Escombros (Movida a la primera fila) *}
         <div class="astrorap_stat_card card-debris">
-            <div class="astrorap_stat_icon">💥</div>
+            <div class="astrorap_stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
             <div class="astrorap_stat_title">{$LNG.debree_field_1}</div>
             <div class="astrorap_stat_value">
                 {if !empty($Raport.debris)}
@@ -761,7 +761,7 @@
 
         {* 4. Tarjeta: Saqueo (Botín) - Forzada al centro de la segunda fila *}
         <div class="astrorap_stat_card card-loot">
-            <div class="astrorap_stat_icon">💰</div>
+            <div class="astrorap_stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg></div>
             <div class="astrorap_stat_title">Saqueo</div>
             <div class="astrorap_stat_value">
                 {if !empty($Raport.loot)}

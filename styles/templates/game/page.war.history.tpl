@@ -23,10 +23,10 @@
 {/literal}
 
 {* ============================================ *}
-{* ⚔️ TAB: HISTORIAL DE BATALLAS               *}
+{*  TAB: HISTORIAL DE BATALLAS               *}
 {* ============================================ *}
 
-<div class="astrowar_section">📜 Historial de Batallas</div>
+<div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Batallas</div>
 
 {if $war_history|@count > 0}
 
@@ -38,33 +38,33 @@
                 {* --- Cabecera: resultado + clima --- *}
                 <div class="astrowar_hist_head">
                     {if $h.mi_resultado == 'victoria'}
-                        <span class="astrowar_hist_badge astrowar_hist_badge-win">🏆 VICTORIA</span>
+                        <span class="astrowar_hist_badge astrowar_hist_badge-win"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> VICTORIA</span>
                     {elseif $h.mi_resultado == 'derrota'}
-                        <span class="astrowar_hist_badge astrowar_hist_badge-lose">💔 DERROTA</span>
+                        <span class="astrowar_hist_badge astrowar_hist_badge-lose"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/><path d="M12 5.7 10 10l3 3-2 5"/></svg> DERROTA</span>
                     {elseif $h.mi_resultado == 'empate'}
-                        <span class="astrowar_hist_badge astrowar_hist_badge-tie">🤝 EMPATE</span>
+                        <span class="astrowar_hist_badge astrowar_hist_badge-tie"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a2 2 0 0 1 0-2.8l.8-.8a2 2 0 0 1 2.8 0L21 8"/><path d="M3 8l4.5-2.5a2 2 0 0 1 2.5.5L14 10"/><path d="m3 8 4 4 2-2"/></svg> EMPATE</span>
                     {else}
-                        <span class="astrowar_hist_badge astrowar_hist_badge-cancel">⛔ CANCELADA</span>
+                        <span class="astrowar_hist_badge astrowar_hist_badge-cancel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> CANCELADA</span>
                     {/if}
 
                     {if $h.clima_nombre}
-                        <span class="astrowar_hist_clima">🌦️ {$h.clima_nombre}</span>
+                        <span class="astrowar_hist_clima"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg> {$h.clima_nombre}</span>
                     {/if}
                 </div>
 
                 {* --- Enfrentamiento --- *}
                 <div class="astrowar_hist_match">
                     {if $h.es_atacante}
-                        🏰 <b>{$h.atacante_nombre}</b> <span class="astrowar_hist_arrow">vs</span> 🏰 {$h.defensor_nombre}
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> <b>{$h.atacante_nombre}</b> <span class="astrowar_hist_arrow">vs</span> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> {$h.defensor_nombre}
                     {else}
-                        🏰 {$h.atacante_nombre} <span class="astrowar_hist_arrow">vs</span> 🏰 <b>{$h.defensor_nombre}</b>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> {$h.atacante_nombre} <span class="astrowar_hist_arrow">vs</span> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> <b>{$h.defensor_nombre}</b>
                     {/if}
                     <span class="astrowar_hist_mi">({if $h.es_atacante}atacante{else}defensor{/if})</span>
                 </div>
 
                 {* --- Fecha --- *}
                 <div class="astrowar_hist_date">
-                    📅 Inicio: <b>{$h.inicio|date_format:"%d/%m/%Y %H:%M"}</b>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Inicio: <b>{$h.inicio|date_format:"%d/%m/%Y %H:%M"}</b>
                     &nbsp;·&nbsp;
                     Fin: <b>{$h.fin|date_format:"%d/%m/%Y %H:%M"}</b>
                 </div>
@@ -73,7 +73,7 @@
                 <div class="astrowar_hist_action">
                     <a href="game.php?page=war&amp;mode=report&amp;id={$h.id}"
                        class="astrowar_btn astrowar_btn-view">
-                        📋 VER INFORME DETALLADO
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> VER INFORME DETALLADO
                     </a>
                 </div>
 
@@ -89,7 +89,7 @@
 {else}
 
     <div class="astrowar_empty">
-        📭 Tu alianza no tiene batallas registradas todavía.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M3 8a6 6 0 0 1 9 5"/></svg> Tu alianza no tiene batallas registradas todavía.
         <br><br>
         Cuando tu alianza participe en una guerra, aparecerá aquí.
     </div>

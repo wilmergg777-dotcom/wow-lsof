@@ -14,22 +14,22 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.2 (FIX CRÍTICO - Saqueo al volver)
- * ✅ AstroIO v1.3 (Mini Torneos)
- * ✅ AstroIO v1.4 (FIX ALIANZA — Red de seguridad al llegar)
- * ✅ AstroIO v1.5 (BLINDAJE TOTAL — Anti-flotas huérfanas)
- * ✅ AstroIO v1.6 (REPRESALIA NOVATOS)
- * ✅ AstroIO v1.7 (SISTEMA DE CLIMA):
+ * AstroIO v1.2 (FIX CRÍTICO - Saqueo al volver)
+ * AstroIO v1.3 (Mini Torneos)
+ * AstroIO v1.4 (FIX ALIANZA — Red de seguridad al llegar)
+ * AstroIO v1.5 (BLINDAJE TOTAL — Anti-flotas huérfanas)
+ * AstroIO v1.6 (REPRESALIA NOVATOS)
+ * AstroIO v1.7 (SISTEMA DE CLIMA):
  *   - Se integra ClimaEngine para aplicar factores de ataque, defensa, bajas y botín.
  *   - Se guarda clima_id en el reporte de batalla (%%RW%%).
- * ✅ AstroIO v1.8 (BUFF CLIMÁTICO):
+ * AstroIO v1.8 (BUFF CLIMÁTICO):
  *   - Se lee fleets.buff_id (fijado al lanzar) y se aplica con ClimaEngine::applyBuff().
  *   - Solo modifica factores negativos (los positivos se quedan igual).
  *   - Se guarda buff_id en el reporte de batalla (%%RW%%) para auditoría.
- * ✅ AstroIO v1.9 (OFICIAL ASTRÓNOMO):
+ * AstroIO v1.9 (OFICIAL ASTRÓNOMO):
  *   - Se lee rpg_astronomo del atacante.
  *   - Reduce las penalizaciones climáticas según el nivel del Astrónomo.
- * ✅ AstroIO v1.10 (ASTRÓNOMO — FIX FACTOR BAJAS):
+ * AstroIO v1.10 (ASTRÓNOMO — FIX FACTOR BAJAS):
  *   - La mitigación del Astrónomo ahora cubre correctamente factor_bajas:
  *     en el motor de combate, factor_bajas > 1.00 es la PENALIZACIÓN (más bajas),
  *     por eso la reducción se aplica al exceso por encima de 1.00.
@@ -341,7 +341,7 @@ HTML;
                 // Le ponemos un castigo de 24 horas (86400 segundos)
                 $retaliationUntil = TIMESTAMP + 86400;
                 
-                // ✅ v3.8 — FIX REPRESALIA: también se escribe retaliation_target
+                // v3.8 — FIX REPRESALIA: también se escribe retaliation_target
                 // (id del defensor fuerte al que atacó el débil). Sin ese campo,
                 // la excepción de represalia en FleetFunctions
                 // (retaliation_target == mi id) nunca se activaba y el fuerte
@@ -416,7 +416,7 @@ HTML;
             
         $userDefend[$fleetDefend[0]['player']['id']]    = $fleetDefend[0]['player']['username'];
         
-        // ✅ v3.8 — Snapshot de unidades ANTES del combate. Si algún clima
+        // v3.8 — Snapshot de unidades ANTES del combate. Si algún clima
         // tiene factor_bajas < 1.00 (bonus), la división de supervivientes
         // podría devolver MÁS naves de las que existían ("crear" naves de la
         // nada). El clamp posterior usa este snapshot para impedirlo.
@@ -445,7 +445,7 @@ HTML;
                 foreach ($fleetDetail['unit'] as $elementID => &$amount) {
                     if ($amount > 0) {
                         $amount = (int)floor($amount / $factorBajas);
-                        // ✅ v3.8 — clamp: nunca más naves que las originales
+                        // v3.8 — clamp: nunca más naves que las originales
                         if (isset($initialUnits['attack'][$fleetID][$elementID])) {
                             $amount = min($amount, (int)$initialUnits['attack'][$fleetID][$elementID]);
                         }
@@ -460,7 +460,7 @@ HTML;
                 foreach ($fleetDetail['unit'] as $elementID => &$amount) {
                     if ($amount > 0) {
                         $amount = (int)floor($amount / $factorBajas);
-                        // ✅ v3.8 — clamp: nunca más unidades que las originales
+                        // v3.8 — clamp: nunca más unidades que las originales
                         if (isset($initialUnits['defend'][$fleetID][$elementID])) {
                             $amount = min($amount, (int)$initialUnits['defend'][$fleetID][$elementID]);
                         }
@@ -921,7 +921,7 @@ HTML;
         $destroyedUnits = (int)$combatResult['unitLost']['defender'];
 
         // ============================================
-        // 🆕 v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
+        // v2.4.31 — MISIONES DE ACCIÓN (eventos + facción)
         // Reemplaza el hook antiguo que solo llamaba a safeUpdateEventProgress:
         // ahora updateCombatProgress alimenta TAMBIÉN las misiones de facción
         // (destroy_units personal/global) y cuenta las NAVES GRANDES destruidas

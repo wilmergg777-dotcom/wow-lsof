@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.withdrawwar.tpl === *}
 {literal}
 <style>
@@ -25,18 +30,18 @@
 
 
 {* ============================================================ *}
-{* 💎 RETIRAR PUNTOS WAR → NTX-20                                *}
+{* RETIRAR PUNTOS WAR → NTX-20                                *}
 {* ============================================================ *}
 
 <div class="astrowallet_wrap">
 <div class="astrowallet_panel">
 
-    <div class="astrowallet_title">💎 Retirar Puntos WAR</div>
+    <div class="astrowallet_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Retirar Puntos WAR</div>
 
     {* Feedback *}
     {if $feedback_error}
         <div class="astrowallet_msg astrowallet_msg-error">
-            <strong>❌ Error</strong>
+            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Error</strong>
             {$feedback_error}
         </div>
     {/if}
@@ -44,19 +49,19 @@
     {* Header con balance *}
     <div class="astrowallet_header">
         <div class="astrowallet_header_item">
-            <div class="astrowallet_header_label">🎯 Tus Puntos WAR</div>
+            <div class="astrowallet_header_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Tus Puntos WAR</div>
             <div class="astrowallet_header_value astrowallet_wp">{$war_points}</div>
         </div>
-        <div class="astrowallet_header_arrow">→</div>
+        <div class="astrowallet_header_arrow"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
         <div class="astrowallet_header_item">
-            <div class="astrowallet_header_label">💲 NTX-20 que recibirás</div>
+            <div class="astrowallet_header_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NTX-20 que recibirás</div>
             <div class="astrowallet_header_value astrowallet_ntx">{$nxt20_estimado}</div>
         </div>
     </div>
 
     {* Info *}
     <div class="astrowallet_info">
-        <b>ℹ️ ¿Cómo funciona?</b><br>
+        <b><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Cómo funciona?</b><br>
         · El retiro convierte todos tus puntos WAR acumulados a <b>NTX-20</b>.<br>
         · Tasa de conversión: <b>1 punto WAR = 1 NTX-20</b>.<br>
         · Los NTX-20 se te acreditan en el <b>planeta principal</b>.<br>
@@ -82,16 +87,16 @@
                 <button type="submit"
                         class="astrowallet_btn astrowallet_btn-ok"
                         onclick="return confirm('¿Confirmás el retiro de TODOS tus puntos WAR? Esta accion no se puede deshacer.');">
-                    💎 RETIRAR {$war_points} WAR → NTX-20
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> RETIRAR {$war_points} WAR <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> NTX-20
                 </button>
                 <a href="game.php?page=wallet" class="astrowallet_btn astrowallet_btn-gray">
-                    ❌ Cancelar
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar
                 </a>
             </div>
         </form>
     {else}
         <div class="astrowallet_empty">
-            ⚠️ No tenés puntos WAR para retirar.<br>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> No tenés puntos WAR para retirar.<br>
             <span style="font-size: 11.5px; color: #8b8c98; margin-top: 6px; display: inline-block;">
                 Los puntos se ganan participando en batallas del sistema de Guerra WAR.
             </span>
@@ -99,10 +104,10 @@
 
         <div style="text-align: center; margin-top: 16px;">
             <a href="game.php?page=war" class="astrowallet_btn">
-                ⚔️ Ir a Guerra WAR
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Ir a Guerra WAR
             </a>
             <a href="game.php?page=wallet" class="astrowallet_btn astrowallet_btn-gray">
-                ◀️ Volver al Wallet
+                <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4 6 12l12 8z"/></svg> Volver al Wallet
             </a>
         </div>
     {/if}
@@ -316,5 +321,7 @@
     transform: translateY(-1px);
 }
 </style>
+
+</div>
 
 {/block}

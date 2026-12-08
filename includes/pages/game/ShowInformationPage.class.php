@@ -81,7 +81,7 @@ class ShowInformationPage extends AbstractGamePage
                 
                 foreach($reslist['fleet'] as $Ship)
                 {
-                        // 🆕 v2.4.31 — 234 Taladrador de Norio tampoco salta (nave fija)
+                        // v2.4.31 — 234 Taladrador de Norio tampoco salta (nave fija)
                         if(!isset($Ships[$Ship]) || $Ship == 212 || $Ship == 234)
                                 continue;
 
@@ -129,7 +129,7 @@ class ShowInformationPage extends AbstractGamePage
 
                 foreach($reslist['fleet'] as $Ship)
                 {
-                        // 🆕 v2.4.31 — 234 Taladrador de Norio fuera de las flotas (nave fija)
+                        // v2.4.31 — 234 Taladrador de Norio fuera de las flotas (nave fija)
                         if ($Ship == 212 || $Ship == 234 || $PLANET[$resource[$Ship]] <= 0)
                                 continue;
 

@@ -2,14 +2,14 @@
    ASTROIO v2.4.30 — PANEL DE SOPORTE UNIFICADO (ADMIN)
    Prefijo CSS: .astrosupa_
    Un solo panel con 3 pestañas que carga las gestiones REALES:
-   🛠️ Tickets     → admin.php?page=support
-   🐛 Bugs        → admin.php?page=bugreportadmin
-   💡 Sugerencias → admin.php?page=sugerenciaadmin
+    Tickets → admin.php?page=support
+   Bugs → admin.php?page=bugreportadmin
+   Sugerencias → admin.php?page=sugerenciaadmin
    - Estética glassmorphism (misma que bugreportAdminPage)
    - Pestañas: sin JS (links) + mejora progresiva con JS (sin recargar)
    - Iframes con carga perezosa (solo al visitar la pestaña)
-   ⚠️ CRÍTICO: overall_header/footer del admin intactos
-   ⚠️ CRÍTICO: las gestiones internas NO se modifican (100% probadas)
+    CRÍTICO: overall_header/footer del admin intactos
+    CRÍTICO: las gestiones internas NO se modifican (100% probadas)
    ══════════════════════════════════════════════════════════════ *}
 
 {literal}
@@ -294,7 +294,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
     <!-- ══════════ CABECERA ══════════ -->
     <div class="astrosupa_header">
         <div class="astrosupa_header_left">
-            <div class="astrosupa_icon">🛠️</div>
+            <div class="astrosupa_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/><path d="m3 3 4 4"/></svg></div>
             <div>
                 <h1 class="astrosupa_title">Centro de Soporte — Gestión Unificada</h1>
                 <div class="astrosupa_subtitle">Tickets · Reportes de Bug · Sugerencias, todo junto en un solo panel</div>
@@ -310,29 +310,29 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
     <div class="astrosupa_stats">
         <a class="astrosupa_stat tickets" href="?page=soporteadmin&amp;tab=tickets" onclick="return astrosupaTab('tickets');">
             <div class="astrosupa_stat_top">
-                <span class="astrosupa_stat_nombre"><span class="astrosupa_stat_emoji">🛠️</span> Tickets</span>
+                <span class="astrosupa_stat_nombre"><span class="astrosupa_stat_emoji"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/><path d="m3 3 4 4"/></svg></span> Tickets</span>
             </div>
             <div class="astrosupa_stat_datos">
-                <span class="astrosupa_chip {if $astrosupa_tickets_nuevos > 0}alerta{/if}">🟡 Nuevos: <b>{$astrosupa_tickets_nuevos}</b></span>
-                <span class="astrosupa_chip ok">💬 Activos: <b>{$astrosupa_tickets_activos}</b></span>
+                <span class="astrosupa_chip {if $astrosupa_tickets_nuevos > 0}alerta{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#eab308"/></svg> Nuevos: <b>{$astrosupa_tickets_nuevos}</b></span>
+                <span class="astrosupa_chip ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> Activos: <b>{$astrosupa_tickets_activos}</b></span>
             </div>
         </a>
         <a class="astrosupa_stat bugs" href="?page=soporteadmin&amp;tab=bugs" onclick="return astrosupaTab('bugs');">
             <div class="astrosupa_stat_top">
-                <span class="astrosupa_stat_nombre"><span class="astrosupa_stat_emoji">🐛</span> Bugs</span>
+                <span class="astrosupa_stat_nombre"><span class="astrosupa_stat_emoji"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg></span> Bugs</span>
             </div>
             <div class="astrosupa_stat_datos">
-                <span class="astrosupa_chip {if $astrosupa_bugs_pendientes > 0}alerta{/if}">🟡 Pendientes: <b>{$astrosupa_bugs_pendientes}</b></span>
-                <span class="astrosupa_chip ok">🔧 En proceso: <b>{$astrosupa_bugs_activos}</b></span>
+                <span class="astrosupa_chip {if $astrosupa_bugs_pendientes > 0}alerta{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#eab308"/></svg> Pendientes: <b>{$astrosupa_bugs_pendientes}</b></span>
+                <span class="astrosupa_chip ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/></svg> En proceso: <b>{$astrosupa_bugs_activos}</b></span>
             </div>
         </a>
         <a class="astrosupa_stat sugerencias" href="?page=soporteadmin&amp;tab=sugerencias" onclick="return astrosupaTab('sugerencias');">
             <div class="astrosupa_stat_top">
-                <span class="astrosupa_stat_nombre"><span class="astrosupa_stat_emoji">💡</span> Sugerencias</span>
+                <span class="astrosupa_stat_nombre"><span class="astrosupa_stat_emoji"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span> Sugerencias</span>
             </div>
             <div class="astrosupa_stat_datos">
-                <span class="astrosupa_chip {if $astrosupa_suger_pendientes > 0}alerta{/if}">🟡 En votación: <b>{$astrosupa_suger_pendientes}</b></span>
-                <span class="astrosupa_chip ok">✅ Aceptadas: <b>{$astrosupa_suger_activas}</b></span>
+                <span class="astrosupa_chip {if $astrosupa_suger_pendientes > 0}alerta{/if}"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#eab308"/></svg> En votación: <b>{$astrosupa_suger_pendientes}</b></span>
+                <span class="astrosupa_chip ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Aceptadas: <b>{$astrosupa_suger_activas}</b></span>
             </div>
         </a>
     </div>
@@ -341,17 +341,17 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
     <div class="astrosupa_tabs">
         <a class="astrosupa_tab {if $astrosupa_tab == 'tickets'}activo{/if}" id="astrosupa_tablink_tickets"
            href="?page=soporteadmin&amp;tab=tickets" onclick="return astrosupaTab('tickets');">
-            🛠️ Tickets
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 7.9L5.7 20.2a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-8z"/><path d="m3 3 4 4"/></svg> Tickets
             <span class="astrosupa_tab_badge {if $astrosupa_tickets_nuevos > 0}hot{/if}">{$astrosupa_tickets_nuevos}</span>
         </a>
         <a class="astrosupa_tab acc-oro {if $astrosupa_tab == 'bugs'}activo{/if}" id="astrosupa_tablink_bugs"
            href="?page=soporteadmin&amp;tab=bugs" onclick="return astrosupaTab('bugs');">
-            🐛 Bugs
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg> Bugs
             <span class="astrosupa_tab_badge {if $astrosupa_bugs_pendientes > 0}hot{/if}">{$astrosupa_bugs_pendientes}</span>
         </a>
         <a class="astrosupa_tab acc-violeta {if $astrosupa_tab == 'sugerencias'}activo{/if}" id="astrosupa_tablink_sugerencias"
            href="?page=soporteadmin&amp;tab=sugerencias" onclick="return astrosupaTab('sugerencias');">
-            💡 Sugerencias
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Sugerencias
             <span class="astrosupa_tab_badge {if $astrosupa_suger_pendientes > 0}hot{/if}">{$astrosupa_suger_pendientes}</span>
         </a>
     </div>
@@ -377,7 +377,7 @@ body { background: linear-gradient(180deg, #0f1624 0%, #1a2332 100%) !important;
 
         </div>
         <div class="astrosupa_nota">
-            💡 Cada pestaña carga la gestión real del sistema. También puedes abrirla aparte:
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Cada pestaña carga la gestión real del sistema. También puedes abrirla aparte:
             <a href="{$astrosupa_tab_urls.tickets}" target="_blank">Tickets</a> ·
             <a href="{$astrosupa_tab_urls.bugs}" target="_blank">Bugs</a> ·
             <a href="{$astrosupa_tab_urls.sugerencias}" target="_blank">Sugerencias</a>

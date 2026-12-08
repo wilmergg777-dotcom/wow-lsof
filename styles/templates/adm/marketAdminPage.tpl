@@ -338,19 +338,19 @@ div#content {
 <div class="astromkta_wrap">
 
 	<h2 style="color:#00e0ff; font-size:18px; margin:0 0 18px 0; font-weight:800;">
-		🛒 Panel de Administración del Mercado
+		<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Panel de Administración del Mercado
 	</h2>
 
 	{* ===== FEEDBACK ===== *}
 	{if $message}
 		<div class="astromkta_feedback {if $msgType == 'error'}err{else}ok{/if}">
-			{if $msgType == 'error'}⚠️{else}✅{/if} {$message}
+			{if $msgType == 'error'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg>{/if} {$message}
 		</div>
 	{/if}
 
 	{* ===== ESTADÍSTICAS ===== *}
 	<div class="astromkta_section">
-		<div class="astromkta_title">📊 Estadísticas Generales</div>
+		<div class="astromkta_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Estadísticas Generales</div>
 		<div class="astromkta_stats">
 			<div class="astromkta_stat">
 				<div class="label">Ofertas activas</div>
@@ -369,11 +369,11 @@ div#content {
 				<div class="value cyan">{$stats.total_logs}</div>
 			</div>
 			<div class="astromkta_stat auto-danger">
-				<div class="label">⚠️ Auto-cancel. ataque</div>
+				<div class="label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Auto-cancel. ataque</div>
 				<div class="value danger">{$autocancel_stats.seller_no_resources}</div>
 			</div>
 			<div class="astromkta_stat auto-warn">
-				<div class="label">⚠️ Auto-cancel. sin NTX</div>
+				<div class="label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Auto-cancel. sin NTX</div>
 				<div class="value warn">{$autocancel_stats.buyer_no_ntx}</div>
 			</div>
 		</div>
@@ -381,7 +381,7 @@ div#content {
 
 	{* ===== FONDO DEL PROYECTO ===== *}
 	<div class="astromkta_section">
-		<div class="astromkta_title">💰 Fondo del Proyecto</div>
+		<div class="astromkta_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Fondo del Proyecto</div>
 
 		<div class="astromkta_fund_top">
 			<div class="astromkta_fund_amount">
@@ -390,7 +390,7 @@ div#content {
 			<a href="admin.php?page=market&mode=clear"
 			   class="astromkta_btn danger"
 			   onclick="return confirm('¿Vaciar el fondo? Esta acción es irreversible.');">
-				🗑️ Vaciar Fondo
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> Vaciar Fondo
 			</a>
 		</div>
 
@@ -412,7 +412,7 @@ div#content {
 
 	{* ===== CREAR OFERTA ADMIN ===== *}
 	<div class="astromkta_section">
-		<div class="astromkta_title">🛡️ Crear Oferta Oficial (Admin)</div>
+		<div class="astromkta_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Crear Oferta Oficial (Admin)</div>
 
 		<form method="post" action="admin.php?page=market&mode=create" id="astromktaForm">
 
@@ -448,20 +448,20 @@ div#content {
 				</div>
 
 				<div class="astromkta_field">
-					<button type="submit" class="astromkta_btn">✅ Crear</button>
+					<button type="submit" class="astromkta_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Crear</button>
 				</div>
 
 			</div>
 
 			<div style="margin-top:12px; font-size:10px; color:#7a8ba3;">
-				💡 Las ofertas de admin NO pagan comisión, NO expiran, y NO aplican la regla del precio mínimo.
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> Las ofertas de admin NO pagan comisión, NO expiran, y NO aplican la regla del precio mínimo.
 			</div>
 		</form>
 	</div>
 
 	{* ===== LISTA DE OFERTAS ADMIN ===== *}
 	<div class="astromkta_section">
-		<div class="astromkta_title">📋 Ofertas de Admin</div>
+		<div class="astromkta_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Ofertas de Admin</div>
 
 		{if $admin_offers|@count > 0}
 		<table class="astromkta_table">
@@ -506,7 +506,7 @@ div#content {
 							   class="astromkta_btn danger"
 							   style="padding:6px 12px; font-size:10px;"
 							   onclick="return confirm('¿Eliminar esta oferta de admin?');">
-								❌
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
 							</a>
 						{else}
 							—
@@ -530,7 +530,7 @@ div#content {
 	   ============================================================ *}
 	<div class="astromkta_section astromkta_autocancel_section">
 		<div class="astromkta_title">
-			🚨 Ofertas Auto-canceladas
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v5h12V9a6 6 0 0 0-6-6z"/><path d="M4 21h16"/><path d="M2 17h20"/></svg> Ofertas Auto-canceladas
 			{if $has_auto_cancelled}
 				<span style="color:#ffcc33; font-weight:600; font-size:11px; margin-left:10px; text-transform:none;">
 					(Total: {$autocancel_stats.total})
@@ -544,7 +544,7 @@ div#content {
 				   class="astromkta_btn danger"
 				   style="padding:8px 16px; font-size:10px;"
 				   onclick="return confirm('¿Borrar TODAS las ofertas auto-canceladas del histórico? Esta acción es irreversible.');">
-					🧹 Limpiar histórico
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4 12 11"/><path d="M9.5 13.5 3 20l1 1 6.5-6.5"/><path d="M11 9l4 4"/><path d="M19 4l1-1"/></svg> Limpiar histórico
 				</a>
 			</div>
 
@@ -580,12 +580,12 @@ div#content {
 						<td style="color:#7a8ba3;">{$ac.date}</td>
 						<td>
 							{if $ac.is_seller_attack}
-								<span class="astromkta_badge danger">⚠️ Vendedor atacado</span>
+								<span class="astromkta_badge danger"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Vendedor atacado</span>
 								<div class="astromkta_reason seller_attack">
 									{$ac.cancel_reason_label}
 								</div>
 							{else}
-								<span class="astromkta_badge warn">⚠️ Buyer sin NTX</span>
+								<span class="astromkta_badge warn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Buyer sin NTX</span>
 								<div class="astromkta_reason buyer_no_ntx">
 									{$ac.cancel_reason_label}
 								</div>
@@ -597,7 +597,7 @@ div#content {
 			</table>
 		{else}
 			<div class="astromkta_empty">
-				✅ No hay ofertas auto-canceladas en el histórico.<br>
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> No hay ofertas auto-canceladas en el histórico.<br>
 				<span style="font-size:10px; color:#5a6a80; margin-top:6px; display:inline-block;">
 					Esto significa que ninguna oferta se rompió por ataque al vendedor o por falta de NTX del comprador.
 				</span>

@@ -70,7 +70,7 @@ class MarketTrendsHelper
                  ':avg'=>$newAvg, ':p'=>$price, ':id'=>$row['stat_id']]);
         } else {
             // Insertar primera fila del día
-            // ✅ v3.9 — UPSERT atómico: la tabla tiene UNIQUE
+            // v3.9 — UPSERT atómico: la tabla tiene UNIQUE
             // (stat_date,item_type,item_id); antes check-then-insert y dos
             // compras concurrentes del mismo item el mismo día lanzaban
             // duplicate-key DESPUÉS de que el dinero ya se movió (la compra

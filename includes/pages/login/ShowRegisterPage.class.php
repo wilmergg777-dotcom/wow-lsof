@@ -14,29 +14,29 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v2.3: Corregida lógica invertida de game_disable
- * ✅ FIX AstroIO v2.3: Detección de errores en INSERT y lastInsertId
- * ✅ FIX AstroIO v2.6: El registro ahora es INDEPENDIENTE del estado del servidor.
+ * FIX AstroIO v2.3: Corregida lógica invertida de game_disable
+ * FIX AstroIO v2.3: Detección de errores en INSERT y lastInsertId
+ * FIX AstroIO v2.6: El registro ahora es INDEPENDIENTE del estado del servidor.
  *   Solo se bloquea con reg_closed = 1 (checkbox "Bloquear registro" del panel admin).
  *   game_disable = 1 (servidor fuera de línea) YA NO bloquea el registro.
- * ✅ FIX AstroIO v2.8.2: Disparo automático del cronjob 'statistic' al registrarse.
- * ✅ FIX AstroIO v5.0: Sistema de referidos UNIFICADO — SOLO POR CÓDIGO.
+ * FIX AstroIO v2.8.2: Disparo automático del cronjob 'statistic' al registrarse.
+ * FIX AstroIO v5.0: Sistema de referidos UNIFICADO — SOLO POR CÓDIGO.
  *   - Eliminado ?referralID= y ?ref= (links viejos)
  *   - Nuevo campo referral_code (opcional)
  *   - Código vacío → registra normal, sin referidor
  *   - Código válido → guarda ref_id del referidor
  *   - Código inválido → BLOQUEA el registro con error
- * ✅ FIX AstroIO v5.6: Limpieza agresiva del código de referido.
+ * FIX AstroIO v5.6: Limpieza agresiva del código de referido.
  *   - Eliminado UTF8_SUPPORT (no se necesita para hex puro).
  *   - NUEVO: preg_replace('/[^A-Fa-f0-9]/', '', $code) elimina TODO
  *     lo que no sea hexadecimal (espacios duros UTF-8, tabs, newlines,
  *     BOM, caracteres invisibles del copy/paste, etc.).
  *   - El servidor sigue validando con preg_match 8 hex chars.
- * ✅ FIX AstroIO v5.7: Carga explícita de ReferralHelper.class.php.
+ * FIX AstroIO v5.7: Carga explícita de ReferralHelper.class.php.
  *   - El autoload del login NO incluye ReferralHelper.
  *   - Ahora se hace require_once al inicio de send(), antes de usarlo.
  *   - Si el archivo no existe, se muestra error controlado.
- * ✅ FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
+ * FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
  *   - Eliminada la constante TURNSTILE_SECRET_KEY.
  *   - Ahora lee la clave secreta ($config->capprivate) y el estado ($config->capaktiv)
  *     directamente desde el Panel de Administración.
@@ -46,7 +46,7 @@
 class ShowRegisterPage extends AbstractLoginPage
 {
         /**
-         * ✅ v6.0 — PAÍS OBLIGATORIO EN EL REGISTRO
+         * v6.0 — PAÍS OBLIGATORIO EN EL REGISTRO
          * Lista ISO 3166-1 alpha-2 con nombres en español. El código elegido
          * se guarda en users_valid.country y, al activar la cuenta, ShowVertifyPage
          * lo propaga a users.country para que la tabla de puntuación muestre la
@@ -160,7 +160,7 @@ class ShowRegisterPage extends AbstractLoginPage
                 foreach(Universe::availableUniverses() as $uniId)
                 {
                         $config = Config::get($uniId);
-                        // ✅ FIX v2.6: el registro ya NO depende de game_disable.
+                        // FIX v2.6: el registro ya NO depende de game_disable.
                         // Solo se marca "(cerrado)" si el admin bloqueó el registro explícitamente.
                         $universeSelect[$uniId] = $config->uni_name.($config->reg_closed == 1 ? $LNG['uni_closed'] : '');
                 }
@@ -197,7 +197,7 @@ class ShowRegisterPage extends AbstractLoginPage
                         $accountName    = $accountData['name'];
                 }
 
-                // ✅ v5.0: Sistema de referidos unificado — sin links, solo código.
+                // v5.0: Sistema de referidos unificado — sin links, solo código.
                 // La variable referralData ya no se usa (el template fue actualizado).
                 // El nuevo campo se llama referral_code y se procesa en send().
                 
@@ -205,7 +205,7 @@ class ShowRegisterPage extends AbstractLoginPage
                         'accountName'           => $accountName,
                         'externalAuth'          => $externalAuth,
                         'universeSelect'        => $universeSelect,
-                        // ✅ v6.0 — Lista de países para el select obligatorio
+                        // v6.0 — Lista de países para el select obligatorio
                         'countries'                     => self::getCountriesSelect(),
                         'selectedCountry'       => '',
                         'registerRulesDesc'     => sprintf($LNG['registerRulesDesc'], '<a href="index.php?page=rules">'.$LNG['menu_rules'].'</a>')
@@ -219,7 +219,7 @@ class ShowRegisterPage extends AbstractLoginPage
                 global $LNG;
                 $config         = Config::get();
 
-                // ✅ FIX v2.6: el registro solo se bloquea con reg_closed.
+                // FIX v2.6: el registro solo se bloquea con reg_closed.
                 // game_disable (servidor fuera de línea) ya NO bloquea el registro.
                 // El motivo: el admin puede querer preparar cuentas antes de abrir el servidor.
                 if($config->reg_closed == 1)
@@ -232,7 +232,7 @@ class ShowRegisterPage extends AbstractLoginPage
                 }
 
                 // ═══════════════════════════════════════════════════════════
-                // ✅ v5.7: CARGA EXPLÍCITA DE ReferralHelper
+                // v5.7: CARGA EXPLÍCITA DE ReferralHelper
                 // ------------------------------------------------------------
                 // El autoload del login NO incluye ReferralHelper.
                 // Lo cargamos acá antes de usarlo.
@@ -255,7 +255,7 @@ class ShowRegisterPage extends AbstractLoginPage
                 $language               = HTTP::_GP('lang', '');
                 
                 // ═══════════════════════════════════════════════════════════
-                // ✅ v5.6: LIMPIEZA AGRESIVA DEL CÓDIGO DE REFERIDO
+                // v5.6: LIMPIEZA AGRESIVA DEL CÓDIGO DE REFERIDO
                 // ------------------------------------------------------------
                 // 1) Sin UTF8_SUPPORT (no se necesita para hex puro)
                 // 2) preg_replace elimina TODO lo que no sea hexadecimal
@@ -315,7 +315,7 @@ class ShowRegisterPage extends AbstractLoginPage
                 }
 
                 // ═══════════════════════════════════════════════════════════
-                // ✅ v6.0 — PAÍS OBLIGATORIO: se guarda en users_valid.country y
+                // v6.0 — PAÍS OBLIGATORIO: se guarda en users_valid.country y
                 // al activar la cuenta ShowVertifyPage lo propaga a users.country
                 // para que la tabla de puntuación muestre la bandera del jugador.
                 // ═══════════════════════════════════════════════════════════
@@ -325,7 +325,7 @@ class ShowRegisterPage extends AbstractLoginPage
                 }
                 
                 // ═══════════════════════════════════════════════════════════
-                // ✅ v5.6: VALIDACIÓN DEL CÓDIGO DE REFERIDO
+                // v5.6: VALIDACIÓN DEL CÓDIGO DE REFERIDO
                 // ═══════════════════════════════════════════════════════════
                 // Reglas:
                 //   - Código VACÍO      → registra normal, $referralID = 0
@@ -419,13 +419,13 @@ class ShowRegisterPage extends AbstractLoginPage
                 }
                 
                 // ═══════════════════════════════════════════════════════════
-                // ✅ v3.0 — CLOUDFLARE TURNSTILE (Configurable desde el Panel Admin)
+                // v3.0 — CLOUDFLARE TURNSTILE (Configurable desde el Panel Admin)
                 // ------------------------------------------------------------
                 // Solo valida si el administrador activó la casilla en el panel.
                 // Usa la Secret Key guardada en la base de datos ($config->capprivate).
                 // ═══════════════════════════════════════════════════════════
                 if ($config->capaktiv == 1) {
-                        // ✅ v2.4.28: CAPTCHA de imagen propia (por SESIÓN) O Cloudflare Turnstile.
+                        // v2.4.28: CAPTCHA de imagen propia (por SESIÓN) O Cloudflare Turnstile.
                         //    El modo LOGIN no inicia la sesión PHP por sí solo: hay que
                         //    arrancarla antes de leer el código de la sesión (causa del
                         //    bug v2.4.27 "captcha correcto y no deja entrar").
@@ -485,7 +485,7 @@ class ShowRegisterPage extends AbstractLoginPage
                                 `externalAuthMethod` = :externalAuthMethod,
                                 `country` = :country;";
 
-                // ✅ FIX v2.3: Capturar errores del INSERT para que no falle en silencio
+                // FIX v2.3: Capturar errores del INSERT para que no falle en silencio
                 try {
                         $db->insert($sql, array(
                                 ':userName'                             => $userName,
@@ -516,7 +516,7 @@ class ShowRegisterPage extends AbstractLoginPage
 
                 $validationID   = $db->lastInsertId();
                 
-                // ✅ FIX v2.3: Si lastInsertId() devuelve vacío/0, detener y avisar
+                // FIX v2.3: Si lastInsertId() devuelve vacío/0, detener y avisar
                 if(empty($validationID)) {
                         $this->printMessage(
                                 "<b>Error:</b> el registro no se completó correctamente. " .

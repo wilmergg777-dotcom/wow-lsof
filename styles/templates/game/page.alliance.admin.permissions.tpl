@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.admin.permissions.tpl === *}
 {literal}
 <style>
@@ -29,15 +34,15 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Admin · Permisos/Rangos
    Prefijo: .astroalap_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, sub-cajas 10px)
      - Tabla con header púrpura + hover
      - Inputs/checkboxes con radius 8px + focus translateY
-     - ⚠️ CRÍTICO: #create_new_alliance_rank + #new_alliance_rank + .ui-dialog-* intactos
-     - ⚠️ CRÍTICO: checkboxes custom (appearance:none + ✓) intactos
-     - ⚠️ CRÍTICO: colspan dinámico {$countRank + 2} intacto
-     - ⚠️ CRÍTICO: disabled {$ownRights[$rankName]} + checked {$rankRow[$rankName]} intactos
+     - CRÍTICO: #create_new_alliance_rank + #new_alliance_rank + .ui-dialog-* intactos
+     - CRÍTICO: checkboxes custom (appearance:none + OK) intactos
+     - CRÍTICO: colspan dinámico {$countRank + 2} intacto
+     - CRÍTICO: disabled {$ownRights[$rankName]} + checked {$rankRow[$rankName]} intactos
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -216,7 +221,7 @@
     box-shadow: 0 0 10px rgba(0, 224, 255, 0.6);
 }
 .astroalap_table input[type="checkbox"]:checked::after {
-    content: '✓';
+    content: 'OK';
     position: absolute;
     top: -1px;
     left: 3px;
@@ -416,7 +421,7 @@
     box-shadow: 0 0 10px rgba(0, 224, 255, 0.6);
 }
 #new_alliance_rank input[type="checkbox"]:checked::after {
-    content: '✓';
+    content: 'OK';
     position: absolute;
     top: -1px;
     left: 3px;
@@ -532,4 +537,6 @@
         </table>
     </form>
 </div>
+</div>
+
 {/block}

@@ -31,7 +31,7 @@ $LNG['mu_universe']                    = 'Вселенные';
 $LNG['adm_cp_logout']                  = 'Выход';
 
 // Разное
-$LNG['ad_number']                      = '№';
+$LNG['ad_number'] = '';
 $LNG['ad_max']                         = '(макс. %d)';
 $LNG['only_numbers']                   = 'Вы можете вводить только цифры.';
 $LNG['select_option']                  = 'Выбрать...';
@@ -1202,7 +1202,7 @@ $LNG['ga_no_inactives']                = 'Исключить неактивны�
 // Старая тех. поддержка
 $LNG['supp_header']                    = 'Техническая поддержка';
 $LNG['supp_header_g']                  = 'Закрытые запросы';
-$LNG['ticket_id']                      = '№ запроса';
+$LNG['ticket_id'] = ' запроса';
 $LNG['subject']                        = 'Тема';
 $LNG['status']                         = 'Статус';
 $LNG['ticket_posted']                  = 'Дата отправления';

@@ -14,14 +14,14 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.0 (Planetario - Droides Constructores):
+ * AstroIO v1.0 (Planetario - Droides Constructores):
  *   - Suma los Droides Constructores (droids_builder) al límite base
  *     de colas de edificios (max_elements_build)
  *   - Se aplica en DOS lugares:
  *       1) AddBuildingToQueue()  → validación al encolar
  *       2) show()                → cálculo de $CanBuildElement
  *
- * ✅ AstroIO v1.1 (Potenciador "Pot. Estructuras"):
+ * AstroIO v1.1 (Potenciador "Pot. Estructuras"):
  *   - Suma el bonus del potenciador activo tipo 'droids_builder'
  *     (Pot. Estructuras) al límite de colas de edificios
  *   - Se aplica en los MISMOS DOS lugares que los droides
@@ -30,7 +30,7 @@
  *   - Se ejecuta SIEMPRE (con o sin droides), ya que el potenciador
  *     es temporal e independiente del Planetario
  *
- * 🆕 AstroIO v1.2 (Orden de Minas):
+ * AstroIO v1.2 (Orden de Minas):
  *   - Fuerza a que las minas principales (Metal, Cristal, Deuterio, 
  *     Planta Solar y Reactor de Fusión) salgan siempre al principio.
  */
@@ -45,7 +45,7 @@ class ShowBuildingsPage extends AbstractGamePage
         }
         
         /**
-         * 🆕 AstroIO v1.1 - Obtener bonus de un potenciador por tipo
+         * AstroIO v1.1 - Obtener bonus de un potenciador por tipo
          * ------------------------------------------------------------
          * Lee el valor total de un potenciador activo del jugador,
          * filtrado por su `booster_type`. Devuelve 0 si no tiene ninguno.
@@ -102,7 +102,7 @@ class ShowBuildingsPage extends AbstractGamePage
                 if(isset($costResources[902])) { $PLANET[$resource[902]]        += $costResources[902]; }
                 if(isset($costResources[903])) { $PLANET[$resource[903]]        += $costResources[903]; }
                 if(isset($costResources[921])) { $USER[$resource[921]]          += $costResources[921]; }
-                // 🆕 v2.4.x — Reembolso de Norium (932) y Germanium (933) al cancelar edificio
+                // v2.4.x — Reembolso de Norium (932) y Germanium (933) al cancelar edificio
                 if(isset($costResources[932])) { $PLANET['norium']              += $costResources[932]; }
                 if(isset($costResources[933])) { $PLANET['germanium']           += $costResources[933]; }
                 array_shift($CurrentQueue);
@@ -216,7 +216,7 @@ class ShowBuildingsPage extends AbstractGamePage
                         // Planetario: sumar Droides Constructores
                         $maxBuildQueues += (int) $PLANET['droids_builder'];
 
-                        // 🆕 AstroIO v1.1: sumar Potenciador "Pot. Estructuras"
+                        // AstroIO v1.1: sumar Potenciador "Pot. Estructuras"
                         $boosterSlots = $this->getBoosterBonus($USER['id'], 'droids_builder');
                         if ($boosterSlots > 0) {
                                 $maxBuildQueues += $boosterSlots;
@@ -246,7 +246,7 @@ class ShowBuildingsPage extends AbstractGamePage
                         if(isset($costResources[902])) { $PLANET[$resource[902]]        -= $costResources[902]; }
                         if(isset($costResources[903])) { $PLANET[$resource[903]]        -= $costResources[903]; }
                         if(isset($costResources[921])) { $USER[$resource[921]]          -= $costResources[921]; }
-                        // 🆕 v2.4.x — Pago en Norium (932) y Germanium (933) al encolar edificio
+                        // v2.4.x — Pago en Norium (932) y Germanium (933) al encolar edificio
                         if(isset($costResources[932])) { $PLANET['norium']              -= $costResources[932]; }
                         if(isset($costResources[933])) { $PLANET['germanium']           -= $costResources[933]; }
                         
@@ -364,7 +364,7 @@ class ShowBuildingsPage extends AbstractGamePage
                         // Planetario: sumar Droides Constructores
                         $maxBuildQueues += (int) $PLANET['droids_builder'];
 
-                        // 🆕 AstroIO v1.1: sumar Potenciador "Pot. Estructuras"
+                        // AstroIO v1.1: sumar Potenciador "Pot. Estructuras"
                         $boosterSlots = $this->getBoosterBonus($USER['id'], 'droids_builder');
                         if ($boosterSlots > 0) {
                                 $maxBuildQueues += $boosterSlots;
@@ -385,7 +385,7 @@ class ShowBuildingsPage extends AbstractGamePage
                 $Elements                       = $reslist['allow'][$PLANET['planet_type']];
                 
                 // ═══════════════════════════════════════════════════════════
-                // 🆕 AstroIO v1.2 - Forzar orden de Minas al principio
+                // AstroIO v1.2 - Forzar orden de Minas al principio
                 // IDs: 1=Mina Metal, 2=Mina Cristal, 3=Sintetizador Deuterio,
                 //      4=Planta Solar, 12=Reactor Fusión
                 // ═══════════════════════════════════════════════════════════

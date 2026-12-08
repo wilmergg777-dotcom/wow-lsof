@@ -388,7 +388,7 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
                         if ($dropGranted !== null) {
                                 $dropName  = ($dropGranted['type'] === 'norium') ? 'Norio' : 'Germanio';
                                 $dropClass = ($dropGranted['type'] === 'norium') ? 'element932' : 'element933';
-                                $message .= "<br>⭐ ¡DROP ÚNICO! Primer reclamador: <span class='".$dropClass."'>".pretty_number($dropGranted['amount'])." ".$dropName."</span><br>";
+                                $message .= "<br> ¡DROP ÚNICO! Primer reclamador: <span class='".$dropClass."'>".pretty_number($dropGranted['amount'])." ".$dropName."</span><br>";
                         }
 
                         if ($result['emptied']) {
@@ -522,7 +522,7 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
                         if ($bonusDeut > 0)      $message .= "- Deuterio (botín PVE): <span class='element903'>".pretty_number($bonusDeut)."</span><br>";
 
                         if ($claimed && $chestGiven) {
-                                $message .= "<br>⭐ ¡RECOMPENSA DEL PRIMER RECLAMADOR!<br>Has encontrado un CONTENEDOR.<br>Llegará a tu planeta cuando la flota regrese.";
+                                $message .= "<br> ¡RECOMPENSA DEL PRIMER RECLAMADOR!<br>Has encontrado un CONTENEDOR.<br>Llegará a tu planeta cuando la flota regrese.";
                         }
 
                         if ($totalDebris - $collected[901] - $collected[902] > 0) {
@@ -561,7 +561,7 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
         {
                 $LNG = $this->getLanguage(NULL, $this->_fleet['fleet_owner']);
 
-                $message = "⚠️ <b>Reciclaje bloqueado</b><br><br>";
+                $message = " <b>Reciclaje bloqueado</b><br><br>";
                 $message .= "El asteroide PVE [".$pveSpawn['galaxy'].":".$pveSpawn['system'].":".$pveSpawn['planet']."] está protegido por una <b>flota NPC activa</b>.<br>";
                 $message .= "Envía una flota de ataque y derrota la flota NPC antes de poder reciclar.<br><br>";
                 $message .= "La flota de recicladores vuelve a casa sin cargar nada.";

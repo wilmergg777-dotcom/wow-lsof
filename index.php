@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO: Si llega ?referralID= o ?ref=, redirige al registro
+ * FIX AstroIO: Si llega ?referralID= o ?ref=, redirige al registro
  */
 
 define('MODE', 'LOGIN');
@@ -26,7 +26,7 @@ require 'includes/pages/login/ShowErrorPage.class.php';
 require 'includes/common.php';
 /** @var $LNG Language */
 
-// ✅ FIX: Detectar referralID y redirigir al registro
+// FIX: Detectar referralID y redirigir al registro
 $pageParam = HTTP::_GP('page', '');
 $refID     = HTTP::_GP('referralID', 0);
 $refShort  = HTTP::_GP('ref', 0);

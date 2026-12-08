@@ -14,12 +14,12 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
  *    - ELIMINADO assign 'ref_active' => Config::get()->ref_active
  *    - El sistema nativo de referidos ya no existe.
  */
 
-// ✅ v2.4.2 — El router (game.php) no usa autoloader para las páginas:
+// v2.4.2 — El router (game.php) no usa autoloader para las páginas:
 // se cargan a mano para poder reutilizar aquí la lista de países del
 // registro (ShowRegisterPage::getCountries / getCountriesSelect).
 if (!class_exists('AbstractLoginPage', false)) {
@@ -107,7 +107,7 @@ class ShowSettingsPage extends AbstractGamePage
                                 'delete'                        => $USER['db_deaktjava'],
                                 'queueMessages'         => $USER['hof'],
                                 'spyMessagesMode'       => $USER['spyMessagesMode'],
-                                // ✅ v2.4.2 — País del jugador (bandera en estadísticas). Los usuarios
+                                // v2.4.2 — País del jugador (bandera en estadísticas). Los usuarios
                                 // antiguos pueden definirlo aquí si no lo eligieron en el registro.
                                 'userCountry'                   => $USER['country'],
                                 'countryList'                   => ShowRegisterPage::getCountriesSelect(),
@@ -117,7 +117,7 @@ class ShowSettingsPage extends AbstractGamePage
                                 'galaxyMessage'         => $USER['settings_wri'],
                                 'blockPM'                       => $USER['settings_blockPM'],
                                 'userid'                        => $USER['id'],
-                                // ✅ v5.5: ELIMINADO 'ref_active' => Config::get()->ref_active
+                                // v5.5: ELIMINADO 'ref_active' => Config::get()->ref_active
                                 'SELF_URL'          => PROTOCOL.HTTP_HOST.HTTP_ROOT,
                                 // ═══ AstroIO - Discord ═══
                                 'discordEnable'     => $discordEnable,
@@ -261,7 +261,7 @@ class ShowSettingsPage extends AbstractGamePage
                 $queueMessages          = HTTP::_GP('queueMessages', 0);        
                 $spyMessagesMode        = HTTP::_GP('spyMessagesMode', 0);
 
-                // ✅ v2.4.2 — País del jugador (2 letras ISO 3166-1) para la bandera
+                // v2.4.2 — País del jugador (2 letras ISO 3166-1) para la bandera
                 // de la tabla de estadísticas. Se valida contra la lista del registro.
                 $country                                = strtoupper(trim(HTTP::_GP('country', $USER['country'])));
                 if(!array_key_exists($country, ShowRegisterPage::getCountries())) {

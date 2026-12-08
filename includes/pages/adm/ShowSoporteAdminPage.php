@@ -6,9 +6,9 @@
  * URL: admin.php?page=soporteadmin
  *
  * UN SOLO panel que gestiona JUNTOS los 3 sistemas de soporte:
- *   🛠️ Tickets     → gestión real: admin.php?page=support          (2Moons)
- *   🐛 Bugs        → gestión real: admin.php?page=bugreportadmin   (BugReportHelper)
- *   💡 Sugerencias → gestión real: admin.php?page=sugerenciaadmin  (SugerenciasHelper)
+ * Tickets → gestión real: admin.php?page=support (2Moons)
+ * Bugs → gestión real: admin.php?page=bugreportadmin (BugReportHelper)
+ * Sugerencias → gestión real: admin.php?page=sugerenciaadmin (SugerenciasHelper)
  *
  * Cada pestaña carga su gestión REAL dentro de un iframe (carga perezosa:
  * solo se abre la primera vez que se visita la pestaña). Así las acciones
@@ -42,7 +42,7 @@ function ShowSoporteAdmin()
      * CONTADORES GLOBALES (badges de las pestañas)
      * ============================================================ */
 
-    /* 🛠️ Tickets (tablas stock 2Moons: siempre existen) */
+    /* Tickets (tablas stock 2Moons: siempre existen) */
     $ticketsNuevos  = (int)$db->getFirstCell(
         "SELECT COUNT(*) FROM " . TICKETS . " WHERE universe = " . Universe::getEmulated() . " AND status = 0;"
     );
@@ -50,7 +50,7 @@ function ShowSoporteAdmin()
         "SELECT COUNT(*) FROM " . TICKETS . " WHERE universe = " . Universe::getEmulated() . " AND status != 2;"
     );
 
-    /* 🐛 Bugs y 💡 Sugerencias (tablas AstroIO):
+    /* Bugs y Sugerencias (tablas AstroIO):
      * con try/catch por si el SQL de instalación aún no se ejecutó —
      * el panel NUNCA debe romper el menú admin. */
     $prefix         = defined('DB_PREFIX') ? DB_PREFIX : (defined('PREFIX') ? PREFIX : 'uni1_');

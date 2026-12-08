@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v2.2 (RADAR OVERVIEW):
+ * AstroIO v2.2 (RADAR OVERVIEW):
  *   - Se añade 'state' (0=ida, 1=vuelta, 2=holding) al return.
  *   - Se añade 'is_incoming' (true si la flota NO es del usuario).
  *   - Con esto el radar del Overview y la Base de Flotas pueden animar
@@ -154,7 +154,7 @@ class FlyingFleetsTable
 			list($Rest, $EventString, $Time) = $this->getEventData($fleetRow, $FleetState);
 		}
 		
-		// ✅ ASTROIO - EXTRAER DATOS
+		// ASTROIO - EXTRAER DATOS
 		$shipsArray = array();
 		if (!empty($fleetRow['fleet_array'])) {
 			$FleetRec = explode(';', $fleetRow['fleet_array']);
@@ -181,7 +181,7 @@ class FlyingFleetsTable
 			'returntime'	=> $Time,
 			'mission_label' => $MissionLabel,
 
-			// ✅ ASTROIO v2.2 — Para el radar del Overview y la Base de Flotas
+			// ASTROIO v2.2 — Para el radar del Overview y la Base de Flotas
 			'state'         => (int) $FleetState,
 			'is_incoming'   => ($fleetRow['fleet_owner'] != $this->userId),
 

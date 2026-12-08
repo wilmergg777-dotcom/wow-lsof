@@ -22,11 +22,11 @@ class Mail
 		$mail	= self::getMailObject();
          
 		$mail->CharSet	= 'UTF-8';
-		$mail->isHTML(true); // ✅ IMPORTANTE: Le dice a PHPMailer que el contenido es HTML
+		$mail->isHTML(true); // IMPORTANTE: Le dice a PHPMailer que el contenido es HTML
 		$mail->Subject	= $mailSubject;
 		$mail->Body		= $mailContent;
     
-		// ✅ Añadir Reply-To mejora la reputación del correo
+		// Añadir Reply-To mejora la reputación del correo
 		$mail->AddReplyTo($mail->From, $mail->FromName);
     
 		$mail->AddAddress($mailTarget, $mailTargetName);

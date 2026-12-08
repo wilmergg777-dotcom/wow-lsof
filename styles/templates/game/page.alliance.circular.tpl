@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.circular.tpl === *}
 {literal}
 <style>
@@ -28,14 +33,14 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Mensaje Circular (Popup)
    Prefijo: .astroalci_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism)
      - Inputs/textarea con radius 8px + focus translateY
      - Botones con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: content_page_popup, title_popup, content_popup intactos (fancybox)
-     - ⚠️ CRÍTICO: #cntChars, onkeyup, check(), $.fancybox.close() intactos
+     - CRÍTICO: content_page_popup, title_popup, content_popup intactos (fancybox)
+     - CRÍTICO: #cntChars, onkeyup, check(), $.fancybox.close() intactos
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -311,4 +316,6 @@ function check(){
 	}
 }
 </script>
+</div>
+
 {/block}

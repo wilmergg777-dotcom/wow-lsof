@@ -48,7 +48,7 @@ function ShowGiveaway()
 		} 
 		
 		$data		= array();
-		$dataUser	= array(); // 🆕 Array para elementos de la tabla USERS (Tecnologías, Oficiales, Materia Oscura)
+		$dataUser	= array(); // Array para elementos de la tabla USERS (Tecnologías, Oficiales, Materia Oscura)
 		
 		$DataIDs	= array_merge($reslist['resstype'][1], $reslist['resstype'][3], $reslist['build'], $reslist['tech'], $reslist['fleet'], $reslist['defense'], $reslist['officier']);
 		
@@ -59,7 +59,7 @@ function ShowGiveaway()
 		{
 			$amount	= max(0, round(HTTP::_GP('element_'.$ID, 0.0)));
 			
-			// 🆕 FIX: Separar elementos que pertenecen a la tabla USERS
+			// FIX: Separar elementos que pertenecen a la tabla USERS
 			// - Materia Oscura (ID 921)
 			// - Investigaciones ($reslist['tech'])
 			// - Oficiales ($reslist['officier'])
@@ -74,7 +74,7 @@ function ShowGiveaway()
 			$logNew[$ID]	= $amount;
 		}
 		
-		// 1️⃣ Actualizar recursos de PLANETAS (si hay alguno)
+		// 1⃣ Actualizar recursos de PLANETAS (si hay alguno)
 		if (!empty($data)) {
 			$SQL		= "UPDATE ".PLANETS." p INNER JOIN ".USERS." u ON p.id_owner = u.id";
 			
@@ -91,7 +91,7 @@ function ShowGiveaway()
 			$GLOBALS['DATABASE']->query($SQL);
 		}
 		
-		// 2️⃣ Actualizar elementos de USERS (Tecnologías, Oficiales, Materia Oscura)
+		// 2⃣ Actualizar elementos de USERS (Tecnologías, Oficiales, Materia Oscura)
 		if (!empty($dataUser)) {
 			$SQLu = "UPDATE ".USERS." u SET ".implode(', ', $dataUser)." WHERE u.universe = ".Universe::getEmulated();
 			

@@ -78,7 +78,7 @@ try {
     $tasa = (float)$globalConfig['qvapay_tasa_cup_por_kyber'];
     if ($tasa <= 0) $tasa = 820.0;
 
-    // 🆕 FÓRMULA CORREGIDA: Si el jugador quiere 820 UNTX-20, y la tasa es 820, paga $1 USD.
+    // FÓRMULA CORREGIDA: Si el jugador quiere 820 UNTX-20, y la tasa es 820, paga $1 USD.
     // Monto USD = Cantidad UNTX-20 / Tasa
     $amountUsd = round($untx20ToBuy / $tasa, 2);
 

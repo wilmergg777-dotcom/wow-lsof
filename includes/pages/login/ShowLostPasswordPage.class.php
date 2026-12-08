@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v1.0 (PHP 8.2):
+ * FIX AstroIO v1.0 (PHP 8.2):
  *   - Todas las llamadas a selectSingle() ahora verifican si el
  *     resultado es un array antes de acceder a sus índices.
  *   - Se añadió verificación de $userData antes de usar $userData['universe'].
@@ -22,7 +22,7 @@
  *   - Los métodos newPassword() y send() ya no crashean con
  *     "Trying to access array offset on value of type bool".
  *
- * ✅ FIX AstroIO v1.1 (Límite de intentos):
+ * FIX AstroIO v1.1 (Límite de intentos):
  *   - Se modificó la validación en send() para permitir hasta 5 intentos de 
  *     restablecimiento de contraseña en 24 horas.
  */
@@ -79,7 +79,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
                         ':userID'       => $userID,
                 ));
 
-                // ✅ FIX PHP 8.2: Verificar que $userData sea un array válido
+                // FIX PHP 8.2: Verificar que $userData sea un array válido
                 if (!is_array($userData) || empty($userData) || !isset($userData['universe']))
                 {
                         $this->printMessage($LNG['passwordValidInValid'], array(array(
@@ -149,7 +149,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
 
                 if ($config->capaktiv == 1)
                 {
-                        // ✅ v2.4.28 — CAPTCHA unificado: imagen propia (por SESIÓN) O Cloudflare Turnstile.
+                        // v2.4.28 — CAPTCHA unificado: imagen propia (por SESIÓN) O Cloudflare Turnstile.
                         //    El modo LOGIN no inicia la sesión PHP por sí solo: se arranca
                         //    aquí antes de leer el código (causa del bug v2.4.27).
                         if (isset($config->captipo) && $config->captipo === 'imagen') {
@@ -188,7 +188,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
                         ':mail'         => $mail
                 ), 'id');
 
-                // ✅ FIX PHP 8.2: Verificar explícitamente que $userID no sea false/vacío
+                // FIX PHP 8.2: Verificar explícitamente que $userID no sea false/vacío
                 if(empty($userID) || $userID === false)
                 {
                         $this->printMessage($LNG['passwordErrorUnknown'], array(array(
@@ -204,7 +204,7 @@ class ShowLostPasswordPage extends AbstractLoginPage
                         ':time'         => (TIMESTAMP - 86400)
                 ), 'state');
 
-                // ✅ FIX AstroIO v1.1: Permitir hasta 5 solicitudes en 24 horas
+                // FIX AstroIO v1.1: Permitir hasta 5 solicitudes en 24 horas
                 if($hasChanged >= 5)
                 {
                         $this->printMessage($LNG['passwordErrorOnePerDay'], array(array(

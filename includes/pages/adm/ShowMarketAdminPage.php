@@ -9,7 +9,7 @@
  *  Archivo: includes/pages/adm/ShowMarketAdminPage.php
  * ============================================
  *
- *  ✅ v2.1 (MERCADO v2.6 — Anti-exploit "almacén seguro"):
+ * v2.1 (MERCADO v2.6 — Anti-exploit "almacén seguro"):
  *     - Nuevo helper getAdminCancelReasonLabel() que traduce
  *       cancel_reason a texto legible para el admin.
  *     - Estadísticas nuevas: ofertas auto-canceladas por motivo
@@ -27,7 +27,7 @@
 if (!allowedTo(str_replace(array(dirname(__FILE__), '\\', '/', '.php'), '', __FILE__))) throw new Exception("Permission error!");
 
 /**
- * ✅ v2.1 — Helper: traduce cancel_reason a texto legible
+ * v2.1 — Helper: traduce cancel_reason a texto legible
  */
 function getAdminCancelReasonLabel($reason)
 {
@@ -130,7 +130,7 @@ function ShowMarketAdmin()
     }
 
     // ============================================
-    // 🆕 v2.1 — LIMPIAR OFERTAS AUTO-CANCELADAS DEL HISTÓRICO
+    // v2.1 — LIMPIAR OFERTAS AUTO-CANCELADAS DEL HISTÓRICO
     // ------------------------------------------------------------
     // Borra las ofertas que quedaron en status='cancelled' con
     // cancel_reason = 'seller_no_resources' o 'buyer_no_ntx'.
@@ -213,14 +213,14 @@ function ShowMarketAdmin()
         $o['category']   = MarketHelper::getCategoryLabel($o['item_type']);
         $o['date']       = date('d/m/Y H:i', (int) $o['created']);
 
-        // 🆕 v2.1 — Motivo de cancelación legible
+        // v2.1 — Motivo de cancelación legible
         $o['cancel_reason']       = isset($o['cancel_reason']) ? $o['cancel_reason'] : '';
         $o['cancel_reason_label'] = getAdminCancelReasonLabel($o['cancel_reason']);
     }
     unset($o);
 
     // ============================================
-    // 🆕 v2.1 — OFERTAS AUTO-CANCELADAS (últimas 50)
+    // v2.1 — OFERTAS AUTO-CANCELADAS (últimas 50)
     // ------------------------------------------------------------
     // Muestra las ofertas que el cron canceló automáticamente
     // porque:
@@ -274,7 +274,7 @@ function ShowMarketAdmin()
         'items'        => $items,
         'message'      => $message,
         'msgType'      => $msgType,
-        // 🆕 v2.1 — Auto-cancelaciones
+        // v2.1 — Auto-cancelaciones
         'auto_cancelled_offers' => $autoCancelledOffers,
         'has_auto_cancelled'    => count($autoCancelledOffers) > 0,
         'autocancel_stats'      => array(

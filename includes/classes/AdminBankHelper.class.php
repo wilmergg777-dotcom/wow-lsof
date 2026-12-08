@@ -292,7 +292,7 @@ class AdminBankHelper
         $limit = (int)$limit;
         if ($limit <= 0 || $limit > 500) $limit = 100;
 
-        // 🔥 FIX CLAVE: Si el ID es 0, significa que piden "Todos los admins".
+        // FIX CLAVE: Si el ID es 0, significa que piden "Todos los admins".
         // Llamamos a la función global y evitamos que la consulta busque el ID 0.
         if ($adminId <= 0) {
             return self::getMovimientosGlobales($filtros, $limit);
@@ -456,8 +456,8 @@ class AdminBankHelper
      * El 7% (o 10% sin referidor) del proyecto se suma por separado con
      * sumarAlProyecto().
      *
-     * ⚡ NUEVO: devuelve array con saldo_antes / saldo_despues para debug
-     * ⚡ NUEVO: si el UPDATE no aplica, devuelve error claro
+     * NUEVO: devuelve array con saldo_antes / saldo_despues para debug
+     * NUEVO: si el UPDATE no aplica, devuelve error claro
      */
     public static function descontarRetiro($adminId, $monto, $refId = null)
     {
@@ -471,7 +471,7 @@ class AdminBankHelper
 
         self::ensureAccount($adminId);
 
-        // ⚡ NUEVO: leer saldo ANTES
+        // NUEVO: leer saldo ANTES
         $accAntes = self::getAccount($adminId);
         $saldoAntes = (float)$accAntes['saldo'];
 
@@ -495,7 +495,7 @@ class AdminBankHelper
                 ]
             );
 
-            // ⚡ NUEVO: releer saldo DESPUES y comparar
+            // NUEVO: releer saldo DESPUES y comparar
             $accDespues = self::getAccount($adminId);
             $saldoDespues = (float)$accDespues['saldo'];
 
@@ -543,8 +543,8 @@ class AdminBankHelper
      *   Marca el 7% (o 10% sin referidor) del bruto como proyecto.
      *   El CUP del proyecto se queda en el admin (no sale), solo se marca.
      *
-     * ⚡ NUEVO: el tipo de movimiento ahora es 'retiro' (antes decia 'inversion')
-     * ⚡ NUEVO: devuelve array con la marca_proyecto actualizada
+     * NUEVO: el tipo de movimiento ahora es 'retiro' (antes decia 'inversion')
+     * NUEVO: devuelve array con la marca_proyecto actualizada
      */
     public static function sumarAlProyecto($adminId, $monto, $refId = null)
     {
@@ -574,7 +574,7 @@ class AdminBankHelper
             $acc = self::getAccount($adminId);
             $marca = (float)$acc['marca_proyecto'];
 
-            // ⚡ FIX: tipo 'retiro' (antes decia 'inversion')
+            // FIX: tipo 'retiro' (antes decia 'inversion')
             self::logMovimiento(
                 $adminId,
                 'retiro',

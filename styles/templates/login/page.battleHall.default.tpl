@@ -3,7 +3,7 @@
 
 {* ============================================================
    ASTROIO BATTLE HALL (site) v3.1 — Estilo Xnova (glassmorphism)
-   ✅ FIX: Fondo oscuro, borde naranja y tabla adaptada.
+   FIX: Fondo oscuro, borde naranja y tabla adaptada.
    ============================================================ *}
 
 <style>
@@ -208,7 +208,7 @@
 
 	<div class="astrotkbs_panel">
 
-		<span class="astrotkbs_section_title">🏆 {$LNG.siteTitleBattleHall}</span>
+		<span class="astrotkbs_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> {$LNG.siteTitleBattleHall}</span>
 
 		{* ============ SELECTOR DE UNIVERSO (si multi-universo) ============ *}
 		{if $isMultiUniverse}

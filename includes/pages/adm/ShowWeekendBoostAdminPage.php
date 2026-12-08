@@ -60,15 +60,15 @@ function ShowWeekendBoostAdmin()
                     'weekend_energy_factor'     => (float) ($_POST['weekend_energy_factor']     ?? 2),
                 ]);
 
-                // ✅ FIX v4: aplicar el estado AL INSTANTE tras guardar
+                // FIX v4: aplicar el estado AL INSTANTE tras guardar
                 // Esto hace que si desactivas el sistema desde el panel,
                 // las velocidades vuelvan a NORMAL inmediatamente
                 // (sin esperar los 5 min del cron)
                 WeekendBoostHelper::checkAndApply(true);
 
-                $message = '✅ Configuración guardada y aplicada correctamente.';
+                $message = ' Configuración guardada y aplicada correctamente.';
             } catch (Exception $e) {
-                $error = '❌ Error al guardar: ' . $e->getMessage();
+                $error = ' Error al guardar: ' . $e->getMessage();
             }
         }
 
@@ -77,12 +77,12 @@ function ShowWeekendBoostAdmin()
             try {
                 $changed = WeekendBoostHelper::checkAndApply(true);
                 if ($changed) {
-                    $message = '✅ Estado aplicado correctamente.';
+                    $message = ' Estado aplicado correctamente.';
                 } else {
-                    $message = 'ℹ️ No hubo cambios (ya estaba en el estado correcto).';
+                    $message = ' No hubo cambios (ya estaba en el estado correcto).';
                 }
             } catch (Exception $e) {
-                $error = '❌ Error al aplicar: ' . $e->getMessage();
+                $error = ' Error al aplicar: ' . $e->getMessage();
             }
         }
 
@@ -91,12 +91,12 @@ function ShowWeekendBoostAdmin()
             try {
                 $ok = WeekendBoostHelper::forceState(1);
                 if ($ok) {
-                    $message = '🎉 Boost de fin de semana aplicado AHORA.';
+                    $message = ' Boost de fin de semana aplicado AHORA.';
                 } else {
-                    $error = '❌ No se pudo aplicar el boost.';
+                    $error = ' No se pudo aplicar el boost.';
                 }
             } catch (Exception $e) {
-                $error = '❌ Error: ' . $e->getMessage();
+                $error = ' Error: ' . $e->getMessage();
             }
         }
 
@@ -105,12 +105,12 @@ function ShowWeekendBoostAdmin()
             try {
                 $ok = WeekendBoostHelper::forceState(0);
                 if ($ok) {
-                    $message = '⚪ Modo NORMAL aplicado AHORA.';
+                    $message = ' Modo NORMAL aplicado AHORA.';
                 } else {
-                    $error = '❌ No se pudo aplicar el modo normal.';
+                    $error = ' No se pudo aplicar el modo normal.';
                 }
             } catch (Exception $e) {
-                $error = '❌ Error: ' . $e->getMessage();
+                $error = ' Error: ' . $e->getMessage();
             }
         }
     }
@@ -137,13 +137,13 @@ function ShowWeekendBoostAdmin()
 
     // Preparar filas de la tabla de valores
     $rowsValues = [];
-    $hasMissing = false;   // ✅ CALCULADO EN PHP
+    $hasMissing = false; // CALCULADO EN PHP
     foreach ($columnsMap as $logical => $info) {
         $realCol = $info['col'];
         $factor  = $info['factor'];
         $exists  = in_array($realCol, $realColumns, true);
 
-        if (!$exists) $hasMissing = true;   // ✅ marcar si falta
+        if (!$exists) $hasMissing = true; // marcar si falta
 
         $rowsValues[] = [
             'logical' => $logical,
@@ -183,7 +183,7 @@ function ShowWeekendBoostAdmin()
         'error'            => $error,
         'cfg'              => $config,
         'rows_values'      => $rowsValues,
-        'has_missing'      => $hasMissing,   // ✅ NUEVO
+        'has_missing' => $hasMissing, // NUEVO
         'is_weekend'       => $isWeek,
         'next_change_time' => $nextStr,
         'next_change_what' => $nextWhat,

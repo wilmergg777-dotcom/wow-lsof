@@ -3,13 +3,13 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO TICKET CREATE ADMIN v3.0
    Prefijo: .astrotkca_
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism)
      - Inputs/selects/textarea con radius 8px + focus translateY
      - Botón submit con radius 8px + hover translateY
-     - ⚠️ CRÍTICO: overall_header/footer intactos (admin)
-     - ⚠️ CRÍTICO: validate[required], ids, name, form action intactos
+     - CRÍTICO: overall_header/footer intactos (admin)
+     - CRÍTICO: validate[required], ids, name, form action intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

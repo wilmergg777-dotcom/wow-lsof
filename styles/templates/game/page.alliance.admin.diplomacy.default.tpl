@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.admin.diplomacy.default.tpl === *}
 {literal}
 <style>
@@ -28,7 +33,7 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Admin · Diplomacia
    Prefijo: .astroaldi_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism)
      - Headers de tabla con gradiente púrpura
@@ -294,13 +299,15 @@
             {/if}
             <tr>
                 <td colspan="2" style="text-align:center; padding-top:8px;">
-                    <a class="astroaldi_back" href="game.php?page=alliance&amp;mode=admin">← {$LNG.al_back}</a>
+                    <a class="astroaldi_back" href="game.php?page=alliance&amp;mode=admin"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> {$LNG.al_back}</a>
                 </td>
             </tr>
         </table>
     </div>
 
 </div>
+</div>
+
 </div>
 
 {/block}

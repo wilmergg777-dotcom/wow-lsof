@@ -1,7 +1,12 @@
 {block name="title" prepend}{$LNG.lm_overview}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.overview.actions.tpl === *}
-{* === ✅ FIX v2.4.29: el CSS "móvil" del tema ocultaba .left (display:none !important) DENTRO del
+{* === FIX v2.4.29: el CSS "móvil" del tema ocultaba .left (display:none !important) DENTRO del
      iframe de este popup, porque el iframe mide 460px y activa el @media(max-width:768px).
      Los campos tenian class="left" y por eso NO SE VIAN (Nombre Nuevo / Contraseña).
      Se quita class="left" de ambos campos y se fuerza su visibilidad. === *}
@@ -24,7 +29,7 @@
 #content input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 #content select option { background:#0f172a; color:#cbd5e1 }
 #content .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-/* ✅ FIX v2.4.29: campos SIEMPRE visibles y a ancho completo dentro del popup */
+/* FIX v2.4.29: campos SIEMPRE visibles y a ancho completo dentro del popup */
 #tabs input[type=text], #tabs input[type=password] { display:inline-block !important; visibility:visible !important; opacity:1 !important; width:100%; max-width:100%; height:34px; margin:8px 0 6px; box-sizing:border-box }
 #tabs label { color:#cbd5e1; font-size:12px }
 #tabs ul { list-style:none; margin:0 0 12px; padding:0; border-bottom:1px solid #1e293b; overflow:hidden }
@@ -52,4 +57,6 @@
 {/block}
 {block name="script" append}
     <script src="scripts/game/overview.actions.js"></script>
+</div>
+
 {/block}

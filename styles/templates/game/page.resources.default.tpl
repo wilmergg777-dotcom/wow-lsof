@@ -278,17 +278,53 @@
 }
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: adaptación de Recursos (estilo Cartas de Héroe) ═══ */
+.astrores_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.aui_hero{background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.aui_hero_icon{background:radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color:#2c1c00; border-radius:12px;
+	box-shadow:0 6px 14px rgba(255,209,102,.35)}
+.aui_title{color:#ffd166; font-weight:800}
+.aui_chip{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
+.aui_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px; font-weight:700; transition:.2s}
+.aui_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
+.aui_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
+.aui_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
+	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+.aui_btn:hover{transform:translateY(-2px)}
+.aui_btn_ghost{background:rgba(10,16,32,.7); color:#8fa3c8; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(143,163,200,.2)}
+.aui_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+.astrores_table_wrap{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:12px}
+.astrores_table th{color:#ffd166; font-weight:800; border-bottom:1px solid rgba(143,163,200,.35)}
+.astrores_table td{border-bottom:1px solid rgba(143,163,200,.16)}
+.astrores_el{color:#eaf2ff}
+.astrores_store{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.25); border-radius:10px}
+.astrores_store_lbl{color:#cbd5e1}
+.astrores_track{background:#0a0f20; border:1px solid rgba(143,163,200,.25); border-radius:999px}
+.astrores_fill{background:linear-gradient(90deg,#00f0ff,#38bdf8); box-shadow:0 0 10px rgba(0,240,255,.5)}
+.astrores_officer .ico{color:#ffd166}
+@media (max-width:520px){ .astrores_wrap{padding:11px} }
+</style>
+{/literal}
+
 <div class="astrores_wrap">
 
     {* ================== CABECERA (como la foto 2: "Mi planeta") ================== *}
     <div class="aui_hero">
         <div class="aui_hero_row">
-            <div class="aui_hero_icon"><i class="fas fa-globe"></i></div>
+            <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
             <div class="aui_hero_title">
                 <h2>Mi planeta</h2>
                 <div class="sub">Edificios, producción y almacenamiento.</div>
                 <div class="aui_chips">
-                    <span class="aui_chip {if $energyAvailable >= 0}green{else}red{/if}"><i class="fas fa-bolt"></i> Energía disponible: <b>{if $energyAvailable > 0}+{/if}{$energyAvailable|number}</b></span>
+                    <span class="aui_chip {if $energyAvailable >= 0}green{else}red{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Energía disponible: <b>{if $energyAvailable > 0}+{/if}{$energyAvailable|number}</b></span>
                 </div>
             </div>
         </div>
@@ -298,8 +334,8 @@
        Igual que en Edificios: aquí el activo es "Recursos" y
        "Edificio" manda directo a la página de edificios. *}
     <div class="aui_tabs" style="margin-bottom:4px;">
-        <a class="aui_tab" href="game.php?page=buildings"><i class="fas fa-cubes"></i> Edificio</a>
-        <a class="aui_tab active" href="game.php?page=resources"><i class="fas fa-bolt"></i> Recursos</a>
+        <a class="aui_tab" href="game.php?page=buildings"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Edificio</a>
+        <a class="aui_tab active" href="game.php?page=resources"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Recursos</a>
     </div>
 
     <div class="astrores_layout">
@@ -308,9 +344,9 @@
         <div class="astrores_main">
             <div class="aui_box">
                 <div class="astrores_headrow">
-                    <span class="aui_title"><i class="fas fa-bolt"></i> Producción por Instalación</span>
+                    <span class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Producción por Instalación</span>
                     <div class="astrores_quickbtns">
-                        <button type="button" class="astrores_quickbtn green" data-setpercent="10">✓ 100%</button>
+                        <button type="button" class="astrores_quickbtn green" data-setpercent="10"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> 100%</button>
                         <button type="button" class="astrores_quickbtn red" data-setpercent="0">0%</button>
                         <button type="button" class="astrores_quickbtn" id="astroresResetBtn">Reset</button>
                     </div>
@@ -326,7 +362,7 @@
                                     <th>Instalación</th>
                                     <th>Nv</th>
                                     <th>%</th>
-                                    <th>⚡ Energía</th>
+                                    <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Energía</th>
                                     <th>Hora</th>
                                     <th>Día</th>
                                     <th>Semana</th>
@@ -338,7 +374,7 @@
                                 <tr>
                                     <td>
                                         <span class="astrores_el">
-                                            <img src="{$dpath}gebaeude/{$productionID}.gif" alt="" onerror="this.style.display='none'">
+                                            <svg class="astrores_el_chip" viewBox="0 0 64 64" role="img" aria-hidden="true" style="width:28px;height:28px;vertical-align:middle;margin-right:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))"><defs><linearGradient id="resc{$productionID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="url(#resc{$productionID})" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="m32 16-11 6.5v11L32 40l11-6.5v-11Z" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.5"/><path d="M21 30.5 32 37l11-6.5" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2.5"/><path d="M21 35.5 32 42 43 35.5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/></svg>
                                             {$LNG.tech.$productionID}
                                         </span>
                                     </td>
@@ -369,28 +405,28 @@
                     {* Totales por hora, como los chips de la foto 2 *}
                     <div class="astrores_totals">
                         <div class="astrores_total_chip">
-                            <span class="ico">🔩</span>
+                            <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg></span>
                             <span>
                                 <span class="lbl">Metal</span><br>
                                 <span class="val">{shortly_number($totalProduction.901)}</span>
                             </span>
                         </div>
                         <div class="astrores_total_chip">
-                            <span class="ico">💎</span>
+                            <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg></span>
                             <span>
                                 <span class="lbl">Cristal</span><br>
                                 <span class="val">{shortly_number($totalProduction.902)}</span>
                             </span>
                         </div>
                         <div class="astrores_total_chip">
-                            <span class="ico">⚗️</span>
+                            <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg></span>
                             <span>
                                 <span class="lbl">Deuterio</span><br>
                                 <span class="val">{shortly_number($totalProduction.903)}</span>
                             </span>
                         </div>
                         <div class="astrores_total_chip">
-                            <span class="ico">⚡</span>
+                            <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
                             <span>
                                 <span class="lbl">Energía</span><br>
                                 <span class="val">{shortly_number($totalProduction.911)}</span>
@@ -410,7 +446,7 @@
 
             {* Balance Energético *}
             <div class="aui_box">
-                <div class="aui_title"><i class="fas fa-bolt"></i> Balance Energético</div>
+                <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Balance Energético</div>
                 <div class="astrores_balance_row">
                     <span class="lbl">Producción</span>
                     <span class="val astrores_val_pos">{$energyProduction|number}</span>
@@ -427,7 +463,7 @@
 
             {* Capacidad de Almacenes *}
             <div class="aui_box">
-                <div class="aui_title"><i class="fas fa-archive"></i> Capacidad de Almacenes</div>
+                <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg> Capacidad de Almacenes</div>
 
                 <div class="astrores_store">
                     <div class="astrores_store_lbl"><b>Metal</b><span>{$storagePercent.901}%</span></div>
@@ -452,15 +488,32 @@
                     </div>
                     <div class="astrores_store_cap">{shortly_number($currentStorage.903)} / {shortly_number($storageMax.903)}</div>
                 </div>
+
+                {* v2.7 — Recursos nuevos: Norio y Germanio en la capacidad de almacenes *}
+                <div class="astrores_store">
+                    <div class="astrores_store_lbl"><b>Norio</b><span>{$storagePercent.932}%</span></div>
+                    <div class="astrores_track">
+                        <div class="astrores_fill {if $storagePercent.932 >= 95}hot{elseif $storagePercent.932 >= 80}warn{/if}" style="width:{$storagePercent.932}%;background:linear-gradient(90deg,#66ff99,#22c55e);box-shadow:0 0 10px rgba(102,255,153,.45);"></div>
+                    </div>
+                    <div class="astrores_store_cap">{shortly_number($currentStorage.932)} / {shortly_number($storageMax.932)}</div>
+                </div>
+
+                <div class="astrores_store">
+                    <div class="astrores_store_lbl"><b>Germanio</b><span>{$storagePercent.933}%</span></div>
+                    <div class="astrores_track">
+                        <div class="astrores_fill {if $storagePercent.933 >= 95}hot{elseif $storagePercent.933 >= 80}warn{/if}" style="width:{$storagePercent.933}%;background:linear-gradient(90deg,#c084fc,#8b5cf6);box-shadow:0 0 10px rgba(192,132,252,.45);"></div>
+                    </div>
+                    <div class="astrores_store_cap">{shortly_number($currentStorage.933)} / {shortly_number($storageMax.933)}</div>
+                </div>
             </div>
 
             {* Bonificaciones de Oficiales *}
             <div class="aui_box">
-                <div class="aui_title"><i class="fas fa-star"></i> Bonificaciones de Oficiales</div>
+                <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Bonificaciones de Oficiales</div>
                 {if !empty($officerList)}
                 {foreach $officerList as $Officer}
                 <div class="astrores_officer">
-                    <span class="ico">{if $Officer.id == 601}⛏️{elseif $Officer.id == 602}🚀{elseif $Officer.id == 603}⚡{elseif $Officer.id == 604}🔬{else}👤{/if}</span>
+                    <span class="ico">{if $Officer.id == 601}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 20 8.5-8.5"/><path d="M12.5 8.5 14 10"/><path d="M10 7c3.5-2.5 8-2 10.5 1.5-2.5-1-5.5-.5-7.5 1"/><path d="m14 4.5-4 4"/></svg>{elseif $Officer.id == 602}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg>{elseif $Officer.id == 603}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>{elseif $Officer.id == 604}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 0 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{/if}</span>
                     <span class="body">
                         <span class="name">
                             {$Officer.name}
@@ -522,5 +575,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+</div>
 
 {/block}

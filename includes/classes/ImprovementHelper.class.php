@@ -66,15 +66,15 @@ class ImprovementHelper
     public static function getStatIcon($stat): string
     {
         $icons = [
-            'ataque'    => '⚔️',
-            'defensa'   => '🛡️',
-            'escudo'    => '🔵',
-            'motriz'    => '💨',
-            'logistica' => '📦',
-            'cadencia'  => '🔄',
-            'precision' => '🎯'
+            'ataque' => '',
+            'defensa' => '',
+            'escudo' => '',
+            'motriz' => '',
+            'logistica' => '',
+            'cadencia' => '',
+            'precision' => ''
         ];
-        return isset($icons[$stat]) ? $icons[$stat] : '📦';
+        return isset($icons[$stat]) ? $icons[$stat] : '';
     }
 
     public static function getStatName($stat): string
@@ -145,7 +145,7 @@ class ImprovementHelper
             if (isset($row['stat1']) && !empty($row['stat1'])) {
                 $row['icon_display'] = self::getStatIcon($row['stat1']);
             } else {
-                $row['icon_display'] = '📦';
+                $row['icon_display'] = '';
             }
             $row['img'] = self::imgForChain(isset($row['chain_id']) ? $row['chain_id'] : 0);
             $row['roman'] = self::romanLevel(isset($row['level']) ? $row['level'] : 1);
@@ -636,7 +636,7 @@ class ImprovementHelper
             return ['error' => 'Ya tienes 5 unidades de este item'];
         }
 
-        // 🆕 Descontar MO en base de datos con verificación estricta
+        // Descontar MO en base de datos con verificación estricta
         $afectadas = $db->update(
             "UPDATE `".$prefix."users` SET `darkmatter` = `darkmatter` - :price WHERE `id` = :uid AND `darkmatter` >= :price",
             [':price' => (int)$item['price'], ':uid' => (int)$userId]

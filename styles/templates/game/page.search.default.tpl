@@ -1,17 +1,22 @@
 {block name="title" prepend}{$LNG.lm_search}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO SEARCH v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astrosrch_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, sub-cajas 10px)
      - Inputs/selects/btn con radius 8px + focus translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: #loading, #type, #searchtext, #result_search intactos
-     - ⚠️ CRÍTICO: html_options con class="astrosrch_select" intacto
-     - ⚠️ CRÍTICO: botón type="button" sin onclick (JS externo) intacto
+     - CRÍTICO: #loading, #type, #searchtext, #result_search intactos
+     - CRÍTICO: html_options con class="astrosrch_select" intacto
+     - CRÍTICO: botón type="button" sin onclick (JS externo) intacto
    ============================================================ *}
 
 <style>
@@ -216,7 +221,7 @@
 	<div class="astrosrch_panel">
 
 		<span class="astrosrch_section_title">
-			🔍 {$LNG.sh_search_in_the_universe}
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> {$LNG.sh_search_in_the_universe}
 			<span id="loading" style="display:none;">{$LNG.sh_loading}</span>
 		</span>
 
@@ -231,6 +236,8 @@
 		<div id="result_search"></div>
 
 	</div>
+
+</div>
 
 </div>
 

@@ -87,7 +87,7 @@ class PveFleetHelper
 
 		$fleetArrayStr = implode(';', $fleetData);
 
-		// ✅ FIX: el dueño real del planeta atacado → para que aparezca en su fleetTable
+		// FIX: el dueño real del planeta atacado → para que aparezca en su fleetTable
 		$targetOwnerId = (int) $targetPlanet['id_owner'];
 
 		$sql = 'INSERT INTO %%FLEETS%% SET
@@ -152,7 +152,7 @@ class PveFleetHelper
 				':endTime' => $fleetStartTime,
 			));
 		} catch (Throwable $e) {
-			// ✅ v3.8 — Compensación: sin evento, FlyingFleetHandler nunca
+			// v3.8 — Compensación: sin evento, FlyingFleetHandler nunca
 			// procesaría la oleada pirata (quedaría congelada para siempre y
 			// el planeta objetivo esperaría una crisis que nunca llega).
 			try {
@@ -368,13 +368,13 @@ class PveFleetHelper
 					$invitesCount = self::createAcsInvites($acsId, $userId, 'ally', array(), $allyId);
 				}
 
-				// ─── ✅ MENSAJE 3: Confirmar al líder que creó el ACS ───
+				// ─── MENSAJE 3: Confirmar al líder que creó el ACS ───
 				if (!empty($invitesCount) && $invitesCount > 0) {
 					$body  = "Has creado un <b>ACS PvE</b> contra <b>" . $empire['name'] . "</b> [" . (int) $empire['galaxy'] . ":" . (int) $empire['system'] . ":" . (int) $empire['planet'] . "].<br><br>";
 					$body .= "<b>Visibilidad:</b> ";
-					if ($visibility === 'public')   $body .= "🌍 Público";
-					if ($visibility === 'ally')     $body .= "🏰 Solo alianza";
-					if ($visibility === 'invite')   $body .= "👥 Solo invitados";
+					if ($visibility === 'public') $body .= " Público";
+					if ($visibility === 'ally') $body .= " Solo alianza";
+					if ($visibility === 'invite') $body .= " Solo invitados";
 					$body .= "<br>";
 
 					if ($visibility === 'ally') {
@@ -416,7 +416,7 @@ class PveFleetHelper
 		}
 
 		// Añadir usuario al ACS
-		// ✅ v3.8 — try/catch: dos joins concurrentes pasaban ambos el check
+		// v3.8 — try/catch: dos joins concurrentes pasaban ambos el check
 		// y el INSERT duplicado (PK userID+acsID) reventaba sin control.
 		try {
 			$sql = "INSERT INTO %%USERS_ACS%% SET userID = :uid, acsID = :aid;";
@@ -425,7 +425,7 @@ class PveFleetHelper
 			return array('success' => false, 'error' => 'Ya estás en este ACS.');
 		}
 
-		// ─── ✅ MENSAJE 2: Avisar al líder cuando alguien se une (solo si NO es el creador) ───
+		// ─── MENSAJE 2: Avisar al líder cuando alguien se une (solo si NO es el creador) ───
 		if (!$isNewAcs && $acsLeaderId > 0 && $acsLeaderId !== $userId) {
 			try {
 				$membersCount = (int) $db->selectSingle(
@@ -453,7 +453,7 @@ class PveFleetHelper
 		}
 
 		// Restar naves del planeta
-		// ✅ v3.8 — Descuento condicional en SQL (guard `col >= :n` + rowCount):
+		// v3.8 — Descuento condicional en SQL (guard `col >= :n` + rowCount):
 		// antes la validación era check-then-act contra un snapshot sin lock y
 		// dos requests concurrentes restaban DOS veces (naves fantasma) o
 		// reventaban en STRICT con columnas unsigned.
@@ -481,7 +481,7 @@ class PveFleetHelper
 			return array('success' => false, 'error' => 'Ya no tienes esas naves o deuterio (otra flota salió antes).');
 		}
 
-		// ✅ v3.8 — A partir de aquí, cualquier fallo DEVUELVE naves+deuterio
+		// v3.8 — A partir de aquí, cualquier fallo DEVUELVE naves+deuterio
 		// y limpia el ACS (antes el INSERT fallido dejaba todo perdido).
 
 		// Serializar naves
@@ -546,7 +546,7 @@ class PveFleetHelper
 				':timestamp'        => TIMESTAMP,
 			));
 		} catch (Throwable $e) {
-			// ✅ v3.8 — Compensación: devolver naves+deuterio y limpiar ACS
+			// v3.8 — Compensación: devolver naves+deuterio y limpiar ACS
 			self::refundAttackFleet($planetId, $shipsToSend, $consumption, $userId, $acsId, $isNewAcs);
 			PVEHelper::log('empire', $empireId, 'attack_fleet_insert_error', $userId, $planetId, array(
 				'error' => $e->getMessage(),
@@ -568,7 +568,7 @@ class PveFleetHelper
 				':endTime' => $fleetStartTime,
 			));
 		} catch (Throwable $e) {
-			// ✅ v3.8 — Sin evento, FlyingFleetHandler nunca procesaría la
+			// v3.8 — Sin evento, FlyingFleetHandler nunca procesaría la
 			// flota (quedaría congelada para siempre): compensar borrándola
 			// y devolviendo las naves.
 			try {
@@ -664,9 +664,9 @@ class PveFleetHelper
 		$invitedAllyId  = (int) $invitedAllyId;
 		$inviteDeadline = (int) $inviteDeadline;
 
-		$visibilityLabel = '🌍 Público';
-		if ($visibility === 'ally')   $visibilityLabel = '🏰 Alianza';
-		if ($visibility === 'invite') $visibilityLabel = '👥 Invitación';
+		$visibilityLabel = ' Público';
+		if ($visibility === 'ally') $visibilityLabel = ' Alianza';
+		if ($visibility === 'invite') $visibilityLabel = ' Invitación';
 
 		$name = 'PvE Empire #' . $empireId . ' (' . $visibilityLabel . ')';
 
@@ -799,7 +799,7 @@ class PveFleetHelper
 				$userId = (int) $userId;
 				if ($userId <= 0 || $userId === $invitedBy) continue;
 
-				// ✅ v3.8 — Validar que el invitado EXISTE y es del mismo
+				// v3.8 — Validar que el invitado EXISTE y es del mismo
 				// universo (el caso 'ally' ya lo filtraba): antes IDs
 				// arbitrarios creaban invitaciones fantasma y mensajes a
 				// usuarios inexistentes.
@@ -881,7 +881,7 @@ class PveFleetHelper
 			}
 		}
 
-		// ─── ✅ MENSAJE 1: Enviar mensaje interno a cada invitado ───
+		// ─── MENSAJE 1: Enviar mensaje interno a cada invitado ───
 		if (!empty($invitedIds)) {
 			$deadlineStr = ($ankunft > 0)
 				? date('d/m/Y H:i', $ankunft)
@@ -890,9 +890,9 @@ class PveFleetHelper
 			foreach ($invitedIds as $invUserId) {
 				try {
 					$body  = "El jugador <b>" . $inviterName . "</b> te invita a unirte a un ataque <b>ACS PvE</b> contra:<br><br>";
-					$body .= "🏛️ <b>" . $empireName . "</b> " . $empireCoord . "<br>";
-					$body .= "❤️ HP: " . number_format((int) $acsData['current_hp']) . " / " . number_format((int) $acsData['total_hp']) . " (" . $hpPct . "%)<br>";
-					$body .= "⏱️ Unirse antes de: <b>" . $deadlineStr . "</b><br>";
+					$body .= " <b>" . $empireName . "</b> " . $empireCoord . "<br>";
+					$body .= " HP: " . number_format((int) $acsData['current_hp']) . " / " . number_format((int) $acsData['total_hp']) . " (" . $hpPct . "%)<br>";
+					$body .= " Unirse antes de: <b>" . $deadlineStr . "</b><br>";
 					$body .= "<br>Se necesitan muchos jugadores coordinados para destruir el imperio.<br>";
 					$body .= "<a href=\"game.php?page=pve&mode=empire\"><b>→ Ver el panel y aceptar/rechazar</b></a>";
 
@@ -961,7 +961,7 @@ class PveFleetHelper
 			array(':now' => TIMESTAMP, ':id' => $inviteId, ':uid' => $userId)
 		);
 
-		// ✅ v3.8 — rowCount: solo el proceso que REALMENTE cambió el estado
+		// v3.8 — rowCount: solo el proceso que REALMENTE cambió el estado
 		// obtiene el ACS. Antes dos peticiones simultáneas aceptaban la misma
 		// invitación, y una rechazada entre el SELECT y el UPDATE igual se
 		// aceptaba (el UPDATE no exigía status='pending').
@@ -1116,7 +1116,7 @@ class PveFleetHelper
 			fleet_mess                  = 0,
 			start_time                  = :timestamp;';
 
-		// ✅ v3.8 — fleet_end_type del PLANETA real (1=planeta, 3=luna): antes
+		// v3.8 — fleet_end_type del PLANETA real (1=planeta, 3=luna): antes
 		// se hardcodeaba a 1 y un contrataque a una luna aterrizaba mal
 		// (misión 22 con tipo equivocado).
 		$db->insert($sql, array(
@@ -1153,7 +1153,7 @@ class PveFleetHelper
 				':endTime' => $fleetStartTime,
 			));
 		} catch (Throwable $e) {
-			// ✅ v3.8 — Compensación: borrar la flota sin evento (quedaría
+			// v3.8 — Compensación: borrar la flota sin evento (quedaría
 			// congelada para siempre en la cola de flotas).
 			try {
 				$db->delete("DELETE FROM %%FLEETS%% WHERE fleet_id = :fid;", array(':fid' => (int) $fleetId));
@@ -1219,7 +1219,7 @@ class PveFleetHelper
 	 * ============================================================ */
 
 	/**
-	 * ✅ v3.8 — Compensación de sendEmpireAttackFleet: devuelve las naves y
+	 * v3.8 — Compensación de sendEmpireAttackFleet: devuelve las naves y
 	 * el deuterio al planeta de origen y limpia la membresía del ACS (y el
 	 * propio ACS si era nuevo). Best-effort: nunca lanza.
 	 */
@@ -1271,7 +1271,7 @@ class PveFleetHelper
 	private static function sendMessage($userId, $title, $body)
 	{
 		try {
-			// ✅ v3.4 — Multiverso: el mensaje usa el universo del DESTINATARIO,
+			// v3.4 — Multiverso: el mensaje usa el universo del DESTINATARIO,
 			// no el de la sesión (esto corre en cron y puede notificar a
 			// jugadores de cualquier universo).
 			$db = Database::get();

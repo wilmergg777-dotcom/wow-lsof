@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.raffles.view.tpl === *}
 {literal}
 <style>
@@ -54,7 +59,7 @@
 
 .astroraffle_wrap { max-width: 900px; margin: 0 auto; text-align: center; }
 
-/* 🆕 v3.1 — Badge de saldo del jugador */
+/* v3.1 — Badge de saldo del jugador */
 .astroraffle_balance_box {
     text-align: center;
     margin-bottom: 12px;
@@ -401,10 +406,10 @@
 
 <div class="astroraffle_wrap">
 
-    {* 🆕 v3.1 — BADGE DE SALDO DEL JUGADOR *}
+    {* v3.1 — BADGE DE SALDO DEL JUGADOR *}
     <div class="astroraffle_balance_box">
         <span class="astroraffle_balance_badge">
-            💲 Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}
         </span>
     </div>
 
@@ -474,7 +479,7 @@
                 <div class="astroraffle_stat_lbl">Maximo</div>
             </div>
 
-            {* 🆕 v3.1 — Precio ajustado al riel del jugador *}
+            {* v3.1 — Precio ajustado al riel del jugador *}
             <div class="astroraffle_stat">
                 <div class="astroraffle_stat_val">{$precio_real|number_format:0:',,':'.'}</div>
                 <div class="astroraffle_stat_lbl">{$raffle.moneda_nombre}</div>
@@ -505,7 +510,7 @@
         {elseif $raffle.fecha_fin < $time_now}
         <div class="astroraffle_alert warn">La rifa ya cerro</div>
 
-        {* 🆕 v3.1 — Comparar contra $precio_real (ya ajustado ×2 si QVAPAY) *}
+        {* v3.1 — Comparar contra $precio_real (ya ajustado ×2 si QVAPAY) *}
         {elseif $mi_saldo < $precio_real}
         <div class="astroraffle_alert error">
             No tenes suficiente {$raffle.moneda_nombre}.
@@ -514,7 +519,7 @@
 
         {else}
         <div class="astroraffle_buy_box">
-            {* 🆕 v3.1 — Precio con $precio_real en lugar de $raffle.precio_boleto *}
+            {* v3.1 — Precio con $precio_real en lugar de $raffle.precio_boleto *}
             <div class="astroraffle_buy_info">
                 Precio por boleto: <b>{$precio_real|number_format:0:',,':'.'} {$raffle.moneda_nombre}</b><br>
                 Tu saldo: <b>{$mi_saldo|number_format:0:',,':'.'} {$raffle.moneda_nombre}</b><br>
@@ -561,6 +566,8 @@
         </div>
     </div>
     {/if}
+
+</div>
 
 </div>
 

@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pve.boss.tpl === *}
 {literal}
 <style>
@@ -525,13 +530,13 @@
 
 <div class="pveBossWrap">
 
-    <h1>🌌 Torneo del Devorador</h1>
+    <h1><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Torneo del Devorador</h1>
 
     {* ─── v4.0 — BADGE DE SALDO ─── *}
     {if isset($moneda) && isset($saldo_actual)}
         <div class="bossBalanceBar">
             <div class="bossBalanceBadge {if $es_internacional}qvapay{else}cup{/if}">
-                <span class="bossBalanceLabel">💰 Saldo:</span>
+                <span class="bossBalanceLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo:</span>
                 <span class="bossBalanceValue">{$saldo_actual|number_format}</span>
                 <span class="bossBalanceCurrency">{$moneda}</span>
             </div>
@@ -540,23 +545,23 @@
 
     {* ─── TABS ─── *}
     <div class="bossTabs">
-        <a href="game.php?page=pve" class="bossTab">🏠 Panel Principal</a>
-        <a href="game.php?page=pve&mode=empire" class="bossTab">🏛️ Imperio Caído</a>
-        <a href="game.php?page=pve&mode=bastion" class="bossTab">⚓ Bastión Asediado</a>
-        <a href="game.php?page=pve&mode=achievements" class="bossTab">🏆 Logros</a>
-        <a href="game.php?page=pve&mode=boss" class="bossTab active">🌌 Torneo del Devorador</a>
+        <a href="game.php?page=pve" class="bossTab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel Principal</a>
+        <a href="game.php?page=pve&mode=empire" class="bossTab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Imperio Caído</a>
+        <a href="game.php?page=pve&mode=bastion" class="bossTab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Bastión Asediado</a>
+        <a href="game.php?page=pve&mode=achievements" class="bossTab"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Logros</a>
+        <a href="game.php?page=pve&mode=boss" class="bossTab active"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Torneo del Devorador</a>
     </div>
 
     {* ─── FLASH MESSAGES ─── *}
     {if $bossResult}
         <div class="bossFlash success">
-            ✅ {$bossResult.message|escape:'html'}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> {$bossResult.message|escape:'html'}
         </div>
     {/if}
 
     {if $bossError}
         <div class="bossFlash error">
-            ❌ {$bossError|escape:'html'}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> {$bossError|escape:'html'}
         </div>
     {/if}
 
@@ -564,7 +569,7 @@
     {if !$pve_boss.event}
         <div class="bossCard">
             <div class="bossEmpty">
-                <span class="big">🌌</span>
+                <span class="big"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></span>
                 <strong style="color:#ff88ff;font-size:16px;">No hay ningún torneo activo ahora mismo</strong>
                 <br><br>
                 El Torneo del Devorador es un evento por alianzas que se celebra periódicamente.
@@ -584,13 +589,13 @@
         {* ─── CARD DEL EVENTO ─── *}
         <div class="bossCard">
             <h2>
-                <span>🌌 {$event.boss_name|escape:'html'}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> {$event.boss_name|escape:'html'}</span>
                 <span class="bossStatus {$event.status}">
-                    {if $event.status == 'scheduled'}⏰ Programado
-                    {elseif $event.status == 'registration'}📝 Registro Abierto
-                    {elseif $event.status == 'active'}🔴 ACTIVO
-                    {elseif $event.status == 'finished'}🏁 Finalizado
-                    {elseif $event.status == 'cancelled'}🛑 Cancelado
+                    {if $event.status == 'scheduled'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Programado
+                    {elseif $event.status == 'registration'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Registro Abierto
+                    {elseif $event.status == 'active'}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> ACTIVO
+                    {elseif $event.status == 'finished'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/><path d="M6 8h4M10 6h4M14 8h4M6 12h4M10 10h4M14 12h4"/></svg> Finalizado
+                    {elseif $event.status == 'cancelled'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M9 9l6 6M15 9l-6 6"/></svg> Cancelado
                     {/if}
                 </span>
             </h2>
@@ -599,18 +604,18 @@
                 <div class="bossGridItem">
                     <div class="bossGridLabel">Modo de entrada</div>
                     <div class="bossGridValue">
-                        {if $event.entry_mode == 'paid'}💰 Pago{else}🆓 Gratis{/if}
+                        {if $event.entry_mode == 'paid'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Pago{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h4M8 12h4M8 15h2" opacity="0"/><path d="M7 9h5v3H7zM14 9h3M14 12h3M14 15h3"/></svg> Gratis{/if}
                     </div>
                 </div>
                 <div class="bossGridItem">
                     <div class="bossGridLabel">Premio</div>
                     <div class="bossGridValue">
-                        {if $event.prize_type == 'ntx'}💎 NTX-20
-                        {elseif $event.prize_type == 'metal'}🔩 Metal
-                        {elseif $event.prize_type == 'crystal'}💠 Cristal
-                        {elseif $event.prize_type == 'deuterium'}⚗️ Deuterio
-                        {elseif $event.prize_type == 'dark_matter'}🌑 Mat. Oscura
-                        {elseif $event.prize_type == 'mixed'}🎁 Mixto
+                        {if $event.prize_type == 'ntx'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> NTX-20
+                        {elseif $event.prize_type == 'metal'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal
+                        {elseif $event.prize_type == 'crystal'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg> Cristal
+                        {elseif $event.prize_type == 'deuterium'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio
+                        {elseif $event.prize_type == 'dark_matter'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Mat. Oscura
+                        {elseif $event.prize_type == 'mixed'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Mixto
                         {else}{$event.prize_type|upper}{/if}
                     </div>
                 </div>
@@ -630,23 +635,23 @@
                 {* PAID: mostrar pools separados por riel *}
                 <div class="bossGrid" style="margin-top:4px;">
                     <div class="bossGridItem">
-                        <div class="bossGridLabel">💰 Pool NTX-20 (CUP)</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Pool NTX-20 (CUP)</div>
                         <div class="bossGridValue cup">{$pp.pool_ntx20|default:0|number_format}</div>
                     </div>
                     <div class="bossGridItem">
-                        <div class="bossGridLabel">💰 Pool UNTX-20 (QVAPAY)</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Pool UNTX-20 (QVAPAY)</div>
                         <div class="bossGridValue qvapay">{$pp.pool_untx20|default:0|number_format}</div>
                     </div>
                     <div class="bossGridItem">
-                        <div class="bossGridLabel">💎 Premio NTX-20 (CUP)</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Premio NTX-20 (CUP)</div>
                         <div class="bossGridValue cup">{$pp.prize_ntx20|default:0|number_format}</div>
                     </div>
                     <div class="bossGridItem">
-                        <div class="bossGridLabel">💎 Premio UNTX-20 (QVAPAY)</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Premio UNTX-20 (QVAPAY)</div>
                         <div class="bossGridValue qvapay">{$pp.prize_untx20|default:0|number_format}</div>
                     </div>
                     <div class="bossGridItem">
-                        <div class="bossGridLabel">📊 Fee del proyecto</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Fee del proyecto</div>
                         <div class="bossGridValue">{$pp.fee_pct|default:5}%</div>
                     </div>
                 </div>
@@ -654,7 +659,7 @@
                 {* Vista del jugador: lo que TÚ vas a cobrar/cobrar según tu riel *}
                 <div class="bossGrid" style="margin-top:4px;">
                     <div class="bossGridItem" style="grid-column: 1 / -1; background: rgba(74,255,136,0.08); border-color: rgba(74,255,136,0.4);">
-                        <div class="bossGridLabel">🎯 Tu premio si ganas (riel {$pp.my_currency|default:$moneda}):</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Tu premio si ganas (riel {$pp.my_currency|default:$moneda}):</div>
                         <div class="bossGridValue mine">
                             {$pp.my_prize|default:0|number_format} {$pp.my_currency|default:$moneda}
                             <span style="font-size:10px;color:#8899aa;font-weight:normal;margin-left:8px;">
@@ -670,7 +675,7 @@
                 {if $pp.my_prize > 0}
                     <div class="bossGrid" style="margin-top:4px;">
                         <div class="bossGridItem" style="grid-column: 1 / -1; background: rgba(74,255,136,0.08); border-color: rgba(74,255,136,0.4);">
-                            <div class="bossGridLabel">🎁 Tu premio si ganas (riel {$pp.my_currency|default:$moneda}):</div>
+                            <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Tu premio si ganas (riel {$pp.my_currency|default:$moneda}):</div>
                             <div class="bossGridValue mine">
                                 {$pp.my_prize|default:0|number_format} {$pp.my_currency|default:$moneda}
                             </div>
@@ -683,25 +688,25 @@
                     <div class="bossGrid" style="margin-top:4px;">
                         {if $event.prize_metal > 0}
                             <div class="bossGridItem">
-                                <div class="bossGridLabel">🔩 Metal</div>
+                                <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> Metal</div>
                                 <div class="bossGridValue">{$event.prize_metal|number_format}</div>
                             </div>
                         {/if}
                         {if $event.prize_crystal > 0}
                             <div class="bossGridItem">
-                                <div class="bossGridLabel">💠 Cristal</div>
+                                <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg> Cristal</div>
                                 <div class="bossGridValue">{$event.prize_crystal|number_format}</div>
                             </div>
                         {/if}
                         {if $event.prize_deuterium > 0}
                             <div class="bossGridItem">
-                                <div class="bossGridLabel">⚗️ Deuterio</div>
+                                <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> Deuterio</div>
                                 <div class="bossGridValue">{$event.prize_deuterium|number_format}</div>
                             </div>
                         {/if}
                         {if $event.prize_dark_matter > 0}
                             <div class="bossGridItem">
-                                <div class="bossGridLabel">🌑 Materia Oscura</div>
+                                <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Materia Oscura</div>
                                 <div class="bossGridValue">{$event.prize_dark_matter|number_format}</div>
                             </div>
                         {/if}
@@ -713,25 +718,25 @@
             {* ─── COUNTDOWN ─── *}
             {if $event.status == 'scheduled'}
                 <div class="bossCountdown" id="bossCountdown">
-                    <div class="bossCountdownLabel">⏱️ El torneo comienza en:</div>
+                    <div class="bossCountdownLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> El torneo comienza en:</div>
                     <div class="bossCountdownValue" id="bossCountdownValue">--</div>
                 </div>
             {elseif $event.status == 'registration'}
                 <div class="bossCountdown" id="bossCountdown">
-                    <div class="bossCountdownLabel">📝 El registro cierra en:</div>
+                    <div class="bossCountdownLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> El registro cierra en:</div>
                     <div class="bossCountdownValue" id="bossCountdownValue">--</div>
                 </div>
             {elseif $event.status == 'active'}
                 <div class="bossCountdown" id="bossCountdown">
-                    <div class="bossCountdownLabel">🔴 El torneo termina en:</div>
+                    <div class="bossCountdownLabel"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> El torneo termina en:</div>
                     <div class="bossCountdownValue" id="bossCountdownValue">--</div>
                 </div>
             {/if}
 
             {* Fechas exactas *}
             <div style="font-size:11px;color:#8899aa;text-align:center;margin-top:10px;">
-                ⏰ Registro: {$event.registration_start|date_format:"%d/%m/%Y %H:%M"} → {$event.registration_end|date_format:"%d/%m/%Y %H:%M"}<br>
-                ⚔️ Combate: {$event.start_time|date_format:"%d/%m/%Y %H:%M"} → {$event.end_time|date_format:"%d/%m/%Y %H:%M"}
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Registro: {$event.registration_start|date_format:"%d/%m/%Y %H:%M"} <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> {$event.registration_end|date_format:"%d/%m/%Y %H:%M"}<br>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Combate: {$event.start_time|date_format:"%d/%m/%Y %H:%M"} <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> {$event.end_time|date_format:"%d/%m/%Y %H:%M"}
             </div>
         </div>
 
@@ -740,16 +745,16 @@
 
             {if $pve_boss.my_ally_id == 0}
                 <div class="bossCard crisis">
-                    <h2>📝 Inscripción</h2>
+                    <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Inscripción</h2>
                     <div class="bossEmpty">
-                        ⚠️ <strong>Debes pertenecer a una alianza</strong> para participar.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <strong>Debes pertenecer a una alianza</strong> para participar.
                         <br><br>
                         Únete a una alianza para poder inscribirte en el torneo.
                     </div>
                 </div>
             {elseif $pve_boss.my_registration}
                 <div class="bossCard crisis">
-                    <h2>✅ Tu alianza está inscrita</h2>
+                    <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Tu alianza está inscrita</h2>
                     <div style="text-align:center;padding:14px;">
                         <span style="color:#88ffbb;font-size:15px;font-weight:bold;">
                             [{if $pve_boss.my_ally_tag}{$pve_boss.my_ally_tag}{else}?{/if}] {$pve_boss.my_ally_name}
@@ -762,7 +767,7 @@
                 </div>
             {elseif $pve_boss.can_register}
                 <div class="bossCard crisis">
-                    <h2>📝 Inscribe tu alianza</h2>
+                    <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Inscribe tu alianza</h2>
                     <div style="text-align:center;padding:10px 0;">
                         <p style="color:#aabbcc;margin-bottom:16px;">
                             Como <strong style="color:#ffcc33;">líder</strong> de tu alianza, puedes inscribirla en el torneo.
@@ -772,7 +777,7 @@
                             {if $event.entry_mode == 'paid'}
                                 {if $pp.entry_cost_real > 0}
                                     <span style="color:#ffee88;">
-                                        💰 Coste en tu riel (<strong>{$pp.entry_cost_currency|default:$moneda}</strong>):
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Coste en tu riel (<strong>{$pp.entry_cost_currency|default:$moneda}</strong>):
                                         <strong>{$pp.entry_cost_real|number_format}</strong>
                                     </span>
                                     <br>
@@ -780,25 +785,25 @@
                                         (Base NTX-20: {$pp.entry_cost_base|default:0|number_format})
                                     </span>
                                 {else}
-                                    <span style="color:#ffee88;">💰 Coste: <strong>{$event.entry_cost_ntx|default:50} NTX-20</strong> (base)</span>
+                                    <span style="color:#ffee88;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Coste: <strong>{$event.entry_cost_ntx|default:50} NTX-20</strong> (base)</span>
                                 {/if}
                             {else}
-                                <span style="color:#88ffbb;">🆓 Inscripción gratuita</span>
+                                <span style="color:#88ffbb;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h4M8 12h4M8 15h2" opacity="0"/><path d="M7 9h5v3H7zM14 9h3M14 12h3M14 15h3"/></svg> Inscripción gratuita</span>
                             {/if}
                         </p>
 
                         <form method="POST" action="game.php?page=pve&mode=registerAlliance">
                             <button type="submit" class="bossBtnBig">
-                                📝 Inscribir mi alianza
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Inscribir mi alianza
                             </button>
                         </form>
                     </div>
                 </div>
             {else}
                 <div class="bossCard crisis">
-                    <h2>📝 Inscripción</h2>
+                    <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Inscripción</h2>
                     <div class="bossEmpty">
-                        ℹ️ Solo el <strong>líder</strong> de la alianza puede inscribirla en el torneo.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Solo el <strong>líder</strong> de la alianza puede inscribirla en el torneo.
                         <br><br>
                         <span style="font-size:11px;color:#667788;">
                             Pide a tu líder que la inscriba antes de que cierre el registro.
@@ -820,7 +825,7 @@
 
                 <div class="bossCard">
                     <h2>
-                        <span>👻 Tu Devorador</span>
+                        <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v11l2.5-2 2.5 2 2-2 2 2 2.5-2 2.5 2V10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></svg> Tu Devorador</span>
                         <span class="phase-badge phase-{$g.phase|default:1}">
                             {if $g.phase == 1}I — Acecho
                             {elseif $g.phase == 2}II — Enfurecido
@@ -830,7 +835,7 @@
                     </h2>
 
                     <div style="text-align:center;padding:16px 0;">
-                        <div class="bossGridLabel">📍 Coordenadas</div>
+                        <div class="bossGridLabel"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Coordenadas</div>
                         <div class="bossCoords">
                             [{$g.galaxy}:{$g.system}:{$g.planet}]
                         </div>
@@ -838,7 +843,7 @@
 
                     <div style="margin-top:14px;">
                         <div style="display:flex;justify-content:space-between;font-size:11px;color:#8899aa;margin-bottom:4px;">
-                            <span>💚 HP del Jefe</span>
+                            <span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#22c55e" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg> HP del Jefe</span>
                             <span><strong style="color:#ff88ff;">{$g.hp_current|number_format}</strong> / {$g.hp_max|number_format} ({$hpPct}%)</span>
                         </div>
                         <div class="bossHpBar">
@@ -848,17 +853,17 @@
 
                     {if $pve_boss.can_attack}
                         <a href="game.php?page=pve&mode=attackBossPrepare" class="bossBtnBig green">
-                            🚀 ATACAR AL DEVORADOR
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> ATACAR AL DEVORADOR
                         </a>
                     {else}
                         <div style="text-align:center;color:#8899aa;font-size:12px;margin-top:14px;">
-                            ⚠️ No puedes atacar en este momento.
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> No puedes atacar en este momento.
                         </div>
                     {/if}
                 </div>
             {elseif $pve_boss.my_registration}
                 <div class="bossCard">
-                    <h2>♻️ Esperando respawn</h2>
+                    <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Esperando respawn</h2>
                     <div class="bossEmpty">
                         Tu alianza ha destruido al Devorador.
                         <br><br>
@@ -871,7 +876,7 @@
         {* ─── RANKING EN VIVO ─── *}
         <div class="bossCard">
             <h2>
-                <span>🏆 Ranking de Alianzas</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Ranking de Alianzas</span>
                 <span style="font-size:10px;color:#8899aa;font-weight:normal;">
                     (Actualización automática cada 10s)
                 </span>
@@ -885,8 +890,8 @@
                             <th>Alianza</th>
                             <th class="center">Daño</th>
                             <th class="center">% HP</th>
-                            <th class="center">👻</th>
-                            <th class="center">👥</th>
+                            <th class="center"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v11l2.5-2 2.5 2 2-2 2 2 2.5-2 2.5 2V10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/></svg></th>
+                            <th class="center"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -899,13 +904,13 @@
                                     </span>
                                     {if $r.ally_name}{$r.ally_name|escape:'html'}{else}Alianza #{$r.ally_id}{/if}
                                     {if $r.ally_id == $pve_boss.my_ally_id}
-                                        <span style="color:#ffcc33;font-size:10px;">← Tu alianza</span>
+                                        <span style="color:#ffcc33;font-size:10px;"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Tu alianza</span>
                                     {/if}
                                 </td>
                                 <td class="center damage">{$r.total_damage|default:0|number_format}</td>
                                 <td class="center pct">{$r.pct_damage_total|default:0}%</td>
                                 <td class="center" style="font-size:10px;color:#aabbcc;">
-                                    💀 {$r.ghosts_killed|default:0} / {$r.ghosts_spawned|default:0}
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M9 20v-2M12 21v-2M15 20v-2"/><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 2.2 1 3.9 2.5 5V19h10v-4.5c1.5-1.1 2.5-2.8 2.5-5A7.5 7.5 0 0 0 12 2z"/></svg> {$r.ghosts_killed|default:0} / {$r.ghosts_spawned|default:0}
                                 </td>
                                 <td class="center" style="color:#88ddff;">{$r.members_at_spawn|default:0}</td>
                             </tr>
@@ -922,7 +927,7 @@
         {* ─── CONTRIBUCIÓN INTERNA DE MI ALIANZA ─── *}
         {if $event.status == 'active' && $pve_boss.my_registration && $pve_boss.my_ally_contrib|@count > 0}
             <div class="bossCard">
-                <h2>👥 Contribución de tu alianza</h2>
+                <h2><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> Contribución de tu alianza</h2>
                 <table class="bossTable">
                     <thead>
                         <tr>
@@ -948,13 +953,13 @@
 
     {* ─── INFO AL PIE ─── *}
     <p style="text-align:center;font-size:11px;color:#8899aa;margin-top:20px;">
-        🚧 Torneo del Devorador — AstroIO v4.0 · Dual-Riel NTX-20 / UNTX-20 · Evento por alianzas
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9M19 20V9"/><rect x="5" y="4" width="14" height="5"/><path d="M9 4v5M13 4v5"/></svg> Torneo del Devorador — AstroIO v4.0 · Dual-Riel NTX-20 / UNTX-20 · Evento por alianzas
     </p>
 </div>
 
 {* ═══════════════════════════════════════════════════════════
  * JAVASCRIPT — Countdown + AJAX ranking
- * ✅ FIX v4.0: literal cerrado ANTES de {if}, reabierto DESPUÉS
+ * FIX v4.0: literal cerrado ANTES de {if}, reabierto DESPUÉS
  * ═══════════════════════════════════════════════════════════ *}
 {if $pve_boss.event}
 {literal}
@@ -1021,5 +1026,7 @@
 </script>
 {/literal}
 {/if}
+
+</div>
 
 {/block}

@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.admin.detailApply.tpl === *}
 {literal}
 <style>
@@ -28,15 +33,15 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Admin · Detalle Solicitud
    Prefijo: .astroalada_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, sub-cajas 10px)
      - Tablas con header púrpura + hover
      - Textarea con radius 8px + focus translateY
      - Botones yes/no con radius 8px + hover translateY
-     - ⚠️ CRÍTICO: TinyMCE (init + overrides .mce*) intactos
-     - ⚠️ CRÍTICO: form, textarea, buttons, onclick, {if}, colspan intactos
-     - 🆕 v3.1: Botón "Aceptar" deshabilitado y advertencia si la alianza está llena (7/7).
+     - CRÍTICO: TinyMCE (init + overrides .mce*) intactos
+     - CRÍTICO: form, textarea, buttons, onclick, {if}, colspan intactos
+     - v3.1: Botón "Aceptar" deshabilitado y advertencia si la alianza está llena (7/7).
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -487,4 +492,6 @@ $(function() {
 	});
 });
 </script>
+</div>
+
 {/block}

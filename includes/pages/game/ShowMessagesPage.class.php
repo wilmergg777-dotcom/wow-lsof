@@ -283,7 +283,7 @@ class ShowMessagesPage extends AbstractGamePage
         $this->sendJSON('ok');
     }
 
-    /** Ultimos recibidos para el panel de notificaciones de la campana */
+    /** Ultimos 5 recibidos para el panel de notificaciones de la campana (peticion del propietario) */
     function getRecent()
     {
         global $USER;
@@ -291,7 +291,7 @@ class ShowMessagesPage extends AbstractGamePage
         $blockedFrag = $this->blockedFilterSql();
         $rows = $db->select("SELECT message_id, message_time, message_from, message_subject, message_type, message_unread
                      FROM %%MESSAGES%% WHERE message_owner = :uid AND message_deleted IS NULL".$blockedFrag."
-                     ORDER BY message_time DESC LIMIT 8;", array(':uid' => $USER['id']));
+                     ORDER BY message_time DESC LIMIT 5;", array(':uid' => $USER['id']));
         $out = array();
         if ($rows) {
             foreach ($rows as $r) {
@@ -415,7 +415,7 @@ class ShowMessagesPage extends AbstractGamePage
         $text       = HTTP::_GP('text', '', true);
         $senderName = $USER['username'].' ['.$USER['galaxy'].':'.$USER['system'].':'.$USER['planet'].']';
 
-        // 🛡️ EL BLINDAJE: Limpiamos etiquetas HTML invisibles, pero permitimos <br> para saltos de línea
+        // EL BLINDAJE: Limpiamos etiquetas HTML invisibles, pero permitimos <br> para saltos de línea
         $subject = strip_tags($subject);
         $text    = strip_tags($text, '<br>');
 

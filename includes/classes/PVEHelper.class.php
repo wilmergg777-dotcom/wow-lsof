@@ -917,7 +917,7 @@ class PVEHelper
 	}
 
 	/* ============================================================
-	 *  ✅ v3.4 — MULTIVERSO: resolver el universo del objetivo
+	 * v3.4 — MULTIVERSO: resolver el universo del objetivo
 	 * ------------------------------------------------------------
 	 * El código PVE corre en gran parte desde CRON (crisis, bastión,
 	 * torneos, contraataques), donde Universe::current() es el universo

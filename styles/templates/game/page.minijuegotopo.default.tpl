@@ -1,4 +1,18 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+    {* v2.8 — navegación entre los 6 mini juegos (un botón solo si su módulo está activo) *}
+    <div class="ws-cats commnav gamestopnav">
+        {if isModuleAvailable($smarty.const.MODULE_TOURNEY)}<a href="game.php?page=tourney" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Mini Torneos</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_CUEVA)}<a href="game.php?page=cueva" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></svg> Cueva Pirata</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_RAFFLES)}<a href="game.php?page=raffles" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> Rifas</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_LOTTERY)}<a href="game.php?page=lottery" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="8" r="1"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/><circle cx="12" cy="12" r="1"/></svg> Lotería</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_MINIJUEGOTOPO)}<a href="game.php?page=minijuegotopo" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></svg> Golpe de Topo</a>{/if}
+        {if isModuleAvailable($smarty.const.MODULE_MINIJUEGONAVIDAD)}<a href="game.php?page=minijuegonavidad" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg> Memoria Navideña</a>{/if}
+    </div>
+
 
 <style>
 /* ============================================================
@@ -415,7 +429,7 @@
 
 	{* ═══ HEADER ═══ *}
 	<div class="astrotopo_header">
-		🐹 Golpea al Topo
+		<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M5 6C3 4 3 3 4 3c1 0 2 .5 3 1.5M19 6c2-2 2-3 1-3-1 0-2 .5-3 1.5"/><path d="M9 11h.01M15 11h.01"/><path d="M10 15c1 .8 3 .8 4 0"/></svg> Golpea al Topo
 	</div>
 
 	{* ═══ STATS DEL JUGADOR ═══ *}
@@ -442,7 +456,7 @@
 
 	{* ═══ COOLDOWN (si aplica) ═══ *}
 	<div id="topo_cooldown_box" class="astrotopo_cooldown {if $topo_stats.can_play}hidden{/if}">
-		<div class="astrotopo_cooldown_title">⏰ Cooldown activo</div>
+		<div class="astrotopo_cooldown_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Cooldown activo</div>
 		<div class="astrotopo_cooldown_time" id="topo_cooldown_timer">{$topo_stats.cooldown_text}</div>
 		<div style="font-size: 11px; margin-top: 8px; color: #94a3b8;">
 			Podés volver a jugar cuando termine el contador
@@ -455,16 +469,16 @@
 		{* Controles *}
 		<div class="astrotopo_controls">
 			<div class="astrotopo_control_item">
-				⏱️ Tiempo: <span class="astrotopo_control_value" id="topo_timer">{$topo_config.duration}</span>s
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Tiempo: <span class="astrotopo_control_value" id="topo_timer">{$topo_config.duration}</span>s
 			</div>
 			<div class="astrotopo_control_item">
-				🎯 Score: <span class="astrotopo_control_value" id="topo_score">0</span>
+				<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Score: <span class="astrotopo_control_value" id="topo_score">0</span>
 			</div>
 			<button 
 				id="topo_start_btn" 
 				class="astrotopo_start_btn"
 				{if !$topo_stats.can_play}disabled{/if}>
-				▶ Game Start
+				<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg> Game Start
 			</button>
 		</div>
 
@@ -484,7 +498,7 @@
 
 	{* ═══ TABLA DE PREMIOS ═══ *}
 	<div class="astrotopo_tiers">
-		<div class="astrotopo_section_title">🏆 Premios por puntaje</div>
+		<div class="astrotopo_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Premios por puntaje</div>
 		{foreach $topo_tiers as $tier}
 			{if $tier.score > 0}
 				<div class="astrotopo_tier_row">
@@ -492,16 +506,16 @@
 						{if $tier.tier == 5}{$tier.score}+{else}{$tier.score}{/if} pts
 					</span>
 					<span class="astrotopo_tier_reward">
-						💰 {$tier.mo} MO
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> {$tier.mo} MO
 					</span>
 					{if $tier.chest_fixed > 0 || $tier.chest > 0}
 						<span class="astrotopo_tier_bonus">
 							{if $tier.tier == 4}
-								🎁 1 Cofre Fijo {if $tier.chest > 0}+ {$tier.chest}% extra{/if}
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> 1 Cofre Fijo {if $tier.chest > 0}+ {$tier.chest}% extra{/if}
 							{elseif $tier.tier == 5}
-								🎁 2 Cofres Fijos {if $tier.chest > 0}+ {$tier.chest}% extra{/if}
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> 2 Cofres Fijos {if $tier.chest > 0}+ {$tier.chest}% extra{/if}
 							{elseif $tier.chest > 0}
-								🎁 {$tier.chest}% cofre
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> {$tier.chest}% cofre
 							{/if}
 						</span>
 					{/if}
@@ -512,12 +526,12 @@
 
 	{* ═══ RANKING ═══ *}
 	<div class="astrotopo_ranking">
-		<div class="astrotopo_section_title">🏅 Top 10 Histórico</div>
+		<div class="astrotopo_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg> Top 10 Histórico</div>
 		{if $topo_ranking|@count > 0}
 			{foreach $topo_ranking as $rank}
 				<div class="astrotopo_ranking_row top{$rank@iteration}">
 					<span class="astrotopo_ranking_pos">
-						{if $rank@iteration == 1}🥇{elseif $rank@iteration == 2}🥈{elseif $rank@iteration == 3}🥉{else}{$rank@iteration}{/if}
+						{if $rank@iteration == 1}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg>{elseif $rank@iteration == 2}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg>{elseif $rank@iteration == 3}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/></svg>{else}{$rank@iteration}{/if}
 					</span>
 					<span class="astrotopo_ranking_name">{$rank.username}</span>
 					<span class="astrotopo_ranking_score">{$rank.score} pts</span>
@@ -642,15 +656,15 @@
 		console.log('[TOPO] hitMole llamado. running:', gameState.running, '| up:', hole.classList.contains('up'), '| hit:', hole.dataset.hit);
 
 		if (!gameState.running) {
-			console.log('[TOPO] ❌ Rechazado: no running');
+			console.log('[TOPO] Rechazado: no running');
 			return;
 		}
 		if (!hole.classList.contains('up')) {
-			console.log('[TOPO] ❌ Rechazado: no hay topo arriba');
+			console.log('[TOPO] Rechazado: no hay topo arriba');
 			return;
 		}
 		if (hole.dataset.hit === '1') {
-			console.log('[TOPO] ❌ Rechazado: ya golpeado');
+			console.log('[TOPO] Rechazado: ya golpeado');
 			return;
 		}
 
@@ -667,7 +681,7 @@
 		gameState.score += CONFIG.pointsPerHit;
 		elScore.textContent = gameState.score;
 
-		console.log('[TOPO] ✅ SUMADO. Score:', gameState.score);
+		console.log('[TOPO] SUMADO. Score:', gameState.score);
 
 		// Flash visual en el score
 		elScore.classList.add('warning');
@@ -742,7 +756,7 @@
 	function startGame() {
 		// Bloquear botón mientras carga
 		elStartBtn.disabled = true;
-		elStartBtn.textContent = '⏳ Cargando...';
+		elStartBtn.textContent = ' Cargando...';
 		hideResult();
 
 		// Petición AJAX
@@ -783,7 +797,7 @@
 	function onStartError(msg) {
 		elStartBtn.disabled = false;
 		elStartBtn.textContent = '▶ Game Start';
-		showResult('❌ Error', msg, '', true);
+		showResult(' Error', msg, '', true);
 	}
 
 	function beginGame() {
@@ -795,7 +809,7 @@
 		elTimer.textContent = CONFIG.duration;
 		elScore.textContent = '0';
 		elTimer.classList.remove('warning', 'danger');
-		elStartBtn.textContent = '🎮 Jugando...';
+		elStartBtn.textContent = ' Jugando...';
 
 		resetBoard();
 		createBoard();
@@ -817,7 +831,7 @@
 		resetBoard();
 
 		elStartBtn.disabled = true;
-		elStartBtn.textContent = '⏳ Guardando...';
+		elStartBtn.textContent = ' Guardando...';
 
 		var finalScore = gameState.score;
 
@@ -853,7 +867,7 @@
 
 	function onEndError(msg) {
 		elStartBtn.textContent = '▶ Game Start';
-		showResult('❌ Error al guardar', msg, '', true);
+		showResult(' Error al guardar', msg, '', true);
 
 		// Aun así mostramos cooldown por si acaso (usando la config dinámica)
 		startCooldownCountdown(CONFIG.cooldownHours * 3600);
@@ -869,16 +883,16 @@
 
 		var rewardHtml = '';
 		if (mo > 0) {
-			rewardHtml += '💰 <strong>' + mo + ' MO</strong> ';
+			rewardHtml += ' <strong>' + mo + ' MO</strong> ';
 		}
 		if (chests > 0) {
-			rewardHtml += '🎁 <strong>' + chests + ' cofre' + (chests > 1 ? 's' : '') + '</strong>';
+			rewardHtml += ' <strong>' + chests + ' cofre' + (chests > 1 ? 's' : '') + '</strong>';
 		}
 		if (!rewardHtml) {
 			rewardHtml = '<span style="color:#94a3b8;">No alcanzaste el mínimo para premio</span>';
 		}
 
-		showResult('🎉 ¡Fin del juego!', bodyHtml, rewardHtml, false);
+		showResult(' ¡Fin del juego!', bodyHtml, rewardHtml, false);
 
 		// Arrancar cooldown dinámico (según config en BD)
 		var cooldownHours = parseInt(CONFIG.cooldownHours, 10) || 2;
@@ -889,7 +903,7 @@
 			window.location.reload();
 		}, 5000);
 
-		elStartBtn.textContent = '✅ Completado';
+		elStartBtn.textContent = ' Completado';
 	}
 
 
@@ -1005,4 +1019,6 @@
 
 })();
 </script>
+</div>
+
 {/block}

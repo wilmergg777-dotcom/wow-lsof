@@ -1,5 +1,10 @@
 {block name="title" prepend}Detalle de Retiro{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.admin.verRetiro.tpl === *}
 {literal}
 <style>
@@ -395,7 +400,7 @@
         {* ─── HEADER ─────────────────────────────────────── *}
         <div class="astrowalad_header">
             <div>
-                <span class="astrowalad_title">📤 Retiro</span>
+                <span class="astrowalad_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Retiro</span>
                 <span class="astrowalad_id">#{$retiro.id}</span>
             </div>
             <span class="astrowalad_badge 
@@ -404,20 +409,20 @@
                 {elseif $retiro.estado == 'completada'}ok
                 {elseif $retiro.estado == 'rechazada'}error
                 {else}gray{/if}">
-                {if $retiro.estado == 'pendiente'}⏳ Pendiente
-                {elseif $retiro.estado == 'aceptada'}✅ Aceptado
-                {elseif $retiro.estado == 'completada'}🏁 Completado
-                {elseif $retiro.estado == 'rechazada'}❌ Rechazado
-                {elseif $retiro.estado == 'cancelada_user'}🚫 Cancel. user
-                {elseif $retiro.estado == 'cancelada_admin'}🚫 Cancel. admin
-                {else}⏰ Expirado{/if}
+                {if $retiro.estado == 'pendiente'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Pendiente
+                {elseif $retiro.estado == 'aceptada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Aceptado
+                {elseif $retiro.estado == 'completada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/><path d="M6 8h4M10 6h4M14 8h4M6 12h4M10 10h4M14 12h4"/></svg> Completado
+                {elseif $retiro.estado == 'rechazada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Rechazado
+                {elseif $retiro.estado == 'cancelada_user'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> Cancel. user
+                {elseif $retiro.estado == 'cancelada_admin'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> Cancel. admin
+                {else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="m5 3-2 3M19 3l2 3"/></svg> Expirado{/if}
             </span>
         </div>
 
         {* ─── FEEDBACK ───────────────────────────────────── *}
         {if $feedback_error}
             <div class="astrowalad_alerta astrowalad_alerta_error">
-                <strong>❌ Error</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Error</strong>
                 {$feedback_error|escape:'html'}
             </div>
         {/if}
@@ -425,13 +430,13 @@
         {* ─── ALERTAS SEGÚN ESTADO ───────────────────────── *}
         {if $retiro.estado == 'pendiente'}
             <div class="astrowalad_alerta astrowalad_alerta_warn">
-                <strong>⏳ Retiro pendiente de aceptación</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Retiro pendiente de aceptación</strong>
                 El usuario ya tiene bloqueados <strong>{$retiro.nxt20_retirados} UNTX-20</strong>.
                 Al aceptar, se te mostrarán sus datos bancarios para hacer la transferencia.
             </div>
         {elseif $retiro.estado == 'aceptada'}
             <div class="astrowalad_alerta astrowalad_alerta_info">
-                <strong>✅ Retiro aceptado — pendiente de pago</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiro aceptado — pendiente de pago</strong>
                 Método de pago seleccionado: <b style="text-transform:uppercase;">{$retiro.metodo_pago}</b><br>
                 {if $retiro.metodo_pago == 'QVAPAY'}
                     Presioná <strong>PAGAR CON QVAPAY</strong> para enviar la plata automáticamente.
@@ -441,19 +446,19 @@
             </div>
         {elseif $retiro.estado == 'completada'}
             <div class="astrowalad_alerta astrowalad_alerta_ok">
-                <strong>🏁 Retiro completado</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/><path d="M6 8h4M10 6h4M14 8h4M6 12h4M10 10h4M14 12h4"/></svg> Retiro completado</strong>
                 Se quemaron <strong>{$retiro.nxt20_retirados} UNTX-20</strong>, 
                 se bajaron <strong>{$retiro.bruto} UNTX-20</strong> del banco, 
                 y se descontaron <strong>{$retiro.neto} UNTX-20</strong>.
             </div>
         {elseif $retiro.estado == 'rechazada'}
             <div class="astrowalad_alerta astrowalad_alerta_error">
-                <strong>❌ Retiro rechazado</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Retiro rechazado</strong>
                 {$retiro.motivo|escape:'html'|default:'Sin motivo especificado.'}
             </div>
         {elseif $retiro.estado == 'cancelada_user' || $retiro.estado == 'cancelada_admin'}
             <div class="astrowalad_alerta astrowalad_alerta_warn">
-                <strong>🚫 Retiro cancelado</strong>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> Retiro cancelado</strong>
                 {$retiro.motivo|escape:'html'|default:'Sin motivo especificado.'}
             </div>
         {/if}
@@ -461,11 +466,11 @@
         {* ─── GRID DE DATOS ──────────────────────────────── *}
         <div class="astrowalad_grid">
             <div class="astrowalad_card">
-                <div class="astrowalad_card_label">👤 Usuario</div>
+                <div class="astrowalad_card_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Usuario</div>
                 <div class="astrowalad_card_value" style="font-size:12px;">{$retiro.username|escape:'html'}</div>
             </div>
             <div class="astrowalad_card">
-                <div class="astrowalad_card_label">💲 UNTX-20 retirados</div>
+                <div class="astrowalad_card_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> UNTX-20 retirados</div>
                 <div class="astrowalad_card_value nxt">{$retiro.nxt20_retirados}</div>
             </div>
             <div class="astrowalad_card">
@@ -482,7 +487,7 @@
             </div>
             {if $retiro.referidor_id > 0}
             <div class="astrowalad_card">
-                <div class="astrowalad_card_label">🔗 Comisión referidor</div>
+                <div class="astrowalad_card_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Comisión referidor</div>
                 <div class="astrowalad_card_value">{$retiro.comision_referidor} UNTX-20</div>
             </div>
             {/if}
@@ -500,32 +505,32 @@
 
         {* ─── DATOS BANCARIOS DEL USER ───────────────────── *}
         <div class="astrowalad_banco">
-            <h3 class="astrowalad_banco_title">🏦 Datos bancarios del usuario</h3>
+            <h3 class="astrowalad_banco_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Datos bancarios del usuario</h3>
 
             {if $retiro.user_tiene_datos}
                 <div class="astrowalad_banco_row">
-                    <span class="astrowalad_banco_label">💳 Tarjeta magnética</span>
+                    <span class="astrowalad_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Tarjeta magnética</span>
                     <span class="astrowalad_banco_value">{$retiro.user_tarjeta|escape:'html'}</span>
                 </div>
                 <div class="astrowalad_banco_row">
-                    <span class="astrowalad_banco_label">📱 Teléfono</span>
+                    <span class="astrowalad_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Teléfono</span>
                     <span class="astrowalad_banco_value">{$retiro.user_telefono|escape:'html'}</span>
                 </div>
                 <div class="astrowalad_banco_row">
-                    <span class="astrowalad_banco_label">👤 Titular</span>
+                    <span class="astrowalad_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Titular</span>
                     <span class="astrowalad_banco_value">{$retiro.user_titular|escape:'html'|default:'—'}</span>
                 </div>
                 <div class="astrowalad_banco_row">
-                    <span class="astrowalad_banco_label">🏛️ Banco</span>
+                    <span class="astrowalad_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Banco</span>
                     <span class="astrowalad_banco_value">{$retiro.user_banco|escape:'html'|default:'—'}</span>
                 </div>
                 <div class="astrowalad_banco_row">
-                    <span class="astrowalad_banco_label">💰 Monto a transferir</span>
+                    <span class="astrowalad_banco_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Monto a transferir</span>
                     <span class="astrowalad_banco_value highlight">{$retiro.neto} UNTX-20</span>
                 </div>
             {else}
                 <div class="astrowalad_alerta astrowalad_alerta_warn" style="margin:0;">
-                    <strong>⚠️ Sin datos bancarios</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Sin datos bancarios</strong>
                     El usuario <strong>{$retiro.username|escape:'html'}</strong> no tiene
                     datos bancarios cargados. Contactalo o pedile que los cargue antes
                     de continuar.
@@ -535,7 +540,7 @@
 
         {* ─── HISTORIAL / TIMELINE ───────────────────────── *}
         <div class="astrowalad_section">
-            <h3 class="astrowalad_section_title">📜 Historial del retiro</h3>
+            <h3 class="astrowalad_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial del retiro</h3>
             <ul class="astrowalad_timeline">
                 <li class="astrowalad_timeline_item">
                     <span class="astrowalad_timeline_accion">Creado</span>
@@ -581,7 +586,7 @@
 
             <a href="game.php?page=walletadmin&mode=withdrawals&estado={$retiro.estado}" 
                class="astrowalad_btn astrowalad_btn_gray">
-                ← Volver al listado
+                <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver al listado
             </a>
 
             {if $retiro.estado == 'pendiente'}
@@ -594,7 +599,7 @@
                     <button type="submit" 
                             class="astrowalad_btn astrowalad_btn_ok"
                             onclick="return window.confirm('¿ACEPTAR este retiro?\n\nSe mostrarán los datos bancarios para transferir {$retiro.neto} UNTX-20.');">
-                        ✅ ACEPTAR RETIRO
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ACEPTAR RETIRO
                     </button>
                 </form>
 
@@ -608,7 +613,7 @@
                     <button type="submit" 
                             class="astrowalad_btn astrowalad_btn_danger"
                             onclick="var m = prompt('Motivo del rechazo (obligatorio, mín. 3 caracteres):'); if (!m || m.length < 3) { return false; } this.form.motivo.value = m;">
-                        ❌ RECHAZAR RETIRO
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> RECHAZAR RETIRO
                     </button>
                 </form>
             {elseif $retiro.estado == 'aceptada'}
@@ -616,26 +621,26 @@
                 {if $retiro.metodo_pago == 'QVAPAY'}
 
                     {* ═══════════════════════════════════════════════
-                       🆕 FASE 3: BOTÓN QVAPAY CON TASA REAL + CSRF
+                       FASE 3: BOTÓN QVAPAY CON TASA REAL + CSRF
                        ═══════════════════════════════════════════════ *}
 
                     {if !isset($tasa_cup_por_usd) || $tasa_cup_por_usd <= 1}
 
                         {* TASA NO CONFIGURADA → BOTÓN BLOQUEADO *}
                         <div class="astrowalad_qvapay_blocked">
-                            <strong>🚨 Tasa de conversión NO configurada</strong>
+                            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v5h12V9a6 6 0 0 0-6-6z"/><path d="M4 21h16"/><path d="M2 17h20"/></svg> Tasa de conversión NO configurada</strong>
                             El sistema no puede convertir <strong>{$retiro.neto} UNTX-20</strong> a USD reales.
-                            Un superadmin debe ir a <em>Panel Wallet → QvaPay</em> y configurar
+                            Un superadmin debe ir a <em>Panel Wallet <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> QvaPay</em> y configurar
                             la tasa real (ej: 820 CUP = 1 USD) antes de pagar este retiro.
                             <br><br>
-                            <strong>⚠️ SIN ESTO, EL PAGO SE ENVIARÍA COMO SI FUERAN USD, PERDIENDO ~$800 USD POR RETIRO.</strong>
+                            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> SIN ESTO, EL PAGO SE ENVIARÍA COMO SI FUERAN USD, PERDIENDO ~$800 USD POR RETIRO.</strong>
                         </div>
 
                     {else}
 
                         {* TASA CONFIGURADA → MOSTRAR PREVIEW + BOTÓN HABILITADO *}
                         <div class="astrowalad_qvapay_preview">
-                            <strong>💱 Conversión que se aplicará:</strong><br>
+                            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> Conversión que se aplicará:</strong><br>
                             {$retiro.neto} UNTX-20 ÷ {$tasa_cup_por_usd} (tasa) = 
                             <strong id="qvapay_monto_usd_preview">calculando...</strong> USD
                             <br>
@@ -655,7 +660,7 @@
                                     class="astrowalad_btn" 
                                     id="btn_pagar_qvapay"
                                     style="background: #4aff88; color: #000; text-shadow: none; font-weight: 900;">
-                                💸 PAGAR CON QVAPAY (Automático)
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M3 3l18 18" opacity="0"/><path d="M4 4l16 16"/></svg> PAGAR CON QVAPAY (Automático)
                             </button>
                         </form>
 
@@ -671,8 +676,8 @@
                         <input type="hidden" name="id" value="{$retiro.id}">
                         <button type="submit" 
                                 class="astrowalad_btn astrowalad_btn_ok"
-                                onclick="return window.confirm('¿CONFIRMAR este retiro manualmente?\n\n🔒 Se quemarán {$retiro.nxt20_retirados} UNTX-20.\n💰 Se descontarán {$retiro.neto} UNTX-20.\n\nIRREVERSIBLE.');">
-                            🏁 CONFIRMAR RETIRO (Manual)
+                                onclick="return window.confirm('¿CONFIRMAR este retiro manualmente?\n\nSe quemarán {$retiro.nxt20_retirados} UNTX-20.\nSe descontarán {$retiro.neto} UNTX-20.\n\nIRREVERSIBLE.');">
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/><path d="M6 8h4M10 6h4M14 8h4M6 12h4M10 10h4M14 12h4"/></svg> CONFIRMAR RETIRO (Manual)
                         </button>
                     </form>
                 {/if}
@@ -687,7 +692,7 @@
                     <button type="submit" 
                             class="astrowalad_btn astrowalad_btn_warn"
                             onclick="var m = prompt('Motivo de la cancelación (obligatorio, mín. 3 caracteres):'); if (!m || m.length < 3) { return false; } this.form.motivo.value = m;">
-                        🚫 CANCELAR RETIRO
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m5.6 5.6 12.8 12.8"/></svg> CANCELAR RETIRO
                     </button>
                 </form>
             {/if}
@@ -729,16 +734,16 @@ function confirmarPagoQvaPay(form, montoCup, tasa, username) {
 
     // Validar que el monto sea válido
     if (montoUsd <= 0 || !isFinite(montoUsd)) {
-        alert('❌ Error: el monto calculado en USD no es válido.');
+        alert(' Error: el monto calculado en USD no es válido.');
         return false;
     }
 
     // Confirmación explícita con el monto USD real
-    var mensaje = '⚠️ ¿PAGAR AUTOMÁTICAMENTE VÍA QVAPAY?\n\n' +
-                  '👤 Usuario: ' + username + '\n' +
-                  '💰 Monto en UNTX-20: ' + montoCup + ' UNTX-20\n' +
-                  '💱 Tasa aplicada: ' + tasa + ' CUP = 1 USD\n' +
-                  '💵 MONTO A ENVIAR: $' + montoUsd + ' USD REALES\n\n' +
+    var mensaje = ' ¿PAGAR AUTOMÁTICAMENTE VÍA QVAPAY?\n\n' +
+                  ' Usuario: ' + username + '\n' +
+                  ' Monto en UNTX-20: ' + montoCup + ' UNTX-20\n' +
+                  ' Tasa aplicada: ' + tasa + ' CUP = 1 USD\n' +
+                  ' MONTO A ENVIAR: $' + montoUsd + ' USD REALES\n\n' +
                   '────────────────────────\n' +
                   'Esta operación enviará $' + montoUsd + ' USD desde tu cuenta QvaPay.\n' +
                   'Se descontarán los UNTX-20 correspondientes.\n\n' +
@@ -753,12 +758,12 @@ function confirmarPagoQvaPay(form, montoCup, tasa, username) {
         'Para confirmar el pago de $' + montoUsd + ' USD, escribí la palabra CONFIRMAR en MAYÚSCULAS:'
     );
     if (verificacion !== 'CONFIRMAR') {
-        alert('❌ Pago cancelado (verificación incorrecta).');
+        alert(' Pago cancelado (verificación incorrecta).');
         return false;
     }
 
     // Deshabilitar botón (anti doble clic)
-    deshabilitarBoton(form, '💸 Enviando...');
+    deshabilitarBoton(form, ' Enviando...');
     return true;
 }
 
@@ -775,5 +780,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+</div>
 
 {/block}

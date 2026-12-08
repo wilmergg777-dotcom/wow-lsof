@@ -131,10 +131,10 @@ function ShowClimasAdmin()
 
 			ClimaEngine::resetCache();
 
-			$message = '✅ Clima #' . $climaId . ' actualizado correctamente.';
+			$message = ' Clima #' . $climaId . ' actualizado correctamente.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'catalogo';
@@ -166,11 +166,11 @@ function ShowClimasAdmin()
 			ClimaEngine::resetCache();
 
 			$message = ($activo === 1)
-				? '✅ Clima "' . $clima['nombre'] . '" activado.'
-				: '⏸️ Clima "' . $clima['nombre'] . '" desactivado. No se volverá a sortear (los asignados actualmente se mantienen hasta la próxima rotación).';
+				? ' Clima "' . $clima['nombre'] . '" activado.'
+				: ' Clima "' . $clima['nombre'] . '" desactivado. No se volverá a sortear (los asignados actualmente se mantienen hasta la próxima rotación).';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'catalogo';
@@ -211,10 +211,10 @@ function ShowClimasAdmin()
 			}
 
 			$tipoLabel = ((int)$planeta['planet_type'] === 3) ? 'Luna' : 'Planeta';
-			$message = '✅ ' . $tipoLabel . ' [' . $planeta['galaxy'] . ':' . $planeta['system'] . ':' . $planeta['planet'] . '] (' . $planeta['name'] . ') forzado al clima "' . $clima['nombre'] . '".';
+			$message = ' ' . $tipoLabel . ' [' . $planeta['galaxy'] . ':' . $planeta['system'] . ':' . $planeta['planet'] . '] (' . $planeta['name'] . ') forzado al clima "' . $clima['nombre'] . '".';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'forzar';
@@ -239,7 +239,7 @@ function ShowClimasAdmin()
 			}
 
 			// Obtener todos los planetas/lunas de esa galaxia
-			// ✅ FIX v1.1: destruyed (con "y"), no destruido
+			// FIX v1.1: destruyed (con "y"), no destruido
 			$planetas = $db->select(
 				"SELECT id FROM `" . $prefix . "planets` WHERE galaxy = :galaxy AND destruyed = 0",
 				array(':galaxy' => $galaxia)
@@ -275,10 +275,10 @@ function ShowClimasAdmin()
 
 			ClimaEngine::resetCache();
 
-			$message = '✅ Galaxia ' . $galaxia . ' forzada al clima "' . $clima['nombre'] . '". Afectados: ' . $afectados . ' planetas/lunas.';
+			$message = ' Galaxia ' . $galaxia . ' forzada al clima "' . $clima['nombre'] . '". Afectados: ' . $afectados . ' planetas/lunas.';
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'forzar';
@@ -289,7 +289,7 @@ function ShowClimasAdmin()
 		try {
 			$result = ClimaCron::rotarTodos();
 
-			$message = '🔄 Rotación ejecutada: <strong>' . (int)$result['afectados'] . '</strong> planetas/lunas afectados en <strong>' . $result['duracion'] . 's</strong>.';
+			$message = ' Rotación ejecutada: <strong>' . (int)$result['afectados'] . '</strong> planetas/lunas afectados en <strong>' . $result['duracion'] . 's</strong>.';
 			if (!empty($result['errores'])) {
 				$message .= ' Errores: ' . (int)$result['errores'];
 			}
@@ -298,7 +298,7 @@ function ShowClimasAdmin()
 			}
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al rotar: ' . $e->getMessage();
+			$message = ' Error al rotar: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'acciones';
@@ -309,13 +309,13 @@ function ShowClimasAdmin()
 		try {
 			$result = ClimaCron::predecirTodos();
 
-			$message = '🔮 Predicción ejecutada: <strong>' . (int)$result['afectados'] . '</strong> planetas/lunas con predicción asignada en <strong>' . $result['duracion'] . 's</strong>.';
+			$message = ' Predicción ejecutada: <strong>' . (int)$result['afectados'] . '</strong> planetas/lunas con predicción asignada en <strong>' . $result['duracion'] . 's</strong>.';
 			if (!empty($result['errores'])) {
 				$message .= ' Errores: ' . (int)$result['errores'];
 			}
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error al predecir: ' . $e->getMessage();
+			$message = ' Error al predecir: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'acciones';
@@ -327,13 +327,13 @@ function ShowClimasAdmin()
 			$deleted = ClimaEngine::limpiarHuerfanos();
 
 			if ($deleted > 0) {
-				$message = '🧹 Limpieza completada: <strong>' . (int)$deleted . '</strong> registros huérfanos borrados.';
+				$message = ' Limpieza completada: <strong>' . (int)$deleted . '</strong> registros huérfanos borrados.';
 			} else {
-				$message = '🧹 Limpieza ejecutada. No había huérfanos (todo limpio).';
+				$message = ' Limpieza ejecutada. No había huérfanos (todo limpio).';
 			}
 			$msgType = 'success';
 		} catch (Exception $e) {
-			$message = '❌ Error: ' . $e->getMessage();
+			$message = ' Error: ' . $e->getMessage();
 			$msgType = 'error';
 		}
 		$tab = 'acciones';
@@ -349,24 +349,24 @@ function ShowClimasAdmin()
 
 	// Enriquecer con emojis (mapeados por clave, NO en BD)
 	$emojiMap = array(
-		'despejado'      => '☀️',
-		'brisa_solar'    => '🌤️',
-		'viento_estelar' => '🍃',
-		'cristalino'     => '✨',
-		'niebla'         => '🌫️',
-		'tormenta_solar' => '⚡',
-		'meteoros'       => '☄️',
-		'nebulosa'       => '💰',
-		'plasma'         => '🌌',
-		'eclipse'        => '🌓',
-		'campo_mag'      => '🌀',
-		'aurora'         => '🌈',
-		'agujero'        => '🕳️',
-		'singularidad'   => '⚫',
+		'despejado' => '',
+		'brisa_solar' => '',
+		'viento_estelar' => '',
+		'cristalino' => '',
+		'niebla' => '',
+		'tormenta_solar' => '',
+		'meteoros' => '',
+		'nebulosa' => '',
+		'plasma' => '',
+		'eclipse' => '',
+		'campo_mag' => '',
+		'aurora' => '',
+		'agujero' => '',
+		'singularidad' => '',
 	);
 
 	foreach ($catalogoClimas as &$c) {
-		$c['emoji']       = isset($emojiMap[$c['clave']]) ? $emojiMap[$c['clave']] : '❓';
+		$c['emoji'] = isset($emojiMap[$c['clave']]) ? $emojiMap[$c['clave']] : '';
 		$c['pct_ataque']  = round(($c['factor_ataque']  - 1) * 100);
 		$c['pct_defensa'] = round(($c['factor_defensa'] - 1) * 100);
 		$c['pct_bajas']   = round(($c['factor_bajas']   - 1) * 100);
@@ -416,10 +416,10 @@ function ShowClimasAdmin()
 
 	foreach ($logReciente as &$l) {
 		$l['tipo_label'] = array(
-			'rotacion'       => '🔄 Rotación',
-			'prediccion'     => '🔮 Predicción',
-			'forzado_admin'  => '⚡ Forzado Admin',
-			'limpieza'       => '🧹 Limpieza',
+			'rotacion' => ' Rotación',
+			'prediccion' => ' Predicción',
+			'forzado_admin' => ' Forzado Admin',
+			'limpieza' => ' Limpieza',
 		)[$l['tipo']] ?? $l['tipo'];
 		$l['created_fmt'] = date('d/m/Y H:i:s', strtotime($l['created_at']));
 		$l['duracion_fmt'] = number_format((float)$l['duracion_segundos'], 2) . 's';
@@ -427,7 +427,7 @@ function ShowClimasAdmin()
 	unset($l);
 
 	// --- Planetas recientes para el selector (últimos 100 activos) ---
-	// ✅ FIX v1.1: destruyed (con "y"), no destruido
+	// FIX v1.1: destruyed (con "y"), no destruido
 	$planetasRecientes = $db->select(
 		"SELECT p.id, p.name, p.galaxy, p.system, p.planet, p.planet_type
 		 FROM `" . $prefix . "planets` p
@@ -438,7 +438,7 @@ function ShowClimasAdmin()
 	if (!is_array($planetasRecientes)) $planetasRecientes = array();
 
 	foreach ($planetasRecientes as &$p) {
-		$tipoLabel = ((int)$p['planet_type'] === 3) ? '🌑 Luna' : '🪐 Planeta';
+		$tipoLabel = ((int)$p['planet_type'] === 3) ? ' Luna' : ' Planeta';
 		$p['label'] = $tipoLabel . ' [' . $p['galaxy'] . ':' . $p['system'] . ':' . $p['planet'] . '] ' . $p['name'] . ' (#' . $p['id'] . ')';
 	}
 	unset($p);
@@ -456,13 +456,13 @@ function ShowClimasAdmin()
 		if ((int)$c['activo'] === 1) $stats['climas_activos']++;
 	}
 
-	// ✅ FIX v1.1: destruyed (con "y"), no destruido
+	// FIX v1.1: destruyed (con "y"), no destruido
 	$row = $db->selectSingle(
 		"SELECT COUNT(*) AS c FROM `" . $prefix . "planets` WHERE destruyed = 0"
 	);
 	$stats['total_planetas'] = !empty($row) ? (int)$row['c'] : 0;
 
-	// ✅ FIX v1.1: destruyed (con "y"), no destruido
+	// FIX v1.1: destruyed (con "y"), no destruido
 	$row = $db->selectSingle(
 		"SELECT COUNT(*) AS c FROM `" . $prefix . "planets` p
 		 LEFT JOIN `" . $prefix . "clima_planeta` cp ON cp.planeta_id = p.id

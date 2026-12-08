@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* ============================================================
    MENSAJES v7.1 — lista AJAX (se inyecta en #message_list)
    - Icono SVG por tipo de mensaje (cero emojis)
@@ -60,4 +65,6 @@
     {if $page != $maxPage}<a href="#" onclick="Message.getMessages({$MessID}, {$maxPage});return false;" style="color:#00e0ff;text-decoration:none;padding:0 4px;">&raquo;</a>{/if}
 </div>
 {/if}
+</div>
+
 {/block}

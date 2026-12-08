@@ -32,7 +32,7 @@ class AchievementHelper
      */
     private static function getRequirementName($key, $achievementLevel = 0)
     {
-        // 🟢 Caso especial para el Consejo Imperial (officier_all)
+        // Caso especial para el Consejo Imperial (officier_all)
         if ($key === 'all') {
             if ($achievementLevel == 10) {
                 return "Geo 20 + Alm 20 + Ing 10 + Tec 10";

@@ -1,6 +1,6 @@
 {* ============================================================
    ASTROIO v8.3 — FOOTER LOGIN (Versión clickeable)
-   - ✅ FIX: La versión abre la página del changelog (index.php?page=changelog)
+   - FIX: La versión abre la página del changelog (index.php?page=changelog)
      con estilo del login, en vez del archivo CHANGES.md crudo.
    ============================================================ *}
 </div>

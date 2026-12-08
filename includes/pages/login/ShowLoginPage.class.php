@@ -14,17 +14,17 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v2.5:
+ * FIX AstroIO v2.5:
  *   - El bloqueo por servidor cerrado AHORA respeta a los administradores.
  *   - Primero valida credenciales, luego comprueba authlevel.
  *
- * ✅ FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
+ * FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
  *   - Eliminada la constante de clave secreta del código.
  *   - Ahora lee la clave secreta ($config->capprivate) y el estado ($config->capaktiv)
  *     directamente desde el Panel de Administración.
  *   - Si está desactivado en el panel, el login funciona normal sin pedir captcha.
  *
- * ✅ FIX AstroIO v2.4.28 (Captcha de imagen por SESIÓN + errores separados):
+ * FIX AstroIO v2.4.28 (Captcha de imagen por SESIÓN + errores separados):
  *   - El captcha de imagen vuelve a usar la SESIÓN del juego (fin del
  *     token cifrado en la URL). CAUSA DEL BUG v2.4.27: el modo LOGIN no
  *     inicia la sesión PHP (common.php solo la arranca en INGAME/ADMIN/
@@ -105,10 +105,10 @@ class ShowLoginPage extends AbstractLoginPage
 
                 $db = Database::get();
                 
-                // ✅ Cargamos la configuración del juego para leer el estado del panel de admin
+                // Cargamos la configuración del juego para leer el estado del panel de admin
                 $config = Config::get();
 
-                // ✅ FIX v2.4.28: Validar el captcha activado en el Panel de Administración.
+                // FIX v2.4.28: Validar el captcha activado en el Panel de Administración.
                 //    Dos tipos posibles ($config->captipo):
                 //      - 'turnstile' → Cloudflare Turnstile (comportamiento clásico).
                 //      - 'imagen'    → Captcha de imagen propio del juego (GD, por sesión).
@@ -145,7 +145,7 @@ class ShowLoginPage extends AbstractLoginPage
                 $username = HTTP::_GP('username', '', UTF8_SUPPORT);
                 $password = HTTP::_GP('password', '', true);
 
-                // ✅ FIX v2.5: Buscamos también el authlevel para saber si es admin
+                // FIX v2.5: Buscamos también el authlevel para saber si es admin
                 $sql = "SELECT id, password, authlevel FROM %%USERS%% WHERE universe = :universe AND username = :username;";
                 $loginData = $db->selectSingle($sql, array(
                         ':universe'     => Universe::current(),
@@ -157,7 +157,7 @@ class ShowLoginPage extends AbstractLoginPage
                         HTTP::redirectTo('index.php?code=1');
                 }
 
-                // ✅ Validar contraseña
+                // Validar contraseña
                 $hashedPassword = PlayerUtil::cryptPassword($password);
                 if($loginData['password'] != $hashedPassword)
                 {
@@ -173,7 +173,7 @@ class ShowLoginPage extends AbstractLoginPage
                         }
                 }
 
-                // ✅ FIX v2.5: Si el servidor está cerrado y el usuario NO es admin → bloquear.
+                // FIX v2.5: Si el servidor está cerrado y el usuario NO es admin → bloquear.
                 // Los admins (authlevel > 0) pueden entrar para desactivar el cierre.
                 if($config->game_disable == 1 && $loginData['authlevel'] == AUTH_USR) {
                         $message = $LNG['sys_closed_game'];
@@ -187,7 +187,7 @@ class ShowLoginPage extends AbstractLoginPage
                         return;
                 }
 
-                // ✅ Crear sesión y redirigir
+                // Crear sesión y redirigir
                 $session        = Session::create();
                 $session->userId                = (int) $loginData['id'];
                 $session->adminAccess   = 0;

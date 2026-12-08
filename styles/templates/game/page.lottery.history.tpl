@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.lottery.history.tpl === *}
 {literal}
 <style>
@@ -37,7 +42,7 @@
 
 .astrolot_wrap { max-width: 900px; margin: 0 auto; text-align: center; }
 
-/* 🆕 Barra de Navegación (Lotería / Mis Tickets / Historial) */
+/* Barra de Navegación (Lotería / Mis Tickets / Historial) */
 .astrolot_nav {
     margin-bottom: 12px;
     text-align: left;
@@ -138,10 +143,10 @@
 <div class="astrolot_wrap">
 
     <div class="astrolot_panel" style="text-align: center; margin-bottom: 12px;">
-        <span style="color: #66ff99;">💲 Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}</span>
+        <span style="color: #66ff99;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <strong>{$saldo_actual|number_format:0:',,':'.'}</strong> {$moneda}</span>
     </div>
 
-    {* 🆕 MENÚ DE NAVEGACIÓN RESTAURADO *}
+    {* MENÚ DE NAVEGACIÓN RESTAURADO *}
     <div class="astrolot_nav">
         <a href="game.php?page=lottery">Lotería</a>
         <a href="game.php?page=lottery&mode=myTickets">Mis Tickets</a>
@@ -149,7 +154,7 @@
     </div>
 
     <div class="astrolot_panel">
-        <div class="astrolot_title">📜 Historial de Sorteos</div>
+        <div class="astrolot_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Sorteos</div>
 
         {if $hay_sorteos}
             {foreach from=$sorteos item=item}
@@ -157,12 +162,12 @@
                     <div class="astrolot_hist_head">
                         <span class="astrolot_hist_name">Sorteo #{$item.numero_sorteo}</span>
                         {if $item.estado == 'abierto'}
-                            <span class="astrolot_hist_badge abierto">🟢 Abierto</span>
+                            <span class="astrolot_hist_badge abierto"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> Abierto</span>
                         {elseif $item.estado == 'sorteado'}
                             {if $item.hubo_ganador_jackpot}
-                                <span class="astrolot_hist_badge jackpot">🏆 Jackpot Ganado</span>
+                                <span class="astrolot_hist_badge jackpot"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Jackpot Ganado</span>
                             {else}
-                                <span class="astrolot_hist_badge rollover">🔄 Rollover</span>
+                                <span class="astrolot_hist_badge rollover"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> Rollover</span>
                             {/if}
                         {else}
                             <span class="astrolot_hist_badge sorteado">{$item.estado|upper}</span>
@@ -179,31 +184,33 @@
 
                     <div class="astrolot_hist_info">
                         <div>
-                            💰 Jackpot: <b>{$item.jackpot_display|default:0|number_format:0:',,':'.'} {$item.moneda_label|default:$moneda}</b>
-                            · 🎟️ Tickets: <b>{$item.tickets_vendidos}</b>
-                            · 📅 {$item.fecha_inicio|date_format:"%d/%m/%Y"}
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Jackpot: <b>{$item.jackpot_display|default:0|number_format:0:',,':'.'} {$item.moneda_label|default:$moneda}</b>
+                            · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> Tickets: <b>{$item.tickets_vendidos}</b>
+                            · <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$item.fecha_inicio|date_format:"%d/%m/%Y"}
                         </div>
 
                         {if $item.estado == 'sorteado'}
                             <div>
                                 {if $item.hubo_ganador_jackpot}
-                                    🏆 <span class="gold">Ganador del Jackpot: User #{$item.ganador_jackpot_id}</span>
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> <span class="gold">Ganador del Jackpot: User #{$item.ganador_jackpot_id}</span>
                                 {else}
-                                    🔄 <span class="warn">Sin ganador — acumulado al próximo sorteo.</span>
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg> <span class="warn">Sin ganador — acumulado al próximo sorteo.</span>
                                 {/if}
                             </div>
                         {elseif $item.estado == 'abierto'}
-                            <div class="grey">⏳ En curso</div>
+                            <div class="grey"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> En curso</div>
                         {/if}
                     </div>
                 </div>
             {/foreach}
         {else}
             <div class="astrolot_empty">
-                📜 No hay sorteos en el historial todavía.
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> No hay sorteos en el historial todavía.
             </div>
         {/if}
     </div>
+
+</div>
 
 </div>
 

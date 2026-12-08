@@ -45,7 +45,7 @@ function ShowSendMessagesPage() {
 		$Mode	 	= HTTP::_GP('mode', 0);
 		$Lang		= HTTP::_GP('globalmessagelang', '');
 
-		// 🛡️ EL BLINDAJE: Limpiamos etiquetas HTML invisibles y decodificamos entidades
+		// EL BLINDAJE: Limpiamos etiquetas HTML invisibles y decodificamos entidades
 		$Subject = trim(html_entity_decode(strip_tags($Subject), ENT_QUOTES, 'UTF-8'));
 		$Message = trim(html_entity_decode(strip_tags($Message), ENT_QUOTES, 'UTF-8'));
 
@@ -65,7 +65,7 @@ function ShowSendMessagesPage() {
 				}
 
 				// ═══════════════════════════════════════════════════════════
-				// ✅ NUEVO: ENCOLAR PARA TELEGRAM (tópico "noticias" = 4)
+				// NUEVO: ENCOLAR PARA TELEGRAM (tópico "noticias" = 4)
 				// ────────────────────────────────────────────────────────────
 				// El bot Python leerá esta cola cada 3s y publicará en el tópico 4.
 				// El bot NO reinserta en uni1_messages (ya se hizo arriba con PlayerUtil).

@@ -104,22 +104,22 @@ class ShowImprovementsPage extends AbstractGamePage {
         if (isset($_GET['msg'])) {
             switch ($_GET['msg']) {
                 case 'comprar_ok':
-                    $msgSuccess = '✅ Compra realizada con exito. La mejora ya esta en tu Stock de Mejoras.';
+                    $msgSuccess = ' Compra realizada con exito. La mejora ya esta en tu Stock de Mejoras.';
                     break;
                 case 'equipar_ok':
-                    $msgSuccess = '✅ Mejora equipada correctamente.';
+                    $msgSuccess = ' Mejora equipada correctamente.';
                     break;
                 case 'desequipar_ok':
-                    $msgSuccess = '✅ Mejora desequipada. Ha vuelto a tu Stock de Mejoras conservando su durabilidad: puedes equiparla de nuevo cuando quieras.';
+                    $msgSuccess = ' Mejora desequipada. Ha vuelto a tu Stock de Mejoras conservando su durabilidad: puedes equiparla de nuevo cuando quieras.';
                     break;
                 case 'desinstalar_ok':
-                    $msgSuccess = '✅ Todas las mejoras equipadas han vuelto a tu Stock de Mejoras (durabilidad conservada).';
+                    $msgSuccess = ' Todas las mejoras equipadas han vuelto a tu Stock de Mejoras (durabilidad conservada).';
                     break;
                 case 'vender_ok':
-                    $msgSuccess = '✅ Mejora vendida correctamente.';
+                    $msgSuccess = ' Mejora vendida correctamente.';
                     break;
                 case 'fusionar_ok':
-                    $msgSuccess = '✅ Fusion completada.';
+                    $msgSuccess = ' Fusion completada.';
                     break;
                 case 'error':
                     $msgError = isset($_GET['text']) ? urldecode($_GET['text']) : 'No se pudo completar la accion.';

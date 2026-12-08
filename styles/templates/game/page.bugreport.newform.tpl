@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.bugreport.newform.tpl === *}
 {literal}
 <style>
@@ -27,7 +32,7 @@
 {* ══════════════════════════════════════════════════════════════
    ASTRO BUG REPORT v3.0 — Nuevo Reporte (Paso 2: Formulario)
    Prefijo: .astrobug_
-   Acento del módulo: 🟡 Dorado (#ffaa33)
+   Acento del módulo: Dorado (#ffaa33)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Inputs/textarea con radius 8px + focus translateY
@@ -331,7 +336,7 @@
 
     <div class="astrobug_header">
         <div class="astrobug_step">Paso 2 de 2</div>
-        <div class="astrobug_title">🐛 NUEVO REPORTE DE BUG</div>
+        <div class="astrobug_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V4M9 5.5A3 3 0 0 1 15 5.5"/><path d="M8 10H4M8 14H3M8 18h-4M16 10h4M16 14h5M16 18h4"/></svg> NUEVO REPORTE DE BUG</div>
         <div class="astrobug_subtitle">Completá los datos del reporte</div>
     </div>
 
@@ -343,7 +348,7 @@
                 <div class="label">Categoría seleccionada</div>
                 <div class="valor">{$categoria.nombre}</div>
             </div>
-            <a href="game.php?page=bugreport&mode=new">← Cambiar</a>
+            <a href="game.php?page=bugreport&mode=new"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Cambiar</a>
         </div>
 
         <input type="hidden" name="categoria" value="{$categoria.clave}">
@@ -368,11 +373,13 @@
         </div>
 
         <div class="astrobug_actions">
-            <a href="game.php?page=bugreport&mode=new" class="astrobug_btn gris">← Volver</a>
-            <button type="submit" class="astrobug_btn primary">📨 Enviar Reporte</button>
+            <a href="game.php?page=bugreport&mode=new" class="astrobug_btn gris"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver</a>
+            <button type="submit" class="astrobug_btn primary"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/><path d="M8 2h10a2 2 0 0 1 2 2v7" opacity="0"/><path d="M6 2h11a2 2 0 0 1 2 2v7"/></svg> Enviar Reporte</button>
         </div>
 
     </form>
+
+</div>
 
 </div>
 

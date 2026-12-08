@@ -3,8 +3,8 @@
 <style>
 /* ═══════════════════════════════════════════════
    AstroIO v3.1 — Layout Popup (ventanas emergentes)
-   ✅ FIX: Borde naranja, fondo oscuro igual al index.
-   ✅ FIX: Código limpiado y unificado.
+   FIX: Borde naranja, fondo oscuro igual al index.
+   FIX: Código limpiado y unificado.
    ═══════════════════════════════════════════════ */
 
 :root {

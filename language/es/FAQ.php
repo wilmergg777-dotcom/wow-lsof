@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO — FAQ.php traducido al español
+ * AstroIO — FAQ.php traducido al español
  *   - Contenido 100% en español (antes estaba en alemán)
  *   - FIX: clave [2][2] duplicada corregida
  *     · [2][2] = Saven

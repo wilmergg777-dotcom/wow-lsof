@@ -14,36 +14,36 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v2.4:
+ * FIX AstroIO v2.4:
  *   - isset → !isset en $USER['PLANETS'] (evita warning "Undefined array key PLANETS")
  *   - Blindaje is_array en $USER['PLANETS']
  *   - Corregida lógica invertida en 'closed'
  *   - Early return en getNavigationData() cuando no hay $USER o $PLANET cargados
  *   - Blindaje de getPageData() y display() contra $USER nulo
  *
- * ✅ FIX AstroIO v2.5 (Sistema PvE):
+ * FIX AstroIO v2.5 (Sistema PvE):
  *   - Inyección de $pve (PVEHelper::getMopData()) para el botón PvE + countdown
  *
- * ✅ FIX AstroIO v2.6 (Sistema PvP):
+ * FIX AstroIO v2.6 (Sistema PvP):
  *   - Inyección de $pvp (arenas + torneos) para el botón PvP + countdown
  *
- * ✅ FIX AstroIO v2.8.2:
+ * FIX AstroIO v2.8.2:
  *   - Contador "Últimas 24h" ahora incluye a TODOS (admins + superadmins)
  *     Se quitó el filtro "authlevel < 3" de onlineCount y totalCount
  *
- * ✅ FIX AstroIO v1.0 (Sistema de Asteroides):
+ * FIX AstroIO v1.0 (Sistema de Asteroides):
  *   - Cron GLOBAL de asteroides: se ejecuta en CUALQUIER página del juego
  *     (no depende de que el usuario entre a Overview)
  *     - Cada 5 minutos
  *     - Bypass manual via ?force_ast_cron=1
  *
- * ✅ FIX AstroIO v1.2 (Alertas globales de flotas):
+ * FIX AstroIO v1.2 (Alertas globales de flotas):
  *   - Detección global de flotas entrantes (Ataque/Espionaje/Transporte)
  *     disponible en TODAS las páginas del juego
  *   - Variable $globalAlerts pasada al template
  *   - Se usa en main.navigation.tpl (sidebar izquierdo)
  *
- * ✅ FIX AstroIO v1.3 (Torneo del Devorador en el MOP):
+ * FIX AstroIO v1.3 (Torneo del Devorador en el MOP):
  *   - Detección del Torneo del Devorador en el botón "Eventos PvE"
  *   - Nuevos campos en $pve:
  *       boss_active, boss_status, boss_next_time, boss_end_time
@@ -53,13 +53,13 @@
  *   - Helper privado astroio_mergePveData() para fusionar y combinar
  *   - Se aplica también en el early-return (evita warnings)
  *
- * ✅ FIX AstroIO v1.4 (Contador 24h sin fantasmas PvE/PvP):
+ * FIX AstroIO v1.4 (Contador 24h sin fantasmas PvE/PvP):
  *   - El contador "Últimas 24h: X/Y" ya NO cuenta a los fantasmas.
  *   - Los fantasmas tienen email terminado en "@noreply.local".
  *   - Filtro aplicado: email NOT LIKE '%@noreply.local'
  *   - Ahora muestra solo jugadores reales, sin importar su ID.
  *
- * ✅ FIX AstroIO v1.5 (Boost de Fin de Semana):
+ * FIX AstroIO v1.5 (Boost de Fin de Semana):
  *   - Cron GLOBAL del Boost de Fin de Semana.
  *   - Se ejecuta en CUALQUIER página del juego (no depende de Overview).
  *   - Cada 5 minutos, con bypass manual via ?force_wb_cron=1
@@ -67,8 +67,8 @@
  *   - Activa/desactiva automáticamente las velocidades según
  *     el día/hora configurados en admin.php?page=weekendboost
  *
- * ✅ FIX AstroIO v1.6 (Contador de Contenedores completo):
- *   - El contador 🎁 del header ahora muestra la SUMA de las 4 cajas:
+ * FIX AstroIO v1.6 (Contador de Contenedores completo):
+ * - El contador del header ahora muestra la SUMA de las 4 cajas:
  *       - uni1_users.containers        (Contenedor Genérico)
  *       - uni1_users_market.box_common (Cofre Común)
  *       - uni1_users_market.box_rare   (Cofre Raro)
@@ -78,7 +78,7 @@
  *   - La variable 'containers' que se pasa al template ahora es la SUMA.
  *   - Método privado astroio_getTotalContainers() hace la consulta.
  *
- * ✅ FIX AstroIO v1.7 (Mini Torneos):
+ * FIX AstroIO v1.7 (Mini Torneos):
  *   - Se inyecta 'tourneyEnd' (segundos restantes del ciclo de torneos)
  *     en TODAS las plantillas para que main.navigation_header.tpl u
  *     otros templates puedan mostrar el contador sin depender de
@@ -86,11 +86,11 @@
  *   - Valor calculado: Config::get()->tourneyEnd - TIMESTAMP
  *   - Si tourneyEnd = 0 o vencido, se envía 0.
  *
- * ✅ FIX AstroIO (Doble Riel NTX/UNTX):
+ * FIX AstroIO (Doble Riel NTX/UNTX):
  *   - El UNTX-20 ahora es global y se lee directamente de $USER, 
  *     igual que el NTX-20. Se suman 'untx20' y 'untx20_retirable'.
  *
- * ✅ FIX AstroIO (Bloqueo Global de MOPs Desactivados):
+ * FIX AstroIO (Bloqueo Global de MOPs Desactivados):
  *   - REGLA GLOBAL: Si un módulo está desactivado en el panel de admin,
  *     cualquier intento de acceso por URL (game.php?page=xxx) será bloqueado
  *     con un popup de advertencia. Aplica para TODOS los módulos (excepto admins).
@@ -98,7 +98,7 @@
  *     para que el mensaje salga como una ventana (popup) compacta en el centro
  *     de la pantalla, en lugar de ocupar toda la página.
  *
- * ✅ FIX AstroIO v1.8 (Versión Dinámica):
+ * FIX AstroIO v1.8 (Versión Dinámica):
  *   - Lee la versión desde CHANGES.md y la envía a las plantillas como $gameVersion.
  */
 
@@ -184,7 +184,7 @@ abstract class AbstractGamePage
                         $this->initTemplate();
 
                         // ═══════════════════════════════════════════════════════════
-                        // 🆕 REGLA GLOBAL: BLOQUEO DE MOPs DESACTIVADOS POR URL
+                        // REGLA GLOBAL: BLOQUEO DE MOPs DESACTIVADOS POR URL
                         // ═══════════════════════════════════════════════════════════
                         global $USER;
                         
@@ -342,7 +342,7 @@ abstract class AbstractGamePage
         }
 
         /**
-         * 🆕 AstroIO v1.6 — Cuenta el TOTAL de contenedores del jugador.
+         * AstroIO v1.6 — Cuenta el TOTAL de contenedores del jugador.
          *
          * Suma las 4 cajas que tiene el jugador:
          *   1. Contenedor Genérico  → uni1_users.containers
@@ -383,7 +383,7 @@ abstract class AbstractGamePage
         }
 
         /**
-         * 🆕 AstroIO v1.7 — Segundos restantes del ciclo actual de Mini Torneos.
+         * AstroIO v1.7 — Segundos restantes del ciclo actual de Mini Torneos.
          *
          * Lee Config::get()->tourneyEnd y lo compara con TIMESTAMP.
          * Si tourneyEnd es 0 o ya venció, devuelve 0.
@@ -473,7 +473,7 @@ abstract class AbstractGamePage
                 // ============================================
 
                 // ============================================
-                // 🆕 ASTROIO v1.5 - CRON GLOBAL DE BOOST FIN DE SEMANA
+                // ASTROIO v1.5 - CRON GLOBAL DE BOOST FIN DE SEMANA
                 // ============================================
                 // Se ejecuta en cualquier página del juego (overview, galaxy,
                 // fleetTable, etc.). Cada 5 minutos. Comprueba si debe activar
@@ -510,14 +510,14 @@ abstract class AbstractGamePage
                 // FIN ASTROIO WEEKEND BOOST
                 // ============================================
 
-                // ✅ FIX v2.4: Detectar estado de error (juego cerrado, baneo, sesión inválida, etc.)
+                // FIX v2.4: Detectar estado de error (juego cerrado, baneo, sesión inválida, etc.)
                 if(
                         empty($PLANET) || !is_array($PLANET) || !isset($PLANET['id'])
                         || empty($USER) || !is_array($USER) || !isset($USER['id'])
                 ) {
                         $config = Config::get();
 
-                        // ✅ AstroIO v2.5 — $pve seguro también en early-return
+                        // AstroIO v2.5 — $pve seguro también en early-return
                         $pveData = array(
                                 'crisis_enabled'    => 0,
                                 'empire_enabled'    => 0,
@@ -541,10 +541,10 @@ abstract class AbstractGamePage
                                 // Silencioso
                         }
 
-                        // ✅ AstroIO v1.3 — Fusionar datos del Torneo + combinados
+                        // AstroIO v1.3 — Fusionar datos del Torneo + combinados
                         $pveData = $this->astroio_mergePveData($pveData);
 
-                        // ✅ AstroIO v2.6 — $pvp seguro también en early-return
+                        // AstroIO v2.6 — $pvp seguro también en early-return
                         $pvpData = array(
                                 'arena_enabled'      => 0,
                                 'tournament_enabled' => 0,
@@ -639,12 +639,12 @@ abstract class AbstractGamePage
                                 'untx20'            => 0,
                                 'pve'                           => $pveData,
                                 'pvp'                           => $pvpData,
-                                // ✅ AstroIO v1.2 — Alertas vacías en early-return
+                                // AstroIO v1.2 — Alertas vacías en early-return
                                 'globalAlerts'          => array('attack' => array(), 'spy' => array(), 'transport' => array()),
                                 'onlineNow'                     => 0,
-                                // ✅ AstroIO v1.7 — Mini Torneos (contador global)
+                                // AstroIO v1.7 — Mini Torneos (contador global)
                                 'tourneyEnd'            => $this->astroio_getTourneyEnd(),
-                                // ✅ AstroIO v1.8 — Versión dinámica
+                                // AstroIO v1.8 — Versión dinámica
                                 'gameVersion'           => $this->astroio_getVersionFromChangelog(),
                         ));
                         return;
@@ -681,7 +681,7 @@ abstract class AbstractGamePage
                         $resourceTable[$resourceID]['name']                     = $resource[$resourceID];
                         $resourceTable[$resourceID]['current']          = $PLANET[$resource[$resourceID]];
                         $resourceTable[$resourceID]['max']                      = $PLANET[$resource[$resourceID].'_max'];
-                        // 🆕 v2.4.0 — Norium (932) / Germanium (933): sin ingreso básico de configuración
+                        // v2.4.0 — Norium (932) / Germanium (933): sin ingreso básico de configuración
                         if ($resourceID == 932 || $resourceID == 933)
                         {
                                 $resourceTable[$resourceID]['production']       = $PLANET[$resource[$resourceID].'_perhour'];
@@ -758,7 +758,7 @@ abstract class AbstractGamePage
                 }
 
                 // =========================================================
-                // ✅ FIX AstroIO v1.4: contador de usuarios online 24h y total
+                // FIX AstroIO v1.4: contador de usuarios online 24h y total
                 // Ahora incluye a TODOS (usuarios + admins).
                 // Se EXCLUYEN los fantasmas PvE/PvP filtrando por email.
                 // Los fantasmas tienen email terminado en "@noreply.local".
@@ -781,7 +781,7 @@ abstract class AbstractGamePage
                         ':universe'  => Universe::current()
                 ], 'totalCount');
 
-                // ✅ AstroIO v7.2 — Jugadores conectados AHORA (últimos 15 min, sin admins ni fantasmas)
+                // AstroIO v7.2 — Jugadores conectados AHORA (últimos 15 min, sin admins ni fantasmas)
                 $sql = "SELECT COUNT(*) as onlineNow 
                                 FROM %%USERS%% 
                                 WHERE onlinetime > :timeLimit 
@@ -794,7 +794,7 @@ abstract class AbstractGamePage
                 // ===== FIN ASTROIO =====
 
                 // =========================================================
-                // 🆕 AstroIO v1.6 — TOTAL de contenedores del jugador
+                // AstroIO v1.6 — TOTAL de contenedores del jugador
                 // Suma: genérico + común + raro + legendario
                 // =========================================================
                 $totalContainers = $this->astroio_getTotalContainers(
@@ -805,7 +805,7 @@ abstract class AbstractGamePage
                 // ===== FIN ASTROIO CONTENEDORES =====
 
                 // =========================================================
-                // 🆕 AstroIO — Sistema de Doble Riel (Nacional / Internacional)
+                // AstroIO — Sistema de Doble Riel (Nacional / Internacional)
                 // Ahora UNTX-20 es global y se lee directo de $USER
                 // =========================================================
                 $metodo_retiro = isset($USER['metodo_retiro']) ? $USER['metodo_retiro'] : 'CUP';
@@ -839,7 +839,7 @@ abstract class AbstractGamePage
                 } catch (Exception $e) {
                         // Silencioso
                 }
-                // ✅ AstroIO v1.3 — Fusionar datos del Torneo + combinados
+                // AstroIO v1.3 — Fusionar datos del Torneo + combinados
                 $pveData = $this->astroio_mergePveData($pveData);
                 // ===== FIN ASTROIO PvE =====
 
@@ -903,7 +903,7 @@ abstract class AbstractGamePage
                 // ===== FIN ASTROIO PvP =====
 
                 // =========================================================
-                // ✅ AstroIO v1.2 — Detección global de flotas entrantes
+                // AstroIO v1.2 — Detección global de flotas entrantes
                 // Se ejecuta en TODAS las páginas del juego (no solo galaxia)
                 // Alimenta el bloque de alertas de la sidebar izquierda.
                 // Misiones:
@@ -984,9 +984,32 @@ abstract class AbstractGamePage
                 // ═══ AstroIO: datos del submenú del avatar (foto 1: datos, puntos, billetera, idioma) ═══
                 self::astroio_ensureAvatarColumn();
                 $UserPoints = 0;
+                $UserRank   = 0;
                 try {
-                        $UserPoints = (int) $db->selectSingle('SELECT total_points FROM %%STATPOINTS%% WHERE id_owner = :uid AND stat_type = 1', array(':uid' => $USER['id']), 'total_points');
+                        // v3.2: también traemos total_rank -> "Posición" del menú del
+                        // avatar = lugar del jugador en la tabla de estadísticas.
+                        $UserRow = $db->selectSingle('SELECT total_points, total_rank FROM %%STATPOINTS%% WHERE id_owner = :uid AND stat_type = 1', array(':uid' => $USER['id']));
+                        if (is_array($UserRow)) {
+                                $UserPoints = (int) $UserRow['total_points'];
+                                $UserRank   = (int) $UserRow['total_rank'];
+                        }
                 } catch (Exception $e) {}
+
+                // v3.2 — Monedas de Guerra (saldo de la tienda WAR) para el menú
+                $warMonedas = 0;
+                $warPuntos  = 0;
+                try {
+                        // v3.3: también los Puntos War (acumulados de las guerras)
+                        $prefijoWar = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
+                        $warRow = $db->selectSingle('SELECT monedas, puntos FROM `' . $prefijoWar . 'war_points` WHERE user_id = :uid LIMIT 1', array(':uid' => (int) $USER['id']));
+                        if (is_array($warRow)) {
+                                $warMonedas = (int) $warRow['monedas'];
+                                $warPuntos  = (int) $warRow['puntos'];
+                        }
+                } catch (Exception $e) {
+                        $warMonedas = 0;
+                        $warPuntos  = 0;
+                }
 
                 $this->assign(array(
                         'AIO_AVATAR_DEF'        => self::ASTROIO_DEFAULT_AVATAR,
@@ -1020,20 +1043,26 @@ abstract class AbstractGamePage
                         'onlineNow'                     => $onlineNow,
                         'totalCount'            => $totalCount,
                         'ntx20'                         => isset($USER['ntx20']) ? (int)$USER['ntx20'] : 0,
+                        // v3.2 — Saldo de Monedas de Guerra (tienda WAR) para el menú
+                        'warMonedas'            => $warMonedas,
+                        // v3.3 — Puntos War acumulados (recurso de la barra superior)
+                        'warPuntos'                     => $warPuntos,
+                        // v3.2 — Posición del jugador en la tabla de estadísticas (rank)
+                        'userRank'                      => $UserRank,
                         // v6.2 — Posición actual del jugador para el menú del avatar
                         'planetCoords'          => '[' . (int)$PLANET['galaxy'] . ':' . (int)$PLANET['system'] . ':' . (int)$PLANET['planet'] . ']',
-                        // ✅ AstroIO v1.6 — Total de contenedores (genérico + común + raro + legendario)
+                        // AstroIO v1.6 — Total de contenedores (genérico + común + raro + legendario)
                         'containers'            => $totalContainers,
-                        // 🆕 AstroIO — Doble Riel (Nacional / Internacional)
+                        // AstroIO — Doble Riel (Nacional / Internacional)
                         'metodo_retiro'     => $metodo_retiro,
                         'untx20'            => $untx20,
                         'pve'                           => $pveData,
                         'pvp'                           => $pvpData,
-                        // ✅ AstroIO v1.2 — Alertas globales de flotas entrantes
+                        // AstroIO v1.2 — Alertas globales de flotas entrantes
                         'globalAlerts'          => $globalAlerts,
-                        // ✅ AstroIO v1.7 — Mini Torneos (contador global)
+                        // AstroIO v1.7 — Mini Torneos (contador global)
                         'tourneyEnd'            => $this->astroio_getTourneyEnd(),
-                        // ✅ AstroIO v1.8 — Versión dinámica
+                        // AstroIO v1.8 — Versión dinámica
                         'gameVersion'           => $this->astroio_getVersionFromChangelog(),
                 ));
         }
@@ -1078,7 +1107,7 @@ abstract class AbstractGamePage
                         'Offset'                        => $dateTimeUser->getOffset() - $dateTimeServer->getOffset(),
                         'queryString'           => $this->getQueryString(),
                         'themeSettings'         => $THEME->getStyleSettings(),
-                        // ✅ AstroIO v1.8 — Versión dinámica (para que esté disponible siempre)
+                        // AstroIO v1.8 — Versión dinámica (para que esté disponible siempre)
                         'gameVersion'           => $this->astroio_getVersionFromChangelog(),
                 ));
         }

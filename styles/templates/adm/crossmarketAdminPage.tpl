@@ -54,18 +54,18 @@ select option { background:#0f172a; color:#cbd5e1 }
     
     {if $FEEDBACK_OK}
         <div style="background: rgba(74,255,136,0.15); border: 1px solid #4aff88; color: #4aff88; padding: 10px; border-radius: 8px; margin-bottom: 20px; font-weight: bold;">
-            ✅ {$FEEDBACK_OK}
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> {$FEEDBACK_OK}
         </div>
     {/if}
 
     <div class="astrocrossa_panel">
-        <div class="astrocrossa_title">🌐 Panel de Control — Mercado Cruzado</div>
+        <div class="astrocrossa_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Panel de Control — Mercado Cruzado</div>
         
         <!-- Pestañas (Usamos JavaScript simple para cambiar de vista) -->
         <div class="astrocrossa_tabs">
-            <div class="astrocrossa_tab active" onclick="showTab('dashboard')">📊 Dashboard</div>
-            <div class="astrocrossa_tab" onclick="showTab('rebalance')">⚖️ Conciliación QvaPay</div>
-            <div class="astrocrossa_tab" onclick="showTab('history')">📜 Historial y Órdenes</div>
+            <div class="astrocrossa_tab active" onclick="showTab('dashboard')"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Dashboard</div>
+            <div class="astrocrossa_tab" onclick="showTab('rebalance')"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="M7 21h10"/></svg> Conciliación QvaPay</div>
+            <div class="astrocrossa_tab" onclick="showTab('history')"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial y Órdenes</div>
         </div>
 
         <!-- ═══════════════════════════════════════════════════════════ -->
@@ -92,7 +92,7 @@ select option { background:#0f172a; color:#cbd5e1 }
             </div>
 
             <div class="astrocrossa_card" style="text-align: left; padding: 20px;">
-                <h3 style="color: #fbbf24;">💳 Tasa de Cambio Actual (QvaPay)</h3>
+                <h3 style="color: #fbbf24;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Tasa de Cambio Actual (QvaPay)</h3>
                 <p style="font-size: 24px; font-weight: bold; color: #fff; margin: 10px 0;">
                     1 USD = {$tasa_qvapay} CUP
                 </p>
@@ -150,7 +150,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                     </div>
 
                     <button type="submit" class="astrocrossa_btn astrocrossa_btn--cyan" style="padding: 10px 20px; font-size: 13px;">
-                        💾 Registrar Movimiento y Actualizar Reservas
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Registrar Movimiento y Actualizar Reservas
                     </button>
                 </form>
             </div>
@@ -174,7 +174,7 @@ select option { background:#0f172a; color:#cbd5e1 }
                                     <td>{$re.admin_name}</td>
                                     <td>
                                         <span style="color: #ef4444;">-{$re.amount_from} {$re.from_currency}</span> 
-                                        <span style="color: #94a3b8;">➜</span> 
+                                        <span style="color: #94a3b8;"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span> 
                                         <span style="color: #4aff88;">+{$re.amount_to} {$re.to_currency}</span>
                                     </td>
                                     <td style="color: #94a3b8;">{$re.note}</td>

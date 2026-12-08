@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.1 (Mini Torneos):
+ * AstroIO v1.1 (Mini Torneos):
  *   - Enganche a tournement() al encontrar Materia Oscura en misión a la Luna
  *       → Torneo 1 (más MO, cuenta expe + Luna)
  *       → Torneo 5 (misión exitosa)

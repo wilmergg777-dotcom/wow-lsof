@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pvp.arena.view.tpl === *}
 {literal}
 <style>
@@ -78,7 +83,7 @@
     letter-spacing: 1px;
 }
 
-/* ─── 🆕 BALANCE BADGE (riel del jugador) ───────────────── */
+/* ─── BALANCE BADGE (riel del jugador) ───────────────── */
 .astropvp_balance_box {
     max-width: 900px;
     margin: 0 auto 18px;
@@ -483,20 +488,20 @@
 
 <div class="astropvp_arena_wrap">
 	<h1 class="astropvp_arena_title">
-		🏟️ Arena #{$arena.id}
+		<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arena #{$arena.id}
 	</h1>
 
-	{* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
+	{* BADGE DE SALDO DEL RIEL DEL JUGADOR *}
 	<div class="astropvp_balance_box">
 		<span class="astropvp_balance_badge">
-			💲 Tu saldo: <b>{$saldo_actual|number_format}</b>
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_actual|number_format}</b>
 			<span class="moneda">{$moneda}</span>
 		</span>
 	</div>
 
 	<div class="astropvp_arena_back_wrap">
 		<a href="game.php?page=pvp&mode=arenas" class="astropvp_arena_back">
-			← Volver a arenas
+			<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver a arenas
 		</a>
 	</div>
 
@@ -524,7 +529,7 @@
 
 	{* JUGADORES *}
 	<div class="astropvp_arena_players_panel">
-		<h2 class="astropvp_arena_players_title">👥 Jugadores</h2>
+		<h2 class="astropvp_arena_players_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> Jugadores</h2>
 
 		<div class="astropvp_arena_teams_grid">
 
@@ -536,31 +541,31 @@
 					{if $p.team == 0}
 						<div class="astropvp_arena_player{if $p.user_id == $my_user_id} is_me{/if}">
 							<div class="astropvp_arena_player_name">
-								<span class="icon">{if $p.user_id == $my_user_id}👤{else}⚔️{/if}</span>
+								<span class="icon">{if $p.user_id == $my_user_id}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg>{/if}</span>
 								{$p.username}
-								{if $p.is_leader == 1}<span class="leader">👑</span>{/if}
+								{if $p.is_leader == 1}<span class="leader"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg></span>{/if}
 							</div>
 
 							{if $p.main_planet_id}
 								<div class="astropvp_arena_player_planet_name">
-									🌍 <span class="name">{$p.planet_name}</span>
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span class="name">{$p.planet_name}</span>
 								</div>
 								<div class="astropvp_arena_player_coords">
-									📍 [{$p.galaxy}:{$p.system}:{$p.planet}]
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> [{$p.galaxy}:{$p.system}:{$p.planet}]
 								</div>
 
 								{if $p.user_id == $my_user_id}
 									<span class="astropvp_arena_player_tag_me">
-										📍 Tú
+										<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Tú
 									</span>
 								{elseif $arena.status == 'active' || $arena.status == 'extra_time'}
 									<a href="game.php?page=fleetTable&galaxy={$p.galaxy}&system={$p.system}&planet={$p.planet}&planettype={$p.planet_type}&target_mission=1"
 									   class="astropvp_arena_btn_attack">
-										🚀 Atacar
+										<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Atacar
 									</a>
 								{/if}
 							{else}
-								<div class="astropvp_arena_player_no_planet">⚠️ Sin planeta principal</div>
+								<div class="astropvp_arena_player_no_planet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Sin planeta principal</div>
 							{/if}
 						</div>
 					{/if}
@@ -575,31 +580,31 @@
 					{if $p.team == 1}
 						<div class="astropvp_arena_player{if $p.user_id == $my_user_id} is_me{/if}">
 							<div class="astropvp_arena_player_name">
-								<span class="icon">{if $p.user_id == $my_user_id}👤{else}⚔️{/if}</span>
+								<span class="icon">{if $p.user_id == $my_user_id}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg>{/if}</span>
 								{$p.username}
-								{if $p.is_leader == 1}<span class="leader">👑</span>{/if}
+								{if $p.is_leader == 1}<span class="leader"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg></span>{/if}
 							</div>
 
 							{if $p.main_planet_id}
 								<div class="astropvp_arena_player_planet_name">
-									🌍 <span class="name">{$p.planet_name}</span>
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span class="name">{$p.planet_name}</span>
 								</div>
 								<div class="astropvp_arena_player_coords">
-									📍 [{$p.galaxy}:{$p.system}:{$p.planet}]
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> [{$p.galaxy}:{$p.system}:{$p.planet}]
 								</div>
 
 								{if $p.user_id == $my_user_id}
 									<span class="astropvp_arena_player_tag_me">
-										📍 Tú
+										<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Tú
 									</span>
 								{elseif $arena.status == 'active' || $arena.status == 'extra_time'}
 									<a href="game.php?page=fleetTable&galaxy={$p.galaxy}&system={$p.system}&planet={$p.planet}&planettype={$p.planet_type}&target_mission=1"
 									   class="astropvp_arena_btn_attack">
-										🚀 Atacar
+										<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Atacar
 									</a>
 								{/if}
 							{else}
-								<div class="astropvp_arena_player_no_planet">⚠️ Sin planeta principal</div>
+								<div class="astropvp_arena_player_no_planet"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Sin planeta principal</div>
 							{/if}
 						</div>
 					{/if}
@@ -610,7 +615,7 @@
 		{* DAÑO POR EQUIPO *}
 		{if $arena.status == 'active' || $arena.status == 'extra_time' || $arena.status == 'finished'}
 			<div class="astropvp_arena_damage">
-				<h3 class="astropvp_arena_damage_title">💥 Daño acumulado</h3>
+				<h3 class="astropvp_arena_damage_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg> Daño acumulado</h3>
 				<div class="astropvp_arena_damage_grid">
 					<div class="astropvp_arena_damage_item team0">
 						<div class="astropvp_arena_damage_label">Equipo 0</div>
@@ -631,7 +636,7 @@
 			<form method="POST" action="game.php?page=pvp&mode=claimPrize" style="display: inline;">
 				<input type="hidden" name="arena_id" value="{$arena.id}">
 				<button type="submit" class="astropvp_arena_btn_claim">
-					🎁 Reclamar premio ({$arena.prize_individual_fmt} {$moneda})
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Reclamar premio ({$arena.prize_individual_fmt} {$moneda})
 				</button>
 			</form>
 
@@ -649,10 +654,12 @@
 			<form method="POST" action="game.php?page=pvp&mode=cancelArena" style="display: inline;">
 				<input type="hidden" name="arena_id" value="{$arena.id}">
 				<button type="submit" class="astropvp_arena_btn_cancel" onclick="return confirm('¿Cancelar esta arena? Se devolverá el {$moneda} a todos.');">
-					❌ Cancelar arena
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Cancelar arena
 				</button>
 			</form>
 		</div>
 	{/if}
 </div>
+</div>
+
 {/block}

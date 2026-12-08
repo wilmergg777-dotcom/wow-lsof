@@ -30,7 +30,7 @@ class ShowWalletPage extends AbstractGamePage
 
         $this->userId = (int)$USER['id'];
         
-        // 🆕 Leemos el método de retiro del usuario desde la BD
+        // Leemos el método de retiro del usuario desde la BD
         $this->metodoRetiro = $this->getMetodoRetiro();
 
         WalletHelper::ensureWallet($this->userId);
@@ -40,7 +40,7 @@ class ShowWalletPage extends AbstractGamePage
      * HELPERS INTERNOS
      * ════════════════════════════════════════════════════════════ */
 
-    // 🆕 Obtiene el método de retiro (CUP, QVAPAY o NULL)
+    // Obtiene el método de retiro (CUP, QVAPAY o NULL)
     private function getMetodoRetiro()
     {
         $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
@@ -56,7 +56,7 @@ class ShowWalletPage extends AbstractGamePage
         }
     }
 
-    // 🆕 Lee la configuración de QvaPay desde uni1_config
+    // Lee la configuración de QvaPay desde uni1_config
     private function getQvapayConfig()
     {
         $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
@@ -68,7 +68,7 @@ class ShowWalletPage extends AbstractGamePage
         }
     }
 
-    // 🆕 Revisa si el Admin habilitó la compra y/o el retiro
+    // Revisa si el Admin habilitó la compra y/o el retiro
     private function isQvapayEnabled($type = 'both')
     {
         $config = $this->getQvapayConfig();
@@ -161,17 +161,17 @@ class ShowWalletPage extends AbstractGamePage
     {
         global $USER;
 
-        // 🆕 Si es primera vez (NULL), lo mandamos a elegir el método
+        // Si es primera vez (NULL), lo mandamos a elegir el método
         if ($this->metodoRetiro === null) {
             $this->redirect('game.php?page=wallet&mode=elegir_metodo');
         }
 
-        // 🆕 Si es CUP, le exigimos datos bancarios. Si es QVAPAY, pasa directo.
+        // Si es CUP, le exigimos datos bancarios. Si es QVAPAY, pasa directo.
         if ($this->metodoRetiro === 'CUP') {
             $this->verificarDatosBancarios();
         }
 
-        // 🆕 Obtenemos el estado global de QvaPay desde uni1_config
+        // Obtenemos el estado global de QvaPay desde uni1_config
         $qvapay_compra_activa = $this->isQvapayEnabled('buy');
         $qvapay_retiro_activa = $this->isQvapayEnabled('withdraw');
 
@@ -212,7 +212,7 @@ class ShowWalletPage extends AbstractGamePage
         $maxActivas   = WalletHelper::MAX_SOLICITUDES_ACTIVAS;
         $puedeCrear   = ($countActivas < $maxActivas);
 
-        // 🆕 Leemos el cajón de Kyber que corresponde al método del usuario
+        // Leemos el cajón de Kyber que corresponde al método del usuario
         $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
         $db = Database::get();
         $fundRow = $db->selectSingle("SELECT kyber_banco_cup, kyber_banco_qvapay FROM ".$prefix."wallet_fund LIMIT 1");
@@ -226,7 +226,7 @@ class ShowWalletPage extends AbstractGamePage
             }
         }
         
-        // 🆕 FIX: El usuario ve el 100% de la liquidez real de su sistema
+        // FIX: El usuario ve el 100% de la liquidez real de su sistema
         $kyberBanco = $kyberBancoReal;
 
         $totalInvertido   = WalletHelper::getTotalInvertidoHistorico();
@@ -257,7 +257,7 @@ class ShowWalletPage extends AbstractGamePage
         $this->assign([
             'metodo_retiro'      => $this->metodoRetiro, 
             
-            // 🆕 Enviamos las variables al TPL
+            // Enviamos las variables al TPL
             'qvapay_compra_activa' => $qvapay_compra_activa,
             'qvapay_retiro_activa' => $qvapay_retiro_activa,
             
@@ -268,7 +268,7 @@ class ShowWalletPage extends AbstractGamePage
             'nxt20_bloqueado'    => number_format($nxt20Bloqueado, 0, ',', '.'),
             'nxt20_bloqueado_raw'=> $nxt20Bloqueado,
 
-            // 🆕 Aquí enviamos el Kyber real (sin el 30%)
+            // Aquí enviamos el Kyber real (sin el 30%)
             'kyber_banco'        => number_format($kyberBanco, 0, ',', '.'),
             'kyber_banco_raw'    => $kyberBanco,
             
@@ -309,7 +309,7 @@ class ShowWalletPage extends AbstractGamePage
      * ELECCIÓN DE MÉTODO (NUEVO)
      * ════════════════════════════════════════════════════════════ */
 
-    // 🆕 Muestra la pantalla de elección
+    // Muestra la pantalla de elección
     public function elegir_metodo()
     {
         if ($this->metodoRetiro !== null) {
@@ -318,7 +318,7 @@ class ShowWalletPage extends AbstractGamePage
         $this->display('page.wallet.elegir_retiro.tpl');
     }
 
-    // 🆕 Guarda la elección del usuario
+    // Guarda la elección del usuario
     public function guardar_metodo()
     {
         if ($this->metodoRetiro !== null) {
@@ -382,7 +382,7 @@ class ShowWalletPage extends AbstractGamePage
     {
         global $USER;
 
-        // 🆕 Verificamos que el admin tenga habilitada la compra
+        // Verificamos que el admin tenga habilitada la compra
         if (!$this->isQvapayEnabled('buy')) {
             $this->redirect('game.php?page=wallet&error='.urlencode('La compra por QvaPay está deshabilitada temporalmente.'));
         }
@@ -470,7 +470,7 @@ class ShowWalletPage extends AbstractGamePage
             $this->redirect('game.php?page=wallet&error='.urlencode('Tu método de retiro es CUP. No podés retirar por QvaPay.'));
         }
         
-        // 🆕 Verificamos que el admin tenga habilitado el retiro por QvaPay
+        // Verificamos que el admin tenga habilitado el retiro por QvaPay
         if (!$this->isQvapayEnabled('withdraw')) {
             $this->redirect('game.php?page=wallet&error='.urlencode('Los retiros por QvaPay están deshabilitados temporalmente.'));
         }
@@ -727,7 +727,7 @@ class ShowWalletPage extends AbstractGamePage
             $this->redirect('game.php?page=wallet&mode=setbankdata&error='.urlencode('Tarjeta y teléfono son obligatorios.'));
         }
 
-        // 🆕 FLUJO LIMPIO: Guardamos o actualizamos directo, sin solicitudes de cambio.
+        // FLUJO LIMPIO: Guardamos o actualizamos directo, sin solicitudes de cambio.
         $result = UserBankDataHelper::saveDatos(
             $this->userId, $tarjeta, $telefono, $titular, $banco
         );

@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.home.tpl === *}
 {literal}
 <style>
@@ -28,14 +33,14 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Home (panel principal)
    Prefijo: .astroalh_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, sub-secciones 10px)
      - Sub-secciones con borde cyan sutil + hover
      - Botones existentes con radius 8px + hover translateY
      - Wrapper padding 15px
      - IDs, names, Smarty, clases funcionales intactos
-     - 🆕 v3.1: Límite de miembros fijo a 7 e indicador visual de "LLENA".
+     - v3.1: Límite de miembros fijo a 7 e indicador visual de "LLENA".
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -327,7 +332,7 @@
 
     <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-flag"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
         <div class="aui_hero_title">
             <h2>{$LNG.al_your_ally}</h2>
             <div class="sub">Tu alianza: miembros, rango, banco y talentos</div>
@@ -373,12 +378,12 @@
 
         {* NUEVO: Acceso al Banco de Alianza *}
         <tr>
-            <th colspan="2">🏦 Banco de Alianza</th>
+            <th colspan="2"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Banco de Alianza</th>
         </tr>
         <tr>
             <td colspan="2" style="text-align:center; padding:10px;">
                 <a href="game.php?page=allianceBank" class="astroalh_bank_btn">
-                    🏦 Abrir Banco de la Alianza
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Abrir Banco de la Alianza
                 </a>
                 <div style="margin-top:6px; font-size:9.5px; color:#94a3b8;">
                     Deposita recursos y recibe bonuses para toda la alianza
@@ -388,12 +393,12 @@
 
         {* NUEVO: Acceso al Árbol de Talentos *}
         <tr>
-            <th colspan="2">🌳 Árbol de Talentos</th>
+            <th colspan="2"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M9 22h6"/></svg> Árbol de Talentos</th>
         </tr>
         <tr>
             <td colspan="2" style="text-align:center; padding:10px;">
                 <a href="game.php?page=allianceTalent" class="astroalh_talent_btn">
-                    🌳 Abrir Árbol de Talentos
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M12 15v7"/><path d="M9 22h6"/></svg> Abrir Árbol de Talentos
                 </a>
                 <div style="margin-top:6px; font-size:9.5px; color:#94a3b8;">
                     Elige 1 de 3 talentos por rango. Se sube con puntos de misiones de la alianza.
@@ -521,6 +526,8 @@
     {/if}
 
 </div>
+</div>
+
 </div>
 
 {/block}

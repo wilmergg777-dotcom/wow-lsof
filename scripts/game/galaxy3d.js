@@ -17,12 +17,14 @@
  *                                   5 retener, 7 COLONIZAR, 9 destruir luna,
  *                                   15 expedición, 32 asteroide
  *      Dialog.Playercard / Dialog.PM / Dialog.Buddy / OpenPopup (base.js)
- * Reglas visuales aprobadas en la maqueta (v3):
- *  - Dos tablas por defecto: GALAXIA 1-16 (posiciones del sistema) y
- *    PUNTUACIÓN (top del universo por puntos del juego). En móvil, pestañas.
- *  - Botón ♻ Reciclar SOLO si la posición tiene escombros (o asteroide 32).
- *  - Botón 🚀 Colonizar SOLO en posiciones libres (sin asteroides).
- *  - 🌙 Destruir luna SOLO si hay luna.
+ * Reglas visuales v2.4.34 (petición del propietario, maqueta aprobada):
+ *  - SIN cabecera superior y SIN panel de tablas: visor 3D a pantalla completa
+ *    con SOLO la barra de navegación G/S flotante arriba a la izquierda.
+ *  - El panel OBJETIVO (detalle + acciones reales) aparece SOLO al hacer clic
+ *    en un planeta; clic en el vacío lo desmarca y lo cierra. Sin auto-selección.
+ * - Botón Reciclar SOLO si la posición tiene escombros (o asteroide 32).
+ * - Botón Colonizar SOLO en posiciones libres (sin asteroides).
+ * - Destruir luna SOLO si hay luna.
  */
 (function () {
         'use strict';
@@ -69,13 +71,24 @@
                 }
                 return 'Ocupado';
         }
-        var CLIMA_EMOJI = {
-                despejado: '☀️', brisa_solar: '🌤️', viento_estelar: '🍃', cristalino: '✨',
-                niebla: '🌫️', tormenta_solar: '⚡', meteoros: '☄️', nebulosa: '💰',
-                plasma: '🌌', eclipse: '🌓', campo_mag: '🌀', aurora: '🌈',
-                agujero: '🕳️', singularidad: '⚫'
+        /* Iconos de clima dibujados por código (SVG mico, cero emojis) */
+        var CLIMA_ICON = {
+			despejado: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+			brisa_solar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg>',
+			viento_estelar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 10-10 3 6 2 12-3 17z"/><path d="M4 21c3-5 7-9 12-12"/></svg>',
+			cristalino: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg>',
+			niebla: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M6 12h13M4 16h15M8 20h9"/></svg>',
+			tormenta_solar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
+			meteoros: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="4.5"/><path d="M12 12 3 3"/><path d="M10 15H6M12.5 18.5 10 21M15 11V7M18 9l3-3"/></svg>',
+			nebulosa: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg>',
+			plasma: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>',
+			eclipse: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>',
+			campo_mag: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3 3 0 1 1 3 3 6 6 0 1 1-6-6 9 9 0 0 1 9 9"/></svg>',
+			aurora: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>',
+			agujero: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="4"/><path d="M4 13c0 2.6 3.6 4.5 8 4.5s8-1.9 8-4.5"/></svg>',
+			singularidad: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#111827"/></svg>',
         };
-        function climaEmoji(c) { return CLIMA_EMOJI[c] || '🌦️'; }
+        function climaEmoji(c) { return CLIMA_ICON[c] || '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg>'; }
 
         /* ================= UTILIDADES ================= */
         function mulberry32(a) {
@@ -313,6 +326,7 @@
                         new THREE.LineBasicMaterial({ color: 0x1e3a5f, transparent: true, opacity: 0.5 })
                 ));
         }
+        var spriteProfundo = null;
         (function anilloProfundo() {
                 var r = radioOrb(MAX_P) + 6, ptsD = [];
                 for (var i = 0; i <= 128; i++) {
@@ -325,11 +339,15 @@
                 );
                 lin.computeLineDistances();
                 escena.add(lin);
-                var sp = etiqueta('🛰 ESPACIO PROFUNDO · EXPEDICIONES (' + (MAX_P + 1) + ')', '#b06cff', 2.2);
-                sp.position.set(0, 3.2, r);
+                var sp = etiqueta(' ESPACIO PROFUNDO · EXPEDICIONES (' + (MAX_P + 1) + ')', '#b06cff', 2.2);
+                /* v2.4.34 fix: en (0, 3.2, +r) proyectaba FUERA de la vista de
+                   escritorio (y≈1155/900) — nunca se pudo clicar en PC. Al lado
+                   visible del anillo queda centrada arriba y clicable. */
+                sp.position.set(0, 5, -(r * 0.92));
                 sp.userData = { tipo: 'profundo' };
                 escena.add(sp);
                 objetivoSprites.push(sp);
+                spriteProfundo = sp;
         })();
 
         var selRing = new THREE.Mesh(
@@ -368,6 +386,9 @@
                 limpiar();
                 grupoSistema = new THREE.Group();
                 objetivoSprites = [];
+                /* v2.4.34 fix: re-añadir el sprite de ESPACIO PROFUNDO tras el reset,
+                   su clic es el único acceso a expediciones desde el rediseño */
+                if (spriteProfundo) objetivoSprites.push(spriteProfundo);
                 rayTargets = [];
                 var rng = mulberry32(estado.g * 3571 + estado.s * 101);
                 for (var k = 0; k < estado.filas.length; k++) {
@@ -405,9 +426,9 @@
                                         anilloPropio.rotation.x = Math.PI / 2;
                                         grupoOrb.add(anilloPropio);
                                 }
-                                if (f.inc === 'a') { // ataque entrante: anillo rojo pulsante + ⚔
+                                if (f.inc === 'a') { // ataque entrante: anillo rojo pulsante + 
                                         grupoOrb.add(anilloAlerta(radio, 0xff4488));
-                                        var etqA = etiqueta('⚔', '#ff4488', 0.9);
+                                        var etqA = etiqueta('', '#ff4488', 0.9);
                                         etqA.position.y = radio + 1.4;
                                         grupoOrb.add(etqA);
                                         f._pulso = grupoOrb.children[grupoOrb.children.length - 2];
@@ -445,7 +466,7 @@
                                         var gAst = mallaAsteroide(radio * 1.5, rng);
                                         gAst.scale.multiplyScalar(1.35);
                                         grupoOrb.add(gAst);
-                                        var etqG = etiqueta('⭐', '#00aaff', 1.0);
+                                        var etqG = etiqueta('', '#00aaff', 1.0);
                                         etqG.position.y = radio + 1.8;
                                         grupoOrb.add(etqG);
                                 }
@@ -456,7 +477,7 @@
                                         f._pulsoPve = grupoOrb.children[grupoOrb.children.length - 1];
                                         var pAst = mallaAsteroide(radio, rng);
                                         grupoOrb.add(pAst);
-                                        var txtPve = f.pve.st === 'alive' ? '☠' : (f.pve.st === 'regen' ? '⏳' : '✔');
+                                        var txtPve = f.pve.st === 'alive' ? '' : (f.pve.st === 'regen' ? '' : '✔');
                                         var etqP = etiqueta(txtPve, f.pve.st === 'alive' ? '#ff4d4d' : (f.pve.st === 'regen' ? '#ffc107' : '#4caf50'), 1.0);
                                         etqP.position.y = radio + 2.3;
                                         grupoOrb.add(etqP);
@@ -470,7 +491,7 @@
                                 ruina.userData = { tipo: 'ruinas', pos: f.pos };
                                 grupoOrb.add(ruina);
                                 rayTargets.push(ruina);
-                                var cala = etiqueta('💀', '#94a3b8', 0.8);
+                                var cala = etiqueta('', '#94a3b8', 0.8);
                                 cala.position.y = 1.0;
                                 grupoOrb.add(cala);
                                 if (f.ast) grupoOrb.add(mallaAsteroide(0.42, rng));
@@ -491,16 +512,13 @@
                                 rayTargets.push(mallaV);
                                 f._malla = mallaV; f._radio = radioV;
                                 texturaReal(DPATH + 'planeten/' + f.img + '.jpg', mallaV, true);
-                                var etqV = etiqueta('🚀', '#4aff88', 0.7);
+                                var etqV = etiqueta('', '#4aff88', 0.7);
                                 etqV.position.y = radioV + 1.2;
                                 grupoOrb.add(etqV);
                         }
                 }
                 escena.add(grupoSistema);
                 estado.construido = estado.g + ':' + estado.s;
-                pintarTabla();
-                pintarScore();
-                $('ag3d_tit_sistema').textContent = estado.g + ':' + estado.s;
                 $('ag3d_in_g').value = estado.g;
                 $('ag3d_in_s').value = estado.s;
                 try {
@@ -615,7 +633,7 @@
                         selRing.visible = true;
                         if (selLabel.parent) selLabel.parent.remove(selLabel);
                         f._grupo.add(selLabel);
-                        var txt = f.t === 'd' ? '🛰 ESPACIO PROFUNDO' : f.t === 'r' ? '💀 Ruinas' : f.t === 'e' ? '🚀 Posición libre' : (f.name + ' · ' + f.uname);
+                        var txt = f.t === 'd' ? ' ESPACIO PROFUNDO' : f.t === 'r' ? ' Ruinas' : f.t === 'e' ? ' Posición libre' : (f.name + ' · ' + f.uname);
                         redibujarEtiqueta(selLabel, txt, f.t === 'd' ? '#b06cff' : colorDe(f));
                         selLabel.position.set(0, (f._radio || 0.5) + 1.7, 0);
                         selLabel.visible = true;
@@ -629,13 +647,30 @@
                                 estado.seguir = reloj.elapsedTime + 2.8;
                         }
                 }
-                pintarTabla();
                 pintarDetalle();
-                if (esMovil()) { appEl.classList.add('det-open'); vistaRecorte(); }
+                /* v2.4.34 (petición del propietario): el panel OBJETIVO se abre en
+                   cuanto se marca un planeta, en PC y en móvil */
+                appEl.classList.add('det-open');
+                if (esMovil()) vistaRecorte();
+        }
+
+        /* v2.4.34 (petición del propietario): clic en el vacío desmarca el
+           planeta y cierra el panel OBJETIVO */
+        function deseleccionar() {
+                estado.sel = null;
+                if (selRing.parent) selRing.parent.remove(selRing);
+                if (selLabel.parent) selLabel.parent.remove(selLabel);
+                selRing.visible = false;
+                selLabel.visible = false;
+                appEl.classList.remove('det-open');
+                pintarDetalle();
         }
 
         /* ---------- picking ---------- */
         var ray = new THREE.Raycaster(), mouseV = new THREE.Vector2(), downXY = null;
+        /* v2.4.34 fix: los SPRITES (etiqueta de ESPACIO PROFUNDO) solo hacen hit
+           si el raycaster conoce la cámara (Sprite.raycast en three r128).
+           Con la tabla eliminada, el visor 3D es el único acceso a expediciones. */
         renderer.domElement.addEventListener('pointerdown', function (e) { downXY = { x: e.clientX, y: e.clientY }; });
         renderer.domElement.addEventListener('pointerup', function (e) {
                 if (!downXY) return;
@@ -646,117 +681,34 @@
                 mouseV.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                 mouseV.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
                 ray.setFromCamera(mouseV, camara);
+                ray.camera = camara; // v2.4.34 fix: requerido para intersectar sprites
                 var hits = ray.intersectObjects(rayTargets.concat(objetivoSprites), false);
                 if (hits.length) {
                         var u = hits[0].object.userData;
                         if (u.tipo === 'profundo') seleccionar(MAX_P + 1);
                         else if (u.pos) seleccionar(u.pos);
+                } else if (estado.sel) {
+                        deseleccionar();
                 }
         });
 
-        /* ================= TABLA 1: POSICIONES 1-16 ================= */
-        function filaHTML(f, sel) {
-                var cls = 'fila' + (f.own ? ' propio' : '') + (sel ? ' sel' : '') + (f.t === 'e' ? ' vacia' : '');
-                if (f.t === 'd') {
-                        return '<tr class="' + cls + '" data-pos="' + f.pos + '">' +
-                                '<td class="pos">' + f.pos + '</td><td>🛰 <b style="color:#b06cff">Espacio Profundo</b></td>' +
-                                '<td style="color:#8fa3bf">Expediciones</td><td class="pts">—</td><td class="rk">—</td></tr>';
-                }
-                if (f.t === 'r') {
-                        return '<tr class="' + cls + '" data-pos="' + f.pos + '">' +
-                                '<td class="pos">' + f.pos + '</td><td>💀 <span style="color:#6b7280">Ruinas</span>' + (f.ast ? ' <span class="ico" title="Asteroide">☄️</span>' : '') +
-                                (f.giant ? ' <span class="ico" title="Asteroide GIGANTE (reciclable)" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">⭐</span>' : '') +
-                                (f.pve ? pveIco(f) : '') + '</td>' +
-                                '<td style="color:#475569">—</td><td class="pts">—</td><td class="rk">—</td></tr>';
-                }
-                if (f.t === 'e') {
-                        return '<tr class="' + cls + '" data-pos="' + f.pos + '" title="Posición libre — clic para ver acciones">' +
-                                '<td class="pos">' + f.pos + '</td><td>' +
-                                // v2.4.16: imagen del planeta potencial (determinística)
-                                (f.img ? '<img class="thumb" src="' + DPATH + 'planeten/small/s_' + f.img + '.jpg" alt="" onerror="this.style.display=\'none\'"> ' : '') +
-                                (f.ast ? '☄️ <span style="color:#b08050">Asteroides</span>' : '🚀 <span style="color:#4aff88">Libre · colonizable</span>') +
-                                (f.giant ? ' <span class="ico" title="Asteroide GIGANTE (reciclable)" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">⭐</span>' : '') +
-                                (f.pve ? pveIco(f) : '') +
-                                // v2.4.17: reciclar y espiar DIRECTO desde la tabla (sin abrir el detalle)
-                                ((f.ast || f.giant) && !pveBloquea(f) ? ' <span class="ico" title="Reciclar asteroide" style="cursor:pointer;color:#fbbf24" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">♻️</span>' : '') +
-                                (f.ast && f.giant && pveBloquea(f) ? ' <span class="ico" title="Reciclaje bloqueado: NPC vivo" style="color:#ff4d4d">🔒</span>' : '') +
-                                ' <span class="ico" title="Espiar posición (campos, diámetro y temperatura)" style="cursor:pointer;color:#00e0ff" onclick="event.stopPropagation(); doitEmpty(6,' + estado.g + ',' + estado.s + ',' + f.pos + ');">👁️</span>' +
-                                '</td>' +
-                                '<td style="color:#475569">—</td><td class="pts">—</td><td class="rk">—</td></tr>';
-                }
-                var col = colorDe(f);
-                var mini = DPATH + 'planeten/small/s_' + f.img + '.jpg';
-                // v2.4.31 — el icono ♻️ de la tabla HUD solo se muestra si la
-                // misión 8 (reciclaje) está permitida (igual que el botón del
-                // panel de detalle). Si f.ms no viene, se mantiene como antes.
-                var debOk = (f.deb && (!f.ms || f.ms.indexOf(8) !== -1));
-                var icos = (f.luna ? '<span class="ico" title="Luna">🌙</span>' : '') +
-                        (debOk ? '<span class="ico" title="Reciclar escombros" style="cursor:pointer" onclick="event.stopPropagation(); doit(8,' + f.pid + ');">♻️</span>' : '') +
-                        (f.ast && !pveBloquea(f) ? '<span class="ico" title="Reciclar asteroide" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">☄️</span>' : (f.ast ? '<span class="ico" title="Asteroide (reciclaje bloqueado: NPC vivo)">🔒</span>' : '')) +
-                        (f.giant ? '<span class="ico" title="Asteroide GIGANTE (reciclable)" style="cursor:pointer" onclick="event.stopPropagation(); doitAst(' + estado.g + ',' + estado.s + ',' + f.pos + ');">⭐</span>' : '') +
-                        (f.pve ? pveIco(f) : '') +
-                        (f.inc === 'a' ? '<span class="ico" title="¡Ataque entrante!">⚔️</span>' : '') +
-                        (f.inc === 's' ? '<span class="ico" title="Espionaje entrante">👁️</span>' : '') +
-                        (f.inc === 't' ? '<span class="ico" title="Transporte entrante">📦</span>' : '') +
-                        (f.depo ? '<span class="ico" title="Depósito de alianza">🏦</span>' : '') +
-                        (f.clima ? '<span class="ico" title="Clima: ' + esc(f.clima.n) + '">' + climaEmoji(f.clima.c) + '</span>' : '');
-                var dot = '<span class="dot" style="background:' + col + ';color:' + col + '" title="' + esc(nombreEstado(f)) + '"></span>';
-                var tu = f.own ? '<span class="tu-chip">TÚ</span>' : '';
-                var al = f.ally ? ' <span class="tag-ally">[' + esc(f.ally.tag) + ']</span>' : '';
-                return '<tr class="' + cls + '" data-pos="' + f.pos + '" title="' + esc(nombreEstado(f)) + '">' +
-                        '<td class="pos">' + f.pos + '</td>' +
-                        '<td>' + dot + '<img class="thumb" src="' + mini + '" alt="" onerror="this.style.display=\'none\'"><b>' + esc(f.name) + '</b>' + icos + '</td>' +
-                        '<td><span style="color:' + col + '">' + esc(f.uname) + '</span>' + al + tu + '</td>' +
-                        '<td class="pts" title="' + fmt(f.pts) + ' puntos · ' + esc(f.act || '') + '">' + fmtCorto(f.pts) + '</td>' +
-                        '<td class="rk">#' + (f.rank || '-') + '</td></tr>';
-        }
-        function pintarTabla() {
-                var filas = estado.filas.slice();
-                if (estado.orden === 'pts') {
-                        filas.sort(function (a, b) {
-                                var pa = a.t === 'p' ? a.pts : -1, pb = b.t === 'p' ? b.pts : -1;
-                                if (a.t === 'd') pa = -2; if (b.t === 'd') pb = -2;
-                                return pb - pa;
-                        });
-                }
-                var html = '';
-                for (var i = 0; i < filas.length; i++) {
-                        html += filaHTML(filas[i], estado.sel && estado.sel.pos === filas[i].pos);
-                }
-                var tb = $('ag3d_tbody');
-                tb.innerHTML = html;
-                tb.querySelectorAll('tr[data-pos]').forEach(function (tr) {
-                        tr.addEventListener('click', function () { seleccionar(parseInt(tr.dataset.pos, 10)); });
-                });
-        }
+        /* v2.4.34: la tabla de posiciones del panel izquierdo se eliminó por
+           petición del propietario — el visor 3D y el panel OBJETIVO la sustituyen */
 
         function pveBloquea(f) { return !!(f.pve && f.pve.st === 'alive'); } // v2.4.17: NPC vivo = reciclaje bloqueado
-
-        /* v2.4.17 — icono del ASTEROIDE PVE con su estado (rojo/verde/amarillo).
-           vivo: clic = enviar ataque · derrotado: clic = reciclar escombros fantasma */
-        function pveIco(f) {
-                var p = f.pve;
-                if (p.st === 'alive') {
-                        return '<span class="ico" title="PVE: flota NPC VIVA — clic para ATACAR" style="cursor:pointer;color:#ff4d4d;text-shadow:0 0 6px rgba(255,77,77,.8)" onclick="event.stopPropagation(); window.location.href=\'game.php?page=fleetTable&galaxy=' + estado.g + '&system=' + estado.s + '&planet=' + f.pos + '&planettype=1&target_mission=1\';">☠️</span>';
-                }
-                if (p.st === 'regen') {
-                        return '<span class="ico" title="PVE: NPC regenerándose (reciclaje bloqueado)" style="color:#ffc107;text-shadow:0 0 6px rgba(255,193,7,.8)">⏳</span>';
-                }
-                return '<span class="ico" title="PVE: NPC derrotado — clic para RECICLAR" style="cursor:pointer;color:#4caf50;text-shadow:0 0 6px rgba(76,175,80,.8)" onclick="event.stopPropagation(); doit(8,' + p.ghost + ');">✔️</span>';
-        }
 
         /* v2.4.17 — bloque de detalle del ASTEROIDE PVE según su estado */
         function pveDetalle(f) {
                 var p = f.pve;
                 var h = '';
                 if (p.st === 'alive') {
-                        h += '<div class="kv"><span style="color:#ff4d4d">☠️ Asteroide PVE</span><b style="color:#ff4d4d">Flota NPC VIVA</b></div>' +
+                        h += '<div class="kv"><span style="color:#ff4d4d"> Asteroide PVE</span><b style="color:#ff4d4d">Flota NPC VIVA</b></div>' +
                                 '<p class="ag3d_nota">Hay que ATACAR primero para abrir el asteroide. El reciclaje está bloqueado.</p>';
                 } else if (p.st === 'regen') {
-                        h += '<div class="kv"><span style="color:#ffc107">⏳ Asteroide PVE</span><b style="color:#ffc107">NPC regenerándose</b></div>' +
+                        h += '<div class="kv"><span style="color:#ffc107"> Asteroide PVE</span><b style="color:#ffc107">NPC regenerándose</b></div>' +
                                 '<p class="ag3d_nota">La flota defensora vuelve el ' + fecha(p.regen) + '. Reciclaje bloqueado hasta derrotarla.</p>';
                 } else {
-                        h += '<div class="kv"><span style="color:#4caf50">✔️ Asteroide PVE</span><b style="color:#4caf50">NPC derrotado · RECICLABLE</b></div>' +
+                        h += '<div class="kv"><span style="color:#4caf50">✔ Asteroide PVE</span><b style="color:#4caf50">NPC derrotado · RECICLABLE</b></div>' +
                                 '<p class="ag3d_nota">Primer reciclador: bonus + contenedor garantizado.</p>';
                 }
                 return h;
@@ -766,41 +718,12 @@
         function pveBotones(f) {
                 var p = f.pve;
                 if (p.st === 'alive') {
-                        return '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 1) + '">☠️ Atacar NPC</button>';
+                        return '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 1) + '"> Atacar NPC</button>';
                 }
                 if (p.st === 'regen') {
                         return '';
                 }
-                return '<button class="btn-accion acc-recic" data-doitghost="' + p.ghost + '">♻️ Reciclar PVE</button>';
-        }
-
-        /* ================= TABLA 2: PUNTUACIÓN (top del universo) ================= */
-        function pintarScore() {
-                var html = '';
-                estado.score.forEach(function (t) {
-                        html += '<tr class="fila" data-g="' + t.g + '" data-s="' + t.s + '" data-p="' + t.p + '" data-n="' + esc(t.uname) + '" title="Ir a [' + t.g + ':' + t.s + ':' + t.p + ']">' +
-                                '<td class="pos">#' + t.rank + '</td>' +
-                                '<td><span style="color:#ffa0a0">' + esc(t.uname) + '</span></td>' +
-                                '<td><span class="tag-ally">' + (t.ally ? '[' + esc(t.ally) + ']' : '—') + '</span></td>' +
-                                '<td class="pts" title="' + fmt(t.pts) + ' puntos">' + fmtCorto(t.pts) + '</td></tr>';
-                });
-                html += '<tr class="fila propio" id="ag3d_fila_yo" title="Ir a tu planeta [' + HOME.g + ':' + HOME.s + ':' + HOME.p + ']">' +
-                        '<td class="pos">#' + (estado.scoreMe.rank || '-') + '</td>' +
-                        '<td><span style="color:#4a9eff">' + esc(D0.meName || 'Tú') + '</span><span class="tu-chip">TÚ</span></td>' +
-                        '<td><span class="tag-ally">' + (D0.meAlly ? '[' + esc(D0.meAlly) + ']' : '—') + '</span></td>' +
-                        '<td class="pts" title="' + fmt(estado.scoreMe.pts) + ' puntos">' + fmtCorto(estado.scoreMe.pts) + '</td></tr>';
-                var tbS = $('ag3d_score_tbody');
-                tbS.innerHTML = html;
-                tbS.querySelectorAll('tr').forEach(function (tr) {
-                        tr.addEventListener('click', function () {
-                                if (tr.id === 'ag3d_fila_yo') { irHome(); return; }
-                                var g = parseInt(tr.dataset.g, 10), s = parseInt(tr.dataset.s, 10), p = parseInt(tr.dataset.p, 10);
-                                var nombre = tr.dataset.n;
-                                if (g === estado.g && s === estado.s) { seleccionar(p); return; }
-                                irA(g, s, p);
-                                toast('🏆 <b>' + esc(nombre) + '</b> → [' + g + ':' + s + ':' + p + ']');
-                        });
-                });
+                return '<button class="btn-accion acc-recic" data-doitghost="' + p.ghost + '"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Reciclar PVE</button>';
         }
 
         /* ================= PANEL DETALLE (acciones reales del juego) ================= */
@@ -824,24 +747,24 @@
                 if (f.t === 'd') {
                         html += '<div class="kv"><span>Zona</span><b style="color:#b06cff">Espacio Profundo</b></div>' +
                                 '<div class="kv"><span>Tipo</span><b>Expediciones (misión 15)</b></div>' +
-                                '<div class="acciones"><button class="btn-accion acc-exped" data-url="' + urlFleet(f.pos, 15) + '">🛰 Expedir</button></div>';
+                                '<div class="acciones"><button class="btn-accion acc-exped" data-url="' + urlFleet(f.pos, 15) + '"> Expedir</button></div>';
                 } else if (f.t === 'r') {
                         html += '<div class="kv"><span>Estado</span><b style="color:#6b7280">Ruinas</b></div>' +
                                 '<div class="kv"><span>Descripción</span><b>Planeta destruido</b></div>' +
-                                (f.ast ? '<div class="acciones"><button class="btn-accion acc-recic" data-doitast="1">♻️ Reciclar asteroide</button></div>' : '');
+                                (f.ast ? '<div class="acciones"><button class="btn-accion acc-recic" data-doitast="1"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Reciclar asteroide</button></div>' : '');
                 } else if (f.t === 'e') {
                         html += '<div class="kv"><span>Estado</span><b style="color:#475569">Posición libre</b></div>' +
                                 '<div class="kv"><span>Colonizable</span><b style="color:#4aff88">' + (f.ast && !f.giant ? 'No · solo reciclable' : 'Sí · pos ' + f.pos) + '</b></div>' +
-                                (f.ast ? '<div class="kv"><span style="color:#b08050">☄️ Campo de asteroides</span><b>Reciclable</b></div>' : '') +
+                                (f.ast ? '<div class="kv"><span style="color:#b08050"> Campo de asteroides</span><b>Reciclable</b></div>' : '') +
                                 // v2.4.17 — ASTEROIDE GIGANTE (Evento 1, cada 16 días)
-                                (f.giant ? '<div class="kv"><span style="color:#00aaff">⭐ Asteroide GIGANTE</span><b style="color:#00aaff">BONUS · se va ' + fecha(f.giant.expires) + '</b></div>' +
-                                        '<div class="kv"><span>💎 Metal / 💎 Cristal</span><b>' + fmt(f.giant.metal) + ' / ' + fmt(f.giant.crystal) + '</b></div>' +
-                                        '<div class="kv"><span>💧 Deuterio</span><b>' + fmt(f.giant.deuterium) + '</b></div>' : '') +
+                                (f.giant ? '<div class="kv"><span style="color:#00aaff"> Asteroide GIGANTE</span><b style="color:#00aaff">BONUS · se va ' + fecha(f.giant.expires) + '</b></div>' +
+                                        '<div class="kv"><span> Metal / Cristal</span><b>' + fmt(f.giant.metal) + ' / ' + fmt(f.giant.crystal) + '</b></div>' +
+                                        '<div class="kv"><span> Deuterio</span><b>' + fmt(f.giant.deuterium) + '</b></div>' : '') +
                                 '<div class="acciones">' +
-                                ((f.ast || f.giant) && !pveBloquea(f) ? '<button class="btn-accion acc-recic" data-doitast="1">♻️ Reciclar asteroide</button>' : '') +
-                                (!f.ast || f.giant ? '<button class="btn-accion acc-colon" data-url="' + urlFleet(f.pos, 7) + '">🚀 Colonizar</button>' : '') +
+                                ((f.ast || f.giant) && !pveBloquea(f) ? '<button class="btn-accion acc-recic" data-doitast="1"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Reciclar asteroide</button>' : '') +
+                                (!f.ast || f.giant ? '<button class="btn-accion acc-colon" data-url="' + urlFleet(f.pos, 7) + '"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Colonizar</button>' : '') +
                                 // v2.4.15/17 — ESPIAR posición sin colonizar (reporte: campos, diámetro, temperatura)
-                                '<button class="btn-accion acc-espia" data-spyempty="1">👁️ Espiar posición</button>' +
+                                '<button class="btn-accion acc-espia" data-spyempty="1"> Espiar posición</button>' +
                                 '</div>' +
                                 (f.pve ? pveDetalle(f) : '');
                 } else {
@@ -853,39 +776,39 @@
                                 (f.ally ? ' <span class="tag-ally">[' + esc(f.ally.tag) + ']</span>' : '') + (f.own ? ' <span class="tu-chip">TÚ</span>' : '') + '</span></div>' +
                                 '<div class="kv"><span>Estado</span><b class="est" style="color:' + col + '">' + esc(nombreEstado(f)) + '</b></div>' +
                                 '<div class="kv"><span>Puntos</span><b style="color:#fbbf24">' + fmt(f.pts) + ' · #' + (f.rank || '-') + '</b></div>' +
-                                (f.act ? '<div class="kv"><span>Actividad</span><b>🕒 ' + esc(f.act) + '</b></div>' : '') +
+                                (f.act ? '<div class="kv"><span>Actividad</span><b> ' + esc(f.act) + '</b></div>' : '') +
                                 (f.clima ? '<div class="kv"><span>Clima</span><b style="color:#00e0ff">' + climaEmoji(f.clima.c) + ' ' + esc(f.clima.n) + '</b></div>' : '') +
-                                (f.deb ? '<div class="kv"><span>♻️ Escombros</span><b style="color:#ffaa33">' + fmtCorto(f.deb.m) + ' M · ' + fmtCorto(f.deb.c) + ' C</b></div>' : '') +
-                                (f.luna ? '<div class="kv"><span>🌙 Luna</span><b><img class="thumb" src="' + DPATH + 'planeten/small/s_mond.jpg" alt="" onerror="this.style.display=\'none\'"> ' + fmt(f.luna.dia) + ' km</b></div>' : '') +
-                                (f.inc === 'a' ? '<div class="kv"><span style="color:#ff4488">⚔️ ¡Ataque entrante!</span><b style="color:#ff4488">Defiende</b></div>' : '') +
-                                (f.inc === 's' ? '<div class="kv"><span style="color:#ffaa33">👁️ Espionaje entrante</span><b style="color:#ffaa33">—</b></div>' : '') +
-                                (f.inc === 't' ? '<div class="kv"><span style="color:#4a9eff">📦 Transporte entrante</span><b style="color:#4a9eff">—</b></div>' : '');
+                                (f.deb ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Escombros</span><b style="color:#ffaa33">' + fmtCorto(f.deb.m) + ' M · ' + fmtCorto(f.deb.c) + ' C</b></div>' : '') +
+                                (f.luna ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> Luna</span><b><img class="thumb" src="' + DPATH + 'planeten/small/s_mond.jpg" alt="" onerror="this.style.display=\'none\'"> ' + fmt(f.luna.dia) + ' km</b></div>' : '') +
+                                (f.inc === 'a' ? '<div class="kv"><span style="color:#ff4488"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> ¡Ataque entrante!</span><b style="color:#ff4488">Defiende</b></div>' : '') +
+                                (f.inc === 's' ? '<div class="kv"><span style="color:#ffaa33"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> Espionaje entrante</span><b style="color:#ffaa33">—</b></div>' : '') +
+                                (f.inc === 't' ? '<div class="kv"><span style="color:#4a9eff"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Transporte entrante</span><b style="color:#4a9eff">—</b></div>' : '');
 
                         var btns = '';
                         if (f.own) {
-                                btns = '<button class="btn-accion acc-gestion" data-url="game.php?page=overview">🛠 Gestionar</button>' +
-                                        '<button class="btn-accion acc-gestion" data-url="game.php?page=fleetTable">🚀 Flotas</button>';
+                                btns = '<button class="btn-accion acc-gestion" data-url="game.php?page=overview"> Gestionar</button>' +
+                                        '<button class="btn-accion acc-gestion" data-url="game.php?page=fleetTable"> Flotas</button>';
                         } else {
-                                if (puede(6)) btns += '<button class="btn-accion acc-espia" data-doit="6" data-pid="' + f.pid + '">🕵 Espiar</button>';
-                                if (puede(1)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 1) + '">⚔ Atacar</button>';
-                                if (puede(3)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 3) + '">📦 Transportar</button>';
-                                if (puede(5)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 5) + '">🛡 Retener</button>';
+                                if (puede(6)) btns += '<button class="btn-accion acc-espia" data-doit="6" data-pid="' + f.pid + '"> Espiar</button>';
+                                if (puede(1)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 1) + '"> Atacar</button>';
+                                if (puede(3)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 3) + '"> Transportar</button>';
+                                if (puede(5)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 5) + '"> Retener</button>';
                                 if (puede(4)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 4) + '">↔ Desplegar</button>';
-                                if (f.deb && puede(8)) btns += '<button class="btn-accion acc-recic" data-doit="8" data-pid="' + f.pid + '">♻ Reciclar</button>';
-                                if (f.ast && !pveBloquea(f)) btns += '<button class="btn-accion acc-recic" data-doitast="1">☄️ Reciclar asteroide</button>';
-                                if (f.giant) btns += '<button class="btn-accion acc-recic" data-doitast="1">⭐ Reciclar GIGANTE</button>';
+                                if (f.deb && puede(8)) btns += '<button class="btn-accion acc-recic" data-doit="8" data-pid="' + f.pid + '"> Reciclar</button>';
+                                if (f.ast && !pveBloquea(f)) btns += '<button class="btn-accion acc-recic" data-doitast="1"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Reciclar asteroide</button>';
+                                if (f.giant) btns += '<button class="btn-accion acc-recic" data-doitast="1"> Reciclar GIGANTE</button>';
                                 if (f.pve) btns += pveBotones(f);
-                                if (f.luna && puede(9)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 9, 3) + '">🌙 Destruir luna</button>';
-                                if (puede(10)) btns += '<button class="btn-accion acc-ataca" data-url="game.php?page=galaxy&amp;action=sendMissle&amp;galaxy=' + estado.g + '&amp;system=' + estado.s + '&amp;planet=' + f.pos + '&amp;type=1">🚀 Misiles</button>';
-                                if (f.phx) btns += '<button class="btn-accion acc-espia" data-popup="game.php?page=phalanx&amp;galaxy=' + estado.g + '&amp;system=' + estado.s + '&amp;planet=' + f.pos + '&amp;planettype=1">🎯 Phalanx</button>';
-                                if (f.actBtns && f.actBtns.msg) btns += '<button class="btn-accion acc-gestion" data-dlg="pm" data-uid="' + f.uid + '">✉ Mensaje</button>';
-                                if (f.actBtns && f.actBtns.bud) btns += '<button class="btn-accion acc-gestion" data-dlg="buddy" data-uid="' + f.uid + '">🤝 Amigo</button>';
+                                if (f.luna && puede(9)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 9, 3) + '"> Destruir luna</button>';
+                                if (puede(10)) btns += '<button class="btn-accion acc-ataca" data-url="game.php?page=galaxy&amp;action=sendMissle&amp;galaxy=' + estado.g + '&amp;system=' + estado.s + '&amp;planet=' + f.pos + '&amp;type=1"> Misiles</button>';
+                                if (f.phx) btns += '<button class="btn-accion acc-espia" data-popup="game.php?page=phalanx&amp;galaxy=' + estado.g + '&amp;system=' + estado.s + '&amp;planet=' + f.pos + '&amp;planettype=1"> Phalanx</button>';
+                                if (f.actBtns && f.actBtns.msg) btns += '<button class="btn-accion acc-gestion" data-dlg="pm" data-uid="' + f.uid + '"> Mensaje</button>';
+                                if (f.actBtns && f.actBtns.bud) btns += '<button class="btn-accion acc-gestion" data-dlg="buddy" data-uid="' + f.uid + '"> Amigo</button>';
                         }
                         if (btns) html += '<div class="acciones">' + btns + '</div>';
                         if (!f.own && f.uid) {
-                                html += '<p class="ag3d_nota"><a href="#" data-dlg="pc" data-uid="' + f.uid + '">👤 Ver ficha del jugador</a>' +
-                                        ' · <a href="game.php?page=statistics&amp;who=1&amp;start=' + (f.rank || 1) + '">📊 Ver en estadísticas</a>' +
-                                        (f.ally && f.ally.id ? ' · <a href="game.php?page=alliance&amp;mode=info&amp;id=' + f.ally.id + '">🛡 Alianza</a>' : '') + '</p>';
+                                html += '<p class="ag3d_nota"><a href="#" data-dlg="pc" data-uid="' + f.uid + '"> Ver ficha del jugador</a>' +
+                                        ' · <a href="game.php?page=statistics&amp;who=1&amp;start=' + (f.rank || 1) + '"> Ver en estadísticas</a>' +
+                                        (f.ally && f.ally.id ? ' · <a href="game.php?page=alliance&amp;mode=info&amp;id=' + f.ally.id + '"> Alianza</a>' : '') + '</p>';
                         }
                 }
                 caja.innerHTML = html;
@@ -961,7 +884,7 @@
                 // y el ángulo de cámara (antes se reescalaba en cada sistema)
                 var mismaGalaxia = (g === estado.g);
                 estado.cargando = true;
-                toast('📡 Sistema <b>' + g + ':' + s + '</b>…');
+                toast(' Sistema <b>' + g + ':' + s + '</b>…');
                 jQuery.getJSON('game.php?page=galaxy&mode=fetch&galaxy=' + g + '&system=' + s, function (d) {
                         estado.cargando = false;
                         if (!d || d.ok !== true) {
@@ -1001,11 +924,11 @@
                         var posPropia = HOME.p;
                         for (var i = 0; i < estado.filas.length; i++) if (estado.filas[i].own) posPropia = estado.filas[i].pos;
                         seleccionar(posPropia);
-                        toast('🏠 Tu planeta <b>[' + HOME.g + ':' + HOME.s + ':' + posPropia + ']</b>');
+                        toast(' Tu planeta <b>[' + HOME.g + ':' + HOME.s + ':' + posPropia + ']</b>');
                         return;
                 }
                 irA(HOME.g, HOME.s, HOME.p);
-                toast('🏠 Volviendo a tu planeta <b>[' + HOME.g + ':' + HOME.s + ':' + HOME.p + ']</b>');
+                toast(' Volviendo a tu planeta <b>[' + HOME.g + ':' + HOME.s + ':' + HOME.p + ']</b>');
         }
 
         var appEl = $('ag3d_app');
@@ -1038,33 +961,10 @@
         $('ag3d_ir').addEventListener('click', ir);
         $('ag3d_in_s').addEventListener('keydown', function (e) { if (e.key === 'Enter') ir(); });
         $('ag3d_in_g').addEventListener('keydown', function (e) { if (e.key === 'Enter') ir(); });
-        $('ag3d_home').addEventListener('click', irHome);
-        // selector de vista: saltar a la tabla clásica conservando galaxia:sistema
-        $('ag3d_clasico').addEventListener('click', function () {
-                window.location.href = 'game.php?page=galaxy&vista=clasico&galaxy=' + estado.g + '&system=' + estado.s;
-        });
-        $('ag3d_ord_pos').addEventListener('click', function () {
-                estado.orden = 'pos';
-                this.classList.add('activo'); $('ag3d_ord_pts').classList.remove('activo');
-                pintarTabla();
-        });
-        $('ag3d_ord_pts').addEventListener('click', function () {
-                estado.orden = 'pts';
-                this.classList.add('activo'); $('ag3d_ord_pos').classList.remove('activo');
-                pintarTabla();
-        });
-        // móvil: pestañas para cambiar entre la tabla de galaxia y la de puntuación
-        $('ag3d_tab_gal').addEventListener('click', function () {
-                appEl.classList.remove('score-mv');
-                this.classList.add('activo'); $('ag3d_tab_score').classList.remove('activo');
-        });
-        $('ag3d_tab_score').addEventListener('click', function () {
-                appEl.classList.add('score-mv');
-                this.classList.add('activo'); $('ag3d_tab_gal').classList.remove('activo');
-        });
-        $('ag3d_tgl_pos').addEventListener('click', function () { appEl.classList.toggle('pos-off'); vistaRecorte(); });
-        $('ag3d_tgl_det').addEventListener('click', function () { appEl.classList.toggle('det-open'); vistaRecorte(); });
-        $('ag3d_back').addEventListener('click', function () { appEl.classList.remove('det-open'); vistaRecorte(); });
+
+        /* v2.4.34: sin botones MI PLANETA/CLÁSICO/POSICIONES/DETALLE ni órdenes de
+           tabla — la topbar verde y el panel rojo se eliminaron por petición del
+           propietario; el OBJETIVO se abre al hacer clic en un planeta */
 
         window.addEventListener('keydown', function (e) {
                 var tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -1082,15 +982,9 @@
         /* ================= ARRANQUE ================= */
         construir();
         pintarDetalle();
-        pintarScore();
         animar();
-        (function () {
-                var posPropia = HOME.p;
-                for (var i = 0; i < estado.filas.length; i++) if (estado.filas[i].own) posPropia = estado.filas[i].pos;
-                seleccionar(posPropia, esMovil()); // v2.4.18: en móvil, vista amplia al cargar (sin vuelo)
-        })();
-        if (esMovil()) appEl.classList.remove('det-open');
-
+        /* v2.4.34 (petición del propietario): SIN auto-selección al cargar — la
+           vista arranca limpia y el OBJETIVO solo aparece al hacer clic */
         }
 
         if (document.readyState === 'loading') {

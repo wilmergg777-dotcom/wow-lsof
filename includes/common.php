@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v2.4:
+ * FIX AstroIO v2.4:
  *   - Línea 159: game_disable == 0 → game_disable == 1 (lógica invertida)
  *     Antes bloqueaba el juego cuando estaba ABIERTO y lo dejaba pasar cuando estaba CERRADO.
  *   - Bloque de servidor cerrado: ahora redirige al login con sesión destruida
@@ -22,7 +22,7 @@
  *     "Trying to access array offset on value of type null").
  *     El mensaje de cierre se muestra desde ShowLoginPage.
  *
- * ✅ FIX AstroIO v2.5:
+ * FIX AstroIO v2.5:
  *   - Soporte para CRON externo (cron-job.org) sin sesión de usuario.
  *     Antes, cuando MODE === 'CRON' y no había cookie de sesión, se hacía
  *     HTTP::redirectTo('index.php?code=3') y el cron externo fallaba con 302.
@@ -31,14 +31,14 @@
  *     El cron interno (cronjob.php) sigue funcionando igual porque siempre
  *     tiene sesión válida de un jugador logueado.
  *
- * ✅ FIX AstroIO v2.6:
+ * FIX AstroIO v2.6:
  *   - Carga global de EventHelper al final del archivo.
  *     Antes, class.PlanetRessUpdate.php llamaba a class_exists('EventHelper')
  *     sin garantizar que la clase estuviera cargada → los hooks de
  *     get_resources, build_ships y research_techs fallaban silenciosamente.
  *     Ahora EventHelper se carga siempre en modo INGAME/ADMIN/CRON.
  *
- * ✅ FIX AstroIO v2.7 (este archivo):
+ * FIX AstroIO v2.7 (este archivo):
  *   - Soporte CLI completo para el cron externo por crontab SSH.
  *     El problema: en CLI, cuando MODE === 'CRON' y algo falla en la
  *     comprobación de versión de BD (por ejemplo, DB_VERSION_REQUIRED
@@ -115,7 +115,7 @@ if (MODE === 'INSTALL')
 }
 
 // ═══════════════════════════════════════════════════════════════
-// ✅ FIX AstroIO v2.7: verificación de config.php con soporte CLI
+// FIX AstroIO v2.7: verificación de config.php con soporte CLI
 // ═══════════════════════════════════════════════════════════════
 // En CLI no tiene sentido hacer un redirect HTTP (no hay navegador).
 // Si falta config.php, imprimimos un error claro por consola.
@@ -128,7 +128,7 @@ if(!file_exists('includes/config.php') || filesize('includes/config.php') === 0)
 }
 
 // ═══════════════════════════════════════════════════════════════
-// ✅ FIX AstroIO v2.7: catch Throwable + soporte CLI en upgrade
+// FIX AstroIO v2.7: catch Throwable + soporte CLI en upgrade
 // ═══════════════════════════════════════════════════════════════
 // Antes:
 //   - catch (Exception $e) → NO capturaba los "Error" de PHP 7/8
@@ -188,7 +188,7 @@ if (MODE === 'INGAME' || MODE === 'ADMIN' || MODE === 'CRON')
 	$session	= Session::load();
 
 	// ═══════════════════════════════════════════════════════════
-	// ✅ FIX AstroIO v2.5: soporte para CRON externo (cron-job.org)
+	// FIX AstroIO v2.5: soporte para CRON externo (cron-job.org)
 	// Cuando MODE === 'CRON' y NO hay sesión (porque cron-job.org
 	// no envía cookies), cargamos el primer administrador como
 	// usuario de sistema para que los cronjobs puedan ejecutarse.
@@ -260,14 +260,14 @@ if (MODE === 'INGAME' || MODE === 'ADMIN' || MODE === 'CRON')
 	$LNG->includeData(array('L18N', 'INGAME', 'TECH', 'CUSTOM'));
 	$THEME->setUserTheme($USER['dpath']);
 	
-	// ✅ FIX v2.4: Si el servidor está cerrado y el usuario es jugador normal,
+	// FIX v2.4: Si el servidor está cerrado y el usuario es jugador normal,
 	// destruimos su sesión y lo mandamos al login.
 	// El mensaje de cierre se muestra desde ShowLoginPage, donde el motivo
 	// (close_reason) se ve limpio, sin errores de PHP.
-	// ⚠️ NO se usa ShowErrorPage::printError() aquí porque crashea con
+	// NO se usa ShowErrorPage::printError() aquí porque crashea con
 	// "Trying to access array offset on value of type null" al no estar
 	// $PLANET ni $USER['PLANETS'] cargados todavía.
-	// ⚠️ En modo CRON (sistema) NO aplicamos esta restricción, porque si no
+	// En modo CRON (sistema) NO aplicamos esta restricción, porque si no
 	// el cron externo se bloquearía cuando el juego esté cerrado por mantenimiento.
 	if($config->game_disable == 1 && $USER['authlevel'] == AUTH_USR && MODE !== 'CRON') {
 		$session->delete();
@@ -338,7 +338,7 @@ elseif(MODE === 'CHAT')
 }
 
 // ============================================
-// ✅ FIX AstroIO v2.6
+// FIX AstroIO v2.6
 // ASTROIO - Cargar EventHelper globalmente
 // ------------------------------------------------------------
 // Garantiza que class_exists('EventHelper') funcione en

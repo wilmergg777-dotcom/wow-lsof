@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_alliance}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.alliance.admin.mangeApply.tpl === *}
 {literal}
 <style>
@@ -28,13 +33,13 @@
 {* ═══════════════════════════════════════════════
    AstroIO v3.0 — Alianza · Admin · Solicitudes
    Prefijo: .astroalama_
-   Acento del módulo: 🟣 Púrpura (#8b5cf6)
+   Acento del módulo: Púrpura (#8b5cf6)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, radius 12px)
      - Tabla con header púrpura + hover
      - Wrapper padding 15px
      - foreach, foreachelse, links, colspan, Smarty intactos
-     - 🆕 v3.1: Aviso visual del límite máximo de 7 miembros.
+     - v3.1: Aviso visual del límite máximo de 7 miembros.
    ═══════════════════════════════════════════════ *}
 
 <style>
@@ -185,7 +190,7 @@
     <div class="astroalama_title">{$LNG.al_request_list}</div>
     
     <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid #fbbf24; border-left: 4px solid #fbbf24; border-radius: 8px; padding: 10px; margin-bottom: 15px; color: #fbbf24; font-size: 11px; font-weight: 600; text-align: center;">
-        ⚠️ Recuerda: El límite máximo de miembros de la alianza es de 7.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Recuerda: El límite máximo de miembros de la alianza es de 7.
     </div>
 
     <table class="astroalama_table">
@@ -209,6 +214,8 @@
     </table>
 
 </div>
+</div>
+
 </div>
 
 {/block}

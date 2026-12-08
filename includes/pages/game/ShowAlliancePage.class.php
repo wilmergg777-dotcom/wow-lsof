@@ -302,7 +302,7 @@ class ShowAlliancePage extends AbstractGamePage
 			)));
 		}
 
-		// 🆕 NUEVO: Validación estricta de límite de miembros
+		// NUEVO: Validación estricta de límite de miembros
 		if($allianceResult['ally_members'] >= MAX_ALLIANCE_MEMBERS)
 		{
 			$this->printMessage("Esta alianza ya ha alcanzado el límite máximo de ".MAX_ALLIANCE_MEMBERS." miembros.", array(array(
@@ -1179,7 +1179,7 @@ class ShowAlliancePage extends AbstractGamePage
 
 		if ($answer == 'yes')
 		{
-			// 🆕 NUEVO: Validación estricta antes de aceptar
+			// NUEVO: Validación estricta antes de aceptar
 			$memberCount = $db->selectSingle("SELECT COUNT(*) as count FROM %%USERS%% WHERE ally_id = :allianceId", array(':allianceId' => $this->allianceData['id']));
 			$currentMembers = (is_array($memberCount) && isset($memberCount['count'])) ? (int)$memberCount['count'] : 0;
 

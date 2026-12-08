@@ -44,28 +44,28 @@ function ShowBugReportAdmin()
     if (isset($_GET['msg'])) {
         switch ($_GET['msg']) {
             case 'aceptado':
-                $msgSuccess = '✅ Reporte aceptado correctamente.';
+                $msgSuccess = ' Reporte aceptado correctamente.';
                 break;
             case 'cancelado':
-                $msgSuccess = '✅ Reporte cancelado y eliminado.';
+                $msgSuccess = ' Reporte cancelado y eliminado.';
                 break;
             case 'solucionado':
-                $msgSuccess = '✅ Reporte marcado como solucionado.';
+                $msgSuccess = ' Reporte marcado como solucionado.';
                 break;
             case 'borrado':
-                $msgSuccess = '✅ Reporte borrado del sistema.';
+                $msgSuccess = ' Reporte borrado del sistema.';
                 break;
             case 'error_estado':
-                $msgError = '❌ El reporte no está en el estado correcto.';
+                $msgError = ' El reporte no está en el estado correcto.';
                 break;
             case 'error_motivo':
-                $msgError = '❌ El motivo es obligatorio (mínimo 5 caracteres).';
+                $msgError = ' El motivo es obligatorio (mínimo 5 caracteres).';
                 break;
             case 'error_no_encontrado':
-                $msgError = '❌ Reporte no encontrado.';
+                $msgError = ' Reporte no encontrado.';
                 break;
             case 'error_general':
-                $msgError = '❌ No se pudo completar la acción.';
+                $msgError = ' No se pudo completar la acción.';
                 break;
         }
     }

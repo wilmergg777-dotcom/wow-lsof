@@ -317,7 +317,7 @@ class PVPTournamentHelper
         $moneda  = PVPHelper::getCurrencyLabel($userId);
         $isIntl  = ($riel === 'QVAPAY');
 
-        // ✅ v3.8 — GATE atómico de cupo ANTES de cobrar (UPDATE condicional +
+        // v3.8 — GATE atómico de cupo ANTES de cobrar (UPDATE condicional +
         // rowCount): el check previo era lectura obsoleta — doble click creaba
         // DOS filas (la tabla no tiene UNIQUE en (tournament_id,user_id)),
         // cobraba DOS veces y saltaba el cupo.
@@ -372,7 +372,7 @@ class PVPTournamentHelper
                 array(':tid' => $tournamentId, ':uid' => $userId, ':now' => TIMESTAMP)
             );
         } catch (Exception $e) {
-            // ✅ v3.8 — Reembolso + liberar cupo si el INSERT falla
+            // v3.8 — Reembolso + liberar cupo si el INSERT falla
             $releaseSlot();
             PVPHelper::addRealAmount($userId, $realPaid, $riel, 'pvp_tournament_refund', 'Error al inscribir');
             if (!$isIntl) {
@@ -401,7 +401,7 @@ class PVPTournamentHelper
                 );
             }
         } catch (Exception $e) {
-            // ✅ v3.8 — Si el pool falla tras el INSERT, BORRAR la fila antes
+            // v3.8 — Si el pool falla tras el INSERT, BORRAR la fila antes
             // de reembolsar: antes quedaba inscrito con paid=1 (jugaría gratis)
             // y el pool nunca recibía su pago.
             try {
@@ -509,7 +509,7 @@ class PVPTournamentHelper
             $bankCol = $isIntl ? 'untx20' : 'ntx20';
             $p       = self::prefix();
 
-            // ✅ v3.8 — Descuento del banco con guard de saldo en el WHERE +
+            // v3.8 — Descuento del banco con guard de saldo en el WHERE +
             // rowCount: antes era check-then-act (SELECT sin lock) y dos
             // líderes concurrentes descontaban DOS veces dejando el banco en
             // negativo.
@@ -533,7 +533,7 @@ class PVPTournamentHelper
             }
         }
 
-        // ✅ v3.8 — GATE atómico de cupo (idéntico a registerPlayer)
+        // v3.8 — GATE atómico de cupo (idéntico a registerPlayer)
         self::db()->update(
             "UPDATE %%PVP_TOURNAMENTS%% SET `current_players` = `current_players` + 1
              WHERE `id` = :tid AND `status` = 'registration' AND `current_players` < `max_players`;",
@@ -571,7 +571,7 @@ class PVPTournamentHelper
                 )
             );
         } catch (Exception $e) {
-            // ✅ v3.8 — Liberar cupo + reembolsar según source
+            // v3.8 — Liberar cupo + reembolsar según source
             try {
                 self::db()->update(
                     "UPDATE %%PVP_TOURNAMENTS%% SET `current_players` = `current_players` - 1
@@ -610,7 +610,7 @@ class PVPTournamentHelper
                 );
             }
         } catch (Exception $e) {
-            // ✅ v3.8 — Pool fallido tras INSERT → borrar la fila antes de
+            // v3.8 — Pool fallido tras INSERT → borrar la fila antes de
             // reembolsar (antes quedaba inscrita jugando gratis).
             try {
                 self::db()->delete(
@@ -673,7 +673,7 @@ class PVPTournamentHelper
             return array('ok' => false, 'msg' => 'Faltan jugadores: ' . $current . '/' . $min . '.');
         }
 
-        // ✅ v3.8 — Lock atómico de cierre: solo el primer proceso pasa de
+        // v3.8 — Lock atómico de cierre: solo el primer proceso pasa de
         // 'registration' a 'running' (rowCount). Antes dos llamadas simultáneas
         // (cron + click) generaban el bracket DOS veces.
         self::db()->update(
@@ -688,7 +688,7 @@ class PVPTournamentHelper
         // Generar bracket (crea la ronda 1 con sus matches)
         self::generateBracket($tournamentId);
 
-        // ✅ v3.8 — NO llamar startNextRound() aquí: con la ronda 1 recién
+        // v3.8 — NO llamar startNextRound() aquí: con la ronda 1 recién
         // creada contaba "ganadores" de matches pendientes/bye → con 7
         // jugadores pagaba TODO el pool al jugador del bye, marcaba finished,
         // luego pisaba el estado a 'running' y al final pagaba OTRA VEZ
@@ -734,7 +734,7 @@ class PVPTournamentHelper
             return array('ok' => false, 'msg' => 'El torneo ya está cerrado.');
         }
 
-        // ✅ v3.8 — Lock atómico ANTES de reembolsar (rowCount): solo el
+        // v3.8 — Lock atómico ANTES de reembolsar (rowCount): solo el
         // primer proceso cancela. Antes dos runs del cron solapados pasaban
         // ambos el check de estado y reembolsaban DOS veces a todos.
         self::db()->update(
@@ -942,7 +942,7 @@ class PVPTournamentHelper
             return false;
         }
 
-        // ✅ v3.8 — GUARD: la última ronda debe estar COMPLETAMENTE resuelta
+        // v3.8 — GUARD: la última ronda debe estar COMPLETAMENTE resuelta
         // antes de avanzar. Antes se contaban ganadores de matches aún
         // 'pending': al cerrar inscripciones (ronda 1 recién creada), un bye
         // daba "1 ganador" → finishTournament pagaba TODO el pool al jugador
@@ -1104,7 +1104,7 @@ class PVPTournamentHelper
             $winner = self::determineMatchWinner((int) $m['id']);
 
             if ($winner === 'tie') {
-                // ✅ v3.8 — Empate = ambos ELIMINADOS. El comentario decía
+                // v3.8 — Empate = ambos ELIMINADOS. El comentario decía
                 // "pasan los dos" pero el código no eliminaba a nadie ni los
                 // avanzaba: quedaban en `remaining` y cobraban premios
                 // (posiciones 2/3) sin haber ganado nada.
@@ -1127,7 +1127,7 @@ class PVPTournamentHelper
             }
 
             if ($winner === 0) {
-                // No hubo actividad → ambos eliminados (✅ v3.8 — antes el
+                // No hubo actividad → ambos eliminados ( v3.8 — antes el
                 // comentario lo decía pero NO se eliminaba a nadie: quedaban
                 // en `remaining` cobrando premios).
                 $db->update(
@@ -1197,7 +1197,7 @@ class PVPTournamentHelper
             array(':mid' => $matchId)
         );
 
-        // ✅ v3.8 — Los attacker_id de pvp_tournament_attacks se remapean a
+        // v3.8 — Los attacker_id de pvp_tournament_attacks se remapean a
         // tournament_players.id vía findPlayerIdByUser. (Eliminado el bloque
         // muerto que precalculaba $dmg y $userMap sin usarlos — invitaba a
         // restaurar la lógica equivocada.)
@@ -1253,7 +1253,7 @@ class PVPTournamentHelper
 
         // Eliminar al perdedor
         if ($loser > 0) {
-            // ✅ v3.8 — Guardar el NÚMERO de ronda: antes se guardaba
+            // v3.8 — Guardar el NÚMERO de ronda: antes se guardaba
             // `round_id` (autoincrement de pvp_tournament_rounds, desplazado
             // entre torneos y con riesgo de overflow en la columna tinyint).
             $roundNumber = (int) $db->selectSingle(
@@ -1305,7 +1305,7 @@ class PVPTournamentHelper
         if (empty($t)) return false;
         if (in_array($t['status'], array('finished', 'cancelled'), true)) return false;
 
-        // ✅ v3.8 — LOCK atómico de pago ANTES de repartir (rowCount) + pools
+        // v3.8 — LOCK atómico de pago ANTES de repartir (rowCount) + pools
         // a 0 en el mismo UPDATE: antes el guard era check-then-act y los
         // pools nunca se ponían a 0 → dos invocaciones concurrentes pagaban
         // TODO el pool DOS veces.
@@ -1324,7 +1324,7 @@ class PVPTournamentHelper
             return false; // otro proceso ya pagó este torneo
         }
 
-        // ✅ v3.8 — Campeón = ganador del ÚLTIMO match de la ÚLTIMA ronda.
+        // v3.8 — Campeón = ganador del ÚLTIMO match de la ÚLTIMA ronda.
         // Antes era ORDER BY id DESC global: si la final quedó empatada o sin
         // actividad, coronaba y le pagaba al ganador de una semifinal anterior
         // (por id arbitrario).
@@ -1399,7 +1399,7 @@ class PVPTournamentHelper
             }
         }
 
-        // ✅ v3.8 — Fallback posición 1: si el campeón quedó eliminado o
+        // v3.8 — Fallback posición 1: si el campeón quedó eliminado o
         // descalificado (o winnerPlayerId=0 con bracket lleno), asignar el
         // primer `remaining` vivo para que el pool NO se destruya sin repartir
         // (antes el foreach de premios hacía continue y nadie cobraba).
@@ -1479,7 +1479,7 @@ class PVPTournamentHelper
             }
         }
 
-        // ✅ v3.8 — El cierre del torneo ya se hizo con el lock atómico de
+        // v3.8 — El cierre del torneo ya se hizo con el lock atómico de
         // arriba (status='finished' + pools a 0): el UPDATE final anterior
         // permitía que una segunda invocación repartiera de nuevo.
         PVPHelper::log('tournament', $tournamentId, 'finished', 0, array(

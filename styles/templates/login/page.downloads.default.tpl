@@ -205,96 +205,96 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
     <p class="astro-dl-subtitle">Elige cómo quieres conquistar la galaxia</p>
 
     <div class="astro-dl-web">
-        <a href="index.php" class="astro-dl-btn-web">🌐 Jugar Directo en el Navegador</a>
+        <a href="index.php" class="astro-dl-btn-web"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Jugar Directo en el Navegador</a>
         <p style="color: #64748b; font-size: 0.85rem; margin-top: 10px;">No necesitas descargar nada, juega al instante.</p>
     </div>
 
     <div class="astro-dl-grid">
         <!-- Opción Windows — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija en /launcher) -->
         <div class="astro-dl-card">
-            <h3>💻 Launcher Windows (PC)</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/><path d="M2 15h20" opacity="0"/><path d="M2 15h20"/></svg> Launcher Windows (PC)</h3>
 
             <div class="astro-dl-changelog">
                 {* ASTROIO v2.4.19 — versión real leída de apk/version.json (asignada en ShowDownloadsPage) *}
-                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v{$dl_version_launcher}</strong></p>
-                <p>⚙️ Versión: v{$dl_version_launcher}</p>
-                <p>🤖 Sistema: Windows</p>
-                <p>📱 Compatible: W7, W8, W8.1, W10 y W11</p>
-                <p>🛂 Desarrollo: @Holows</p>
-                <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
-                <p>♻️ <strong>Errores corregidos:</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v{$dl_version_launcher}</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Versión: v{$dl_version_launcher}</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M12 8V4"/><path d="M9 4h6"/></svg> Sistema: Windows</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Compatible: W7, W8, W8.1, W10 y W11</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M6 16c.6-1.5 1.5-2 2.5-2s1.9.5 2.5 2"/><path d="M14 9h4M14 13h4"/></svg> Desarrollo: @Holows</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg> Nota: Modo BETA, todavía en desarrollo.</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> <strong>Errores corregidos:</strong></p>
                 <ul>
                     <li>Reanudación de la interfaz.</li>
                     <li>Correcciones mínimas.</li>
                 </ul>
-                <p class="astro-dl-warning">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                <p class="astro-dl-warning"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s2.8-5 7-5 7 5 7 5-2.8 5-7 5-7-5-7-5z"/><circle cx="9" cy="12" r="2"/><path d="M15 9s2-2 5 0"/><path d="M15 12s2 4 6.5 3" opacity="0"/><path d="M15 12s.5 5 5 5" opacity="0"/><circle cx="17.5" cy="12" r="0" opacity="0"/></svg> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
             </div>
 
             {* ASTROIO v2.4.20 — ruta fija /launcher + disponibilidad *}
             {if $dl_ok_win}
             <a href="launcher/AstroIO-Launcher-windows" class="astro-dl-btn" download>Descargar para Windows</a>
             {else}
-            <span class="astro-dl-btn nodisp">⛔ No disponible por el momento</span>
+            <span class="astro-dl-btn nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> No disponible por el momento</span>
             {/if}
         </div>
 
         <!-- Opción Linux — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija en /launcher) -->
         <div class="astro-dl-card">
-            <h3>🐧 Launcher Linux (PC)</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="6" ry="9"/><circle cx="10" cy="9" r="0.8"/><circle cx="14" cy="9" r="0.8"/><path d="M10 15c1 1 3 1 4 0"/></svg> Launcher Linux (PC)</h3>
 
             <div class="astro-dl-changelog">
-                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v{$dl_version_launcher}</strong></p>
-                <p>⚙️ Versión: v{$dl_version_launcher}</p>
-                <p>🤖 Sistema: Linux</p>
-                <p>📱 Compatible: Distribuciones de 64 bits</p>
-                <p>🛂 Desarrollo: @Holows</p>
-                <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
-                <p>♻️ <strong>Errores corregidos:</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO Launcher v{$dl_version_launcher}</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Versión: v{$dl_version_launcher}</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M12 8V4"/><path d="M9 4h6"/></svg> Sistema: Linux</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Compatible: Distribuciones de 64 bits</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M6 16c.6-1.5 1.5-2 2.5-2s1.9.5 2.5 2"/><path d="M14 9h4M14 13h4"/></svg> Desarrollo: @Holows</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg> Nota: Modo BETA, todavía en desarrollo.</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> <strong>Errores corregidos:</strong></p>
                 <ul>
                     <li>Reanudación de la interfaz.</li>
                     <li>Correcciones mínimas.</li>
                 </ul>
-                <p class="astro-dl-warning">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                <p class="astro-dl-warning"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s2.8-5 7-5 7 5 7 5-2.8 5-7 5-7-5-7-5z"/><circle cx="9" cy="12" r="2"/><path d="M15 9s2-2 5 0"/><path d="M15 12s2 4 6.5 3" opacity="0"/><path d="M15 12s.5 5 5 5" opacity="0"/><circle cx="17.5" cy="12" r="0" opacity="0"/></svg> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
             </div>
 
             {* ASTROIO v2.4.20 — ruta fija /launcher + disponibilidad *}
             {if $dl_ok_linux}
             <a href="launcher/AstroIO-Launcher-linux" class="astro-dl-btn" download>Descargar para Linux</a>
             {else}
-            <span class="astro-dl-btn nodisp">⛔ No disponible por el momento</span>
+            <span class="astro-dl-btn nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> No disponible por el momento</span>
             {/if}
         </div>
 
         <!-- Opción Android APK — ASTROIO v2.4.20: cada descarga en su propio texto (ruta fija /apk) -->
         <div class="astro-dl-card">
-            <h3>📱 APK (Android)</h3>
+            <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> APK (Android)</h3>
 
             <div class="astro-dl-changelog">
-                <p>🚀 <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v{$dl_version_apk}</strong></p>
-                <p>⚙️ Versión: v{$dl_version_apk}</p>
-                <p>🤖 Sistema: Android</p>
-                <p>📱 Compatible: Android 5.0+</p>
-                <p>🛂 Desarrollo: @Holows</p>
-                <p>🗒 Nota: Modo BETA, todavía en desarrollo.</p>
-                <p>♻️ <strong>Errores corregidos:</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> <strong>¡NUEVA ACTUALIZACIÓN! — AstroIO v{$dl_version_apk}</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Versión: v{$dl_version_apk}</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M12 8V4"/><path d="M9 4h6"/></svg> Sistema: Android</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Compatible: Android 5.0+</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="10" r="2"/><path d="M6 16c.6-1.5 1.5-2 2.5-2s1.9.5 2.5 2"/><path d="M14 9h4M14 13h4"/></svg> Desarrollo: @Holows</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg> Nota: Modo BETA, todavía en desarrollo.</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> <strong>Errores corregidos:</strong></p>
                 <ul>
                     <li>Reanudación de la interfaz móvil.</li>
                     <li>Correcciones mínimas.</li>
                 </ul>
-                <p class="astro-dl-warning">👀 Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
+                <p class="astro-dl-warning"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s2.8-5 7-5 7 5 7 5-2.8 5-7 5-7-5-7-5z"/><circle cx="9" cy="12" r="2"/><path d="M15 9s2-2 5 0"/><path d="M15 12s2 4 6.5 3" opacity="0"/><path d="M15 12s.5 5 5 5" opacity="0"/><circle cx="17.5" cy="12" r="0" opacity="0"/></svg> Aviso importante: Por favor, eviten compartir este contenido. Este trabajo se hace exclusivamente para nuestra comunidad.</p>
             </div>
 
             {* ASTROIO v2.4.20 — ruta fija /apk + disponibilidad *}
             {if $dl_ok_apk}
             <a href="apk/AstroIO.apk" class="astro-dl-btn" download>Descargar APK</a>
             {else}
-            <span class="astro-dl-btn nodisp">⛔ No disponible por el momento</span>
+            <span class="astro-dl-btn nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> No disponible por el momento</span>
             {/if}
         </div>
     </div>
 
     <div class="astro-dl-qvapay">
-        <h3>💳 Recargas y Pagos con QvaPay</h3>
+        <h3><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Recargas y Pagos con QvaPay</h3>
         <p>Descarga la aplicación oficial de QvaPay para gestionar tus fondos, comprar recursos o adquirir mejoras en AstroIO de forma segura.</p>
         
         <a href="https://www.qvapay.com/app" target="_blank" class="astro-dl-qvapay-btn">Descargar App de QvaPay</a>

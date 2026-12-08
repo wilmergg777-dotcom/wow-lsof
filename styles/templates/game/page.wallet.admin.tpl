@@ -1,5 +1,10 @@
 {block name="title" prepend}Admin Wallet{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.admin.tpl === *}
 {literal}
 <style>
@@ -537,7 +542,7 @@
     {* ─── HEADER ─────────────────────────────────────────── *}
     <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-money-bill-alt"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg></div>
         <div class="aui_hero_title">
             <h2>Panel de Administraci&oacute;n del Banco</h2>
             <div class="sub">Admin: <b>{$username}</b></div>
@@ -548,110 +553,110 @@
     {* ─── ALERTA DATOS BANCARIOS ─────────────────────────── *}
     {if !$tiene_datos_banco}
         <div class="wallet-bank-alert">
-            <span>⚠️ No tenés datos bancarios cargados. No podrás tomar solicitudes.</span>
-            <a href="game.php?page=walletadmin&mode=setbankdata">Cargar ahora →</a>
+            <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> No tenés datos bancarios cargados. No podrás tomar solicitudes.</span>
+            <a href="game.php?page=walletadmin&mode=setbankdata">Cargar ahora <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
     {/if}
 
     {* ─── FEEDBACK ───────────────────────────────────────── *}
     {if $feedback_ok != ''}
         <div class="wallet-msg-ok">
-            {if $feedback_ok == 'datos_guardados'}✅ Datos bancarios guardados correctamente.
-            {elseif $feedback_ok == 'solicitud_tomada'}✅ Solicitud tomada. Los datos bancarios se enviaron AUTOMÁTICAMENTE al usuario.
-            {elseif $feedback_ok == 'datos_enviados'}✅ Datos bancarios reenviados al usuario.
-            {elseif $feedback_ok == 'inversion_confirmada'}✅ Inversión confirmada. 💲 NXT-20 entregados al usuario y 💰 CUP acreditado al admin.
-            {elseif $feedback_ok == 'inversion_rechazada'}✅ Inversión rechazada.
-            {elseif $feedback_ok == 'lock_liberado'}✅ Solicitud liberada. Vuelve a la cola de pendientes.
-            {elseif $feedback_ok == 'solicitud_cancelada'}✅ Solicitud cancelada.
-            {elseif $feedback_ok == 'solicitud_eliminada'}✅ Solicitud eliminada del sistema.
-            {elseif $feedback_ok == 'retiro_aceptado'}✅ Retiro aceptado. Ahora transferí el dinero y confirmá.
-            {elseif $feedback_ok == 'retiro_confirmado'}✅ Retiro CONFIRMADO. 💲 NXT-20 quemados, 💎 Kyber bajados del banco, 💰 CUP descontados.
-            {elseif $feedback_ok == 'retiro_rechazado'}✅ Retiro rechazado. Se devolvieron los 💲 NXT-20 al usuario.
-            {elseif $feedback_ok == 'retiro_cancelado'}✅ Retiro cancelado. Se devolvieron los 💲 NXT-20 al usuario.
-            {elseif $feedback_ok == 'cambio_aprobado'}✅ Cambio de datos bancarios APROBADO. Datos actualizados.
-            {elseif $feedback_ok == 'cambio_rechazado'}✅ Cambio de datos bancarios RECHAZADO.
-            {elseif $feedback_ok == 'retiros_abiertos'}✅ Retiros abiertos.
-            {elseif $feedback_ok == 'retiros_cerrados'}✅ Retiros cerrados.
-            {elseif $feedback_ok == 'minimo_guardado'}✅ Mínimo de retiro guardado correctamente.
-            {elseif $feedback_ok == 'fondo_retirado'}✅ Fondo del proyecto retirado y acreditado en tu 💰 cuenta CUP.
-            {elseif $feedback_ok == 'transferencia_creada'}✅ Transferencia creada. El otro admin debe aceptarla.
-            {elseif $feedback_ok == 'transferencia_aceptada'}✅ Transferencia aceptada. El saldo se movió correctamente.
-            {elseif $feedback_ok == 'transferencia_rechazada'}✅ Transferencia rechazada. El saldo volvió al emisor.
-            {elseif $feedback_ok == 'transferencia_cancelada'}✅ Transferencia cancelada.
-            {elseif $feedback_ok == 'ajuste_aplicado'}✅ Ajuste manual aplicado al 💰 saldo CUP.
-            {elseif $feedback_ok == 'ajuste_untx_aplicado'}✅ Ajuste manual aplicado al saldo UNTX-20 del jugador.
-            {elseif $feedback_ok == 'rebalance_registrado'}✅ Movimiento registrado. Las reservas han sido actualizadas correctamente.
-            {else}✅ Operación realizada.
+            {if $feedback_ok == 'datos_guardados'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Datos bancarios guardados correctamente.
+            {elseif $feedback_ok == 'solicitud_tomada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitud tomada. Los datos bancarios se enviaron AUTOMÁTICAMENTE al usuario.
+            {elseif $feedback_ok == 'datos_enviados'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Datos bancarios reenviados al usuario.
+            {elseif $feedback_ok == 'inversion_confirmada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Inversión confirmada. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 entregados al usuario y <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP acreditado al admin.
+            {elseif $feedback_ok == 'inversion_rechazada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Inversión rechazada.
+            {elseif $feedback_ok == 'lock_liberado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitud liberada. Vuelve a la cola de pendientes.
+            {elseif $feedback_ok == 'solicitud_cancelada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitud cancelada.
+            {elseif $feedback_ok == 'solicitud_eliminada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Solicitud eliminada del sistema.
+            {elseif $feedback_ok == 'retiro_aceptado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiro aceptado. Ahora transferí el dinero y confirmá.
+            {elseif $feedback_ok == 'retiro_confirmado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiro CONFIRMADO. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 quemados, <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber bajados del banco, <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP descontados.
+            {elseif $feedback_ok == 'retiro_rechazado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiro rechazado. Se devolvieron los <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 al usuario.
+            {elseif $feedback_ok == 'retiro_cancelado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiro cancelado. Se devolvieron los <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 al usuario.
+            {elseif $feedback_ok == 'cambio_aprobado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Cambio de datos bancarios APROBADO. Datos actualizados.
+            {elseif $feedback_ok == 'cambio_rechazado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Cambio de datos bancarios RECHAZADO.
+            {elseif $feedback_ok == 'retiros_abiertos'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiros abiertos.
+            {elseif $feedback_ok == 'retiros_cerrados'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Retiros cerrados.
+            {elseif $feedback_ok == 'minimo_guardado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Mínimo de retiro guardado correctamente.
+            {elseif $feedback_ok == 'fondo_retirado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Fondo del proyecto retirado y acreditado en tu <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> cuenta CUP.
+            {elseif $feedback_ok == 'transferencia_creada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Transferencia creada. El otro admin debe aceptarla.
+            {elseif $feedback_ok == 'transferencia_aceptada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Transferencia aceptada. El saldo se movió correctamente.
+            {elseif $feedback_ok == 'transferencia_rechazada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Transferencia rechazada. El saldo volvió al emisor.
+            {elseif $feedback_ok == 'transferencia_cancelada'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Transferencia cancelada.
+            {elseif $feedback_ok == 'ajuste_aplicado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Ajuste manual aplicado al <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> saldo CUP.
+            {elseif $feedback_ok == 'ajuste_untx_aplicado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Ajuste manual aplicado al saldo UNTX-20 del jugador.
+            {elseif $feedback_ok == 'rebalance_registrado'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Movimiento registrado. Las reservas han sido actualizadas correctamente.
+            {else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Operación realizada.
             {/if}
         </div>
     {/if}
 
     {if $feedback_error != ''}
-        <div class="wallet-msg-error">❌ {$feedback_error|escape:'html'}</div>
+        <div class="wallet-msg-error"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> {$feedback_error|escape:'html'}</div>
     {/if}
 
     {* ─── TABS ───────────────────────────────────────────── *}
     <div class="wallet-tabs">
         <a class="wallet-tab {if $tab == 'dashboard'}active{/if}" 
            href="game.php?page=walletadmin">
-            📊 Dashboard
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Dashboard
         </a>
         <a class="wallet-tab {if $tab == 'investments'}active{/if}" 
            href="game.php?page=walletadmin&mode=investments">
-            📥 Sin asignar
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Sin asignar
             {if $count_sin_asignar > 0}<span class="tab-counter">{$count_sin_asignar}</span>{/if}
         </a>
         <a class="wallet-tab {if $tab == 'mis_pendientes'}active{/if}" 
            href="game.php?page=walletadmin&mode=misPendientes">
-            👤 Mis pendientes
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Mis pendientes
             {if $count_mis_pend > 0}<span class="tab-counter">{$count_mis_pend}</span>{/if}
         </a>
         <a class="wallet-tab {if $tab == 'verificar'}active{/if}" 
            href="game.php?page=walletadmin&mode=verificar">
-            🔍 Verificar
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Verificar
             {if $count_mis_verif > 0}<span class="tab-counter">{$count_mis_verif}</span>{/if}
         </a>
         <a class="wallet-tab {if $tab == 'historial'}active{/if}" 
            href="game.php?page=walletadmin&mode=historial">
-            📜 Historial
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial
         </a>
         <a class="wallet-tab {if $tab == 'auditoria'}active{/if}" 
            href="game.php?page=walletadmin&mode=auditoria">
-            👁️ En Vivo
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> En Vivo
         </a>
         <a class="wallet-tab {if $tab == 'cambios_bancarios'}active{/if}" 
            href="game.php?page=walletadmin&mode=solicitudesCambio">
-            💳 Cambios bancarios
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Cambios bancarios
             {if isset($count_cambios) && $count_cambios > 0}<span class="tab-counter">{$count_cambios}</span>{/if}
         </a>
         <a class="wallet-tab {if $tab == 'cup' || $tab == 'cup_historial'}active{/if}" 
            href="game.php?page=walletadmin&mode=saldoCup">
-            💰 Saldo CUP
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo CUP
             {if isset($count_trans_rec) && $count_trans_rec > 0}<span class="tab-counter">{$count_trans_rec}</span>{/if}
         </a>
         <a class="wallet-tab {if $tab == 'ganancias'}active{/if}" 
            href="game.php?page=walletadmin&mode=ganancias">
-            💼 Ganancias
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Ganancias
         </a>
         <a class="wallet-tab {if $tab == 'config'}active{/if}" 
            href="game.php?page=walletadmin&mode=config">
-            ⚙️ Config
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Config
         </a>
         <a class="wallet-tab {if $tab == 'qvapay'}active{/if}" 
            href="game.php?page=walletadmin&mode=qvapay">
-            💳 QvaPay
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> QvaPay
         </a>
         <a class="wallet-tab {if $tab == 'crossmarket'}active{/if}" 
            href="game.php?page=walletadmin&mode=crossMarket" style="border-color: rgba(0, 224, 255, 0.4);">
-            🌐 Mercado Cruzado
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Mercado Cruzado
         </a>
         <a class="wallet-tab {if $tab == 'ajuste_untx'}active{/if}" 
            href="game.php?page=walletadmin&mode=ajusteManualUntx" style="border-color: rgba(0, 224, 255, 0.4);">
-            💲 Ajuste UNTX-20
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Ajuste UNTX-20
         </a>
         <a class="wallet-tab {if $tab == 'setbankdata'}active{/if}" 
            href="game.php?page=walletadmin&mode=setbankdata">
-            💳 Mis Datos
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Mis Datos
         </a>
     </div>
 
@@ -663,50 +668,50 @@
         <div class="wallet-stats-grid">
             <!-- Kyber Global y Desglose -->
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💎 Kyber en el Banco (Total)</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber en el Banco (Total)</div>
                 <div class="wallet-stat-value green">{$kyber_banco}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💎 Banco Sistema CUP</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Banco Sistema CUP</div>
                 <div class="wallet-stat-value cyan">{$kyber_banco_cup}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💎 Banco Sistema QvaPay</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Banco Sistema QvaPay</div>
                 <div class="wallet-stat-value purple">{$kyber_banco_qvapay}</div>
             </div>
 
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💲 Total Invertido</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Total Invertido</div>
                 <div class="wallet-stat-value green">{$total_invertido}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💲 Total Retirado</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Total Retirado</div>
                 <div class="wallet-stat-value red">{$total_retirado}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💼 Fondo Proyecto</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Fondo Proyecto</div>
                 <div class="wallet-stat-value orange">{$fondo_proyecto}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">Mín. Retiro 💲 NXT-20</div>
+                <div class="wallet-stat-title">Mín. Retiro <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20</div>
                 <div class="wallet-stat-value red">{$min_retiro_nxt20}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💰 Mi Saldo CUP</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Mi Saldo CUP</div>
                 <div class="wallet-stat-value cup">{$cup_saldo}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💰 Mi Disponible CUP</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Mi Disponible CUP</div>
                 <div class="wallet-stat-value cup">{$cup_disponible}</div>
             </div>
             
             <!-- NXT-20 Y UNTX-20 EN CIRCULACIÓN -->
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💲 NXT-20 en Circulación</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 en Circulación</div>
                 <div class="wallet-stat-value purple">{$total_ntx20_juego}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">🌐 UNTX-20 en Circulación</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> UNTX-20 en Circulación</div>
                 <div class="wallet-stat-value cyan">{$total_untx20_juego}</div>
             </div>
 
@@ -747,9 +752,9 @@
         <div class="wallet-chart-box">
             <div class="wallet-chart-header-wrap">
                 <div>
-                    <div class="wallet-chart-price-label">💎 Kyber en el Banco (Total Global)</div>
+                    <div class="wallet-chart-price-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber en el Banco (Total Global)</div>
                     <div class="wallet-chart-price-value">
-                        <span class="wallet-chart-price-display">{$kyber_banco}</span><small>💎 Kyber</small>
+                        <span class="wallet-chart-price-display">{$kyber_banco}</span><small><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber</small>
                     </div>
                 </div>
                 <div class="wallet-chart-times">
@@ -761,20 +766,20 @@
             </div>
             <div id="poolChart"></div>
             <div class="wallet-chart-note">
-                ⏱️ Snapshot cada 1 hora · 🟣 Kyber banco
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Snapshot cada 1 hora · <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#a855f7"/></svg> Kyber banco
             </div>
         </div>
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📊 Estado del Sistema</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Estado del Sistema</span>
                 <span class="wallet-badge {if $retiros_abiertos}ok{else}no{/if}">
-                    {if $retiros_abiertos}🟢 RETIROS ABIERTOS{else}🔒 RETIROS CERRADOS{/if}
+                    {if $retiros_abiertos}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> RETIROS ABIERTOS{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> RETIROS CERRADOS{/if}
                 </span>
             </h3>
             <div class="wallet-info-box">
                 {if $retiros_abiertos}
-                    Los usuarios VIP pueden retirar 💲 NXT-20 a cambio de 💎 Kyber (10% comisión).
+                    Los usuarios VIP pueden retirar <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 a cambio de <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber (10% comisión).
                     {if $retiros_duracion > 0}Duración configurada: <strong>{$retiros_duracion} horas</strong>.{/if}
                 {else}
                     Los retiros están cerrados. Abrilos desde 
@@ -782,10 +787,10 @@
                 {/if}
             </div>
             <div class="wallet-info-box" style="border-color:rgba(139,92,246,0.3); background:rgba(139,92,246,0.05);">
-                <strong>🛡️ Modelo 1:1 SIN AMM:</strong><br>
-                <code>Inversión: 100 💎 Kyber = 100 💲 NXT-20 retirables</code><br>
-                <code>Retiro: 100 💲 NXT-20 = 90 💎 Kyber netos (10% comisión)</code><br>
-                El banco <strong>nunca quiebra</strong>: siempre hay 💎 Kyber para pagar retiros.
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Modelo 1:1 SIN AMM:</strong><br>
+                <code>Inversión: 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber = 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 retirables</code><br>
+                <code>Retiro: 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 = 90 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber netos (10% comisión)</code><br>
+                El banco <strong>nunca quiebra</strong>: siempre hay <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber para pagar retiros.
             </div>
         </div>
 
@@ -798,11 +803,11 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📥 Solicitudes Sin Asignar ({$solicitudes|@count})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg> Solicitudes Sin Asignar ({$solicitudes|@count})</span>
             </h3>
 
             <div class="wallet-info-box">
-                <strong>ℹ️ Estas solicitudes no tienen admin asignado.</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Estas solicitudes no tienen admin asignado.</strong><br>
                 Tomá una para bloquearla y empezar el proceso. Solo vos podrás terminarla.<br>
                 Aquí se incluyen <strong>tanto inversiones como retiros</strong>.
             </div>
@@ -827,17 +832,17 @@
                                 <td>
                                     <strong>{$s.username|escape:'html'}</strong>
                                     {if $s.tipo == 'retiro'}
-                                        <span class="wallet-badge purple" style="margin-left:4px;">💲 RETIRO</span>
+                                        <span class="wallet-badge purple" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> RETIRO</span>
                                     {else}
-                                        <span class="wallet-badge info" style="margin-left:4px;">💎 INVERSIÓN</span>
+                                        <span class="wallet-badge info" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> INVERSIÓN</span>
                                     {/if}
                                 </td>
                                 <td class="num {if $s.tipo == 'retiro'}nxt{else}kyber{/if}">
-                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}💲 NXT-20{else}💎 Kyber{/if}
+                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber{/if}
                                 </td>
                                 <td>
                                     {if $s.tipo == 'inversion' && $s.referidor_id > 0}
-                                        {$s.nxt20_referidor} 💲 NXT-20 <span style="color:#94a3b8;">(ID {$s.referidor_id})</span>
+                                        {$s.nxt20_referidor} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 <span style="color:#94a3b8;">(ID {$s.referidor_id})</span>
                                     {else}
                                         <span style="color:#94a3b8;">—</span>
                                     {/if}
@@ -849,13 +854,13 @@
                                             <a class="wallet-btn wallet-btn-approve" 
                                                href="game.php?page=walletadmin&mode=aceptarRetiro&id={$s.id}"
                                                onclick="return confirm('¿Aceptar este retiro?\n\nSe enviarán AUTOMÁTICAMENTE tus datos bancarios al usuario y la solicitud pasará a VERIFICAR.');">
-                                                ✋ ACEPTAR RETIRO
+                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.5-1-6-3.5L2.5 13A1.6 1.6 0 0 1 5 11l3 2"/></svg> ACEPTAR RETIRO
                                             </a>
                                         {else}
                                             <a class="wallet-btn wallet-btn-approve" 
                                                href="game.php?page=walletadmin&mode=tomar&id={$s.id}"
                                                onclick="return confirm('¿Tomar esta inversión?\n\nSe enviarán AUTOMÁTICAMENTE tus datos bancarios al usuario.');">
-                                                ✋ TOMAR INVERSIÓN
+                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-4.5-1-6-3.5L2.5 13A1.6 1.6 0 0 1 5 11l3 2"/></svg> TOMAR INVERSIÓN
                                             </a>
                                         {/if}
                                     {else}
@@ -870,7 +875,7 @@
                 </table>
                 </div>
             {else}
-                <div class="wallet-empty">No hay solicitudes sin asignar. 🎉</div>
+                <div class="wallet-empty">No hay solicitudes sin asignar. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg></div>
             {/if}
         </div>
 
@@ -883,11 +888,11 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>👤 Mis Solicitudes Pendientes ({$solicitudes|@count})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Mis Solicitudes Pendientes ({$solicitudes|@count})</span>
             </h3>
 
             <div class="wallet-info-box">
-                <strong>ℹ️ Estas solicitudes las tomaste vos.</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Estas solicitudes las tomaste vos.</strong><br>
                 Los datos bancarios se enviaron AUTOMÁTICAMENTE. Podés reenviar si el user perdió el mensaje, liberar el lock, o cancelar.
             </div>
 
@@ -911,13 +916,13 @@
                                 <td>
                                     <strong>{$s.username|escape:'html'}</strong>
                                     {if $s.tipo == 'retiro'}
-                                        <span class="wallet-badge purple" style="margin-left:4px;">💲 RETIRO</span>
+                                        <span class="wallet-badge purple" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> RETIRO</span>
                                     {else}
-                                        <span class="wallet-badge info" style="margin-left:4px;">💎 INVERSIÓN</span>
+                                        <span class="wallet-badge info" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> INVERSIÓN</span>
                                     {/if}
                                 </td>
                                 <td class="num {if $s.tipo == 'retiro'}nxt{else}kyber{/if}">
-                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}💲 NXT-20{else}💎 Kyber{/if}
+                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber{/if}
                                 </td>
                                 <td><span class="wallet-badge {$s.estado_clase}">{$s.estado_label}</span></td>
                                 <td>{$s.fecha_asignada}</td>
@@ -925,30 +930,30 @@
                                     {if $s.tipo == 'retiro'}
                                         <a class="wallet-btn wallet-btn-info" 
                                            href="game.php?page=walletadmin&mode=verRetiro&id={$s.id}">
-                                            🔍 VER / CONFIRMAR
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> VER / CONFIRMAR
                                         </a>
                                     {else}
                                         {if $s.estado == 'datos_enviados'}
                                             <a class="wallet-btn wallet-btn-info" 
                                                href="game.php?page=walletadmin&mode=enviarDatos&id={$s.id}"
                                                onclick="return confirm('¿Reenviar tus datos bancarios al usuario?');">
-                                                📨 REENVIAR
+                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/><path d="M8 2h10a2 2 0 0 1 2 2v7" opacity="0"/><path d="M6 2h11a2 2 0 0 1 2 2v7"/></svg> REENVIAR
                                             </a>
                                         {/if}
                                         <a class="wallet-btn wallet-btn-warning" 
                                            href="game.php?page=walletadmin&mode=liberar&id={$s.id}"
                                            onclick="return confirm('¿Liberar esta solicitud?\n\nVolverá a la cola y otro admin podrá tomarla.');">
-                                            🔓 LIBERAR
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.3"/></svg> LIBERAR
                                         </a>
                                         <a class="wallet-btn wallet-btn-reject" 
                                            href="#modal_cancelar_{$s.id}">
-                                            🔴 CANCELAR
+                                            <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> CANCELAR
                                         </a>
                                         
                                         <div id="modal_cancelar_{$s.id}" class="wallet-modal-bg">
                                             <div class="wallet-modal">
                                                 <a href="#" class="wallet-modal-close">×</a>
-                                                <h4 class="wallet-modal-title">🔴 Cancelar Inversión #{$s.id}</h4>
+                                                <h4 class="wallet-modal-title"><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> Cancelar Inversión #{$s.id}</h4>
                                                 <p style="font-size:11px; color:#94a3b8; margin:0 0 10px 0;">
                                                     El usuario será notificado. Esta acción es irreversible.
                                                 </p>
@@ -970,7 +975,7 @@
                 </table>
                 </div>
             {else}
-                <div class="wallet-empty">No tenés solicitudes pendientes. 🎉</div>
+                <div class="wallet-empty">No tenés solicitudes pendientes. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg></div>
             {/if}
         </div>
 
@@ -983,11 +988,11 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>🔍 Comprobantes por Verificar ({$solicitudes|@count})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Comprobantes por Verificar ({$solicitudes|@count})</span>
             </h3>
 
             <div class="wallet-info-box">
-                <strong>ℹ️ Estos usuarios ya hicieron la transferencia.</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Estos usuarios ya hicieron la transferencia.</strong><br>
                 Verificá en tu banco que la transferencia sea real y el monto coincida. Luego confirmá o rechazá.
             </div>
 
@@ -1011,13 +1016,13 @@
                                 <td>
                                     <strong>{$s.username|escape:'html'}</strong>
                                     {if $s.tipo == 'retiro'}
-                                        <span class="wallet-badge purple" style="margin-left:4px;">💲 RETIRO</span>
+                                        <span class="wallet-badge purple" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> RETIRO</span>
                                     {else}
-                                        <span class="wallet-badge info" style="margin-left:4px;">💎 INVERSIÓN</span>
+                                        <span class="wallet-badge info" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> INVERSIÓN</span>
                                     {/if}
                                 </td>
                                 <td class="num {if $s.tipo == 'retiro'}nxt{else}kyber{/if}">
-                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}💲 NXT-20{else}💎 Kyber{/if}
+                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber{/if}
                                 </td>
                                 <td>
                                     {if $s.referencia}
@@ -1033,7 +1038,7 @@
                                     {if $s.tipo == 'retiro'}
                                         <a class="wallet-btn wallet-btn-approve" 
                                            href="game.php?page=walletadmin&mode=verRetiro&id={$s.id}">
-                                            ✅ VER DATOS / CONFIRMAR
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> VER DATOS / CONFIRMAR
                                         </a>
                                     {else}
                                         <form method="POST" 
@@ -1042,28 +1047,28 @@
                                             <input type="hidden" name="id" value="{$s.id}">
                                             <button type="submit" 
                                                     class="wallet-btn wallet-btn-approve"
-                                                    onclick="return window.confirm('¿CONFIRMAR esta inversión?\n\nSe entregarán 💲 NXT-20 retirables al usuario.\nSe acreditará 💰 CUP a tu cuenta.');">
-                                                ✅ CONFIRMAR INVERSIÓN
+                                                    onclick="return window.confirm('¿CONFIRMAR esta inversión?\n\nSe entregarán NXT-20 retirables al usuario.\nSe acreditará CUP a tu cuenta.');">
+                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> CONFIRMAR INVERSIÓN
                                             </button>
                                         </form>
                                     {/if}
 
                                     <a class="wallet-btn wallet-btn-reject" 
                                        href="#modal_rechazar_{$s.id}">
-                                        ❌ RECHAZAR
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> RECHAZAR
                                     </a>
 
                                     <div id="modal_rechazar_{$s.id}" class="wallet-modal-bg">
                                         <div class="wallet-modal">
                                             <a href="#" class="wallet-modal-close">×</a>
-                                            <h4 class="wallet-modal-title">❌ Rechazar {if $s.tipo == 'retiro'}Retiro{else}Inversión{/if} #{$s.id}</h4>
+                                            <h4 class="wallet-modal-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Rechazar {if $s.tipo == 'retiro'}Retiro{else}Inversión{/if} #{$s.id}</h4>
                                             <p style="font-size:11px; color:#94a3b8; margin:0 0 10px 0;">
                                                 Usuario: <strong style="color:#cbd5e1;">{$s.username|escape:'html'}</strong><br>
                                                 Monto: <strong style="color:#00e0ff;">{$s.cantidad_kyber}</strong><br>
                                                 ID transferencia: <code>{$s.referencia|escape:'html'}</code>
                                             </p>
                                             <p style="font-size:11px; color:#ef4444; margin:0 0 10px 0;">
-                                                ⚠️ El motivo es obligatorio. El usuario lo verá.
+                                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> El motivo es obligatorio. El usuario lo verá.
                                             </p>
                                             <form method="post" action="game.php?page=walletadmin&mode={if $s.tipo == 'retiro'}rechazarRetiro{else}rechazar{/if}">
                                                 <input type="hidden" name="id" value="{$s.id}">
@@ -1082,7 +1087,7 @@
                 </table>
                 </div>
             {else}
-                <div class="wallet-empty">No hay comprobantes por verificar. 🎉</div>
+                <div class="wallet-empty">No hay comprobantes por verificar. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg></div>
             {/if}
         </div>
 
@@ -1095,16 +1100,16 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📜 Historial de Solicitudes ({$solicitudes|@count})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Solicitudes ({$solicitudes|@count})</span>
                 {if $es_superadmin}
-                    <span class="wallet-badge info">👑 Viendo TODAS las solicitudes</span>
+                    <span class="wallet-badge info"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg> Viendo TODAS las solicitudes</span>
                 {else}
                     <span class="wallet-badge gray">Viendo solo las mías</span>
                 {/if}
             </h3>
             
             <div class="wallet-info-box">
-                <strong>ℹ️ Aquí se muestran todas las solicitudes cerradas:</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Aquí se muestran todas las solicitudes cerradas:</strong><br>
                 Completadas, Rechazadas, Canceladas (por user o admin) y Expiradas.
             </div>
 
@@ -1130,9 +1135,9 @@
                                 <td>
                                     <strong>{$s.username|escape:'html'}</strong>
                                     {if $s.tipo == 'retiro'}
-                                        <span class="wallet-badge purple" style="margin-left:4px;">💲 RETIRO</span>
+                                        <span class="wallet-badge purple" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> RETIRO</span>
                                     {else}
-                                        <span class="wallet-badge info" style="margin-left:4px;">💎 INVERSIÓN</span>
+                                        <span class="wallet-badge info" style="margin-left:4px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> INVERSIÓN</span>
                                     {/if}
                                 </td>
                                 <td>
@@ -1143,7 +1148,7 @@
                                     {/if}
                                 </td>
                                 <td class="num {if $s.tipo == 'retiro'}nxt{else}kyber{/if}">
-                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}💲 NXT-20{else}💎 Kyber{/if}
+                                    {$s.cantidad_kyber} {if $s.tipo == 'retiro'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber{/if}
                                 </td>
                                 <td><span class="wallet-badge {$s.estado_clase}">{$s.estado_label}</span></td>
                                 <td>{$s.fecha_resolucion}</td>
@@ -1161,7 +1166,7 @@
                                         <a class="wallet-btn wallet-btn-reject" 
                                            href="game.php?page=walletadmin&mode=eliminar&id={$s.id}"
                                            onclick="return confirm('¿Eliminar esta solicitud del sistema?\n\n(No se borra de la base de datos, solo se oculta)');">
-                                            🗑️ ELIMINAR
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg> ELIMINAR
                                         </a>
                                     {else}
                                         <span style="font-size:10px; color:#94a3b8;">—</span>
@@ -1173,7 +1178,7 @@
                 </table>
                 </div>
             {else}
-                <div class="wallet-empty">No hay solicitudes en el historial. 📜</div>
+                <div class="wallet-empty">No hay solicitudes en el historial. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
             {/if}
         </div>
 
@@ -1200,7 +1205,7 @@
         </div>
 
         <div class="wallet-info-box" style="border-color:rgba(0,224,255,0.4); background:rgba(0,224,255,0.05);">
-            <strong>ℹ️ ¿Qué es esta vista?</strong><br>
+            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Qué es esta vista?</strong><br>
             Muestra <strong>todos los trámites activos</strong> del banco, agrupados por admin. 
             Sirve para auditoría: ver quién tiene cuántos trámites pendientes en tiempo real.
             <br><br>
@@ -1215,7 +1220,7 @@
                         <div class="wallet-audit-header">
                             <div class="admin-name">
                                 <span class="avatar">
-                                    {if $g.admin_id == 0}⚠{else}{$g.admin_name|substr:0:1|upper}{/if}
+                                    {if $g.admin_id == 0}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>{else}{$g.admin_name|substr:0:1|upper}{/if}
                                 </span>
                                 {if $g.admin_id == 0}
                                     SIN ASIGNAR
@@ -1234,7 +1239,7 @@
                                     <div class="row-left">
                                         <span class="tramite-id">#{$t.id}</span>
                                         <span class="user-name">{$t.username|escape:'html'}</span>
-                                        <span class="kyber-amount {if $t.tipo == 'retiro'}nxt{else}kyber{/if}">{$t.cantidad_kyber} <small>{if $t.tipo == 'retiro'}💲 NXT-20{else}💎 Kyber{/if}</small></span>
+                                        <span class="kyber-amount {if $t.tipo == 'retiro'}nxt{else}kyber{/if}">{$t.cantidad_kyber} <small>{if $t.tipo == 'retiro'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber{/if}</small></span>
                                     </div>
                                     <div class="row-right">
                                         <span class="wallet-badge {$t.estado_clase}">{$t.estado_label}</span>
@@ -1252,7 +1257,7 @@
                 {/foreach}
             {else}
                 <div class="wallet-audit-empty">
-                    <span class="big-icon">✨</span>
+                    <span class="big-icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg></span>
                     No hay trámites activos en este momento.
                 </div>
             {/if}
@@ -1268,11 +1273,11 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>💳 Solicitudes de Cambio de Datos Bancarios ({$solicitudes_cambio|@count})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Solicitudes de Cambio de Datos Bancarios ({$solicitudes_cambio|@count})</span>
             </h3>
 
             <div class="wallet-info-box">
-                <strong>ℹ️ Los usuarios solicitaron cambiar sus datos bancarios.</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Los usuarios solicitaron cambiar sus datos bancarios.</strong><br>
                 Revisá que los nuevos datos sean correctos y aprobá o rechazá.
                 Mientras no resuelvas, el usuario mantiene sus datos actuales.
             </div>
@@ -1284,10 +1289,10 @@
                         <tr>
                             <th>ID</th>
                             <th>Usuario</th>
-                            <th>💳 Nueva Tarjeta</th>
-                            <th>📱 Nuevo Teléfono</th>
-                            <th>👤 Titular</th>
-                            <th>🏛️ Banco</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Nueva Tarjeta</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Nuevo Teléfono</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Titular</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Banco</th>
                             <th>Solicitado</th>
                             <th>Acciones</th>
                         </tr>
@@ -1310,18 +1315,18 @@
                                         <button type="submit" 
                                                 class="wallet-btn wallet-btn-approve"
                                                 onclick="return window.confirm('¿APROBAR el cambio de datos bancarios de {$sc.username}?\n\nLos nuevos datos se guardarán en su cuenta.');">
-                                            ✅ APROBAR
+                                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> APROBAR
                                         </button>
                                     </form>
 
                                     <a class="wallet-btn wallet-btn-reject" href="#modal_rechazar_cambio_{$sc.id}">
-                                        ❌ RECHAZAR
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> RECHAZAR
                                     </a>
 
                                     <div id="modal_rechazar_cambio_{$sc.id}" class="wallet-modal-bg">
                                         <div class="wallet-modal">
                                             <a href="#" class="wallet-modal-close">×</a>
-                                            <h4 class="wallet-modal-title">❌ Rechazar cambio de datos</h4>
+                                            <h4 class="wallet-modal-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> Rechazar cambio de datos</h4>
                                             <p style="font-size:11px; color:#94a3b8; margin:0 0 10px 0;">
                                                 Usuario: <strong style="color:#cbd5e1;">{$sc.username|escape:'html'}</strong><br>
                                                 Mantendrá sus datos actuales.
@@ -1343,7 +1348,7 @@
                 </table>
                 </div>
             {else}
-                <div class="wallet-empty">No hay solicitudes de cambio pendientes. 🎉</div>
+                <div class="wallet-empty">No hay solicitudes de cambio pendientes. <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg></div>
             {/if}
         </div>
 
@@ -1356,44 +1361,44 @@
 
         <div class="wallet-stats-grid">
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💰 Saldo Total CUP</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo Total CUP</div>
                 <div class="wallet-stat-value cup">{$cup_saldo}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💼 Proyecto Total</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Proyecto Total</div>
                 <div class="wallet-stat-value orange">{$cup_marca}</div>
             </div>
             <div class="wallet-stat-card">
-                <div class="wallet-stat-title">💰 Disponible Total</div>
+                <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Disponible Total</div>
                 <div class="wallet-stat-value green">{$cup_disponible}</div>
             </div>
         </div>
 
         <div class="wallet-info-box" style="border-color:rgba(74,255,136,0.3); background:rgba(74,255,136,0.05);">
-            <strong>💰 ¿Qué es la Cuenta CUP?</strong><br>
+            <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> ¿Qué es la Cuenta CUP?</strong><br>
             Es un registro de auditoría interno del servidor: registra quién tiene físicamente
-            el dinero real (💰 CUP) que entró por las inversiones de los usuarios.<br>
+            el dinero real (<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP) que entró por las inversiones de los usuarios.<br>
             <br>
-            • Al confirmar una inversión: tu 💰 saldo CUP sube por el monto total<br>
-            • El 27%/30% se marca como <strong>💼 proyecto</strong> (no es tuyo, es del servidor)<br>
-            • Solo podés transferir tu <strong>💰 disponible</strong> (saldo - proyecto)<br>
+            • Al confirmar una inversión: tu <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> saldo CUP sube por el monto total<br>
+            • El 27%/30% se marca como <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> proyecto</strong> (no es tuyo, es del servidor)<br>
+            • Solo podés transferir tu <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> disponible</strong> (saldo - proyecto)<br>
             • Al confirmar un retiro: se descuenta el NETO (dinero real que sale al usuario)
         </div>
 
         <div class="wallet-section">
-            <h3 class="wallet-section-title"><span>⚡ Acciones</span></h3>
+            <h3 class="wallet-section-title"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Acciones</span></h3>
             <a class="wallet-btn wallet-btn-approve wallet-btn-lg" 
                href="game.php?page=walletadmin&mode=transferir">
-                📤 TRANSFERIR A OTRO ADMIN
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> TRANSFERIR A OTRO ADMIN
             </a>
             <a class="wallet-btn wallet-btn-info wallet-btn-lg" 
                href="game.php?page=walletadmin&mode=historialCup">
-                📜 VER HISTORIAL COMPLETO
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> VER HISTORIAL COMPLETO
             </a>
             {if $es_superadmin}
                 <a class="wallet-btn wallet-btn-warning wallet-btn-lg" 
                    href="game.php?page=walletadmin&mode=ajusteManual">
-                    ⚙️ AJUSTE MANUAL (SUPERADMIN)
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> AJUSTE MANUAL (SUPERADMIN)
                 </a>
             {/if}
         </div>
@@ -1401,10 +1406,10 @@
         {if $count_trans_rec > 0}
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📬 Transferencias por Aceptar ({$count_trans_rec})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v8"/><path d="M12 13a6 6 0 0 1 9-5"/></svg> Transferencias por Aceptar ({$count_trans_rec})</span>
             </h3>
             <div class="wallet-info-box" style="border-color:rgba(0,224,255,0.4); background:rgba(0,224,255,0.05);">
-                <strong>ℹ️ Otros admins quieren transferirte 💰 CUP.</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Otros admins quieren transferirte <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP.</strong><br>
                 Debés aceptar o rechazar. Si no respondés en 24h, expira automáticamente.
             </div>
             <div class="wallet-table-wrap">
@@ -1422,22 +1427,22 @@
                     {foreach $trans_recibidas as $t}
                         <tr>
                             <td><strong>{$t.from_username|escape:'html'}</strong></td>
-                            <td class="num cup">{$t.monto} 💰 CUP</td>
+                            <td class="num cup">{$t.monto} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</td>
                             <td>{$t.fecha}</td>
                             <td>{$t.expira}</td>
                             <td>
                                 <form method="post" action="game.php?page=walletadmin&mode=aceptarTransferencia" style="display:inline;">
                                     <input type="hidden" name="id" value="{$t.id}">
                                     <button type="submit" class="wallet-btn wallet-btn-approve"
-                                            onclick="return confirm('¿Aceptar esta transferencia de {$t.monto} 💰 CUP?');">
-                                        ✅ ACEPTAR
+                                            onclick="return confirm('¿Aceptar esta transferencia de {$t.monto} CUP?');">
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ACEPTAR
                                     </button>
                                 </form>
                                 <form method="post" action="game.php?page=walletadmin&mode=rechazarTransferencia" style="display:inline;">
                                     <input type="hidden" name="id" value="{$t.id}">
                                     <button type="submit" class="wallet-btn wallet-btn-reject"
                                             onclick="return confirm('¿Rechazar esta transferencia?');">
-                                        ❌ RECHAZAR
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> RECHAZAR
                                     </button>
                                 </form>
                             </td>
@@ -1452,7 +1457,7 @@
         {if $count_trans_env > 0}
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📤 Transferencias Enviadas Pendientes ({$count_trans_env})</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> Transferencias Enviadas Pendientes ({$count_trans_env})</span>
             </h3>
             <div class="wallet-table-wrap">
             <table class="wallet-table">
@@ -1469,7 +1474,7 @@
                     {foreach $trans_enviadas as $t}
                         <tr>
                             <td><strong>{$t.to_username|escape:'html'}</strong></td>
-                            <td class="num cup">{$t.monto} 💰 CUP</td>
+                            <td class="num cup">{$t.monto} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</td>
                             <td>{$t.fecha}</td>
                             <td>{$t.expira}</td>
                             <td>
@@ -1477,7 +1482,7 @@
                                     <input type="hidden" name="id" value="{$t.id}">
                                     <button type="submit" class="wallet-btn wallet-btn-warning"
                                             onclick="return confirm('¿Cancelar esta transferencia?');">
-                                        ❌ CANCELAR
+                                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> CANCELAR
                                     </button>
                                 </form>
                             </td>
@@ -1491,7 +1496,7 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>👥 Saldos de Todos los Admins</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> Saldos de Todos los Admins</span>
                 <span class="wallet-badge info">TODOS SE VEN ENTRE SÍ</span>
             </h3>
             {if $cuentas_admin|@count > 0}
@@ -1501,9 +1506,9 @@
                         <tr>
                             <th>Admin</th>
                             <th>Nivel</th>
-                            <th>💰 Saldo</th>
-                            <th>💼 Marca Proyecto</th>
-                            <th>💰 Disponible</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Marca Proyecto</th>
+                            <th><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Disponible</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1514,24 +1519,24 @@
                                     {if $c.es_yo}<span class="wallet-badge ok">TÚ</span>{/if}
                                 </td>
                                 <td>{$c.authlevel}</td>
-                                <td class="num cup">{$c.saldo} 💰 CUP</td>
-                                <td class="num proy">{$c.marca} 💼 CUP</td>
-                                <td class="num green">{$c.disponible} 💰 CUP</td>
+                                <td class="num cup">{$c.saldo} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</td>
+                                <td class="num proy">{$c.marca} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> CUP</td>
+                                <td class="num green">{$c.disponible} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</td>
                             </tr>
                         {/foreach}
                     </tbody>
                 </table>
                 </div>
             {else}
-                <div class="wallet-empty">No hay cuentas 💰 CUP registradas.</div>
+                <div class="wallet-empty">No hay cuentas <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP registradas.</div>
             {/if}
         </div>
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📜 Últimos Movimientos {if $es_superadmin}(Todos los Admins){/if}</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Últimos Movimientos {if $es_superadmin}(Todos los Admins){/if}</span>
                 <a href="game.php?page=walletadmin&mode=historialCup" class="wallet-btn wallet-btn-gray">
-                    Ver todos →
+                    Ver todos <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
             </h3>
             {if $movimientos|@count > 0}
@@ -1579,9 +1584,9 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>📜 Historial de Movimientos 💰 CUP</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial de Movimientos <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</span>
                 <a href="game.php?page=walletadmin&mode=saldoCup" class="wallet-btn wallet-btn-gray">
-                    ← Volver
+                    <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg> Volver
                 </a>
             </h3>
 
@@ -1612,7 +1617,7 @@
                     </div>
                     <div style="display:flex; align-items:flex-end;">
                         <button type="submit" class="wallet-btn wallet-btn-primary wallet-btn-lg" style="width:100%;">
-                            🔍 FILTRAR
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> FILTRAR
                         </button>
                     </div>
                 </div>
@@ -1665,38 +1670,38 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>💼 Ganancias del Proyecto</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Ganancias del Proyecto</span>
             </h3>
 
             <div class="wallet-stats-grid">
                 <div class="wallet-stat-card">
-                    <div class="wallet-stat-title">💼 Fondo Proyecto Acumulado</div>
+                    <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Fondo Proyecto Acumulado</div>
                     <div class="wallet-stat-value orange">{$fondo_proyecto}</div>
                 </div>
             </div>
 
             <div class="wallet-info-box" style="border-color:rgba(251,191,36,0.3); background:rgba(251,191,36,0.05);">
-                <strong>💰 ¿Cómo se acumula este fondo? (v6.0)</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> ¿Cómo se acumula este fondo? (v6.0)</strong><br>
                 • Inversión: <strong>{$pct_inv_proyecto}%</strong> del CUP va al proyecto 
                   (sin referidor: <strong>{$pct_inv_proyecto_sin_ref}%</strong>)<br>
                 • Retiro: <strong>{$pct_ret_proyecto}%</strong> del bruto del retiro 
                   + <strong>{$pct_ret_referidor}%</strong> si el usuario no tiene referidor<br>
                 <br>
-                <em>Ejemplo:</em> inversión de 1000 💎 Kyber → <strong>270 💎 Kyber</strong> al proyecto (vía CUP).<br>
-                Retiro de 100 💲 NXT-20 → <strong>7 💎 Kyber</strong> al proyecto (+3 si no hay referidor).
+                <em>Ejemplo:</em> inversión de 1000 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <strong>270 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber</strong> al proyecto (vía CUP).<br>
+                Retiro de 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <strong>7 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber</strong> al proyecto (+3 si no hay referidor).
             </div>
 
             {if $es_superadmin}
                 {if $admins_con_marca|@count > 0}
                     <form method="POST" action="game.php?page=walletadmin&mode=doRetirarProyecto">
                         <div class="wallet-form-group">
-                            <label class="wallet-form-label">Admin del cual retirar (tiene 💼 marca proyecto)</label>
+                            <label class="wallet-form-label">Admin del cual retirar (tiene <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> marca proyecto)</label>
                             <div class="wallet-input-group" style="max-width:100%;">
                                 <select name="target_admin_id" required>
                                     <option value="">— Elegir admin —</option>
                                     {foreach $admins_con_marca as $adm}
                                         <option value="{$adm.admin_id}" {if !$adm.tiene_fondo}disabled{/if}>
-                                            {$adm.username|escape:'html'} — {$adm.marca_proyecto} 💼 CUP {if !$adm.tiene_fondo}(Sin fondo){/if}
+                                            {$adm.username|escape:'html'} — {$adm.marca_proyecto} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> CUP {if !$adm.tiene_fondo}(Sin fondo){/if}
                                         </option>
                                     {/foreach}
                                 </select>
@@ -1706,15 +1711,15 @@
                             <label class="wallet-form-label">Cantidad a retirar</label>
                             <div class="wallet-input-group">
                                 <input type="number" name="cantidad" min="1" placeholder="0" required>
-                                <span class="wallet-input-suffix">💰 CUP</span>
+                                <span class="wallet-input-suffix"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</span>
                             </div>
                             <p style="font-size:10px; color:#94a3b8; margin:6px 0 0 0;">
-                                Se descuenta exactamente del admin elegido. Se acredita a tu 💰 cuenta CUP.
+                                Se descuenta exactamente del admin elegido. Se acredita a tu <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> cuenta CUP.
                             </p>
                         </div>
                         <button type="submit" class="wallet-btn wallet-btn-warning wallet-btn-lg" 
-                                onclick="return confirm('¿Retirar esta cantidad del fondo del proyecto?\n\nSe descontará del admin elegido y se acreditará a tu 💰 cuenta CUP.');">
-                            💸 RETIRAR A MI CUENTA CUP
+                                onclick="return confirm('¿Retirar esta cantidad del fondo del proyecto?\n\nSe descontará del admin elegido y se acreditará a tu cuenta CUP.');">
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M3 3l18 18" opacity="0"/><path d="M4 4l16 16"/></svg> RETIRAR A MI CUENTA CUP
                         </button>
                     </form>
 
@@ -1731,9 +1736,9 @@
                                 {foreach $admins_con_marca as $adm}
                                     <tr>
                                         <td><strong>{$adm.username|escape:'html'}</strong></td>
-                                        <td class="num cup">{$adm.saldo} 💰 CUP</td>
+                                        <td class="num cup">{$adm.saldo} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CUP</td>
                                         <td class="num {if $adm.marca_raw > 0}proy{else}gray{/if}">
-                                            {$adm.marca_proyecto} 💼 CUP
+                                            {$adm.marca_proyecto} <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> CUP
                                         </td>
                                     </tr>
                                 {/foreach}
@@ -1742,12 +1747,12 @@
                     </div>
                 {else}
                     <div class="wallet-empty">
-                        No hay admins con 💼 marca proyecto registrada.
+                        No hay admins con <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> marca proyecto registrada.
                     </div>
                 {/if}
             {else}
                 <div class="wallet-info-box" style="border-color:rgba(239,68,68,0.3); background:rgba(239,68,68,0.05);">
-                    🔒 <strong>Solo el superadmin puede retirar el fondo del proyecto.</strong>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> <strong>Solo el superadmin puede retirar el fondo del proyecto.</strong>
                 </div>
             {/if}
         </div>
@@ -1760,38 +1765,38 @@
     {if $tab == 'config'}
 
         <div class="wallet-section">
-            <h3 class="wallet-section-title"><span>⚙️ Estado del Banco (v6.0)</span></h3>
+            <h3 class="wallet-section-title"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Estado del Banco (v6.0)</span></h3>
 
             <div class="wallet-stats-grid">
                 <div class="wallet-stat-card">
                     <div class="wallet-stat-title">Estado Retiros</div>
                     <div class="wallet-stat-value {if $retiros_abiertos}green{else}red{/if}">
-                        {if $retiros_abiertos}🟢 ABIERTO{else}🔒 CERRADO{/if}
+                        {if $retiros_abiertos}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> ABIERTO{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> CERRADO{/if}
                     </div>
                 </div>
                 <div class="wallet-stat-card">
-                    <div class="wallet-stat-title">💎 Kyber en el Banco</div>
+                    <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber en el Banco</div>
                     <div class="wallet-stat-value green">{$kyber_banco}</div>
                 </div>
                 <div class="wallet-stat-card">
-                    <div class="wallet-stat-title">💲 Total Invertido</div>
+                    <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Total Invertido</div>
                     <div class="wallet-stat-value green">{$total_invertido}</div>
                 </div>
                 <div class="wallet-stat-card">
-                    <div class="wallet-stat-title">💲 Total Retirado</div>
+                    <div class="wallet-stat-title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Total Retirado</div>
                     <div class="wallet-stat-value red">{$total_retirado}</div>
                 </div>
             </div>
 
             <div class="wallet-info-box">
-                📅 Apertura: <strong>{$fecha_apertura}</strong><br>
-                📅 Último cierre: <strong>{$fecha_cierre}</strong>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Apertura: <strong>{$fecha_apertura}</strong><br>
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Último cierre: <strong>{$fecha_cierre}</strong>
             </div>
 
             <div class="wallet-info-box" style="border-color:rgba(139,92,246,0.3); background:rgba(139,92,246,0.05);">
-                <strong>🛡️ Modelo v6.0 (SIN AMM):</strong><br>
-                <code>Inversión: 100 💎 Kyber = 100 💲 NXT-20 retirables</code><br>
-                <code>Retiro: 100 💲 NXT-20 = 90 💎 Kyber netos (10% comisión)</code><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Modelo v6.0 (SIN AMM):</strong><br>
+                <code>Inversión: 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber = 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 retirables</code><br>
+                <code>Retiro: 100 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 = 90 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> Kyber netos (10% comisión)</code><br>
                 • Al invertir: 100% del Kyber va al banco<br>
                 • Al retirar: se descuenta el bruto del banco<br>
                 • El banco <strong>nunca quiebra</strong>: siempre hay Kyber disponible.
@@ -1800,32 +1805,32 @@
 
         <div class="wallet-section">
             <h3 class="wallet-section-title">
-                <span>🎯 Mínimo de Retiro (Configurable)</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Mínimo de Retiro (Configurable)</span>
             </h3>
             <div class="wallet-info-box">
                 El usuario debe tener <strong>VIP activo</strong> y cumplir este mínimo 
-                (sobre el monto <strong>bruto</strong> de 💲 NXT-20) para poder retirar.
+                (sobre el monto <strong>bruto</strong> de <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20) para poder retirar.
             </div>
             <form method="POST" action="game.php?page=walletadmin&mode=doSaveMinimos">
                 <div class="wallet-form-group">
-                    <label class="wallet-form-label">Mínimo en 💲 NXT-20 (bruto)</label>
+                    <label class="wallet-form-label">Mínimo en <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20 (bruto)</label>
                     <div class="wallet-input-group">
                         <input type="number" name="min_retiro_nxt20" min="0" value="{$min_retiro_nxt20}">
-                        <span class="wallet-input-suffix">💲 NXT-20</span>
+                        <span class="wallet-input-suffix"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20</span>
                     </div>
                     <p style="font-size:10px; color:#94a3b8; margin:6px 0 0 0;">
-                        Default: 300 💲 NXT-20. Este mínimo no puede ser menor a 1.
+                        Default: 300 <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> NXT-20. Este mínimo no puede ser menor a 1.
                     </p>
                 </div>
                 <button type="submit" class="wallet-btn wallet-btn-approve wallet-btn-lg">
-                    💾 GUARDAR MÍNIMO
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> GUARDAR MÍNIMO
                 </button>
             </form>
         </div>
 
         {if !$retiros_abiertos}
         <div class="wallet-section">
-            <h3 class="wallet-section-title"><span>🟢 Abrir Retiros</span></h3>
+            <h3 class="wallet-section-title"><span><svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> Abrir Retiros</span></h3>
             <form method="POST" action="game.php?page=walletadmin&mode=openWithdrawals">
                 <div class="wallet-form-group">
                     <label class="wallet-form-label">Duración (horas, 0 = sin límite)</label>
@@ -1836,20 +1841,20 @@
                 </div>
                 <button type="submit" class="wallet-btn wallet-btn-approve wallet-btn-lg" 
                         onclick="return confirm('¿Abrir los retiros ahora?');">
-                    🟢 ABRIR RETIROS
+                    <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#22c55e"/></svg> ABRIR RETIROS
                 </button>
             </form>
         </div>
         {else}
         <div class="wallet-section">
-            <h3 class="wallet-section-title"><span>🔒 Cerrar Retiros</span></h3>
+            <h3 class="wallet-section-title"><span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Cerrar Retiros</span></h3>
             <div class="wallet-info-box" style="border-color:rgba(239,68,68,0.4); background:rgba(239,68,68,0.05);">
-                ⚠️ Al cerrar los retiros se detendrán las solicitudes hasta que los abras de nuevo.
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Al cerrar los retiros se detendrán las solicitudes hasta que los abras de nuevo.
             </div>
             <form method="POST" action="game.php?page=walletadmin&mode=closeWithdrawals">
                 <button type="submit" class="wallet-btn wallet-btn-reject wallet-btn-lg" 
                         onclick="return confirm('¿Cerrar los retiros?');">
-                    🔒 CERRAR RETIROS
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> CERRAR RETIROS
                 </button>
             </form>
         </div>
@@ -1864,7 +1869,7 @@
 
         <div class="wallet-section" style="border-color: rgba(0, 224, 255, 0.4); background: rgba(0, 224, 255, 0.03);">
             <h3 class="wallet-section-title" style="color: #00e0ff;">
-                <span>💳 Configuración de QvaPay (Pasarela de Pago)</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg> Configuración de QvaPay (Pasarela de Pago)</span>
             </h3>
 
             {if $qp_msg}
@@ -1875,7 +1880,7 @@
             {/if}
 
             <div class="wallet-info-box">
-                <strong>ℹ️ ¿Qué es esto?</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> ¿Qué es esto?</strong><br>
                 Acá configurás <b>tu propia cuenta de QvaPay</b> para recibir pagos por inversiones y pagar retiros de forma automática. 
                 Si no tenés una App creada, andá al panel de desarrollador de QvaPay y creala.
             </div>
@@ -1936,7 +1941,7 @@
                 </div>
 
                 <button type="submit" class="wallet-btn wallet-btn-approve wallet-btn-lg" style="margin-top: 10px;">
-                    💾 GUARDAR CONFIGURACIÓN QVAPAY
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> GUARDAR CONFIGURACIÓN QVAPAY
                 </button>
             </form>
 
@@ -1945,7 +1950,7 @@
             <form method="post" action="game.php?page=walletadmin&mode=qvapay">
                 <input type="hidden" name="qvapay_action" value="test">
                 <button type="submit" class="wallet-btn wallet-btn-warning wallet-btn-lg">
-                    🔌 PROBAR CONEXIÓN CON QVAPAY
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg> PROBAR CONEXIÓN CON QVAPAY
                 </button>
             </form>
         </div>
@@ -1958,14 +1963,14 @@
     {if $tab == 'crossmarket'}
         <div class="wallet-section">
             <h3 class="wallet-section-title" style="color: #00e0ff;">
-                <span>🌐 Panel del Mercado Cruzado</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Panel del Mercado Cruzado</span>
             </h3>
 
             {if $feedback_ok}
-                <div class="wallet-msg-ok">✅ {$feedback_ok}</div>
+                <div class="wallet-msg-ok"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> {$feedback_ok}</div>
             {/if}
             {if $feedback_error}
-                <div class="wallet-msg-error">❌ {$feedback_error}</div>
+                <div class="wallet-msg-error"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> {$feedback_error}</div>
             {/if}
 
             <div class="wallet-stats-grid">
@@ -1988,13 +1993,13 @@
             </div>
 
             <div class="wallet-info-box" style="border-color:rgba(0,224,255,0.4); background:rgba(0,224,255,0.05);">
-                <strong>💱 Tasa de Cambio Actual:</strong> 1 USD = {$tasa_qvapay} CUP. <br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> Tasa de Cambio Actual:</strong> 1 USD = {$tasa_qvapay} CUP. <br>
                 Esta tasa se obtiene automáticamente de QvaPay.
             </div>
 
             <!-- Formulario de Conciliación -->
             <div class="wallet-info-box" style="background: rgba(0,0,0,0.3); margin-top: 20px;">
-                <h4 style="color: #fbbf24; margin: 0 0 10px 0;">⚖️ Registrar Movimiento en QvaPay (Rebalanceo)</h4>
+                <h4 style="color: #fbbf24; margin: 0 0 10px 0;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 7 0z"/><path d="M7 21h10"/></svg> Registrar Movimiento en QvaPay (Rebalanceo)</h4>
                 <p style="font-size: 11px; color: #94a3b8; margin-bottom: 15px;">
                     Usa este formulario cuando hayas movido dinero real en tu cuenta de QvaPay. 
                     El sistema ajustará las reservas del juego para que coincidan con tu saldo real.
@@ -2042,7 +2047,7 @@
                     </div>
                     
                     <button type="submit" class="wallet-btn wallet-btn-approve wallet-btn-lg">
-                        💾 REGISTRAR MOVIMIENTO Y ACTUALIZAR RESERVAS
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> REGISTRAR MOVIMIENTO Y ACTUALIZAR RESERVAS
                     </button>
                 </form>
             </div>
@@ -2068,7 +2073,7 @@
                                         <td>{$re.admin_name}</td>
                                         <td>
                                             <span style="color: #ef4444;">-{$re.amount_from} {$re.from_currency}</span>
-                                            <span style="color: #94a3b8;">➜</span>
+                                            <span style="color: #94a3b8;"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
                                             <span style="color: #4aff88;">+{$re.amount_to} {$re.to_currency}</span>
                                         </td>
                                         <td style="color: #94a3b8;">{$re.note}</td>
@@ -2154,11 +2159,11 @@
     {if $tab == 'ajuste_untx'}
         <div class="wallet-section">
             <h3 class="wallet-section-title" style="color: #00e0ff;">
-                <span>💲 Ajuste Manual de UNTX-20 (Sistema Internacional)</span>
+                <span><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Ajuste Manual de UNTX-20 (Sistema Internacional)</span>
             </h3>
 
             <div class="wallet-info-box" style="border-color:rgba(0,224,255,0.3); background:rgba(0,224,255,0.05);">
-                <strong>ℹ️ Herramienta exclusiva del Superadmin.</strong><br>
+                <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> Herramienta exclusiva del Superadmin.</strong><br>
                 Usá este formulario para <strong>dar o quitar</strong> UNTX-20 a un jugador manualmente. 
                 Si pones un número negativo (ej: -50), se le restará ese saldo (siempre que tenga suficiente).
             </div>
@@ -2198,7 +2203,7 @@
 
                 <button type="submit" class="wallet-btn wallet-btn-approve wallet-btn-lg" 
                         onclick="return confirm('¿Aplicar este ajuste de UNTX-20 al jugador seleccionado?');">
-                    💾 APLICAR AJUSTE UNTX-20
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> APLICAR AJUSTE UNTX-20
                 </button>
             </form>
         </div>
@@ -2272,7 +2277,7 @@ window.addEventListener('load', function() {
                 parentHeightOffset: 0
             },
             series: [
-                { name: '💎 Kyber en el Banco', data: kyberBanco, type: 'area' }
+                { name: ' Kyber en el Banco', data: kyberBanco, type: 'area' }
             ],
             xaxis: {
                 categories: categorias,
@@ -2373,7 +2378,7 @@ window.addEventListener('load', function() {
                         annotations: buildAnnotation(ultimoVal)
                     }, false, false);
                     chart.updateSeries([
-                        { name: '💎 Kyber en el Banco', data: kyberBanco }
+                        { name: ' Kyber en el Banco', data: kyberBanco }
                     ]);
                 }
             })
@@ -2440,7 +2445,7 @@ window.addEventListener('load', function() {
             if (isMe) headerName += ' <span class="badge-me">TÚ</span>';
         }
 
-        var avatar = isUnassigned ? '⚠' : escapeHtml(g.admin_name.charAt(0).toUpperCase());
+        var avatar = isUnassigned ? '' : escapeHtml(g.admin_name.charAt(0).toUpperCase());
         var totalLabel = (g.total === 1) ? 'trámite' : 'trámites';
 
         var html = '';
@@ -2456,7 +2461,7 @@ window.addEventListener('load', function() {
 
         for (var i = 0; i < g.tramites.length; i++) {
             var t = g.tramites[i];
-            var moneda = (t.tipo === 'retiro') ? '💲 NXT-20' : '💎 Kyber';
+            var moneda = (t.tipo === 'retiro') ? ' NXT-20' : ' Kyber';
             var claseMoneda = (t.tipo === 'retiro') ? 'nxt' : 'kyber';
 
             html += '<div class="wallet-audit-row">';
@@ -2488,7 +2493,7 @@ window.addEventListener('load', function() {
         if (grupos.length === 0) {
             contentEl.innerHTML = 
                 '<div class="wallet-audit-empty">' +
-                '  <span class="big-icon">✨</span>' +
+                ' <span class="big-icon"></span>' +
                 '  No hay trámites activos en este momento.' +
                 '</div>';
             return;
@@ -2520,5 +2525,7 @@ window.addEventListener('load', function() {
     setInterval(actualizar, 30000);
 })();
 </script>
+
+</div>
 
 {/block}

@@ -365,7 +365,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
 <div class="eva_wrap">
 
-    <h1 class="eva_title">🎉 Panel de Eventos</h1>
+    <h1 class="eva_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> Panel de Eventos</h1>
     <div class="eva_subtitle">Crear, editar y gestionar eventos del servidor</div>
 
     {if $message}
@@ -374,7 +374,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 
     {* ============ FORMULARIO (crear o editar) ============ *}
     <div class="eva_section_title">
-        {if $editing}✏️ Editando evento #{$editing.event_id}{else}➕ Crear nuevo evento{/if}
+        {if $editing}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg> Editando evento #{$editing.event_id}{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Crear nuevo evento{/if}
     </div>
 
     <form method="post" action="admin.php?page=events" class="eva_form">
@@ -394,13 +394,13 @@ select option { background:#0f172a; color:#cbd5e1 }
             <div class="eva_field">
                 <label>Icono (texto)</label>
                 <select name="event_icon">
-                    <option value="ATK"  {if $editing && $editing.event_icon == 'ATK'}selected{/if}>ATK → ⚔️</option>
-                    <option value="REC"  {if $editing && $editing.event_icon == 'REC'}selected{/if}>REC → ♻️</option>
-                    <option value="EXP"  {if $editing && $editing.event_icon == 'EXP'}selected{/if}>EXP → 🧭</option>
-                    <option value="RES"  {if $editing && $editing.event_icon == 'RES'}selected{/if}>RES → 💰</option>
-                    <option value="SHIP" {if $editing && $editing.event_icon == 'SHIP'}selected{/if}>SHIP → 🚀</option>
-                    <option value="TEC"  {if $editing && $editing.event_icon == 'TEC'}selected{/if}>TEC → 🔬</option>
-                    <option value="ELT"  {if $editing && $editing.event_icon == 'ELT'}selected{/if}>ELT → 👑</option>
+                    <option value="ATK"  {if $editing && $editing.event_icon == 'ATK'}selected{/if}>ATK <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg></option>
+                    <option value="REC"  {if $editing && $editing.event_icon == 'REC'}selected{/if}>REC <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></option>
+                    <option value="EXP"  {if $editing && $editing.event_icon == 'EXP'}selected{/if}>EXP <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2 6.3-6.4 2.1 2.1-6.4z"/></svg></option>
+                    <option value="RES"  {if $editing && $editing.event_icon == 'RES'}selected{/if}>RES <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg></option>
+                    <option value="SHIP" {if $editing && $editing.event_icon == 'SHIP'}selected{/if}>SHIP <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg></option>
+                    <option value="TEC"  {if $editing && $editing.event_icon == 'TEC'}selected{/if}>TEC <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 0 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></option>
+                    <option value="ELT"  {if $editing && $editing.event_icon == 'ELT'}selected{/if}>ELT <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7v11H3z"/><path d="M3 21h18"/></svg></option>
                 </select>
             </div>
             <div class="eva_field">
@@ -495,25 +495,25 @@ select option { background:#0f172a; color:#cbd5e1 }
             <div class="eva_field">
                 <label>Activo</label>
                 <select name="active">
-                    <option value="1" {if !$editing || $editing.active == 1}selected{/if}>✅ Sí</option>
-                    <option value="0" {if $editing && $editing.active == 0}selected{/if}>❌ No</option>
+                    <option value="1" {if !$editing || $editing.active == 1}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Sí</option>
+                    <option value="0" {if $editing && $editing.active == 0}selected{/if}><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> No</option>
                 </select>
             </div>
         </div>
 
         <div class="eva_actions_row">
             {if $editing}
-                <a href="admin.php?page=events" class="eva_btn small">✖ Cancelar edición</a>
-                <button type="submit" class="eva_btn primary">💾 Guardar cambios</button>
+                <a href="admin.php?page=events" class="eva_btn small"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Cancelar edición</a>
+                <button type="submit" class="eva_btn primary"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg> Guardar cambios</button>
             {else}
-                <button type="submit" class="eva_btn success">➕ Crear evento</button>
+                <button type="submit" class="eva_btn success"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> Crear evento</button>
             {/if}
         </div>
 
     </form>
 
     {* ============ LISTA DE EVENTOS ============ *}
-    <div class="eva_section_title">📋 Eventos ({count($events)})</div>
+    <div class="eva_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg> Eventos ({count($events)})</div>
 
     <div class="eva_table_wrap">
         <table class="eva_table">
@@ -555,28 +555,28 @@ select option { background:#0f172a; color:#cbd5e1 }
                         Reclamado: {$e.stats.claimed}
                     </td>
                     <td>
-                        {if $e.active == 1}<span class="eva_active_y">✅</span>{else}<span class="eva_active_n">❌</span>{/if}
+                        {if $e.active == 1}<span class="eva_active_y"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg></span>{else}<span class="eva_active_n"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span>{/if}
                     </td>
                     <td>
                         <div class="eva_row_actions">
-                            <a href="admin.php?page=events&edit={$e.event_id}" class="eva_btn small primary" title="Editar">✏️</a>
+                            <a href="admin.php?page=events&edit={$e.event_id}" class="eva_btn small primary" title="Editar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/></svg></a>
                             
                             <form method="post" action="admin.php?page=events" style="display:inline;" onsubmit="return confirm('¿Cambiar estado?');">
                                 <input type="hidden" name="action" value="toggle">
                                 <input type="hidden" name="event_id" value="{$e.event_id}">
-                                <button type="submit" class="eva_btn small warning" title="Activar/Desactivar">🔄</button>
+                                <button type="submit" class="eva_btn small warning" title="Activar/Desactivar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></button>
                             </form>
                             
                             <form method="post" action="admin.php?page=events" style="display:inline;" onsubmit="return confirm('¿Resetear progreso de TODOS los jugadores para este evento?');">
                                 <input type="hidden" name="action" value="reset_progress">
                                 <input type="hidden" name="event_id" value="{$e.event_id}">
-                                <button type="submit" class="eva_btn small warning" title="Resetear progreso">♻️</button>
+                                <button type="submit" class="eva_btn small warning" title="Resetear progreso"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
                             </form>
                             
                             <form method="post" action="admin.php?page=events" style="display:inline;" onsubmit="return confirm('¿BORRAR este evento? Se borrarán también los progresos de los jugadores.');">
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="event_id" value="{$e.event_id}">
-                                <button type="submit" class="eva_btn small danger" title="Borrar">🗑️</button>
+                                <button type="submit" class="eva_btn small danger" title="Borrar"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg></button>
                             </form>
                         </div>
                     </td>

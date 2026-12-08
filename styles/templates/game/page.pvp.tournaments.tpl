@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pvp.tournaments.tpl === *}
 {literal}
 <style>
@@ -80,7 +85,7 @@
     letter-spacing: 1px;
 }
 
-/* ─── 🆕 BALANCE BADGE (riel del jugador) ───────────────── */
+/* ─── BALANCE BADGE (riel del jugador) ───────────────── */
 .astropvp_balance_box {
     max-width: 900px;
     margin: 0 auto 18px;
@@ -598,25 +603,25 @@
 
 <div class="astropvp_tour_wrap">
 	<h1 class="astropvp_tour_title">
-		🏆 Torneos PvP
+		<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Torneos PvP
 	</h1>
 
-	{* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
+	{* BADGE DE SALDO DEL RIEL DEL JUGADOR *}
 	<div class="astropvp_balance_box">
 		<span class="astropvp_balance_badge">
-			💲 Tu saldo: <b>{$saldo_actual|number_format}</b>
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_actual|number_format}</b>
 			<span class="moneda">{$moneda}</span>
 		</span>
 	</div>
 
 	{* MENÚ *}
 	<div class="astropvp_tour_tabs">
-		<a href="game.php?page=pvp" class="astropvp_tour_tab main">🏠 Panel</a>
-		<a href="game.php?page=pvp&mode=arenas" class="astropvp_tour_tab arenas">🏟️ Arenas</a>
-		<a href="game.php?page=pvp&mode=tournaments" class="astropvp_tour_tab tournaments">🏆 Torneos</a>
-		<a href="game.php?page=pvp&mode=history" class="astropvp_tour_tab history">📜 Historial</a>
-		<a href="game.php?page=pvp&mode=achievements" class="astropvp_tour_tab achievements">🏅 Logros</a>
-		<a href="game.php?page=pvp&mode=profile" class="astropvp_tour_tab profile">👤 Perfil</a>
+		<a href="game.php?page=pvp" class="astropvp_tour_tab main"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel</a>
+		<a href="game.php?page=pvp&mode=arenas" class="astropvp_tour_tab arenas"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arenas</a>
+		<a href="game.php?page=pvp&mode=tournaments" class="astropvp_tour_tab tournaments"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Torneos</a>
+		<a href="game.php?page=pvp&mode=history" class="astropvp_tour_tab history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
+		<a href="game.php?page=pvp&mode=achievements" class="astropvp_tour_tab achievements"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg> Logros</a>
+		<a href="game.php?page=pvp&mode=profile" class="astropvp_tour_tab profile"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Perfil</a>
 	</div>
 
 	{* FLASH *}
@@ -672,20 +677,20 @@
 					<form method="POST" action="game.php?page=pvp&mode=registerTournament" style="display: inline;">
 						<input type="hidden" name="tournament_id" value="{$active_tournament.id}">
 						<button type="submit" class="astropvp_tour_btn_register">
-							🎟️ Inscribirme ({$entry_fee_real|number_format} {$moneda})
+							<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M8 5v3M8 11v3M8 16v3"/></svg> Inscribirme ({$entry_fee_real|number_format} {$moneda})
 						</button>
 					</form>
 				</div>
 			{elseif $my_registration}
 				<div class="astropvp_tour_notice success">
-					✅ Ya estás inscrito en este torneo.
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Ya estás inscrito en este torneo.
 				</div>
 			{/if}
 
 			{if $can_register_ally}
 				<div class="astropvp_tour_ally_panel">
 					<h3 class="astropvp_tour_ally_title">
-						🛡️ Inscribir mi alianza — {$alliance_entry_fee_real|number_format} {$moneda}
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Inscribir mi alianza — {$alliance_entry_fee_real|number_format} {$moneda}
 					</h3>
 					<div class="astropvp_tour_ally_bank">
 						Banco de mi alianza: <b>{$alliance_bank_ntx|number_format} {$alliance_bank_moneda}</b>
@@ -695,18 +700,18 @@
 
 						{if $alliance_bank_ntx >= $alliance_entry_fee_real}
 							<button type="submit" name="source" value="bank" class="astropvp_tour_btn_bank">
-								🏦 Pagar del banco
+								<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Pagar del banco
 							</button>
 						{/if}
 
 						<button type="submit" name="source" value="user" class="astropvp_tour_btn_user">
-							👤 Pagar de mi cuenta
+							<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Pagar de mi cuenta
 						</button>
 					</form>
 				</div>
 			{elseif $my_alliance_reg}
 				<div class="astropvp_tour_notice success">
-					✅ Tu alianza ya está inscrita en este torneo.
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Tu alianza ya está inscrita en este torneo.
 				</div>
 			{/if}
 
@@ -714,20 +719,20 @@
 
 		{* JUGADORES INSCRITOS *}
 		<div class="astropvp_tour_panel">
-			<h2 class="astropvp_tour_panel_title">👥 Participantes ({$registered_players|@count})</h2>
+			<h2 class="astropvp_tour_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> Participantes ({$registered_players|@count})</h2>
 			<div class="astropvp_tour_players_grid">
 				{foreach $registered_players as $rp}
 					<div class="astropvp_tour_player">
 						{if $rp.is_alliance == 1}
-							<b class="ally">🛡️ [{$rp.ally_tag}] {$rp.ally_name}</b>
+							<b class="ally"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> [{$rp.ally_tag}] {$rp.ally_name}</b>
 						{else}
-							<b class="user">⚔️ {$rp.username}</b>
+							<b class="user"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> {$rp.username}</b>
 						{/if}
 						{if $rp.final_position > 0}
-							<span class="astropvp_tour_badge win">🏆 #{$rp.final_position}</span>
+							<span class="astropvp_tour_badge win"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> #{$rp.final_position}</span>
 						{/if}
 						{if $rp.eliminated == 1}
-							<span class="astropvp_tour_badge lose">❌</span>
+							<span class="astropvp_tour_badge lose"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span>
 						{/if}
 					</div>
 				{/foreach}
@@ -737,12 +742,12 @@
 		{* BRACKET VISUAL *}
 		{if $rounds|@count > 0}
 			<div class="astropvp_tour_panel blue">
-				<h2 class="astropvp_tour_panel_title">🎯 Bracket</h2>
+				<h2 class="astropvp_tour_panel_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Bracket</h2>
 
 				{foreach $rounds as $r}
 					<div class="astropvp_tour_round">
 						<div class="astropvp_tour_round_title">
-							Ronda {$r.round_number} — {if $r.status == 'active'}🔴 En curso{elseif $r.status == 'finished'}✅ Terminada{else}⏳ Pendiente{/if}
+							Ronda {$r.round_number} — {if $r.status == 'active'}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ef4444"/></svg> En curso{elseif $r.status == 'finished'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Terminada{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Pendiente{/if}
 						</div>
 
 						{if isset($matches_by_round[$r.id])}
@@ -767,7 +772,7 @@
 
 	{else}
 		<div class="astropvp_tour_empty">
-			<div class="astropvp_tour_empty_icon">🏆</div>
+			<div class="astropvp_tour_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></div>
 			<div class="astropvp_tour_empty_title">No hay torneo activo</div>
 			<div class="astropvp_tour_empty_text">
 				El administrador programará un torneo próximamente.<br>
@@ -777,4 +782,6 @@
 	{/if}
 
 </div>
+</div>
+
 {/block}

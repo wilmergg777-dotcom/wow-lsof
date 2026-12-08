@@ -22,21 +22,21 @@
  *    EventHelper::claimReward($userId, $eventId);
  *
  *  ═══════════════════════════════════════════════════════════════
- *  ✅ ASTROIO FIX v1.0 — BLINDAJE DE updateProgress()
+ * ASTROIO FIX v1.0 — BLINDAJE DE updateProgress()
  *  ═══════════════════════════════════════════════════════════════
  *  updateProgress() envuelto en try/catch(Throwable) para no matar
  *  misiones si falla el SQL. Log en cache/eventhelper_error.log.
  *  ═══════════════════════════════════════════════════════════════
  *
  *  ═══════════════════════════════════════════════════════════════
- *  🔴 ASTROIO FIX v1.1 — RESET DE PROGRESO AL ROTAR
+ * ASTROIO FIX v1.1 — RESET DE PROGRESO AL ROTAR
  *  ═══════════════════════════════════════════════════════════════
  *  rotateEvents() resetea el progreso de los eventos que salen del
  *  ciclo. resetUserEvents() limpia fantasmas en cada visita.
  *  ═══════════════════════════════════════════════════════════════
  *
  *  ═══════════════════════════════════════════════════════════════
- *  🟢 ASTROIO FIX v1.2 — EVENTOS ESPECIFICOS
+ * ASTROIO FIX v1.2 — EVENTOS ESPECIFICOS
  *  ═══════════════════════════════════════════════════════════════
  *  updateProgress() acepta un 4º parametro opcional $refId:
  *    - $refId = 0 → solo eventos GLOBALES (ref=0)
@@ -44,11 +44,11 @@
  *  ═══════════════════════════════════════════════════════════════
  *
  *  ═══════════════════════════════════════════════════════════════
- *  🟡 ASTROIO FIX v1.3 — getPlanetaActivo() añadido (lee id_planet)
+ * ASTROIO FIX v1.3 — getPlanetaActivo() añadido (lee id_planet)
  *  ═══════════════════════════════════════════════════════════════
  *
  *  ═══════════════════════════════════════════════════════════════
- *  🟢 ASTROIO FIX v1.4 — ENTREGA EN EL PLANETA ACTIVO (REAL)
+ * ASTROIO FIX v1.4 — ENTREGA EN EL PLANETA ACTIVO (REAL)
  *  ═══════════════════════════════════════════════════════════════
  *  BUG v1.3: getPlanetaActivo() leia uni1_users.id_planet, que es
  *  el planeta HOME (fijo, nunca cambia al cambiar de planeta).
@@ -61,7 +61,7 @@
  *  ═══════════════════════════════════════════════════════════════
  * 
  *  ═══════════════════════════════════════════════════════════════
- *  🛡️ ASTROIO FIX v1.7 — FRAGMENTOS PROGRESIVOS DE RAZA
+ * ASTROIO FIX v1.7 — FRAGMENTOS PROGRESIVOS DE RAZA
  *  ═══════════════════════════════════════════════════════════════
  *  Se ha cambiado la lógica para que los eventos den FRAGMENTOS de 
  *  talento de raza en lugar de puntos directos. 
@@ -416,7 +416,7 @@ class EventHelper
             if ($userId <= 0 || $amount <= 0) return false;
 
             // ============================================
-            // 🆕 v2.4.31 — ESPEJO A MISIONES DE FACCIÓN
+            // v2.4.31 — ESPEJO A MISIONES DE FACCIÓN
             // Las misiones de facción (personal + global) con acciones
             // destroy_units / expedition / build_ships NUNCA recibían
             // progreso: solo deliver_* tenía hooks. Ahora cualquier llamada
@@ -513,7 +513,7 @@ class EventHelper
     }
 
     /**
-     * 🆕 v2.4.31 — Progreso de COMBATE (destruir unidades enemigas).
+     * v2.4.31 — Progreso de COMBATE (destruir unidades enemigas).
      * Actualiza:
      *   1. Eventos del jugador ("Destruye N unidades enemigas")
      *      → y con el espejo de arriba, las misiones de facción destroy_units.
@@ -603,7 +603,7 @@ class EventHelper
         );
 
         if (!$event) {
-            return array('success' => false, 'message' => '❌ El evento no existe.');
+            return array('success' => false, 'message' => ' El evento no existe.');
         }
 
         $progress = $db->selectSingle(
@@ -613,15 +613,15 @@ class EventHelper
         );
 
         if (!$progress) {
-            return array('success' => false, 'message' => '❌ No tienes progreso en este evento.');
+            return array('success' => false, 'message' => ' No tienes progreso en este evento.');
         }
 
         if ($progress['claimed'] == 1) {
-            return array('success' => false, 'message' => '❌ Ya has reclamado este evento.');
+            return array('success' => false, 'message' => ' Ya has reclamado este evento.');
         }
 
         if ($progress['progress'] < $event['event_target_value']) {
-            return array('success' => false, 'message' => '❌ Aún no has completado el evento.');
+            return array('success' => false, 'message' => ' Aún no has completado el evento.');
         }
 
         $rewardType  = $event['reward_type'];
@@ -632,7 +632,7 @@ class EventHelper
             $planetId = self::getPlanetaActivo($userId);
 
             if ($planetId <= 0) {
-                return array('success' => false, 'message' => '❌ No tienes planeta activo.');
+                return array('success' => false, 'message' => ' No tienes planeta activo.');
             }
 
             $affected = $db->update(
@@ -643,13 +643,13 @@ class EventHelper
             );
 
             if ($affected === false) {
-                return array('success' => false, 'message' => '❌ No se pudo entregar la recompensa.');
+                return array('success' => false, 'message' => ' No se pudo entregar la recompensa.');
             }
 
             $icons = array(
-                'metal'     => '🪙',
-                'crystal'   => '💎',
-                'deuterium' => '🧪',
+                'metal' => '',
+                'crystal' => '',
+                'deuterium' => '',
             );
             $rewardMsg = $icons[$rewardType].' +'.number_format($rewardValue).' '.ucfirst($rewardType);
         }
@@ -658,12 +658,12 @@ class EventHelper
                 "UPDATE `".$prefix."users` SET containers = containers + :val WHERE id = :uid;",
                 array(':val' => $rewardValue, ':uid' => $userId)
             );
-            $rewardMsg = '📦 +'.$rewardValue.' Contenedores';
+            $rewardMsg = ' +'.$rewardValue.' Contenedores';
         }
         else {
             return array(
                 'success' => false,
-                'message' => '❌ Tipo de recompensa no permitido: '.$rewardType,
+                'message' => ' Tipo de recompensa no permitido: '.$rewardType,
             );
         }
 
@@ -732,16 +732,16 @@ class EventHelper
                     );
 
                     if (!empty($res['ok'])) {
-                        $talentMsg = ' | 🌳 +'.$talentPoints.' pts al Arbol';
+                        $talentMsg = ' | +'.$talentPoints.' pts al Arbol';
                     } else {
-                        $talentMsg = ' | ⚠️ '.$res['msg'];
+                        $talentMsg = ' | '.$res['msg'];
                     }
                 }
             }
         }
 
         // ═══════════════════════════════════════════════════════════
-        // 🛡️ FIX v1.7 — FRAGMENTOS PROGRESIVOS PARA EL MOD DE RAZAS
+        // FIX v1.7 — FRAGMENTOS PROGRESIVOS PARA EL MOD DE RAZAS
         // Damos fragmentos (5, 20, 50) para que el jugador llene su 
         // árbol de 11 puntos poco a poco (aprox. 2 meses).
         // ═══════════════════════════════════════════════════════════
@@ -766,17 +766,17 @@ class EventHelper
                 $resRace = RaceTalentHelper::addPoints($userId, $raceFragmentsToGive, 'Evento: '.$event['event_name']);
                 
                 if ($resRace) {
-                    $raceTalentMsg = ' | 🌳 +'.$raceFragmentsToGive.' Fragmentos Talento';
+                    $raceTalentMsg = ' | +'.$raceFragmentsToGive.' Fragmentos Talento';
                 } else {
-                    $raceTalentMsg = ' | ⚠️ Talento Raza al máximo';
+                    $raceTalentMsg = ' | Talento Raza al máximo';
                 }
             }
         }
         // ═══════════════════════════════════════════════════════════
 
-        $mensajeFinal = '✅ ¡Recompensa reclamada! '.$rewardMsg;
+        $mensajeFinal = ' ¡Recompensa reclamada! '.$rewardMsg;
         if ($monedasPase > 0) {
-            $mensajeFinal .= ' | 🎟️ +'.$monedasPase.' monedas del Pase';
+            $mensajeFinal .= ' | +'.$monedasPase.' monedas del Pase';
         }
         if (!empty($talentMsg)) {
             $mensajeFinal .= $talentMsg;

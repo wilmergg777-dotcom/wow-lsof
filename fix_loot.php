@@ -30,7 +30,7 @@ $existe = $db->selectSingle(
 
 if ($existe) {
     $nuevoId = (int)$existe['booster_id'];
-    echo "<p>✅ Ya existe el booster <b>exp_resources</b> con ID <b>$nuevoId</b></p>";
+    echo "<p> Ya existe el booster <b>exp_resources</b> con ID <b>$nuevoId</b></p>";
 } else {
     $db->query(
         "INSERT INTO `" . $prefix . "boosters` 
@@ -42,7 +42,7 @@ if ($existe) {
         "SELECT booster_id FROM `" . $prefix . "boosters` WHERE booster_type = 'exp_resources'"
     );
     $nuevoId = (int)$row['booster_id'];
-    echo "<p>✅ Booster <b>exp_resources</b> creado con ID <b>$nuevoId</b></p>";
+    echo "<p> Booster <b>exp_resources</b> creado con ID <b>$nuevoId</b></p>";
 }
 
 // ============================================
@@ -69,9 +69,9 @@ foreach ($fixes as $from => $to) {
              SET loot_extra_id = " . $to . " 
              WHERE loot_type = 'booster' AND loot_extra_id = " . $from
         );
-        echo "<p class='ok'>✅ Actualizado: loot_extra_id <b>$from</b> → <b>$to</b></p>";
+        echo "<p class='ok'> Actualizado: loot_extra_id <b>$from</b> → <b>$to</b></p>";
     } catch (Exception $e) {
-        echo "<p class='fail'>❌ Error en $from → $to: " . htmlspecialchars($e->getMessage()) . "</p>";
+        echo "<p class='fail'> Error en $from → $to: " . htmlspecialchars($e->getMessage()) . "</p>";
     }
 }
 
@@ -93,7 +93,7 @@ echo "<table>";
 echo "<tr><th>loot_id</th><th>loot_name</th><th>apunta_a</th><th>booster_name</th><th>estado</th></tr>";
 $ok = 0; $fail = 0;
 foreach ($rows as $r) {
-    $estado = $r['booster_id'] ? "<span class='ok'>✅ OK</span>" : "<span class='fail'>❌ FALTA</span>";
+    $estado = $r['booster_id'] ? "<span class='ok'> OK</span>" : "<span class='fail'> FALTA</span>";
     if ($r['booster_id']) $ok++; else $fail++;
     
     echo "<tr>";
@@ -109,4 +109,4 @@ echo "</table>";
 echo "<p><b>Total: $ok OK, $fail FALTAN</b></p>";
 
 echo "<br><hr><br>";
-echo "<p style='color:#ef4444;font-weight:bold;font-size:18px;'>⚠️ BORRAR ESTE ARCHIVO DESPUÉS DE USARLO</p>";
+echo "<p style='color:#ef4444;font-weight:bold;font-size:18px;'> BORRAR ESTE ARCHIVO DESPUÉS DE USARLO</p>";

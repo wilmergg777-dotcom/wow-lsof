@@ -58,7 +58,7 @@ class ShowAllianceTalentPage extends AbstractGamePage
         $userId = (int)$USER['id'];
 
         // ============================================
-        // 🆕 v2.0 — DETECCIÓN DE RIEL DEL JUGADOR
+        // v2.0 — DETECCIÓN DE RIEL DEL JUGADOR
         // ============================================
         $isIntl      = AllianceTalentHelper::isIntl($userId);
         $moneda      = $isIntl ? 'UNTX-20' : 'NTX-20';
@@ -118,7 +118,7 @@ class ShowAllianceTalentPage extends AbstractGamePage
         }
 
         // ============================================
-        // 🆕 v2.0 — CÁLCULO DEL RESET (dual riel)
+        // v2.0 — CÁLCULO DEL RESET (dual riel)
         // ============================================
         // Coste base (NTX-20) y coste final para el jugador (×2 si QVAPAY)
         $resetCostBase = AllianceTalentHelper::RESET_COST;
@@ -142,7 +142,7 @@ class ShowAllianceTalentPage extends AbstractGamePage
             'alliance_tag'     => $allianceTag,
             'is_leader'        => $isLeader,
 
-            // 🆕 v2.0 — DUAL RIEL (variables canónicas)
+            // v2.0 — DUAL RIEL (variables canónicas)
             'moneda'           => $moneda,           // 'NTX-20' | 'UNTX-20'
             'moneda_fiat'      => $monedaFiat,       // 'CUP' | 'USD'
             'es_internacional' => $isIntl,
@@ -164,9 +164,9 @@ class ShowAllianceTalentPage extends AbstractGamePage
             // Bonuses activos
             'active_bonuses'   => $activeBonuses,
 
-            // 🆕 v2.0 — RESET (dual riel)
+            // v2.0 — RESET (dual riel)
             'reset_cost'       => $resetCostBase,             // Base NTX-20 (compat)
-            'reset_cost_user'  => $resetCostUser,             // ⚠️ Coste final para el jugador
+            'reset_cost_user' => $resetCostUser, // Coste final para el jugador
             'reset_cost_user_fmt' => number_format($resetCostUser),
             'can_afford_reset' => $canAffordReset,
             'has_talents'      => $hasTalents,
@@ -216,7 +216,7 @@ class ShowAllianceTalentPage extends AbstractGamePage
             return;
         }
 
-        // 🆕 v2.0 — Recargar saldo fresco desde BD antes de llamar al Helper
+        // v2.0 — Recargar saldo fresco desde BD antes de llamar al Helper
         // (evita usar una caché de sesión desactualizada)
         $db     = Database::get();
         $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';

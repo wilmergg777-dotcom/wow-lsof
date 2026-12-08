@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pve.achievements.tpl === *}
 {literal}
 <style>
@@ -605,13 +610,13 @@
 </style>
 
 <div class="astropve_wrap">
-    <h1 class="astropve_title">🏆 LOGROS</h1>
+    <h1 class="astropve_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> LOGROS</h1>
 
     {* ─── v4.0 — BADGE DE SALDO ─── *}
     {if isset($moneda) && isset($saldo_actual)}
         <div class="astropve_balance_bar">
             <div class="astropve_balance_badge {if $es_internacional}qvapay{else}cup{/if}">
-                <span class="astropve_balance_label">💰 Saldo:</span>
+                <span class="astropve_balance_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo:</span>
                 <span class="astropve_balance_value">{$saldo_actual|number_format}</span>
                 <span class="astropve_balance_currency">{$moneda}</span>
             </div>
@@ -623,19 +628,19 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_tabs">
         <a href="game.php?page=pve" class="astropve_tab main">
-            🏠 Panel Principal
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel Principal
         </a>
         <a href="game.php?page=pve&mode=empire" class="astropve_tab empire">
-            🏛️ Imperio Caído
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Imperio Caído
         </a>
         <a href="game.php?page=pve&mode=boss" class="astropve_tab boss">
-            🌌 Torneo del Devorador
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Torneo del Devorador
         </a>
         <a href="game.php?page=pve&mode=bastion" class="astropve_tab bastion">
-            ⚓ Bastión Asediado
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Bastión Asediado
         </a>
         <a href="game.php?page=pve&mode=achievements" class="astropve_tab achievements">
-            🏆 Logros
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Logros
         </a>
     </div>
 
@@ -644,7 +649,7 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_stats_grid">
         <div class="astropve_stat streak">
-            <div class="astropve_stat_label">🔥 RACHA ACTUAL</div>
+            <div class="astropve_stat_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 3z"/></svg> RACHA ACTUAL</div>
             <div class="astropve_stat_value">
                 {$achievements_data.consecutive}
             </div>
@@ -654,7 +659,7 @@
         </div>
 
         <div class="astropve_stat total">
-            <div class="astropve_stat_label">📊 TOTAL HISTÓRICO</div>
+            <div class="astropve_stat_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> TOTAL HISTÓRICO</div>
             <div class="astropve_stat_value">
                 {$achievements_data.total}
             </div>
@@ -664,7 +669,7 @@
         </div>
 
         <div class="astropve_stat last">
-            <div class="astropve_stat_label">📅 ÚLTIMA SUPERVIVENCIA</div>
+            <div class="astropve_stat_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ÚLTIMA SUPERVIVENCIA</div>
             <div class="astropve_stat_value">
                 {if $achievements_data.last_month != ''}
                     {$achievements_data.last_month}
@@ -683,7 +688,7 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_section">
         <h2 class="astropve_section_title">
-            🎖️ Logros Disponibles
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M12 8V2M8 3l4 2 4-2"/></svg> Logros Disponibles
             <span class="astropve_section_count">
                 {$achievements_data.achievements|@count}
             </span>
@@ -697,9 +702,9 @@
                 {if $ach.type != $prev_type}
                     {assign var=prev_type value=$ach.type}
                     <div class="astropve_subheader {if $ach.type == 'survival'}survival{elseif $ach.type == 'tournament'}tournament{elseif $ach.type == 'bastion'}bastion{else}other{/if}">
-                        {if $ach.type == 'survival'}🌌 Crisis de Fin de Mes
-                        {elseif $ach.type == 'tournament'}🌌 Torneo del Devorador
-                        {elseif $ach.type == 'bastion'}⚓ Bastión Asediado
+                        {if $ach.type == 'survival'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Crisis de Fin de Mes
+                        {elseif $ach.type == 'tournament'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Torneo del Devorador
+                        {elseif $ach.type == 'bastion'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Bastión Asediado
                         {else}{$ach.type|upper}{/if}
                     </div>
                 {/if}
@@ -746,14 +751,14 @@
                         <div class="astropve_ach_status_wrap">
                             {if $ach.unlocked}
                                 <div class="astropve_ach_status unlocked">
-                                    ✅ DESBLOQUEADO
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> DESBLOQUEADO
                                 </div>
                                 <div class="astropve_ach_unlocked_date">
                                     {$ach.unlocked_fmt}
                                 </div>
                             {else}
                                 <div class="astropve_ach_status locked">
-                                    🔒 BLOQUEADO
+                                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> BLOQUEADO
                                 </div>
                             {/if}
                         </div>
@@ -784,7 +789,7 @@
                     {* ─── Recompensa ─── *}
                     <div class="astropve_ach_reward">
                         <div>
-                            🌌 <b class="astropve_ach_reward_dm">+{$ach.reward_dm|number_format}</b> Materia Oscura
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> <b class="astropve_ach_reward_dm">+{$ach.reward_dm|number_format}</b> Materia Oscura
                         </div>
                         {if !$ach.unlocked}
                             <div class="astropve_ach_reward_missing">
@@ -796,7 +801,7 @@
                             </div>
                         {else}
                             <div class="astropve_ach_reward_done">
-                                ✓ Recompensa ya entregada
+                                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Recompensa ya entregada
                             </div>
                         {/if}
                     </div>
@@ -805,7 +810,7 @@
             {/foreach}
         {else}
             <div class="astropve_empty">
-                <span class="astropve_empty_icon">🏆</span>
+                <span class="astropve_empty_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg></span>
                 <div class="astropve_empty_text">
                     No hay logros disponibles.
                 </div>
@@ -820,14 +825,14 @@
      * INFO / AYUDA
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_info">
-        <div class="astropve_info_title">💡 ¿Cómo funcionan los logros?</div>
+        <div class="astropve_info_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> ¿Cómo funcionan los logros?</div>
         <ul>
             <li>Cada vez que sobrevives una <b>Crisis de Fin de Mes</b> completa, tu racha aumenta en 1 mes.</li>
             <li>Si fallas una crisis (pierdes todas las naves de un planeta), tu racha se resetea a 0.</li>
             <li>Los <b>meses consecutivos</b> desbloquean logros de <b>Supervivencia</b> automáticamente.</li>
             <li>Los <b>logros del Torneo del Devorador</b> se desbloquean matando fantasmas, causando daño al Devorador o ganando torneos con tu alianza.</li>
             <li>Los <b>logros del Bastión Asediado</b> se desbloquean participando en eventos, eliminando piratas (incluidos los <b>capitanes jefe</b>) y ganando asedios con tu alianza.</li>
-            <li>Las recompensas se entregan <b>directamente como Materia Oscura 🌌</b> a tu cuenta en el momento de desbloquear el logro.</li>
+            <li>Las recompensas se entregan <b>directamente como Materia Oscura <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg></b> a tu cuenta en el momento de desbloquear el logro.</li>
         </ul>
     </div>
 
@@ -835,8 +840,10 @@
      * FOOTER
      * ═══════════════════════════════════════════════════════════ *}
     <p class="astropve_footer">
-        🚧 Módulo Logros — AstroIO v4.0 · Dual-Riel NTX-20 / UNTX-20
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9M19 20V9"/><rect x="5" y="4" width="14" height="5"/><path d="M9 4v5M13 4v5"/></svg> Módulo Logros — AstroIO v4.0 · Dual-Riel NTX-20 / UNTX-20
     </p>
+</div>
+
 </div>
 
 {/block}

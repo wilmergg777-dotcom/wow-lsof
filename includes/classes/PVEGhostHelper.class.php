@@ -249,7 +249,7 @@ class PVEGhostHelper
      * @param array $data           Mismos campos que createGhostForEmpire()
      *                              (name, galaxy, system, planet, hp, metal,
      *                               crystal, deuterium, ships, defenses, buildings)
-     * @param int   $idBase         ✅ v3.8 Base de IDs del sistema llamante.
+     * @param int $idBase v3.8 Base de IDs del sistema llamante.
      *                              Por defecto ID_BASE (900000000, Torneo del
      *                              Devorador). PVEBastionHelper pasa su
      *                              ID_BASE_BASTION (950000000) para que un
@@ -269,7 +269,7 @@ class PVEGhostHelper
     }
 
     /**
-     * ✅ ASTROIO v2.4.15 — Fantasma del EVENTO ASTEROIDE PVE
+     * ASTROIO v2.4.15 — Fantasma del EVENTO ASTEROIDE PVE
      * (AsteroidPveHelper). Base de IDs 960000000 para NO chocar con
      * Boss (900M) ni Bastión (950M). event_type = 'asteroid'.
      * Cada spawn (fila de uniN_asteroid_pve_spawn) genera SU fantasma.
@@ -351,7 +351,7 @@ class PVEGhostHelper
         $fakeIp = '127.0.0.1';
 
         // ─── 1) USUARIO FANTASMA ───
-        // ⚠️ Sin ntx20/untx20 explícitos → quedan en default de BD (0).
+        // Sin ntx20/untx20 explícitos → quedan en default de BD (0).
         //    Los fantasmas no participan del sistema dual-riel.
         $usersTable = self::getTableName('users');
 

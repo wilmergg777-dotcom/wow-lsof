@@ -16,7 +16,7 @@
  *    opcional para devolver los campos display ajustados al riel.
  *  - Resto intacto (config admin, tramos, createDraw, drawWinner, etc).
  *
- * ⚠️ INFLACIÓN: El pozo se guarda en base NTX-20. Si un QVAPAY gana,
+ * INFLACIÓN: El pozo se guarda en base NTX-20. Si un QVAPAY gana,
  *    recibe (pozo × 2) UNTX-20. El "× 1 extra" se acuña. Asegurate de
  *    que el fondo admin + reserva UNTX cubra el acuñado potencial.
  */
@@ -439,7 +439,7 @@ class LotteryHelper
         // Base (compat)
         $row['jackpot_fmt'] = number_format($row['jackpot_total']);
 
-        // 🆕 v3.0 — Display según riel
+        // v3.0 — Display según riel
         $isIntl = ($userId !== null) ? self::isIntl($userId) : false;
         $mult   = $isIntl ? self::UNTX_MULTIPLIER : 1;
 
@@ -611,7 +611,7 @@ class LotteryHelper
             return str_pad($n, 2, '0', STR_PAD_LEFT);
         }, $numeros));
 
-        // 🆕 v3.0 — Detectar riel
+        // v3.0 — Detectar riel
         $isIntl     = self::isIntl($userId);
         $colBalance = $isIntl ? 'untx20' : 'ntx20';
         $monedaLbl  = $isIntl ? 'UNTX-20' : 'NTX-20';
@@ -658,14 +658,14 @@ class LotteryHelper
                 }
             }
 
-            // 🆕 v3.0 — Precio base (VIP aplicado sobre base)
+            // v3.0 — Precio base (VIP aplicado sobre base)
             $precioBase = (int)$config['precio_ticket'];
             $esVip = self::esVIP($userId);
             if ($esVip && $config['descuento_vip'] > 0) {
                 $precioBase = (int)round($precioBase * (1 - $config['descuento_vip'] / 100));
             }
 
-            // 🆕 v3.0 — Precio real (×2 si QVAPAY)
+            // v3.0 — Precio real (×2 si QVAPAY)
             $precioReal = self::getPrecioParaJugador($precioBase, $userId);
 
             // Aporte al pozo (SIEMPRE BASE, no ×2)
@@ -739,7 +739,7 @@ class LotteryHelper
                  pct_2_aplicado = :pct_2
                  WHERE id = :did",
                 [
-                    ':precio' => $precioBase,   // ⚠️ BASE
+                    ':precio' => $precioBase, // BASE
                     ':ap_jp'  => $aporteJackpot,
                     ':ap_jp2' => $aporteJackpot,
                     ':ap_3'   => $aporte3,
@@ -1043,12 +1043,12 @@ class LotteryHelper
             return false;
         }
 
-        // 🆕 v3.0 — Detectar riel
+        // v3.0 — Detectar riel
         $isIntl     = self::isIntl($userId);
         $colBalance = $isIntl ? 'untx20' : 'ntx20';
         $monedaLbl  = $isIntl ? 'UNTX-20' : 'NTX-20';
 
-        // 🆕 v3.0 — Cantidad real (×2 si QVAPAY)
+        // v3.0 — Cantidad real (×2 si QVAPAY)
         $cantidadReal = self::getPremioParaJugador($cantidadBase, $userId);
 
         $db->update(
@@ -1105,7 +1105,7 @@ class LotteryHelper
             $numerosSorteados = $draw['numeros_sorteados'];
         }
 
-        // 🆕 v3.0 — Mostrar monto en la moneda del riel
+        // v3.0 — Mostrar monto en la moneda del riel
         $cantidadBase = (int)$ticket['premio_ganado'];
         $cantidadReal = self::getPremioParaJugador($cantidadBase, $userId);
         $monedaLbl    = self::getCurrencyLabel($userId);

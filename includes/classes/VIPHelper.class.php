@@ -23,7 +23,7 @@ class VIPHelper
      */
     public static function getPacks(): array
     {
-        // 🔥 Detectar cuál pack es POPULAR esta semana
+        // Detectar cuál pack es POPULAR esta semana
         $popularPack = self::getWeeklyPopularPack();
 
         return [
@@ -76,7 +76,7 @@ class VIPHelper
     }
 
     /**
-     * 🔥 Devuelve el pack más comprado en los últimos 7 días.
+     * Devuelve el pack más comprado en los últimos 7 días.
      * Se usa para rotar el badge POPULAR cada semana.
      */
     public static function getWeeklyPopularPack(): string
@@ -108,7 +108,7 @@ class VIPHelper
     }
 
     /**
-     * 🆕 v2.8 — Descuento aplicado en % (entero, redondeado).
+     * v2.8 — Descuento aplicado en % (entero, redondeado).
      * Devuelve 0 si el pack no tiene oferta activa.
      */
     public static function getDiscountPercent(string $packId): int
@@ -125,7 +125,7 @@ class VIPHelper
     }
 
     /**
-     * 🆕 v2.8 — Ahorro absoluto en NTX-20 (precio antiguo - precio nuevo).
+     * v2.8 — Ahorro absoluto en NTX-20 (precio antiguo - precio nuevo).
      */
     public static function getSavings(string $packId): int
     {
@@ -144,18 +144,18 @@ class VIPHelper
     public static function getBenefits(): array
     {
         return [
-            ['icon' => '⚔️', 'text' => '<b>+10% a +25%</b> de ataque según tu plan'],
-            ['icon' => '🛡️', 'text' => '<b>+10% a +25%</b> de defensa según tu plan'],
-            ['icon' => '🔰', 'text' => '<b>+10% a +25%</b> de escudo según tu plan'],
-            ['icon' => '🏗️', 'text' => '<b>-5% a -10%</b> tiempo de construcción'],
-            ['icon' => '🔬', 'text' => '<b>-5% a -10%</b> tiempo de investigación'],
-            ['icon' => '📦', 'text' => '<b>+8% a +15%</b> producción de recursos'],
-            ['icon' => '🚀', 'text' => '<b>-5% a -10%</b> tiempo de vuelo (acumulable con Almirante)'],
-            ['icon' => '🛸', 'text' => '<b>+1 a +2</b> slots de expedición'],
-            ['icon' => '💰', 'text' => '<b>1.000 a 5.000</b> recursos aleatorios <b>cada 24h</b>'],
-            ['icon' => '🎁', 'text' => '<b>1 cofre garantizado + extras</b> cada 24h'],
-            ['icon' => '💎', 'text' => '<b>+3% a +5%</b> bonus pasivo temporal (24h)'],
-            ['icon' => '⭐', 'text' => 'Icono VIP junto al nombre + color especial en el chat'],
+            ['icon' => '', 'text' => '<b>+10% a +25%</b> de ataque según tu plan'],
+            ['icon' => '', 'text' => '<b>+10% a +25%</b> de defensa según tu plan'],
+            ['icon' => '', 'text' => '<b>+10% a +25%</b> de escudo según tu plan'],
+            ['icon' => '', 'text' => '<b>-5% a -10%</b> tiempo de construcción'],
+            ['icon' => '', 'text' => '<b>-5% a -10%</b> tiempo de investigación'],
+            ['icon' => '', 'text' => '<b>+8% a +15%</b> producción de recursos'],
+            ['icon' => '', 'text' => '<b>-5% a -10%</b> tiempo de vuelo (acumulable con Almirante)'],
+            ['icon' => '', 'text' => '<b>+1 a +2</b> slots de expedición'],
+            ['icon' => '', 'text' => '<b>1.000 a 5.000</b> recursos aleatorios <b>cada 24h</b>'],
+            ['icon' => '', 'text' => '<b>1 cofre garantizado + extras</b> cada 24h'],
+            ['icon' => '', 'text' => '<b>+3% a +5%</b> bonus pasivo temporal (24h)'],
+            ['icon' => '', 'text' => 'Icono VIP junto al nombre + color especial en el chat'],
         ];
     }
 
@@ -213,7 +213,7 @@ class VIPHelper
             $saldoActual = $saldoUntx;
             $monedaLabel = 'UNTX-20';
             $sourceDb    = 'qvapay';
-            $precioFinal = $precioBase * 2; // 🔥 EL DOBLE PARA UNTX-20
+            $precioFinal = $precioBase * 2; // EL DOBLE PARA UNTX-20
         }
 
         // 2. Verificar saldo suficiente

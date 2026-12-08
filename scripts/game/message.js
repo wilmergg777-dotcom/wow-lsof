@@ -12,6 +12,10 @@
 Message = {
         MessID : 100,
 
+        /* v2.4.32: id del mensaje que hay que abrir al cargar la bandeja
+           (deep-link de la campanita: game.php?page=messages&mid=ID) */
+        pendingOpen : 0,
+
         /* ═══════════ Etiquetas de chip por tipo de mensaje ═══════════ */
         typeLabels: {
                 0  : 'Espionaje',
@@ -166,7 +170,9 @@ Message = {
                                 $('#content table:eq(0)').after(data);
                         }
                         Message.aplicarFechasRelativas($container[0]);
-                        Message.closeMessage();
+                        /* v2.4.32: si venimos de la campanita (&mid=ID) abrir ese mensaje;
+                           si no, dejar el lector vacio como siempre */
+                        if (!Message.abrirPendiente()) Message.closeMessage();
                 }).fail(function () {
                         if ($('#loading').length) $('#loading').hide();
                         var $container = $('#message_list');
@@ -174,6 +180,34 @@ Message = {
                                 $container.html('<div class="msg-empty" style="height:100%;">' + Message.SVG.envelo + '<p>No se pudo cargar la bandeja. Recarga la página (F5).</p></div>');
                         }
                 });
+        },
+
+        /* ═══════════ v2.4.32: abrir el mensaje pedido por la campanita ═══════════
+           Devuelve true si encontró y abrió el mensaje pendiente (&mid=ID).
+           Los ultimos 5 de la campanita son los primeros de la bandeja
+           "Todos" (mismo ORDER BY message_time DESC), así que casi siempre
+           está en la página 1; si no está, simplemente no se abre nada. */
+        abrirPendiente: function () {
+                if (!Message.pendingOpen) return false;
+                var id = Message.pendingOpen;
+                var $c = $('#msg-content-' + id);
+                if (!$c.length) return false;
+                Message.pendingOpen = 0;
+                var $item = $c.closest('.msg-item');
+                if (!$item.length) return false;
+                Message.openMessage(
+                        id,
+                        $item.find('.msg-item-subject').text(),
+                        $item.find('.msg-item-sender').text(),
+                        $item.find('.msg-item-date').text()
+                );
+                try { $item[0].scrollIntoView({ block: 'center' }); } catch (e) {}
+                /* en pantallas angostas el lector queda debajo de la lista: llevarlo a la vista */
+                var reader = document.getElementById('message_content');
+                if (reader && window.innerWidth < 980) {
+                        try { reader.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {}
+                }
+                return true;
         },
 
         /* ═══════════ Lector: abrir mensaje (estable, sin recargar) ═══════════ */
@@ -404,3 +438,16 @@ Message = {
                 return IDs;
         }
 };
+
+/* ═══════════════════════════════════════════════════════════
+   v2.4.32 (petición del propietario): la campanita manda a
+   game.php?page=messages&mid=ID — al entrar al sistema de
+   mensajes, ese mensaje se abre SOLO en el lector. Si la URL
+   no trae mid, la bandeja arranca normal.
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+        try {
+                var mid = parseInt(new URLSearchParams(window.location.search).get('mid'), 10);
+                if (mid > 0) Message.pendingOpen = mid;
+        } catch (e) {}
+})();

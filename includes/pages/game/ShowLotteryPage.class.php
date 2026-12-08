@@ -47,7 +47,7 @@ class ShowLotteryPage extends AbstractGamePage
     }
 
     /**
-     * 🆕 v3.0 — Añade variables canónicas del riel.
+     * v3.0 — Añade variables canónicas del riel.
      */
     private function addRielVars($userId)
     {
@@ -70,7 +70,7 @@ class ShowLotteryPage extends AbstractGamePage
 
         $config = LotteryHelper::getConfig();
 
-        // 🆕 v3.0 — Pasar $userId para que hydrateDraw() devuelva display
+        // v3.0 — Pasar $userId para que hydrateDraw() devuelva display
         $draw = LotteryHelper::getCurrentDraw($userId);
 
         $miSaldo      = 0;
@@ -80,10 +80,10 @@ class ShowLotteryPage extends AbstractGamePage
         $precioBase   = 0;
 
         if ($config) {
-            // 🆕 v3.0 — Saldo del riel
+            // v3.0 — Saldo del riel
             $miSaldo = LotteryHelper::getSaldoJugador($userId);
 
-            // 🆕 v3.0 — Calcular precio real (con VIP + ×2 si QVAPAY)
+            // v3.0 — Calcular precio real (con VIP + ×2 si QVAPAY)
             $precioBase = (int)$config['precio_ticket'];
 
             // Aplicar descuento VIP si aplica
@@ -105,21 +105,21 @@ class ShowLotteryPage extends AbstractGamePage
                 $precioBase = (int)round($precioBase * (1 - (int)$config['descuento_vip'] / 100));
             }
 
-            // 🆕 v3.0 — ×2 si QVAPAY
+            // v3.0 — ×2 si QVAPAY
             $precioReal = LotteryHelper::getPrecioParaJugador($precioBase, $userId);
         }
 
         if ($draw && $config) {
             $misTickets = LotteryHelper::getTicketsByUserAndDraw($userId, $draw['id']);
 
-            // 🆕 v3.0 — Comparar contra $precioReal
+            // v3.0 — Comparar contra $precioReal
             $puedeComprar = (count($misTickets) < (int)$config['max_tickets_por_jugador'])
                          && ($draw['tickets_vendidos'] < (int)$config['max_tickets_totales'])
                          && ($miSaldo >= $precioReal)
                          && ($draw['fecha_sorteo'] > time());
         }
 
-        // 🆕 v3.0 — Pasar $userId a getDraws
+        // v3.0 — Pasar $userId a getDraws
         $ultimosSorteos = LotteryHelper::getDraws(5, 0, $userId);
 
         $sorteoAnterior = null;
@@ -144,7 +144,7 @@ class ShowLotteryPage extends AbstractGamePage
             'mis_tickets_count' => count($misTickets),
             'puede_comprar'     => $puedeComprar,
 
-            // 🆕 v3.0 — Precios ajustados al riel
+            // v3.0 — Precios ajustados al riel
             'precio_base'       => $precioBase,
             'precio_real'       => $precioReal,
 
@@ -187,7 +187,7 @@ class ShowLotteryPage extends AbstractGamePage
         $userId = (int)$GLOBALS['USER']['id'];
         $ip     = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : null;
 
-        // 🆕 v3.0 — Pasar $userId
+        // v3.0 — Pasar $userId
         $draw = LotteryHelper::getCurrentDraw($userId);
         if (!$draw) {
             $_SESSION['lot_msg'] = 'No hay sorteo activo';
@@ -216,7 +216,7 @@ class ShowLotteryPage extends AbstractGamePage
         $result = LotteryHelper::buyTicket($draw['id'], $userId, $numeros, $ip);
 
         if ($result['ok']) {
-            // 🆕 v3.0 — Mensaje con moneda dinámica
+            // v3.0 — Mensaje con moneda dinámica
             $moneda = isset($result['moneda']) ? $result['moneda'] : 'NTX-20';
             $_SESSION['lot_msg'] = 'Ticket comprado! Numeros: ' . $result['numeros']
                                  . ' - Pagaste: ' . number_format((int)$result['precio']) . ' ' . $moneda;
@@ -239,7 +239,7 @@ class ShowLotteryPage extends AbstractGamePage
 
         $riel = LotteryHelper::getRielInfo($userId);
 
-        // 🆕 v3.0 — Añadir moneda y precio display a cada ticket
+        // v3.0 — Añadir moneda y precio display a cada ticket
         if (is_array($tickets)) {
             foreach ($tickets as &$t) {
                 // La moneda_pagada = moneda del riel actual (metodo_retiro está bloqueado)
@@ -287,7 +287,7 @@ class ShowLotteryPage extends AbstractGamePage
     {
         $userId = (int)$GLOBALS['USER']['id'];
 
-        // 🆕 v3.0 — Pasar $userId
+        // v3.0 — Pasar $userId
         $sorteos = LotteryHelper::getDraws(20, 0, $userId);
 
         $assign = array_merge([

@@ -14,32 +14,32 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.0 (Bonos de Expedición):
+ * AstroIO v1.0 (Bonos de Expedición):
  *   - Potenciadores: exp_resources + exp_darkmatter
  *   - Razas/Facciones: bonus_exp_resources + bonus_exp_darkmatter
  *   - Se aplican al resultado de las expediciones exitosas (case 1 y 2)
  *
- * ✅ AstroIO v1.1 (FALLBACK DIRECTO Pot. Materia Oscura):
+ * AstroIO v1.1 (FALLBACK DIRECTO Pot. Materia Oscura):
  *   - Nuevo método privado getDirectBoosterBonus() que lee DIRECTAMENTE
  *     de `uni1_users_boosters` + `uni1_boosters` (sin depender de BoosterHelper)
  *   - Si BoosterHelper existe → se usa (comportamiento original)
  *   - Si NO existe → se usa el fallback directo
  *   - Aplica para:
- *       💎 Pot. Materia Oscura → booster_type = 'exp_darkmatter' (+20% MO)
- *       🧭 Pot. Recursos Exp  → booster_type = 'exp_resources'  (+20% recursos)
+ * Pot. Materia Oscura → booster_type = 'exp_darkmatter' (+20% MO)
+ * Pot. Recursos Exp → booster_type = 'exp_resources' (+20% recursos)
  *
- * ✅ AstroIO v1.2 (Mini Torneos):
+ * AstroIO v1.2 (Mini Torneos):
  *   - Enganches a tournement() en eventos de expedición:
  *       case 2 → Torneos 1, 5, 7
  *       case 3 → Torneos 5, 6
  *       case 4 → Torneos 5, 8
  *       case 5 → Torneo 2
  *
- * ✅ AstroIO v1.3 (MÍSTICOS):
+ * AstroIO v1.3 (MÍSTICOS):
  *   - Se integra MisticHelper para aplicar el bonus de MO extraída
  *     en expediciones (NATURE: +5% MO).
  *
- * ✅ AstroIO v1.4 (FIX CRÍTICO - Idempotencia y Contenedores):
+ * AstroIO v1.4 (FIX CRÍTICO - Idempotencia y Contenedores):
  *   - Guard de idempotencia al inicio de EndStayEvent():
  *       UPDATE %%FLEETS%%  SET fleet_mess = FLEET_RETURN
  *        WHERE fleet_id = :fid AND fleet_mess = FLEET_HOLD
@@ -60,12 +60,12 @@
  *   NOTA: en esta instalación la columna de estado de flota es `fleet_mess`
  *   (confirmado con SHOW COLUMNS FROM uni1_fleets). NO existe `fleet_state`.
  *
- * ✅ AstroIO v1.5 (BUFF CLIMÁTICO - DROP DE COFRES):
+ * AstroIO v1.5 (BUFF CLIMÁTICO - DROP DE COFRES):
  *   - Nuevo drop al volver de expedición:
  *       0.5% → cofre climático mayor  (box_climate_major)
  *       1.5% → cofre climático menor  (box_climate_minor)
  *       Total 2.0% de drop, con 0.5% para el mayor.
- *   🔵 AstroIO v3.3 - Oficial NAVEGANTE (618): +5% por nivel a estas
+ * AstroIO v3.3 - Oficial NAVEGANTE (618): +5% por nivel a estas
  *       probabilidades (nivel 5 → total 3.0%, mayor 0.625%) y a los
  *       hallazgos de recursos y MO de la expedición.
  *   - Roll único jerárquico de 0.01 a 100.00:
@@ -106,7 +106,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
         }
 
         /**
-         * 🆕 AstroIO v1.1 - Fallback directo si BoosterHelper no existe
+         * AstroIO v1.1 - Fallback directo si BoosterHelper no existe
          * ------------------------------------------------------------
          * Lee el valor total de un potenciador activo del jugador,
          * filtrando por su `booster_type`, DIRECTAMENTE de la BD.
@@ -213,7 +213,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
                 $raceExpResources               = 0;
                 $raceExpDarkmatter              = 0;
                 
-                // 💎 Pot. Materia Oscura + 🧭 Pot. Recursos Exp
+                // Pot. Materia Oscura + Pot. Recursos Exp
                 if (class_exists('BoosterHelper')) {
                         $boosterExpResources    = BoosterHelper::getBonus($this->_fleet['fleet_owner'], 'exp_resources') / 100;
                         $boosterExpDarkmatter   = BoosterHelper::getBonus($this->_fleet['fleet_owner'], 'exp_darkmatter') / 100;
@@ -246,7 +246,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
                 // ============================================
 
                 // ============================================
-                // 🔵 ASTROIO v3.3 - Oficial NAVEGANTE (ID 618)
+                // ASTROIO v3.3 - Oficial NAVEGANTE (ID 618)
                 // +5% por nivel a los hallazgos (recursos y MO) y a la
                 // probabilidad de cofres climáticos (nivel máx. 5 = +25%).
                 // ============================================
@@ -355,7 +355,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
 
                                 // ============================================
                                 // ASTROIO v1.1 - Aplicar bonos de recursos de expedición
-                                // (Potenciador 🧭 + Razas/Facciones) con fallback
+                                // (Potenciador + Razas/Facciones) con fallback
                                 // ============================================
                                 if ($totalExpResources > 0) {
                                         $founded                = round($founded * (1 + $totalExpResources));
@@ -363,7 +363,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
                                 // ============================================
 
                                 // ============================================
-                                // 🔵 ASTROIO v3.3 - Aplicar bonus del Oficial Navegante
+                                // ASTROIO v3.3 - Aplicar bonus del Oficial Navegante
                                 // (+5% por nivel a los recursos hallados)
                                 // ============================================
                                 if ($totalExpeNavegante > 0) {
@@ -391,7 +391,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
 
                                 // ============================================
                                 // ASTROIO v1.1 - Aplicar bonos de MO de expedición
-                                // (💎 Pot. Materia Oscura + Razas/Facciones + Místicos) con fallback
+                                // ( Pot. Materia Oscura + Razas/Facciones + Místicos) con fallback
                                 // ============================================
                                 if ($totalExpDarkmatter > 0) {
                                         $Size           = round($Size * (1 + $totalExpDarkmatter));
@@ -399,7 +399,7 @@ class MissionCaseExpedition extends MissionFunctions implements Mission
                                 // ============================================
 
                                 // ============================================
-                                // 🔵 ASTROIO v3.3 - Aplicar bonus del Oficial Navegante
+                                // ASTROIO v3.3 - Aplicar bonus del Oficial Navegante
                                 // (+5% por nivel a la MO hallada)
                                 // ============================================
                                 if ($totalExpeNavegante > 0 && $Size > 0) {
@@ -822,7 +822,7 @@ HTML;
 
                 // ============================================
                 // ASTROIO - Drop de Contenedores al volver de expedición
-                // 🆕 v2.4.31 — PROBABILIDAD BAJADA del 25% al 10% (petición del
+                // v2.4.31 — PROBABILIDAD BAJADA del 25% al 10% (petición del
                 // usuario: "bajar el drop de encontrar contenedores").
                 // Se mantiene 1-5 contenedores por hallazgo.
                 // Se ejecuta SIEMPRE, sin importar el resultado (cases 1-9).
@@ -849,7 +849,7 @@ HTML;
                                         )
                                 );
 
-                                $Message        .= '<br><br>🎁 <strong>¡Has encontrado '.$containerDrop.' contenedor'.($containerDrop > 1 ? 'es' : '').'!</strong>';
+                                $Message .= '<br><br> <strong>¡Has encontrado '.$containerDrop.' contenedor'.($containerDrop > 1 ? 'es' : '').'!</strong>';
                         } catch (Exception $e) {
                                 // No romper la expedición por un fallo del UPDATE
                                 $containerDrop = 0;
@@ -875,7 +875,7 @@ HTML;
                 $climateDrop = null;
                 $climateRoll = mt_rand(1, 10000) / 100; // 0.01 a 100.00
 
-                // 🔵 ASTROIO v3.3 - Oficial Navegante (618): +5% por nivel a la
+                // ASTROIO v3.3 - Oficial Navegante (618): +5% por nivel a la
                 // probabilidad de cofre (base 2.0% → 3.0% con nivel 5; el mayor
                 // escala igual: 0.5% → 0.625%).
                 $navChestBonus          = (1 + $totalExpeNavegante);
@@ -908,7 +908,7 @@ HTML;
                                         )
                                 );
 
-                                $Message        .= '<br><br>🌦️ <strong>¡Has encontrado un '.$climateName.'!</strong>';
+                                $Message .= '<br><br> <strong>¡Has encontrado un '.$climateName.'!</strong>';
                         } catch (Exception $e) {
                                 // No romper la expedición por un fallo del INSERT
                                 $climateDrop = null;
@@ -917,7 +917,7 @@ HTML;
                 // ============================================
 
                 // ============================================
-                // 🆕 v2.4.31 — HALLAZGO: PLANOS DEL CAÑÓN DE PLASMA PESADO (416)
+                // v2.4.31 — HALLAZGO: PLANOS DEL CAÑÓN DE PLASMA PESADO (416)
                 // ÚNICA fuente de desbloqueo de esta defensa (petición del
                 // usuario: "solo desde expedición para desbloquear").
                 // 2% de probabilidad por expedición. Es un hallazgo ÚNICO por
@@ -936,7 +936,7 @@ HTML;
                                         "UPDATE %%USERS%% SET `heavy_plasma_unlocked` = 1 WHERE `id` = :uid;",
                                         array(':uid' => (int) $this->_fleet['fleet_owner'])
                                 );
-                                $Message .= '<br><br>📐 <strong>¡HALLAZGO HISTÓRICO!</strong> Tus científicos han recuperado los <strong>planos del Cañón de Plasma Pesado</strong> entre los restos de una antigua batalla.<br>Ahora puedes construir esta defensa en el astillero (requiere <strong>Tecnología de Plasma nivel 12</strong>).';
+                                $Message .= '<br><br> <strong>¡HALLAZGO HISTÓRICO!</strong> Tus científicos han recuperado los <strong>planos del Cañón de Plasma Pesado</strong> entre los restos de una antigua batalla.<br>Ahora puedes construir esta defensa en el astillero (requiere <strong>Tecnología de Plasma nivel 12</strong>).';
                         }
                 } catch (Throwable $e) {
                         // No romper la expedición si la columna aún no existe
@@ -946,7 +946,7 @@ HTML;
 
                 // ============================================
                 // ASTROIO - Actualizar progreso del evento "Expediciones"
-                // 🆕 v2.4.31 — el espejo a Misiones de Facción (action_type
+                // v2.4.31 — el espejo a Misiones de Facción (action_type
                 // 'expedition') se hace DENTRO de EventHelper::updateProgress.
                 // ============================================
                 if (class_exists('EventHelper')) {

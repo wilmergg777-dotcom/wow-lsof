@@ -67,14 +67,14 @@ select option { background:#0f172a; color:#cbd5e1 }
 <!-- ============================================ -->
 <table width="760px" style="color:#FFFFFF; border:1px solid #00ccff; margin-top:10px;">
 <tr>
-        <th colspan="2" style="background:linear-gradient(135deg,#0066cc,#0099ff); color:#fff; padding:8px;">🎁 AstroIO - Criptomoneda y Contenedores</th>
+        <th colspan="2" style="background:linear-gradient(135deg,#0066cc,#0099ff); color:#fff; padding:8px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> AstroIO - Criptomoneda y Contenedores</th>
 </tr>
 <tr style="height:26px;">
-	<td width="50%" style="color:#00ff88; font-weight:bold;">💎 NTX-20 (criptomoneda):</td>
+	<td width="50%" style="color:#00ff88; font-weight:bold;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> NTX-20 (criptomoneda):</td>
 	<td width="50%"><input type="text" name="element_930" value="0" pattern="[0-9]*"></td>
 </tr>
 <tr style="height:26px;">
-	<td width="50%" style="color:#ffcc00; font-weight:bold;">📦 Contenedores:</td>
+	<td width="50%" style="color:#ffcc00; font-weight:bold;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores:</td>
 	<td width="50%"><input type="text" name="element_931" value="0" pattern="[0-9]*"></td>
 </tr>
 <tr>

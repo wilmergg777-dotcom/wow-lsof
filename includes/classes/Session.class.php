@@ -16,10 +16,10 @@
  *
  * MODIFICADO PARA ASTROIO - Login con Discord
  * 
- * ✅ FIX: isValidSession() ahora usa $this->data['sessionId'] si existe
+ * FIX: isValidSession() ahora usa $this->data['sessionId'] si existe
  *         (para login externo con Discord), en lugar de session_id() de PHP.
  *
- * ✅ FIX v2.6: getClientIp() ahora usa SIEMPRE REMOTE_ADDR (IP real),
+ * FIX v2.6: getClientIp() ahora usa SIEMPRE REMOTE_ADDR (IP real),
  *              ignorando X-Forwarded-For y headers de proxy que pueden
  *              cambiar entre peticiones (causa de "Sesión expirada" con
  *              ETECSA/IPv4-IPv6 alternante). También convierte IPv6
@@ -70,7 +70,7 @@ class Session
 
 	static public function getClientIp()
 	{
-		// ✅ FIX AstroIO: usar SIEMPRE REMOTE_ADDR (la IP real de la conexión)
+		// FIX AstroIO: usar SIEMPRE REMOTE_ADDR (la IP real de la conexión)
 		// Evita que X-Forwarded-For cambie entre peticiones (proxies, CDN, etc.)
 		$ipAddress = $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN';
 
@@ -318,7 +318,7 @@ class Session
 		}
 
 		// ═══════════════════════════════════════════════════════
-		// ✅ FIX AstroIO: usar $this->data['sessionId'] si existe
+		// FIX AstroIO: usar $this->data['sessionId'] si existe
 		// (para login externo con Discord). Si no, usar session_id().
 		// ═══════════════════════════════════════════════════════
 		$sessionId = !empty($this->data['sessionId']) 

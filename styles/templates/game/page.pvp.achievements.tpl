@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pvp.achievements.tpl === *}
 {literal}
 <style>
@@ -77,7 +82,7 @@
     letter-spacing: 1px;
 }
 
-/* ─── 🆕 BALANCE BADGE (riel del jugador) ───────────────── */
+/* ─── BALANCE BADGE (riel del jugador) ───────────────── */
 .astropvp_balance_box {
     max-width: 900px;
     margin: 0 auto 18px;
@@ -407,25 +412,25 @@
 
 <div class="astropvp_ach_wrap">
 	<h1 class="astropvp_ach_title">
-		🏅 Logros PvP
+		<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg> Logros PvP
 	</h1>
 
-	{* 🆕 BADGE DE SALDO DEL RIEL DEL JUGADOR *}
+	{* BADGE DE SALDO DEL RIEL DEL JUGADOR *}
 	<div class="astropvp_balance_box">
 		<span class="astropvp_balance_badge">
-			💲 Tu saldo: <b>{$saldo_actual|number_format}</b>
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Tu saldo: <b>{$saldo_actual|number_format}</b>
 			<span class="moneda">{$moneda}</span>
 		</span>
 	</div>
 
 	{* MENÚ *}
 	<div class="astropvp_ach_tabs">
-		<a href="game.php?page=pvp" class="astropvp_ach_tab main">🏠 Panel</a>
-		<a href="game.php?page=pvp&mode=arenas" class="astropvp_ach_tab arenas">🏟️ Arenas</a>
-		<a href="game.php?page=pvp&mode=tournaments" class="astropvp_ach_tab tournaments">🏆 Torneos</a>
-		<a href="game.php?page=pvp&mode=history" class="astropvp_ach_tab history">📜 Historial</a>
-		<a href="game.php?page=pvp&mode=achievements" class="astropvp_ach_tab achievements">🏅 Logros</a>
-		<a href="game.php?page=pvp&mode=profile" class="astropvp_ach_tab profile">👤 Perfil</a>
+		<a href="game.php?page=pvp" class="astropvp_ach_tab main"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel</a>
+		<a href="game.php?page=pvp&mode=arenas" class="astropvp_ach_tab arenas"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-6a8 8 0 0 1 16 0v6"/><path d="M2 21h20"/><path d="M9 21v-3a3 3 0 0 1 6 0v3"/></svg> Arenas</a>
+		<a href="game.php?page=pvp&mode=tournaments" class="astropvp_ach_tab tournaments"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Torneos</a>
+		<a href="game.php?page=pvp&mode=history" class="astropvp_ach_tab history"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
+		<a href="game.php?page=pvp&mode=achievements" class="astropvp_ach_tab achievements"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="m8.5 9-2-7 5.5 3 5.5-3-2 7"/><path d="M12 12v2l1.5 1"/></svg> Logros</a>
+		<a href="game.php?page=pvp&mode=profile" class="astropvp_ach_tab profile"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Perfil</a>
 	</div>
 
 	{* RESUMEN *}
@@ -458,10 +463,10 @@
 
 				{if $a.unlocked}
 					<div class="astropvp_ach_unlocked_at">
-						✅ Desbloqueado: {$a.unlocked_fmt}
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Desbloqueado: {$a.unlocked_fmt}
 					</div>
 					<div class="astropvp_ach_reward">
-						🌌 +{$a.reward_dm|number_format:0:'.':','} Materia Oscura
+						<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> +{$a.reward_dm|number_format:0:'.':','} Materia Oscura
 					</div>
 				{else}
 					<div class="astropvp_ach_progress_wrap">
@@ -474,7 +479,7 @@
 						</div>
 					</div>
 					<div class="astropvp_ach_reward_locked">
-						Recompensa: 🌌 +{$a.reward_dm|number_format:0:'.':','} Materia Oscura
+						Recompensa: <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> +{$a.reward_dm|number_format:0:'.':','} Materia Oscura
 					</div>
 				{/if}
 
@@ -482,4 +487,6 @@
 		{/foreach}
 	</div>
 </div>
+</div>
+
 {/block}

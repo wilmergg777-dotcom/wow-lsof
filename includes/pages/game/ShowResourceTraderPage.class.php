@@ -10,7 +10,7 @@
  *         para mostrar "X Metal = Y Cristal" en el selector.
  *
  * v2.4 — DOBLE RIEL: Si el jugador es QVAPAY, el costo del comerciante
- *         se duplica (x2) y se descuenta de UNTX-20. El icono sigue 💲.
+ * se duplica (x2) y se descuenta de UNTX-20. El icono sigue .
  */
 
 if (!defined('MODE')) {
@@ -36,7 +36,7 @@ class ShowResourceTraderPage extends AbstractGamePage
     }
 
     /**
-     * 🆕 v2.4 — Detecta el método de pago del jugador ('CUP' o 'QVAPAY').
+     * v2.4 — Detecta el método de pago del jugador ('CUP' o 'QVAPAY').
      */
     private function getPlayerMethod($userId): string
     {
@@ -55,7 +55,7 @@ class ShowResourceTraderPage extends AbstractGamePage
     }
 
     /**
-     * 🆕 v2.4 — Lee el saldo correcto (ntx20 o untx20) según el método.
+     * v2.4 — Lee el saldo correcto (ntx20 o untx20) según el método.
      */
     private function getBalanceByMethod($userId, $method): int
     {
@@ -82,12 +82,12 @@ class ShowResourceTraderPage extends AbstractGamePage
         $tipo    = '';
 
         $preseleccionDar = HTTP::_GP('dar', '');
-        $recursosValidos = ['metal', 'crystal', 'deuterium', 'norium', 'germanium']; // 🆕 v2.6 — recursos nuevos
+        $recursosValidos = ['metal', 'crystal', 'deuterium', 'norium', 'germanium']; // v2.6 — recursos nuevos
         if (!in_array($preseleccionDar, $recursosValidos, true)) {
             $preseleccionDar = '';
         }
 
-        // 🆕 v2.4 — Detectar método y moneda
+        // v2.4 — Detectar método y moneda
         $method = $this->getPlayerMethod((int) $USER['id']);
         $moneda = ($method === 'QVAPAY') ? 'UNTX-20' : 'NTX-20';
         $isInternational = ($method === 'QVAPAY');
@@ -118,11 +118,11 @@ class ShowResourceTraderPage extends AbstractGamePage
         $costeMO = ResourceTraderHelper::getCosteMO((int) $USER['id']);
         $descVip = ResourceTraderHelper::getVipDiscount((int) $USER['id']);
 
-        // 🆕 v2.5 — Oficial Comerciante (ID 617): bonus visible y aplicado
+        // v2.5 — Oficial Comerciante (ID 617): bonus visible y aplicado
         $comercianteNivel = ResourceTraderHelper::getComercianteNivel((int) $USER['id']);
         $comercianteMulti = ResourceTraderHelper::getComercianteMulti((int) $USER['id']);
 
-        // 🆕 v2.4 — Costo base y costo final ajustado al doble riel
+        // v2.4 — Costo base y costo final ajustado al doble riel
         $costeBase   = (int) ResourceTraderHelper::COSTE_NTX20;
         $costeFinal  = $isInternational ? ($costeBase * 2) : $costeBase;
         $saldoActual = $this->getBalanceByMethod((int) $USER['id'], $method);
@@ -178,7 +178,7 @@ class ShowResourceTraderPage extends AbstractGamePage
             'coste_mo'         => $costeMO,
             'coste_mo_base'    => ResourceTraderHelper::COSTE_MO_BASE,
 
-            // 🆕 v2.4 — Costo ajustado y moneda dinámica
+            // v2.4 — Costo ajustado y moneda dinámica
             'coste_ntx20'      => $costeFinal,
             'coste_base'       => $costeBase,
 
@@ -186,10 +186,10 @@ class ShowResourceTraderPage extends AbstractGamePage
             'recursos'         => $recursos,
             'mo_actual'        => $recursos['darkmatter'],
 
-            // 🆕 v2.4 — Saldo correcto según método
+            // v2.4 — Saldo correcto según método
             'ntx_actual'       => $saldoActual,
 
-            // 🆕 v2.4 — Etiqueta de moneda y método
+            // v2.4 — Etiqueta de moneda y método
             'moneda'           => $moneda,
             'metodo_retiro'    => $method,
             'es_internacional' => $isInternational,
@@ -200,7 +200,7 @@ class ShowResourceTraderPage extends AbstractGamePage
             'mensaje_tipo'     => $tipo,
             'preseleccion_dar' => $preseleccionDar,
 
-            // 🆕 v2.5 — Oficial Comerciante (ID 617)
+            // v2.5 — Oficial Comerciante (ID 617)
             'comerciante_nivel' => $comercianteNivel,
             'comerciante_multi' => $comercianteMulti,
             'comerciante_pct'   => (int) round(($comercianteMulti - 1.0) * 100),

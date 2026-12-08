@@ -6,9 +6,9 @@
    pestañas Edificios / Investigación / Flota / Defensa,
    categorías (Recursos, Almacenamiento, Instalaciones...),
    filas CERRADAS por defecto; el usuario da click y ve los
-   requisitos con ✗/✓ y niveles (Nivel 0/1, Nivel 5/5...).
-   El activo se marca y la derecha muestra ✗ Bloqueado /
-   ✓ Desbloqueado / Sin requisitos.
+   requisitos con X/OK y niveles (Nivel 0/1, Nivel 5/5...).
+   El activo se marca y la derecha muestra X Bloqueado /
+   OK Desbloqueado / Sin requisitos.
    Recursos incluye Mina de Norio y Mina de Germanio;
    Almacenamiento incluye Almacén de Norio y de Germanio.
    FIX v3.7 conservado: Dialog.info() para las estadísticas.
@@ -210,6 +210,26 @@
 /* ============================================================ */
 </style>
 
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
+{literal}
+<style>
+/* ═══ WAR 3D: adaptación del Árbol de Tecnologías (estilo Cartas de Héroe) ═══ */
+.astrotech_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
+	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.aui_title{color:#ffd166; font-weight:800}
+.aui_chip{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
+.aui_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px; font-weight:700; transition:.2s}
+.aui_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
+.aui_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
+.aui_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
+	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+.aui_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
+</style>
+{/literal}
+
 <div class="astrotech_wrap">
 
     {* ================== CAMBIO DE SECCIÓN: INVESTIGACIÓN / ÁRBOL (v6.0) ================== *}
@@ -217,14 +237,14 @@
     .astrotech_wrap .aui_tab { text-decoration: none; }
     </style>
     <div class="aui_tabs" style="margin-bottom:4px;">
-        <a class="aui_tab" href="game.php?page=research"><i class="fas fa-flask"></i> Investigación</a>
-        <a class="aui_tab active" href="game.php?page=techtree"><i class="fas fa-sitemap"></i> Árbol tecnológico</a>
+        <a class="aui_tab" href="game.php?page=research"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg> Investigación</a>
+        <a class="aui_tab active" href="game.php?page=techtree"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg> Árbol tecnológico</a>
     </div>
 
     {* ================== PESTAÑAS DEL ÁRBOL (foto: Edificios / Investigación / Flota / Defensa) ================== *}
     <div class="aui_tabs" id="astrotech_tabs" style="margin-bottom:10px;">
         {foreach $TechGroups as $tabKey => $tab}
-        <div class="aui_tab {if $tab@first}active{/if}" data-ttfilter="{$tabKey}"><i class="fas fa-{if $tabKey == 'build'}city{elseif $tabKey == 'tech'}flask{elseif $tabKey == 'fleet'}rocket{else}shield-alt{/if}"></i> {$tab.name}</div>
+        <div class="aui_tab {if $tab@first}active{/if}" data-ttfilter="{$tabKey}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{if $tabKey == 'build'}<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>{elseif $tabKey == 'tech'}<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>{elseif $tabKey == 'fleet'}<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>{else}<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>{/if}</svg> {$tab.name}</div>
         {/foreach}
     </div>
 
@@ -239,17 +259,17 @@
 			{foreach $sec.items as $item}
 			<div class="astrotech_row">
 				<div class="astrotech_row_head" onclick="astrotech_toggleRow(this)">
-					<span class="astrotech_chev">▶</span>
+					<span class="astrotech_chev"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg></span>
 					<a href="#" class="astrotech_row_name" onclick="event.stopPropagation(); return Dialog.info({$item.id})">{$item.name}</a>
 					<span class="astrotech_row_status st_{$item.status}">
-						{if $item.status == 'locked'}✗ Bloqueado{elseif $item.status == 'ok'}✓ Desbloqueado{else}Sin requisitos{/if}
+						{if $item.status == 'locked'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Bloqueado{elseif $item.status == 'ok'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Desbloqueado{else}Sin requisitos{/if}
 					</span>
 				</div>
 				{if $item.reqs}
 				<div class="astrotech_reqs">
 					{foreach $item.reqs as $req}
 					<div class="astrotech_req {if $req.met}req_met{else}req_locked{/if}">
-						<span class="astrotech_req_mark">{if $req.met}✓{else}✗{/if}</span>
+						<span class="astrotech_req_mark">{if $req.met}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>{else}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>{/if}</span>
 						<span>{$req.name} ({$LNG.tt_lvl} {$req.own}/{$req.count})</span>
 					</div>
 					{/foreach}
@@ -298,5 +318,6 @@ function astrotech_toggleRow(head) {
     head.parentNode.classList.toggle('open');
 }
 </script>
+</div>
 
 {/block}

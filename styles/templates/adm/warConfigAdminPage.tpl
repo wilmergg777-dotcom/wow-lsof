@@ -104,7 +104,7 @@
   {* ══════════ TAB: CANJE ══════════ *}
   {if $wcfg_tab == 'canje'}
   <div class="w3d-panel violet">
-    <h3><i class="fas fa-coins"></i> Ventana de canje (Puntos War → NTX-20)</h3>
+    <h3><i class="fas fa-coins"></i> Ventana de canje (Puntos War <svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> NTX-20)</h3>
     <p class="w3d-note">
       El botón de canje de los jugadores <b>solo se ve cuando la temporada termina</b>
       y desaparece automáticamente al pasar la ventana o al empezar otra temporada.

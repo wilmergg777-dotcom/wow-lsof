@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_chat}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO CHAT v3.0 — Estilo Xnova moderno (glassmorphism)
@@ -103,7 +108,7 @@
 
 	<div class="astrochat_panel">
 
-		<span class="astrochat_section_title">💬 {$LNG.lm_chat}</span>
+		<span class="astrochat_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$LNG.lm_chat}</span>
 
 		<div class="astrochat_frame_wrap">
 			<iframe
@@ -113,6 +118,8 @@
 		</div>
 
 	</div>
+
+</div>
 
 </div>
 

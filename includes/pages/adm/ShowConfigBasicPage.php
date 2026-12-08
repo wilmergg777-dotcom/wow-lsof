@@ -14,7 +14,7 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
+ * FIX AstroIO v3.0 (Cloudflare Turnstile Configurable):
  *   - Restauradas las variables capaktiv, cappublic y capprivate.
  *   - Ahora el administrador puede activar/desactivar Turnstile y pegar sus claves
  *     directamente desde el Panel de Administración.
@@ -73,7 +73,7 @@ function ShowConfigBasicPage()
 		$game_name				= HTTP::_GP('game_name', '', true);
 		$capprivate				= HTTP::_GP('capprivate', '');
 		$cappublic				= HTTP::_GP('cappublic', '');
-		// ✅ v2.4.14 — tipo de CAPTCHA: Turnstile o imagen propia del juego
+		// v2.4.14 — tipo de CAPTCHA: Turnstile o imagen propia del juego
 		$captipo			= HTTP::_GP('captipo', 'turnstile');
 		if (!in_array($captipo, array('turnstile', 'imagen'), true)) {
 			$captipo = 'turnstile';
@@ -133,7 +133,7 @@ function ShowConfigBasicPage()
 
 		foreach($config_after as $key => $value)
 		{
-			// ✅ v2.4.14 — si la columna captipo aún no existe (SQL sin aplicar), no tocarla
+			// v2.4.14 — si la columna captipo aún no existe (SQL sin aplicar), no tocarla
 			if ($key === 'captipo' && !isset($config->captipo)) {
 				continue;
 			}
@@ -185,7 +185,7 @@ function ShowConfigBasicPage()
 		'Selector'						=> array(
 		    'timezone' => $TimeZones,
             'mail' => $LNG['se_mail_sel'],
-            // ✅ v2.4.14 — opciones del tipo de CAPTCHA
+            // v2.4.14 — opciones del tipo de CAPTCHA
             'captipo' => array('turnstile' => 'Cloudflare Turnstile', 'imagen' => 'Imagen propia (del juego)'),
             'encry' => array('' => $LNG['se_smtp_ssl_1'], 'ssl' => $LNG['se_smtp_ssl_2'], 'tls' => $LNG['se_smtp_ssl_3']),
             'message_delete_behavior' => array(0 => $LNG['se_message_delete_behavior_0'], 1 => $LNG['se_message_delete_behavior_1']),

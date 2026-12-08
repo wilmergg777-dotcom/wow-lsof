@@ -1,17 +1,22 @@
 {block name="title" prepend}{$LNG.lm_buddylist}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO BUDDYLIST v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astrobud_   (aislado, no rompe otros módulos)
-   Acento del módulo: 🟢 Verde (#4aff88)
+   Acento del módulo: Verde (#4aff88)
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, radius 12px)
      - Sub-cajas con borde verde sutil + hover
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: #result_search intacto
-     - ⚠️ CRÍTICO: 3 bloques con {if !empty(...)} + 3 {foreach} + {foreachelse} intactos
-     - ⚠️ CRÍTICO: Dialog.PM + mode=accept/delete + true/false.png + colores online intactos
+     - CRÍTICO: #result_search intacto
+     - CRÍTICO: 3 bloques con {if !empty(...)} + 3 {foreach} + {foreachelse} intactos
+     - CRÍTICO: Dialog.PM + mode=accept/delete + true/false.png + colores online intactos
    ============================================================ *}
 
 <style>
@@ -244,7 +249,7 @@
 
 	<div class="astrobud_panel">
 
-		<span class="astrobud_section_title">👥 {$LNG.bu_buddy_list}</span>
+		<span class="astrobud_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> {$LNG.bu_buddy_list}</span>
 
 		<div id="result_search">
 		<table class="astrobud_table">
@@ -253,7 +258,7 @@
 				{* ============ SOLICITUDES RECIBIDAS ============ *}
 				{if !empty($otherRequestList)}
 				<tr class="astrobud_block_header">
-					<th colspan="5">📨 {$LNG.bu_requests}</th>
+					<th colspan="5"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/><path d="M8 2h10a2 2 0 0 1 2 2v7" opacity="0"/><path d="M6 2h11a2 2 0 0 1 2 2v7"/></svg> {$LNG.bu_requests}</th>
 				</tr>
 				<tr class="astrobud_col_header">
 					<th>{$LNG.bu_player}</th>
@@ -285,7 +290,7 @@
 				{* ============ MIS SOLICITUDES ENVIADAS ============ *}
 				{if !empty($myRequestList)}
 				<tr class="astrobud_block_header">
-					<th colspan="5">📤 {$LNG.bu_my_requests}</th>
+					<th colspan="5"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/><path d="M12 10V2M8 5l4-3 4 3" opacity="0"/><path d="M12 4v6M9 6l3-3 3 3"/></svg> {$LNG.bu_my_requests}</th>
 				</tr>
 				<tr class="astrobud_col_header">
 					<th>{$LNG.bu_player}</th>
@@ -313,7 +318,7 @@
 
 				{* ============ LISTA DE AMIGOS ============ *}
 				<tr class="astrobud_block_header">
-					<th colspan="5">👥 {$LNG.bu_partners}</th>
+					<th colspan="5"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16.5 4.4a4 4 0 0 1 0 7.2"/><path d="M17.5 14.6a7 7 0 0 1 4.5 6.4"/></svg> {$LNG.bu_partners}</th>
 				</tr>
 				<tr class="astrobud_col_header">
 					<th>{$LNG.bu_player}</th>
@@ -351,6 +356,8 @@
 		</div>
 
 	</div>
+
+</div>
 
 </div>
 

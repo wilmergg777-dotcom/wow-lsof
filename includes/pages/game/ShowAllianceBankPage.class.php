@@ -69,7 +69,7 @@ class ShowAllianceBankPage extends AbstractGamePage
         $userId = (int)$USER['id'];
 
         // ============================================
-        // 🆕 v2.0 — DETECCIÓN DE RIEL DEL JUGADOR
+        // v2.0 — DETECCIÓN DE RIEL DEL JUGADOR
         // ============================================
         $isIntl      = AllianceBankHelper::isIntl($userId);
         $moneda      = $isIntl ? 'UNTX-20' : 'NTX-20';
@@ -99,7 +99,7 @@ class ShowAllianceBankPage extends AbstractGamePage
         $dailyLeft   = $dailyLimit > 0 ? max(0, $dailyLimit - $dailyUsed) : 0;
 
         // ============================================
-        // 🆕 v2.0 — BOLSILLOS DEL BANCO
+        // v2.0 — BOLSILLOS DEL BANCO
         // ============================================
         // Bolsillo del riel del jugador (el que puede tocar)
         $bankVisible = $isIntl ? (int)$bank['untx20'] : (int)$bank['ntx20'];
@@ -109,7 +109,7 @@ class ShowAllianceBankPage extends AbstractGamePage
         $bankUntx = (int)$bank['untx20'];
 
         // ============================================
-        // 🆕 v2.0 — COSTOS DE UPGRADE (dual riel)
+        // v2.0 — COSTOS DE UPGRADE (dual riel)
         // ============================================
         $upgradeCostBase = AllianceBankHelper::getUpgradeCost($bank['level']);
         $isMaxLevel      = ((int)$bank['level'] >= 25);
@@ -156,7 +156,7 @@ class ShowAllianceBankPage extends AbstractGamePage
         $activeBonuses = AllianceBankHelper::getActiveBonuses($allianceId);
 
         // ============================================
-        // 🆕 v2.0 — HISTORIAL PROCESADO (recurso_label dinámico)
+        // v2.0 — HISTORIAL PROCESADO (recurso_label dinámico)
         // ============================================
         if (!empty($history)) {
             foreach ($history as &$h) {
@@ -172,9 +172,9 @@ class ShowAllianceBankPage extends AbstractGamePage
                     $h['recurso_label'] = 'Cristal';
                 } elseif ($rec === 'deuterium') {
                     $h['recurso_label'] = 'Deuterio';
-                } elseif ($rec === 'norium') {          // 🆕 v2.6
+                } elseif ($rec === 'norium') { // v2.6
                     $h['recurso_label'] = 'Norium';
-                } elseif ($rec === 'germanium') {       // 🆕 v2.6
+                } elseif ($rec === 'germanium') { // v2.6
                     $h['recurso_label'] = 'Germanio';
                 } else {
                     $h['recurso_label'] = $rec;
@@ -198,7 +198,7 @@ class ShowAllianceBankPage extends AbstractGamePage
             'can_withdraw'        => $canWithdraw,
             'tesorero_id'         => (int)$bank['tesorero_id'],
 
-            // 🆕 v2.0 — DUAL RIEL (variables canónicas)
+            // v2.0 — DUAL RIEL (variables canónicas)
             'moneda'              => $moneda,             // 'NTX-20' | 'UNTX-20'
             'moneda_fiat'         => $monedaFiat,         // 'CUP' | 'USD'
             'es_internacional'    => $isIntl,
@@ -207,10 +207,10 @@ class ShowAllianceBankPage extends AbstractGamePage
 
             // Bóveda (completa + bolsillo visible)
             'bank'                => $bank,
-            'bank_visible'        => $bankVisible,        // ⚠️ Solo el bolsillo del riel del jugador
+            'bank_visible' => $bankVisible, // Solo el bolsillo del riel del jugador
             'bank_visible_fmt'    => number_format($bankVisible),
-            'bank_ntx'            => $bankNtx,            // ⚠️ Para el líder
-            'bank_untx'           => $bankUntx,           // ⚠️ Para el líder
+            'bank_ntx' => $bankNtx, // Para el líder
+            'bank_untx' => $bankUntx, // Para el líder
             'bank_ntx_fmt'        => number_format($bankNtx),
             'bank_untx_fmt'       => number_format($bankUntx),
 
@@ -219,7 +219,7 @@ class ShowAllianceBankPage extends AbstractGamePage
             'max_level'           => 25,
             'is_max_level'        => $isMaxLevel,
 
-            // 🆕 v2.0 — Upgrade con doble riel
+            // v2.0 — Upgrade con doble riel
             'upgrade_cost'        => $upgradeCostBase,             // NTX-20 (base)
             'upgrade_cost_fmt'    => number_format($upgradeCostBase),
             'upgrade_cost_user'   => $upgradeCostUser,             // Costo para el jugador (×2 si QVAPAY)
@@ -264,7 +264,7 @@ class ShowAllianceBankPage extends AbstractGamePage
                 'metal'     => $PLANET['metal'],
                 'crystal'   => $PLANET['crystal'],
                 'deuterium' => $PLANET['deuterium'],
-                // 🆕 v2.6 — Recursos nuevos del planeta actual
+                // v2.6 — Recursos nuevos del planeta actual
                 'norium'    => isset($PLANET['norium']) ? $PLANET['norium'] : 0,
                 'germanium' => isset($PLANET['germanium']) ? $PLANET['germanium'] : 0,
             ],

@@ -75,20 +75,20 @@ class BugReportHelper
     public static function getEmoji($code)
     {
         $mapa = [
-            'building' => '🏗️',
-            'flask'    => '🔬',
-            'rocket'   => '🚀',
-            'shield'   => '🛡️',
-            'user'     => '👤',
-            'money'    => '💰',
-            'anchor'   => '⚓',
-            'box'      => '📦',
-            'globe'    => '🌌',
-            'castle'   => '🏰',
-            'gear'     => '⚙️',
-            'note'     => '📝'
+            'building' => '',
+            'flask' => '',
+            'rocket' => '',
+            'shield' => '',
+            'user' => '',
+            'money' => '',
+            'anchor' => '',
+            'box' => '',
+            'globe' => '',
+            'castle' => '',
+            'gear' => '',
+            'note' => ''
         ];
-        return isset($mapa[$code]) ? $mapa[$code] : '📝';
+        return isset($mapa[$code]) ? $mapa[$code] : '';
     }
 
     /* ============================================================
@@ -97,13 +97,13 @@ class BugReportHelper
     public static function getEstadoInfo($estado)
     {
         $mapa = [
-            'pendiente'    => ['color' => '#ffdd88', 'icono' => '🟡', 'texto' => 'Pendiente'],
-            'aceptado'     => ['color' => '#00ccff', 'icono' => '🔵', 'texto' => 'En Proceso'],
-            'solucionado'  => ['color' => '#ffaa33', 'icono' => '🟠', 'texto' => 'Pendiente Update'],
-            'cancelado'    => ['color' => '#ff4488', 'icono' => '🔴', 'texto' => 'Cancelado'],
-            'borrado'      => ['color' => '#666666', 'icono' => '⚫', 'texto' => 'Borrado']
+            'pendiente' => ['color' => '#ffdd88', 'icono' => '', 'texto' => 'Pendiente'],
+            'aceptado' => ['color' => '#00ccff', 'icono' => '', 'texto' => 'En Proceso'],
+            'solucionado' => ['color' => '#ffaa33', 'icono' => '', 'texto' => 'Pendiente Update'],
+            'cancelado' => ['color' => '#ff4488', 'icono' => '', 'texto' => 'Cancelado'],
+            'borrado' => ['color' => '#666666', 'icono' => '', 'texto' => 'Borrado']
         ];
-        return isset($mapa[$estado]) ? $mapa[$estado] : ['color' => '#888', 'icono' => '❓', 'texto' => 'Desconocido'];
+        return isset($mapa[$estado]) ? $mapa[$estado] : ['color' => '#888', 'icono' => '', 'texto' => 'Desconocido'];
     }
 
     /* ============================================================
@@ -163,16 +163,16 @@ class BugReportHelper
         // Título
         $titulo = trim($titulo);
         if (strlen($titulo) < self::TITULO_MIN) {
-            return ['success' => false, 'message' => '❌ El título es demasiado corto (mínimo '.self::TITULO_MIN.' caracteres).'];
+            return ['success' => false, 'message' => ' El título es demasiado corto (mínimo '.self::TITULO_MIN.' caracteres).'];
         }
         if (strlen($titulo) > self::TITULO_MAX) {
-            return ['success' => false, 'message' => '❌ El título es demasiado largo (máximo '.self::TITULO_MAX.' caracteres).'];
+            return ['success' => false, 'message' => ' El título es demasiado largo (máximo '.self::TITULO_MAX.' caracteres).'];
         }
 
         // Descripción
         $descripcion = trim($descripcion);
         if (strlen($descripcion) < self::DESCRIPCION_MIN) {
-            return ['success' => false, 'message' => '❌ La descripción es demasiado corta (mínimo '.self::DESCRIPCION_MIN.' caracteres).'];
+            return ['success' => false, 'message' => ' La descripción es demasiado corta (mínimo '.self::DESCRIPCION_MIN.' caracteres).'];
         }
 
         // ¿Cuántos reportes activos tiene? (pendiente, aceptado, solucionado)
@@ -186,7 +186,7 @@ class BugReportHelper
         );
         $activos = (int)($row['total'] ?? 0);
         if ($activos >= self::MAX_REPORTES_ACTIVOS) {
-            return ['success' => false, 'message' => '❌ Tenés '.$activos.' reportes activos. Máximo: '.self::MAX_REPORTES_ACTIVOS.'. Esperá a que se resuelvan.'];
+            return ['success' => false, 'message' => ' Tenés '.$activos.' reportes activos. Máximo: '.self::MAX_REPORTES_ACTIVOS.'. Esperá a que se resuelvan.'];
         }
 
         // ¿Cuántos reportes hizo hoy?
@@ -200,7 +200,7 @@ class BugReportHelper
         );
         $hoy = (int)($row['total'] ?? 0);
         if ($hoy >= self::MAX_REPORTES_POR_DIA) {
-            return ['success' => false, 'message' => '❌ Ya enviaste '.self::MAX_REPORTES_POR_DIA.' reportes hoy. Esperá a mañana.'];
+            return ['success' => false, 'message' => ' Ya enviaste '.self::MAX_REPORTES_POR_DIA.' reportes hoy. Esperá a mañana.'];
         }
 
         // Cooldown entre reportes
@@ -217,7 +217,7 @@ class BugReportHelper
             if ($diff < self::COOLDOWN_SEGUNDOS) {
                 $espera = self::COOLDOWN_SEGUNDOS - $diff;
                 $mins = ceil($espera / 60);
-                return ['success' => false, 'message' => '⏳ Esperá '.$mins.' minuto(s) antes de crear otro reporte.'];
+                return ['success' => false, 'message' => ' Esperá '.$mins.' minuto(s) antes de crear otro reporte.'];
             }
         }
 
@@ -242,7 +242,7 @@ class BugReportHelper
         // Validar categoría
         $cat = self::getCategoria($categoria);
         if (!$cat) {
-            return ['success' => false, 'message' => '❌ Categoría no válida.'];
+            return ['success' => false, 'message' => ' Categoría no válida.'];
         }
 
         // Validar prioridad
@@ -276,7 +276,7 @@ class BugReportHelper
 
         return [
             'success'   => true,
-            'message'   => '✅ Reporte enviado. Será revisado por un admin.',
+            'message' => ' Reporte enviado. Será revisado por un admin.',
             'report_id' => $reportId
         ];
     }
@@ -429,7 +429,7 @@ class BugReportHelper
         foreach ($rows as &$row) {
             $cat = self::getCategoria($row['categoria']);
             $row['categoria_nombre'] = $cat ? $cat['nombre'] : 'Otros';
-            $row['categoria_emoji']  = $cat ? $cat['emoji'] : '📝';
+            $row['categoria_emoji'] = $cat ? $cat['emoji'] : '';
             $row['estado_info']      = self::getEstadoInfo($row['estado']);
         }
 
@@ -458,7 +458,7 @@ class BugReportHelper
 
         $cat = self::getCategoria($row['categoria']);
         $row['categoria_nombre'] = $cat ? $cat['nombre'] : 'Otros';
-        $row['categoria_emoji']  = $cat ? $cat['emoji'] : '📝';
+        $row['categoria_emoji'] = $cat ? $cat['emoji'] : '';
         $row['estado_info']      = self::getEstadoInfo($row['estado']);
 
         return $row;
@@ -503,7 +503,7 @@ class BugReportHelper
         foreach ($rows as &$row) {
             $cat = self::getCategoria($row['categoria']);
             $row['categoria_nombre'] = $cat ? $cat['nombre'] : 'Otros';
-            $row['categoria_emoji']  = $cat ? $cat['emoji'] : '📝';
+            $row['categoria_emoji'] = $cat ? $cat['emoji'] : '';
             $row['estado_info']      = self::getEstadoInfo($row['estado']);
         }
 
@@ -594,7 +594,7 @@ class BugReportHelper
         foreach ($rows as &$row) {
             $cat = self::getCategoria($row['categoria']);
             $row['categoria_nombre'] = $cat ? $cat['nombre'] : 'Otros';
-            $row['categoria_emoji']  = $cat ? $cat['emoji'] : '📝';
+            $row['categoria_emoji'] = $cat ? $cat['emoji'] : '';
             $row['estado_info']      = self::getEstadoInfo($row['estado']);
         }
 
@@ -657,10 +657,10 @@ class BugReportHelper
 
         $reporte = self::getReporteById($reportId);
         if (!$reporte) {
-            return ['success' => false, 'message' => '❌ Reporte no encontrado.'];
+            return ['success' => false, 'message' => ' Reporte no encontrado.'];
         }
         if ($reporte['estado'] !== 'pendiente') {
-            return ['success' => false, 'message' => '❌ El reporte no está pendiente.'];
+            return ['success' => false, 'message' => ' El reporte no está pendiente.'];
         }
 
         $now = self::now();
@@ -679,7 +679,7 @@ class BugReportHelper
         // Notificar al jugador
         self::notificarJugador($reportId, (int)$reporte['user_id'], 'aceptado');
 
-        return ['success' => true, 'message' => '✅ Reporte aceptado.'];
+        return ['success' => true, 'message' => ' Reporte aceptado.'];
     }
 
     /**
@@ -695,15 +695,15 @@ class BugReportHelper
 
         $motivo = trim($motivo);
         if (strlen($motivo) < 5) {
-            return ['success' => false, 'message' => '❌ El motivo es obligatorio (mínimo 5 caracteres).'];
+            return ['success' => false, 'message' => ' El motivo es obligatorio (mínimo 5 caracteres).'];
         }
 
         $reporte = self::getReporteById($reportId);
         if (!$reporte) {
-            return ['success' => false, 'message' => '❌ Reporte no encontrado.'];
+            return ['success' => false, 'message' => ' Reporte no encontrado.'];
         }
         if (!in_array($reporte['estado'], ['pendiente', 'aceptado'])) {
-            return ['success' => false, 'message' => '❌ El reporte no se puede cancelar en este estado.'];
+            return ['success' => false, 'message' => ' El reporte no se puede cancelar en este estado.'];
         }
 
         $now = self::now();
@@ -724,7 +724,7 @@ class BugReportHelper
         // Notificar al jugador
         self::notificarJugador($reportId, (int)$reporte['user_id'], 'cancelado');
 
-        return ['success' => true, 'message' => '✅ Reporte cancelado y eliminado.'];
+        return ['success' => true, 'message' => ' Reporte cancelado y eliminado.'];
     }
 
     /**
@@ -740,10 +740,10 @@ class BugReportHelper
 
         $reporte = self::getReporteById($reportId);
         if (!$reporte) {
-            return ['success' => false, 'message' => '❌ Reporte no encontrado.'];
+            return ['success' => false, 'message' => ' Reporte no encontrado.'];
         }
         if ($reporte['estado'] !== 'aceptado') {
-            return ['success' => false, 'message' => '❌ El reporte debe estar aceptado primero.'];
+            return ['success' => false, 'message' => ' El reporte debe estar aceptado primero.'];
         }
 
         $now = self::now();
@@ -761,7 +761,7 @@ class BugReportHelper
         // Notificar al jugador
         self::notificarJugador($reportId, (int)$reporte['user_id'], 'solucionado');
 
-        return ['success' => true, 'message' => '✅ Reporte solucionado. El jugador verá "Pendiente Update".'];
+        return ['success' => true, 'message' => ' Reporte solucionado. El jugador verá "Pendiente Update".'];
     }
 
     /**
@@ -777,10 +777,10 @@ class BugReportHelper
 
         $reporte = self::getReporteById($reportId);
         if (!$reporte) {
-            return ['success' => false, 'message' => '❌ Reporte no encontrado.'];
+            return ['success' => false, 'message' => ' Reporte no encontrado.'];
         }
         if ($reporte['estado'] !== 'solucionado') {
-            return ['success' => false, 'message' => '❌ Solo se pueden borrar reportes solucionados.'];
+            return ['success' => false, 'message' => ' Solo se pueden borrar reportes solucionados.'];
         }
 
         $db->update(
@@ -796,7 +796,7 @@ class BugReportHelper
         // Notificar al jugador
         self::notificarJugador($reportId, (int)$reporte['user_id'], 'resuelto');
 
-        return ['success' => true, 'message' => '✅ Reporte borrado. Nadie lo verá más.'];
+        return ['success' => true, 'message' => ' Reporte borrado. Nadie lo verá más.'];
     }
 
     /* ============================================================

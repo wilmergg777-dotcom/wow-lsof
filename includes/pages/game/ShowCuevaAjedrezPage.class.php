@@ -131,7 +131,7 @@ class ShowCuevaAjedrezPage extends AbstractGamePage
             'tipo_apuesta'   => $sala['tipo_apuesta'],
             'moneda_label'   => ['NTX'=>'NTX-20','UNTX'=>'UNTX-20','DEUT'=>'Deuterio','DUST'=>'Materia Oscura'][$sala['tipo_apuesta']],
             'url_ajax'       => 'game.php?page=cuevaAjax',
-            'url_lobby'      => 'game.php?page=cueva',
+            'url_lobby'      => 'game.php?page=cuevaFlota',,
         ]);
 
         $this->display('page.cueva.ajedrez.tpl');

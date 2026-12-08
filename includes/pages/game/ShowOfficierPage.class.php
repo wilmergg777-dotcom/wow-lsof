@@ -61,7 +61,7 @@
 class ShowOfficierPage extends AbstractGamePage
 {
 	/**
-	 * 🆕 v4.2 — Overrides de nivel maximo por COLUMNA de la tabla uni1_users.
+	 * v4.2 — Overrides de nivel maximo por COLUMNA de la tabla uni1_users.
 	 * El valor indica el tope real que puede alcanzar ese oficial en el juego.
 	 * Si la columna no aparece aqui, se usa el 'max' que traiga $pricelist.
 	 *
@@ -81,7 +81,7 @@ class ShowOfficierPage extends AbstractGamePage
 	}
 
 	/**
-	 * 🆕 v4.1 — Detecta el método de pago del jugador ('CUP' o 'QVAPAY').
+	 * v4.1 — Detecta el método de pago del jugador ('CUP' o 'QVAPAY').
 	 */
 	private function getPlayerMethod($userId)
 	{
@@ -100,7 +100,7 @@ class ShowOfficierPage extends AbstractGamePage
 	}
 
 	/**
-	 * 🆕 v4.2 — Devuelve el nivel maximo real de un oficial.
+	 * v4.2 — Devuelve el nivel maximo real de un oficial.
 	 * - Toma el 'max' que traiga $pricelist como base.
 	 * - Aplica OFFICIER_MAX_OVERRIDES si la columna del oficial está listada.
 	 * - Devuelve el mayor de los dos para que nunca quede por debajo del override.
@@ -183,7 +183,7 @@ class ShowOfficierPage extends AbstractGamePage
 		
 		$costResources		= BuildFunctions::getElementPrice($USER, $PLANET, $Element);
 
-		// 🆕 v4.2 — Usar el tope real (con overrides)
+		// v4.2 — Usar el tope real (con overrides)
 		$maxLevel = $this->getOfficierMaxLevel($Element, $resource, $pricelist);
 			
 		if (!BuildFunctions::isTechnologieAccessible($USER, $PLANET, $Element) 
@@ -237,7 +237,7 @@ class ShowOfficierPage extends AbstractGamePage
 
 		$nextLevel = $level + 1;
 		
-		// 🆕 Lógica de precios basada en el cost_base_mo (1000 o 800)
+		// Lógica de precios basada en el cost_base_mo (1000 o 800)
 		if ($nextLevel <= 5) {
 			// Niveles 1 al 5: MO escalando con 1.75
 			$cost = floor($item['cost_base_mo'] * pow(1.75, $nextLevel - 1));
@@ -301,7 +301,7 @@ class ShowOfficierPage extends AbstractGamePage
 			}
 		}
 		
-		// 🆕 v4.1 — Detectar metodo y moneda
+		// v4.1 — Detectar metodo y moneda
 		$method = $this->getPlayerMethod($USER['id']);
 		$moneda = ($method === 'QVAPAY') ? 'UNTX-20' : 'NTX-20';
 		$isIntl = ($method === 'QVAPAY');
@@ -324,8 +324,8 @@ class ShowOfficierPage extends AbstractGamePage
 				$costOverflow		= BuildFunctions::getRestPrice($USER, $PLANET, $Element, $costResources);
 				$elementBonus		= BuildFunctions::getAvalibleBonus($Element);
 
-				// 🆕 v4.1 — Ajustar el precio del DM Extra al doble si es internacional
-				// 🆕 FIX v4.4 — Cambiamos el ID de MO (921) a NTX (931)
+				// v4.1 — Ajustar el precio del DM Extra al doble si es internacional
+				// FIX v4.4 — Cambiamos el ID de MO (921) a NTX (931)
 				if (isset($costResources[921]) && $costResources[921] > 0) {
 					$costNtxFinal = $isIntl ? ((int)$costResources[921] * 2) : (int)$costResources[921];
 					
@@ -377,7 +377,7 @@ class ShowOfficierPage extends AbstractGamePage
 						$bonusValue = abs($firstBonus[0] * 100);
 					}
 
-					// 🆕 v4.2 — Usar el tope real (con overrides) tambien en el texto
+					// v4.2 — Usar el tope real (con overrides) tambien en el texto
 					$maxLevel = $this->getOfficierMaxLevel($Element, $resource, $pricelist);
 					
 					$numPlaceholders = substr_count($shortDesc, '%s') + substr_count($shortDesc, '%d');
@@ -393,7 +393,7 @@ class ShowOfficierPage extends AbstractGamePage
 				
 				$officierList[$Element]	= array(
 					'level'				=> $USER[$resource[$Element]],
-					// 🆕 v4.2 — Usar el tope real (con overrides)
+					// v4.2 — Usar el tope real (con overrides)
 					'maxLevel'			=> $this->getOfficierMaxLevel($Element, $resource, $pricelist),
 					'costResources'		=> $costResources,
 					'buyable'			=> $buyable,
@@ -426,12 +426,12 @@ class ShowOfficierPage extends AbstractGamePage
 				if ($nextLevel <= 10) {
 					if ($nextLevel <= 5) {
 						$costNext = floor($item['cost_base_mo'] * pow(1.75, $nextLevel - 1));
-						$currencyNext = '🌌'; // Materia Oscura
+						$currencyNext = ''; // Materia Oscura
 					} else {
 						$ntxBase = ($item['cost_base_mo'] == 800) ? 19 : 23;
 						$costBase = floor($ntxBase * pow(1.75, $nextLevel - 6));
 						$costNext = $isIntl ? ($costBase * 2) : $costBase;
-						$currencyNext = '💲'; // NTX-20 o UNTX-20
+						$currencyNext = ''; // NTX-20 o UNTX-20
 					}
 				}
 
@@ -454,7 +454,7 @@ class ShowOfficierPage extends AbstractGamePage
 			'darkmatterList'	=> $darkmatterList,
 			'misticList'		=> $misticList,
 
-			// 🆕 v4.1 — Doble riel
+			// v4.1 — Doble riel
 			'moneda'			=> $moneda,
 			'metodo_retiro'		=> $method,
 			'es_internacional'	=> $isIntl,

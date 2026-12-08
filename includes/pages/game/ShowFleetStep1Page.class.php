@@ -26,7 +26,7 @@
  *           así que 23 pasa sin problema. La sesión 'pve_attack_target'
  *           se reutiliza para las coordenadas del fantasma del boss.
  *
- * ⚠️ AstroIO FIX ALIANZA — NOTA IMPORTANTE (v1.4):
+ * AstroIO FIX ALIANZA — NOTA IMPORTANTE (v1.4):
  *   Este archivo NO se modifica para el bloqueo de aliados.
  *
  *   Motivo técnico:
@@ -134,7 +134,7 @@ class ShowFleetStep1Page extends AbstractGamePage
                 {
                         $amount                                         = max(0, round(HTTP::_GP('ship'.$ShipID, 0.0, 0.0)));
                         
-                        // 🆕 v2.4.31 — 234 Taladrador de Norio NO vuela (igual que el 212
+                        // v2.4.31 — 234 Taladrador de Norio NO vuela (igual que el 212
                         // Satélite Solar): es una nave fija del planeta y no se puede enviar.
                         if ($amount < 1 || $ShipID == 212 || $ShipID == 234) continue;
 

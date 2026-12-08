@@ -7,9 +7,9 @@
  *      (admin.php?page=support abre la pestaña Tickets como siempre)
  *
  * UN SOLO panel para gestionar los 3 sistemas juntos:
- *   🛠️ Tickets     → 2Moons (uni1_ticket / uni1_ticket_answer)
- *   🐛 Bugs        → BugReportHelper (uni1_bug_reports)
- *   💡 Sugerencias → SugerenciasHelper (uni1_sugerencias + comentarios)
+ * Tickets → 2Moons (uni1_ticket / uni1_ticket_answer)
+ * Bugs → BugReportHelper (uni1_bug_reports)
+ * Sugerencias → SugerenciasHelper (uni1_sugerencias + comentarios)
  *
  * Enlaces antiguos que siguen vivos (admin.php):
  *   ?page=bugreportadmin  → redirige a ?page=support&tab=bugs
@@ -29,7 +29,7 @@
  *   POST borrarComentario (moderación del foro)
  *
  * El botón del menú admin es UNO SOLO con el icono antiguo de soporte:
- *   🛠️ Centro de Soporte
+ * Centro de Soporte
  */
 
 if (!allowedTo(str_replace(array(dirname(__FILE__), '\\', '/', '.php'), '', __FILE__))) throw new Exception("Permission error!");
@@ -93,23 +93,23 @@ class ShowSupportPage
 
         switch ($_GET['msg']) {
             /* Tickets */
-            case 'ticketEnviado':      $msgSuccess = '✅ Respuesta enviada al jugador.'; break;
-            case 'ticketEstado':       $msgSuccess = '✅ Estado del ticket actualizado.'; break;
+            case 'ticketEnviado': $msgSuccess = ' Respuesta enviada al jugador.'; break;
+            case 'ticketEstado': $msgSuccess = ' Estado del ticket actualizado.'; break;
             /* Bugs */
-            case 'aceptado':           $msgSuccess = '✅ Reporte aceptado correctamente (ahora es público).'; break;
-            case 'cancelado':          $msgSuccess = '✅ Reporte cancelado y eliminado.'; break;
-            case 'solucionado':        $msgSuccess = '✅ Reporte marcado como solucionado.'; break;
-            case 'borrado':            $msgSuccess = '✅ Reporte borrado del sistema.'; break;
+            case 'aceptado': $msgSuccess = ' Reporte aceptado correctamente (ahora es público).'; break;
+            case 'cancelado': $msgSuccess = ' Reporte cancelado y eliminado.'; break;
+            case 'solucionado': $msgSuccess = ' Reporte marcado como solucionado.'; break;
+            case 'borrado': $msgSuccess = ' Reporte borrado del sistema.'; break;
             /* Sugerencias */
-            case 'aceptada':           $msgSuccess = '✅ Sugerencia APROBADA: ya es pública y la comunidad puede comentarla.'; break;
-            case 'rechazada':          $msgSuccess = '✅ Sugerencia rechazada.'; break;
-            case 'implementada':       $msgSuccess = '✅ Sugerencia marcada como implementada.'; break;
-            case 'comentarioBorrado':  $msgSuccess = '🗑 Comentario eliminado del foro.'; break;
+            case 'aceptada': $msgSuccess = ' Sugerencia APROBADA: ya es pública y la comunidad puede comentarla.'; break;
+            case 'rechazada': $msgSuccess = ' Sugerencia rechazada.'; break;
+            case 'implementada': $msgSuccess = ' Sugerencia marcada como implementada.'; break;
+            case 'comentarioBorrado': $msgSuccess = ' Comentario eliminado del foro.'; break;
             /* Errores genéricos */
-            case 'error_estado':       $msgError = '❌ El elemento no está en el estado correcto.'; break;
-            case 'error_motivo':       $msgError = '❌ El motivo es obligatorio (mínimo 5 caracteres).'; break;
-            case 'error_no_encontrado':$msgError = '❌ No encontrado.'; break;
-            case 'error_general':      $msgError = '❌ No se pudo completar la acción.'; break;
+            case 'error_estado': $msgError = ' El elemento no está en el estado correcto.'; break;
+            case 'error_motivo': $msgError = ' El motivo es obligatorio (mínimo 5 caracteres).'; break;
+            case 'error_no_encontrado':$msgError = ' No encontrado.'; break;
+            case 'error_general': $msgError = ' No se pudo completar la acción.'; break;
         }
 
         /* Errores de validación con texto real (flash de sesión) */
@@ -120,7 +120,7 @@ class ShowSupportPage
     }
 
     /* ============================================================
-     * 🛠️ PESTAÑA TICKETS — privados: creador + admin
+     * PESTAÑA TICKETS — privados: creador + admin
      * ============================================================ */
     private function tabTickets()
     {
@@ -231,9 +231,9 @@ class ShowSupportPage
 
         $ticketList = array();
         $estadoTicket = array(
-            0 => array('texto' => 'Abierto',    'color' => '#ffdd88', 'icono' => '🟡'),
-            1 => array('texto' => 'Respondido', 'color' => '#00ccff', 'icono' => '🔵'),
-            2 => array('texto' => 'Cerrado',    'color' => '#ff4488', 'icono' => '🔴'),
+            0 => array('texto' => 'Abierto', 'color' => '#ffdd88', 'icono' => ''),
+            1 => array('texto' => 'Respondido', 'color' => '#00ccff', 'icono' => ''),
+            2 => array('texto' => 'Cerrado', 'color' => '#ff4488', 'icono' => ''),
         );
 
         foreach ($ticketResult as $ticketRow) {
@@ -252,7 +252,7 @@ class ShowSupportPage
     }
 
     /* ============================================================
-     * 🐛 PESTAÑA BUGS
+     * PESTAÑA BUGS
      * ============================================================ */
     private function tabBugs()
     {
@@ -336,7 +336,7 @@ class ShowSupportPage
     }
 
     /* ============================================================
-     * 💡 PESTAÑA SUGERENCIAS (+ moderación de comentarios)
+     * PESTAÑA SUGERENCIAS (+ moderación de comentarios)
      * ============================================================ */
     private function tabSugerencias()
     {

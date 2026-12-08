@@ -1,5 +1,10 @@
 {block name="title" prepend}Elegir Método de Retiro{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.wallet.elegir_retiro.tpl === *}
 {literal}
 <style>
@@ -166,7 +171,7 @@
     <div class="rn-elegir-subtitle">Antes de empezar, necesitamos saber cómo querés operar.</div>
 
     <div class="rn-warning-box">
-        ⚠️ <strong>ELECCIÓN PERMANENTE:</strong> Solo podés elegir tu método de retiro <strong>UNA SOLA VEZ</strong>. Una vez confirmado, el sistema bloqueará los retiros por el otro método. Si te equivocás, tendrás que contactar a un administrador para que te lo cambie manualmente.
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <strong>ELECCIÓN PERMANENTE:</strong> Solo podés elegir tu método de retiro <strong>UNA SOLA VEZ</strong>. Una vez confirmado, el sistema bloqueará los retiros por el otro método. Si te equivocás, tendrás que contactar a un administrador para que te lo cambie manualmente.
     </div>
 
     <form method="POST" action="game.php?page=wallet&mode=guardar_metodo">
@@ -174,11 +179,11 @@
             
             <!-- OPCIÓN CUP -->
             <div class="rn-opcion-card cup" onclick="document.getElementById('btnCup').click();">
-                <div class="rn-opcion-icon">🇨🇺</div>
+                <div class="rn-opcion-icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg></div>
                 <div class="rn-opcion-title">Sistema Nacional (CUP)</div>
                 <div class="rn-opcion-desc">
                     Retira tus ganancias en efectivo mediante transferencia bancaria nacional.<br><br>
-                    <strong>⚠️ Requiere cargar tarjeta y teléfono cubano.</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Requiere cargar tarjeta y teléfono cubano.</strong>
                 </div>
                 <button type="submit" name="metodo" value="CUP" class="rn-btn-elegir" id="btnCup">
                     Elegir CUP
@@ -187,11 +192,11 @@
 
             <!-- OPCIÓN QVAPAY -->
             <div class="rn-opcion-card qvapay" onclick="document.getElementById('btnQvapay').click();">
-                <div class="rn-opcion-icon">🌐</div>
+                <div class="rn-opcion-icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
                 <div class="rn-opcion-title">Internacional (QvaPay)</div>
                 <div class="rn-opcion-desc">
                     Retira tus ganancias en divisas (USD/EUR) directo a tu cuenta de QvaPay.<br><br>
-                    <strong>✅ No requiere datos bancarios cubanos.</strong>
+                    <strong><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> No requiere datos bancarios cubanos.</strong>
                 </div>
                 <button type="submit" name="metodo" value="QVAPAY" class="rn-btn-elegir" id="btnQvapay">
                     Elegir QvaPay
@@ -200,6 +205,8 @@
 
         </div>
     </form>
+</div>
+
 </div>
 
 {/block}

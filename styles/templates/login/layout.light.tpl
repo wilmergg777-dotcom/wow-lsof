@@ -18,7 +18,7 @@ button:active, input[type=submit]:active, input[type=button]:active { transform:
 input[type=reset] { background:linear-gradient(180deg,#444,#666); border-color:#888 }
 select option { background:#0f172a; color:#cbd5e1 }
 .globalWarning { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.45); color:#fecaca; border-radius:10px; padding:8px 14px; text-align:center }
-/* ✅ FIX: Corregido el doble corchete que rompía el CSS en móviles */
+/* FIX: Corregido el doble corchete que rompía el CSS en móviles */
 @media (max-width:760px) { body { padding:6px; overflow-x:auto; } table { font-size:11px; } table th, table td { padding:5px 7px; } }
 </style>
 {/literal}
@@ -58,7 +58,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 }
 
 /* =================================================================
-   ✅ FIX v9.1 — DESTRUCCIÓN DEL MARCO AZUL PRINCIPAL (LAYOUT)
+   FIX v9.1 — DESTRUCCIÓN DEL MARCO AZUL PRINCIPAL (LAYOUT)
    ================================================================= */
 .astrolay_box_out {
     width: 100%;

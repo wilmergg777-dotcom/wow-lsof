@@ -63,7 +63,7 @@ class ShowShipyardPage extends AbstractGamePage
                 if(isset($costResources[902])) { $PLANET[$resource[902]]        += $costResources[902] * FACTOR_CANCEL_SHIPYARD; }
                 if(isset($costResources[903])) { $PLANET[$resource[903]]        += $costResources[903] * FACTOR_CANCEL_SHIPYARD; }
                 if(isset($costResources[921])) { $USER[$resource[921]]          += $costResources[921] * FACTOR_CANCEL_SHIPYARD; }
-                // 🆕 v2.4.0 — Reembolso en Norium (932) y Germanium (933)
+                // v2.4.0 — Reembolso en Norium (932) y Germanium (933)
                 if(isset($costResources[932])) { $PLANET['norium']                      += $costResources[932] * FACTOR_CANCEL_SHIPYARD; }
                 if(isset($costResources[933])) { $PLANET['germanium']           += $costResources[933] * FACTOR_CANCEL_SHIPYARD; }
                         
@@ -97,7 +97,7 @@ class ShowShipyardPage extends AbstractGamePage
                                 continue;
                         }
 
-                        // 🆕 v2.4.31 — Cañón de Plasma Pesado (416): SOLO se puede
+                        // v2.4.31 — Cañón de Plasma Pesado (416): SOLO se puede
                         // construir si se desbloqueó como HALLAZGO DE EXPEDICIÓN
                         // (planos recuperados). Sin el desbloqueo, no se encola.
                         if ($Element == 416 && empty($USER['heavy_plasma_unlocked'])) {
@@ -113,7 +113,7 @@ class ShowShipyardPage extends AbstractGamePage
                         $Count                  = max(min($Count, Config::get()->max_fleet_per_build), 0);
                         $Count                  = min($Count, $MaxElements);
 
-                        // 🆕 v2.4.31 — Límite del Taladrador de Norio (234) CAMBIADO:
+                        // v2.4.31 — Límite del Taladrador de Norio (234) CAMBIADO:
                         // ahora es un MÁXIMO FIJO de 4 naves POR PLANETA (igual que
                         // pide el usuario; antes eran 4 por nivel de la Mina de Norio),
                         // contando las construidas y las ya encoladas (anti-exploit).
@@ -162,7 +162,7 @@ class ShowShipyardPage extends AbstractGamePage
                         if(isset($costResources[902])) { $PLANET[$resource[902]]        -= $costResources[902]; }
                         if(isset($costResources[903])) { $PLANET[$resource[903]]        -= $costResources[903]; }
                         if(isset($costResources[921])) { $USER[$resource[921]]          -= $costResources[921]; }
-                        // 🆕 v2.4.0 — Pago en Norium (932) y Germanium (933)
+                        // v2.4.0 — Pago en Norium (932) y Germanium (933)
                         if(isset($costResources[932])) { $PLANET['norium']                      -= $costResources[932]; }
                         if(isset($costResources[933])) { $PLANET['germanium']           -= $costResources[933]; }
                         
@@ -280,7 +280,7 @@ class ShowShipyardPage extends AbstractGamePage
                         if(!BuildFunctions::isTechnologieAccessible($USER, $PLANET, $Element))
                                 continue;
 
-                        // 🆕 v2.4.31 — Cañón de Plasma Pesado (416): oculto en el
+                        // v2.4.31 — Cañón de Plasma Pesado (416): oculto en el
                         // astillero hasta que el jugador lo desbloquee en una
                         // EXPEDICIÓN (planos). Además pide Tecnología de Plasma 12
                         // (requisito añadido en uni1_vars_requriements).

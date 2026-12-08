@@ -23,7 +23,7 @@ class PVPHelper
      *  CONSTANTES
      * ============================================================ */
 
-    // 🔥 Regla ×2 centralizada (ÚNICO lugar donde vive el 2)
+    // Regla ×2 centralizada (ÚNICO lugar donde vive el 2)
     const UNTX_MULTIPLIER = 2;
 
     // Rieles válidos
@@ -262,7 +262,7 @@ class PVPHelper
                     `config_value` = VALUES(`config_value`),
                     `updated_at`   = VALUES(`updated_at`);";
 
-        // ✅ v3.8 — insert(): la query empieza por INSERT y Database::update()
+        // v3.8 — insert(): la query empieza por INSERT y Database::update()
         // valida el tipo con getQueryType() → lanzaba "Incorrect Update Query"
         // siempre que se llamara (método inservible desde el día 1).
         $db->insert($sql, array(
@@ -426,7 +426,7 @@ class PVPHelper
                     WHERE `id` = :uid AND `ntx20` >= :n;";
             $db->update($sql, array(':n' => $amount, ':uid' => $userId));
 
-            // ✅ v3.8 — rowCount: el guard SQL puede dejar el UPDATE en 0 filas
+            // v3.8 — rowCount: el guard SQL puede dejar el UPDATE en 0 filas
             // si un request concurrente ya gastó el saldo → devolver false,
             // no true (antes inscripciones sin pago efectivo).
             if ($db->rowCount() !== 1) {
@@ -604,7 +604,7 @@ class PVPHelper
                     WHERE `id` = :uid AND `" . $col . "` >= :n;";
             $db->update($sql, array(':n' => $realAmount, ':uid' => $userId));
 
-            // ✅ v3.8 — rowCount: el guard SQL puede dejar el UPDATE en 0 filas
+            // v3.8 — rowCount: el guard SQL puede dejar el UPDATE en 0 filas
             // si otro request concurrente ya gastó el saldo → inscripción
             // SIN pago efectivo. Ahora devuelve false.
             if ($db->rowCount() !== 1) {
@@ -732,7 +732,7 @@ class PVPHelper
 
             if (empty($bank)) {
                 $now = time();
-                // ✅ v3.8 — insert() (antes update() con un INSERT: lanzaba
+                // v3.8 — insert() (antes update() con un INSERT: lanzaba
                 // "Incorrect Update Query" y el catch devolvía false → las
                 // alianzas SIN fila de banco nunca recibían premios ni
                 // reembolsos aunque el dinero ya se había cobrado a los jugadores).
@@ -864,7 +864,7 @@ class PVPHelper
     {
         try {
             $db   = Database::get();
-            // ✅ v3.8 — Excluir cuentas fantasma PVE (is_pve=1, IDs >= 900000000):
+            // v3.8 — Excluir cuentas fantasma PVE (is_pve=1, IDs >= 900000000):
             // antes recibían/contaban como destinatarios y se les iteraba igual.
             $sql  = "SELECT `id` FROM %%USERS%% WHERE `authlevel` >= 0
                      AND `id` < 900000000 AND `is_pve` = 0;";

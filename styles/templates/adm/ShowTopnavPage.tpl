@@ -262,8 +262,8 @@
 		<a href="javascript:void(0);"
 		   onclick="astroioResetUniverse();"
 		   class="reset-universe-btn"
-		   title="⚠ REINICIAR UNIVERSO — Borra TODOS los datos de juego. Esta acción NO se puede deshacer.">
-			⚠ REINICIAR UNIVERSO
+		   title="REINICIAR UNIVERSO — Borra TODOS los datos de juego. Esta acción NO se puede deshacer.">
+			<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> REINICIAR UNIVERSO
 		</a>
 		{/if}
 
@@ -282,7 +282,7 @@ function astroioResetUniverse() {
 
 	// ─── Paso 1: Primera advertencia ───
 	var paso1 = confirm(
-		'⚠⚠⚠  ATENCIÓN  ⚠⚠⚠\n\n' +
+		' ATENCIÓN \n\n' +
 		'Vas a REINICIAR EL UNIVERSO.\n\n' +
 		'Esto BORRARÁ TODOS los datos de juego:\n' +
 		'  • Usuarios (excepto admins)\n' +
@@ -292,7 +292,7 @@ function astroioResetUniverse() {
 		'  • Investigaciones y edificios\n' +
 		'  • Mensajes y reportes\n' +
 		'  • Puntuaciones y rankings\n\n' +
-		'❌ ESTA ACCIÓN NO SE PUEDE DESHACER ❌\n\n' +
+		' ESTA ACCIÓN NO SE PUEDE DESHACER \n\n' +
 		'¿Quieres continuar?'
 	);
 
@@ -302,7 +302,7 @@ function astroioResetUniverse() {
 
 	// ─── Paso 2: Escribir la palabra REINICIAR ───
 	var paso2 = prompt(
-		'⚠ CONFIRMACIÓN FINAL ⚠\n\n' +
+		' CONFIRMACIÓN FINAL \n\n' +
 		'Para confirmar que quieres BORRAR TODO, escribe la palabra:\n\n' +
 		'        REINICIAR\n\n' +
 		'(en mayúsculas, sin espacios)'
@@ -313,20 +313,20 @@ function astroioResetUniverse() {
 	}
 
 	if (paso2.trim().toUpperCase() !== 'REINICIAR') {
-		alert('❌ Palabra incorrecta. La acción ha sido CANCELADA.\n\nEscribiste: "' + paso2 + '"\nEsperado: "REINICIAR"');
+		alert(' Palabra incorrecta. La acción ha sido CANCELADA.\n\nEscribiste: "' + paso2 + '"\nEsperado: "REINICIAR"');
 		return false;
 	}
 
 	// ─── Paso 3: Última advertencia ───
 	var paso3 = confirm(
-		'🔴 ÚLTIMA OPORTUNIDAD 🔴\n\n' +
+		' ÚLTIMA OPORTUNIDAD \n\n' +
 		'Has escrito "REINICIAR" correctamente.\n\n' +
 		'Si pulsas ACEPTAR, el universo será BORRADO AHORA MISMO.\n\n' +
 		'¿Estás 100% SEGURO?'
 	);
 
 	if (!paso3) {
-		alert('✅ Acción cancelada. El universo está a salvo.');
+		alert(' Acción cancelada. El universo está a salvo.');
 		return false;
 	}
 
@@ -339,7 +339,7 @@ function astroioResetUniverse() {
 		window.location.href = url;
 	}
 
-	alert('⏳ Ejecutando reinicio del universo...\n\nSe te redirigirá a la página de reset. Sigue las instrucciones de ahí para completarlo.');
+	alert(' Ejecutando reinicio del universo...\n\nSe te redirigirá a la página de reset. Sigue las instrucciones de ahí para completarlo.');
 }
 
 $(function() {

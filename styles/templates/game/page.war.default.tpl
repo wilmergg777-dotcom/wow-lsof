@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.war.default.tpl === *}
 {literal}
 <style>
@@ -25,7 +30,7 @@
 
 
 {* ============================================ *}
-{* ⚔️ GUERRA WAR — Página del jugador           *}
+{*  GUERRA WAR — Página del jugador           *}
 {* ============================================ *}
 
 <style>
@@ -341,29 +346,29 @@
 <div class="astrowar_wrap">
 <div class="astrowar_panel">
 
-    <div class="astrowar_title">⚔️ GUERRA WAR</div>
+    <div class="astrowar_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> GUERRA WAR</div>
 
     {* ============================================ *}
     {* TABS                                          *}
     {* ============================================ *}
     <div class="astrowar_tabs">
         <a href="game.php?page=war&tab=temporada"
-           class="astrowar_tab {if $war_tab == 'temporada'}astrowar_tab-active{/if}">📌 Temporada</a>
+           class="astrowar_tab {if $war_tab == 'temporada'}astrowar_tab-active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 2 2v2H6v-2l2-2z"/></svg> Temporada</a>
 
         {if $war_is_admin && $war_activa && $war_can_declare.ok}
         <a href="game.php?page=war&tab=declarar"
-           class="astrowar_tab astrowar_tab-declare {if $war_tab == 'declarar'}astrowar_tab-active{/if}">⚔️ Declarar</a>
+           class="astrowar_tab astrowar_tab-declare {if $war_tab == 'declarar'}astrowar_tab-active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Declarar</a>
         {/if}
 
         <a href="game.php?page=war&tab=enviar"
-           class="astrowar_tab {if $war_tab == 'enviar'}astrowar_tab-active{/if}">🚀 Enviar</a>
+           class="astrowar_tab {if $war_tab == 'enviar'}astrowar_tab-active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Enviar</a>
         <a href="game.php?page=war&tab=ranking"
-           class="astrowar_tab {if $war_tab == 'ranking'}astrowar_tab-active{/if}">🌍 Ranking</a>
+           class="astrowar_tab {if $war_tab == 'ranking'}astrowar_tab-active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Ranking</a>
         <a href="game.php?page=war&tab=historial"
-           class="astrowar_tab {if $war_tab == 'historial'}astrowar_tab-active{/if}">📜 Historial</a>
+           class="astrowar_tab {if $war_tab == 'historial'}astrowar_tab-active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg> Historial</a>
         {if $war_canje}
         <a href="game.php?page=war&tab=canje"
-           class="astrowar_tab {if $war_tab == 'canje'}astrowar_tab-active{/if}">💰 Canjear</a>
+           class="astrowar_tab {if $war_tab == 'canje'}astrowar_tab-active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Canjear</a>
         {/if}
     </div>
 
@@ -372,9 +377,9 @@
     {* ============================================ *}
     {if $war_no_ally}
         <div class="astrowar_noally">
-            ⚠️ <b>No perteneces a ninguna alianza</b><br><br>
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <b>No perteneces a ninguna alianza</b><br><br>
             Para participar en las Guerras WAR necesitas formar parte de una alianza con al menos 3 miembros.<br><br>
-            <a href="game.php?page=alliance" style="color:#00e0ff;">→ Ir a la sección de Alianzas</a>
+            <a href="game.php?page=alliance" style="color:#00e0ff;"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Ir a la sección de Alianzas</a>
         </div>
     {else}
 
@@ -384,19 +389,19 @@
         {if $war_tab == 'temporada'}
 
             {* --- Estado de la temporada --- *}
-            <div class="astrowar_section">📌 Estado de la Temporada</div>
+            <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l1 7 2 2v2H6v-2l2-2z"/></svg> Estado de la Temporada</div>
 
             <div class="astrowar_row">
                 Estado:
                 {if $war_season.estado == 'activa' && !$war_season.pausada}
-                    <span class="astrowar_badge astrowar_badge-activa">✅ ACTIVA</span>
+                    <span class="astrowar_badge astrowar_badge-activa"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> ACTIVA</span>
                 {elseif $war_season.estado == 'activa' && $war_season.pausada}
-                    <span class="astrowar_badge astrowar_badge-pausada">⏸️ PAUSADA</span>
+                    <span class="astrowar_badge astrowar_badge-pausada"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg> PAUSADA</span>
                     {if $war_season.pausada_hasta}
-                        &nbsp;→ reanuda sola: <b>{$war_season.pausada_hasta|date_format:"%d/%m %H:%M"}</b>
+                        &nbsp;<svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> reanuda sola: <b>{$war_season.pausada_hasta|date_format:"%d/%m %H:%M"}</b>
                     {/if}
                 {else}
-                    <span class="astrowar_badge astrowar_badge-cerrada">❌ SIN TEMPORADA</span>
+                    <span class="astrowar_badge astrowar_badge-cerrada"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg> SIN TEMPORADA</span>
                 {/if}
             </div>
 
@@ -405,18 +410,18 @@
                     Nombre: <b>{if $war_season.nombre_temporada}{$war_season.nombre_temporada}{else}—{/if}</b>
                 </div>
                 <div class="astrowar_row">
-                    🗓️ Duración temporada: <b>{$war_season.duracion_horas} horas</b>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M13 14h3"/></svg> Duración temporada: <b>{$war_season.duracion_horas} horas</b>
                 </div>
                 <div class="astrowar_row">
-                    ⚔️ Duración de cada batalla: <b>{$war_season.duracion_batalla_horas} horas</b>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Duración de cada batalla: <b>{$war_season.duracion_batalla_horas} horas</b>
                 </div>
                 <div class="astrowar_row">
-                    ⏱️ Cooldown entre guerras: <b>{$war_season.cooldown_horas} horas</b>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> Cooldown entre guerras: <b>{$war_season.cooldown_horas} horas</b>
                 </div>
 
                 {if $war_season.fecha_fin}
                     <div class="astrowar_row">
-                        ⏳ Faltan: <b id="astrowar_countdown">calculando...</b>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> Faltan: <b id="astrowar_countdown">calculando...</b>
                     </div>
                 {/if}
             {else}
@@ -430,14 +435,14 @@
                 <div class="astrowar_clima">
                     <b>{$war_clima.emoji} {$war_clima.nombre}</b><br>
                     <span style="font-size:10.5px;color:#aab;">{$war_clima.descripcion}</span><br>
-                    📉 Ataque: <b>{($war_clima.atk * 100)|round}%</b>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 6 6 4-4 8 8"/><path d="M21 10v7h-7"/></svg> Ataque: <b>{($war_clima.atk * 100)|round}%</b>
                     &nbsp;|&nbsp;
-                    🛡️ Defensa: <b>{($war_clima.def * 100)|round}%</b>
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensa: <b>{($war_clima.def * 100)|round}%</b>
                 </div>
             {/if}
 
             {* --- Batalla activa de mi alianza --- *}
-            <div class="astrowar_section">⚔️ Tu Batalla</div>
+            <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Tu Batalla</div>
 
             {if $war_battle}
                 <div class="w3d-arena w3d-arena-inline">
@@ -456,7 +461,7 @@
                     &nbsp;|&nbsp;
                     Fin: {$war_battle.fin|date_format:"%d/%m %H:%M"}<br>
                     <span style="font-size:10.5px;color:#ff88aa;">
-                        💥 ¡Envía tus flotas desde la pestaña "Enviar"!
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg> ¡Envía tus flotas desde la pestaña "Enviar"!
                     </span>
                 </div>
             {else}
@@ -468,47 +473,47 @@
                 {if $war_is_admin && $war_activa}
                     {if $war_cooldown > 0}
                         <div class="astrowar_warn">
-                            ⏱️ <b>Cooldown activo:</b> tu alianza debe esperar antes de declarar una nueva guerra.<br>
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/><path d="M18 6l1.5-1.5"/></svg> <b>Cooldown activo:</b> tu alianza debe esperar antes de declarar una nueva guerra.<br>
                             <span id="astrowar_cooldown" style="font-size:11px;">{$war_cooldown} segundos restantes</span>
                         </div>
                     {elseif $war_can_declare.ok}
                         <div class="astrowar_ok">
-                            ✅ <b>Tu alianza puede declarar guerra.</b>
-                            <br><a href="game.php?page=war&tab=declarar" style="color:#aaffcc;">→ Ir a declarar guerra</a>
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> <b>Tu alianza puede declarar guerra.</b>
+                            <br><a href="game.php?page=war&tab=declarar" style="color:#aaffcc;"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Ir a declarar guerra</a>
                         </div>
                     {else}
                         <div class="astrowar_warn">
-                            ⚠️ <b>No puedes declarar guerra:</b> {$war_can_declare.motivo}
+                            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> <b>No puedes declarar guerra:</b> {$war_can_declare.motivo}
                         </div>
                     {/if}
                 {/if}
             {/if}
 
             {* --- Stats del jugador --- *}
-            <div class="astrowar_section">📊 Tus Estadísticas</div>
+            <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> Tus Estadísticas</div>
 
             <div class="astrowar_stats">
                 <div class="astrowar_stat">
-                    <div class="astrowar_stat-label">🏰 Alianza</div>
+                    <div class="astrowar_stat-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> Alianza</div>
                     <div class="astrowar_stat-value-small">{$war_ally_name}</div>
                 </div>
                 <div class="astrowar_stat">
-                    <div class="astrowar_stat-label">🎯 Mis Puntos WAR</div>
+                    <div class="astrowar_stat-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> Mis Puntos WAR</div>
                     <div class="astrowar_stat-value">{$war_my_pts}</div>
                 </div>
                 <div class="astrowar_stat">
-                    <div class="astrowar_stat-label">💰 Monedas de Guerra</div>
+                    <div class="astrowar_stat-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Monedas de Guerra</div>
                     <div class="astrowar_stat-value">{$war_my_monedas}</div>
                 </div>
                 <div class="astrowar_stat">
-                    <div class="astrowar_stat-label">🏰 Puntos Alianza</div>
+                    <div class="astrowar_stat-label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-2V3h2v2h2V3h2v2h2V3h2v2l2 2v14"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/></svg> Puntos Alianza</div>
                     <div class="astrowar_stat-value">{$war_ally_pts}</div>
                 </div>
             </div>
 
             {* --- Emblema de la alianza (elige el lider) --- *}
             {if $war_is_admin && count($war_emb_catalog) > 0}
-                <div class="astrowar_section">🛡️ Emblema de la Alianza (queda fijo hasta el cierre de la temporada)</div>
+                <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Emblema de la Alianza (queda fijo hasta el cierre de la temporada)</div>
                 <div class="w3d-emb-pick">
                     {foreach $war_emb_catalog as $e}
                     <form method="post" action="game.php?page=war&amp;mode=setEmblema" style="margin:0;">
@@ -523,7 +528,7 @@
 
             {* --- Mini ranking top 5 --- *}
             {if count($war_ranking) > 0}
-                <div class="astrowar_section">🏆 Top 5 Ranking Global</div>
+                <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Top 5 Ranking Global</div>
                 <table class="astrowar_table">
                     <thead>
                         <tr>
@@ -557,9 +562,9 @@
             {if $war_is_admin && $war_activa && $war_can_declare.ok}
                 {include file="page.war.declare.tpl"}
             {else}
-                <div class="astrowar_section">⚔️ Declarar Guerra</div>
+                <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> Declarar Guerra</div>
                 <div class="astrowar_warn">
-                    ⚠️ Solo los administradores de la alianza pueden declarar guerra.
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Solo los administradores de la alianza pueden declarar guerra.
                 </div>
             {/if}
         {/if}
@@ -596,22 +601,22 @@
         {* TAB: CANJE (ventana de 3 dias tras la temporada) *}
         {* ============================================ *}
         {if $war_tab == 'canje'}
-            <div class="astrowar_section">💰 Canje de Puntos War por NTX-20</div>
+            <div class="astrowar_section"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Canje de Puntos War por NTX-20</div>
             {if $war_canje}
                 {if $war_canje_claimed}
                     <div class="astrowar_ok">
-                        ✅ Ya canjeaste tus Puntos War en esta temporada.
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg> Ya canjeaste tus Puntos War en esta temporada.
                         El canje es <b>una sola vez</b> por jugador y temporada.
                     </div>
                 {else}
                     <div class="astrowar_row">Tus Puntos War acumulados: <b style="color:#ffaa33;">{$war_my_pts}</b></div>
                     <div class="astrowar_row">Tus Monedas de Guerra (gasto inmediato): <b style="color:#ffaa33;">{$war_my_monedas}</b></div>
                     <div class="astrowar_row" style="color:#ffcc88;">
-                        ⏳ La ventana de canje cierra en <b id="astrowar_canje_countdown">calculando...</b>
+                        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3c0 5 2 6.5 5 9s5 4 5 9"/><path d="M17 3c0 5-2 6.5-5 9s-5 4-5 9"/></svg> La ventana de canje cierra en <b id="astrowar_canje_countdown">calculando...</b>
                     </div>
                     <div style="text-align:center;padding:12px 0;">
                         <form method="post" action="game.php?page=war&amp;mode=canjear">
-                            <button type="submit" class="astrowar_tab astrowar_tab-active" style="font-size:13px;padding:10px 22px;">💰 CANJEAR PUNTOS POR NTX-20</button>
+                            <button type="submit" class="astrowar_tab astrowar_tab-active" style="font-size:13px;padding:10px 22px;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> CANJEAR PUNTOS POR NTX-20</button>
                         </form>
                     </div>
                     <div class="astrowar_warn">
@@ -634,7 +639,7 @@
     {* BOTÓN VOLVER                                  *}
     {* ============================================ *}
     <div style="text-align:center;padding-top:12px;border-top:1px solid rgba(0,224,255,0.15);margin-top:12px;">
-        <a href="game.php?page=overview" class="astrowar_tab">◀️ Volver al Resumen</a>
+        <a href="game.php?page=overview" class="astrowar_tab"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4 6 12l12 8z"/></svg> Volver al Resumen</a>
     </div>
 
 </div>
@@ -701,5 +706,7 @@
 })();
 </script>
 {/if}
+
+</div>
 
 {/block}

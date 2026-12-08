@@ -1,875 +1,325 @@
 {block name="content"}
-
-<style>
-/* ============================================================
-   ASTROIO - TIENDA NTX-20 (JUGADOR) v3.2
-   Prefijo CSS: .astroshop_
-   Acento: 🟡 Dorado (#fbbf24)
-   v3.2 — Soporte de imágenes para los 3 cofres del Mercado
-   ============================================================ */
-
-:root {
-    --bg-dark:       rgba(11, 16, 30, 0.55);
-    --bg-card:       rgba(15, 23, 42, 0.75);
-    --bg-card-solid: rgba(15, 23, 42, 0.85);
-    --bg-inner:      rgba(0, 0, 0, 0.35);
-    --border-color:  #1e293b;
-    --text-main:     #cbd5e1;
-    --text-muted:    #94a3b8;
-    --text-title:    #ffffff;
-    --accent-blue:   #3b82f6;
-    --accent-cyan:   #00e0ff;
-    --accent-purple: #8b5cf6;
-    --accent-gold:   #fbbf24;
-    --accent-green:  #4aff88;
-    --accent-red:    #ef4444;
-}
-
-.astroshop_wrap {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 10px;
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    color: var(--text-main);
-    font-size: 14px;
-}
-
-/* ===== PANEL PRINCIPAL ===== */
-.astroshop_panel {
-    background: var(--bg-card);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-
-/* ===== HEADER ===== */
-.astroshop_header {
-    text-align: center;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border-color);
-    margin-bottom: 18px;
-}
-
-.astroshop_title {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--accent-gold);
-    text-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-.astroshop_sub {
-    color: var(--text-muted);
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.astroshop_balance {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 18px;
-    background: rgba(0, 40, 20, 0.35);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(74, 255, 136, 0.5);
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--accent-green);
-    box-shadow: 0 0 16px rgba(74, 255, 136, 0.25);
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.astroshop_balance strong {
-    color: #88ffbb;
-    font-family: 'Courier New', monospace;
-    font-size: 17px;
-    letter-spacing: 0.5px;
-}
-
-.astroshop_vip_badge {
-    display: inline-block;
-    margin-left: 10px;
-    padding: 4px 12px;
-    background: linear-gradient(135deg, #ef4444, #ff88aa);
-    color: #fff;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
-    animation: astroshop_vip_pulse 2s infinite;
-}
-
-@keyframes astroshop_vip_pulse {
-    0%, 100% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.5); }
-    50%      { box-shadow: 0 0 20px rgba(239, 68, 68, 0.9); }
-}
-
-/* ===== MENSAJES ===== */
-.astroshop_msg {
-    padding: 14px 18px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    font-weight: 600;
-    font-size: 15px;
-    border-left: 4px solid;
-    text-align: center;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-.astroshop_msg.success {
-    background: rgba(74, 255, 136, 0.12);
-    border-color: var(--accent-green);
-    color: #88ffbb;
-}
-
-.astroshop_msg.error {
-    background: rgba(239, 68, 68, 0.12);
-    border-color: var(--accent-red);
-    color: #ff99bb;
-}
-
-.astroshop_msg.info {
-    background: rgba(0, 224, 255, 0.12);
-    border-color: var(--accent-cyan);
-    color: #88ddff;
-}
-
-/* ===== SECCIÓN ===== */
-.astroshop_section {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 22px 0 16px 0;
-}
-
-.astroshop_line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.5), transparent);
-}
-
-.astroshop_section_title {
-    color: var(--accent-gold);
-    font-size: 15px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
-    white-space: nowrap;
-}
-
-/* ===== GRID ===== */
-.astroshop_grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 18px;
-}
-
-/* ===== TARJETA ===== */
-.astroshop_card {
-    position: relative;
-    background: var(--bg-card);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 24px 22px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    min-height: 380px;
-}
-
-.astroshop_card:hover {
-    border-color: rgba(0, 224, 255, 0.7);
-    box-shadow: 0 8px 30px rgba(0, 224, 255, 0.25), 0 4px 20px rgba(0, 0, 0, 0.5);
-    transform: translateY(-4px);
-}
-
-.astroshop_card.popular {
-    border-color: rgba(251, 191, 36, 0.7);
-    box-shadow: 0 4px 20px rgba(251, 191, 36, 0.35), 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-
-.astroshop_card.popular:hover {
-    border-color: var(--accent-gold);
-    box-shadow: 0 8px 30px rgba(251, 191, 36, 0.6), 0 4px 20px rgba(0, 0, 0, 0.5);
-    transform: translateY(-4px);
-}
-
-/* Badge POPULAR */
-.astroshop_popular {
-    position: absolute;
-    top: -12px;
-    right: 16px;
-    padding: 5px 16px;
-    background: linear-gradient(135deg, #fbbf24, #ffee66);
-    color: #1a1000;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    box-shadow: 0 2px 12px rgba(251, 191, 36, 0.8);
-    text-transform: uppercase;
-    z-index: 2;
-}
-
-/* Badge TIPO */
-.astroshop_type_badge {
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    align-self: flex-start;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-.astroshop_type_badge.tipo-recurso         { background: rgba(251, 191, 36, 0.18);  color: #ffcc66; border: 1px solid rgba(251, 191, 36, 0.45); }
-.astroshop_type_badge.tipo-nave            { background: rgba(0, 224, 255, 0.18);   color: #66ddff; border: 1px solid rgba(0, 224, 255, 0.45); }
-.astroshop_type_badge.tipo-defensa         { background: rgba(74, 255, 136, 0.18);  color: #88ffbb; border: 1px solid rgba(74, 255, 136, 0.45); }
-.astroshop_type_badge.tipo-misil           { background: rgba(239, 68, 68, 0.18);   color: #ff8888; border: 1px solid rgba(239, 68, 68, 0.45); }
-.astroshop_type_badge.tipo-cofre           { background: rgba(139, 92, 246, 0.18);  color: #cc88ff; border: 1px solid rgba(139, 92, 246, 0.45); }
-.astroshop_type_badge.tipo-booster         { background: rgba(251, 191, 36, 0.18);  color: #ffee88; border: 1px solid rgba(251, 191, 36, 0.45); }
-
-/* 3 cofres nuevos del Mercado */
-.astroshop_type_badge.tipo-cofre_common    { background: rgba(0, 224, 255, 0.18);   color: #66ddff; border: 1px solid rgba(0, 224, 255, 0.45); }
-.astroshop_type_badge.tipo-cofre_rare      { background: rgba(139, 92, 246, 0.18);  color: #cc88ff; border: 1px solid rgba(139, 92, 246, 0.45); }
-.astroshop_type_badge.tipo-cofre_legendary { background: rgba(251, 191, 36, 0.18);  color: #ffee88; border: 1px solid rgba(251, 191, 36, 0.45); }
-
-/* ===== OFERTA TEMPORAL (countdown) ===== */
-.astroshop_temporal_badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    font-family: 'Courier New', monospace;
-    border-left: 3px solid;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-.astroshop_temporal_badge .tb_icon {
-    font-size: 15px;
-    line-height: 1;
-    flex-shrink: 0;
-}
-
-.astroshop_temporal_badge .tb_label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-}
-
-.astroshop_temporal_badge .tb_time {
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-
-.astroshop_temporal_badge.urgency-far {
-    background: rgba(74, 255, 136, 0.10);
-    border-left-color: var(--accent-green);
-    color: #88ffbb;
-}
-
-.astroshop_temporal_badge.urgency-soon {
-    background: rgba(251, 191, 36, 0.12);
-    border-left-color: var(--accent-gold);
-    color: #ffee88;
-    animation: astroshop_tb_soon 2s infinite;
-}
-
-.astroshop_temporal_badge.urgency-urgent {
-    background: rgba(239, 68, 68, 0.15);
-    border-left-color: var(--accent-red);
-    color: #ffbbbb;
-    animation: astroshop_tb_urgent 1s infinite;
-}
-
-.astroshop_temporal_badge.urgency-expired {
-    background: rgba(120, 120, 120, 0.15);
-    border-left-color: #666;
-    color: #999;
-    text-decoration: line-through;
-    opacity: 0.7;
-}
-
-@keyframes astroshop_tb_soon {
-    0%, 100% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
-    50%      { box-shadow: 0 0 12px rgba(251, 191, 36, 0.4); }
-}
-
-@keyframes astroshop_tb_urgent {
-    0%, 100% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
-    50%      { box-shadow: 0 0 18px rgba(239, 68, 68, 0.9); }
-}
-
-/* ===== CABECERA DE LA CARD ===== */
-.astroshop_card_top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-}
-
-.astroshop_icon {
-    font-size: 38px;
-    line-height: 1;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 6px rgba(0, 224, 255, 0.4));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-}
-
-.astroshop_icon img {
-    max-width: 56px;
-    max-height: 56px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
-}
-
-.astroshop_name {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-title);
-    line-height: 1.3;
-    flex: 1;
-    min-width: 0;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-}
-
-/* ===== NOMBRE REAL DEL ITEM ===== */
-.astroshop_real_name {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #66ddff;
-    line-height: 1.4;
-    padding: 8px 12px;
-    background: rgba(0, 224, 255, 0.08);
-    border-left: 3px solid var(--accent-cyan);
-    border-radius: 6px;
-    margin-bottom: 14px;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-}
-
-.astroshop_real_name .rn_icon {
-    font-size: 16px;
-    flex-shrink: 0;
-    line-height: 1;
-}
-
-.astroshop_real_name .rn_text {
-    flex: 1;
-    min-width: 0;
-    color: #66ddff;
-    text-shadow: 0 0 6px rgba(0, 224, 255, 0.3);
-}
-
-/* ===== INFO EXTRA ===== */
-.astroshop_info_extra {
-    display: inline-block;
-    padding: 6px 12px;
-    background: rgba(251, 191, 36, 0.12);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #ffee88;
-    margin-bottom: 12px;
-    font-family: 'Courier New', monospace;
-    align-self: flex-start;
-}
-
-/* ===== Cantidad ===== */
-.astroshop_qty {
-    display: inline-block;
-    background: rgba(0, 224, 255, 0.12);
-    border: 1px solid rgba(0, 224, 255, 0.3);
-    color: #66ddff;
-    padding: 5px 12px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 700;
-    font-family: 'Courier New', monospace;
-    margin-bottom: 12px;
-    align-self: flex-start;
-}
-
-/* ===== Descripción ===== */
-.astroshop_desc {
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 14px;
-    min-height: 24px;
-    padding: 4px 0;
-    font-style: italic;
-}
-
-/* ===== PRECIO ===== */
-.astroshop_price_block {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-color);
-    text-align: center;
-}
-
-.astroshop_price_row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-}
-
-.astroshop_price_old {
-    color: #ff6688;
-    font-size: 15px;
-    font-weight: 700;
-    text-decoration: line-through;
-    font-family: 'Courier New', monospace;
-    opacity: 0.85;
-}
-
-.astroshop_price_final {
-    color: var(--accent-gold);
-    font-size: 26px;
-    font-weight: 800;
-    font-family: 'Courier New', monospace;
-    text-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
-    letter-spacing: 0.5px;
-}
-
-.astroshop_price_currency {
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.astroshop_discount_badge {
-    display: inline-block;
-    padding: 3px 10px;
-    background: linear-gradient(135deg, #ef4444, #ff88aa);
-    color: #fff;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
-    animation: astroshop_vip_pulse 2s infinite;
-}
-
-/* ===== BOTÓN COMPRAR ===== */
-.astroshop_btn_buy {
-    display: block;
-    width: 100%;
-    padding: 14px 18px;
-    background: linear-gradient(135deg, #0066cc, #0099ff);
-    color: #fff;
-    border: 1px solid var(--accent-cyan);
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-
-.astroshop_btn_buy:hover {
-    background: linear-gradient(135deg, #0099ff, #00ccff);
-    box-shadow: 0 0 18px rgba(0, 224, 255, 0.7);
-    transform: translateY(-2px);
-}
-
-.astroshop_btn_buy:active {
-    transform: translateY(0);
-}
-
-.astroshop_btn_buy.disabled,
-.astroshop_btn_buy:disabled {
-    background: rgba(30, 41, 59, 0.85);
-    border-color: var(--border-color);
-    color: var(--text-muted);
-    cursor: not-allowed;
-    box-shadow: none;
-    transform: none;
-    text-shadow: none;
-}
-
-/* ===== ESTADO VACÍO ===== */
-.astroshop_empty {
-    text-align: center;
-    padding: 70px 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.astroshop_empty_icon {
-    display: block;
-    font-size: 80px;
-    line-height: 1;
-    margin-bottom: 30px;
-    opacity: 0.55;
-    filter: grayscale(40%);
-}
-
-.astroshop_empty_title {
-    display: block;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--accent-gold);
-    text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
-    margin-bottom: 14px;
-    letter-spacing: 0.8px;
-    line-height: 1.2;
-}
-
-.astroshop_empty_text {
-    display: block;
-    color: var(--text-muted);
-    font-size: 14px;
-    line-height: 1.7;
-    max-width: 500px;
-    margin: 0 auto;
-}
-
-@media (max-width: 720px) {
-    /* 🆕 FORZAR 1x2 EN LA TIENDA */
-    .astroshop_grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 8px !important;
-    }
-    .astroshop_card {
-        padding: 10px !important;
-        min-height: 280px !important;
-    }
-    .astroshop_header { padding-bottom: 10px !important; margin-bottom: 12px !important; }
-    .astroshop_title { font-size: 18px !important; }
-    .astroshop_sub { font-size: 11px !important; }
-    
-    /* Ajustar iconos y textos para que quepan en media pantalla */
-    .astroshop_icon {
-        width: 40px !important;
-        height: 40px !important;
-        font-size: 24px !important;
-    }
-    .astroshop_icon img {
-        max-width: 40px !important;
-        max-height: 40px !important;
-    }
-    .astroshop_name { font-size: 12px !important; }
-    .astroshop_type_badge {
-        font-size: 9px !important;
-        padding: 2px 6px !important;
-        margin-bottom: 8px !important;
-    }
-    .astroshop_price_final { font-size: 16px !important; }
-    .astroshop_btn_buy {
-        padding: 8px !important;
-        font-size: 11px !important;
-    }
-    .astroshop_real_name {
-        font-size: 10px !important;
-        padding: 4px 6px !important;
-        margin-bottom: 8px !important;
-    }
-    .astroshop_desc { font-size: 10px !important; }
-    .astroshop_info_extra, .astroshop_qty {
-        font-size: 10px !important;
-        padding: 2px 6px !important;
-    }
-    .astroshop_temporal_badge {
-        font-size: 10px !important;
-        padding: 4px 6px !important;
-    }
-}
-</style>
-
-<div class="astroshop_wrap">
-
-    <div class="astroshop_panel">
-
-        {* ===== HEADER (v2.4.3 — estilo unificado Banco) ===== *}
-<div class="aui_hero">
-    <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-shopping-cart"></i></div>
-        <div class="aui_hero_title">
-            <h2>TIENDA {$moneda}</h2>
-            <div class="sub">Compra cofres, naves, defensas, misiles, recursos y boosters</div>
-            <div class="aui_chips"><span class="aui_chip green"><i class="fas fa-money-bill-alt"></i> Saldo: <b>{$saldo}</b> {$moneda}</span>
-        {if $is_vip}
-        <span class="aui_chip gold"><i class="fas fa-star"></i> VIP · <b>-{$vip_discount_pct}%</b></span>
-        {/if}</div>
-        </div>
-    </div>
-</div>
-
-        {* ===== MENSAJES ===== *}
-        {if $message}
-            <div class="astroshop_msg {$msgType}">{$message}</div>
-        {/if}
-
-        {* ===== SIN OFERTAS ===== *}
-        {if !$has_offer}
-
-            <div class="astroshop_empty">
-                <div class="astroshop_empty_icon">🛒</div>
-                <div class="astroshop_empty_title">No hay ofertas activas</div>
-                <div class="astroshop_empty_text">
-                    El administrador todavía no ha publicado ninguna oferta en la tienda.<br>
-                    Vuelve más tarde para ver las novedades.
-                </div>
-            </div>
-
-        {else}
-
-            {* ===== TÍTULO DE SECCIÓN ===== *}
-            <div class="astroshop_section">
-                <span class="astroshop_line"></span>
-                <span class="astroshop_section_title">OFERTAS DISPONIBLES</span>
-                <span class="astroshop_line"></span>
-            </div>
-
-            {* ===== GRID DE OFERTAS ===== *}
-            <div class="astroshop_grid">
-                {foreach $offers as $o}
-                    <div class="astroshop_card {if $o.popular}popular{/if}">
-
-                        {if $o.popular}
-                            <div class="astroshop_popular">⭐ Popular</div>
-                        {/if}
-
-                        {* Badge del TIPO *}
-                        <span class="astroshop_type_badge tipo-{$o.tipo}">
-                            {$o.tipo_icon} {$o.tipo_label}
-                        </span>
-
-                        {* ===== COUNTDOWN (solo si es temporal) ===== *}
-                        {if $o.es_temporal}
-                            <div class="astroshop_temporal_badge urgency-{$o.urgencia}"
-                                 data-expira="{$o.expira_en}">
-                                <span class="tb_icon">⏰</span>
-                                <span class="tb_label">Termina en:</span>
-                                <span class="tb_time" data-role="countdown">{$o.tiempo_texto}</span>
-                            </div>
-                        {/if}
-
-                        {* Icono + Nombre de la oferta (lo que puso el admin) *}
-                        {* v3.2: nofilter → permite mostrar <img> de los cofres *}
-                        <div class="astroshop_card_top">
-                            <span class="astroshop_icon">{$o.icono_item nofilter}</span>
-                            <span class="astroshop_name">{$o.nombre}</span>
-                        </div>
-
-                        {* Nombre REAL del item (lo que se entrega) *}
-                        {if $o.nombre_real && $o.nombre_real != '—'}
-                            <div class="astroshop_real_name">
-                                <span class="rn_icon">📌</span>
-                                <span class="rn_text">{$o.nombre_real}</span>
-                            </div>
-                        {/if}
-
-                        {* Info extra (duración booster / contenido cofre) *}
-                        {if $o.info_extra}
-                            <span class="astroshop_info_extra">⏱️ {$o.info_extra}</span>
-                        {/if}
-
-                        {* Cantidad *}
-                        {if $o.cantidad > 1}
-                            <span class="astroshop_qty">× {$o.cantidad_txt}</span>
-                        {/if}
-
-                        {* Descripción (si existe) *}
-                        {if $o.tiene_desc}
-                            <div class="astroshop_desc">"{$o.descripcion}"</div>
-                        {/if}
-
-                        <div class="astroshop_price_block">
-
-                            <div class="astroshop_price_row">
-                                {if $o.muestra_desc}
-                                    {* Es VIP → mostrar precio tachado + descuento *}
-                                    <span class="astroshop_price_old">{$o.precio_base}</span>
-                                    <span class="astroshop_price_final">{$o.precio_final}</span>
-                                    <span class="astroshop_price_currency">{$moneda}</span>
-                                    <span class="astroshop_discount_badge">-{$vip_discount_pct}% VIP</span>
-                                {else}
-                                    {* No VIP → solo precio final *}
-                                    <span class="astroshop_price_final">{$o.precio_final}</span>
-                                    <span class="astroshop_price_currency">{$moneda}</span>
-                                {/if}
-                            </div>
-
-                            <form method="post" action="{$shop_url}" style="margin:0;">
-                                <input type="hidden" name="action" value="buy">
-                                <input type="hidden" name="item_id" value="{$o.id}">
-                                {if $saldo >= $o.precio_final}
-                                    <button type="submit" class="astroshop_btn_buy"
-                                            onclick="return confirm('¿Comprar «{$o.nombre}» por {$o.precio_final} {$moneda}?');">
-                                        🛒 Comprar
-                                    </button>
-                                {else}
-                                    <button type="button" class="astroshop_btn_buy disabled" disabled
-                                            title="No tienes suficiente {$moneda}">
-                                        ❌ Sin saldo
-                                    </button>
-                                {/if}
-                            </form>
-
-                        </div>
-
-                    </div>
-                {/foreach}
-            </div>
-
-        {/if}
-
-    </div>
-
-</div>
-
-{* ============================================================
-   JS: Countdown de ofertas temporales
-   Actualiza cada segundo los badges con data-expira
-   ============================================================ *}
-<script>
-(function() {
-    function formatCountdown(seconds) {
-        if (seconds <= 0) return '0s';
-        var d = Math.floor(seconds / 86400);
-        var h = Math.floor((seconds % 86400) / 3600);
-        var m = Math.floor((seconds % 3600) / 60);
-        var s = seconds % 60;
-        var parts = [];
-        if (d > 0) parts.push(d + 'd');
-        if (h > 0) parts.push(h + 'h');
-        if (m > 0) parts.push(m + 'm');
-        if (s > 0 || parts.length === 0) parts.push(s + 's');
-        return parts.join(' ');
-    }
-
-    function getUrgency(seconds) {
-        if (seconds <= 0) return 'expired';
-        if (seconds < 86400) return 'urgent';
-        if (seconds < 3 * 86400) return 'soon';
-        return 'far';
-    }
-
-    function tick() {
-        var now = Math.floor(Date.now() / 1000);
-        var badges = document.querySelectorAll('.astroshop_temporal_badge');
-        for (var i = 0; i < badges.length; i++) {
-            var el = badges[i];
-            var expira = parseInt(el.getAttribute('data-expira') || '0', 10);
-            if (expira <= 0) continue;
-
-            var remaining = expira - now;
-            var timeEl = el.querySelector('[data-role="countdown"]');
-            if (timeEl) {
-                timeEl.textContent = formatCountdown(Math.max(0, remaining));
-            }
-
-            // Actualizar urgencia (color)
-            var urgency = getUrgency(remaining);
-            el.className = 'astroshop_temporal_badge urgency-' + urgency;
-
-            // Si expiró → desactivar botón de compra
-            if (remaining <= 0) {
-                var card = el.closest ? el.closest('.astroshop_card') : null;
-                if (card) {
-                    var btn = card.querySelector('.astroshop_btn_buy');
-                    if (btn && !btn.disabled) {
-                        btn.disabled = true;
-                        btn.classList.add('disabled');
-                        btn.innerHTML = '⏰ Expirada';
-                    }
-                }
-            }
-        }
-    }
-
-    // Ejecutar al cargar + cada segundo
-    tick();
-    setInterval(tick, 1000);
-})();
-</script>
-
-
-{* ===== WAR 3D: capa visual 3D de la tienda NTX-20 (solo estilo, sin tocar la compra) ===== *}
 <link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+
+{* ═══════════════════════════════════════════════════════════════
+   TIENDA NTX-20 v2.0 — estilo 3D idéntico a la Tienda de Guerra
+   (mini tienda web: shophead con marca y cartera, chips de filtro,
+    banners promo con perspectiva y estantería con arte SVG por
+    producto con volumen: cofres con brillo interior, naves con
+    motor encendido, misiles y potenciadores)
+   La lógica de compra NO cambia: POST action=buy + item_id.
+   ═══════════════════════════════════════════════════════════════ *}
+
 {literal}
 <style>
-#content .astroshop_wrap {
-    position: relative;
-    border-radius: 18px;
-    background:
-        radial-gradient(900px 420px at 50% -10%, rgba(34,84,140,.28), transparent 70%),
-        radial-gradient(700px 400px at 90% 110%, rgba(110,50,180,.2), transparent 70%),
-        transparent !important;
-}
-#content .astroshop_wrap .card,
-#content .astroshop_wrap .shop-card,
-#content .astroshop_wrap .offer-card,
-#content .astroshop_panel {
-    border: 1px solid rgba(94,180,255,.3) !important;
-    border-radius: 16px !important;
-    background: linear-gradient(180deg, rgba(22,40,70,.85), rgba(12,22,42,.92)) !important;
-    box-shadow: 0 10px 26px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08) !important;
-    transition: transform .15s ease, box-shadow .15s ease;
-}
-#content .astroshop_wrap .card:hover,
-#content .astroshop_wrap .shop-card:hover,
-#content .astroshop_wrap .offer-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 18px rgba(80,180,255,.35) !important;
-}
-#content .astroshop_wrap button,
-#content .astroshop_wrap input[type=submit] {
-    border-radius: 10px !important;
-    box-shadow: 0 0 12px rgba(80,180,255,.35) !important;
-}
-@media (max-width: 768px) {
-    #content .astroshop_wrap .card, #content .astroshop_wrap .shop-card,
-    #content .astroshop_wrap .offer-card, #content .astroshop_panel { border-radius: 12px !important; }
+/* ═══ TIENDA realista (copiado del mockup WAR estilo 3D v4) ═══ */
+.ws-shop{background:#0b0e1e; border:1px solid rgba(143,163,200,.35); border-radius:18px; overflow:hidden;
+	box-shadow:0 26px 50px rgba(0,0,0,.6); max-width:1080px; margin:0 auto}
+.ws-shophead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+	padding:12px 16px; background:linear-gradient(180deg,#161b36,#0e1226); border-bottom:1px solid rgba(143,163,200,.3)}
+.ws-shophead .brand{font-weight:900; font-size:clamp(14px,3.4vw,17px); display:flex; align-items:center; gap:8px; color:#eaf2ff}
+.ws-shophead .brand .dot{width:10px; height:10px; border-radius:50%; background:#ff7a18; box-shadow:0 0 10px #ff7a18}
+.ws-shophead .wallet{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.ws-coins{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); font-weight:900;
+	padding:6px 12px; border-radius:999px; font-size:clamp(11.5px,2.6vw,12.5px); font-variant-numeric:tabular-nums;
+	display:inline-flex; align-items:center; gap:6px}
+.ws-chip{font-size:clamp(11px,2.4vw,12.5px); font-weight:700; padding:5px 12px; border-radius:999px; white-space:nowrap;
+	color:#8fa3c8; border:1px solid rgba(143,163,200,.35); background:rgba(10,16,32,.6);
+	display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.ws-chip.on{color:#031018; background:linear-gradient(90deg,#00f0ff,#57e6ff); border-color:transparent; box-shadow:0 0 14px rgba(0,240,255,.5)}
+.ws-chip.off{color:#fb7185; border-color:rgba(251,113,133,.45)}
+.ws-chip.cyan{color:#7ee9ff; border-color:rgba(0,240,255,.4)}
+.ws-chip.gold{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); border-color:transparent; box-shadow:0 0 12px rgba(255,209,102,.45)}
+.ws-cats{display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(143,163,200,.2); background:#0d1124}
+.ws-cat{font-size:clamp(11px,2.5vw,12.5px); font-weight:700; color:#8fa3c8; padding:6px 13px; border-radius:999px;
+	border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
+.ws-cat.here{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
+.ws-cats.commnav .ws-cat{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.ws-promo{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+	margin:14px 16px 4px; padding:12px 16px; border-radius:14px;
+	background:linear-gradient(100deg, rgba(139,92,246,.35), rgba(0,240,255,.18));
+	border:1px solid rgba(0,240,255,.35); transform:perspective(800px) rotateX(1.5deg)}
+.ws-promo b{font-size:clamp(13px,3vw,15px); color:#eaf2ff}
+.ws-promo span{color:#8fa3c8; font-size:clamp(11px,2.5vw,12px)}
+.ws-promo.gold{background:linear-gradient(100deg, rgba(255,209,102,.30), rgba(255,122,24,.16)); border-color:rgba(255,209,102,.45)}
+.ws-promobtn{display:inline-block;text-align:center;font-weight:900;font-size:clamp(12px,2.6vw,13px);color:#2c1c00;border-radius:10px;padding:9px 14px;text-decoration:none;
+	background:linear-gradient(180deg,#ffe9a8,#ffd166 55%,#d9a013);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 5px 0 #8a6a0a; cursor:pointer; border:0; font-family:inherit}
+.ws-promobtn.o{color:#fff;
+	background:linear-gradient(180deg,#ffb26b,#ff7a18 55%,#d95f0a);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 5px 0 #8a3c07}
+.ws-shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(165px,100%),1fr)); gap:14px; padding:16px}
+.ws-prod{display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:#121733;
+	border:1px solid rgba(143,163,200,.3); transition:transform .25s; transform-style:preserve-3d;
+	box-shadow:0 12px 24px rgba(0,0,0,.45)}
+.ws-prod:hover{transform:translateY(-4px) rotateX(-4deg) rotateY(4deg)}
+.ws-prod.popular{border-color:rgba(255,209,102,.65);
+	box-shadow:0 12px 24px rgba(0,0,0,.45), 0 0 14px rgba(255,209,102,.3)}
+.ws-pimg{height:104px; display:grid; place-items:center; position:relative;
+	background:radial-gradient(130px 70px at 50% 118%, rgba(0,240,255,.20), transparent 70%),
+		radial-gradient(90px 40px at 50% 0%, rgba(139,92,246,.15), transparent 70%), #0e1330}
+.ws-pimg svg{width:clamp(56px,12vw,66px); height:auto; filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.ws-pimg img{max-width:66px; max-height:66px; object-fit:contain; display:block;
+	filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.ws-glowfloor{position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:56%; height:9px;
+	border-radius:50%; background:radial-gradient(closest-side, rgba(0,240,255,.30), transparent)}
+.ws-ptag{position:absolute; top:8px; right:8px; transform:rotate(-4deg); font-weight:900; color:#2c1c00;
+	background:linear-gradient(90deg,#ffd166,#ffb347); padding:3px 9px; border-radius:6px;
+	font-size:clamp(11px,2.5vw,12.5px); box-shadow:0 3px 8px rgba(0,0,0,.5); font-variant-numeric:tabular-nums}
+.ws-top{position:absolute; top:8px; left:8px; transform:rotate(-4deg); font-weight:900; color:#031018;
+	background:linear-gradient(90deg,#00f0ff,#57e6ff); padding:2px 8px; border-radius:6px;
+	font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.ws-temp{position:absolute; bottom:5px; left:8px; display:inline-flex; align-items:center; gap:5px;
+	padding:2px 8px; border-radius:8px; font-size:10px; font-weight:900; font-family:'Courier New',monospace;
+	font-variant-numeric:tabular-nums; box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.ws-temp.urgency-far{background:rgba(6,40,60,.88); color:#7ee9ff; border:1px solid rgba(0,240,255,.45)}
+.ws-temp.urgency-soon{background:rgba(60,40,4,.88); color:#ffd166; border:1px solid rgba(255,209,102,.5); animation:ns_soon 2s infinite}
+.ws-temp.urgency-urgent{background:rgba(70,8,14,.88); color:#ffb3c0; border:1px solid rgba(251,113,133,.55); animation:ns_urgent 1s infinite}
+.ws-temp.urgency-expired{background:rgba(40,40,40,.88); color:#999; border:1px dashed #666}
+@keyframes ns_soon{0%,100%{box-shadow:0 3px 8px rgba(0,0,0,.5)}50%{box-shadow:0 0 12px rgba(255,209,102,.45)}}
+@keyframes ns_urgent{0%,100%{box-shadow:0 3px 8px rgba(0,0,0,.5)}50%{box-shadow:0 0 14px rgba(251,113,133,.6)}}
+.ws-pbody{display:flex; flex-direction:column; gap:5px; padding:12px 14px 14px; flex:1}
+.ws-pbody .nm{font-weight:800; font-size:clamp(13px,3vw,14.5px); color:#eaf2ff; line-height:1.25; word-wrap:break-word; overflow-wrap:break-word}
+.ws-pbody .ds{font-size:clamp(11px,2.4vw,12px); color:#8fa3c8; flex:1}
+.ws-pbody .st{font-size:clamp(10.5px,2.4vw,11.5px); color:#7ee9ff}
+.ws-pricerow{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-family:'Courier New',monospace; margin-top:2px}
+.ws-pricerow s{color:#ff9db0; font-size:11.5px; opacity:.85}
+.ws-pricerow b{color:#ffd166; font-size:17px; font-weight:900; text-shadow:0 0 10px rgba(255,209,102,.45); font-variant-numeric:tabular-nums}
+.ws-pricerow small{color:#8fa3c8; font-size:10px}
+.ws-pricerow .vipb{color:#fff; background:linear-gradient(135deg,#ef4444,#ff88aa); border-radius:6px;
+	padding:1px 6px; font-size:9.5px; font-weight:900; font-family:'Segoe UI',Roboto,sans-serif}
+.ws-pbody .btn{display:inline-block; text-align:center; font-weight:900; font-size:clamp(12px,2.6vw,13px);
+	color:#031018; border-radius:10px; padding:9px 10px; text-decoration:none; border:0; cursor:pointer; font-family:inherit; width:100%;
+	background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8);
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 5px 0 #0b7290, 0 9px 20px rgba(0,240,255,.35)}
+.ws-pbody .btn.o{color:#fff; background:linear-gradient(180deg,#ffb26b,#ff7a18 55%,#d95f0a);
+	box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 5px 0 #8a3c07, 0 9px 20px rgba(255,122,24,.35)}
+.ws-pbody .btn[disabled]{background:linear-gradient(180deg,#2a3352,#1a2142); color:#8fa3c8; box-shadow:none; cursor:not-allowed}
+.ws-empty{padding:44px 20px; text-align:center; color:#8fa3c8; font-size:13px; line-height:1.6}
+.ws-empty svg{width:60px; height:auto; opacity:.6; margin-bottom:6px; filter:grayscale(30%)}
+.ws-empty b{display:block; color:#ffd166; font-size:18px; margin:8px 0 6px}
+.w3d-msg.info{border-color:rgba(0,240,255,.4); background:rgba(10,60,90,.25); color:#bfe9ff}
+@media (max-width:520px){
+	.ws-pbody{padding:10px 11px 11px}
+	.ws-pbody .btn{padding:8px 8px}
+	.ws-promo{margin:10px 10px 4px}
 }
 </style>
+{/literal}
+
+<div class="war3d-wrap">
+  <div class="war3d-bg"></div>
+
+  <div class="ws-shop">
+    <!-- ══════════ SHOPHEAD (marca + cartera) ══════════ -->
+    <div class="ws-shophead">
+      <span class="brand"><span class="dot"></span> Tienda {$moneda}</span>
+      <span class="wallet">
+        {if $is_vip}<span class="ws-chip gold"><svg class="mico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP · -{$vip_discount_pct}%</span>
+        {else}<span class="ws-chip off">SIN VIP · -{$vip_discount_pct}% posible</span>{/if}
+        <span class="ws-chip cyan">Pago: {$metodo_retiro}{if $es_internacional} · precio ×2{/if}</span>
+        <span class="ws-coins"><svg class="mico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M14.5 9.3a3.6 3.6 0 0 0-5 0c-1.4 1.5.7 2.7 2.5 2.7s3.9 1.2 2.5 2.7a3.6 3.6 0 0 1-5 0"/></svg> {$saldo} {$moneda}</span>
+        <span class="ws-chip"><svg class="mico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> {$offers_count}</span>
+      </span>
+    </div>
+
+    <!-- ══════════ NAVEGACIÓN DEL SISTEMA DE COMERCIO (Tienda · Mercado · Banco · VIP) ══════════ -->
+    <div class="ws-cats commnav">
+      <a href="game.php?page=shop" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg> Tienda NTX-20</a>
+      {if isModuleAvailable($smarty.const.MODULE_MARKET)}<a href="game.php?page=market" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.9.7-2 1-3 1s-2.1-.3-3-1Z"/><path d="m16 16 3-8 3 8c-.9.7-2 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10"/></svg> Mercado</a>{/if}
+      {if isModuleAvailable($smarty.const.MODULE_WALLET)}<a href="game.php?page=wallet" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Banco</a>{/if}
+      {if isModuleAvailable($smarty.const.MODULE_VIP)}<a href="game.php?page=vip" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> VIP Prime</a>{/if}
+    </div>
+
+    {if $message}
+    <div class="w3d-msg {if $msgType == 'success'}ok{elseif $msgType == 'error'}err{else}info{/if}" style="margin:14px 16px 4px">{$message}</div>
+    {/if}
+
+    {if !$has_offer}
+    <!-- ══════════ SIN OFERTAS ══════════ -->
+    <div class="ws-empty">
+      <svg viewBox="0 0 56 66" aria-hidden="true">
+        <defs><linearGradient id="nse0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0b5f86"/></linearGradient></defs>
+        <rect x="12" y="20" width="32" height="30" rx="3" fill="url(#nse0)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+        <path d="M10 20 L28 12 L46 20 L28 26 Z" fill="#eafcff"/>
+        <rect x="24" y="30" width="8" height="9" rx="1.5" fill="#0b5f86"/>
+      </svg>
+      <b>No hay ofertas activas</b>
+      El administrador todavía no ha publicado ninguna oferta en la tienda.<br>
+      Vuelve más tarde para ver las novedades.
+    </div>
+    {else}
+
+    <!-- ══════════ CATEGORÍAS (chips) ══════════ -->
+    <div class="ws-cats" id="nshopCats">
+      <span class="ws-cat here" data-cat="all">Todo</span>
+      {foreach $cats as $c}
+      <span class="ws-cat" data-cat="{$c.key}">{$c.label}</span>
+      {/foreach}
+    </div>
+
+    <!-- ══════════ BANNERS PROMO (como el mockup WAR) ══════════ -->
+    {if $has_temporales}
+    <div class="ws-promo">
+      <div><b>Ofertas temporales · {$temporales_count} activa{if $temporales_count > 1}s{/if}</b><br>
+      <span>Estas ofertas desaparecen cuando la cuenta atrás llega a cero</span></div>
+      <button type="button" class="ws-promobtn o" data-goto="temporales">Ver ofertas</button>
+    </div>
+    {/if}
+    {if $is_vip}
+    <div class="ws-promo gold">
+      <div><b>Tu VIP Prime está activo</b><br>
+      <span>Los precios de esta tienda ya llevan tu -{$vip_discount_pct}% aplicado en cada compra</span></div>
+      <a class="ws-promobtn" href="game.php?page=vip">Ver VIP</a>
+    </div>
+    {else}
+    <div class="ws-promo">
+      <div><b>VIP Prime · -{$vip_discount_pct}% en TODAS las compras</b><br>
+      <span>Activa tu membresía y paga menos en cada oferta de esta tienda</span></div>
+      <a class="ws-promobtn" href="game.php?page=vip">Hacerme VIP</a>
+    </div>
+    {/if}
+    {if $has_cofres}
+    <div class="ws-promo">
+      <div><b>Cofres del Mercado · multiplicadores x2 / x5 / x7</b><br>
+      <span>Contenido aleatorio garantizado: recursos, items y sorpresas según la rareza</span></div>
+      <button type="button" class="ws-promobtn" data-goto="cofres">Ver cofres</button>
+    </div>
+    {/if}
+
+    <!-- ══════════ ESTANTERÍA DE PRODUCTOS ══════════ -->
+    <div class="ws-shelf" id="nshopGrid">
+      {foreach $offers as $o}
+      <div class="ws-prod {if $o.popular}popular{/if}" data-cat="{$o.cat}" {if $o.es_temporal}data-temp="1"{/if}>
+        <div class="ws-pimg">
+          {$o.arte3d nofilter}
+          <span class="ws-glowfloor"></span>
+          {if $o.popular}<span class="ws-top">Top</span>{/if}
+          <span class="ws-ptag">{$o.precio_final}</span>
+          {if $o.es_temporal}
+          <span class="ws-temp urgency-{$o.urgencia}" data-expira="{$o.expira_en}">
+            <svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>
+            <b data-role="ncountdown">{$o.tiempo_texto}</b>
+          </span>
+          {/if}
+        </div>
+        <div class="ws-pbody">
+          <span class="nm">{$o.nombre}</span>
+          {if $o.nombre_real && $o.nombre_real != '—'}<span class="st">Entrega: {$o.nombre_real}</span>{/if}
+          <span class="ds">{if $o.tiene_desc}{$o.descripcion}{else}{$o.tipo_label}{if $o.info_extra} · {$o.info_extra}{/if}{/if}</span>
+          <span class="st">{if $o.info_extra}{$o.info_extra} · {/if}{if $o.cantidad > 1}{$o.cantidad_txt}{else}Stock: ilimitado{/if}</span>
+          <div class="ws-pricerow">
+            {if $o.muestra_desc}<s>{$o.precio_base}</s>{/if}
+            <b>{$o.precio_final}</b>
+            <small>{$moneda}</small>
+            {if $o.muestra_desc}<span class="vipb">-{$vip_discount_pct}% VIP</span>{/if}
+          </div>
+          <form method="post" action="{$shop_url}" style="margin:0">
+            <input type="hidden" name="action" value="buy">
+            <input type="hidden" name="item_id" value="{$o.id}">
+            {if $saldo >= $o.precio_final}
+              <button type="submit" class="btn{if $o.es_cofre} o{/if}"
+                      onclick="return confirm('¿Comprar «{$o.nombre}» por {$o.precio_final} {$moneda}?');">
+                {if $o.es_cofre}Abrir · {$o.precio_final}{else}Comprar · {$o.precio_final}{/if}
+              </button>
+            {else}
+              <button type="button" class="btn" disabled
+                      title="No tienes suficiente {$moneda}">
+                Sin saldo · {$o.precio_final} {$moneda}
+              </button>
+            {/if}
+          </form>
+        </div>
+      </div>
+      {/foreach}
+    </div>
+
+    {/if}
+  </div>
+</div>
+
+{literal}
+<script>
+// Filtro de categorías, banners promo y countdown de la Tienda NTX-20 (estilo WAR 3D)
+(function () {
+  var cats = document.getElementById('nshopCats');
+  var grid = document.getElementById('nshopGrid');
+  if (cats && grid) {
+    function filtrar(cat) {
+      var chips = cats.querySelectorAll('.ws-cat');
+      for (var i = 0; i < chips.length; i++) chips[i].classList.remove('here');
+      for (var k = 0; k < chips.length; k++) {
+        if (chips[k].getAttribute('data-cat') === cat) chips[k].classList.add('here');
+      }
+      var cards = grid.querySelectorAll('.ws-prod');
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards[j];
+        var show;
+        if (cat === 'all') show = true;
+        else if (cat === 'temporales') show = (c.getAttribute('data-temp') === '1');
+        else show = (c.getAttribute('data-cat') === cat);
+        c.style.display = show ? '' : 'none';
+      }
+    }
+    cats.addEventListener('click', function (e) {
+      var el = e.target;
+      if (!el.classList || !el.classList.contains('ws-cat')) return;
+      filtrar(el.getAttribute('data-cat'));
+    });
+    var promos = document.querySelectorAll('.ws-promobtn[data-goto]');
+    for (var p = 0; p < promos.length; p++) {
+      promos[p].addEventListener('click', function () {
+        filtrar(this.getAttribute('data-goto'));
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  // Countdown de ofertas temporales (igual que antes: urgencia + desactivar al expirar)
+  function formatCountdown(seconds) {
+    if (seconds <= 0) return '0s';
+    var d = Math.floor(seconds / 86400);
+    var h = Math.floor((seconds % 86400) / 3600);
+    var m = Math.floor((seconds % 3600) / 60);
+    var s = seconds % 60;
+    var parts = [];
+    if (d > 0) parts.push(d + 'd');
+    if (h > 0) parts.push(h + 'h');
+    if (m > 0) parts.push(m + 'm');
+    if (s > 0 || parts.length === 0) parts.push(s + 's');
+    return parts.join(' ');
+  }
+  function getUrgency(seconds) {
+    if (seconds <= 0) return 'expired';
+    if (seconds < 86400) return 'urgent';
+    if (seconds < 3 * 86400) return 'soon';
+    return 'far';
+  }
+  function tick() {
+    var now = Math.floor(Date.now() / 1000);
+    var badges = document.querySelectorAll('.ws-temp');
+    for (var i = 0; i < badges.length; i++) {
+      var el = badges[i];
+      var expira = parseInt(el.getAttribute('data-expira') || '0', 10);
+      if (expira <= 0) continue;
+      var remaining = expira - now;
+      var timeEl = el.querySelector('[data-role="ncountdown"]');
+      if (timeEl) timeEl.textContent = formatCountdown(Math.max(0, remaining));
+      el.className = 'ws-temp urgency-' + getUrgency(remaining);
+      if (remaining <= 0) {
+        var card = el.closest ? el.closest('.ws-prod') : null;
+        if (card) {
+          var btn = card.querySelector('button[type="submit"]');
+          if (btn && !btn.disabled) {
+            btn.disabled = true;
+            btn.textContent = ' Expirada';
+          }
+        }
+      }
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 {/literal}
 
 {/block}

@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.ti_read} - {$LNG.lm_support}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO TICKET VIEW v3.0 — Estilo Xnova moderno (glassmorphism)
@@ -10,8 +15,8 @@
      - Textarea con radius 8px + focus translateY
      - Botón submit con radius 8px + hover translateY
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: validate[required], ids, name, form action intactos
-     - ⚠️ CRÍTICO: jQuery Validation Engine intacto
+     - CRÍTICO: validate[required], ids, name, form action intactos
+     - CRÍTICO: jQuery Validation Engine intacto
    ============================================================ *}
 
 <style>
@@ -232,7 +237,7 @@
 			{* ============ TÍTULO DEL TICKET ============ *}
 			{foreach $answerList as $answerID => $answerRow}
 				{if $answerRow@first}
-					<span class="astrotkv_title">🎫 {$LNG.ti_read} : {$answerRow.subject}</span>
+					<span class="astrotkv_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v14"/></svg> {$LNG.ti_read} : {$answerRow.subject}</span>
 				{/if}
 			{/foreach}
 
@@ -242,7 +247,7 @@
 
 				{* Cabecera del mensaje *}
 				<div class="astrotkv_msg_head">
-					📅 {$LNG.ti_msgtime} <b>{$answerRow.time}</b> &nbsp;·&nbsp; 👤 {$LNG.ti_from} <b>{$answerRow.ownerName}</b>
+					<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> {$LNG.ti_msgtime} <b>{$answerRow.time}</b> &nbsp;·&nbsp; <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$LNG.ti_from} <b>{$answerRow.ownerName}</b>
 
 					{if $answerRow@first}
 						<br>
@@ -258,7 +263,7 @@
 
 			{* ============ FORMULARIO DE RESPUESTA (si no está cerrado) ============ *}
 			{if $status < 2}
-			<span class="astrotkv_reply_header">💬 {$LNG.ti_answer}</span>
+			<span class="astrotkv_reply_header"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.7a8.4 8.4 0 1 1 16.1-3.8z"/></svg> {$LNG.ti_answer}</span>
 
 			<label for="message" class="astrotkv_reply_label">{$LNG.ti_message}</label>
 			<textarea class="validate[required] astrotkv_textarea" id="message" name="message" rows="60" cols="8" style="height:100px;"></textarea>
@@ -282,4 +287,6 @@ $(document).ready(function() {
 	$("#form").validationEngine('attach');
 });
 </script>
+</div>
+
 {/block}

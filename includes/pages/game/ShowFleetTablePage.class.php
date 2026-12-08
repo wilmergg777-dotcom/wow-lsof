@@ -14,16 +14,16 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v1.7 (ENVIAR DESGLOSE A LA NUEVA PLANTILLA):
+ * AstroIO v1.7 (ENVIAR DESGLOSE A LA NUEVA PLANTILLA):
  *   - Se extrae el array de naves y los recursos en el bucle de flotas
  *   - Se envían a la plantilla (ships_array, fleet_resource_metal, etc.)
  *
- * ✅ AstroIO v1.8 (FIX ERROR AL VIRAR FLOTA):
+ * AstroIO v1.8 (FIX ERROR AL VIRAR FLOTA):
  *   - Añadida validación previa a FleetFunctions::SendFleetBack()
  *   - Evita el error "Trying to access array offset on value of type bool"
  *     cuando la flota ya ha regresado o el cron la ha procesado antes.
  *
- * ✅ AstroIO v1.9 (VIP SLOTS FIX):
+ * AstroIO v1.9 (VIP SLOTS FIX):
  *   - El contador de expediciones ahora usa getExpeditionLimit() 
  *   - Incluye automáticamente el bonus VIP (+1 o +2 slots)
  */
@@ -198,7 +198,7 @@ class ShowFleetTablePage extends AbstractGamePage
                 {
                         switch($GetAction){
                                 case "sendfleetback":
-                                        // ✅ FIX v1.8: Validar que la flota existe y está en vuelo de ida
+                                        // FIX v1.8: Validar que la flota existe y está en vuelo de ida
                                         $sqlCheck = "SELECT fleet_id, fleet_owner, fleet_mess FROM %%FLEETS%% WHERE fleet_id = :fleetID;";
                                         $fleetCheck = $db->selectSingle($sqlCheck, array(':fleetID' => $FleetID));
                                         
@@ -217,7 +217,7 @@ class ShowFleetTablePage extends AbstractGamePage
                 if ($techExpedition >= 1)
                 {
                         $activeExpedition   = FleetFunctions::GetCurrentFleets($USER['id'], 15, true);
-                        // ✅ ASTROIO v1.9: Incluye el bono VIP (+1 o +2) automáticamente
+                        // ASTROIO v1.9: Incluye el bono VIP (+1 o +2) automáticamente
                         $maxExpedition          = (int) FleetFunctions::getExpeditionLimit($USER);
                 }
                 else
@@ -326,7 +326,7 @@ class ShowFleetTablePage extends AbstractGamePage
                 
                 foreach($reslist['fleet'] as $FleetID)
                 {
-                        // 🆕 v2.4.31 — 234 Taladrador de Norio: nave fija del planeta,
+                        // v2.4.31 — 234 Taladrador de Norio: nave fija del planeta,
                         // no se selecciona en flotas (igual que hace Step1 al descartarla).
                         if ($FleetID == 234)
                                 continue;

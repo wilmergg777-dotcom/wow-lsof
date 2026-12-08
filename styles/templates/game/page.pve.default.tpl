@@ -1,4 +1,9 @@
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.pve.default.tpl === *}
 {literal}
 <style>
@@ -703,7 +708,7 @@
 
     <div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-bolt"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg></div>
         <div class="aui_hero_title">
             <h2>SISTEMA PvE</h2>
             <div class="sub">Crisis de Fin de Mes &middot; Imperio Ca&iacute;do &middot; Torneo del Devorador</div>
@@ -717,7 +722,7 @@
     {if isset($moneda) && isset($saldo_actual)}
         <div class="astropve_balance_bar">
             <div class="astropve_balance_badge {if $es_internacional}qvapay{else}cup{/if}">
-                <span class="astropve_balance_label">💰 Saldo:</span>
+                <span class="astropve_balance_label"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg> Saldo:</span>
                 <span class="astropve_balance_value">{$saldo_actual|number_format}</span>
                 <span class="astropve_balance_currency">{$moneda}</span>
             </div>
@@ -729,28 +734,28 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_tabs">
         <a href="game.php?page=pve" class="astropve_tab main">
-            🏠 Panel Principal
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg> Panel Principal
         </a>
         <a href="game.php?page=pve&mode=empire" class="astropve_tab empire">
-            🏛️ Imperio Caído
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Imperio Caído
             {if $empiresCount > 0}
                 <span class="astropve_tab_badge">{$empiresCount}</span>
             {/if}
         </a>
         <a href="game.php?page=pve&mode=boss" class="astropve_tab boss">
-            🌌 Torneo del Devorador
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Torneo del Devorador
             {if isset($boss_state) && $boss_state.active}
                 <span class="astropve_tab_badge">!</span>
             {/if}
         </a>
         <a href="game.php?page=pve&mode=bastion" class="astropve_tab bastion">
-            ⚓ Bastión Asediado
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Bastión Asediado
             {if isset($bastion_state) && $bastion_state.active}
                 <span class="astropve_tab_badge">!</span>
             {/if}
         </a>
         <a href="game.php?page=pve&mode=achievements" class="astropve_tab achievements">
-            🏆 Logros
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Logros
         </a>
     </div>
 
@@ -771,7 +776,7 @@
             {assign var=claimCount     value=$smarty.get.n|default:0}
 
             <div class="astropve_msg success">
-                🎉 ¡Recompensas reclamadas con éxito!
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 13.5 10 18l-6.5 3z"/><path d="M9 17c4 1 8-1 10-5"/><path d="M14 6l1-2.5M17.5 9l2.5-1M15.5 3.5 17 2"/></svg> ¡Recompensas reclamadas con éxito!
                 <br>
                 <span class="astropve_msg_sub">
                     ({$claimCount} recompensa{if $claimCount != 1}s{/if} procesada{if $claimCount != 1}s{/if})
@@ -786,21 +791,21 @@
                     <span class="astropve_msg_res_title">Recursos añadidos a tu planeta principal:</span>
                     <br>
                     {if $claimMetal > 0}
-                        <span class="astropve_msg_metal">🔩 {$claimMetal|number_format} metal</span>
+                        <span class="astropve_msg_metal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> {$claimMetal|number_format} metal</span>
                     {/if}
                     {if $claimCrystal > 0}
                         {if $claimMetal > 0} · {/if}
-                        <span class="astropve_msg_crystal">💎 {$claimCrystal|number_format} cristal</span>
+                        <span class="astropve_msg_crystal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$claimCrystal|number_format} cristal</span>
                     {/if}
                     {if $claimDeuterium > 0}
                         {if $claimMetal > 0 || $claimCrystal > 0} · {/if}
-                        <span class="astropve_msg_deut">⚗️ {$claimDeuterium|number_format} deuterio</span>
+                        <span class="astropve_msg_deut"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$claimDeuterium|number_format} deuterio</span>
                     {/if}
                 {/if}
             </div>
         {elseif $smarty.get.claim == 'none'}
             <div class="astropve_msg warning">
-                ℹ️ No había recompensas pendientes para reclamar.
+                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg> No había recompensas pendientes para reclamar.
             </div>
         {/if}
     {/if}
@@ -810,7 +815,7 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_events_wrap">
         <h2 class="astropve_events_title">
-            📊 ESTADO DE EVENTOS
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-8"/></svg> ESTADO DE EVENTOS
         </h2>
 
         <div class="astropve_events_grid">
@@ -821,10 +826,10 @@
                  data-active="{$crisis_state.active|default:0}"
                  data-next-time="{$crisis_state.next_time|default:0}"
                  data-end-time="{$crisis_state.end_time|default:0}"
-                 data-label-start="⏱️ Empieza en:"
-                 data-label-active="⏱️ Termina en:">
+                 data-label-start="Empieza en:"
+                 data-label-active="Termina en:">
 
-                <div class="astropve_card_title">🌌 CRISIS DE FIN DE MES</div>
+                <div class="astropve_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> CRISIS DE FIN DE MES</div>
                 <div id="pve_crisis_status_badge" class="astropve_card_badge">—</div>
 
                 <div class="astropve_card_countdown_box">
@@ -843,7 +848,7 @@
                 </div>
 
                 <div id="pve_crisis_extra" class="astropve_card_extra">
-                    {if !$crisis_state.enabled}⚪ Desactivado{/if}
+                    {if !$crisis_state.enabled}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Desactivado{/if}
                 </div>
             </div>
 
@@ -854,10 +859,10 @@
                  data-next-time="{$boss_state.next_time|default:0}"
                  data-end-time="{$boss_state.end_time|default:0}"
                  data-status="{$boss_state.status|default:'idle'}"
-                 data-label-start="⏱️ Comienza en:"
-                 data-label-active="⏱️ Termina en:">
+                 data-label-start="Comienza en:"
+                 data-label-active="Termina en:">
 
-                <div class="astropve_card_title">🌌 TORNEO DEL DEVORADOR</div>
+                <div class="astropve_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> TORNEO DEL DEVORADOR</div>
                 <div id="pve_boss_status_badge" class="astropve_card_badge">—</div>
 
                 <div class="astropve_card_countdown_box">
@@ -876,7 +881,7 @@
                 </div>
 
                 <div id="pve_boss_extra" class="astropve_card_extra">
-                    {if !$boss_state.enabled}⚪ Desactivado{elseif !$boss_state.active && $boss_state.next_time == 0}🌌 Sin torneo{/if}
+                    {if !$boss_state.enabled}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Desactivado{elseif !$boss_state.active && $boss_state.next_time == 0}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Sin torneo{/if}
                 </div>
             </div>
 
@@ -887,10 +892,10 @@
                  data-next-time="{$bastion_state.next_time|default:0}"
                  data-end-time="{$bastion_state.end_time|default:0}"
                  data-status="{$bastion_state.status|default:'idle'}"
-                 data-label-start="⏱️ Comienza en:"
-                 data-label-active="⏱️ Termina en:">
+                 data-label-start="Comienza en:"
+                 data-label-active="Termina en:">
 
-                <div class="astropve_card_title">⚓ BASTIÓN ASEDIADO</div>
+                <div class="astropve_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> BASTIÓN ASEDIADO</div>
                 <div id="pve_bastion_status_badge" class="astropve_card_badge">—</div>
 
                 <div class="astropve_card_countdown_box">
@@ -909,7 +914,7 @@
                 </div>
 
                 <div id="pve_bastion_extra" class="astropve_card_extra">
-                    {if !$bastion_state.enabled}⚪ Desactivado{elseif !$bastion_state.active && $bastion_state.next_time == 0}⚓ Sin bastión{/if}
+                    {if !$bastion_state.enabled}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Desactivado{elseif !$bastion_state.active && $bastion_state.next_time == 0}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Sin bastión{/if}
                 </div>
             </div>
 
@@ -919,10 +924,10 @@
                  data-active="{$empire_state.active|default:0}"
                  data-next-time="{$empire_state.next_time|default:0}"
                  data-end-time="{$empire_state.end_time|default:0}"
-                 data-label-start="⏱️ Empieza en:"
-                 data-label-active="⏱️ Termina en:">
+                 data-label-start="Empieza en:"
+                 data-label-active="Termina en:">
 
-                <div class="astropve_card_title">🏛️ IMPERIO CAÍDO</div>
+                <div class="astropve_card_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> IMPERIO CAÍDO</div>
                 <div id="pve_empire_status_badge" class="astropve_card_badge">—</div>
 
                 <div class="astropve_card_countdown_box">
@@ -941,7 +946,7 @@
                 </div>
 
                 <div id="pve_empire_extra" class="astropve_card_extra">
-                    {if !$empire_state.enabled}⚪ Desactivado{/if}
+                    {if !$empire_state.enabled}<svg class="mico" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e7eb"/></svg> Desactivado{/if}
                 </div>
             </div>
 
@@ -966,7 +971,7 @@
      * ═══════════════════════════════════════════════════════════ *}
     <div class="astropve_rewards">
         <h2 class="astropve_rewards_title">
-            🎁 Recompensas Pendientes
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Recompensas Pendientes
             {if $pendingCount > 0}
                 <span class="astropve_rewards_count">{$pendingCount}</span>
             {/if}
@@ -981,19 +986,19 @@
                 <div class="astropve_totals_label">Total pendiente:</div>
                 <div class="astropve_totals_values">
                     {if $ptNtxReal > 0}
-                        <span class="astropve_totals_ntx">💎 {$ptNtxReal|number_format} {$ptMoneda}</span>
+                        <span class="astropve_totals_ntx"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$ptNtxReal|number_format} {$ptMoneda}</span>
                     {/if}
                     {if $pendingTotals.metal > 0}
                         {if $ptNtxReal > 0} · {/if}
-                        <span class="astropve_totals_metal">🔩 {$pendingTotals.metal|number_format} metal</span>
+                        <span class="astropve_totals_metal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> {$pendingTotals.metal|number_format} metal</span>
                     {/if}
                     {if $pendingTotals.crystal > 0}
                         {if $ptNtxReal > 0 || $pendingTotals.metal > 0} · {/if}
-                        <span class="astropve_totals_crystal">💎 {$pendingTotals.crystal|number_format} cristal</span>
+                        <span class="astropve_totals_crystal"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$pendingTotals.crystal|number_format} cristal</span>
                     {/if}
                     {if $pendingTotals.deuterium > 0}
                         {if $ptNtxReal > 0 || $pendingTotals.metal > 0 || $pendingTotals.crystal > 0} · {/if}
-                        <span class="astropve_totals_deuterium">⚗️ {$pendingTotals.deuterium|number_format} deuterio</span>
+                        <span class="astropve_totals_deuterium"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$pendingTotals.deuterium|number_format} deuterio</span>
                     {/if}
                 </div>
             </div>
@@ -1016,15 +1021,15 @@
 						<tr>
 							<td class="event_name" data-label="Evento">
 								{if $r.event_type == 'crisis'}
-									🌌 Crisis #{$r.event_id}
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Crisis #{$r.event_id}
 								{elseif $r.event_type == 'empire'}
-									🏛️ Imperio #{$r.event_id}
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 17h16"/><path d="M12 2 3 8h18z"/><path d="M6 11v6M10 11v6M14 11v6M18 11v6"/></svg> Imperio #{$r.event_id}
 								{elseif $r.event_type == 'boss'}
-									🌌 Torneo #{$r.event_id}
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Torneo #{$r.event_id}
 								{elseif $r.event_type == 'bastion'}
-									⚓ Bastión #{$r.event_id}
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> Bastión #{$r.event_id}
 								{else}
-									🎯 {$r.event_type} #{$r.event_id}
+									<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> {$r.event_type} #{$r.event_id}
 								{/if}
 							</td>
 							<td class="center waves" data-label="Oleadas">
@@ -1042,23 +1047,23 @@
 								{elseif $r.reward_type == 'resources'}
 									<span class="astropve_reward_res">
 										{if $r.metal > 0}
-											🔩 {$r.metal|number_format}
+											<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg> {$r.metal|number_format}
 										{/if}
 										{if $r.crystal > 0}
 											{if $r.metal > 0} · {/if}
-											💎 {$r.crystal|number_format}
+											<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg> {$r.crystal|number_format}
 										{/if}
 										{if $r.deuterium > 0}
 											{if $r.metal > 0 || $r.crystal > 0} · {/if}
-											⚗️ {$r.deuterium|number_format}
+											<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg> {$r.deuterium|number_format}
 										{/if}
 									</span>
 
 								{elseif $r.reward_type == 'ships'}
-									<span class="astropve_reward_ship">🚀 Naves</span>
+									<span class="astropve_reward_ship"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Naves</span>
 
 								{elseif $r.reward_type == 'defenses'}
-									<span class="astropve_reward_def">🛡️ Defensas</span>
+									<span class="astropve_reward_def"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/></svg> Defensas</span>
 
 								{else}
 									<span class="astropve_reward_fb">+{$r.amount|default:0|number_format} {$r.reward_type}</span>
@@ -1073,7 +1078,7 @@
 
             <form method="POST" action="game.php?page=pve&mode=claimRewards" style="text-align: center;">
                 <button type="submit" class="astropve_btn_claim">
-                    🎁 Reclamar Todo ({$pendingCount})
+                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Reclamar Todo ({$pendingCount})
                 </button>
             </form>
         {else}
@@ -1088,7 +1093,7 @@
     </div>
 
     <p class="astropve_footer">
-        🚧 Módulo en construcción — Fase 4 en progreso
+        <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9M19 20V9"/><rect x="5" y="4" width="14" height="5"/><path d="M9 4v5M13 4v5"/></svg> Módulo en construcción — Fase 4 en progreso
     </p>
 </div>
 
@@ -1133,8 +1138,8 @@
         var nextTime = parseInt(card.getAttribute('data-next-time')|| '0', 10);
         var endTime  = parseInt(card.getAttribute('data-end-time') || '0', 10);
 
-        var labelStartText  = card.getAttribute('data-label-start')  || '⏱️ Empieza en:';
-        var labelActiveText = card.getAttribute('data-label-active') || '⏱️ Termina en:';
+        var labelStartText = card.getAttribute('data-label-start') || ' Empieza en:';
+        var labelActiveText = card.getAttribute('data-label-active') || ' Termina en:';
 
         var badge        = document.getElementById(prefix + '_status_badge');
         var countdown    = document.getElementById(prefix + '_countdown');
@@ -1147,7 +1152,7 @@
 
         if (enabled === 0) {
             if (badge) {
-                badge.textContent = '⚪ Desactivado';
+                badge.textContent = ' Desactivado';
                 badge.style.background = 'rgba(120, 120, 120, 0.3)';
                 badge.style.color = '#8899aa';
             }
@@ -1164,7 +1169,7 @@
             var remaining = endTime - now;
 
             if (badge) {
-                badge.textContent = '🔴 ACTIVO';
+                badge.textContent = ' ACTIVO';
                 badge.style.background = 'rgba(255, 50, 50, 0.25)';
                 badge.style.color = '#ff8888';
                 badge.style.animation = 'astropveCardPulse 1.2s infinite';
@@ -1181,7 +1186,7 @@
                     countdown.textContent = 'Finalizando...';
                     countdown.style.color = '#ffaa66';
                 }
-                if (label) label.textContent = '⏱️ Fin del evento';
+                if (label) label.textContent = ' Fin del evento';
             }
 
             if (progressWrap && nextTime > 0 && endTime > nextTime) {
@@ -1202,7 +1207,7 @@
             if (diff > 0) {
                 if (diff < 3600) {
                     if (badge) {
-                        badge.textContent = '⚡ Inminente';
+                        badge.textContent = ' Inminente';
                         badge.style.background = 'rgba(255, 50, 50, 0.25)';
                         badge.style.color = '#ff8888';
                         badge.style.animation = 'astropveCardPulse 1.2s infinite';
@@ -1210,7 +1215,7 @@
                     if (countdown) countdown.style.color = '#ff8888';
                 } else if (diff < 86400) {
                     if (badge) {
-                        badge.textContent = '⏰ Próximo';
+                        badge.textContent = ' Próximo';
                         badge.style.background = 'rgba(255, 200, 0, 0.25)';
                         badge.style.color = '#ffee88';
                         badge.style.animation = 'astropveCardPulse 2s infinite';
@@ -1218,7 +1223,7 @@
                     if (countdown) countdown.style.color = '#ffee88';
                 } else {
                     if (badge) {
-                        badge.textContent = '✅ Programado';
+                        badge.textContent = ' Programado';
                         badge.style.background = 'rgba(0, 200, 100, 0.25)';
                         badge.style.color = '#88ffbb';
                         badge.style.animation = 'none';
@@ -1234,7 +1239,7 @@
                     countdown.textContent = '¡Ahora!';
                     countdown.style.color = '#ff4444';
                 }
-                if (label) label.textContent = '⏱️ El evento comienza';
+                if (label) label.textContent = ' El evento comienza';
             }
             return;
         }
@@ -1265,5 +1270,7 @@
 })();
 </script>
 {/literal}
+
+</div>
 
 {/block}

@@ -1009,7 +1009,7 @@ body#menu #leftmenu {
 
 @media screen and (max-width: 768px) {
 
-        /* 🔧 FIX #1: quitar min-width de 1000px */
+        /* FIX #1: quitar min-width de 1000px */
         body {
                 min-width: 100% !important;
                 width: 100% !important;
@@ -1018,8 +1018,8 @@ body#menu #leftmenu {
                 font-size: 13px !important;
         }
 
-        /* 🔧 FIX #7: ocultar sidebar solo en juego, no en admin */
-        /* ✅ FIX v2.4.29: se QUITA ".left" de esta lista. Los popups del juego se
+        /* FIX #7: ocultar sidebar solo en juego, no en admin */
+        /* FIX v2.4.29: se QUITA ".left" de esta lista. Los popups del juego se
            abren en iframes de 400–650px, dentro de los cuales se activa este CSS
            "móvil", y todo elemento con class="left" (campos Renombrar/Abandonar
            planeta, formularios de preguntas, historial PvP...) quedaba invisible.

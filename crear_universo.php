@@ -7,7 +7,7 @@
 $universoOrigen = 1; // Copiaremos del uni1
 $universoNuevo  = 2; // El número del universo que vas a crear
 
-// ⚠️ CONEXIÓN A LA BASE DE DATOS (Cámbialo por los tuyos)
+// CONEXIÓN A LA BASE DE DATOS (Cámbialo por los tuyos)
 $dbHost = 'localhost';
 $dbUser = 'AstroIO';
 $dbPass = 'AstroIO*97';
@@ -103,7 +103,7 @@ try {
 
         // Si la tabla está en la lista de ignorar, pasamos a la siguiente
         if (in_array($sufijo, $tablasIgnorar)) {
-            echo "⏭️ Ignorada (Global/Backup): <b>{$sufijo}</b><br>";
+            echo " Ignorada (Global/Backup): <b>{$sufijo}</b><br>";
             continue;
         }
 
@@ -116,9 +116,9 @@ try {
         // C. Copiar datos si NO está en la lista de vacías
         if (!in_array($sufijo, $tablasVacias)) {
             $pdo->exec("INSERT INTO {$tablaNueva} SELECT * FROM {$tablaVieja}");
-            echo "✅ <b>{$tablaNueva}</b> creada y copiada.<br>";
+            echo " <b>{$tablaNueva}</b> creada y copiada.<br>";
         } else {
-            echo "🟢 <b>{$tablaNueva}</b> creada vacía.<br>";
+            echo " <b>{$tablaNueva}</b> creada vacía.<br>";
         }
     }
 
@@ -127,10 +127,10 @@ try {
     $pdo->exec("UPDATE uni{$universoNuevo}_config SET uni_name = 'Nuevo Universo {$universoNuevo}', game_disable = 1");
     
     $pdo->commit();
-    echo "<h3>🎉 ¡Universo $universoNuevo clonado perfectamente!</h3>";
+    echo "<h3> ¡Universo $universoNuevo clonado perfectamente!</h3>";
     echo "<p>Ve a tu tabla <b>uni1_config</b> y añade una nueva fila para el universo $universoNuevo con su nombre para que aparezca en el login.</p>";
 
 } catch (Exception $e) {
     $pdo->rollBack();
-    die("<h3>❌ Error al clonar:</h3><p>" . $e->getMessage() . "</p>");
+    die("<h3> Error al clonar:</h3><p>" . $e->getMessage() . "</p>");
 }

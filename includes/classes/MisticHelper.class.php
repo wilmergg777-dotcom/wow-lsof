@@ -34,7 +34,7 @@ class MisticHelper
                 
                 if (is_array($bonusData)) {
                     foreach ($bonusData as $statName => $maxStatValue) {
-                        // 🆕 Nueva regla: El valor del JSON se multiplica por el nivel actual
+                        // Nueva regla: El valor del JSON se multiplica por el nivel actual
                         $realValue = $maxStatValue * $level;
                         
                         if (!isset($totalBonuses[$statName])) {

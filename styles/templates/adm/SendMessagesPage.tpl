@@ -3,16 +3,16 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO SEND MESSAGES (admin) v3.0
    Prefijo: .astrosm_
-   Acento del módulo: 🔵 Azul (#3b82f6)
+   Acento del módulo: Azul (#3b82f6)
    FIX v3.0:
      - Patrón fleetDealer aplicado vía overrides !important (admin)
      - Tabla con header azul + hover + radius
      - Inputs/textarea con radius 8px + focus translateY
      - Botón con radius 8px + hover translateY
-     - ⚠️ CRÍTICO: overall_header/footer intactos
-     - ⚠️ CRÍTICO: id="message"/"subject"/"text"/"cntChars" intactos
-     - ⚠️ CRÍTICO: check() + Dialog.alert() + location.reload() intactos
-     - ⚠️ CRÍTICO: {html_options name=mode/globalmessagelang} intactos
+     - CRÍTICO: overall_header/footer intactos
+     - CRÍTICO: id="message"/"subject"/"text"/"cntChars" intactos
+     - CRÍTICO: check() + Dialog.alert() + location.reload() intactos
+     - CRÍTICO: {html_options name=mode/globalmessagelang} intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <script type="text/javascript">

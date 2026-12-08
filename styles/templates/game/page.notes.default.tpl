@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_notes}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO NOTES v2.1 — Estilo FleetTable compacto
@@ -211,13 +216,13 @@
 
 	<div class="astront_panel">
 
-		<span class="astront_section_title">📝 {$LNG.nt_notes}</span>
+		<span class="astront_section_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> {$LNG.nt_notes}</span>
 
 		<form action="game.php?page=notes&amp;mode=delete" method="post">
 
 			{* ============ BOTÓN NUEVA NOTA ============ *}
 			<div class="astront_topbar">
-				<a href="game.php?page=notes&amp;mode=detail" class="astront_new_btn">➕ {$LNG.nt_create_new_note}</a>
+				<a href="game.php?page=notes&amp;mode=detail" class="astront_new_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> {$LNG.nt_create_new_note}</a>
 			</div>
 
 			{* ============ TABLA DE NOTAS ============ *}
@@ -268,6 +273,8 @@
 		</form>
 
 	</div>
+
+</div>
 
 </div>
 

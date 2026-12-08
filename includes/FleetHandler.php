@@ -47,7 +47,7 @@ AND (`lock` IS NULL OR (`lock` <> 'ADM_LOCK' AND `time` <= :stale));", array(
 ));
 
 if($db->rowCount() !== 0) {
-	// ✅ FIX v2.4.14: el require está DENTRO del try. Si el archivo del
+	// FIX v2.4.14: el require está DENTRO del try. Si el archivo del
 	// motor de flotas tuviera un error de parseo, antes la página entera
 	// moría y los candados quedaban puestos para siempre (naves huérfanas).
 	try {
@@ -64,7 +64,7 @@ if($db->rowCount() !== 0) {
 			FILE_APPEND
 		);
 	}
-	// ✅ v2.4.14: liberar SIEMPRE los candados de esta pasada, también si run() falló.
+	// v2.4.14: liberar SIEMPRE los candados de esta pasada, también si run() falló.
 	$db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `lock` = :token;", array(
 		':token' => $token
 	));

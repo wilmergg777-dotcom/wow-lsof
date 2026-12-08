@@ -40,7 +40,7 @@ class ShowMinijuegonavidadPage extends AbstractGamePage
         $stats = MinijuegoNavidadHelper::getPlayerStats($userId);
 
         $config = [
-            // 🆕 v2.4.31 — Duración reducida de 60s a 35s (petición del usuario).
+            // v2.4.31 — Duración reducida de 60s a 35s (petición del usuario).
             // El valor real vive en la BD (gamedu_config.navidad_duration); el
             // fallback por defecto ahora también es 35.
             'duration'      => (int) MinijuegoNavidadHelper::getConfig('navidad_duration', 35),

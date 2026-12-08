@@ -187,7 +187,7 @@ class PVEEmpireTemplateHelper
 
         // Comprobar slug único
         if (self::getTemplateBySlug($clean['slug']) !== null) {
-            // ✅ v3.8 — Truncar ANTES del sufijo: la columna es varchar(32)
+            // v3.8 — Truncar ANTES del sufijo: la columna es varchar(32)
             // UNIQUE y sanitize() ya trunca a 32 → slug + '_' + 4 chars = 37
             // y el INSERT moría con STRICT_ALL_TABLES (error 1406, la
             // plantilla no se creaba y createTemplate devolvía 0 en silencio).
@@ -401,7 +401,7 @@ class PVEEmpireTemplateHelper
         // Reconstruir data para createTemplate
         $data = [
             'name'              => $template['name'] . ' (Copia)',
-            // ✅ v3.8 — Truncar antes del sufijo (_copy_ = 6 + 4 chars):
+            // v3.8 — Truncar antes del sufijo (_copy_ = 6 + 4 chars):
             // slug completo superaba varchar(32) y el INSERT fallaba en STRICT.
             'slug'              => substr($template['slug'], 0, 21) . '_copy_' . substr(md5((string)mt_rand()), 0, 4),
             'description'       => $template['description'],
@@ -572,7 +572,7 @@ class PVEEmpireTemplateHelper
             'description'       => self::cleanString($data['description'] ?? '', 500, ''),
             'hp_mult'           => self::cleanDecimal($data['hp_mult'] ?? 5.00, 0.01, 999.99),
 
-            // ⚠️ Recursos universales (sin ×2 ni detección de riel)
+            // Recursos universales (sin ×2 ni detección de riel)
             'res_metal'         => self::cleanInt($data['res_metal'] ?? 0, 0),
             'res_crystal'       => self::cleanInt($data['res_crystal'] ?? 0, 0),
             'res_deuterium'     => self::cleanInt($data['res_deuterium'] ?? 0, 0),

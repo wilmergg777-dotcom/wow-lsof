@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_changelog}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 {* ============================================================
    ASTROIO - Changelog con estilo moderno v3.0
    Glassmorphism + cyan
@@ -292,4 +297,6 @@
 		</table>
 	</div>
 </div>
+</div>
+
 {/block}

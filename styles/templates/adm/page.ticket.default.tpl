@@ -3,15 +3,15 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO TICKET ADMIN v3.0 — Lista de tickets (admin)
    Prefijo: .astrotka_
-   Acento del módulo: 🔷 Cyan (#00e0ff)
+   Acento del módulo: Cyan (#00e0ff)
    FIX v3.0:
      - Patrón fleetDealer aplicado (glassmorphism, radius 10-12px)
      - Tabla con header cyan + hover
      - Estados con badges
-     - ⚠️ CRÍTICO: overall_header/footer intactos (admin)
-     - ⚠️ CRÍTICO: estructura <table> original preservada
-     - ⚠️ CRÍTICO: los 2 foreach + 2 if (status < 2, status == 2) intactos
-     - ⚠️ CRÍTICO: href a admin.php?page=support intactos
+     - CRÍTICO: overall_header/footer intactos (admin)
+     - CRÍTICO: estructura <table> original preservada
+     - CRÍTICO: los 2 foreach + 2 if (status < 2, status == 2) intactos
+     - CRÍTICO: href a admin.php?page=support intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

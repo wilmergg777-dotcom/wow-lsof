@@ -75,7 +75,7 @@ class ShowMarketPage extends AbstractGamePage
      * ============================================================ */
     private function isResource($itemType)
     {
-        return in_array($itemType, ['metal', 'crystal', 'deuterium', 'dark_matter', 'norium', 'germanium'], true); // 🆕 v2.6
+        return in_array($itemType, ['metal', 'crystal', 'deuterium', 'dark_matter', 'norium', 'germanium'], true); // v2.6
     }
 
     /* ============================================================
@@ -326,6 +326,7 @@ class ShowMarketPage extends AbstractGamePage
         $o['amount_fmt'] = MarketHelper::formatAmount((int)$o['amount']);
         $o['price_fmt']  = number_format((int)$o['price_ntx'], 0, ',', '.');
         $o['image']      = MarketHelper::itemImage($o['item_type'], (int)$o['item_id']);
+        $o['arte']       = MarketHelper::arte3D($o['item_type'], (int)$o['item_id'], (int)(isset($o['id']) ? $o['id'] : $o['item_id']));
         $o['is_admin']   = ((int)$o['admin_offer'] === 1);
         $o['is_buy']     = ($o['offer_type'] === 'buy');
         $o['is_mine']    = ((int)$o['seller_id'] === $this->userId);
@@ -495,8 +496,8 @@ class ShowMarketPage extends AbstractGamePage
                 case 'metal':       $avail = (int)$PLANET['metal'];     break;
                 case 'crystal':     $avail = (int)$PLANET['crystal'];   break;
                 case 'deuterium':   $avail = (int)$PLANET['deuterium']; break;
-                case 'norium':      $avail = (int)$PLANET['norium'];    break; // 🆕 v2.6
-                case 'germanium':   $avail = (int)$PLANET['germanium']; break; // 🆕 v2.6
+                case 'norium': $avail = (int)$PLANET['norium']; break; // v2.6
+                case 'germanium': $avail = (int)$PLANET['germanium']; break; // v2.6
                 case 'dark_matter': $avail = $dmAmount;                 break;
                 case 'ship':
                 case 'defense':
@@ -522,6 +523,7 @@ class ShowMarketPage extends AbstractGamePage
             }
             $item['available']   = $avail;
             $item['image']       = MarketHelper::itemImage($item['type'], $item['id']);
+            $item['arte']        = MarketHelper::arte3D($item['type'], (int)$item['id'], (int)$item['id']);
             $item['is_resource'] = $this->isResource($item['type']);
         }
         unset($item);
@@ -584,6 +586,7 @@ class ShowMarketPage extends AbstractGamePage
 
         foreach ($items as &$item) {
             $item['image']       = MarketHelper::itemImage($item['type'], $item['id']);
+            $item['arte']        = MarketHelper::arte3D($item['type'], (int)$item['id'], (int)$item['id']);
             $item['is_resource'] = $this->isResource($item['type']);
         }
         unset($item);
@@ -646,37 +649,37 @@ class ShowMarketPage extends AbstractGamePage
             [
                 'id'    => 1, 'name' => 'Cofre Común',
                 'count' => (int)$u['box_common'],
-                'image' => 'styles/theme/gow/gebaeude/100.gif',
+                'arte'  => MarketHelper::arte3D('box', 1, 1),
                 'desc'  => 'Recursos · Boosters · MO', 'color' => 'common',
             ],
             [
                 'id'    => 2, 'name' => 'Cofre Raro',
                 'count' => (int)$u['box_rare'],
-                'image' => 'styles/theme/gow/gebaeude/200.gif',
+                'arte'  => MarketHelper::arte3D('box', 2, 2),
                 'desc'  => 'Naves · Recursos x2 · Boosters', 'color' => 'rare',
             ],
             [
                 'id'    => 3, 'name' => 'Cofre Legendario',
                 'count' => (int)$u['box_legendary'],
-                'image' => 'styles/theme/gow/gebaeude/300.gif',
+                'arte'  => MarketHelper::arte3D('box', 3, 3),
                 'desc'  => 'Recompensas exclusivas VIP', 'color' => 'legendary',
             ],
             [
                 'id'    => 4, 'name' => 'Cofre Climático Menor',
                 'count' => (int)$u['box_climate_minor'],
-                'image' => 'styles/theme/gow/gebaeude/100.gif',
+                'arte'  => MarketHelper::arte3D('box_climate', 4, 4),
                 'desc'  => 'Reduce a la mitad los factores negativos del clima', 'color' => 'climate-minor',
             ],
             [
                 'id'    => 5, 'name' => 'Cofre Climático Mayor',
                 'count' => (int)$u['box_climate_major'],
-                'image' => 'styles/theme/gow/gebaeude/200.gif',
+                'arte'  => MarketHelper::arte3D('box_climate', 5, 5),
                 'desc'  => 'Neutraliza todos los factores negativos del clima', 'color' => 'climate-major',
             ],
             [
                 'id'    => 6, 'name' => 'Cofre Climático Dominio',
                 'count' => (int)$u['box_climate_dominion'],
-                'image' => 'styles/theme/gow/gebaeude/300.gif',
+                'arte'  => MarketHelper::arte3D('box_climate', 6, 6),
                 'desc'  => 'Convierte los negativos en positivos', 'color' => 'climate-dominion',
             ],
         ];
@@ -701,6 +704,7 @@ class ShowMarketPage extends AbstractGamePage
         foreach ($topSold as &$t) {
             $t['pct']   = $maxSold > 0 ? round(($t['total'] / $maxSold) * 100) : 0;
             $t['image'] = MarketHelper::itemImage($t['item_type'], (int)$t['item_id']);
+            $t['arte']  = MarketHelper::arte3D($t['item_type'], (int)$t['item_id'], (int)$t['item_id']);
         }
         unset($t);
 
@@ -711,6 +715,7 @@ class ShowMarketPage extends AbstractGamePage
         foreach ($topDemanded as &$t) {
             $t['pct']   = $maxDem > 0 ? round(($t['demand'] / $maxDem) * 100) : 0;
             $t['image'] = MarketHelper::itemImage($t['item_type'], (int)$t['item_id']);
+            $t['arte']  = MarketHelper::arte3D($t['item_type'], (int)$t['item_id'], (int)$t['item_id']);
         }
         unset($t);
 
@@ -765,6 +770,7 @@ class ShowMarketPage extends AbstractGamePage
             $o['amount_fmt'] = MarketHelper::formatAmount((int)$o['amount']);
             $o['price_fmt']  = number_format((int)$o['price_ntx'], 0, ',', '.');
             $o['image']      = MarketHelper::itemImage($o['item_type'], (int)$o['item_id']);
+        $o['arte']       = MarketHelper::arte3D($o['item_type'], (int)$o['item_id'], (int)(isset($o['id']) ? $o['id'] : $o['item_id']));
             $o['is_admin']   = ((int)$o['admin_offer'] === 1);
             $o['is_buy']     = ($o['offer_type'] === 'buy');
             $o['is_improvement'] = ($o['item_type'] === 'improvement');
@@ -837,6 +843,7 @@ class ShowMarketPage extends AbstractGamePage
             $l['amount_fmt'] = MarketHelper::formatAmount((int)$l['amount']);
             $l['price_fmt']  = number_format((int)$l['price_ntx'], 0, ',', '.');
             $l['image']      = MarketHelper::itemImage($l['item_type'], (int)$l['item_id']);
+            $l['arte']       = MarketHelper::arte3D($l['item_type'], (int)$l['item_id'], (int)$l['id']);
             $l['date']       = date('d/m H:i', (int)$l['time']);
             $l['role']       = $l['is_buyer'] ? 'Compra' : 'Venta';
             $l['role_class'] = $l['is_buyer'] ? 'buyer' : 'seller';
@@ -985,7 +992,7 @@ class ShowMarketPage extends AbstractGamePage
             'is_penalized' => isset($_POST['is_penalized']) ? (int)$_POST['is_penalized'] : 0,
         ];
 
-        if (in_array($data['item_type'], ['metal', 'crystal', 'deuterium', 'norium', 'germanium'], true)) { // 🆕 v2.6
+        if (in_array($data['item_type'], ['metal', 'crystal', 'deuterium', 'norium', 'germanium'], true)) { // v2.6
             $data['amount'] *= self::RESOURCE_MULTIPLIER;
         }
 
@@ -1017,7 +1024,7 @@ class ShowMarketPage extends AbstractGamePage
             'duration'  => isset($_POST['duration'])  ? (int)$_POST['duration'] : 24,
         ];
 
-        if (in_array($data['item_type'], ['metal', 'crystal', 'deuterium', 'norium', 'germanium'], true)) { // 🆕 v2.6
+        if (in_array($data['item_type'], ['metal', 'crystal', 'deuterium', 'norium', 'germanium'], true)) { // v2.6
             $data['amount'] *= self::RESOURCE_MULTIPLIER;
         }
 
@@ -1056,7 +1063,7 @@ class ShowMarketPage extends AbstractGamePage
 
         $type = isset($_GET['item_type']) ? $_GET['item_type'] : '';
         $id   = isset($_GET['item_id'])   ? (int)$_GET['item_id'] : 0;
-        // ✅ v3.9 — Acotar days: antes ?days=99999999 hacía un for() gigante
+        // v3.9 — Acotar days: antes ?days=99999999 hacía un for() gigante
         // con query amplia por cada día (DoS barato contra el endpoint AJAX).
         $days = isset($_GET['days'])      ? min(90, max(1, (int)$_GET['days'])) : 7;
 

@@ -1,5 +1,10 @@
 {block name="title" prepend}{$LNG.lm_support}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO TICKET v3.0 — Estilo Xnova moderno (glassmorphism)
@@ -245,7 +250,7 @@
 
 		<div class="aui_hero">
     <div class="aui_hero_row">
-        <div class="aui_hero_icon"><i class="fas fa-life-ring"></i></div>
+        <div class="aui_hero_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg></div>
         <div class="aui_hero_title">
             <h2>{$LNG.ti_header}</h2>
             <div class="sub">Centro de soporte: abre y consulta tus tickets</div>
@@ -255,7 +260,7 @@
 
 		{* ============ BOTÓN NUEVO TICKET ============ *}
 		<div class="astrotk_topbar">
-			<a href="game.php?page=ticket&amp;mode=create" class="astrotk_new_btn">➕ {$LNG.ti_new}</a>
+			<a href="game.php?page=ticket&amp;mode=create" class="astrotk_new_btn"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg> {$LNG.ti_new}</a>
 		</div>
 
 		{* ============ TABLA DE TICKETS ============ *}
@@ -301,6 +306,8 @@
 		</div>
 
 	</div>
+
+</div>
 
 </div>
 

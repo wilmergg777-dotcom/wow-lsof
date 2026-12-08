@@ -299,36 +299,36 @@ class NTX20LogHelper
     public static function getTypeIcon($type)
     {
         $icons = [
-            self::T_VIP_PURCHASE     => '💎',
-            self::T_SHOP_PURCHASE    => '🛒',
-            self::T_MARKET_BUY       => '🏛️',
-            self::T_MARKET_FEE       => '📊',
-            self::T_PVP_ARENA        => '⚔️',
-            self::T_PVP_TOURNAMENT   => '🏆',
-            self::T_PLANET_DROID     => '🤖',
-            self::T_PLANET_MOON      => '🌕',
-            self::T_PLANET_FIELDS    => '📐',
-            self::T_PLANET_DIAMETER  => '📏',
-            self::T_PLANET_TELEPORT  => '🚀',
-            self::T_RAFFLE_TICKET    => '🎰',
-            self::T_LOTTERY_TICKET   => '🎫',
-            self::T_IMPROVEMENT_BUY  => '🔧',
-            self::T_WALLET_WITHDRAW  => '🏦',
-            self::T_BATTLEPASS_BUY   => '⚔️',
-            self::T_ADMIN_REMOVE     => '👑',
+            self::T_VIP_PURCHASE => '',
+            self::T_SHOP_PURCHASE => '',
+            self::T_MARKET_BUY => '',
+            self::T_MARKET_FEE => '',
+            self::T_PVP_ARENA => '',
+            self::T_PVP_TOURNAMENT => '',
+            self::T_PLANET_DROID => '',
+            self::T_PLANET_MOON => '',
+            self::T_PLANET_FIELDS => '',
+            self::T_PLANET_DIAMETER => '',
+            self::T_PLANET_TELEPORT => '',
+            self::T_RAFFLE_TICKET => '',
+            self::T_LOTTERY_TICKET => '',
+            self::T_IMPROVEMENT_BUY => '',
+            self::T_WALLET_WITHDRAW => '',
+            self::T_BATTLEPASS_BUY => '',
+            self::T_ADMIN_REMOVE => '',
 
-            self::T_EARN_EVENT       => '🎉',
-            self::T_EARN_TASK        => '🎯',
-            self::T_EARN_ACHIEVEMENT => '🏅',
-            self::T_EARN_RAFFLE      => '🎰',
-            self::T_EARN_LOTTERY     => '🎫',
-            self::T_EARN_ADMIN       => '👑',
-            self::T_EARN_WALLET_INV  => '💵',
-            self::T_EARN_REFERRAL    => '🔗',
-            self::T_EARN_OTHER       => '💰',
+            self::T_EARN_EVENT => '',
+            self::T_EARN_TASK => '',
+            self::T_EARN_ACHIEVEMENT => '',
+            self::T_EARN_RAFFLE => '',
+            self::T_EARN_LOTTERY => '',
+            self::T_EARN_ADMIN => '',
+            self::T_EARN_WALLET_INV => '',
+            self::T_EARN_REFERRAL => '',
+            self::T_EARN_OTHER => '',
         ];
 
-        return $icons[$type] ?? '❓';
+        return $icons[$type] ?? '';
     }
 
     /**
@@ -369,7 +369,7 @@ class NTX20LogHelper
     }
 
     // ============================================================
-    // 🆕 v1.1 — CONFIGURACIÓN DE RETENCIÓN Y MANTENIMIENTO
+    // v1.1 — CONFIGURACIÓN DE RETENCIÓN Y MANTENIMIENTO
     // ============================================================
 
     /**

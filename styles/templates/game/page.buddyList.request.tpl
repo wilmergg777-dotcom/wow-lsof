@@ -1,17 +1,22 @@
 {block name="title" prepend}{$LNG.lm_buddylist}{/block}
 {block name="content"}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d.css">
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
+<div class="war3d-bg"></div>
+
 
 {* ============================================================
    ASTROIO BUDDYLIST REQUEST v3.0 — Estilo Xnova (glassmorphism)
    Prefijo CSS: .astrobudr_
-   Acento del módulo: 🟢 Verde (#4aff88)
+   Acento del módulo: Verde (#4aff88)
    FIX v3.0:
      - Patrón fleetDealer aplicado (popup + inputs + botón)
      - Inputs con radius 8px + focus translateY
      - Botón con radius 8px + hover translateY
-     - ⚠️ CRÍTICO: content_page_popup + title_popup + content_popup intactos (fancybox)
-     - ⚠️ CRÍTICO: form name="buddy" id="buddy" + hidden id + #cntChars + #text intactos
-     - ⚠️ CRÍTICO: onkeyup contador + readonly + {$id}/{$username}/{$galaxy} intactos
+     - CRÍTICO: content_page_popup + title_popup + content_popup intactos (fancybox)
+     - CRÍTICO: form name="buddy" id="buddy" + hidden id + #cntChars + #text intactos
+     - CRÍTICO: onkeyup contador + readonly + {$id}/{$username}/{$galaxy} intactos
    ============================================================ *}
 
 <style>
@@ -219,6 +224,8 @@
             </table>
         </form>
     </div>
+</div>
+
 </div>
 
 {/block}

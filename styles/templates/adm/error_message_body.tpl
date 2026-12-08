@@ -3,13 +3,13 @@
 {* ══════════════════════════════════════════════════════════════
    ASTROIO ERROR MESSAGE BODY (admin) v3.0
    Prefijo: .astroerr_
-   Acento del módulo: 🔴 Rojo (#ef4444) — Error
+   Acento del módulo: Rojo (#ef4444) — Error
    FIX v3.0:
      - Patrón fleetDealer aplicado (panel glassmorphism, radius 12px)
      - Sub-cajas con borde cyan sutil + hover
      - Wrapper padding 15px
-     - ⚠️ CRÍTICO: overall_header/footer intactos
-     - ⚠️ CRÍTICO: #content + {$fcm_info} + {$mes} intactos
+     - CRÍTICO: overall_header/footer intactos
+     - CRÍTICO: #content + {$fcm_info} + {$mes} intactos
    ══════════════════════════════════════════════════════════════ *}
 
 <style>

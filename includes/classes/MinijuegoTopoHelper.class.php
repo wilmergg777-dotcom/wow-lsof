@@ -502,7 +502,7 @@ class MinijuegoTopoHelper
         // 5) Dar premio (si corresponde)
         $given = array('mo' => 0, 'chests' => 0);
 
-        // 🔥 MODIFICADO: Ahora también verifica chest_fixed
+        // MODIFICADO: Ahora también verifica chest_fixed
         if ($reward['mo'] > 0 || $reward['chest_roll'] > 0 || $reward['chest_fixed'] > 0) {
             $given = self::giveReward($userId, $reward);
         }
@@ -533,7 +533,7 @@ class MinijuegoTopoHelper
     {
         $result = array(
             'mo'          => 0,
-            'chest_fixed' => 0, // 🔥 NUEVO: Cofres fijos asegurados
+            'chest_fixed' => 0, // NUEVO: Cofres fijos asegurados
             'chest_min'   => 0,
             'chest_max'   => 0,
             'chest_roll'  => 0, // porcentaje de chance de cofre extra
@@ -545,12 +545,12 @@ class MinijuegoTopoHelper
             $tierScore      = (int) self::getConfig('topo_reward_'.$i.'_score', 0);
             $tierMo         = (int) self::getConfig('topo_reward_'.$i.'_mo', 0);
             $tierChest      = (int) self::getConfig('topo_reward_'.$i.'_chest_chance', 0);
-            $tierChestFixed = (int) self::getConfig('topo_reward_'.$i.'_chest_fixed', 0); // 🔥 NUEVO
+            $tierChestFixed = (int) self::getConfig('topo_reward_'.$i.'_chest_fixed', 0); // NUEVO
 
             if ($score >= $tierScore && $tierScore > 0) {
                 $result['mo']          = $tierMo;
                 $result['chest_roll']  = $tierChest;
-                $result['chest_fixed'] = $tierChestFixed; // 🔥 NUEVO
+                $result['chest_fixed'] = $tierChestFixed; // NUEVO
                 $result['tier']        = $i;
                 break;
             }
@@ -574,7 +574,7 @@ class MinijuegoTopoHelper
         $p  = self::prefix();
 
         $moGiven     = 0;
-        // 🔥 MODIFICADO: Empezamos con los cofres fijos
+        // MODIFICADO: Empezamos con los cofres fijos
         $chestsGiven = (int) $reward['chest_fixed']; 
 
         $uid = (int) $userId;
@@ -648,7 +648,7 @@ class MinijuegoTopoHelper
         $typeInt     = (int) self::GAME_TYPE;
         $universeInt = (int) Universe::current();
 
-        // 🔥 MODIFICADO: Suma de puntos históricos agrupado por jugador
+        // MODIFICADO: Suma de puntos históricos agrupado por jugador
         $rows = $db->select(
             "SELECT username, SUM(score) AS score, MAX(`time`) AS time
              FROM `".$p."gamedu`

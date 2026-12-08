@@ -14,13 +14,13 @@
  * @version 1.8.0
  * @link https://github.com/jkroepke/2Moons
  *
- * ✅ AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
+ * AstroIO v5.5 (REFERIDOS UNIFICADOS — SOLO CÓDIGO):
  *    - Al verificar la cuenta, se guarda `ref_id` (referidor) desde
  *      `%%USERS_VALID%%.referralID` (llenado en el registro por código).
  *    - ELIMINADO `ref_bonus = 1` (bandera del sistema viejo).
  *    - El pago del 3% NXT-20 al referidor lo maneja el sistema Wallet
  *      (WalletHelper) al confirmar la inversión del referido.
- * ✅ AstroIO v5.8 (FIX sesión no se guarda cuando hay referido):
+ * AstroIO v5.8 (FIX sesión no se guarda cuando hay referido):
  *    - El UPDATE de ref_id ahora usa casts a int.
  *    - try/catch + error_log para diagnosticar fallos.
  *    - Verificación post-update: si el ref_id no quedó guardado, se loguea.
@@ -71,7 +71,7 @@ class ShowVertifyPage extends AbstractLoginPage
 		list($userID, $planetID) = PlayerUtil::createPlayer($userData['universe'], $userData['userName'], $userData['password'], $userData['email'], $userData['language']);
 
 		// ═══════════════════════════════════════════════════════════
-		// ✅ v6.0 — PAÍS: propagar de users_valid.country → users.country
+		// v6.0 — PAÍS: propagar de users_valid.country → users.country
 		// (patrón blindado igual que el de referidos: try/catch, no rompe
 		// el flujo de activación si falla). El ranking lee users.country
 		// para mostrar la bandera junto al nombre.
@@ -118,7 +118,7 @@ class ShowVertifyPage extends AbstractLoginPage
 		}
 
 		// ═══════════════════════════════════════════════════════════
-		// ✅ v5.8 — REFERIDOS: SOLO GUARDAMOS `ref_id` (BLINDADO)
+		// v5.8 — REFERIDOS: SOLO GUARDAMOS `ref_id` (BLINDADO)
 		// ------------------------------------------------------------
 		// El `referralID` fue llenado en `%%USERS_VALID%%` durante el
 		// registro, cuando el usuario ingresó un código de referido VÁLIDO.
