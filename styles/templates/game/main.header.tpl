@@ -24,10 +24,13 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	{* v3.6: la vista de PC solo en teléfonos/tabletas (petición del propietario:
 	   el celular debe ver el interfaz de PC; el ordenador NO cambia nada). *}
+	{* v7.19: la APP (UA AstroIOMobile) ya NO se fuerza a 1024 — abre la vista movil (device-width); PC y Chrome del celular siguen igual que en v3.6. *}
 	{literal}
 	<script>
 	(function(){try{
-		if (window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+		var ua = navigator.userAgent || '';
+		var esApp = /AstroIOMobile/i.test(ua);
+		if (!esApp && (window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(ua))) {
 			var m = document.querySelector('meta[name="viewport"]');
 			if (m) { m.setAttribute('content', 'width=1024'); }
 		}

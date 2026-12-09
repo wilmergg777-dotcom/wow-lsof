@@ -1,0 +1,104 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.19 (rama: testeo)
+  Peticion del propietario (10/12/2026): "revisa la version beta que
+  hicimos que me sale como vista de PC en vez de vista movil. Ese es
+  el unico detalle que tiene por el momento."
+═════════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+La APK beta abria el juego con la INTERFAZ DE PC escalada (todo
+pequenito, hay que hacer zoom con los dedos) en vez de la VISTA MOVIL
+(la que hemos construido en v7.x: barra inferior, menu compacto con el
+triangulo, recursos en movil, HUD de la galaxia compacto, tarjeta
+OBJETIVO en la esquinita, etc.).
+
+Causa raiz, encontrada en el HTML REAL que sirve el servidor hoy:
+
+  En la cabecera (login y juego) hay un script heredado de v3.5/v3.6
+  ("la vista del celular debe ser identica a la de PC") que FUERZA el
+  viewport a width=1024 en cuanto el visitante tiene pantalla tactil
+  o un user agent de Android/iPhone/Mobile:
+
+    if (window.matchMedia('(pointer: coarse)').matches
+       || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+            meta viewport -> 'width=1024'
+    }
+
+  El WebView de la APK cumple LAS DOS condiciones (pantalla tactil +
+  UA Android ... Mobile Safari), asi que la APP siempre acababa con un
+  layout de 1024px = interfaz de PC.
+
+  En el Chrome de un PC en modo responsivo (como se hacia las capturas
+  de la vista movil) el script NO salta, y por eso ahi si se veia la
+  vista movil: solo la APK estaba afectada.
+
+COMO QUEDA AHORA
+════════════════
+La app ya se identifica sola: TODAS las APK (la beta incluida) añaden
+" AstroIOMobile/x.y" al final de su user agent (comprobado en el
+codigo descompilado de la beta: MainActivity añade ese sufijo).
+
+El script del viewport ahora comprueba PRIMERO si el visitante es la
+APP y en ese caso NO fuerza el 1024:
+
+    var ua = navigator.userAgent || '';
+    var esApp = /AstroIOMobile/i.test(ua);
+    if (!esApp && (pantalla tactil || UA Android/Mobile)) {
+            meta viewport -> 'width=1024'   // solo navegadores
+    }
+
+Resultado, caso por caso:
+  - APK beta (y cualquier APK AstroIO): viewport queda en device-width
+    -> layout del ancho real del movil (390, 360...) -> saltan TODOS
+    los estilos movil de v7.x -> VISTA MOVIL.
+  - Chrome del celular: EXACTAMENTE igual que antes (se conserva v3.6:
+    interfaz de PC en el navegador del celular, como pidio el
+    propietario). Si manana quieres que el Chrome del celular tambien
+    abra la vista movil, es cambiar esa unica condicion.
+  - PC: EXACTAMENTE igual que antes (el script ni se entera).
+  - Sin APK nueva: el cambio es del lado del servidor; la beta ya
+    instalada lo coge sola al abrirla (si no la coge, cerrar y abrir
+    la app una vez).
+
+PRUEBA ANTES DE ENTREGAR (como pediste)
+═══════════════════════════════════════
+Se descargo el HTML REAL del servidor (https://astroio.duckdns.org/
+ProyectX/ con el user agent de la APK) y se probo con render real
+(Playwright) en 4 contextos x 2 paginas (login real + el JS exacto
+extraido de la plantilla del juego parcheada) = 16 comprobaciones:
+
+  APK 390x844 (UA AstroIOMobile): viewport queda en device-width,
+      innerWidth 390, regla (max-width:768px) ACTIVA -> VISTA MOVIL
+  Chrome celular 390x844 (mismo UA SIN AstroIOMobile): sigue
+      width=1024, innerWidth 1024 -> v3.6 conservado, sin cambios
+  PC 1280x800: device-width, innerWidth 1280 -> sin cambios
+  Chrome PC responsivo 390 (como validaba el propietario): device-width,
+      innerWidth 390 -> sin cambios
+
+  16/16 OK, 0 errores JavaScript en las 8 cargas.
+  Comparativa con el HTML real: preview_v7.19_antes_despues.png
+    ANTES:  innerWidth=1024 scrollWidth=1024 (PC escalada = el bug)
+    DESPUES: innerWidth=390  scrollWidth=390  (vista movil, sin
+             scroll horizontal)
+
+ARCHIVOS CAMBIADOS (2 en el ZIP + 4 copias solo en el repo)
+═══════════════════════════════════════════════════════════
+  1. styles/templates/game/main.header.tpl   (el que sirve el juego)
+  2. styles/templates/login/main.header.tpl  (el que sirve el login)
+
+  Copias sincronizadas SOLO en el repo (no se sirven a jugadores, no
+  van en el ZIP): sitemaps/styles/templates/{game,login}/main.header.tpl
+  y preview/styles/templates/{game,login}/main.header.tpl.
+
+  Sin PHP, sin SQL, sin CSS: el cambio es solo el script del viewport
+  (y un comentario Smarty documentando el v7.19).
+
+DESPUES DE COPIAR
+═════════════════
+1. Copia las 2 plantillas a las mismas rutas del servidor.
+2. Abre la APK beta (si ya estaba abierta, cierrala y abrirla):
+   la primera pantalla (login) y todo el juego entran en VISTA MOVIL.
+3. Comprueba que no ha cambiado nada mas:
+   - Chrome del celular: sigue interfaz de PC (v3.6).
+   - PC: igual que siempre.
