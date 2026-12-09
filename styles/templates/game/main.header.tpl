@@ -610,6 +610,17 @@
     }
 
     window.addEventListener('load', finish);
+    /* v7.30 — si el navegador vuelve con ATRÁS desde su caché (bfcache),
+       la página restaurada no recibe 'load': ocultar la pantalla al
+       instante para que no quede pegada encima de la pestaña en la
+       que el jugador estaba */
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted) {
+            clearInterval(window.__aloadTimer);
+            ov.style.display = 'none';
+            try { sessionStorage.removeItem(KEY); } catch (err) {}
+        }
+    });
     setTimeout(finish, 20000); /* failsafe: no dejar la pantalla colgada */
 
     /* Etiqueta según la página destino */
@@ -678,6 +689,9 @@
     document.addEventListener('submit', function (e) {
         var f = e.target;
         if (!f || !f.tagName || f.tagName !== 'FORM') return;
+        /* v7.30 — los formularios con data-noload (contenedores, talentos)
+           NO muestran la pantalla de carga: la acción es instantánea */
+        if (f.hasAttribute('data-noload')) return;
         var label = 'Cargando datos...';
         var act = (f.getAttribute('action') || '') + ' ' + (f.id || '') + ' ' + (f.name || '');
         if (/login|index\.php/i.test(act)) label = 'Iniciando sesi&oacute;n...';

@@ -41,7 +41,7 @@
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(0,204,255,0.25);
     border-radius: 6px;
-    padding: 5px 10px 7px; /* v7.5: celda del grid estilo Nexus */
+    padding: 5px 10px 9px; /* v7.30: 9px abajo para que la barra no tape valores envueltos */
     transition: all 0.25s ease;
     flex-shrink: 0;
     min-width: 0;
@@ -109,21 +109,33 @@
 #header .res-icon svg { width: 13px; height: 13px; display: block; }
 
 /* Valores (actual / máximo) — v7.25: sin la producción /h y una letra
-   más pequeña para que las cantidades NO se queden cortadas */
+   más pequeña para que las cantidades NO se queden cortadas.
+   v7.30: los valores PUEDEN envolver a una segunda línea limpia y cada
+   tramo se recorta con elipsis — así NUNCA se superponen entre sí ni
+   con la barrita de llenado (móvil y PCs con poco ancho). */
 #header .res-values {
     display: flex;
     align-items: baseline;
+    flex-wrap: wrap;
+    row-gap: 1px;
+    line-height: 1.3;
     gap: 2px;
     font-family: 'Courier New', monospace;
     font-size: 10.5px;
     font-weight: 700;
-    white-space: nowrap;
     flex: 1;
+    min-width: 0;
+    max-width: 100%;
 }
 
 #header .res-current {
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 #header .res-pct { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 400; }
@@ -138,6 +150,11 @@
     color: #8aa0b5;
     font-size: 10px;
     font-weight: 600;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Barra de progreso fina (abajo del todo) */
@@ -333,8 +350,9 @@
         width: 100% !important;
         max-width: 170px !important;
         margin: 0 !important;
-        padding: 1px 2px !important;
-        min-height: 26px !important;
+        /* v7.30: aire para que los valores envueltos no toquen la barrita */
+        padding: 3px 6px 9px !important;
+        min-height: 30px !important;
     }
     #header .heder_res_ntx,
     #header .heder_res_containers,
@@ -664,6 +682,20 @@
         border-radius: 10px !important;
         padding: 5px 8px 5px 4px !important;
         justify-content: flex-start !important;
+}
+/* v7.30 — FIX superposición: el .res-top (icono) podía encoger hasta
+   width 0 y entonces el número se pintaba ENCIMA del badge circular
+   (móvil y algunos navegadores de PC). Ahora el icono siempre mide lo
+   suyo y los valores ocupan el resto, envolviendo a una 2ª línea
+   limpia o recortándose con elipsis — nunca se superponen. */
+#header .res-top {
+        flex: 0 0 auto !important;
+        min-width: 0 !important;
+}
+#header .res-values {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
 }
 #header .res-box:hover { background: rgba(255,255,255,.05) !important; box-shadow: none !important; }
 

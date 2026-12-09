@@ -605,6 +605,7 @@ abstract class AbstractGamePage
                         $this->assign(array(
                                 'PlanetSelect'          => array(),
                                 'planetSwitchPage'      => '',
+                                'planetSwitchMode'      => '',
                                 'new_message'           => 0,
                                 'vacation'                      => false,
                                 'delete'                        => false,
@@ -1042,6 +1043,13 @@ abstract class AbstractGamePage
                         $astroioSwitchPage = '';
                 }
 
+                // v7.30 — conservar también el 'mode' (pestañas internas como
+                // Naves/Defensas del hangar) solo en páginas seguras
+                $astroioSwitchMode = '';
+                if ($astroioSwitchPage !== '' && in_array($astroioSwitchPage, array('shipyard', 'buildings'))) {
+                        $astroioSwitchMode = HTTP::_GP('mode', '');
+                }
+
                 $this->assign(array(
                         'AIO_AVATAR_DEF'        => self::ASTROIO_DEFAULT_AVATAR,
                         'userAvatar'            => self::astroio_avatarPath(isset($USER['avatar']) ? $USER['avatar'] : ''),
@@ -1053,6 +1061,8 @@ abstract class AbstractGamePage
                         'PlanetSelect'          => $PlanetSelect,
                         // v7.29 — página a conservar al cambiar de planeta ('' = vista principal)
                         'planetSwitchPage'      => $astroioSwitchPage,
+                        // v7.30 — 'mode' interno a conservar (hangar: naves/defensas)
+                        'planetSwitchMode'      => $astroioSwitchMode,
                         'new_message'           => $astroioUnreadMessages,
                         'vacation'                      => $USER['urlaubs_modus'] ? _date($LNG['php_tdformat'], $USER['urlaubs_until'], $USER['timezone']) : false,
                         'delete'                        => $USER['db_deaktjava'] ? sprintf($LNG['tn_delete_mode'], _date($LNG['php_tdformat'], $USER['db_deaktjava'] + ($config->del_user_manually * 86400)), $USER['timezone']) : false,

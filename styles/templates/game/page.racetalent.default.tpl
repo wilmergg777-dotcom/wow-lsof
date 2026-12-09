@@ -375,7 +375,7 @@
                                 {* Nodo cuadrado *}
                                 <div class="rtln_sq" style="color:{$race_color};">
                                     {if $nstate == 'available'}
-                                        <form method="post" action="game.php?page=raceTalent&mode=doAdd">
+                                        <form data-noload method="post" action="game.php?page=raceTalent&mode=doAdd">
                                             <input type="hidden" name="talent" value="{$t.key}">
                                             <button type="submit" class="pick" title="Poner 1 punto en {$t.name}"><i class="fas {$t.icon}"></i></button>
                                         </form>
@@ -419,7 +419,7 @@
                                 {elseif $t.points > 0}
                                     <div class="nstate ok">{$t.points} / {$t.max} PUNTOS</div>
                                     {if $available > 0}
-                                        <form method="post" action="game.php?page=raceTalent&mode=doAdd" style="margin:5px 0 0;">
+                                        <form data-noload method="post" action="game.php?page=raceTalent&mode=doAdd" style="margin:5px 0 0;">
                                             <input type="hidden" name="talent" value="{$t.key}">
                                             <button type="submit" class="rmv" style="color:#00e0ff; border-color:rgba(0,224,255,.4); background:rgba(0,224,255,.08);"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> +1</button>
                                         </form>

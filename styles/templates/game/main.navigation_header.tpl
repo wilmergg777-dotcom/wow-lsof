@@ -617,7 +617,7 @@
                         {foreach $PlanetSelect as $pid => $label}
                         {assign var="pbrk" value=$label|strrpos:"["}
                         {assign var="ppal" value=$pid%7}
-                        <a href="{if $planetSwitchPage}game.php?page={$planetSwitchPage}&cp={$pid}{else}?cp={$pid}{/if}" class="{if $pid == $current_pid}current{/if}">
+                        <a href="{if $planetSwitchPage}game.php?page={$planetSwitchPage}{if $planetSwitchMode}&mode={$planetSwitchMode}{/if}&cp={$pid}{else}?cp={$pid}{/if}" class="{if $pid == $current_pid}current{/if}">
                                 <svg class="apball mini" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="url(#apgg{$ppal})"/><g clip-path="url(#apgclip)"><ellipse cx="9.5" cy="10" rx="4.2" ry="2.6" fill="rgba(255,255,255,.16)" transform="rotate(-18 9.5 10)"/><ellipse cx="14.5" cy="14.5" rx="3.4" ry="2" fill="rgba(8,14,28,.22)" transform="rotate(12 14.5 14.5)"/><circle cx="17" cy="12" r="9" fill="rgba(6,11,22,.35)"/></g><circle cx="12" cy="12" r="9.6" fill="none" stroke="rgba(126,233,255,.35)" stroke-width=".8"/></svg>
                                 <span class="pl_name">{if $pbrk !== false}{$label|substr:0:$pbrk|trim}{else}{$label}{/if}</span>
                                 <small class="pl_coord">{if $pbrk !== false}{$label|substr:$pbrk}{/if}</small>

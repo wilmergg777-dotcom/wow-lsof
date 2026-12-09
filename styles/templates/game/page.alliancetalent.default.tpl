@@ -385,7 +385,7 @@
                                         <i class="fas {$oico}"></i>
                                         <span class="okmark"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                                     {elseif $node_state == 'available' && $is_leader}
-                                        <form method="post" action="game.php?page=allianceTalent&mode=doSetTalent">
+                                        <form data-noload method="post" action="game.php?page=allianceTalent&mode=doSetTalent">
                                             <input type="hidden" name="rank" value="{$r.num}">
                                             <input type="hidden" name="talent" value="{$o.key}">
                                             <button type="submit" class="pick" title="Elegir {$o.name}"><i class="fas {$oico}"></i></button>

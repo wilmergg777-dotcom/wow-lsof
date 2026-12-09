@@ -812,7 +812,7 @@
     <div class="iso_grid">
 
         {* ─────── CONTENEDOR GENÉRICO ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-com">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-com">
             <input type="hidden" name="action" value="open">
             <button type="submit" class="iso_art" {if $containersCount <= 0}disabled{/if} title="Abrir Contenedor">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -841,7 +841,7 @@
         </form>
 
         {* ─────── COFRE COMÚN ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-com">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-com">
             <input type="hidden" name="action" value="open_common">
             <button type="submit" class="iso_art" {if $boxCommon <= 0}disabled{/if} title="Abrir Cofre Común">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -870,7 +870,7 @@
         </form>
 
         {* ─────── COFRE RARO ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-rar">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-rar">
             <input type="hidden" name="action" value="open_rare">
             <button type="submit" class="iso_art" {if $boxRare <= 0}disabled{/if} title="Abrir Cofre Raro">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -899,7 +899,7 @@
         </form>
 
         {* ─────── COFRE LEGENDARIO ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-leg">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-leg">
             <input type="hidden" name="action" value="open_legendary">
             <button type="submit" class="iso_art" {if $boxLegendary <= 0}disabled{/if} title="Abrir Cofre Legendario">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -933,7 +933,7 @@
     <div class="iso_grid">
 
         {* ─────── WAR: CONTENEDOR ESTÁNDAR ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-com">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-com">
             <input type="hidden" name="action" value="open_war_estandar">
             <button type="submit" class="iso_art" {if $boxWarEstandar <= 0}disabled{/if} title="Abrir Contenedor Estándar">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -962,7 +962,7 @@
         </form>
 
         {* ─────── WAR: CONTENEDOR REFORZADO ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-epi">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-epi">
             <input type="hidden" name="action" value="open_war_reforzado">
             <button type="submit" class="iso_art" {if $boxWarReforzado <= 0}disabled{/if} title="Abrir Contenedor Reforzado">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -991,7 +991,7 @@
         </form>
 
         {* ─────── WAR: CONTENEDOR DE TEMPORADA (solo con temporada activa) ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-leg">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-leg">
             <input type="hidden" name="action" value="open_war_temporada">
             <button type="submit" class="iso_art" {if $boxWarTemporada <= 0 || !$warTemporadaActiva}disabled{/if} title="Abrir Contenedor de Temporada">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -1029,7 +1029,7 @@
     <h3 class="iso_sec_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Cofres de Guerra <small class="iso_sec_sub">(ganados en las guerras · click para abrir)</small></h3>
     <div class="iso_grid">
         {foreach $warChests as $c}
-        <form method="post" action="game.php?page=containers" class="iso_card {if $c.tipo == 'VII'}k-leg{elseif $c.tipo == 'VI'}k-mit{elseif $c.tipo == 'V'}k-epi{elseif $c.tipo == 'IV'}k-rar{else}k-com{/if}">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card {if $c.tipo == 'VII'}k-leg{elseif $c.tipo == 'VI'}k-mit{elseif $c.tipo == 'V'}k-epi{elseif $c.tipo == 'IV'}k-rar{else}k-com{/if}">
             <input type="hidden" name="action" value="open_chest_{$c.tipo}">
             <button type="submit" class="iso_art" {if $c.total <= 0}disabled{/if} title="Abrir Cofre de Guerra {$c.tipo}">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -1079,7 +1079,7 @@
     <div class="iso_grid iso_grid_clima">
 
         {* ─────── COFRE CLIMÁTICO MENOR ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-ver">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-ver">
             <input type="hidden" name="action" value="activate_climate_minor">
             <button type="submit" class="iso_art" {if $boxClimateMinor <= 0}disabled{/if} title="Activar Estabilizador Menor">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -1108,7 +1108,7 @@
         </form>
 
         {* ─────── COFRE CLIMÁTICO MAYOR ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-cya">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-cya">
             <input type="hidden" name="action" value="activate_climate_major">
             <button type="submit" class="iso_art" {if $boxClimateMajor <= 0}disabled{/if} title="Activar Estabilizador Mayor">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
@@ -1137,7 +1137,7 @@
         </form>
 
         {* ─────── COFRE CLIMÁTICO DOMINIO ─────── *}
-        <form method="post" action="game.php?page=containers" class="iso_card k-vio">
+        <form data-noload method="post" action="game.php?page=containers" class="iso_card k-vio">
             <input type="hidden" name="action" value="activate_climate_dominion">
             <button type="submit" class="iso_art" {if $boxClimateDominion <= 0}disabled{/if} title="Activar Dominio Climático">
                 <svg viewBox="0 0 100 78" aria-hidden="true">
