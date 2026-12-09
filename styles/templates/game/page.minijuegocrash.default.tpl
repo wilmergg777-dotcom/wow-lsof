@@ -14,15 +14,14 @@
 /* ============================================================
    ASTROIO — MINIJUEGO CRASH de la Cueva
    Prefijo: .astrocrash_   |   Apuestas de Materia Oscura
+   v7.26: INTERFAZ 3D con el MISMO estilo del proyecto
    ============================================================ */
 .astrocrash_wrap {
-	background: rgba(15, 23, 42, 0.75);
-	backdrop-filter: blur(6px);
-	-webkit-backdrop-filter: blur(6px);
-	border: 1px solid #1e293b;
-	border-radius: 12px;
-	padding: 15px;
-	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+	background: linear-gradient(180deg, rgba(18, 34, 60, 0.82), rgba(10, 20, 40, 0.88));
+	border: 1px solid rgba(94, 180, 255, 0.3);
+	border-radius: 16px;
+	padding: 16px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 	max-width: 960px;
 	margin: 15px auto;
 	color: #cbd5e1;
@@ -34,26 +33,30 @@
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 10px;
-	margin-bottom: 12px;
+	margin-bottom: 14px;
 }
 .astrocrash_title {
 	font-size: 18px;
 	font-weight: 700;
-	color: #f0c040;
+	color: #bfe4ff;
+	letter-spacing: .5px;
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	text-shadow: 0 0 10px rgba(120, 210, 255, 0.5);
 }
 .astrocrash_saldo {
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	background: rgba(80, 40, 120, 0.35);
-	border: 1px solid rgba(170, 68, 255, 0.5);
-	border-radius: 999px;
-	padding: 6px 14px;
-	color: #dd99ff;
+	background: linear-gradient(180deg, rgba(110, 60, 220, 0.5), rgba(60, 30, 130, 0.6));
+	border: 1px solid rgba(170, 120, 255, 0.6);
+	border-radius: 10px;
+	padding: 8px 14px;
+	color: #d9baff;
 	font-weight: 700;
+	text-shadow: 0 0 6px rgba(180, 130, 255, 0.8);
+	box-shadow: 0 0 12px rgba(140, 80, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 .astrocrash_saldo .astrocrash_saldonum { color: #fff; }
 .astrocrash_body {
@@ -66,13 +69,14 @@
 }
 .astrocrash_board {
 	background: radial-gradient(ellipse at 60% 20%, rgba(60, 30, 10, 0.55), rgba(10, 16, 30, 0.9) 65%);
-	border: 1px solid #1e293b;
-	border-radius: 10px;
+	border: 1px solid rgba(94, 180, 255, 0.28);
+	border-radius: 14px;
 	padding: 10px;
 	position: relative;
 	min-height: 340px;
 	display: flex;
 	flex-direction: column;
+	box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 .astrocrash_mult {
 	position: absolute;
@@ -94,51 +98,62 @@
 .astrocrash_bets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 @media (max-width: 420px) { .astrocrash_bets { grid-template-columns: repeat(2, 1fr); } }
 .astrocrash_bet {
-	background: rgba(30, 41, 59, 0.8);
-	border: 1px solid #2b3b52;
-	color: #cbd5e1;
-	border-radius: 8px;
+	background: linear-gradient(180deg, rgba(40, 130, 210, 0.5), rgba(20, 70, 130, 0.6));
+	border: 1px solid rgba(110, 210, 255, 0.55);
+	color: #eaf6ff;
+	border-radius: 10px;
 	padding: 8px 4px;
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 700;
 	cursor: pointer;
-	transition: all .15s;
+	text-shadow: 0 0 6px rgba(120, 210, 255, 0.7);
+	box-shadow: 0 0 10px rgba(60, 160, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+	transition: all .12s;
 }
-.astrocrash_bet:hover { border-color: #f0c040; color: #fff; }
-.astrocrash_bet.sel { background: rgba(240, 192, 64, 0.18); border-color: #f0c040; color: #f0c040; box-shadow: 0 0 10px rgba(240, 192, 64, 0.25); }
+.astrocrash_bet:hover { transform: translateY(-1px); box-shadow: 0 0 16px rgba(80, 180, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.astrocrash_bet.sel {
+	background: linear-gradient(180deg, rgba(240, 192, 64, 0.32), rgba(160, 110, 20, 0.42));
+	border-color: #f0c040;
+	color: #ffe9a8;
+	text-shadow: 0 0 6px rgba(255, 210, 90, 0.8);
+	box-shadow: 0 0 14px rgba(240, 192, 64, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
 .astrocrash_play {
 	width: 100%;
-	background: linear-gradient(180deg, #f7c948, #d69e2e);
+	background: linear-gradient(180deg, #f7c948, #c78f1e);
 	color: #1a1005;
-	border: none;
+	border: 1px solid rgba(255, 230, 150, 0.8);
 	border-radius: 10px;
 	padding: 13px;
 	font-size: 16px;
 	font-weight: 800;
 	cursor: pointer;
-	box-shadow: 0 4px 14px rgba(240, 192, 64, 0.35);
-	transition: transform .1s;
+	box-shadow: 0 6px 18px rgba(240, 192, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+	transition: transform .1s, box-shadow .12s;
 }
-.astrocrash_play:hover { transform: translateY(-1px); }
+.astrocrash_play:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(240, 192, 64, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
 .astrocrash_play:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .astrocrash_cashout {
 	width: 100%;
-	background: linear-gradient(180deg, #4ade80, #22a355);
+	background: linear-gradient(180deg, #4ade80, #1f8f4a);
 	color: #04150a;
-	border: none;
+	border: 1px solid rgba(160, 255, 190, 0.7);
 	border-radius: 10px;
 	padding: 13px;
 	font-size: 16px;
 	font-weight: 800;
 	cursor: pointer;
-	box-shadow: 0 4px 14px rgba(74, 222, 128, 0.35);
+	box-shadow: 0 6px 18px rgba(74, 222, 128, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
 	display: none;
 }
 .astrocrash_hist {
-	background: rgba(30, 41, 59, 0.55);
-	border: 1px solid #1e293b;
-	border-radius: 10px;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.75), rgba(8, 16, 32, 0.85));
+	border: 1px solid rgba(94, 180, 255, 0.25);
+	border-radius: 14px;
 	padding: 10px;
+	box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
 	flex: 1;
 	min-height: 90px;
 }
@@ -150,7 +165,7 @@
 .astrocrash_msg { min-height: 20px; font-size: 13px; color: #94a3b8; text-align: center; }
 .astrocrash_msg.ok { color: #4ade80; font-weight: 700; }
 .astrocrash_msg.bad { color: #ff5566; font-weight: 700; }
-.astrocrash_rules { font-size: 12px; color: #7d8ba1; line-height: 1.5; background: rgba(30, 41, 59, 0.4); border-radius: 10px; padding: 10px; }
+.astrocrash_rules { font-size: 12px; color: #8fb8d8; line-height: 1.5; background: linear-gradient(180deg, rgba(10, 24, 44, 0.7), rgba(8, 16, 32, 0.8)); border: 1px dashed rgba(94, 180, 255, 0.3); border-radius: 12px; padding: 10px; }
 </style>
 
 <div class="astrocrash_wrap">
@@ -232,7 +247,7 @@
 	/* ---- curva (la MISMA que valida el servidor) ---- */
 	function mult(t) { return Math.exp(0.045 * t); }
 
-	var ronda = null; // {token, crash, bet, t0, raf}
+	var ronda = null; // token, crash, bet, t0, raf
 	var graf = [];    // puntos [t, mult]
 
 	function dibuja(curva, peteEn) {

@@ -14,15 +14,15 @@
 /* ============================================================
    ASTROIO — MINIJUEGO PACHINKO (Plinko de la Cueva)
    Prefijo: .astropac_   |   Apuestas de Materia Oscura
+   v7.26: INTERFAZ 3D con el MISMO estilo del proyecto
+   (panel y botones w3d: gradiente azul, borde cian, relieve)
    ============================================================ */
 .astropac_wrap {
-	background: rgba(15, 23, 42, 0.75);
-	backdrop-filter: blur(6px);
-	-webkit-backdrop-filter: blur(6px);
-	border: 1px solid #1e293b;
-	border-radius: 12px;
-	padding: 15px;
-	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+	background: linear-gradient(180deg, rgba(18, 34, 60, 0.82), rgba(10, 20, 40, 0.88));
+	border: 1px solid rgba(94, 180, 255, 0.3);
+	border-radius: 16px;
+	padding: 16px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 	max-width: 960px;
 	margin: 15px auto;
 	color: #cbd5e1;
@@ -34,26 +34,30 @@
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 10px;
-	margin-bottom: 12px;
+	margin-bottom: 14px;
 }
 .astropac_title {
 	font-size: 18px;
 	font-weight: 700;
-	color: #f0c040;
+	color: #bfe4ff;
+	letter-spacing: .5px;
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	text-shadow: 0 0 10px rgba(120, 210, 255, 0.5);
 }
 .astropac_saldo {
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	background: rgba(80, 40, 120, 0.35);
-	border: 1px solid rgba(170, 68, 255, 0.5);
-	border-radius: 999px;
-	padding: 6px 14px;
-	color: #dd99ff;
+	background: linear-gradient(180deg, rgba(110, 60, 220, 0.5), rgba(60, 30, 130, 0.6));
+	border: 1px solid rgba(170, 120, 255, 0.6);
+	border-radius: 10px;
+	padding: 8px 14px;
+	color: #d9baff;
 	font-weight: 700;
+	text-shadow: 0 0 6px rgba(180, 130, 255, 0.8);
+	box-shadow: 0 0 12px rgba(140, 80, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 .astropac_saldo .astropac_saldonum { color: #fff; }
 .astropac_body {
@@ -65,11 +69,12 @@
 	.astropac_body { grid-template-columns: 1fr; }
 }
 .astropac_board {
-	background: rgba(10, 16, 30, 0.85);
-	border: 1px solid #1e293b;
-	border-radius: 10px;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.9), rgba(8, 16, 32, 0.92));
+	border: 1px solid rgba(94, 180, 255, 0.28);
+	border-radius: 14px;
 	padding: 10px;
 	position: relative;
+	box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 .astropac_canvas {
 	width: 100%;
@@ -91,49 +96,99 @@
 	.astropac_bets { grid-template-columns: repeat(2, 1fr); }
 }
 .astropac_bet {
-	background: rgba(30, 41, 59, 0.8);
-	border: 1px solid #2b3b52;
-	color: #cbd5e1;
-	border-radius: 8px;
+	background: linear-gradient(180deg, rgba(40, 130, 210, 0.5), rgba(20, 70, 130, 0.6));
+	border: 1px solid rgba(110, 210, 255, 0.55);
+	color: #eaf6ff;
+	border-radius: 10px;
 	padding: 8px 4px;
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 700;
 	cursor: pointer;
-	transition: all .15s;
+	text-shadow: 0 0 6px rgba(120, 210, 255, 0.7);
+	box-shadow: 0 0 10px rgba(60, 160, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+	transition: all .12s;
 }
-.astropac_bet:hover { border-color: #f0c040; color: #fff; }
+.astropac_bet:hover { transform: translateY(-1px); box-shadow: 0 0 16px rgba(80, 180, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
 .astropac_bet.sel {
-	background: rgba(240, 192, 64, 0.18);
+	background: linear-gradient(180deg, rgba(240, 192, 64, 0.32), rgba(160, 110, 20, 0.42));
 	border-color: #f0c040;
-	color: #f0c040;
-	box-shadow: 0 0 10px rgba(240, 192, 64, 0.25);
+	color: #ffe9a8;
+	text-shadow: 0 0 6px rgba(255, 210, 90, 0.8);
+	box-shadow: 0 0 14px rgba(240, 192, 64, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
+/* v7.26: SELECTOR de cuántas bolas tirar (1-10, salen una detrás de otra) */
+.astropac_balls_label {
+	font-size: 12px;
+	color: #8fb8d8;
+	text-transform: uppercase;
+	letter-spacing: .5px;
+	margin-top: 2px;
+}
+.astropac_balls {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 6px;
+}
+.astropac_ball {
+	background: linear-gradient(180deg, rgba(40, 130, 210, 0.5), rgba(20, 70, 130, 0.6));
+	border: 1px solid rgba(110, 210, 255, 0.55);
+	color: #eaf6ff;
+	border-radius: 10px;
+	padding: 8px 2px;
+	font-size: 14px;
+	font-weight: 800;
+	cursor: pointer;
+	text-shadow: 0 0 6px rgba(120, 210, 255, 0.7);
+	box-shadow: 0 0 10px rgba(60, 160, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+	transition: all .12s;
+}
+.astropac_ball:hover { transform: translateY(-1px); }
+.astropac_ball.sel {
+	background: linear-gradient(180deg, rgba(240, 192, 64, 0.32), rgba(160, 110, 20, 0.42));
+	border-color: #f0c040;
+	color: #ffe9a8;
+	text-shadow: 0 0 6px rgba(255, 210, 90, 0.8);
+	box-shadow: 0 0 14px rgba(240, 192, 64, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.astropac_coste {
+	font-size: 13px;
+	font-weight: 700;
+	color: #bfe4ff;
+	text-align: center;
+	background: rgba(10, 24, 44, 0.6);
+	border: 1px dashed rgba(94, 180, 255, 0.35);
+	border-radius: 10px;
+	padding: 7px;
+}
+.astropac_coste b { color: #ffe9a8; text-shadow: 0 0 6px rgba(255, 210, 90, 0.6); }
 .astropac_play {
 	width: 100%;
-	background: linear-gradient(180deg, #f7c948, #d69e2e);
+	background: linear-gradient(180deg, #f7c948, #c78f1e);
 	color: #1a1005;
-	border: none;
+	border: 1px solid rgba(255, 230, 150, 0.8);
 	border-radius: 10px;
 	padding: 13px;
 	font-size: 16px;
 	font-weight: 800;
 	cursor: pointer;
-	box-shadow: 0 4px 14px rgba(240, 192, 64, 0.35);
-	transition: transform .1s;
+	box-shadow: 0 6px 18px rgba(240, 192, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+	transition: transform .1s, box-shadow .12s;
 }
-.astropac_play:hover { transform: translateY(-1px); }
+.astropac_play:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(240, 192, 64, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
 .astropac_play:disabled {
 	opacity: .55;
 	cursor: not-allowed;
 	transform: none;
 }
 .astropac_hist {
-	background: rgba(30, 41, 59, 0.55);
-	border: 1px solid #1e293b;
-	border-radius: 10px;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.75), rgba(8, 16, 32, 0.85));
+	border: 1px solid rgba(94, 180, 255, 0.25);
+	border-radius: 14px;
 	padding: 10px;
 	flex: 1;
 	min-height: 90px;
+	box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 .astropac_hist h4 {
 	margin: 0 0 8px;
@@ -162,10 +217,11 @@
 .astropac_msg.bad { color: #ff5566; font-weight: 700; }
 .astropac_rules {
 	font-size: 12px;
-	color: #7d8ba1;
+	color: #8fb8d8;
 	line-height: 1.5;
-	background: rgba(30, 41, 59, 0.4);
-	border-radius: 10px;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.7), rgba(8, 16, 32, 0.8));
+	border: 1px dashed rgba(94, 180, 255, 0.3);
+	border-radius: 12px;
 	padding: 10px;
 }
 </style>
@@ -188,9 +244,12 @@
 			<div class="astropac_msg" id="astropacMsg">Elige una apuesta y tira la bola</div>
 		</div>
 
-		<div class="astropac_panel">
-			<div class="astropac_bets" id="astropacBets"></div>
-			<button class="astropac_play" id="astropacPlay">TIRAR LA BOLA</button>
+	<div class="astropac_panel">
+		<div class="astropac_bets" id="astropacBets"></div>
+		<div class="astropac_balls_label">¿Cuántas bolas quieres tirar? (una detrás de otra)</div>
+		<div class="astropac_balls" id="astropacBalls"></div>
+		<div class="astropac_coste" id="astropacCoste">Coste total: <b>100 DM</b></div>
+		<button class="astropac_play" id="astropacPlay">TIRAR</button>
 			<div class="astropac_hist">
 				<h4>Últimas jugadas</h4>
 				<div id="astropacHist">
@@ -227,7 +286,7 @@
 	var betsEl = document.getElementById('astropacBets');
 
 	/* ---- apuestas ---- */
-	var apuesta = CFG.apuestas[0];
+	var apuesta = CFG.apuestas[0]; /* v7.26: la MINIMA es 100 DM (primera del servidor) */
 	CFG.apuestas.forEach(function (b, i) {
 		var btn = document.createElement('button');
 		btn.className = 'astropac_bet' + (i === 0 ? ' sel' : '');
@@ -236,9 +295,34 @@
 			apuesta = b;
 			betsEl.querySelectorAll('.astropac_bet').forEach(function (el) { el.classList.remove('sel'); });
 			btn.classList.add('sel');
+			pintaCoste();
 		});
 		betsEl.appendChild(btn);
 	});
+
+	/* ---- v7.26: SELECTOR DE BOLAS (1-10, una detrás de otra) ---- */
+	var ballsEl = document.getElementById('astropacBalls');
+	var costeEl = document.getElementById('astropacCoste');
+	var BOLAS = [1, 2, 3, 5, 10];
+	var bolasN = 1;
+	function costeTotal() { return apuesta * bolasN; }
+	function pintaCoste() {
+		costeEl.innerHTML = 'Coste total: <b>' + costeTotal().toLocaleString('de-DE') + ' DM</b>'
+			+ ' (' + bolasN + ' bola' + (bolasN > 1 ? 's' : '') + ' × ' + apuesta + ' DM)';
+	}
+	BOLAS.forEach(function (n, i) {
+		var btn = document.createElement('button');
+		btn.className = 'astropac_ball' + (i === 0 ? ' sel' : '');
+		btn.textContent = n;
+		btn.addEventListener('click', function () {
+			bolasN = n;
+			ballsEl.querySelectorAll('.astropac_ball').forEach(function (el) { el.classList.remove('sel'); });
+			btn.classList.add('sel');
+			pintaCoste();
+		});
+		ballsEl.appendChild(btn);
+	});
+	pintaCoste();
 
 	/* ---- geometria del tablero ---- */
 	function W() { return canvas.width; }
@@ -361,55 +445,83 @@
 		window.requestAnimationFrame(paso);
 	}
 
-	/* ---- jugada ---- */
+	/* ---- v7.26: jugada con COLA de bolas ----
+	   TIRAR lanza TODAS las bolas elegidas una detrás de otra.
+	   Antes de tirar se comprueba si el saldo alcanza para el coste
+	   total (apuesta × bolas). Cuando TODAS caen, la página se
+	   refresca sola para mostrar la materia oscura real. */
 	var jugando = false;
 	playBtn.addEventListener('click', function () {
 		if (jugando) return;
+
+		var total = costeTotal();
+		if (total > saldo) {
+			msgEl.className = 'astropac_msg bad';
+			msgEl.textContent = 'No tienes materia oscura suficiente: tirar ' + bolasN
+				+ ' bola' + (bolasN > 1 ? 's' : '') + ' de ' + apuesta + ' DM cuesta '
+				+ total.toLocaleString('de-DE') + ' DM y tienes ' + Math.floor(saldo).toLocaleString('de-DE') + ' DM';
+			return;
+		}
+
 		jugando = true;
 		playBtn.disabled = true;
 		msgEl.className = 'astropac_msg';
 		msgEl.textContent = 'La bola está cayendo...';
-		if (apuesta > saldo) {
-			msgEl.className = 'astropac_msg bad';
-			msgEl.textContent = 'No tienes materia oscura para esa apuesta';
-			jugando = false;
-			playBtn.disabled = false;
-			return;
-		}
-		var fd = new FormData();
-		fd.append('bet', apuesta);
-		fetch('game.php?page=minijuegopachinko&mode=play', { method: 'POST', body: fd, credentials: 'same-origin' })
-			.then(function (r) { return r.json(); })
-			.then(function (d) {
-				if (!d.ok) {
+
+		var premioTotal = 0;
+		var tiradas = 0;
+
+		function jugarUna(indice) {
+			if (indice > bolasN) {
+				/* TODAS las bolas cayeron: resumen + refresco automático */
+				msgEl.className = 'astropac_msg ' + (premioTotal >= total ? 'ok' : 'bad');
+				msgEl.textContent = 'Terminaste las ' + bolasN + ' bola' + (bolasN > 1 ? 's' : '')
+					+ ': ganaste ' + premioTotal.toLocaleString('de-DE') + ' DM de ' + total.toLocaleString('de-DE')
+					+ ' DM apostados. Actualizando tu materia oscura...';
+				setTimeout(function () { location.reload(); }, 1400);
+				return;
+			}
+			msgEl.className = 'astropac_msg';
+			msgEl.textContent = 'Bola ' + indice + ' de ' + bolasN + ' — la bola está cayendo...';
+			var fd = new FormData();
+			fd.append('bet', apuesta);
+			fetch('game.php?page=minijuegopachinko&mode=play', { method: 'POST', body: fd, credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (d) {
+					if (!d.ok) {
+						msgEl.className = 'astropac_msg bad';
+						msgEl.textContent = d.error === 'sin_saldo'
+							? 'Se acabó tu materia oscura en la bola ' + indice + ' de ' + bolasN + '. Actualizando...'
+							: 'No se pudo jugar, inténtalo de nuevo';
+						setTimeout(function () { location.reload(); }, 1600);
+						return null;
+					}
+					saldo = d.saldo;
+					saldoEl.textContent = Math.floor(d.saldo).toLocaleString('de-DE', { maximumFractionDigits: 0 });
+					premioTotal += d.premio;
+					tiradas++;
+					return animar(d.path, d.casilla, d.premio).then(function () {
+						var neto = d.premio - apuesta;
+						/* historial en vivo */
+						var row = document.createElement('div');
+						row.className = 'astropac_histrow';
+						row.innerHTML = '<span>' + apuesta + ' DM → ' + d.multiplicador + '×</span><span class="'
+							+ (neto >= 0 ? 'astropac_ganado' : 'astropac_perdido') + '">'
+							+ (neto >= 0 ? '+' : '-') + Math.abs(neto).toLocaleString('de-DE') + '</span>';
+						histEl.insertBefore(row, histEl.firstChild);
+						while (histEl.children.length > 10) histEl.removeChild(histEl.lastChild);
+						jugarUna(indice + 1);
+					});
+				})
+				.catch(function () {
 					msgEl.className = 'astropac_msg bad';
-					msgEl.textContent = d.error === 'sin_saldo' ? 'Materia oscura insuficiente' : 'No se pudo jugar, inténtalo de nuevo';
-					jugando = false;
-					playBtn.disabled = false;
-					return;
-				}
-				saldo = d.saldo;
-				saldoEl.textContent = d.saldo.toLocaleString('de-DE', { maximumFractionDigits: 0 });
-				return animar(d.path, d.casilla, d.premio).then(function () {
-					var neto = d.premio - apuesta;
-					msgEl.className = 'astropac_msg ' + (neto >= 0 ? 'ok' : 'bad');
-					msgEl.textContent = 'Casilla ' + d.casilla + ' (' + d.multiplicador + '×): ' + (neto >= 0 ? '¡+' : '-') + Math.abs(neto).toLocaleString('de-DE') + ' DM';
-					/* historial en vivo */
-					var row = document.createElement('div');
-					row.className = 'astropac_histrow';
-					row.innerHTML = '<span>' + apuesta + ' DM</span><span class="' + (neto >= 0 ? 'astropac_ganado' : 'astropac_perdido') + '">' + (neto >= 0 ? '+' : '-') + Math.abs(neto).toLocaleString('de-DE') + '</span>';
-					histEl.insertBefore(row, histEl.firstChild);
-					while (histEl.children.length > 10) histEl.removeChild(histEl.lastChild);
+					msgEl.textContent = 'Sin conexión con el servidor';
 					jugando = false;
 					playBtn.disabled = false;
 				});
-			})
-			.catch(function () {
-				msgEl.className = 'astropac_msg bad';
-				msgEl.textContent = 'Sin conexión con el servidor';
-				jugando = false;
-				playBtn.disabled = false;
-			});
+		}
+
+		jugarUna(1);
 	});
 })();
 </script>
