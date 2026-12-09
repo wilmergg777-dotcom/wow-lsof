@@ -277,6 +277,81 @@ body#descargas #content { color:#cbd5e1; }
     .dsc_grid { grid-template-columns: 1fr; }
     .dsc-req-grid { grid-template-columns: 1fr; gap: 14px; }
 }
+
+/* ══ ASTROIO v7.18 — SECCIÓN BETA (APK de pruebas, ProyectX) ══
+   Sección NUEVA y separada: no toca las tarjetas oficiales de arriba.
+   Acento ambar para distinguirla del cian/verde oficial. ══ */
+.dsc_beta_box {
+    margin: 4px 0 22px;
+    border: 1px dashed rgba(255,187,68,.55);
+    background: linear-gradient(165deg, rgba(38,26,6,.55), rgba(12,10,4,.72));
+    border-radius: 14px;
+    padding: 16px 18px 18px;
+}
+.dsc_beta_head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #ffd88a;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.dsc_beta_head .mico { color: #ffbb44; }
+.dsc_beta_badge {
+    background: rgba(255,187,68,.92);
+    color: #241600;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+}
+.dsc_beta_sub { color: #a89a80; font-size: 0.82rem; margin-bottom: 12px; }
+.dsc-beta-card {
+    background: linear-gradient(160deg, rgba(15,23,42,.72), rgba(9,14,26,.85));
+    border: 1px solid rgba(255,187,68,.4);
+    padding: 18px 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+.dsc-beta-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.02rem;
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+.dsc-beta-card h3 .mico { color: #ffbb44; }
+.dsc-beta-card .dsc-info p { margin: 4px 0; }
+.dsc-btn-beta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(160,100,10,.95), rgba(230,160,40,.92));
+    border: 1px solid rgba(255,187,68,.55);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    border-radius: 10px;
+    transition: all .2s ease;
+    margin-top: auto;
+}
+.dsc-btn-beta:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(230,160,40,.35); color: #fff; }
 </style>
 {/literal}
 
@@ -381,6 +456,34 @@ body#descargas #content { color:#cbd5e1; }
             </div>
             <a href="{$linuxUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 1) Descargar el juego (Linux)</a>
             <a href="{$linuxShUrl}" class="dsc-btn-sec" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> 2) Descargar instalar-linux.sh{if $linuxShSize} ({$linuxShSize}){/if}</a>
+        </div>
+    </div>
+
+    {* ══════════ APK BETA — SECCIÓN NUEVA (v7.18, petición del propietario) ══════════
+       Sección SEPARADA de la APK oficial: la oficial de arriba no cambia ni una
+       coma. La beta vive en ProyectX/ y se auto-actualiza desde SU PROPIO
+       version.json (ProyectX/apk/version.json), así no se pisan entre ellas. ══ *}
+    <div class="dsc_beta_box" id="apk_beta">
+        <div class="dsc_beta_head">
+            <svg class="mico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            Versión BETA — pruebas del juego nuevo
+            <span class="dsc_beta_badge">BETA</span>
+        </div>
+        <div class="dsc_beta_sub">Zona para probar lo nuevo ANTES de que salga en la app oficial. La descarga oficial de arriba sigue siendo la buena para jugar normal.</div>
+        <div class="dsc-beta-card">
+            <h3><svg class="mico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.1 9 2a10 10 0 0 0-1.6.4L6 3.6l1.9 3.3-1 1.7-3.8-.9L2 9.8a10 10 0 0 0 0 4.4l1.1 2.1 3.8-.9 1 1.7-1.9 3.3 1.4 1.2c.5.3 1 .5 1.6.4l1.1.1a10 10 0 0 0 4.3-1.2l1.2-.7-1.9-3.3 1-1.7 3.8.9 1.1-2.1a10 10 0 0 0 0-4.4L18.9 7l-3.8.9-1-1.7 1.9-3.3-1.2-.7A10 10 0 0 0 10.1 2.1z"/><circle cx="12" cy="12" r="2.6"/></svg> APK Beta (Android) — v{$betaVersion}</h3>
+            <div class="dsc-info">
+                <p><strong>La app con el juego nuevo en https://astroio.duckdns.org/ProyectX/</strong> para ir probando los cambios antes de nadie.</p>
+                <p>Versi&oacute;n: <strong>v{$betaVersion}</strong> (versionCode {$betaCode}){if $betaSize} &middot; Tama&ntilde;o: {$betaSize}{/if}</p>
+                <p>Compatible: Android 7.0 o superior</p>
+                <p>Se instala <strong>ENCIMA</strong> de la app que ya tienes (misma firma oficial, no hay que desinstalar nada) y se actualiza sola desde su propio canal de pruebas, sin mezclarse con la oficial.</p>
+                <p class="dsc-aviso">
+                    Es una versi&oacute;n de PRUEBAS: puede cambiar de un d&iacute;a para otro.
+                    Si encuentras algo raro, d&iacute;selo al administrador. Para jugar
+                    normal, usa la APK oficial de arriba.
+                </p>
+            </div>
+            <a href="{$betaUrl}" class="dsc-btn-beta" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar APK BETA</a>
         </div>
     </div>
 
