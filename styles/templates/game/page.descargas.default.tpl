@@ -140,6 +140,7 @@ body#descargas #content { color:#cbd5e1; }
     border-radius: 10px;
     transition: all .2s ease;
 }
+.dsc-btn-nodisp { display: inline-flex; align-items: center; gap: 7px; background: rgba(120,130,150,.12); border: 1px dashed rgba(148,163,184,.4); color: #94a3b8; cursor: not-allowed; opacity: .85; }
 .dsc-btn-sec:hover {
     border-color: rgba(0,224,255,.9);
     color: #fff;
@@ -397,7 +398,7 @@ body#descargas #content { color:#cbd5e1; }
                     para esta app e instala con confianza.
                 </p>
             </div>
-            <a href="{$apkUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar APK</a>
+            {if $dl_ok_apk}<a href="{$apkUrl}" class="dsc-btn" download>{else}<span class="dsc-btn dsc-btn-nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> En estos momentos no hay versi&oacute;n disponible</span>{/if}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar APK</a>
         </div>
 
         <!-- ══════════ WINDOWS: SETUP RECOMENDADO + PORTABLE ══════════
@@ -427,8 +428,8 @@ body#descargas #content { color:#cbd5e1; }
                     instalador no est&aacute; firmado con certificado de pago.
                 </p>
             </div>
-            <a href="{$setupUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar instalador (Setup)</a>
-            <a href="{$winUrl}" class="dsc-btn-sec" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6"/><path d="M9 17h6"/></svg> Alternativa: launcher portable sin instalar{if $winSize} ({$winSize}){/if}</a>
+            {if $dl_ok_setup}<a href="{$setupUrl}" class="dsc-btn" download>{else}<span class="dsc-btn dsc-btn-nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> En estos momentos no hay versi&oacute;n disponible</span>{/if}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar instalador (Setup)</a>
+            {if $dl_ok_win}<a href="{$winUrl}" class="dsc-btn-sec" download>{else}<span class="dsc-btn-sec dsc-btn-nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> En estos momentos no hay versi&oacute;n disponible</span>{/if}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6"/><path d="M9 17h6"/></svg> Alternativa: launcher portable sin instalar{if $winSize} ({$winSize}){/if}</a>
         </div>
 
         <!-- ══════════ LINUX: BINARIO + INSTALADOR ══════════
@@ -454,8 +455,8 @@ body#descargas #content { color:#cbd5e1; }
                     por usuario. El launcher se auto-actualiza al abrirse.
                 </p>
             </div>
-            <a href="{$linuxUrl}" class="dsc-btn" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 1) Descargar el juego (Linux)</a>
-            <a href="{$linuxShUrl}" class="dsc-btn-sec" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> 2) Descargar instalar-linux.sh{if $linuxShSize} ({$linuxShSize}){/if}</a>
+            {if $dl_ok_linux}<a href="{$linuxUrl}" class="dsc-btn" download>{else}<span class="dsc-btn dsc-btn-nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> En estos momentos no hay versi&oacute;n disponible</span>{/if}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 1) Descargar el juego (Linux)</a>
+            {if $dl_ok_linuxSh}<a href="{$linuxShUrl}" class="dsc-btn-sec" download>{else}<span class="dsc-btn-sec dsc-btn-nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> En estos momentos no hay versi&oacute;n disponible</span>{/if}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> 2) Descargar instalar-linux.sh{if $linuxShSize} ({$linuxShSize}){/if}</a>
         </div>
     </div>
 
@@ -483,7 +484,7 @@ body#descargas #content { color:#cbd5e1; }
                     normal, usa la APK oficial de arriba.
                 </p>
             </div>
-            <a href="{$betaUrl}" class="dsc-btn-beta" download><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar APK BETA</a>
+            {if $dl_ok_beta}<a href="{$betaUrl}" class="dsc-btn-beta" download>{else}<span class="dsc-btn-beta dsc-btn-nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> En estos momentos no hay versi&oacute;n disponible</span>{/if}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar APK BETA</a>
         </div>
     </div>
 

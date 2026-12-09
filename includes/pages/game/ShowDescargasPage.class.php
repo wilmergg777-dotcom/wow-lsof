@@ -34,13 +34,20 @@ class ShowDescargasPage extends AbstractGamePage
         // Sin módulo asociado: siempre disponible para todos los jugadores
         public static $requireModule = 0;
 
+        // v7.21 — ¿existe el fichero en el servidor con ese nombre exacto?
+        private static function _fileOk($ruta)
+        {
+                $abs = ROOT_PATH . $ruta;
+                return (file_exists($abs) && is_file($abs) && filesize($abs) > 0) ? 1 : 0;
+        }
+
         // Valores de respaldo si el servidor no tiene apk/version.json
         private static $DEFAULTS = array(
                 'apkVersion'   => '2.4.4',
                 'apkUrl'       => 'https://astroio.duckdns.org/apk/AstroIO.apk',
                 'winVersion'   => '2.4.11',
-                'setupUrl'     => 'https://astroio.duckdns.org/launcher/AstroIO-Setup-Windows.exe',
-                'winUrl'       => 'https://astroio.duckdns.org/launcher/AstroIO-Launcher-windows.exe',
+                'setupUrl'     => 'https://astroio.duckdns.org/launcher/AstroIO-Setup-Windows',
+                'winUrl'       => 'https://astroio.duckdns.org/launcher/AstroIO-Launcher-windows',
                 'linuxVersion' => '2.4.11',
                 'linuxUrl'     => 'https://astroio.duckdns.org/launcher/AstroIO-Launcher-linux',
         );
@@ -118,7 +125,7 @@ class ShowDescargasPage extends AbstractGamePage
                 // ─────────────────────────────────────────────────────────
                 $data['betaVersion'] = '2.4.8';
                 $data['betaCode']    = '10';
-                $data['betaUrl']     = 'https://astroio.duckdns.org/ProyectX/apk/AstroIO-beta.apk';
+                $data['betaUrl']     = 'apk/AstroIO-beta.apk'; // v7.21: la beta vive en apk/ con nombre fijo
                 $betaJsonFile = ROOT_PATH.'ProyectX/apk/version.json';
                 if (is_file($betaJsonFile)) {
                         $bjson = json_decode((string) @file_get_contents($betaJsonFile), true);
@@ -232,6 +239,17 @@ class ShowDescargasPage extends AbstractGamePage
                 $data['darkmatter'] = isset($this->user['darkmatter']) ? $this->user['darkmatter'] : 0;
                 $data['rank']       = isset($this->user['rank'])       ? $this->user['rank']       : 0;
                 $data['points']     = isset($this->user['points'])     ? $this->user['points']     : 0;
+
+                /* ASTROIO v7.21 — los botones SOLO salen si el fichero existe
+                 * en el servidor con el nombre exacto acordado. Si falta,
+                 * la plantilla muestra "En estos momentos no hay versión
+                 * disponible" en lugar de un enlace roto. */
+                $data['dl_ok_apk']    = self::_fileOk('apk/AstroIO.apk');
+                $data['dl_ok_setup']  = self::_fileOk('launcher/AstroIO-Setup-Windows');
+                $data['dl_ok_win']    = self::_fileOk('launcher/AstroIO-Launcher-windows');
+                $data['dl_ok_linux']  = self::_fileOk('launcher/AstroIO-Launcher-linux');
+                $data['dl_ok_linuxSh'] = self::_fileOk('launcher/instalar-linux.sh');
+                $data['dl_ok_beta']   = self::_fileOk('apk/AstroIO-beta.apk');
 
                 $this->assign($data);
                 $this->display('page.descargas.default.tpl');

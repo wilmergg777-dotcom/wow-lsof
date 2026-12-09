@@ -71,7 +71,7 @@ class ShowDownloadsPage extends AbstractLoginPage
                 $beta = array(
                         'dl_version_beta' => '2.4.8',
                         'dl_code_beta'    => '10',
-                        'dl_url_beta'     => 'ProyectX/apk/AstroIO-beta.apk',
+                        'dl_url_beta'     => 'apk/AstroIO-beta.apk',
                         'dl_ok_beta'      => 0,
                 );
                 $betaJsonRuta = ROOT_PATH.'ProyectX/apk/version.json';
@@ -84,16 +84,12 @@ class ShowDownloadsPage extends AbstractLoginPage
                                 if (!empty($betaJson['versionCode'])) {
                                         $beta['dl_code_beta'] = htmlspecialchars((string) $betaJson['versionCode']);
                                 }
-                                if (!empty($betaJson['url'])) {
-                                        $beta['dl_url_beta'] = (string) $betaJson['url'];
-                                }
+
                         }
                 }
-                $betaFile = ROOT_PATH.'ProyectX/apk/AstroIO-beta.apk';
+                // v7.21 — el botón beta SOLO sale si apk/AstroIO-beta.apk existe
+                $betaFile = ROOT_PATH.'apk/AstroIO-beta.apk';
                 $beta['dl_ok_beta'] = (file_exists($betaFile) && is_file($betaFile) && filesize($betaFile) > 0) ? 1 : 0;
-                if ($beta['dl_ok_beta'] == 0 && !empty($beta['dl_url_beta'])) {
-                        $beta['dl_ok_beta'] = 1; // el .json manda: el canal beta puede estar fuera del raíz
-                }
 
                 $this->assign($disponibles);
                 $this->assign($dlVersion);

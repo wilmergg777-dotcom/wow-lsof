@@ -485,26 +485,6 @@
 
     <div class="astrores_layout">
 
-        {* ================== BALANCE ENERGÉTICO (v7.10: primero, como la referencia) ==================
-           3 tarjetas de datos: Producción / Consumo / Disponible. *}
-        <div class="aui_box astrores_balance">
-            <div class="aui_title"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 L3 14 h9 l-1 8 10-12 h-9 z"/></svg> Balance Energético</div>
-            <div class="astrores_bal_grid">
-                <div class="astrores_bal_stat">
-                    <span class="lbl">Producción</span>
-                    <span class="val astrores_val_pos">{$energyProduction|number}</span>
-                </div>
-                <div class="astrores_bal_stat">
-                    <span class="lbl">Consumo</span>
-                    <span class="val astrores_val_neg">-{$energyConsumption|number}</span>
-                </div>
-                <div class="astrores_bal_stat">
-                    <span class="lbl">Disponible</span>
-                    <span class="val {if $energyAvailable >= 0}astrores_val_pos{else}astrores_val_neg{/if}">{if $energyAvailable > 0}+{/if}{$energyAvailable|number}</span>
-                </div>
-            </div>
-        </div>
-
         {* ================== COLUMNA PRINCIPAL ================== *}
         <div class="astrores_main">
             <div class="aui_box">
@@ -602,6 +582,23 @@
                             <span>
                                 <span class="lbl">Energía</span><br>
                                 <span class="val">{shortly_number($totalProduction.911)}</span>
+                            </span>
+                        </div>
+                        {* v7.21 — NORIO y GERMANIO: produccion por hora en el hueco
+                           que el propietario marco en amarillo (la referencia no tiene
+                           estos recursos, pero sus minas producen igual) *}
+                        <div class="astrores_total_chip">
+                            <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/><path d="M5 12h14"/></svg></span>
+                            <span>
+                                <span class="lbl">Norio/Hora</span><br>
+                                <span class="val">{shortly_number($totalProduction.932)}</span>
+                            </span>
+                        </div>
+                        <div class="astrores_total_chip">
+                            <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7.5 4.4v9.2L12 21l-7.5-4.4V7.4z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                            <span>
+                                <span class="lbl">Germanio/Hora</span><br>
+                                <span class="val">{shortly_number($totalProduction.933)}</span>
                             </span>
                         </div>
                     </div>
