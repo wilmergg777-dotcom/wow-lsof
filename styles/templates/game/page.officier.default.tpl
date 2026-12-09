@@ -915,8 +915,14 @@
 	box-shadow:0 10px 22px rgba(0,0,0,.4)}
 .astroofc_card::before{content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(255,255,255,.07), transparent 45%); pointer-events:none; z-index:0}
 .astroofc_card:hover{transform:translateY(-4px); border-color:rgba(0,240,255,.55)}
-.astroofc_card_img{background:radial-gradient(circle at center, rgba(30,41,59,.5), rgba(0,0,0,.5)); border-bottom:1px solid rgba(143,163,200,.2);
-	display:flex; align-items:center; justify-content:center; overflow:hidden}
+/* v7.15 — el fondo de la tarjeta vuelve a ser COLOR plano: el shorthand
+   "background:" reseteaba background-size/position y hacia que las fotos
+   reales se recortaran mal. Las fotos (gebaeude/601-609.jpg para los
+   oficiales y 701-707.gif para la Tienda de Bonus) cubren SIEMPRE la caja
+   con proporcion (cover + no-repeat): nunca se ven deformadas. */
+.astroofc_card_img{background-color:rgba(10,16,24,.6); border-bottom:1px solid rgba(143,163,200,.2);
+	display:flex; align-items:center; justify-content:center; overflow:hidden;
+	background-size:cover; background-position:center; background-repeat:no-repeat}
 .astroofc_card_svg{width:min(72%,110px); height:auto; filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
 .astroofc_card_title{color:#eaf2ff; font-weight:800}
 .astroofc_card_lvl_badge{background:linear-gradient(90deg,#ffd166,#ffb347); color:#2c1c00; font-weight:900; border-radius:999px}
@@ -1029,8 +1035,12 @@
                         </div>
 
                         <div class="astroofc_card_img"
+                             style="background-image:url('{$dpath}gebaeude/{$ID}.gif');"
                              onclick="return astroofcShowInfo({$ID}, '{$LNG.tech.{$ID}|escape:'javascript'}');">
-                            <svg class="astroofc_card_svg" viewBox="0 0 64 64" role="img" aria-label="{$LNG.tech.{$ID}}"><defs><linearGradient id="ocd{$ID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs><rect x="10" y="6" width="44" height="52" rx="10" fill="url(#ocd{$ID})" stroke="rgba(216,180,254,.6)" stroke-width="2"/><path d="M34 14 L22 36 h9 l-3 14 14-22h-9z" fill="rgba(255,255,255,.92)"/></svg>
+                        {* v7.15 — vuelve la IMAGEN REAL de la Tienda de Bonus
+                           (gebaeude/{$ID}.gif), como la version anterior. Sin
+                           SVG generico: la foto cubre la tarjeta con proporcion
+                           (cover) y el degradado deja el titulo legible. *}
                             <div class="astroofc_card_overlay">
                                 <a class="astroofc_card_title" href="#" onclick="return astroofcShowInfo({$ID}, '{$LNG.tech.{$ID}|escape:'javascript'}');">
                                     {$LNG.tech.{$ID}}
@@ -1171,9 +1181,12 @@
                         <div id="astroofc_desc_{$ID}" style="display:none;">{$LNG.longDescription.{$ID}}</div>
 
                         <div class="astroofc_card_img"
+                             style="background-image:url('{$dpath}gebaeude/{$ID}.jpg');  background-position:center top;"
                              onclick="return astroofcShowInfo({$ID}, '{$LNG.tech.{$ID}|escape:'javascript'}');">
-                            <svg class="astroofc_card_svg" viewBox="0 0 64 64" role="img" aria-label="{$LNG.tech.{$ID}}"><defs><linearGradient id="oco{$ID}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#8a5c10"/></linearGradient></defs><path d="M24 4 h16 l-4 14 h-8 z" fill="#0ea5e9" opacity=".85"/><circle cx="32" cy="38" r="18" fill="url(#oco{$ID})" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M32 26 l3.2 7 7.6 .7 -5.7 5 1.7 7.4 -6.8 -4 -6.8 4 1.7 -7.4 -5.7 -5 7.6 -.7z" fill="rgba(255,255,255,.94)"/></svg>
-
+                        {* v7.15 — vuelve el RETRATO REAL del oficial
+                           (gebaeude/{$ID}.jpg), como la version anterior.
+                           background-position center top: la cabeza del
+                           retrato siempre a la vista y la foto NUNCA se deforma. *}
                             {if $Element.level > 0}
                             <span class="astroofc_card_lvl_badge">{$LNG.of_lvl} {$Element.level}</span>
                             {/if}

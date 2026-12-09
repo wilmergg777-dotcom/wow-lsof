@@ -1,0 +1,78 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.15 (rama: testeo)
+  Peticion del propietario (9/12/2026): en la pagina Oficiales, en la
+  parte de Tienda de Bonus y Oficiales, volver a poner las imagenes
+  que tenia, arreglando el codigo para que se vean BIEN y no se
+  distorsionen. Comprobar antes de entregar el ZIP.
+═════════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+Las tarjetas de la pagina Oficiales ya no mostraban sus fotos reales:
+en su lugar habia un dibujo SVG generico (un rayo en la Tienda de
+Bonus y una estrella en Oficiales). Las fotos reales SIEMPRE estuvieron
+en el servidor:
+  - Tienda de Bonus: styles/theme/gow/gebaeude/701.gif ... 707.gif
+  - Oficiales:       styles/theme/gow/gebaeude/601.jpg ... 609.jpg
+Ademas, el bloque de estilo WAR-3D de la plantilla usaba el atajo
+"background:" (shorthand) que RESETEABA background-size y
+background-position: si se ponia una foto, se recortaba mal (se veia
+mal / "deformada" al no respetar la caja).
+
+COMO QUEDA AHORA
+════════════════
+1) VUELVEN LAS FOTOS REALES
+   - Tarjetas de la Tienda de Bonus:
+       style="background-image:url('{$dpath}gebaeude/{$ID}.gif');"
+   - Tarjetas de Oficiales:
+       style="background-image:url('{$dpath}gebaeude/{$ID}.jpg');
+              background-position:center top;"
+     (center top = la CABEZA del retrato siempre a la vista; comprobado
+      con las fotos reales 601-609, que son retratos verticales)
+   Los SVG genericos se quitan de las dos secciones.
+
+2) FOTOS SIEMPRE PROPORCIONADAS (SIN DEFORMAR)
+   El CSS de .astroofc_card_img ahora pone el fondo como COLOR plano
+   (ya no el shorthand "background:") y fija SIEMPRE:
+       background-size: cover          -> la foto llena la caja sin
+                                          deformarse (solo recorta)
+       background-position: center     -> bonus (cubos cuadrados)
+       background-position: center top -> oficiales (retratos)
+       background-repeat: no-repeat
+   El degradado oscuro de abajo (overlay) se conserva para que el
+   titulo se lea bien sobre la foto. El clic (astroofcShowInfo) y la
+   insignia de nivel siguen igual.
+
+3) MISTICOS
+   Los Misticos NO tenian fotos reales en el juego (ni la version
+   antigua las tenia: usaban iconos). Se dejan como estan, con sus
+   iconos por elemento (FIRE, WATER, EARTH...).
+
+PRUEBA DE RENDER (hecha antes de entregar, como pide el propietario)
+════════════════════════════════════════════════════════════════════
+Render real (Playwright/Chromium) con el CSS completo de la plantilla
+y las FOTOS REALES del tema (701-703.gif y 601-603.jpg), midiendo cada
+tarjeta en PC (1280px) y movil (390px):
+
+  ANTES:  tarjetas con SVG generico (rayo / estrella), sin fotos
+  AHORA:  6 tarjetas medidas en las 2 anchuras:
+          - background-image cargada (gebaeude/701..703.gif y 601..603.jpg)
+          - background-size: cover (proporcion garantizada)
+          - position center (bonus) / center top (oficiales)
+          - repeat: no-repeat, 0 SVGs dentro de la foto
+          RESULTADO: TODO OK en las 2 anchuras
+  Capturas incluidas en la entrega (preview_v7.15_*.png).
+
+ARCHIVO TOCADO (1)
+══════════════════
+  styles/templates/game/page.officier.default.tpl
+    - tarjeta Tienda de Bonus: foto real + comentario v7.15
+    - tarjeta Oficiales: retrato real + center top + comentario v7.15
+    - CSS .astroofc_card_img: color + cover/center/no-repeat (v7.15)
+
+DESPUES DE COPIAR
+═════════════════
+1. En el PC: refresca con Ctrl+F5.
+2. En el MOVIL: cierra y vuelve a abrir el navegador (o borra cache).
+3. Entra en Oficiales: la Tienda de Bonus muestra los cofres reales y
+   los Oficiales sus retratos, todos sin deformar.
