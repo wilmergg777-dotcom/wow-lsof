@@ -413,8 +413,8 @@ html, body {
 
 .traveler-container { position: absolute; top: 50%; left: 3%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 3; transition: left 1s linear; cursor: help; }
 .traveler-ship { font-size: 18px; line-height: 1; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)); }
-/* v7.25: la nave que va ENCIMA del tiempo de vuelo (SVG visible) */
-.traveler-ship-img svg { width: 22px; height: 22px; display: block; color: #e8f6ff; }
+/* v7.27: la nave que va ENCIMA del tiempo de vuelo (GIF real del juego) */
+.traveler-ship-img img { width: 26px; height: 26px; display: block; filter: drop-shadow(0 0 6px rgba(140, 220, 255, 0.5)); }
 .traveler-ship-img { margin-bottom: 1px; }
 .is-incoming .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-red)); }
 .is-expedition .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-cyan)); }
@@ -1225,7 +1225,7 @@ html, body {
     .planet-icon { font-size: 14px; }
     .traveler-ship { font-size: 16px; }
     .planet-img { width: 24px; height: 24px; }
-    .traveler-ship-img svg { width: 18px; height: 18px; }
+    .traveler-ship-img img { width: 20px; height: 20px; }
     .planet-name { font-size: 6px; }
     .planet-coords { font-size: 7px; }
     .traveler-timer { font-size: 7px; padding: 0px 2px; margin-top: 0px; }
@@ -1645,22 +1645,19 @@ html, body {
                             {assign var="destImg" value=$dpath|cat:"planeten/normaltempplanet04.jpg"}
                         {/if}
 
-                        {* v7.25: imagen de la nave que va ENCIMA del tiempo de vuelo,
-                           distinta por tipo de misión (SVG del propio juego) *}
-                        {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg>'}
+                        {* v7.27: GIF REAL DE NAVE del juego (gebaeude/XXX.gif) encima
+                           del tiempo de vuelo — la estetica de la misión volando de
+                           la version base: cada misión vuela con su nave *}
+                        {assign var="shipGif" value="203"} {* Carguero: transporte/despliegue/regreso *}
                         {if $fleet.mission == 1 || $fleet.mission == 2 || ($fleet.mission >= 20 && $fleet.mission <= 23)}
-                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>'}
+                            {assign var="shipGif" value="204"} {* Cruzero: ataque *}
                         {elseif $fleet.mission == 15}
-                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="m16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>'}
-                        {elseif $fleet.mission == 8}
-                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'}
+                            {assign var="shipGif" value="210"} {* Reciclador: expedición *}
                         {elseif $fleet.mission == 6}
-                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'}
-                        {elseif $fleet.mission == 4}
-                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>'}
+                            {assign var="shipGif" value="205"} {* Sonda: espionaje *}
                         {/if}
                         {if $fleet.state == 1}
-                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="M21 3v4"/><path d="M9 12h12"/><path d="M17 16h4"/><path d="M13 8h8"/></svg>'}
+                            {assign var="shipGif" value="203"} {* Regreso: carguero *}
                         {/if}
 
                         <div class="fleet-card {$fleetClass}">
@@ -1690,7 +1687,7 @@ html, body {
                                          data-fleet-id="{$fleet.id}"
                                          data-fleet-total-time="{$fleet.resttime}"
                                          data-fleet-state="{$fleet.state|default:0}">
-                                        <div class="traveler-ship traveler-ship-img">{$shipImgSvg}</div>
+                                        <div class="traveler-ship traveler-ship-img"><img src="{$dpath}gebaeude/{$shipGif}.gif" alt="" width="26" height="26"></div>
                                         <div class="traveler-timer" id="timer_{$index}">
                                             {pretty_fly_time({$fleet.resttime})}
                                         </div>

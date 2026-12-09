@@ -198,6 +198,14 @@
     margin: 8px 0 12px 0;
     letter-spacing: 0.5px;
 }
+/* v7.27: nave GIF real del juego volando junto a ORIGEN/DESTINO */
+.astroft_destino_badge .astroft_navimg {
+    width: 26px;
+    height: 26px;
+    vertical-align: middle;
+    margin-right: 6px;
+    filter: drop-shadow(0 0 6px rgba(0, 204, 255, 0.5));
+}
 
 /* ====== Tabla estilo "Nueva Misión" ====== */
 .astroft_fleet_table {
@@ -736,7 +744,7 @@
             <p>Todas las flotas de los planetas seleccionados se enviarán al planeta donde estás ubicado.</p>
 
             <div class="astroft_destino_badge">
-                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirFlotas">
@@ -824,7 +832,7 @@
             <p>Todos los recursos de los planetas seleccionados se enviarán al planeta donde estás ubicado.</p>
 
             <div class="astroft_destino_badge">
-                <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirRecursos">
@@ -946,7 +954,7 @@
 
             {if $distribuir_info.origen && $distribuir_info.destinos}
                 <div class="astroft_destino_badge">
-                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                    <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
                 </div>
 
                 <div class="astroft_dist_info">
@@ -1091,7 +1099,7 @@
                 <p>Envía múltiples misiones de expedición con un solo clic. Las naves se reparten automáticamente entre las expediciones.</p>
 
                 <div class="astroft_destino_badge">
-                    <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                    <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
                 </div>
 
                 {if $multi_exped_info.slots_libres > 0}
