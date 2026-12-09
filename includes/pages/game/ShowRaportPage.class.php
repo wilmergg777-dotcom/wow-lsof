@@ -124,11 +124,13 @@ class ShowRaportPage extends AbstractGamePage
 			':reportID'	=> $RID
 		));
 
-		$Info		= array($reportData["attacker"], $reportData["defender"]);
-		
+		// v7.33 — el chequeo ANTES de usar el array (evita warning PHP 8
+		// "array offset on null" cuando el rid no existe).
 		if(!isset($reportData)) {
 			$this->printMessage($LNG['sys_raport_not_found']);
 		}
+		
+		$Info		= array($reportData["attacker"], $reportData["defender"]);
 		
 		$combatReport			= unserialize($reportData['raport']);
 		$combatReport['time']	= _date($LNG['php_tdformat'], $combatReport['time'], $USER['timezone']);
@@ -206,11 +208,52 @@ class ShowRaportPage extends AbstractGamePage
 			$buffInfo = ClimaEngine::getBuffInfo($buffId);
 		}
 		
+		// v7.33 — BOTÓN DE REVANCHA: enlace de re-ataque para los PARTICIPANTES
+		// del combate (permisos ya validados arriba):
+		//   · quien atacó → "Revancha" contra las coordenadas del defensor.
+		//   · quien defendió → "Contraataque" contra las coordenadas del atacante.
+		$revancha = array();
+		try {
+			$idsAtaque  = array_filter(array_map('intval', explode(',', (string)$reportData['attacker'])));
+			$idsDefensa = array_filter(array_map('intval', explode(',', (string)$reportData['defender'])));
+			if (!empty($idsAtaque) && !empty($idsDefensa)) {
+				$koordsDe = function($ids) use ($combatReport) {
+					foreach ($ids as $pid) {
+						if (isset($combatReport['players'][$pid]['koords'])) {
+							return $combatReport['players'][$pid]['koords'];
+						}
+					}
+					return null;
+				};
+				$koAtacante = $koordsDe($idsAtaque);
+				$koObjetivo = $koordsDe($idsDefensa);
+				// v7.33 — el tipo 2 (escombros) no es atacable: se fuerza a planeta (1)
+				$tipoFila   = function($ko) {
+					$tipo = (is_array($ko) && isset($ko[3]) && (int)$ko[3] > 0) ? (int)$ko[3] : 1;
+					return ($tipo === 2) ? 1 : $tipo;
+				};
+				$textoRe    = isset($LNG['rb_revancha']) ? $LNG['rb_revancha'] : 'Revancha';
+				$textoCon   = isset($LNG['rb_contraataque']) ? $LNG['rb_contraataque'] : 'Contraataque';
+				if (is_array($koObjetivo) && in_array($USER['id'], $idsAtaque)) {
+					$revancha = array('texto' => $textoRe, 'url' =>
+						'game.php?page=fleetTable&galaxy='.(int)$koObjetivo[0].'&system='.(int)$koObjetivo[1]
+						.'&planet='.(int)$koObjetivo[2].'&planettype='.$tipoFila($koObjetivo).'&target_mission=1');
+				} elseif (is_array($koAtacante) && in_array($USER['id'], $idsDefensa)) {
+					$revancha = array('texto' => $textoCon, 'url' =>
+						'game.php?page=fleetTable&galaxy='.(int)$koAtacante[0].'&system='.(int)$koAtacante[1]
+						.'&planet='.(int)$koAtacante[2].'&planettype='.$tipoFila($koAtacante).'&target_mission=1');
+				}
+			}
+		} catch (Throwable $e) {
+			$revancha = array();   // nunca romper el reporte por la revancha
+		}
+
 		$this->assign(array(
 			'Raporter'	=> $combatReport, // typo heredado
 			'Raport'	=> $combatReport,
 			'climaInfo'	=> $climaInfo, // ASTROIO
 			'buffInfo'	=> $buffInfo,  // ASTROIO
+			'revancha'	=> $revancha,  // v7.33
 			'pageTitle'	=> $LNG['sys_mess_attack_report']
 		));
 		

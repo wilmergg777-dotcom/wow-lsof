@@ -1,0 +1,100 @@
+2026-12-09 23:22:03,594 - baneo - INFO - ✅ Archivo de baneos globales inicializado
+2026-12-09 23:22:03,693 - tickets - INFO - ✅ Archivo de tickets inicializado
+2026-12-09 23:22:03,708 - noticia - INFO - ✅ Archivo de noticias inicializado: data/noticias_global.json
+2026-12-09 23:22:03,708 - noticia - INFO - ✅ Archivos de noticias inicializados
+2026-12-09 23:22:03,747 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:03,753 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:03,758 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:03,762 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,156 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,160 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,183 - calculos - WARNING - ⚠️ [calculos] PESOS_NAVES_GUERRA no disponible, usando dict vacío
+2026-12-09 23:22:04,184 - calculos - WARNING - ⚠️ [calculos] flota no disponible: cannot import name 'abreviar_numero' from 'utils' (/home/z/my-project/wow-lsof/utils.py)
+2026-12-09 23:22:04,397 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,399 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,408 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,409 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,415 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,425 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,467 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,484 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,490 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,495 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,498 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,501 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,504 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,505 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,507 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,508 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,510 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,511 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,513 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,515 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,516 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,518 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,519 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,521 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,522 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,524 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,525 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,527 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,529 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,537 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,573 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:04,625 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:22:05,061 - UltimateXnova - INFO - ✅ Logging configurado con colores
+2026-12-09 23:24:25,472 - procesador - WARNING - ⚠️ Módulo ataque no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,472 - procesador - WARNING - ⚠️ Módulo expedicion no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,472 - procesador - WARNING - ⚠️ Módulo transporte no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,472 - procesador - WARNING - ⚠️ Módulo despliegue no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,472 - procesador - WARNING - ⚠️ Módulo misiones_luna no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,472 - procesador - WARNING - ⚠️ Módulo recolector no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,476 - UltimateXnova - INFO - ✅ Logging configurado con colores
+2026-12-09 23:24:25,480 - mercado - INFO - ✅ Sistema de lunas disponible para el mercado
+2026-12-09 23:24:25,483 - mercado - INFO - ✅ CONFIG_NAVES cargado correctamente: 21 naves
+2026-12-09 23:24:25,484 - mercado - INFO - ✅ CONFIG_DEFENSAS cargado correctamente: 18 defensas
+2026-12-09 23:24:25,485 - UltimateXnova - INFO - ✅ defensa.py cargado con handlers completos
+2026-12-09 23:24:25,486 - UltimateXnova - INFO - ✅ investigaciones.py cargado con handlers completos
+2026-12-09 23:24:25,487 - UltimateXnova - INFO - ✅ Alianza cargado correctamente
+2026-12-09 23:24:25,487 - UltimateXnova - INFO - ✅ Puntuación/Ranking cargado correctamente
+2026-12-09 23:24:25,488 - UltimateXnova - WARNING - ⚠️ Nuevo sistema de misiones y guerra no disponible: No module named 'sistema_misiones'
+2026-12-09 23:24:25,488 - UltimateXnova - WARNING - ⚠️ Sistema de guerra avanzada no disponible: cannot import name 'war_menu' from 'guerra' (/home/z/my-project/wow-lsof/guerra.py)
+2026-12-09 23:24:25,488 - UltimateXnova - INFO - ✅ Admin guerra cargado correctamente
+2026-12-09 23:24:25,488 - UltimateXnova - WARNING - ⚠️ Nuevos módulos de misiones no disponibles: No module named 'sistema_misiones'
+2026-12-09 23:24:25,490 - UltimateXnova - INFO - ✅ Sistema de tiempo real cargado correctamente
+2026-12-09 23:24:25,555 - sync_manager - INFO - ✅ .gitignore actualizado: data/ COMPLETAMENTE ignorado (incluye themas_file_ids.json).
+2026-12-09 23:24:25,557 - sync_manager - INFO - ℹ️ data/themas_file_ids.json no estaba trackeado en Git (correcto).
+2026-12-09 23:24:25,558 - sync_manager - INFO - ℹ️ No hay archivos de data/ trackeados en Git (correcto).
+2026-12-09 23:24:25,559 - banco_principal - INFO - ✅ requiere_login/requiere_admin importados de auth_system
+2026-12-09 23:24:25,562 - banco_principal - WARNING - ⚠️ continuar_pendientes no disponible: cannot import name 'obtener_pendientes' from partially initialized module 'banco_principal' (most likely due to a circular import) (/home/z/my-project/wow-lsof/banco_principal.py). Definiré dummies.
+2026-12-09 23:24:25,562 - banco_principal - INFO - ✅ admin_guerra importado en banco_principal para control de retiros
+2026-12-09 23:24:25,567 - banco_principal - INFO - ✅ banco_conversion importado correctamente
+2026-12-09 23:24:25,567 - UltimateXnova - INFO - ✅ Panel admin cargado correctamente
+2026-12-09 23:24:25,567 - UltimateXnova - INFO - ✅ Admin anuncios cargado correctamente
+2026-12-09 23:24:25,568 - UltimateXnova - INFO - ✅ Admin monedas cargado correctamente
+2026-12-09 23:24:25,568 - UltimateXnova - INFO - ✅ Admin recursos cargado correctamente
+2026-12-09 23:24:25,569 - UltimateXnova - INFO - ✅ Admin edificios cargado correctamente
+2026-12-09 23:24:25,569 - UltimateXnova - INFO - ✅ Admin flota cargado correctamente
+2026-12-09 23:24:25,570 - UltimateXnova - INFO - ✅ Admin defensa cargado correctamente
+2026-12-09 23:24:25,570 - UltimateXnova - INFO - ✅ Admin investigaciones cargado correctamente
+2026-12-09 23:24:25,571 - tickets - INFO - ✅ Archivo de tickets inicializado
+2026-12-09 23:24:25,572 - noticia - INFO - ✅ Archivo de noticias inicializado: data/noticias_global.json
+2026-12-09 23:24:25,572 - noticia - INFO - ✅ Archivos de noticias inicializados
+2026-12-09 23:24:25,573 - UltimateXnova - INFO - ✅ Comerciante cargado correctamente
+2026-12-09 23:24:25,573 - UltimateXnova - INFO - ✅ Banco principal cargado correctamente
+2026-12-09 23:24:25,580 - UltimateXnova - INFO - ✅ Módulo de inversión cargado correctamente
+2026-12-09 23:24:25,580 - banco_retiro - INFO - ✅ admin_guerra importado en banco_retiro para control de retiros
+2026-12-09 23:24:25,580 - UltimateXnova - INFO - ✅ Módulo de retiro cargado correctamente
+2026-12-09 23:24:25,581 - UltimateXnova - INFO - ✅ Módulo continuar_pendientes cargado correctamente
+2026-12-09 23:24:25,581 - UltimateXnova - INFO - ✅ Luna cargado correctamente
+2026-12-09 23:24:25,581 - UltimateXnova - WARNING - ⚠️ Espionaje no disponible: No module named 'espionaje'
+2026-12-09 23:24:25,586 - UltimateXnova - WARNING - ⚠️ Recolector de escombros no disponible: cannot import name 'obtener_conversation_handlers_recolector' from 'recolector' (/home/z/my-project/wow-lsof/recolector.py)
+2026-12-09 23:24:25,586 - UltimateXnova - WARNING - ⚠️ Extracción de MO no disponible: cannot import name 'extraccion_callback_handler' from 'misiones_luna' (/home/z/my-project/wow-lsof/misiones_luna.py)
+2026-12-09 23:24:25,598 - UltimateXnova - INFO - ✅ Sistema de rifas cargado correctamente
+2026-12-09 23:24:25,598 - UltimateXnova - INFO - ✅ Módulo de reinicio automático cargado
+2026-12-09 23:24:25,598 - UltimateXnova - INFO - ✅ Sincronización con GitHub cargada correctamente
+2026-12-09 23:24:25,598 - UltimateXnova - INFO - ✅ Pase de Batalla cargado correctamente
+2026-12-09 23:24:25,606 - callback_handler - INFO - ✅ admin_guerra importado correctamente en callback_handler
+2026-12-09 23:24:25,606 - callback_handler - INFO - ✅ admin_anuncios importado correctamente en callback_handler
+2026-12-09 23:24:25,606 - callback_handler - INFO - ✅ Alianza importada correctamente en callback_handler
+2026-12-09 23:24:25,612 - calculos - WARNING - ⚠️ [calculos] PESOS_NAVES_GUERRA no disponible, usando dict vacío

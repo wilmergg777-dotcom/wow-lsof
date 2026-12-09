@@ -41,7 +41,21 @@ class MissionCaseColonisation extends MissionFunctions implements Mission
 		$isPositionFree	= PlayerUtil::isPositionFree($this->_fleet['fleet_universe'], $this->_fleet['fleet_end_galaxy'],
 			$this->_fleet['fleet_end_system'], $this->_fleet['fleet_end_planet']);
 
-		if (!$isPositionFree || !$checkPosition)
+		// v7.33 — Defensa en profundidad: la colonización exige el oficial
+		// CARTÓGRAFO (620) nivel 1+. Si no está contratado, la flota regresa
+		// sin fundar colonia (mensaje claro al jugador).
+		global $resource;
+		$colCartografo	= isset($resource[620]) ? $resource[620] : '';
+		$cartografoOk	= ($colCartografo !== '' && isset($senderUser[$colCartografo]) && (int)$senderUser[$colCartografo] >= 1);
+
+		if (!$cartografoOk)
+		{
+			$message = sprintf(isset($LNG['sys_colo_no_officer'])
+				? $LNG['sys_colo_no_officer']
+				: 'La colonización de %s fracasó: necesitas el oficial Cartógrafo (nivel 1+).', GetTargetAddressLink($this->_fleet, ''));
+			$this->setState(FLEET_RETURN);
+		}
+		elseif (!$isPositionFree || !$checkPosition)
 		{
 			$message = sprintf($LNG['sys_colo_notfree'], GetTargetAddressLink($this->_fleet, ''));
 		}

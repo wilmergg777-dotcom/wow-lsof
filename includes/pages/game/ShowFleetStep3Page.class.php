@@ -325,6 +325,18 @@ class ShowFleetStep3Page extends AbstractGamePage
 
                 if ($targetMission == 7)
                 {
+                        // v7.33 — La colonización requiere el oficial CARTÓGRAFO
+                        // (620) contratado (nivel 1+). Sin él la misión NO se envía.
+                        $colCartografo = isset($resource[620]) ? $resource[620] : '';
+                        if ($colCartografo === '' || (int)($USER[$colCartografo] ?? 0) < 1) {
+                                $this->printMessage(isset($LNG['fl_colo_no_officer'])
+                                        ? $LNG['fl_colo_no_officer']
+                                        : 'La colonizacion requiere el oficial Cartografo (nivel 1+).', array(array(
+                                        'label' => $LNG['sys_back'],
+                                        'url'   => 'game.php?page=fleet1'
+                                )));
+                        }
+
                         if (!empty($targetPlanetData)) {
                                 $this->printMessage($LNG['fl_target_exists'], array(array(
                                         'label' => $LNG['sys_back'],

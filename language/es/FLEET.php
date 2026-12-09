@@ -85,6 +85,12 @@ $LNG['sys_colo_allisok'] 					= "El colonizador llega a las coordenadas %s. Los 
 $LNG['sys_colo_badpos']  					= "El colonizador llega a las coordenadas %s. No es posible colonizar aquí, tus coloniazdores, descepcionados, emprenden el viaje de retorno.";
 $LNG['sys_colo_notfree'] 					= "El colonizador llega a las coordenadas %s. Cuando tus coloniazadores llegaron a las cordenadas se encontraron con otra colonia ya desarrollada. Totalmente desmoralizados emprenden el viaje de retorno.";
 $LNG['sys_colo_notech'] 					= 'El colonizador llega a las coordenadas %s. Cuando los colonos se acercaron al planeta, encontraron que su equipo no es el adecuado para las condiciones climáticas imperantes y primero tendrian que evolucionar las Tecnologías. Decepcionados, los colonos emprenden el viaje de retorno.';
+$LNG['sys_colo_no_officer'] 					= 'El colonizador llega a las coordenadas %s. La colonización requiere el oficial <b>Cartógrafo</b> contratado (nivel 1 o superior): la flota regresa sin fundar colonia.';
+$LNG['sys_loot_title'] 						= 'Saqueo';
+$LNG['rb_revancha'] 						= '⚔️ Revancha';
+$LNG['rb_contraataque'] 					= '⚔️ Contraataque';
+$LNG['fl_colo_no_officer'] 					= '🔒 Para colonizar necesitas el oficial <b>Cartógrafo</b> (nivel 1 o superior). Contrátalo en Oficiales e inténtalo de nuevo.';
+
 
 $LNG['sys_expe_report'] 					= "Reporte de expedición";
 $LNG['sys_recy_report'] 					= "Reporte de reciclaje";

@@ -196,25 +196,34 @@ class FlyingFleetHandler
 								// Enrutar según tipo de fantasma
 								// - 'boss'    → Torneo del Devorador (ataque)
 								// - 'bastion' → Bastión Asediado (refuerzo)
+								// - 'asteroid'→ v7.33: NO se redirige. El asteroide PVE se
+								//   combate con el MOTOR NATIVO (MissionCaseAttack), cuyo
+								//   hook AsteroidPveHelper::onAttackResolved() marca el NPC
+								//   derrotado y programa su regeneración. Redirigirlo a
+								//   PveEmpire rompía el ciclo del NPC (nunca se derrotaba).
 								// - resto     → MissionCasePveEmpire (Imperio/Crisis)
+								$missionName = '';
 								if ($ghostType === 'boss') {
 									$missionName = 'MissionCasePveBossTournament';
 								} elseif ($ghostType === 'bastion') {
 									$missionName = 'MissionCasePveBastion';
-								} else {
+								} elseif ($ghostType !== 'asteroid') {
 									$missionName = 'MissionCasePveEmpire';
 								}
 
-								$path = 'includes/classes/missions/' . $missionName . '.class.php';
-								if (file_exists(ROOT_PATH . $path)) {
-									require_once $path;
+								if ($missionName !== '') {
+									$path = 'includes/classes/missions/' . $missionName . '.class.php';
+									if (file_exists(ROOT_PATH . $path)) {
+										require_once $path;
 
-									/** @var Mission $missionObj */
-									$missionObj = new $missionName($fleetRow);
-									$missionObj->TargetEvent();
+										/** @var Mission $missionObj */
+										$missionObj = new $missionName($fleetRow);
+										$missionObj->TargetEvent();
 
-									continue;
+										continue;
+									}
 								}
+								// asteroid: sin redirección → despacho nativo de abajo
 							}
 						}
 					}

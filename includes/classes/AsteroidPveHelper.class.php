@@ -368,7 +368,21 @@ class AsteroidPveHelper
             'buildings' => array(),
         );
 
-        $ghost = PVEGhostHelper::createGhostForAsteroid($spawnId, $ghostData);
+        // v7.33 — Atomicidad del spawn: si el fantasma no se crea (duplicado,
+        // excepción), se elimina la fila de spawn AHORA. Sin esto, la fila
+        // quedaba con ghost_planet_id = 0 mostrando "Flota NPC activa" sobre
+        // una posición sin planeta hasta que la expiraba el cron (48 h).
+        try {
+            $ghost = PVEGhostHelper::createGhostForAsteroid($spawnId, $ghostData);
+        } catch (Throwable $e) {
+            $ghost = null;
+            self::log('spawnOne: excepción creando fantasma spawn #'.$spawnId.': '.$e->getMessage());
+        }
+        if (empty($ghost) || empty($ghost['planet_id'])) {
+            $db->delete("DELETE FROM %%ASTEROID_PVE_SPAWN%% WHERE id = :id", array(':id' => (int) $spawnId));
+            self::log('spawnOne: fantasma no creado — fila de spawn #'.$spawnId.' eliminada (atómico)');
+            return false;
+        }
 
         // 3) Núcleo de escombros del asteroide (se recoge con misión 8)
         $db->update(
@@ -425,8 +439,15 @@ class AsteroidPveHelper
         // 1) Expiración (48h) y limpieza de huérfanos
         foreach ($spawns as $spawn) {
             $expired  = ((int) $spawn['expires_at'] <= $now);
-            $orphan   = ((int) $spawn['ghost_planet_id'] > 0
-                        && empty(self::planetExists((int) $spawn['ghost_planet_id'])));
+            // v7.33 — huérfano REAL = sin fantasma: o la fila nunca llegó a
+            // crearlo (ghost_planet_id = 0 porque falló createGhostForAsteroid)
+            // o el fantasma fue destruido. Antes solo se limpiaba el 2º caso y
+            // las filas con ghost_planet_id = 0 mostraban "Flota NPC activa"
+            // sobre una posición sin planeta durante 48h (espionaje = informe
+            // de campos, ataque = sin objetivo).
+            $orphan   = ((int) $spawn['ghost_planet_id'] === 0
+                        || ((int) $spawn['ghost_planet_id'] > 0
+                            && empty(self::planetExists((int) $spawn['ghost_planet_id']))));
 
             if ($expired || $orphan) {
                 // Si aún hay flotas volando hacia el asteroide, se espera al

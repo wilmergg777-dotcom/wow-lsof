@@ -73,6 +73,12 @@ $LNG['sys_colo_mess_from'] 					= "Colonisation";
 $LNG['sys_colo_mess_report'] 				= "Colonisation report";
 $LNG['sys_colo_defaultname'] 				= "Colony";
 $LNG['sys_colo_notech'] 					= 'One of your fleets reached the coordinates %s. When your settlers approached the planet, they had to determine that their equipment still not for the prevailing climate was suitable and must be developed first. Disappointed, the settlers returned.';
+$LNG['sys_colo_no_officer'] 					= 'The colonizer arrives at %s. Colonization requires the <b>Cartographer</b> officer (level 1+): the fleet returns without founding a colony.';
+$LNG['sys_loot_title'] 						= 'Loot';
+$LNG['rb_revancha'] 						= 'Revenge attack';
+$LNG['rb_contraataque'] 					= 'Counter-attack';
+$LNG['fl_colo_no_officer'] 					= '🔒 To colonize you need the <b>Cartographer</b> officer (level 1+). Hire him in Officers and try again.';
+
 $LNG['sys_colo_arrival'] 					= "";
 $LNG['sys_colo_maxcolo'] 					= "One of your fleets reaches the coordinates %s. Ssettlement is not possible as you can only have %d planets. ";
 $LNG['sys_colo_allisok'] 					= "One of your fleets reaches the coordinates %s. The settlers start to colonise the new planet.";

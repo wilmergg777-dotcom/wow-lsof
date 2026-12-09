@@ -103,8 +103,28 @@ class MissionCaseSpy extends MissionFunctions implements Mission
                 // la sonda vuelve a casa.
                 // ============================================
                 if (empty($this->_fleet['fleet_end_id'])) {
-                        $this->emptyPositionReport();
-                        return;
+                        // v7.33 — La flota se guardó con fleet_end_id = 0 (posición
+                        // "vacía"), pero puede EXISTIR un planeta real en esas
+                        // coordenadas ahora (p. ej. un FANTASMA PVE creado después
+                        // de salir la sonda). Se resuelve por coordenadas y se espía
+                        // con el flujo NORMAL: el reporte muestra campos + flota real.
+                        $planetaReal = $db->selectSingle(
+                                'SELECT id, id_owner FROM %%PLANETS%% WHERE universe = :uni AND galaxy = :g AND system = :s AND planet = :p AND planet_type = :t AND destruyed = 0 LIMIT 1;',
+                                array(
+                                        ':uni'  => $this->_fleet['fleet_universe'],
+                                        ':g'    => $this->_fleet['fleet_end_galaxy'],
+                                        ':s'    => $this->_fleet['fleet_end_system'],
+                                        ':p'    => $this->_fleet['fleet_end_planet'],
+                                        ':t'    => $this->_fleet['fleet_end_type'],
+                                )
+                        );
+                        if (!empty($planetaReal)) {
+                                $this->_fleet['fleet_end_id']        = (int)$planetaReal['id'];
+                                $this->_fleet['fleet_target_owner']  = (int)$planetaReal['id_owner'];
+                        } else {
+                                $this->emptyPositionReport();
+                                return;
+                        }
                 }
                 // ============================================
 

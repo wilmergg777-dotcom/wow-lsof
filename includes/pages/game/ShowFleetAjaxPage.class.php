@@ -105,14 +105,23 @@ class ShowFleetAjaxPage extends AbstractGamePage
                                                 $this->sendData(618, $LNG['fa_not_spy_yourself']);
                                         }
 
-                                        // La posición debe estar realmente libre
-                                        $posOccupied = $db->selectSingle(
-                                                "SELECT id FROM %%PLANETS%% WHERE galaxy = :g AND system = :s AND planet = :p AND planet_type = 1 AND destruyed = 0 LIMIT 1",
+                                        // v2.4.16 + v7.33 — La posición debe estar "libre", PERO si
+                                        // existe un PLANETA REAL ahí (p. ej. un FANTASMA PVE creado
+                                        // para un NPC de asteroides/boss), se espia ESE planeta con el
+                                        // flujo NORMAL: el reporte muestra su flota real en vez del
+                                        // informe de campos vacíos. Este resolve va ANTES del check
+                                        // del Cartógrafo: espionaje de planetas existentes no lo exige.
+                                        $posPlanet = $db->selectSingle(
+                                                "SELECT id, id_owner FROM %%PLANETS%% WHERE galaxy = :g AND system = :s AND planet = :p AND planet_type = 1 AND destruyed = 0 LIMIT 1",
                                                 array(':g' => $spyGalaxy, ':s' => $spySystem, ':p' => $spyPlanet)
                                         );
-                                        if (!empty($posOccupied)) {
-                                                $this->sendData(601, $LNG['fa_planet_not_exist']);
+                                        if (!empty($posPlanet)) {
+                                                $planetID   = (int)$posPlanet['id'];
+                                                $isEmptySpy = false;
+                                                break;   // flujo normal de espionaje (resuelve targetData abajo)
                                         }
+                                        // Posición realmente libre: continúa el flujo de posición vacía
+                                        // (requiere Cartógrafo y genera el informe de campos).
 
                                         // v2.4.16 — Sondear posiciones SIN colonizar SOLO con
                                         // el oficial Cartógrafo (620) contratado (nivel 1+).
@@ -284,11 +293,17 @@ class ShowFleetAjaxPage extends AbstractGamePage
 
                         $IsNoobProtec   = CheckNoobProtec($USER, $targetData, $targetData);
 
-                        if ($IsNoobProtec['NoobPlayer']) {
+                        // v7.33 — Los FANTASMAS PVE (id_owner >= 900000000) no son
+                        // jugadores: no tienen estadísticas, así que la protección
+                        // novato NO debe bloquear su espionaje (misma regla que ya
+                        // aplica el envío de ataque en ShowFleetStep3Page).
+                        $esFantasmaPve = isset($targetData['id_owner']) && (int)$targetData['id_owner'] >= 900000000;
+
+                        if (!$esFantasmaPve && $IsNoobProtec['NoobPlayer']) {
                                 $this->sendData(603, $LNG['fa_week_player']);
                         }
 
-                        if ($IsNoobProtec['StrongPlayer']) {
+                        if (!$esFantasmaPve && $IsNoobProtec['StrongPlayer']) {
                                 $this->sendData(604, $LNG['fa_strong_player']);
                         }
 

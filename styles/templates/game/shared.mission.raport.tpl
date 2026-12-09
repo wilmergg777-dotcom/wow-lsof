@@ -632,7 +632,7 @@
                                 {if isset($Info)}
                                     ([XX:XX:XX])
                                 {else}
-                                    ([{$PlayerInfo.koords[0]}:{$PlayerInfo.koords[1]}:{$PlayerInfo.koords[2]}]{if isset($PlayerInfo.koords[3])} ({$LNG.type_planet_short[$PlayerInfo.koords[3]]}){/if})
+                                    ([{$PlayerInfo.koords[0]}:{$PlayerInfo.koords[1]}:{$PlayerInfo.koords[2]}]{if isset($PlayerInfo.koords[3])} ({$LNG["type_planet_short_{$PlayerInfo.koords[3]}"]}){/if})
                                 {/if}
                             </span>
                             <span class="astrorap_toggle">+</span>
@@ -762,7 +762,7 @@
         {* 4. Tarjeta: Saqueo (Botín) - Forzada al centro de la segunda fila *}
         <div class="astrorap_stat_card card-loot">
             <div class="astrorap_stat_icon"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg></div>
-            <div class="astrorap_stat_title">Saqueo</div>
+            <div class="astrorap_stat_title">{$LNG.sys_loot_title}</div>
             <div class="astrorap_stat_value">
                 {if !empty($Raport.loot)}
                     {foreach $Raport.loot as $elementID => $amount}
@@ -829,6 +829,15 @@
     {if !empty($Raport.additionalInfo)}
         <div class="astrorap_info_box" style="max-width:720px; margin:12px auto; padding:12px 16px; background:rgba(10,25,45,0.65); border:1px solid #1e3a5a; border-radius:8px; text-align:center; color:#7a8aa0; font-size:10.5px; line-height:1.9;">
             {$Raport.additionalInfo}
+        </div>
+    {/if}
+
+    {* ═══════════ v7.33 — BOTÓN DE REVANCHA (solo participantes) ═══════════ *}
+    {if isset($revancha) && !empty($revancha.url)}
+        <div style="max-width:720px; margin:14px auto; text-align:center;">
+            <a href="{$revancha.url}" class="astrorap_revancha_btn" style="display:inline-block; padding:10px 26px; border-radius:10px; font-weight:700; text-decoration:none; color:#fff; background:linear-gradient(135deg,#e63946,#9d0208); box-shadow:0 2px 10px rgba(230,57,70,.45); border:1px solid rgba(255,255,255,.25);">
+                {$revancha.texto}
+            </a>
         </div>
     {/if}
 
