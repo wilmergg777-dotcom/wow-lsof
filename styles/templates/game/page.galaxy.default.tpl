@@ -297,9 +297,18 @@ tr.vacia td { color: #475569; font-style: italic; }
         padding: 3px 2px !important; font-size: calc(10px * var(--fz, 1)) !important;
     }
     #ag3d_navbar .ag3d_nav .sep { width: 3px; }
-    /* panel de posiciones ALTO: caben las 16 posiciones sin scroll */
-    #ag3d_det { top: auto; bottom: 5px; left: 5px; right: 5px; width: auto; max-height: 62%; display: none; }
-    #ag3d_toasts { top: 46px; }
+    /* panel de posiciones ALTO: caben las 16 posiciones sin scroll.
+       v7.16 — OBJETIVO compacto en la esquinita superior derecha (foto del
+       propietario 9/12/2026): antes era una hoja inferior que cubria el 62%
+       de la pantalla y tapaba la galaxia entera. Ahora es una tarjeta pequeña
+       bajo la barra G/S, a la derecha; la galaxia sigue viéndose debajo. */
+    #ag3d_det { top: 40px; bottom: auto; left: auto; right: 5px; width: min(62vw, 224px); max-height: calc(100% - 50px); display: none; padding: 7px 8px; }
+    #ag3d_det .det-img { width: 34px; height: 34px; }
+    #ag3d_det .kv { font-size: calc(10px * var(--fz, 1)); padding: 2px 0; }
+    #ag3d_det .btn-accion { padding: 4px 2px !important; min-height: 0 !important; height: auto !important; font-size: calc(9px * var(--fz, 1)) !important; line-height: 1.25 !important; border-radius: 6px !important; transform: none !important; }
+    #ag3d_det .ag3d_nota { font-size: calc(8.5px * var(--fz, 1)); margin-top: 6px; }
+    /* los avisos pasan abajo: arriba ahora vive la tarjeta OBJETIVO */
+    #ag3d_toasts { top: auto; bottom: 12px; }
     /* la leyenda de colores se quita en móvil (robaba 3 filas) */
     .ag3d_leyenda { display: none; }
     /* títulos y pestañas compactos */
@@ -429,7 +438,7 @@ tr.vacia td { color: #475569; font-style: italic; }
 
 {* v2.4.17 — FIX CRÍTICO: el visor no arrancaba porque este <script> faltaba.
    Sube ?v= cada vez que cambies galaxy3d.js para forzar la descarga nueva. *}
-<script type="text/javascript" src="scripts/game/galaxy3d.js?v=astro3d34"></script>
+<script type="text/javascript" src="scripts/game/galaxy3d.js?v=astro3d35"></script>
 
 </div>
 

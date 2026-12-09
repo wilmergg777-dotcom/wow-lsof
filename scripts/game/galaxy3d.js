@@ -73,20 +73,20 @@
         }
         /* Iconos de clima dibujados por código (SVG mico, cero emojis) */
         var CLIMA_ICON = {
-			despejado: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
-			brisa_solar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg>',
-			viento_estelar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 10-10 3 6 2 12-3 17z"/><path d="M4 21c3-5 7-9 12-12"/></svg>',
-			cristalino: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg>',
-			niebla: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M6 12h13M4 16h15M8 20h9"/></svg>',
-			tormenta_solar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
-			meteoros: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="4.5"/><path d="M12 12 3 3"/><path d="M10 15H6M12.5 18.5 10 21M15 11V7M18 9l3-3"/></svg>',
-			nebulosa: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg>',
-			plasma: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>',
-			eclipse: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>',
-			campo_mag: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3 3 0 1 1 3 3 6 6 0 1 1-6-6 9 9 0 0 1 9 9"/></svg>',
-			aurora: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>',
-			agujero: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="4"/><path d="M4 13c0 2.6 3.6 4.5 8 4.5s8-1.9 8-4.5"/></svg>',
-			singularidad: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#111827"/></svg>',
+                        despejado: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+                        brisa_solar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.2 4.2 3.2 3.2M11.8 4.2l1-1"/><path d="M13.5 20a4 4 0 0 1 0-8 5 5 0 0 1 9.4 1.5A3.5 3.5 0 0 1 21.5 20z"/></svg>',
+                        viento_estelar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 10-10 3 6 2 12-3 17z"/><path d="M4 21c3-5 7-9 12-12"/></svg>',
+                        cristalino: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8L16.5 17.5l1.8-.7z"/></svg>',
+                        niebla: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M6 12h13M4 16h15M8 20h9"/></svg>',
+                        tormenta_solar: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
+                        meteoros: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.5" cy="15.5" r="4.5"/><path d="M12 12 3 3"/><path d="M10 15H6M12.5 18.5 10 21M15 11V7M18 9l3-3"/></svg>',
+                        nebulosa: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v3"/><path d="M18.5 13a6.5 6.5 0 1 1-13 0c0-4.2 3-7.5 6.5-7.5s6.5 3.3 6.5 7.5z"/><path d="M9.5 13h5"/></svg>',
+                        plasma: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>',
+                        eclipse: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>',
+                        campo_mag: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a3 3 0 1 1 3 3 6 6 0 1 1-6-6 9 9 0 0 1 9 9"/></svg>',
+                        aurora: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg>',
+                        agujero: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="8" ry="4"/><path d="M4 13c0 2.6 3.6 4.5 8 4.5s8-1.9 8-4.5"/></svg>',
+                        singularidad: '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#111827"/></svg>',
         };
         function climaEmoji(c) { return CLIMA_ICON[c] || '<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4 1.7A4 4 0 0 0 5.5 15z"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/></svg>'; }
 
@@ -203,7 +203,15 @@
                 var cv = sp.material.map.image;
                 var c = cv.getContext('2d');
                 c.clearRect(0, 0, cv.width, cv.height);
-                c.font = '700 34px "Segoe UI", Arial, sans-serif';
+                /* v7.16: si el texto no cabe en el canvas de 512px (nombres largos de
+                   jugador), la fuente se reduce hasta caber — antes se recortaba */
+                var fs = 34;
+                c.font = '700 ' + fs + 'px "Segoe UI", Arial, sans-serif';
+                var tw = c.measureText(texto).width;
+                if (tw > 488) {
+                        fs = Math.max(16, Math.floor(fs * 488 / tw));
+                        c.font = '700 ' + fs + 'px "Segoe UI", Arial, sans-serif';
+                }
                 c.textAlign = 'center'; c.textBaseline = 'middle';
                 c.shadowColor = 'rgba(0,0,0,0.95)'; c.shadowBlur = 8;
                 c.fillStyle = color;
@@ -261,7 +269,11 @@
                 } catch (e) { /* procedural */ }
         }
 
-        var radioOrb = function (p) { return 8 + (p - 1) * 1.65; };
+        /* v7.16 (petición del propietario): separación entre órbitas 1.65 -> 2.30.
+           Los planetas grandes (radio hasta ~1.3) quedaban tocándose con los de
+           la órbita vecina ("planetas muy pegados"). El encuadre de cámara usa
+           R_SISTEMA y se adapta solo al nuevo tamaño del disco (ver encuadre). */
+        var radioOrb = function (p) { return 8 + (p - 1) * 2.3; };
         var grupoSistema = null, objetivoSprites = [], rayTargets = [];
 
         /* v2.4.18 — ENCUADRE ADAPTATIVO (fix móvil): en pantallas estrechas
@@ -283,7 +295,15 @@
                 var w = cont.clientWidth, h = Math.max(cont.clientHeight, 1);
                 var app = document.getElementById('ag3d_app');
                 var oculto = app && app.classList.contains('pos-off');
-                camara.setViewOffset(w, h, 0, Math.round(h * (oculto ? 0.10 : 0.26)), w, h);
+                /* v7.16: con el OBJETIVO abierto como tarjeta compacta en la esquina
+                   superior derecha, el recorte 0.26 subía el sistema DETRÁS de la
+                   tarjeta: se deja casi centrado (0.06) y el planeta enfocado cae
+                   visible a la izquierda de la tarjeta. Sin tarjeta también se
+                   centra más (0.26 -> 0.12): la hoja inferior que justificaba ese
+                   hueco bajo desapareció en v2.4.34 y la mitad de la pantalla
+                   quedaba en negro. */
+                var abierto = app && app.classList.contains('det-open');
+                camara.setViewOffset(w, h, 0, Math.round(h * (abierto ? 0.06 : (oculto ? 0.10 : 0.12))), w, h);
         }
         function encuadre() {
                 var w = cont.clientWidth, h = Math.max(cont.clientHeight, 1);
@@ -298,10 +318,15 @@
                         controles.target.set(0, 0, R_SISTEMA * 0.06); // leve, el recorte hace el resto
                         camara.position.set(0, dist * 0.70, dist * 0.72); // polar ~46°, vista mapa
                         vistaRecorte();
-                } else { // PC: exactamente el encuadre original
+                } else { // PC: encuadre original; v7.16 SOLO se aleja si la ventana es
+                        // estrecha, para que el disco (ahora más grande) no se corte
                         controles.maxDistance = 170;
                         controles.target.set(0, 0, 0);
-                        camara.position.set(0, 26, 46);
+                        var distBase = Math.sqrt(26 * 26 + 46 * 46);
+                        var vF2 = camara.fov * Math.PI / 180;
+                        var hF2 = 2 * Math.atan(Math.tan(vF2 / 2) * camara.aspect);
+                        var kPC = Math.max(1, (R_SISTEMA * 1.05) / Math.tan(hF2 / 2) / distBase);
+                        camara.position.set(0, 26 * kPC, 46 * kPC); // mismo ángulo, más lejos si hace falta
                         camara.clearViewOffset();
                 }
         }
@@ -417,6 +442,19 @@
                                 // textura REAL del juego (imagen grande de styles/theme/gow/planeten)
                                 // + relieve (bump) para que no se vea pintada por código
                                 if (f.img) texturaReal(DPATH + 'planeten/' + f.img + '.jpg', malla, true);
+
+                                /* v7.16 (petición del propietario): sobre cada planeta COLONIZADO
+                                   se ve SIEMPRE el nombre del jugador, así el usuario nunca se
+                                   pierde. Color = estado del jugador (propio azul, noob verde,
+                                   fuerte rosa...). El tamaño en pantalla es constante: animar()
+                                   reescala la etiqueta con la distancia de la cámara (_etqNombre). */
+                                if (f.uname) {
+                                        var etqN = etiqueta(' ' + f.uname + ' ', colorDe(f), 1);
+                                        etqN.position.y = radio + 1.05;
+                                        etqN.userData.esNombre = true;
+                                        grupoOrb.add(etqN);
+                                        f._etqNombre = etqN;
+                                }
 
                                 if (f.own) {
                                         var anilloPropio = new THREE.Mesh(
@@ -562,6 +600,7 @@
 
         /* ---------- animación ---------- */
         var reloj = new THREE.Clock();
+        var vecEtq = new THREE.Vector3(); // v7.16: temporal para etiquetas de nombre
         var primeraCarga = true;
         function animar() {
                 requestAnimationFrame(animar);
@@ -587,6 +626,20 @@
                 }
                 var pc = 0.78 + 0.18 * Math.sin(t * 2.1);
                 corona.material.opacity = pc;
+
+                /* v7.16 — nombres de jugador a tamaño de pantalla constante: en móvil
+                   la cámara se aleja mucho para ver el disco entero y con tamaño fijo
+                   en unidades 3D los nombres quedaban microscópicos. Se reescalan por
+                   distancia -> misma altura en pantalla (~2.5% del visor) en PC y móvil. */
+                for (var kn = 0; kn < estado.filas.length; kn++) {
+                        var fn = estado.filas[kn];
+                        if (fn._etqNombre && fn._etqNombre.visible) {
+                                fn._etqNombre.getWorldPosition(vecEtq);
+                                var dn = camara.position.distanceTo(vecEtq);
+                                var sn = 0.026 * dn;
+                                fn._etqNombre.scale.set(sn * 4.8, sn, 1);
+                        }
+                }
 
                 if (estado.sel && estado.sel._grupo && reloj.elapsedTime < (estado.seguir || 0)) {
                         var pSel = new THREE.Vector3();
@@ -624,6 +677,7 @@
                 var f = null;
                 for (var i = 0; i < estado.filas.length; i++) if (estado.filas[i].pos === pos) f = estado.filas[i];
                 if (!f) return;
+                if (estado.sel && estado.sel._etqNombre) estado.sel._etqNombre.visible = true; // v7.16
                 estado.sel = f;
                 if (f._grupo) {
                         if (selRing.parent) selRing.parent.remove(selRing);
@@ -637,6 +691,7 @@
                         redibujarEtiqueta(selLabel, txt, f.t === 'd' ? '#b06cff' : colorDe(f));
                         selLabel.position.set(0, (f._radio || 0.5) + 1.7, 0);
                         selLabel.visible = true;
+                        if (f._etqNombre) f._etqNombre.visible = false; // v7.16: no duplicar el nombre sobre el planeta marcado
                         if (!sinCamara) { // v2.4.18: se puede seleccionar sin mover la cámara
                                 var pF = f._grupo.position.clone().setY(0.4);
                                 if (esMovil()) { // v2.4.19: leve, el recorte de vista hace el grueso
@@ -657,12 +712,14 @@
         /* v2.4.34 (petición del propietario): clic en el vacío desmarca el
            planeta y cierra el panel OBJETIVO */
         function deseleccionar() {
+                if (estado.sel && estado.sel._etqNombre) estado.sel._etqNombre.visible = true; // v7.16
                 estado.sel = null;
                 if (selRing.parent) selRing.parent.remove(selRing);
                 if (selLabel.parent) selLabel.parent.remove(selLabel);
                 selRing.visible = false;
                 selLabel.visible = false;
                 appEl.classList.remove('det-open');
+                if (esMovil()) vistaRecorte(); // v7.16: recupera el encuadre al cerrar la tarjeta
                 pintarDetalle();
         }
 
@@ -932,6 +989,11 @@
         }
 
         var appEl = $('ag3d_app');
+
+        /* v7.16 — gancho de diagnóstico (solo lectura, para tests de render):
+           permite verificar que el sistema, las órbitas y las etiquetas de
+           nombre se construyeron, y proyectar planetas para clics reales. */
+        window.ASTRO_G3D_DEBUG = { estado: estado, camara: camara, seleccionar: seleccionar };
 
         /* v2.4.20 — compensación del zoom de texto del WebView: las APK heredan
            la escala de fuente del sistema (textZoom ~1.5×) y el HUD sale con

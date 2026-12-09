@@ -1,0 +1,115 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.16 (rama: testeo)
+  Peticion del propietario (9/12/2026, foto de la Galaxia movil):
+  1) El panel OBJETIVO (lo marcado en ROJO) debe salir compacto en una
+     esquinita de la vista movil, donde marco en AMARILLO (arriba a la
+     derecha), porque la hoja inferior tapaba media galaxia.
+  2) En la vista 3D separar un poco los planetas: hay muchos que quedan
+     muy pegados y se tocan entre orbitas vecinas.
+  3) Para que el usuario no se pierda: si una posicion esta colonizada
+     por un jugador, ENCIMA del planeta debe decir el nombre del jugador.
+  Comprobar con render real antes de entregar el ZIP.
+═════════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+1) OBJETIVO EN MOVIL: el panel de detalle se abria como una hoja
+   inferior que ocupaba el 62% de la pantalla (regla antigua del
+   anio 2.4.x pensada para otra epoca). Al marcar un planeta, media
+   galaxia desaparecia detras del panel.
+2) PLANETAS PEGADOS: las orbitas estaban separadas solo 1.65 unidades
+   (radioOrb = 8 + (pos-1) * 1.65). Los planetas grandes miden hasta
+   ~1.3 de radio (2.6 de diametro), asi que dos planetas grandes en
+   orbitas vecinas SE TOCABAN o se solapaban, y sus anillos de
+   alerta/escombros tambien chocaban.
+3) SIN NOMBRES: un planeta colonizado no tenia ninguna etiqueta
+   permanente en la vista 3D; solo al marcarlo aparecia su nombre.
+   Imposible saber quien es quien sin ir clicando uno por uno.
+
+COMO QUEDA AHORA
+════════════════
+1) OBJETIVO = TARJETA COMPACTA EN LA ESQUINITA (solo movil, <= 900px)
+   - Arriba a la derecha, justo DEBAJO de la barra G/S, tarjeta de
+     ~224px de ancho (el resto de la galaxia sigue viendose debajo).
+   - Botones compactos (los !important ganan a la regla global de
+     ingame.css movil que inflaba TODOS los botones a 40px: misma
+     tecnica que la v7.13 con la barra G/S).
+   - El recorte vertical de la camara ahora depende del estado:
+     tarjeta abierta -> 0.06 (el sistema baja y el planeta enfocado
+     cae a la izquierda de la tarjeta, nunca detras); tarjeta cerrada
+     -> 0.12 (antes 0.26: la galaxia quedaba pegada arriba y media
+     pantalla en negro, hueco que solo tenia sentido cuando el panel
+     vivia abajo; eso se elimino en v2.4.34).
+   - Los avisos (toasts) pasan abajo-centro para no tapar la tarjeta.
+   - PC SIN CAMBIOS: el panel sigue arriba a la derecha con su ancho
+     de siempre (272-322px).
+2) ORBITAS SEPARADAS (1.65 -> 2.30)
+   - radioOrb = 8 + (pos-1) * 2.3: entre orbitas vecinas hay 2.3
+     unidades, mas que el diametro maximo de dos planetas grandes.
+   - El disco completo crece (R_SISTEMA 37.1 -> 46.2), asi que:
+     * MOVIL: la camara se aleja automaticamente lo justo para que
+       el disco entero siga cabiendo por el ancho (formula de siempre).
+     * PC: se anade auto-alejamiento SOLO si la ventana es estrecha
+       (mismo angulo de camara; en 1280 o mas ancho el encuadre es
+       identico al de siempre). Antes, en ventanas estrechas el disco
+       podia cortarse por los lados.
+3) NOMBRE DEL JUGADOR SOBRE CADA PLANETA COLONIZADO
+   - Etiqueta permanente con el nombre del jugador, coloreada segun
+     su estado (propio = azul, fuerte = rosa, novato = verde,
+     inactivo = gris, normal = blanco) — de un vistazo se sabe quien
+     es quien, como pide el propietario.
+   - Tamano CONSTANTE en pantalla (~2.5% del visor): animar()
+     reescala la etiqueta con la distancia de la camara en cada
+     fotograma; sin esto, al alejarse para ver el disco entero en
+     movil los nombres quedaban microscopicos.
+   - Al MARCAR un planeta su etiqueta se oculta para no duplicar el
+     nombre (el anillo de seleccion ya muestra "Planeta · Jugador")
+     y vuelve al desmarcar.
+   - Los nombres largos ya no se recortan: si el texto no cabe en el
+     canvas de la etiqueta, la fuente se reduce hasta caber.
+
+PRUEBA DE RENDER (hecha antes de entregar, como pide el propietario)
+════════════════════════════════════════════════════════════════════
+Render REAL (Playwright + Chromium + three.js + galaxy3d.js) con los
+CSS del juego y datos de galaxia de prueba (5 planetas colonizados,
+libres, ruinas y espacio profundo), en 5 tamanos: 1280, 1100, 430,
+390 y 360 px. En cada uno: clic REAL sobre un planeta (proyeccion
+3D -> pantalla), verificacion y captura.
+
+  RESULTADO: TODO OK en los 5 tamanos
+   - orbitas: todas cumplen radio = 8 + (pos-1)*2.30 (gap 2.30)
+   - etiquetas de nombre: 5/5 construidas y visibles
+   - tarjeta OBJETIVO movil: ancho <= 242px, pegada a la derecha
+     (6px), bajo la barra G/S (41px), sin tapar la parte baja
+   - botones de la tarjeta: 21-24px de alto (la regla global movil
+     de 40px queda ganada), sin scroll horizontal de pagina
+   - panel PC: 298-308px de ancho, arriba a la derecha (sin cambios)
+   - clic al vacio cierra la tarjeta y la etiqueta del nombre vuelve
+  Comparativa ANTES/DESPUES incluida en la entrega:
+  preview_v7.16_antes_despues.png (movil y PC, mismo clic en [1:2:2])
+
+ARCHIVOS TOCADOS (2)
+════════════════════
+  scripts/game/galaxy3d.js
+    - orbitas 1.65 -> 2.30 + comentario v7.16
+    - encuadre PC: auto-alejamiento solo si la ventana es estrecha
+    - recorte vertical movil segun estado de la tarjeta (0.06/0.12)
+    - etiqueta de nombre sobre planetas colonizados + reescalado
+      por distancia (tamano constante en pantalla)
+    - seleccion/deseleccion: oculta y recupera la etiqueta
+    - etiquetas: fuente auto-ajustable (nombres largos)
+    - gancho de diagnostico ASTRO_G3D_DEBUG (solo lectura, tests)
+  styles/templates/game/page.galaxy.default.tpl
+    - CSS movil del panel #ag3d_det: hoja inferior -> tarjeta en la
+      esquinita superior derecha + botones compactos (!important)
+    - toasts a abajo-centro en movil
+    - version del script subida ?v=astro3d35 (fuerza cache nueva)
+
+DESPUES DE COPIAR
+═════════════════
+1. En el PC: refresca con Ctrl+F5.
+2. En el MOVIL: cierra y vuelve a abrir el navegador (o borra cache).
+3. Entra en Galaxia: los planetas colonizados muestran el nombre del
+   jugador encima; al marcar uno, el OBJETIVO sale como tarjeta
+   pequenia en la esquina de arriba a la derecha y la galaxia sigue
+   viendose entera; los planetas ya no se tocan entre orbitas.
