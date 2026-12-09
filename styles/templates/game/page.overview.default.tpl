@@ -396,6 +396,10 @@ html, body {
     width: 70px; 
 }
 .planet-icon { font-size: 16px; line-height: 1; margin-bottom: 0px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); }
+/* v7.25: planetas/luna/asteroide REALES (imagen del juego) en el radar */
+.planet-img { display: block; width: 34px; height: 34px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid rgba(0, 224, 255, 0.45); box-shadow: 0 0 10px rgba(0, 224, 255, 0.35), inset 0 0 6px rgba(0, 0, 0, 0.55); margin: 0 auto 2px; }
+.is-attack .planet-img { border-color: rgba(255, 71, 87, 0.55); box-shadow: 0 0 10px rgba(255, 71, 87, 0.4), inset 0 0 6px rgba(0, 0, 0, 0.55); }
+.is-expedition .planet-img { border-color: rgba(0, 224, 255, 0.6); box-shadow: 0 0 12px rgba(0, 224, 255, 0.45), inset 0 0 6px rgba(0, 0, 0, 0.6); }
 .planet-name { font-size: 7px; font-weight: bold; color: #fff; text-transform: uppercase; white-space: nowrap; }
 .planet-coords { font-size: 8px; color: var(--text-muted); font-family: 'Courier New', monospace; margin-top: 0px; }
 
@@ -409,6 +413,9 @@ html, body {
 
 .traveler-container { position: absolute; top: 50%; left: 3%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 3; transition: left 1s linear; cursor: help; }
 .traveler-ship { font-size: 18px; line-height: 1; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)); }
+/* v7.25: la nave que va ENCIMA del tiempo de vuelo (SVG visible) */
+.traveler-ship-img svg { width: 22px; height: 22px; display: block; color: #e8f6ff; }
+.traveler-ship-img { margin-bottom: 1px; }
 .is-incoming .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-red)); }
 .is-expedition .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-cyan)); }
 .is-attack .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-red)); }
@@ -1217,6 +1224,8 @@ html, body {
     .fleet-radar { padding: 5px 2px; height: 35px; }
     .planet-icon { font-size: 14px; }
     .traveler-ship { font-size: 16px; }
+    .planet-img { width: 24px; height: 24px; }
+    .traveler-ship-img svg { width: 18px; height: 18px; }
     .planet-name { font-size: 6px; }
     .planet-coords { font-size: 7px; }
     .traveler-timer { font-size: 7px; padding: 0px 2px; margin-top: 0px; }
@@ -1620,25 +1629,59 @@ html, body {
                             {assign var="destIcon" value=""}
                         {/if}
 
+                        {* v7.25: imágenes REALES del juego en el radar
+                           (los iconos de ejemplo quedaron vacios al limpiar):
+                           - origen/retorno = el planeta del jugador
+                           - destino expedición (misión 15) = ASTEROIDE (debris)
+                           - destino luna = luna (mond), planeta = planeta enemigo *}
+                        {assign var="startImg" value=$dpath|cat:"planeten/"|cat:$planetimage|cat:".jpg"}
+                        {if $fleet.mission == 15}
+                            {assign var="destImg" value=$dpath|cat:"planeten/debris.jpg"}
+                        {elseif isset($fleet.end_type) && $fleet.end_type == 3}
+                            {assign var="destImg" value=$dpath|cat:"planeten/mond.jpg"}
+                        {elseif isset($fleet.end_type) && $fleet.end_type == 2}
+                            {assign var="destImg" value=$dpath|cat:"planeten/debris.jpg"}
+                        {else}
+                            {assign var="destImg" value=$dpath|cat:"planeten/normaltempplanet04.jpg"}
+                        {/if}
+
+                        {* v7.25: imagen de la nave que va ENCIMA del tiempo de vuelo,
+                           distinta por tipo de misión (SVG del propio juego) *}
+                        {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg>'}
+                        {if $fleet.mission == 1 || $fleet.mission == 2 || ($fleet.mission >= 20 && $fleet.mission <= 23)}
+                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>'}
+                        {elseif $fleet.mission == 15}
+                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="m16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"/></svg>'}
+                        {elseif $fleet.mission == 8}
+                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'}
+                        {elseif $fleet.mission == 6}
+                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'}
+                        {elseif $fleet.mission == 4}
+                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>'}
+                        {/if}
+                        {if $fleet.state == 1}
+                            {assign var="shipImgSvg" value='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="M21 3v4"/><path d="M9 12h12"/><path d="M17 16h4"/><path d="M13 8h8"/></svg>'}
+                        {/if}
+
                         <div class="fleet-card {$fleetClass}">
                             <div class="fleet-header">
                                 <div class="fleet-mission">{$fleet.mission_label} ({$fase})</div>
                             </div>
                             <div class="fleet-radar">
                                 <div class="planet-node start-node">
-                                    <span class="planet-icon">{$startIcon}</span>
+                                    <span class="planet-icon planet-img" style="background-image:url({$startImg});"></span>
                                     <span class="planet-name">Origen</span>
                                     <span class="planet-coords">[{$fleet.startGalaxy}:{$fleet.startSystem}:{$fleet.startPlanet}]</span>
                                 </div>
                                 <div class="radar-track-container">
                                     <div class="radar-line"></div>
                                     <div class="planet-node center-node">
-                                        <span class="planet-icon">{$destIcon}</span>
+                                        <span class="planet-icon planet-img" style="background-image:url({$destImg});"></span>
                                         <span class="planet-name">Destino</span>
                                         <span class="planet-coords">[{$fleet.endGalaxy}:{$fleet.endSystem}:{$fleet.endPlanet}]</span>
                                     </div>
                                     <div class="planet-node end-node">
-                                        <span class="planet-icon">{$startIcon}</span>
+                                        <span class="planet-icon planet-img" style="background-image:url({$startImg});"></span>
                                         <span class="planet-name">Retorno</span>
                                         <span class="planet-coords">[{$fleet.startGalaxy}:{$fleet.startSystem}:{$fleet.startPlanet}]</span>
                                     </div>
@@ -1647,7 +1690,7 @@ html, body {
                                          data-fleet-id="{$fleet.id}"
                                          data-fleet-total-time="{$fleet.resttime}"
                                          data-fleet-state="{$fleet.state|default:0}">
-                                        <div class="traveler-ship">{$shipIcon}</div>
+                                        <div class="traveler-ship traveler-ship-img">{$shipImgSvg}</div>
                                         <div class="traveler-timer" id="timer_{$index}">
                                             {pretty_fly_time({$fleet.resttime})}
                                         </div>

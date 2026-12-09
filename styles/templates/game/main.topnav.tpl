@@ -108,13 +108,14 @@
 }
 #header .res-icon svg { width: 13px; height: 13px; display: block; }
 
-/* Valores (actual / máximo) */
+/* Valores (actual / máximo) — v7.25: sin la producción /h y una letra
+   más pequeña para que las cantidades NO se queden cortadas */
 #header .res-values {
     display: flex;
     align-items: baseline;
-    gap: 3px;
+    gap: 2px;
     font-family: 'Courier New', monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     white-space: nowrap;
     flex: 1;
@@ -179,9 +180,6 @@
 }
 
 /* ===== v7.5 — ritmo de producción (+X/h) estilo Nexus ===== */
-#header .res-rate { font-size: 9px; font-weight: 700; letter-spacing: 0.3px; margin-left: 2px; }
-#header .res-rate.rate_pos { color: #4ade80; }
-#header .res-rate.rate_neg { color: #ff5566; }
 #header .res-current.rate_pos { color: #4ade80 !important; }
 #header .res-current.rate_neg { color: #ff5566 !important; }
 
@@ -352,7 +350,11 @@
         min-height: 26px !important;
         gap: 4px !important;
     }
-    #header .res-values { font-size: 10px !important; }
+    /* v7.25: letra más pequeña + porcentaje compacto para que las
+       cantidades de recursos se lean COMPLETAS en móvil */
+    #header .res-values { font-size: 9px !important; gap: 2px !important; }
+    #header .res-max    { font-size: 8.5px !important; }
+    #header .res-pct    { font-size: 8px !important; }
     #header .res-icon   { font-size: 15px !important; }
 
         /* === ALERTAS A TODO EL ANCHO === */
@@ -498,7 +500,6 @@
                                 <span class="res-values">
                                         <span class="res-current" id="current_$resourceTable[901].name" data-real="{$resourceTable[901].current}">{shortly_number($resourceTable[901].current)}{if $resourceTable[901].pct} <span class="res-pct">({$resourceTable[901].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[901].name" data-real="{$resourceTable[901].max}">{shortly_number($resourceTable[901].max)}</span></span>
-                                <span class="res-rate {if $resourceTable[901].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[901].production >= 0}+{/if}{shortly_number($resourceTable[901].production)}/h</span>
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_901" style="width: 0%;"></div></div>
                         </div>
@@ -511,7 +512,6 @@
                                 <span class="res-values">
                                         <span class="res-current" id="current_$resourceTable[902].name" data-real="{$resourceTable[902].current}">{shortly_number($resourceTable[902].current)}{if $resourceTable[902].pct} <span class="res-pct">({$resourceTable[902].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[902].name" data-real="{$resourceTable[902].max}">{shortly_number($resourceTable[902].max)}</span></span>
-                                <span class="res-rate {if $resourceTable[902].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[902].production >= 0}+{/if}{shortly_number($resourceTable[902].production)}/h</span>
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_902" style="width: 0%;"></div></div>
                         </div>
@@ -524,7 +524,6 @@
                                 <span class="res-values">
                                         <span class="res-current" id="current_$resourceTable[903].name" data-real="{$resourceTable[903].current}">{shortly_number($resourceTable[903].current)}{if $resourceTable[903].pct} <span class="res-pct">({$resourceTable[903].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[903].name" data-real="{$resourceTable[903].max}">{shortly_number($resourceTable[903].max)}</span></span>
-                                <span class="res-rate {if $resourceTable[903].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[903].production >= 0}+{/if}{shortly_number($resourceTable[903].production)}/h</span>
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_903" style="width: 0%;"></div></div>
                         </div>
@@ -553,7 +552,6 @@
                                 <span class="res-values">
                                         <span class="res-current" id="current_$resourceTable[932].name" data-real="{$resourceTable[932].current}">{shortly_number($resourceTable[932].current)}{if $resourceTable[932].pct} <span class="res-pct">({$resourceTable[932].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[932].name" data-real="{$resourceTable[932].max}">{shortly_number($resourceTable[932].max)}</span></span>
-                                <span class="res-rate {if $resourceTable[932].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[932].production >= 0}+{/if}{shortly_number($resourceTable[932].production)}/h</span>
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_932" style="width: 0%;"></div></div>
                         </div>
@@ -566,7 +564,6 @@
                                 <span class="res-values">
                                         <span class="res-current" id="current_$resourceTable[933].name" data-real="{$resourceTable[933].current}">{shortly_number($resourceTable[933].current)}{if $resourceTable[933].pct} <span class="res-pct">({$resourceTable[933].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[933].name" data-real="{$resourceTable[933].max}">{shortly_number($resourceTable[933].max)}</span></span>
-                                <span class="res-rate {if $resourceTable[933].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[933].production >= 0}+{/if}{shortly_number($resourceTable[933].production)}/h</span>
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_933" style="width: 0%;"></div></div>
                         </div>
@@ -700,9 +697,6 @@
         text-shadow: 0 1px 3px rgba(0,0,0,.8);
 }
 #header .res-max { color: #8aa0b5 !important; font-size: 10.5px !important; font-weight: 600 !important; }
-#header .res-rate { font-size: 10px !important; font-weight: 800 !important; }
-#header .res-rate.rate_pos { color: #fbbf24 !important; }
-#header .res-rate.rate_neg { color: #ff5566 !important; }
 
 /* ---- Barrita fina INLINE al lado del valor (riel + llenado) ---- */
 #header .res-bar {
