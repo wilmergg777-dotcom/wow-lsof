@@ -484,10 +484,14 @@ switch ($mode) {
 				$db = Database::get();
 				
 				$usedAstroioFallback = false;
+				// ASTROIO v7.31 — install.sql ya es el esquema COMPLETO de uni1
+				// (228 tablas con todos los cambios), no hace falta el parche viejo
+				$usedInstallSQL = false;
 
 				// ASTROIO: Buscar install.sql o usar astroio_install_full.sql como fallback
 				if (file_exists('install/install.sql')) {
 					$installSQL = file_get_contents('install/install.sql');
+					$usedInstallSQL = true;
 				} elseif (file_exists('install/astroio_install_full.sql')) {
 					$installSQL = file_get_contents('install/astroio_install_full.sql');
 					$usedAstroioFallback = true;
@@ -592,7 +596,7 @@ switch ($mode) {
                     
                     // 1. Ejecutar astroio_install_full.sql (SOLO si no se usó ya como base)
                     $astroioFile = ROOT_PATH . 'install/astroio_install_full.sql';
-                    if (file_exists($astroioFile) && $usedAstroioFallback === false) {
+                    if (file_exists($astroioFile) && $usedAstroioFallback === false && $usedInstallSQL === false) {
                         $astroioSql = file_get_contents($astroioFile);
                         
                         // Limpiar BOM (UTF-8)

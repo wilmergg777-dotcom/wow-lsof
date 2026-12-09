@@ -38,6 +38,9 @@ select option { background:#0f172a; color:#cbd5e1 }
     <p style="color: #ef4444; font-weight: bold; margin-bottom: 20px;">
         <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> ADVERTENCIA: Si el Universo Destino ya tiene jugadores, sus tablas serán borradas y recreadas desde cero.
     </p>
+    <p style="color: #8aa0b5; font-size: 13px; margin-bottom: 20px;">
+        v7.31 — El universo destino se construye SIEMPRE desde el <b style="color:#00e0ff;">Universo 1</b> (la referencia con las 228 tablas y todos los cambios: naves/vars, norio, ediciones, talentos, contenedores, war, wallet). Los catálogos y la configuración se copian de uni1; los jugadores, planetas, flotas y wallets quedan vacíos: un universo listo para empezar.
+    </p>
 
     {if $message}
         <div style="padding: 10px; margin-bottom: 20px;">
@@ -47,22 +50,17 @@ select option { background:#0f172a; color:#cbd5e1 }
 
     <form action="{$actionUrl}" method="POST" style="background: rgba(0, 0, 0, 0.35); padding: 20px; border-radius: 12px; border: 1px solid #1e293b;">
         <input type="hidden" name="action" value="clone">
-        
+
         <div style="display: flex; gap: 20px; margin-bottom: 20px;">
             <div style="flex: 1;">
-                <label style="display: block; margin-bottom: 5px; color: #00e0ff; font-weight: bold;">Universo Origen (Copiar de):</label>
-                <select name="origen" style="width: 100%; padding: 10px; background: #0b101e; color: #ffffff; border: 1px solid #00e0ff; border-radius: 8px; outline: none;">
-                    <option value="1">Universo 1</option>
-                    <option value="2">Universo 2</option>
-                    <option value="3">Universo 3</option>
-                </select>
-            </div>
-            <div style="flex: 1;">
-                <label style="display: block; margin-bottom: 5px; color: #00e0ff; font-weight: bold;">Universo Destino (Crear):</label>
+                <label style="display: block; margin-bottom: 5px; color: #00e0ff; font-weight: bold;">Universo Destino (Crear/Reparar):</label>
                 <select name="destino" style="width: 100%; padding: 10px; background: #0b101e; color: #ffffff; border: 1px solid #00e0ff; border-radius: 8px; outline: none;">
                     <option value="2">Universo 2</option>
                     <option value="3">Universo 3</option>
                     <option value="4">Universo 4</option>
+                    <option value="5">Universo 5</option>
+                    <option value="6">Universo 6</option>
+                    <option value="7">Universo 7</option>
                 </select>
             </div>
         </div>
@@ -79,7 +77,7 @@ select option { background:#0f172a; color:#cbd5e1 }
         </fieldset>
 
         <button type="submit" style="background: linear-gradient(135deg, #0066cc, #0099ff); color: #ffffff; padding: 12px 25px; border: 1px solid #00e0ff; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; box-shadow: 0 0 15px rgba(0, 224, 255, 0.4); transition: all 0.2s;" onclick="return confirm('¿Estás SEGURO de sobrescribir el universo destino? Esto puede tardar unos minutos.');">
-            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Iniciar Clonación
+            <svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2.2-.7-3 .8z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.9 7.4-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3.3 2-4.5c1.7-1.4 3 0 3 0"/><path d="M12 15v5s3.3-.6 4.5-2c1.4-1.7 0-3 0-3"/></svg> Crear / Reparar Universo
         </button>
     </form>
 </div>

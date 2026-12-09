@@ -178,6 +178,24 @@ function ShowResetPage()
 		// La funcion internamente revisa cada checkbox (astroio_vip, astroio_wallet, etc.)
 		ResetAstroIOModules();
 
+		// ASTROIO v7.31 — RESET TOTAL: el botón deja la base de datos desde 0
+		// TRUNCATE de TODA tabla dinámica del universo (catálogos, config y
+		// cronjobs intactos) — cubre TODO lo nuevo sin editar este archivo
+		// cada vez que se añade un sistema.
+		if (isset($_POST['reset_total']) && $_POST['reset_total'] == 'on')
+		{
+			try {
+				$pdo = new PDO(
+					"mysql:host=".$GLOBALS['database']['host'].";dbname=".$GLOBALS['database']['databasename'].";charset=utf8mb4",
+					$GLOBALS['database']['user'],
+					$GLOBALS['database']['password'],
+					array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION)
+				);
+				require_once ROOT_PATH . 'includes/classes/AstroioUniverseHelper.class.php';
+				$resReset = AstroioUniverseHelper::resetTotal($pdo, DB_PREFIX);
+			} catch (Exception $e) { /* el mensaje del reset sigue su curso */ }
+		}
+
 		$template->message($LNG['re_reset_excess'], '?page=reset&sid='.session_id(), 3);
 		exit;
 	}

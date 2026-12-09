@@ -42,54 +42,36 @@ function ShowUniversePage() {
 		case 'delete':
 			if(!empty($universe) && $universe != ROOT_UNI && $universe != Universe::current())
 			{
-				$GLOBALS['DATABASE']->query("DELETE FROM ".ALLIANCE.", ".ALLIANCE_RANK.", ".ALLIANCE_REQUEST." 
-				USING ".ALLIANCE." 
-				LEFT JOIN ".ALLIANCE_RANK." ON ".ALLIANCE.".id = ".ALLIANCE_RANK.".allianceID
-				LEFT JOIN ".ALLIANCE_REQUEST." ON ".ALLIANCE.".id = ".ALLIANCE_REQUEST." .allianceID
-				WHERE ally_universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".BANNED." WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".BUDDY.", ".BUDDY_REQUEST."
-				USING ".BUDDY."
-				LEFT JOIN ".BUDDY_REQUEST." ON ".BUDDY.".id = ".BUDDY_REQUEST.".id
-				WHERE ".BUDDY.".universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".CONFIG." WHERE uni = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".DIPLO." WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".FLEETS.", ".FLEETS_EVENT.", ".AKS.", ".LOG_FLEETS."
-				USING ".FLEETS."
-				LEFT JOIN ".FLEETS_EVENT." ON ".FLEETS.".fleet_id = ".FLEETS_EVENT.".fleetID
-				LEFT JOIN ".AKS." ON ".FLEETS.".fleet_group = ".AKS.".id
-				LEFT JOIN ".LOG_FLEETS." ON ".FLEETS.".fleet_id = ".LOG_FLEETS.".fleet_id
-				WHERE ".FLEETS.".fleet_universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".MESSAGES." WHERE message_universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".NOTES." WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".PLANETS." WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".STATPOINTS." WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".TICKETS.", ".TICKETS_ANSWER."
-				USING ".TICKETS."
-				LEFT JOIN ".TICKETS_ANSWER." ON ".TICKETS.".ticketID = ".TICKETS_ANSWER.".ticketID
-				WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".TOPKB." WHERE universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".USERS.", ".USERS_ACS.", ".USERS_AUTH.", ".TOPKB_USERS.", ".SESSION.", ".SHORTCUTS.", ".RECORDS."
-				USING ".USERS."
-				LEFT JOIN ".USERS_ACS." ON ".USERS.".id = ".USERS_ACS.".userID
-				LEFT JOIN ".USERS_AUTH." ON ".USERS.".id = ".USERS_AUTH.".id
-				LEFT JOIN ".TOPKB_USERS." ON ".USERS.".id = ".TOPKB_USERS.".uid
-				LEFT JOIN ".SESSION." ON ".USERS.".id = ".SESSION.".userID
-				LEFT JOIN ".SHORTCUTS." ON ".USERS.".id = ".SHORTCUTS.".ownerID
-				LEFT JOIN ".RECORDS." ON ".USERS.".id = ".RECORDS.".userID
-				LEFT JOIN ".LOSTPASSWORD." ON ".USERS.".id = ".LOSTPASSWORD.".userID
-				WHERE ".USERS.".universe = ".$universe.";");
-				$GLOBALS['DATABASE']->query("DELETE FROM ".USERS_VALID." WHERE universe = ".$universe.";");
-				if(Universe::getEmulated() == $universe)
-				{
-					Universe::setEmulated(Universe::current());
-				}
-				
-				if(count(Universe::availableUniverses()) == 2)
-				{
-					// Hack The Session
-					setcookie(session_name(), session_id(), SESSION_LIFETIME, HTTP_BASE, NULL, HTTPS, true);
-					HTTP::redirectTo("../admin.php?reload=r");
+				// ═══ ASTROIO v7.31 — BORRADO REAL DEL UNIVERSO ═══
+				// Antes solo borraba FILAS de tablas del universo actual y
+				// las tablas uni{N}_* quedaban en la base de datos con todos
+				// sus datos. Ahora: DROP de TODAS las tablas uni{N}_* y
+				// borrado de su fila en uni1_config (la lista del login).
+				try {
+					$pdo = new PDO(
+						"mysql:host=".$GLOBALS['database']['host'].";dbname=".$GLOBALS['database']['databasename'].";charset=utf8mb4",
+						$GLOBALS['database']['user'],
+						$GLOBALS['database']['password'],
+						array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION)
+					);
+					require_once ROOT_PATH . 'includes/classes/AstroioUniverseHelper.class.php';
+					$resDel = AstroioUniverseHelper::eliminarUniverso($pdo, $universe);
+
+					if(Universe::getEmulated() == $universe)
+					{
+						Universe::setEmulated(Universe::current());
+					}
+
+					if(count(Universe::availableUniverses()) == 2)
+					{
+						// Hack The Session
+						setcookie(session_name(), session_id(), SESSION_LIFETIME, HTTP_BASE, NULL, HTTPS, true);
+						HTTP::redirectTo("../admin.php?reload=r");
+					}
+				} catch (Exception $e) {
+					$template = new template();
+					$template->message("Error al eliminar el universo ".$universe.": ".htmlspecialchars($e->getMessage()));
+					exit;
 				}
 			}
 		break;
@@ -148,14 +130,34 @@ function ShowUniversePage() {
 			$configSQL[]	= '`uni_name` = "'.$LNG['fcm_universe'].' '.($universeCount + 1).'"';
 			$configSQL[]	= '`close_reason` = ""';
 			$configSQL[]	= '`OverviewNewsText` = "'.$GLOBALS['DATABASE']->escape($config->OverviewNewsText).'"';
-		
+
 			$GLOBALS['DATABASE']->query("INSERT INTO ".CONFIG." SET ".implode(', ', $configSQL).";");
 			$newUniverse	= $GLOBALS['DATABASE']->GetInsertID();
 
 			Config::reload();
 
-			list($userID, $planetID) = PlayerUtil::createPlayer($newUniverse, $USER['username'], '', $USER['email'], $USER['lang'], 1, 1, 1, NULL, AUTH_ADM);
-			$GLOBALS['DATABASE']->query("UPDATE ".USERS." SET password = '".$USER['password']."' WHERE id = ".$userID.";");
+			// ═══ ASTROIO v7.31 — CREACIÓN CON ESTRUCTURA COMPLETA ═══
+			// Antes PlayerUtil::createPlayer escribía el jugador admin en las
+			// tablas del universo ACTUAL (prefijo uni1_...) y el universo nuevo
+			// quedaba SIN las 228 tablas (como pasó con uni3/4/5).
+			// Ahora el universo nuevo se construye desde uni1: estructura
+			// completa + catálogos estáticos + dinámicas vacías.
+			try {
+				$pdo = new PDO(
+					"mysql:host=".$GLOBALS['database']['host'].";dbname=".$GLOBALS['database']['databasename'].";charset=utf8mb4",
+					$GLOBALS['database']['user'],
+					$GLOBALS['database']['password'],
+					array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION)
+				);
+				require_once ROOT_PATH . 'includes/classes/AstroioUniverseHelper.class.php';
+				$resNew = AstroioUniverseHelper::crearEstructuraDesdeUni1($pdo, $newUniverse);
+				// el universo se crea desactivado hasta que el admin lo revise
+				$GLOBALS['DATABASE']->query("UPDATE ".CONFIG." SET game_disable = 1 WHERE uni = ".(int)$newUniverse.";");
+			} catch (Exception $e) {
+				$template = new template();
+				$template->message("El universo ".(int)$newUniverse." se registró pero NO se pudo crear su estructura: ".htmlspecialchars($e->getMessage()));
+				exit;
+			}
 
 			if($universeCount === 1)
 			{

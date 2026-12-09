@@ -102,6 +102,9 @@ select option { background:#0f172a; color:#cbd5e1 }
 <tr><th colspan="2" style="color:#ffaa33;">ASTROIO v3.4 - MINI TORNEOS</th></tr>
 <tr><td style="text-align:left"><b style="color:#ffcc66;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4.5-4.5 4.5"/><path d="M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4.5 4.5 4.5"/></svg> Resetear Mini Torneos (torneos + inscripciones + historial)</b></td><td style="text-align:right"><input type="checkbox" name="astroio_tourney"></td></tr>
 
+<tr><th colspan="2" style="color:#ff5566;">ASTROIO v7.31 — RESET TOTAL</th></tr>
+<tr><td style="text-align:left"><b style="color:#ff5566;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg> Borrar TODO el universo (base de datos desde 0)</b><br><span style="color:#8aa0b5;">Trunca TODA tabla dinámica del universo: usuarios, planetas, flotas, wallets, war, talentos, contenedores, logs... Deja intactos catálogos, cronjobs y configuración.</span></td><td style="text-align:right;margin-right:2px;padding-right:5px;width:10px;"><input type="checkbox" name="reset_total"></td></tr>
+
 <tr><th style="text-align:left;">{$re_reset_all}</th><th style="text-align:right;margin-right:2px;padding-right:5px;width:10px;"><input type="checkbox" name="resetall" onclick="$('input').attr('checked', this.checked ? 'checked' : false)"></th></tr>
 
 
