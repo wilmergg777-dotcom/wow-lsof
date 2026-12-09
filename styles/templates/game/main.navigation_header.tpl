@@ -776,6 +776,19 @@
 
     function escapeAttr(s) { return esc(s).replace(/'/g, '&#39;').replace(/"/g, '&quot;'); }
 
+    /* v7.24: las campanas del admin creadas ANTES del fix llegan de la BD
+       con el HTML ya escapado (&lt;span class="admin"&gt;...). Si un mensaje
+       de tipo 100 trae entidades, se decodifican UNA vez para pintarlo con
+       su formato real (negrita/colores del administrador). */
+    function unesc(s) {
+        if (s === null || typeof s === 'undefined') return '';
+        s = String(s);
+        if (s.indexOf('&') === -1) return s;
+        var t = document.createElement('textarea');
+        t.innerHTML = s;
+        return t.value;
+    }
+
     function renderItems(rows) {
         if (!rows || !rows.length) {
             list.innerHTML = '<div class="bell_panel_empty">No tienes mensajes nuevos.</div>';
@@ -791,6 +804,7 @@
                (<span class="admin">...) y se pintan tal cual; los mensajes
                entre jugadores siguen escapados (anti-XSS) */
             var ad = (parseInt(r.type, 10) === 100);
+            if (ad) { r.subject = unesc(r.subject); r.from = unesc(r.from); }
             html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages&mid=' + parseInt(r.id, 10) + '">' +
                         '<span class="bp_ico">' + ico + '</span>' +
                         '<span class="bp_txt"><b>' + (ad ? r.subject : esc(r.subject)) + '</b><span>' + (ad ? r.from : esc(r.from)) + '</span></span>' +

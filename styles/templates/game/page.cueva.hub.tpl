@@ -220,6 +220,26 @@
             <button class="hub_btn hub_btn_locked" disabled>Próximamente</button>
         </div>
 
+        <!-- JUEGO 5: Pachinko (ACTIVO) — apuestas de Materia Oscura -->
+        <div class="hub_card active">
+            <div>
+                <div class="hub_card_icon"><svg class="mico" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 10v3a7 7 0 0 0 14 0v-3"/><path d="M12 15v6"/><circle cx="6" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="10" r="1.2"/><circle cx="18" cy="10" r="1.2"/></svg></div>
+                <div class="hub_card_title">Pachinko Pirata</div>
+                <div class="hub_card_desc">La máquina de la cueva. Apostá Materia Oscura, soltá la bolita y llevate el pozo según donde caiga. Si ganás se suma al instante; si perdés se descuenta.</div>
+            </div>
+            <a href="game.php?page=minijuegopachinko" class="hub_btn hub_btn_gold">Jugar Ahora</a>
+        </div>
+
+        <!-- JUEGO 6: Crash (ACTIVO) — apuestas de Materia Oscura -->
+        <div class="hub_card active">
+            <div>
+                <div class="hub_card_icon"><svg class="mico" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l6-6"/><path d="M13 5l6 6-9 9H5v-5z"/></svg></div>
+                <div class="hub_card_title">Crash del Corsario</div>
+                <div class="hub_card_desc">Retirate antes de que explote. El multiplicador sube y sube: cobrá a tiempo y tu apuesta de Materia Oscura se multiplica; si te quedás, la perdés.</div>
+            </div>
+            <a href="game.php?page=minijuegocrash" class="hub_btn hub_btn_gold">Jugar Ahora</a>
+        </div>
+
     </div>
 
 </div>
