@@ -64,8 +64,40 @@ class ShowDownloadsPage extends AbstractLoginPage
                         break;
                 }
 
+                /* ASTROIO v7.20 — APK BETA (juego nuevo): versión leída de
+                 * ProyectX/apk/version.json con respaldo conocido. La beta
+                 * usa LAS MISMAS BASES DE DATOS que la versión oficial, así
+                 * que probarla NO borra el progreso de la oficial. */
+                $beta = array(
+                        'dl_version_beta' => '2.4.8',
+                        'dl_code_beta'    => '10',
+                        'dl_url_beta'     => 'ProyectX/apk/AstroIO-beta.apk',
+                        'dl_ok_beta'      => 0,
+                );
+                $betaJsonRuta = ROOT_PATH.'ProyectX/apk/version.json';
+                if (is_file($betaJsonRuta)) {
+                        $betaJson = json_decode((string) @file_get_contents($betaJsonRuta), true);
+                        if (is_array($betaJson)) {
+                                if (!empty($betaJson['versionName'])) {
+                                        $beta['dl_version_beta'] = htmlspecialchars((string) $betaJson['versionName']);
+                                }
+                                if (!empty($betaJson['versionCode'])) {
+                                        $beta['dl_code_beta'] = htmlspecialchars((string) $betaJson['versionCode']);
+                                }
+                                if (!empty($betaJson['url'])) {
+                                        $beta['dl_url_beta'] = (string) $betaJson['url'];
+                                }
+                        }
+                }
+                $betaFile = ROOT_PATH.'ProyectX/apk/AstroIO-beta.apk';
+                $beta['dl_ok_beta'] = (file_exists($betaFile) && is_file($betaFile) && filesize($betaFile) > 0) ? 1 : 0;
+                if ($beta['dl_ok_beta'] == 0 && !empty($beta['dl_url_beta'])) {
+                        $beta['dl_ok_beta'] = 1; // el .json manda: el canal beta puede estar fuera del raíz
+                }
+
                 $this->assign($disponibles);
                 $this->assign($dlVersion);
+                $this->assign($beta);
                 $this->display('page.downloads.default.tpl');
         }
 }

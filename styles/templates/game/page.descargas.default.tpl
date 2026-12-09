@@ -473,10 +473,10 @@ body#descargas #content { color:#cbd5e1; }
         <div class="dsc-beta-card">
             <h3><svg class="mico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.1 9 2a10 10 0 0 0-1.6.4L6 3.6l1.9 3.3-1 1.7-3.8-.9L2 9.8a10 10 0 0 0 0 4.4l1.1 2.1 3.8-.9 1 1.7-1.9 3.3 1.4 1.2c.5.3 1 .5 1.6.4l1.1.1a10 10 0 0 0 4.3-1.2l1.2-.7-1.9-3.3 1-1.7 3.8.9 1.1-2.1a10 10 0 0 0 0-4.4L18.9 7l-3.8.9-1-1.7 1.9-3.3-1.2-.7A10 10 0 0 0 10.1 2.1z"/><circle cx="12" cy="12" r="2.6"/></svg> APK Beta (Android) — v{$betaVersion}</h3>
             <div class="dsc-info">
-                <p><strong>La app con el juego nuevo en https://astroio.duckdns.org/ProyectX/</strong> para ir probando los cambios antes de nadie.</p>
+                <p><strong>La beta usa LAS MISMAS BASES DE DATOS que la versi&oacute;n oficial: si decides usar la beta NO perder&aacute;s tu progreso en la versi&oacute;n oficial.</strong> Con ella puedes ir probando los cambios antes de nadie.</p>
                 <p>Versi&oacute;n: <strong>v{$betaVersion}</strong> (versionCode {$betaCode}){if $betaSize} &middot; Tama&ntilde;o: {$betaSize}{/if}</p>
                 <p>Compatible: Android 7.0 o superior</p>
-                <p>Se instala <strong>ENCIMA</strong> de la app que ya tienes (misma firma oficial, no hay que desinstalar nada) y se actualiza sola desde su propio canal de pruebas, sin mezclarse con la oficial.</p>
+                <p>Se instala <strong>ENCIMA</strong> de la app que ya tienes (misma firma oficial, no hay que desinstalar nada) y se actualiza sola desde su propio canal de pruebas, sin tocar la app oficial.</p>
                 <p class="dsc-aviso">
                     Es una versi&oacute;n de PRUEBAS: puede cambiar de un d&iacute;a para otro.
                     Si encuentras algo raro, d&iacute;selo al administrador. Para jugar

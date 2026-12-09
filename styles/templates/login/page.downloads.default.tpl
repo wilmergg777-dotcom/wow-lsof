@@ -291,6 +291,23 @@ h1 { font-size: 2.2rem; margin-bottom: 10px; }
             <span class="astro-dl-btn nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> No disponible por el momento</span>
             {/if}
         </div>
+
+        <!-- ASTROIO v7.20 — APK BETA (juego nuevo): misma base de datos que la oficial -->
+        <div class="astro-dl-card" style="border-color: rgba(255,179,71,.45);">
+            <h3 style="color:#ffbb44;"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.1 9 2a10 10 0 0 0-1.6.4L6 3.6l1.9 3.3-1 1.7-3.8-.9L2 9.8a10 10 0 0 0 0 4.4l1.1 2.1 3.8-.9 1 1.7-1.9 3.3 1.4 1.2c.5.3 1 .5 1.6.4l1.1.1a10 10 0 0 0 4.3-1.2l1.2-.7-1.9-3.3 1-1.7 3.8.9 1.1-2.1a10 10 0 0 0 0-4.4L18.9 7l-3.8.9-1-1.7 1.9-3.3-1.2-.7A10 10 0 0 0 10.1 2.1z"/><circle cx="12" cy="12" r="2.6"/></svg> APK BETA (Android) — v{$dl_version_beta} <span style="background:rgba(255,179,71,.15);border:1px solid rgba(255,179,71,.45);color:#ffbb44;border-radius:999px;font-size:.68rem;padding:2px 9px;margin-left:6px;">BETA</span></h3>
+            <div class="astro-dl-changelog">
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><line x1="3" y1="12.5" x2="21" y2="12.5"/></svg> <strong>La beta usa LAS MISMAS BASES DE DATOS que la versi&oacute;n oficial: si decides utilizar la beta NO perder&aacute;s tu progreso en la versi&oacute;n oficial.</strong></p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 0-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Versi&oacute;n: v{$dl_version_beta} (versionCode {$dl_code_beta})</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg> Compatible: Android 7.0 o superior</p>
+                <p><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Se instala ENCIMA de la app oficial (misma firma, sin desinstalar nada) y se actualiza sola.</p>
+                <p class="astro-dl-warning"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Es una versi&oacute;n de PRUEBAS del juego nuevo: puede cambiar de un d&iacute;a para otro. Para jugar normal, usa la APK oficial de arriba.</p>
+            </div>
+            {if $dl_ok_beta}
+            <a href="{$dl_url_beta}" class="astro-dl-btn" download>Descargar APK BETA</a>
+            {else}
+            <span class="astro-dl-btn nodisp"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> Beta no disponible por el momento</span>
+            {/if}
+        </div>
     </div>
 
     <div class="astro-dl-qvapay">

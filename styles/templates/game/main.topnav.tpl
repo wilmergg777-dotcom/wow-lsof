@@ -178,6 +178,8 @@
 #header .res-rate { font-size: 9px; font-weight: 700; letter-spacing: 0.3px; margin-left: 2px; }
 #header .res-rate.rate_pos { color: #4ade80; }
 #header .res-rate.rate_neg { color: #ff5566; }
+#header .res-current.rate_pos { color: #4ade80 !important; }
+#header .res-current.rate_neg { color: #ff5566 !important; }
 
 /* v7.5: riel de la rayita teñido con el color de cada recurso
    (así la raya se ve siempre y "diferencia" cada recurso) */
@@ -469,7 +471,7 @@
         <div id="astroio-mobile-profile">
                 <span class="stats"><span class="astroio_online_pill"><span class="online_dot"></span><b>{$onlineNow}</b>&nbsp;Online</span></span>
                 <span class="user"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> {$username}</span>
-                <span class="stats"><span class="mp_dot"></span>Online: {$onlineNow}/{$totalCount}</span>
+                <span class="stats"><span class="mp_dot"></span>24h: {$onlineCount}/{$totalCount}</span>
                 <span class="time"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> {$servertime}</span>
         </div>
 
@@ -521,6 +523,19 @@
                                 <span class="res-rate {if $resourceTable[903].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[903].production >= 0}+{/if}{shortly_number($resourceTable[903].production)}/h</span>
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_903" style="width: 0%;"></div></div>
+                        </div>
+        {* — fila 1 — ENERGIA del planeta (v7.20, a la derecha del Deuterio):
+           produccion / consumo — verde si sobra energia, rojo si falta
+           (energia negativa), como en todo Xnova — *}
+                        <div class="res-box energy" data-tooltip-content="{$LNG.tech.911}">
+                                <span class="res-top">
+                                        <span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                                        <span class="res-label">{$LNG.tech.911}</span>
+                                </span>
+                                <span class="res-values">
+                                        <span class="res-current {if $resourceTable[911].max < $resourceTable[911].used}rate_neg{else}rate_pos{/if}" data-real="{$resourceTable[911].max}">{shortly_number($resourceTable[911].max)}</span>
+                                        <span class="res-max">/ <span data-real="{$resourceTable[911].used}">{shortly_number($resourceTable[911].used)}</span></span>
+                                </span>
                         </div>
         {* — fila 1 — NORIO: ocupa el puesto que tenía Cofres (v7.8: intercambio
            Cofres ↔ Norio marcados en verde/azul en la foto, petición del propietario) — *}
