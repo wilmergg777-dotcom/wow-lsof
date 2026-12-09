@@ -14,7 +14,10 @@ require_once ROOT_PATH.'includes/classes/MinijuegoPachinkoHelper.class.php';
 
 class ShowMinijuegopachinkoPage extends AbstractGamePage
 {
-    public static $requireModule = MODULE_MINIJUEGOPACHINKO;
+    /* v7.23: SIN modulo asociado (como las descargas): el propietario no
+         tiene que activar nada en el admin para que el juego funcione.
+         La palanca de apagado es gamedu_config (pachinko/crash_enabled). */
+    public static $requireModule = 0;
 
     public function __construct()
     {

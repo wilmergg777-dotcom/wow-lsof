@@ -8,17 +8,18 @@
  * explosion, pierdes la apuesta.
  *
  * El punto de explosion se decide en el SERVIDOR al iniciar la ronda y
- * se guarda en una tabla propia (creada automaticamente, sin SQL
- * manual). El cliente solo recibe un token; el servidor valida el
- * cashout contra el punto guardado, asi que no hay nada que falsificar.
+ * se guarda en la SESION del jugador (v7.23: NADA de tablas nuevas ni
+ * SQL; solo se toca uni1_users.darkmatter, que ya existe). El cliente
+ * solo recibe un token; el servidor valida el cashout contra el punto
+ * guardado y contra el reloj real, asi que no hay nada que falsificar.
  *
- *   game.php?page=minijuegocrash            -> vista
- *   game.php?page=minijuegocrash&mode=start  -> AJAX: apuesta + ronda
+ *   game.php?page=minijuegocrash             -> vista
+ *   game.php?page=minijuegocrash&mode=start   -> AJAX: apuesta + ronda
  *   game.php?page=minijuegocrash&mode=cashout -> AJAX: retirarse a 2.4x
  *   game.php?page=minijuegocrash&mode=bust    -> AJAX: se peto
  *
  * @package AstroIO
- * @version 1.0 (v7.22)
+ * @version 1.1 (v7.23)
  */
 
 class MinijuegoCrashHelper
@@ -26,40 +27,10 @@ class MinijuegoCrashHelper
     /* Multiplicador maximo de explosion (100.00x) */
     const CAP_X100 = 10000;
 
-    /* Rondas abiertas caducan tras 1 hora (se marcan como perdidas) */
-    const CADUCIDAD = 3600;
+    /* Una ronda abierta caduca a la media hora (se pierde) */
+    const CADUCIDAD = 1800;
 
     public static $APUESTAS = array(100, 500, 1000, 5000, 10000);
-
-    /* ============================================================
-     * TABLA PROPIA (se crea sola, el propietario no toca SQL)
-     * ============================================================ */
-
-    public static function initTable()
-    {
-        Database::get()->query(
-            "CREATE TABLE IF NOT EXISTS `".DB_PREFIX."gamedu_crash` (
-                `id` int(11) NOT NULL AUTO_INCREMENT,
-                `user_id` int(11) NOT NULL,
-                `token` varchar(32) NOT NULL,
-                `bet` int(11) NOT NULL,
-                `crash_x100` int(11) NOT NULL,
-                `status` tinyint(1) NOT NULL DEFAULT 0,
-                `cashed` int(11) NOT NULL DEFAULT 0,
-                `started_at` int(11) NOT NULL,
-                PRIMARY KEY (`id`),
-                KEY `user_token` (`user_id`, `token`),
-                KEY `status` (`status`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
-        );
-        // Limpiar rondas abandonadas (barato, 1 UPDATE con indice)
-        Database::get()->query(
-            "UPDATE `".DB_PREFIX."gamedu_crash`
-             SET status = 2
-             WHERE status = 0 AND started_at < ".(time() - self::CADUCIDAD)."
-               AND user_id IS NOT NULL"
-        );
-    }
 
     /* ============================================================
      * CONFIG / SALDO
@@ -89,8 +60,6 @@ class MinijuegoCrashHelper
 
     /* ============================================================
      * PUNTO DE EXPLOSION (servidor, secreto)
-     * Distribucion tipo aviator: casi siempre explota pronto, a veces
-     * ronda larga. Valor esperado aprox. 0.94 por unidad apostada.
      * ============================================================ */
 
     private static function tirarCrashX100()
@@ -101,6 +70,42 @@ class MinijuegoCrashHelper
             $x100 = 100; // nunca menos de 1.00x
         }
         return min(self::CAP_X100, $x100);
+    }
+
+    /* ============================================================
+     * RONDA ABIERTA (sesion del jugador; una sola a la vez)
+     * ============================================================ */
+
+    private static function ronda()
+    {
+        @session_start();
+        $r = isset($_SESSION['crash_ronda']) && is_array($_SESSION['crash_ronda'])
+                ? $_SESSION['crash_ronda'] : null;
+        /* caducada a la media hora = perdida */
+        if ($r !== null && (time() - (int) $r['started_at']) > self::CADUCIDAD) {
+            unset($_SESSION['crash_ronda']);
+            return null;
+        }
+        return $r;
+    }
+
+    private static function guardarRonda($token, $apuesta, $crashX100)
+    {
+        @session_start();
+        $_SESSION['crash_ronda'] = array(
+            'token'      => $token,
+            'bet'        => (int) $apuesta,
+            'crash_x100' => (int) $crashX100,
+            'started_at' => time(),
+        );
+    }
+
+    private static function cerrarRonda()
+    {
+        @session_start();
+        $r = self::ronda();
+        unset($_SESSION['crash_ronda']);
+        return $r;
     }
 
     /* ============================================================
@@ -116,19 +121,15 @@ class MinijuegoCrashHelper
             return array('ok' => false, 'error' => 'bad_bet');
         }
 
-        $db = Database::get();
-        $p  = DB_PREFIX;
-
         /* Solo una ronda abierta por jugador */
-        $abierta = $db->selectSingle(
-            "SELECT id FROM `".$p."gamedu_crash`
-             WHERE user_id = ".$uid." AND status = 0 LIMIT 1"
-        );
-        if ($abierta !== false && $abierta !== null) {
+        if (self::ronda() !== null) {
             return array('ok' => false, 'error' => 'ronda_abierta');
         }
 
-        /* Cobro atomico */
+        $db = Database::get();
+        $p  = DB_PREFIX;
+
+        /* Cobro atomico: solo baja si hay saldo suficiente */
         $db->query(
             "UPDATE `".$p."users`
              SET darkmatter = darkmatter - ".$apuesta."
@@ -138,15 +139,9 @@ class MinijuegoCrashHelper
             return array('ok' => false, 'error' => 'sin_saldo');
         }
 
-        $token    = strtoupper(bin2hex(random_bytes(16)));
+        $token     = strtoupper(bin2hex(random_bytes(16)));
         $crashX100 = self::tirarCrashX100();
-
-        $db->query(
-            "INSERT INTO `".$p."gamedu_crash`
-                (user_id, token, bet, crash_x100, status, started_at)
-             VALUES
-                (".$uid.", '".$token."', ".$apuesta.", ".$crashX100.", 0, ".time().")"
-        );
+        self::guardarRonda($token, $apuesta, $crashX100);
 
         return array(
             'ok'    => true,
@@ -163,23 +158,16 @@ class MinijuegoCrashHelper
 
     public static function cashout($userId, $token, $multipX100)
     {
-        $uid  = (int) $userId;
-        $tok  = addslashes((string) $token);
-        $x100 = (int) $multipX100;
-
-        if (strlen($tok) < 8 || $x100 < 100) {
-            return array('ok' => false, 'error' => 'bad_cashout');
+        $ronda = self::ronda();
+        if ($ronda === null) {
+            return array('ok' => false, 'error' => 'ronda_cerrada');
         }
 
-        $db = Database::get();
-        $p  = DB_PREFIX;
+        $tok  = (string) $token;
+        $x100 = (int) $multipX100;
 
-        $ronda = $db->selectSingle(
-            "SELECT id, bet, crash_x100, status FROM `".$p."gamedu_crash`
-             WHERE user_id = ".$uid." AND token = '".$tok."' LIMIT 1"
-        );
-        if ($ronda === false || $ronda === null || (int) $ronda['status'] != 0) {
-            return array('ok' => false, 'error' => 'ronda_cerrada');
+        if ($tok !== (string) $ronda['token'] || $x100 < 100) {
+            return array('ok' => false, 'error' => 'bad_cashout');
         }
 
         /* Validacion por RELOJ: el cliente usa la curva m(t)=exp(0.045t);
@@ -193,23 +181,21 @@ class MinijuegoCrashHelper
 
         /* El multiplicador NO puede superar el punto de explosion guardado */
         if ($x100 > (int) $ronda['crash_x100']) {
+            self::cerrarRonda();
             return array('ok' => false, 'error' => 'tarde', 'crash' => (int) $ronda['crash_x100'] / 100);
         }
 
+        $uid    = (int) $userId;
         $premio = (int) floor(((int) $ronda['bet'] * $x100) / 100);
         if ($premio > 0) {
-            $db->query(
-                "UPDATE `".$p."users`
+            Database::get()->query(
+                "UPDATE `".DB_PREFIX."users`
                  SET darkmatter = darkmatter + ".$premio."
                  WHERE id = ".$uid." LIMIT 1"
             );
         }
 
-        $db->query(
-            "UPDATE `".$p."gamedu_crash`
-             SET status = 1, cashed = ".$x100."
-             WHERE id = ".(int) $ronda['id']." LIMIT 1"
-        );
+        self::cerrarRonda();
 
         return array(
             'ok'       => true,
@@ -226,29 +212,17 @@ class MinijuegoCrashHelper
 
     public static function bust($userId, $token)
     {
-        $uid = (int) $userId;
-        $tok = addslashes((string) $token);
-
-        $db = Database::get();
-
-        /* Saber la apuesta para el historial antes de cerrar la ronda */
-        $ronda = $db->selectSingle(
-            "SELECT id, bet, crash_x100 FROM `".DB_PREFIX."gamedu_crash`
-             WHERE user_id = ".$uid." AND token = '".$tok."' AND status = 0 LIMIT 1"
-        );
-        $bet      = ($ronda !== false && $ronda !== null) ? (int) $ronda['bet'] : 0;
-        $crashX100 = ($ronda !== false && $ronda !== null) ? (int) $ronda['crash_x100'] : 0;
-
-        $db->query(
-            "UPDATE `".DB_PREFIX."gamedu_crash`
-             SET status = 2
-             WHERE user_id = ".$uid." AND token = '".$tok."' AND status = 0 LIMIT 1"
-        );
+        $ronda = self::ronda();
+        $tok   = (string) $token;
+        if ($ronda === null || $tok !== (string) $ronda['token']) {
+            return array('ok' => true, 'bet' => 0, 'crash' => 0, 'saldo' => self::getSaldo($userId));
+        }
+        self::cerrarRonda();
         return array(
             'ok'    => true,
-            'bet'   => $bet,
-            'crash' => $crashX100 / 100,
-            'saldo' => self::getSaldo($uid),
+            'bet'   => (int) $ronda['bet'],
+            'crash' => (int) $ronda['crash_x100'] / 100,
+            'saldo' => self::getSaldo($userId),
         );
     }
 

@@ -16,7 +16,10 @@ require_once ROOT_PATH.'includes/classes/MinijuegoCrashHelper.class.php';
 
 class ShowMinijuegocrashPage extends AbstractGamePage
 {
-    public static $requireModule = MODULE_MINIJUEGOCRASH;
+    /* v7.23: SIN modulo asociado (como las descargas): el propietario no
+         tiene que activar nada en el admin para que el juego funcione.
+         La palanca de apagado es gamedu_config (pachinko/crash_enabled). */
+    public static $requireModule = 0;
 
     public function __construct()
     {
@@ -35,8 +38,7 @@ class ShowMinijuegocrashPage extends AbstractGamePage
             return;
         }
 
-        // Crea su tabla si falta y limpia rondas abandonadas
-        MinijuegoCrashHelper::initTable();
+        // v7.23: SIN tablas — la ronda abierta vive en la sesion del jugador
 
         $this->assign(array(
             'saldo'          => MinijuegoCrashHelper::getSaldo($USER['id']),

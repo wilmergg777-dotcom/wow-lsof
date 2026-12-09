@@ -211,6 +211,16 @@
 }
 .bell_panel_item .bp_ico svg { width: 14px !important; height: 14px !important; }
 .bell_panel_item .bp_txt { min-width: 0 !important; flex: 1 !important; }
+/* v7.23: el HTML de las campanas del admin no puede romper el panel */
+.bell_panel_item .bp_txt,
+.bell_panel_item .bp_txt b,
+.bell_panel_item .bp_txt span {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        max-width: 100% !important;
+        display: block !important;
+}
+.bell_panel_item .bp_txt b { margin-bottom: 2px !important; }
 .bell_panel_item .bp_txt b {
         display: block !important;
         font-size: 11.5px !important;
@@ -635,7 +645,7 @@
                         {* v7.5: la CAMPANA muda del lado derecho a la parte izquierda *}
                         <!-- ═══ v4.6 campanita / v2.4.31 panel de notificaciones ═══ -->
                         <li class="astroio_bell_wrap">
-                                <a href="game.php?page=messages" title="Notificaciones" class="astroio_bell" id="astroio_bell_btn">
+                                <a href="game.php?page=messages" title="Notificaciones" class="astroio_bell" id="astroio_bell_btn" data-noload>
                                         <svg class="mico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                                         {nocache}{if $new_message > 0}<span class="bell_badge">{if $new_message > 99}99+{else}{$new_message}{/if}</span>{/if}{/nocache}
                                 </a>
@@ -777,9 +787,13 @@
             var ico = ICO[r.type] || ICO_DEF;
             /* v2.4.32 (peticion del propietario): cada notificacion abre el
                sistema de mensajes con ESE mensaje ya abierto (&mid=ID) */
+            /* v7.23: las campanas del ADMIN (tipo 100) llevan HTML propio
+               (<span class="admin">...) y se pintan tal cual; los mensajes
+               entre jugadores siguen escapados (anti-XSS) */
+            var ad = (parseInt(r.type, 10) === 100);
             html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages&mid=' + parseInt(r.id, 10) + '">' +
                         '<span class="bp_ico">' + ico + '</span>' +
-                        '<span class="bp_txt"><b>' + esc(r.subject) + '</b><span>' + esc(r.from) + '</span></span>' +
+                        '<span class="bp_txt"><b>' + (ad ? r.subject : esc(r.subject)) + '</b><span>' + (ad ? r.from : esc(r.from)) + '</span></span>' +
                         '<span class="bp_time">' + esc(r.time) + '</span>' +
                     '</a>';
         }
