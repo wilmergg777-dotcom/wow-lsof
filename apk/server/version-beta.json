@@ -1,0 +1,7 @@
+{
+  "versionCode": 10,
+  "versionName": "2.4.8",
+  "url": "https://astroio.duckdns.org/ProyectX/apk/AstroIO-beta.apk",
+  "sha256": "cb47f983f205103c8f1b1460d1b2ebaf530be0cb6215731b86c5d675931669b6",
+  "_nota": "version.json SOLO de la APK beta: la beta consulta ProyectX/apk/version.json; la APK de produccion sigue leyendo /apk/version.json y no se toca. Para publicar una beta nueva: versionCode +1, subir APK a /ProyectX/apk/AstroIO-beta.apk y actualizar este archivo con el sha256 nuevo."
+}

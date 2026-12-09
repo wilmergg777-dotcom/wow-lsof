@@ -1,0 +1,39 @@
+ASTROIO BETA — APK v10.1 (versionCode 10 / versionName 2.4.8)
+=============================================================
+
+Beta construida a partir de AstroIO_v10_menu_xnovaaa.apk (Release apk-v8).
+El Release de GitHub "apk-beta-v1" contiene la APK firmada y su version.json.
+
+QUÉ CAMBIA RESPECTO A LA v10
+----------------------------
+1. Enlace: la app abre https://astroio.duckdns.org/ProyectX/ (juego, chequeo de
+   version, api_estado y cookie se leen de esa carpeta; el dominio sigue
+   ofuscado XOR 0x5A dentro del codigo).
+2. Bug "hay una nueva version" sin haberla: ARREGLADO. En la v10 el codigo
+   compilado comparaba contra 8 pero el manifest decia 9, y el version.json del
+   servidor decia 9 -> avisaba SIEMPRE. En la beta manifest y codigo coinciden
+   (10) y la beta consulta SU PROPIO version.json (ProyectX/apk/version.json),
+   separado de la produccion.
+3. Icono nuevo (X plateada + Tierra + anillo azul) en las 5 densidades y en el
+   logo de la pantalla de arranque.
+4. Notificaciones de mensajes (barra de Android) y alarma sonora de ataque
+   (alarma_ataque.wav en bucle) verificadas en el codigo: siguen funcionando.
+5. Firmada con el certificado oficial (v2+v3, mismo hash 5B0D52A3... que la
+   proteccion anti manipulacion espera) -> no aparece como APK danina y se
+   instala ENCIMA de la actual sin desinstalar.
+
+PUBLICAR UNA BETA NUEVA
+-----------------------
+1. versionCode +1 en la compilacion y sube la APK a /ProyectX/apk/AstroIO-beta.apk
+2. Edita /ProyectX/apk/version.json (plantilla: apk/server/version-beta.json)
+   con versionCode nuevo y su sha256.
+3. La app la detecta sola al abrir. La produccion (/apk/version.json) no se toca.
+
+DETALLES TECNICOS
+-----------------
+- Las 444 entradas de la APK original se conservan byte a byte salvo
+  classes.dex, AndroidManifest.xml y los 6 PNG de iconos.
+- resources.arsc identica -> los IDs de recursos que usa el codigo (alarma,
+  textos, layout) no cambian.
+- Verificacion completa (badging, apksigner, zipalign, dexdump, 33 comprobaciones)
+  antes de entregar; ZIP de servidor con SHA-256 verificado.
