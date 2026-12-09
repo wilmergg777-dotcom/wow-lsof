@@ -291,6 +291,16 @@
         </div>
     </div>
 </div>
+    {* ===== v7.14 — NAVEGACIÓN COMPARTIDA (Comercio · Mercado de Flotas) =====
+       El Mercado de Flotas ya tenia el boton 'Comercio' para saltar aqui
+       (v7.11); ahora el Comerciante de Recursos lleva TAMBIEN la barra con el
+       boton de VUELTA al Mercado de Flotas, con el MISMO estilo: mismas
+       clases .ws-cats/.commnav/.ws-cat que ya pinta war3d-adapt.css en esta
+       pagina (exactamente las que usa el Mercado de Flotas). ===== *}
+    <div class="ws-cats commnav">
+        <a href="game.php?page=resourceTrader" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Comercio</a>
+        {if isModuleAvailable($smarty.const.MODULE_FLEET_TRADER)}<a href="game.php?page=fleetDealer" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg> Mercado de Flotas</a>{/if}
+    </div>
 
             {if $mensaje}
                 <div class="rt_msg {$mensaje_tipo}">{$mensaje|escape:'html'}</div>

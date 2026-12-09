@@ -661,18 +661,40 @@
 <div class="war3d-wrap">
 <div class="war3d-bg"></div>
 
+
+    {* ===== v7.14 — NAVEGACIÓN COMPARTIDA (Contenedores · Referidos) =====
+       Antes la barra estaba DENTRO de .cn_wrap y SIN estilos: esta pagina
+       solo carga war3d.css y las clases .ws-cats/.commnav/.ws-cat las
+       pinta war3d-adapt.css (que Referidos SI carga), asi que los botones
+       salian como texto plano. Ahora vive FUERA del contenedor, en la
+       misma posicion que en Referidos, con el MISMO CSS copiado 1:1. *}
+    <div class="ws-cats commnav">
+        <a href="game.php?page=containers" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores</a>
+        {if isModuleAvailable($smarty.const.MODULE_REFERRAL)}<a href="game.php?page=referral" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Referidos</a>{/if}
+    </div>
+
+    {literal}
+    <style>
+    /* v7.14 — reglas copiadas 1:1 de war3d-adapt.css (seccion "Navegacion
+       compartida") para que Contenedores tenga el MISMO visual de navegacion
+       que Referidos: mismas pastillas, mismos colores, mismo hover. */
+    .war3d-wrap .ws-cats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+    .war3d-wrap .commnav { margin: 0 0 12px; padding: 12px 16px; border: 1px solid rgba(143,163,200,.2); border-radius: 14px;
+      background: #0d1124; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px) }
+    .war3d-wrap .ws-cat { font-size: clamp(11px,2.5vw,12.5px); font-weight: 700; color: #8fa3c8; padding: 6px 13px;
+      border-radius: 999px; border: 1px solid rgba(143,163,200,.3); cursor: pointer; user-select: none; transition: .2s }
+    .war3d-wrap .ws-cat:hover { color: #fff; border-color: rgba(0,240,255,.5); transform: translateY(-2px) }
+    .war3d-wrap .ws-cat.here { color: #fff; border-color: #ff7a18; background: rgba(255,122,24,.15); box-shadow: 0 0 12px rgba(255,122,24,.25) }
+    .war3d-wrap .commnav .ws-cat { display: inline-flex; align-items: center; gap: 6px; text-decoration: none }
+    @media (max-width:520px){ .war3d-wrap .commnav { padding: 8px 9px } }
+    </style>
+    {/literal}
 <div class="cn_wrap">
 
     {* ===== CABEZAL (v2.6 — mini tienda web 3D, mismo estilo que la Tienda NTX-20) ===== *}
     <div class="ws-shophead">
         <span class="brand"><span class="dot"></span> Contenedores <em class="brand-sub">Abre tus cajas para obtener recompensas aleatorias · cada apertura es gratis</em></span>
         <span class="wallet"></span>
-    </div>
-
-    {* ===== v2.8 — NAVEGACIÓN COMPARTIDA (Contenedores · Referidos) ===== *}
-    <div class="ws-cats commnav">
-        <a href="game.php?page=containers" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Contenedores</a>
-        {if isModuleAvailable($smarty.const.MODULE_REFERRAL)}<a href="game.php?page=referral" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Referidos</a>{/if}
     </div>
 
     {literal}

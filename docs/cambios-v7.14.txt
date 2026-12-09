@@ -1,0 +1,80 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.14 (rama: testeo)
+  Peticion del propietario (9/12/2026):
+  1) La navegacion de Contenedores no tiene el mismo estilo que la de
+     Referidos.
+  2) Desde el Mercado de Flotas se puede saltar al Comerciante, pero
+     desde el Comerciante NO se puede volver al Mercado de Flotas.
+═════════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+1) CONTENEDORES SIN ESTILO DE NAVEGACION
+   La barra Contenedores / Referidos existia dentro de la pagina de
+   Contenedores, pero PINTADA SIN NADA: la pagina solo carga
+   war3d.css y las clases de las pastillas (.ws-cats, .commnav,
+   .ws-cat, .ws-cat.here) estan definidas en war3d-adapt.css, que
+   Referidos SI carga y Contenedores NO. Resultado: en Referidos se
+   ven pastillas redondas con caja y colores, y en Contenedores
+   solo texto plano con enlaces azules.
+
+2) EL COMERCIANTE NO TENIA VUELTA AL MERCADO DE FLOTAS
+   El Mercado de Flotas tiene arriba la barra [Comercio] [Mercado de
+   Flotas] para saltar al Comerciante de Recursos, pero el
+   Comerciante de Recursos no tenia barra ninguna: no habia forma de
+   volver al Mercado de Flotas sin usar el menu.
+
+COMO QUEDA AHORA
+════════════════
+1) CONTENEDORES = MISMO VISUAL QUE REFERIDOS
+   La barra sale del contenedor de la pagina y se coloca arriba del
+   todo, en la MISMA posicion que en Referidos, y trae el MISMO CSS
+   copiado 1:1 de war3d-adapt.css: pastillas redondas (999px), caja
+   con fondo oscuro y borde suave, pastilla activa en naranja,
+   hover con brillo cian. Verificado por render: los estilos
+   computados de las pastillas de Contenedores son IDENTICOS a los
+   de Referidos (radio 999px, padding 6px 13px, mismos colores,
+   mismo tamaño de letra), en PC y en movil.
+
+2) COMERCIANTE CON LA MISMA BARRA QUE EL MERCADO DE FLOTAS
+   El Comerciante de Recursos tiene ahora, debajo de su cabecera, la
+   barra [Comercio] [Mercado de Flotas] — la MISMA del Mercado de
+   Flotas, con las mismas clases y el mismo estilo (esta pagina ya
+   carga war3d-adapt.css, asi que se ve identica). Ahora se puede ir
+   y volver: Comercio <-> Mercado de Flotas. El boton de Mercado de
+   Flotas respeta el modulo (si el modulo del Mercado de Flotas
+   estuviera desactivado, el boton no sale).
+
+PRUEBA DE RENDER (hecha antes de entregar, como pide el propietario)
+════════════════════════════════════════════════════════════════════
+Render real (Playwright/Chromium) con el CSS completo del juego,
+midiendo los estilos computados de las pastillas en 4 paginas:
+
+  ANTES:  Referidos       pastilla 999px, caja 14px  (referencia)
+          Contenedores    radius 0, padding 0  -> DISTINTO (MAL)
+          Mercado Flotas  pastilla 999px, caja 14px  (referencia)
+          Comerciante     SIN barra                  (MAL)
+
+  AHORA:  Referidos       pastilla 999px, caja 14px
+          Contenedores    pastilla 999px, caja 14px  = IDENTICO
+          Mercado Flotas  pastilla 999px, caja 14px
+          Comerciante     pastilla 999px, caja 14px  = IDENTICO
+
+  Verificado en PC (1280px) y movil (390px). Capturas incluidas en
+  la entrega (preview_v7.14_*.png).
+
+ARCHIVOS TOCADOS (2)
+════════════════════
+  1. styles/templates/game/page.containers.default.tpl
+     (barra movida arriba + CSS de navegacion copiado 1:1, v7.14)
+  2. styles/templates/game/page.resourcetrader.default.tpl
+     (barra Comercio / Mercado de Flotas insertada tras la cabecera,
+      con comentario v7.14)
+
+DESPUES DE COPIAR
+═════════════════
+1. En el PC: refresca con Ctrl+F5.
+2. En el MOVIL: cierra y vuelve a abrir el navegador (o borra cache).
+3. Prueba: entra en Contenedores (barra arriba con pastillas iguales
+   que Referidos) y en el Comerciante de Recursos (barra para volver
+   al Mercado de Flotas).
