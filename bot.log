@@ -1,0 +1,15 @@
+[1m[96m🔍 Verificando dependencias...[0m
+   ✅ python-telegram-bot - OK
+   ✅ httpx - OK
+   ✅ apscheduler - OK
+   📦 python-telegram-bot version: 22.8
+[92m✅ Todas las dependencias están instaladas y actualizadas[0m
+======================================================================
+[92m📁 Directorio PID creado: /storage/emulated/0/termux/run[0m
+[94m🚀 Modo PRODUCCIÓN - PID file: /storage/emulated/0/termux/run/ultimate_xnova.pid[0m
+[90m13:21:55[0m [94mℹ️[0m [92mSISTEMA   [0m [94m✅ Logging configurado con colores[0m
+======================================================================
+[1m[96m🚀 INICIANDO PROYECTO XNOVA...[0m
+======================================================================
+[91m❌ ERROR: La variable de entorno TOKEN no esta definida.[0m
+   Ejecuta: export TOKEN='tu_token_aqui'

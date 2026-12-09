@@ -1,0 +1,1047 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+🔐 SISTEMA DE AUTENTICACIÓN
+- Registro de usuarios
+- Inicio de sesión
+- Gestión de sesiones
+- Administradores globales
+- Integración con sistema de mantenimiento
+"""
+
+import os
+import json
+import hashlib
+import secrets
+from datetime import datetime, timedelta
+from typing import Optional, Tuple
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ContextTypes, ConversationHandler, CommandHandler, MessageHandler, filters, CallbackQueryHandler
+
+from config import ADMIN_USER_ID, DURACION_SESION_HORAS, RECURSOS_INICIALES, UNIVERSOS_DIR
+from database import load_json, save_json, get_current_universo, set_current_universo
+
+# ================= CONSTANTES =================
+DATA_DIR = "data"
+SESIONES_FILE = os.path.join(DATA_DIR, "sesiones.json")
+USUARIOS_GLOBAL_FILE = os.path.join(DATA_DIR, "usuarios_global.json")
+AUTHORIZED_USERS_FILE = os.path.join(DATA_DIR, "authorized_users.json")
+ADMINS_GLOBAL_FILE = os.path.join(DATA_DIR, "admins_globales.json")
+CONFIG_GLOBAL_FILE = os.path.join(DATA_DIR, "config_global.json")
+
+# Logger
+import logging
+logger = logging.getLogger(__name__)
+
+# Estados
+(
+    SELECCION_ACCION,
+    REGISTRO_USUARIO,
+    REGISTRO_PASSWORD,
+    REGISTRO_CONFIRMAR,
+    LOGIN_USUARIO,
+    LOGIN_PASSWORD,
+    LISTAR_UNIVERSOS
+) = range(7)
+
+
+# ================= FUNCIONES DE MANTENIMIENTO =================
+
+def esta_en_mantenimiento() -> bool:
+    """Verifica si el sistema está en mantenimiento"""
+    try:
+        from mantenimiento import esta_en_mantenimiento as check_mantenimiento
+        return check_mantenimiento()
+    except:
+        return False
+
+
+def obtener_mensaje_mantenimiento() -> str:
+    """Obtiene el mensaje de mantenimiento"""
+    try:
+        from mantenimiento import obtener_mensaje_mantenimiento as get_mensaje
+        return get_mensaje()
+    except:
+        return "🔧 El servidor está en mantenimiento. Por favor, espera unos minutos."
+
+
+def universo_en_mantenimiento(universo_id: int) -> bool:
+    """Verifica si un universo específico está en mantenimiento/cerrado"""
+    try:
+        universo = obtener_universo(universo_id)
+        if universo:
+            return not universo.get("activo", True)
+        return False
+    except:
+        return False
+
+
+# ================= FUNCIONES DE ADMINISTRADORES GLOBALES =================
+
+def cargar_admins_globales() -> list:
+    """Carga la lista de administradores globales"""
+    admins = load_json(ADMINS_GLOBAL_FILE, {"admins": []})
+    return admins.get("admins", [])
+
+
+def guardar_admins_globales(admins: list) -> bool:
+    """Guarda la lista de administradores globales"""
+    return save_json(ADMINS_GLOBAL_FILE, {"admins": admins})
+
+
+def es_admin_global(telegram_id: int) -> bool:
+    """Verifica si un usuario es administrador global"""
+    if telegram_id == ADMIN_USER_ID:
+        return True
+    admins = cargar_admins_globales()
+    for admin in admins:
+        if admin.get("telegram_id") == telegram_id:
+            return True
+    return False
+
+
+def agregar_admin_global(telegram_id: int, nombre: str, rol: str = "admin") -> bool:
+    """Agrega un administrador global"""
+    admins = cargar_admins_globales()
+    
+    for admin in admins:
+        if admin.get("telegram_id") == telegram_id:
+            return False
+    
+    admins.append({
+        "telegram_id": telegram_id,
+        "nombre": nombre,
+        "rol": rol,
+        "fecha_asignacion": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    })
+    
+    return guardar_admins_globales(admins)
+
+
+def remover_admin_global(telegram_id: int) -> bool:
+    """Remueve un administrador global"""
+    admins = cargar_admins_globales()
+    nuevos_admins = [a for a in admins if a.get("telegram_id") != telegram_id]
+    
+    if len(nuevos_admins) == len(admins):
+        return False
+    
+    return guardar_admins_globales(nuevos_admins)
+
+
+# ================= FUNCIONES DE USUARIO =================
+
+def hash_password(password: str) -> str:
+    """Hashea una contraseña"""
+    salt = secrets.token_hex(16)
+    hash_obj = hashlib.sha256((salt + password).encode())
+    return f"{salt}${hash_obj.hexdigest()}"
+
+
+def verify_password(password: str, hashed: str) -> bool:
+    """Verifica una contraseña"""
+    try:
+        salt, hash_value = hashed.split("$")
+        hash_obj = hashlib.sha256((salt + password).encode())
+        return hash_obj.hexdigest() == hash_value
+    except:
+        return False
+
+
+def obtener_usuario_global(telegram_id: int) -> dict:
+    """Obtiene los datos globales de un usuario"""
+    data = load_json(USUARIOS_GLOBAL_FILE, {})
+    return data.get(str(telegram_id), {})
+
+
+def guardar_usuario_global(telegram_id: int, datos: dict) -> bool:
+    """Guarda los datos globales de un usuario"""
+    data = load_json(USUARIOS_GLOBAL_FILE, {})
+    data[str(telegram_id)] = datos
+    return save_json(USUARIOS_GLOBAL_FILE, data)
+
+
+def registrar_usuario_global(telegram_id: int, username: str, password: str) -> Tuple[bool, str]:
+    """Registra un usuario globalmente"""
+    data = load_json(USUARIOS_GLOBAL_FILE, {})
+    
+    if str(telegram_id) in data:
+        return False, "❌ Ya estás registrado."
+    
+    # Verificar username único
+    for uid, info in data.items():
+        if info.get("username", "").lower() == username.lower():
+            return False, "❌ El nombre de usuario ya existe."
+    
+    data[str(telegram_id)] = {
+        "telegram_id": telegram_id,
+        "username": username,
+        "password_hash": hash_password(password),
+        "fecha_registro": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "universos": []  # Lista de universos donde tiene cuenta
+    }
+    
+    if save_json(USUARIOS_GLOBAL_FILE, data):
+        return True, f"✅ Usuario '{username}' registrado correctamente."
+    return False, "❌ Error al guardar."
+
+
+def login_usuario_global(telegram_id: int, username: str, password: str) -> Tuple[bool, str, Optional[dict]]:
+    """Inicia sesión de un usuario"""
+    data = load_json(USUARIOS_GLOBAL_FILE, {})
+    
+    # Buscar por username
+    usuario = None
+    for uid, info in data.items():
+        if info.get("username", "").lower() == username.lower():
+            usuario = info
+            usuario["telegram_id_int"] = int(uid)
+            break
+    
+    if not usuario:
+        return False, "❌ Usuario o contraseña incorrectos.", None
+    
+    if not verify_password(password, usuario.get("password_hash", "")):
+        return False, "❌ Usuario o contraseña incorrectos.", None
+    
+    return True, f"✅ Bienvenido {usuario['username']}!", usuario
+
+
+def usuario_tiene_cuenta_en_universo(telegram_id: int, universo_id: int) -> bool:
+    """Verifica si un usuario tiene cuenta en un universo específico"""
+    data = load_json(USUARIOS_GLOBAL_FILE, {})
+    usuario = data.get(str(telegram_id), {})
+    return universo_id in usuario.get("universos", [])
+
+
+def agregar_universo_a_usuario(telegram_id: int, universo_id: int) -> bool:
+    """Agrega un universo a la lista de cuentas del usuario"""
+    data = load_json(USUARIOS_GLOBAL_FILE, {})
+    usuario = data.get(str(telegram_id), {})
+    
+    if universo_id not in usuario.get("universos", []):
+        universos = usuario.get("universos", [])
+        universos.append(universo_id)
+        usuario["universos"] = universos
+        data[str(telegram_id)] = usuario
+        return save_json(USUARIOS_GLOBAL_FILE, data)
+    
+    return False
+
+
+# ================= FUNCIONES DE SESIÓN =================
+
+def guardar_sesion(telegram_id: int, universo_id: int, username: str) -> bool:
+    """Guarda una sesión activa"""
+    sesiones = load_json(SESIONES_FILE, {})
+    
+    ahora = datetime.now()
+    expira = ahora + timedelta(hours=DURACION_SESION_HORAS)
+    
+    sesiones[str(telegram_id)] = {
+        "universo_id": universo_id,
+        "username": username,
+        "inicio": ahora.isoformat(),
+        "expira": expira.isoformat(),
+        "activa": True
+    }
+    
+    return save_json(SESIONES_FILE, sesiones)
+
+
+def obtener_sesion(telegram_id: int) -> Optional[dict]:
+    """Obtiene la sesión activa de un usuario"""
+    sesiones = load_json(SESIONES_FILE, {})
+    
+    sesion = sesiones.get(str(telegram_id))
+    if not sesion or not sesion.get("activa", False):
+        return None
+    
+    expira_str = sesion.get("expira")
+    if expira_str:
+        try:
+            expira = datetime.fromisoformat(expira_str)
+            if datetime.now() > expira:
+                sesion["activa"] = False
+                save_json(SESIONES_FILE, sesiones)
+                return None
+        except:
+            pass
+    
+    return sesion
+
+
+def cerrar_sesion(telegram_id: int) -> bool:
+    """Cierra la sesión de un usuario"""
+    sesiones = load_json(SESIONES_FILE, {})
+    if str(telegram_id) in sesiones:
+        sesiones[str(telegram_id)]["activa"] = False
+        return save_json(SESIONES_FILE, sesiones)
+    return False
+
+
+# ================= FUNCIONES DE UNIVERSOS =================
+
+def obtener_universos() -> list:
+    """Obtiene la lista de TODOS los universos (activos e inactivos)"""
+    universos = []
+    
+    if os.path.exists(UNIVERSOS_DIR):
+        for folder in os.listdir(UNIVERSOS_DIR):
+            if folder.startswith("universo_"):
+                try:
+                    universo_id = int(folder.split("_")[1])
+                    config_file = os.path.join(UNIVERSOS_DIR, folder, "config_universo.json")
+                    
+                    if os.path.exists(config_file):
+                        with open(config_file, 'r', encoding='utf-8') as f:
+                            config = json.load(f)
+                            # Contar usuarios del universo
+                            usuarios_file = os.path.join(UNIVERSOS_DIR, folder, "data", "usuarios.json")
+                            poblacion = 0
+                            if os.path.exists(usuarios_file):
+                                with open(usuarios_file, 'r') as f:
+                                    usuarios_data = json.load(f)
+                                    poblacion = len(usuarios_data)
+                            
+                            universos.append({
+                                "id": universo_id,
+                                "nombre": config.get("nombre", f"Universo {universo_id}"),
+                                "poblacion": poblacion,
+                                "activo": config.get("activo", True),
+                                "estado": "activo" if config.get("activo", True) else "inactivo"
+                            })
+                except Exception as e:
+                    logger.error(f"Error procesando universo {folder}: {e}")
+    
+    return sorted(universos, key=lambda x: x["id"])
+
+
+def obtener_universos_destacados(limite: int = 2) -> list:
+    """Obtiene los 2 universos más poblados (incluye cerrados)"""
+    universos = obtener_universos()
+    # Ordenar por población (mayor a menor)
+    universos_ordenados = sorted(universos, key=lambda x: x.get("poblacion", 0), reverse=True)
+    return universos_ordenados[:limite]
+
+
+def obtener_universo(universo_id: int) -> Optional[dict]:
+    """Obtiene un universo por su ID"""
+    universos = obtener_universos()
+    for u in universos:
+        if u.get("id") == universo_id:
+            return u
+    return None
+
+
+# ================= FUNCIONES DE INICIALIZACIÓN =================
+
+def inicializar_universo_si_no_existe(universo_id: int, nombre: str = None) -> bool:
+    """Inicializa un universo si no existe"""
+    from config import UNIVERSOS_DIR
+    
+    universo_path = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}")
+    data_path = os.path.join(universo_path, "data")
+    
+    if os.path.exists(universo_path):
+        return True
+    
+    os.makedirs(data_path, exist_ok=True)
+    
+    # Configuración del universo
+    config = {
+        "id": universo_id,
+        "nombre": nombre or f"Universo {universo_id}",
+        "activo": True,
+        "estado": "activo",
+        "fecha_creacion": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    }
+    
+    with open(os.path.join(universo_path, "config_universo.json"), 'w', encoding='utf-8') as f:
+        json.dump(config, f, indent=2, ensure_ascii=False)
+    
+    # Archivos base del universo
+    archivos_base = ["usuarios.json", "recursos.json", "minas.json", "edificios_usuario.json"]
+    for archivo in archivos_base:
+        ruta = os.path.join(data_path, archivo)
+        if not os.path.exists(ruta):
+            with open(ruta, 'w', encoding='utf-8') as f:
+                json.dump({}, f, indent=2)
+    
+    return True
+
+
+def inicializar_usuario_en_universo(telegram_id: int, universo_id: int, username: str) -> bool:
+    """Inicializa los datos de un usuario en un universo"""
+    from config import UNIVERSOS_DIR, RECURSOS_INICIALES
+    
+    # Verificar si el universo está activo
+    if universo_en_mantenimiento(universo_id):
+        return False
+    
+    # 1. Agregar a la lista de usuarios del universo
+    usuarios_file = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}", "data", "usuarios.json")
+    usuarios = load_json(usuarios_file, {})
+    
+    if str(telegram_id) not in usuarios:
+        usuarios[str(telegram_id)] = {
+            "user_id": telegram_id,
+            "username": username,
+            "fecha_ingreso": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        }
+        save_json(usuarios_file, usuarios)
+    
+    # 2. Inicializar recursos
+    recursos_file = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}", "data", "recursos.json")
+    recursos = load_json(recursos_file, {})
+    
+    if str(telegram_id) not in recursos:
+        recursos[str(telegram_id)] = RECURSOS_INICIALES.copy()
+        save_json(recursos_file, recursos)
+    
+    # 3. Inicializar minas
+    minas_file = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}", "data", "minas.json")
+    minas = load_json(minas_file, {})
+    
+    if str(telegram_id) not in minas:
+        minas[str(telegram_id)] = {"metal": 0, "cristal": 0, "deuterio": 0}
+        save_json(minas_file, minas)
+    
+    # 4. Registrar en el usuario global
+    agregar_universo_a_usuario(telegram_id, universo_id)
+    
+    return True
+
+
+# ================= HANDLERS DE TELEGRAM =================
+
+async def mostrar_pantalla_mantenimiento(update: Update, context: ContextTypes.DEFAULT_TYPE, mensaje_extra: str = ""):
+    """Muestra la pantalla de mantenimiento"""
+    mensaje_mantenimiento = obtener_mensaje_mantenimiento()
+    
+    texto = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"🔧 <b>SERVIDOR EN MANTENIMIENTO</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"{mensaje_mantenimiento}\n\n"
+        f"{mensaje_extra}\n\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"⏱️ <b>ESTIMADO:</b> Unos minutos\n"
+        f"👑 <b>SOLO ADMINS:</b> Pueden acceder\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+        f"<i>Espera hasta que se restablezca el servicio.</i>\n\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    )
+    
+    keyboard = [[InlineKeyboardButton("🔄 INTENTAR DE NUEVO", callback_data="start")]]
+    
+    if update.callback_query:
+        await update.callback_query.edit_message_text(
+            text=texto,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+    else:
+        await update.message.reply_text(
+            text=texto,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+
+
+async def start_auth_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Pantalla de inicio con universos destacados (Muestra 2 universos aunque estén cerrados)"""
+    user = update.effective_user
+    telegram_id = user.id
+    first_name = user.first_name or "Comandante"
+    
+    logger.info(f"🚀 START - Usuario: {first_name} (ID: {telegram_id})")
+    
+    # ========== VERIFICAR MANTENIMIENTO GLOBAL ==========
+    if esta_en_mantenimiento() and not es_admin_global(telegram_id):
+        await mostrar_pantalla_mantenimiento(update, context)
+        return
+    
+    # Admin entra directo al menú principal
+    if es_admin_global(telegram_id):
+        sesion = obtener_sesion(telegram_id)
+        if sesion:
+            universo_id = sesion.get("universo_id")
+            username = sesion.get("username")
+            from menus import menu_principal
+            await menu_principal(update, context, universo_id, telegram_id, username)
+            return
+        
+        # Admin sin sesión: usar universo 1
+        universo_id = 1
+        inicializar_usuario_en_universo(telegram_id, universo_id, first_name)
+        guardar_sesion(telegram_id, universo_id, first_name)
+        from menus import menu_principal
+        await menu_principal(update, context, universo_id, telegram_id, first_name)
+        return
+    
+    # Verificar sesión existente
+    sesion = obtener_sesion(telegram_id)
+    if sesion:
+        universo_id = sesion.get("universo_id")
+        username = sesion.get("username")
+        from menus import menu_principal
+        await menu_principal(update, context, universo_id, telegram_id, username)
+        return
+    
+    # Obtener los 2 universos más poblados (incluye cerrados)
+    universos_destacados = obtener_universos_destacados(2)
+    
+    # Construir mensaje con universos destacados
+    mensaje = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"🌌 <b>ULTIMATE XNOVA</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"✨ ¡Bienvenido, {first_name}!\n\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        f"🌍 <b>UNIVERSOS DESTACADOS:</b>\n\n"
+    )
+    
+    for u in universos_destacados:
+        estado_icono = "🟢" if u.get("activo", True) else "🔴"
+        estado_texto = "ACTIVO" if u.get("activo", True) else "CERRADO"
+        mensaje += (
+            f"┌ {estado_icono} <b>{u['nombre']}</b>\n"
+            f"├ 👥 {u.get('poblacion', 0)} usuarios\n"
+            f"└ {estado_texto}\n\n"
+        )
+    
+    mensaje += (
+        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    )
+    
+    keyboard = [
+        [InlineKeyboardButton("🔐 INICIAR SESIÓN", callback_data="accion_login")],
+        [InlineKeyboardButton("📝 CREAR CUENTA", callback_data="accion_registro")],
+        [InlineKeyboardButton("🌍 LISTAR UNIVERSOS", callback_data="accion_listar")]
+    ]
+    
+    if update.callback_query:
+        await update.callback_query.edit_message_text(
+            text=mensaje,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+    else:
+        await update.message.reply_text(
+            text=mensaje,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+    
+    return SELECCION_ACCION
+
+
+async def seleccionar_accion(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Maneja la selección de acción"""
+    query = update.callback_query
+    await query.answer()
+    
+    accion = query.data.replace("accion_", "")
+    
+    if accion == "login":
+        mensaje = (
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+            f"🔐 <b>INICIAR SESIÓN</b>\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+            f"📝 Escribe tu <b>NOMBRE DE USUARIO</b>:\n\n"
+            f"<i>Escribe /cancelar para volver</i>\n\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+        )
+        keyboard = [[InlineKeyboardButton("◀️ CANCELAR", callback_data="start")]]
+        await query.edit_message_text(text=mensaje, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode="HTML")
+        return LOGIN_USUARIO
+    
+    elif accion == "registro":
+        mensaje = (
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+            f"📝 <b>CREAR CUENTA</b>\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+            f"📝 Escribe tu <b>NOMBRE DE USUARIO</b>:\n"
+            f"• Mínimo 3 caracteres\n"
+            f"• Máximo 20 caracteres\n"
+            f"• Solo letras, números y _\n\n"
+            f"<i>Escribe /cancelar para volver</i>\n\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+        )
+        keyboard = [[InlineKeyboardButton("◀️ CANCELAR", callback_data="start")]]
+        await query.edit_message_text(text=mensaje, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode="HTML")
+        return REGISTRO_USUARIO
+    
+    elif accion == "listar":
+        return await listar_universos_handler(update, context)
+    
+    return SELECCION_ACCION
+
+
+async def registro_recibir_usuario(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Recibe el nombre de usuario para registro"""
+    username = update.message.text.strip()
+    
+    if len(username) < 3 or len(username) > 20:
+        await update.message.reply_text("❌ El nombre debe tener entre 3 y 20 caracteres.\n\nEscribe otro nombre:")
+        return REGISTRO_USUARIO
+    
+    if not username.replace("_", "").isalnum():
+        await update.message.reply_text("❌ Solo letras, números y guión bajo.\n\nEscribe otro nombre:")
+        return REGISTRO_USUARIO
+    
+    context.user_data['registro_username'] = username
+    
+    mensaje = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"📝 <b>CREAR CUENTA</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"👤 Usuario: <b>{username}</b>\n\n"
+        f"🔑 Escribe tu <b>CONTRASEÑA</b> (mínimo 4 caracteres):\n\n"
+        f"<i>Escribe /cancelar para volver</i>\n\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    )
+    
+    await update.message.reply_text(text=mensaje, parse_mode="HTML")
+    return REGISTRO_PASSWORD
+
+
+async def registro_recibir_password(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Recibe la contraseña y pide confirmación"""
+    password = update.message.text.strip()
+    
+    if len(password) < 4:
+        await update.message.reply_text("❌ La contraseña debe tener al menos 4 caracteres.\n\nEscribe otra contraseña:")
+        return REGISTRO_PASSWORD
+    
+    context.user_data['registro_password'] = password
+    
+    mensaje = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"📝 <b>CREAR CUENTA</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"👤 Usuario: <b>{context.user_data['registro_username']}</b>\n"
+        f"🔒 Contraseña: {'•' * len(password)}\n\n"
+        f"📝 Escribe la <b>MISMA CONTRASEÑA</b> para confirmar:\n\n"
+        f"<i>Escribe /cancelar para volver</i>\n\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    )
+    
+    await update.message.reply_text(text=mensaje, parse_mode="HTML")
+    return REGISTRO_CONFIRMAR
+
+
+async def registro_confirmar(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Confirma el registro y crea la cuenta"""
+    confirmacion = update.message.text.strip()
+    password = context.user_data.get('registro_password')
+    
+    if confirmacion != password:
+        await update.message.reply_text("❌ Las contraseñas no coinciden.\n\nEscribe nuevamente la contraseña:")
+        return REGISTRO_CONFIRMAR
+    
+    telegram_id = update.effective_user.id
+    username = context.user_data.get('registro_username')
+    
+    exito, mensaje = registrar_usuario_global(telegram_id, username, password)
+    
+    if not exito:
+        await update.message.reply_text(
+            f"❌ {mensaje}\n\nUsa /start para intentar de nuevo.",
+            reply_markup=InlineKeyboardMarkup([[
+                InlineKeyboardButton("🌍 VOLVER", callback_data="start")
+            ]])
+        )
+        return ConversationHandler.END
+    
+    # Mostrar selector de universos después del registro
+    universos = obtener_universos()
+    
+    mensaje_universos = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"✅ <b>¡CUENTA CREADA!</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"👤 Usuario: {username}\n\n"
+        f"🌍 <b>SELECCIONA TU UNIVERSO:</b>\n\n"
+    )
+    
+    keyboard = []
+    for u in universos[:10]:
+        estado_icono = "🟢" if u.get("activo", True) else "🔴"
+        estado_texto = "ACTIVO" if u.get("activo", True) else "CERRADO"
+        mensaje_universos += f"{estado_icono} <b>{u['nombre']}</b> - 👥 {u.get('poblacion', 0)} usuarios - {estado_texto}\n"
+        
+        if u.get("activo", True):
+            keyboard.append([InlineKeyboardButton(
+                f"{estado_icono} {u['nombre']}",
+                callback_data=f"seleccionar_universo_{u['id']}"
+            )])
+        else:
+            keyboard.append([InlineKeyboardButton(
+                f"🔒 {u['nombre']} (CERRADO)",
+                callback_data="noop"
+            )])
+    
+    mensaje_universos += f"\n🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    
+    await update.message.reply_text(
+        text=mensaje_universos,
+        reply_markup=InlineKeyboardMarkup(keyboard),
+        parse_mode="HTML"
+    )
+    
+    return ConversationHandler.END
+
+
+async def login_recibir_usuario(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Recibe el nombre de usuario para login"""
+    username = update.message.text.strip()
+    context.user_data['login_username'] = username
+    
+    mensaje = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"🔐 <b>INICIAR SESIÓN</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"👤 Usuario: <b>{username}</b>\n\n"
+        f"🔑 Escribe tu <b>CONTRASEÑA</b>:\n\n"
+        f"<i>Escribe /cancelar para volver</i>\n\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    )
+    
+    await update.message.reply_text(text=mensaje, parse_mode="HTML")
+    return LOGIN_PASSWORD
+
+
+async def login_recibir_password(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Recibe la contraseña y procesa el login"""
+    password = update.message.text.strip()
+    telegram_id = update.effective_user.id
+    username = context.user_data.get('login_username')
+    
+    exito, mensaje, usuario = login_usuario_global(telegram_id, username, password)
+    
+    if not exito:
+        keyboard = [
+            [InlineKeyboardButton("🔄 REINTENTAR", callback_data="accion_login")],
+            [InlineKeyboardButton("📝 REGISTRARSE", callback_data="accion_registro")],
+            [InlineKeyboardButton("◀️ VOLVER", callback_data="start")]
+        ]
+        await update.message.reply_text(
+            f"❌ {mensaje}\n\n¿Qué deseas hacer?",
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+        return ConversationHandler.END
+    
+    # Mostrar selector de universos
+    universos = obtener_universos()
+    
+    # Verificar si ya tiene cuentas en algún universo
+    universos_usuario = usuario.get("universos", [])
+    
+    if universos_usuario:
+        # Si tiene cuentas, mostrar sus universos primero
+        mensaje_universos = (
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+            f"✅ <b>¡BIENVENIDO {usuario['username']}!</b>\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+            f"🌍 <b>TUS UNIVERSOS:</b>\n\n"
+        )
+        
+        keyboard = []
+        for uid in universos_usuario:
+            u = obtener_universo(uid)
+            if u:
+                estado_icono = "🟢" if u.get("activo", True) else "🔴"
+                estado_texto = "ACTIVO" if u.get("activo", True) else "CERRADO"
+                mensaje_universos += f"{estado_icono} <b>{u['nombre']}</b> - 👥 {u.get('poblacion', 0)} usuarios - {estado_texto}\n"
+                if u.get("activo", True):
+                    keyboard.append([InlineKeyboardButton(
+                        f"🎮 JUGAR EN {u['nombre']}",
+                        callback_data=f"seleccionar_universo_{uid}"
+                    )])
+        
+        # Universos nuevos (donde no tiene cuenta)
+        universos_nuevos = [u for u in universos if u["id"] not in universos_usuario]
+        if universos_nuevos:
+            mensaje_universos += f"\n🌍 <b>UNIVERSOS DISPONIBLES:</b>\n\n"
+            for u in universos_nuevos[:5]:
+                estado_icono = "🟢" if u.get("activo", True) else "🔴"
+                estado_texto = "ACTIVO" if u.get("activo", True) else "CERRADO"
+                mensaje_universos += f"{estado_icono} <b>{u['nombre']}</b> - 👥 {u.get('poblacion', 0)} usuarios - {estado_texto}\n"
+                if u.get("activo", True):
+                    keyboard.append([InlineKeyboardButton(
+                        f"➕ CREAR EN {u['nombre']}",
+                        callback_data=f"crear_en_universo_{u['id']}"
+                    )])
+                else:
+                    keyboard.append([InlineKeyboardButton(
+                        f"🔒 {u['nombre']} (CERRADO)",
+                        callback_data="noop"
+                    )])
+        
+        mensaje_universos += f"\n🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+        
+        await update.message.reply_text(
+            text=mensaje_universos,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+        return ConversationHandler.END
+    
+    # Si no tiene cuentas, mostrar todos los universos
+    mensaje_universos = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"✅ <b>¡BIENVENIDO {usuario['username']}!</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+        f"🌍 <b>SELECCIONA TU UNIVERSO:</b>\n\n"
+    )
+    
+    keyboard = []
+    for u in universos[:10]:
+        estado_icono = "🟢" if u.get("activo", True) else "🔴"
+        estado_texto = "ACTIVO" if u.get("activo", True) else "CERRADO"
+        mensaje_universos += f"{estado_icono} <b>{u['nombre']}</b> - 👥 {u.get('poblacion', 0)} usuarios - {estado_texto}\n"
+        
+        if u.get("activo", True):
+            keyboard.append([InlineKeyboardButton(
+                f"{estado_icono} {u['nombre']}",
+                callback_data=f"seleccionar_universo_{u['id']}"
+            )])
+        else:
+            keyboard.append([InlineKeyboardButton(
+                f"🔒 {u['nombre']} (CERRADO)",
+                callback_data="noop"
+            )])
+    
+    mensaje_universos += f"\n🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    
+    await update.message.reply_text(
+        text=mensaje_universos,
+        reply_markup=InlineKeyboardMarkup(keyboard),
+        parse_mode="HTML"
+    )
+    
+    return ConversationHandler.END
+
+
+async def seleccionar_universo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Maneja la selección de un universo (SOLO PERMITE ACTIVOS)"""
+    query = update.callback_query
+    await query.answer()
+    
+    data = query.data
+    telegram_id = query.from_user.id
+    username = query.from_user.first_name
+    
+    # Parsear data: "seleccionar_universo_1" o "crear_en_universo_1"
+    if data.startswith("seleccionar_universo_"):
+        universo_id = int(data.split("_")[2])
+        crear_nueva = False
+    elif data.startswith("crear_en_universo_"):
+        universo_id = int(data.split("_")[3])
+        crear_nueva = True
+    else:
+        await query.edit_message_text("❌ Opción inválida.")
+        return
+    
+    # Verificar si el universo está ACTIVO
+    universo = obtener_universo(universo_id)
+    if not universo:
+        await query.edit_message_text("❌ Universo no encontrado.")
+        return
+    
+    if not universo.get("activo", True):
+        await query.edit_message_text(
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+            f"🔒 <b>UNIVERSO CERRADO</b>\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+            f"🌌 <b>{universo['nombre']}</b>\n\n"
+            f"⚠️ Este universo está actualmente <b>CERRADO</b>.\n"
+            f"No se puede acceder a él en este momento.\n\n"
+            f"Por favor, selecciona otro universo.\n\n"
+            f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀",
+            parse_mode="HTML",
+            reply_markup=InlineKeyboardMarkup([[
+                InlineKeyboardButton("◀️ VOLVER", callback_data="start")
+            ]])
+        )
+        return
+    
+    # Obtener usuario global
+    usuario = obtener_usuario_global(telegram_id)
+    
+    # Si es creación en nuevo universo o no tiene cuenta
+    if crear_nueva or not usuario_tiene_cuenta_en_universo(telegram_id, universo_id):
+        inicializar_usuario_en_universo(telegram_id, universo_id, usuario.get("username", username))
+    
+    # Guardar sesión
+    guardar_sesion(telegram_id, universo_id, usuario.get("username", username))
+    
+    # Ir al menú principal
+    from menus import menu_principal
+    await menu_principal(update, context, universo_id, telegram_id, usuario.get("username", username))
+
+
+async def listar_universos_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Lista todos los universos disponibles con su estado"""
+    query = update.callback_query
+    await query.answer()
+    
+    universos = obtener_universos()
+    
+    mensaje = (
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n"
+        f"🌌 <b>TODOS LOS UNIVERSOS</b>\n"
+        f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀\n\n"
+    )
+    
+    for u in universos:
+        if u.get("activo", True):
+            estado_icono = "🟢"
+            estado_texto = "ACTIVO"
+        else:
+            estado_icono = "🔴"
+            estado_texto = "CERRADO"
+        
+        mensaje += (
+            f"{estado_icono} <b>{u['nombre']}</b>\n"
+            f"   ├ 👥 {u.get('poblacion', 0)} usuarios\n"
+            f"   ├ 🆔 ID: {u['id']}\n"
+            f"   └ {estado_texto}\n\n"
+        )
+    
+    mensaje += f"🌀 ━━━━━━━━━━━━━━━━━━━ 🌀"
+    
+    keyboard = [[InlineKeyboardButton("◀️ VOLVER", callback_data="start")]]
+    
+    if query:
+        await query.edit_message_text(
+            text=mensaje,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+    else:
+        await update.message.reply_text(
+            text=mensaje,
+            reply_markup=InlineKeyboardMarkup(keyboard),
+            parse_mode="HTML"
+        )
+    
+    return LISTAR_UNIVERSOS
+
+
+async def cancelar_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Cancela la operación actual"""
+    if update.callback_query:
+        await update.callback_query.answer()
+        await update.callback_query.edit_message_text(
+            "❌ Operación cancelada.\n\nUsa /start para volver a comenzar.",
+            reply_markup=InlineKeyboardMarkup([[
+                InlineKeyboardButton("🌍 INICIO", callback_data="start")
+            ]])
+        )
+    else:
+        await update.message.reply_text(
+            "❌ Operación cancelada.\n\nUsa /start para volver a comenzar.",
+            reply_markup=InlineKeyboardMarkup([[
+                InlineKeyboardButton("🌍 INICIO", callback_data="start")
+            ]])
+        )
+    return ConversationHandler.END
+
+
+# ================= CALLBACK HANDLER PRINCIPAL =================
+
+async def auth_callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Manejador de callbacks de autenticación"""
+    query = update.callback_query
+    data = query.data
+    
+    if data == "start":
+        await start_auth_handler(update, context)
+        return ConversationHandler.END
+    
+    elif data.startswith("accion_"):
+        return await seleccionar_accion(update, context)
+    
+    elif data.startswith("seleccionar_universo_") or data.startswith("crear_en_universo_"):
+        await seleccionar_universo_handler(update, context)
+        return ConversationHandler.END
+    
+    elif data == "accion_listar":
+        return await listar_universos_handler(update, context)
+    
+    return ConversationHandler.END
+
+
+# ================= CONVERSATION HANDLERS =================
+
+def obtener_conversation_handlers_auth():
+    """Retorna los ConversationHandlers para autenticación"""
+    
+    auth_conv = ConversationHandler(
+        entry_points=[
+            CommandHandler("start", start_auth_handler),
+            CallbackQueryHandler(auth_callback_handler, pattern="^start$"),
+            CallbackQueryHandler(auth_callback_handler, pattern="^accion_"),
+        ],
+        states={
+            SELECCION_ACCION: [
+                CallbackQueryHandler(seleccionar_accion, pattern="^accion_")
+            ],
+            REGISTRO_USUARIO: [
+                MessageHandler(filters.TEXT & ~filters.COMMAND, registro_recibir_usuario),
+                CommandHandler("cancelar", cancelar_handler)
+            ],
+            REGISTRO_PASSWORD: [
+                MessageHandler(filters.TEXT & ~filters.COMMAND, registro_recibir_password),
+                CommandHandler("cancelar", cancelar_handler)
+            ],
+            REGISTRO_CONFIRMAR: [
+                MessageHandler(filters.TEXT & ~filters.COMMAND, registro_confirmar),
+                CommandHandler("cancelar", cancelar_handler)
+            ],
+            LOGIN_USUARIO: [
+                MessageHandler(filters.TEXT & ~filters.COMMAND, login_recibir_usuario),
+                CommandHandler("cancelar", cancelar_handler)
+            ],
+            LOGIN_PASSWORD: [
+                MessageHandler(filters.TEXT & ~filters.COMMAND, login_recibir_password),
+                CommandHandler("cancelar", cancelar_handler)
+            ],
+            LISTAR_UNIVERSOS: [
+                CallbackQueryHandler(listar_universos_handler, pattern="^start$")
+            ],
+        },
+        fallbacks=[
+            CommandHandler("cancelar", cancelar_handler),
+            CallbackQueryHandler(cancelar_handler, pattern="^cancelar$")
+        ],
+        name="auth_conversation",
+        persistent=False
+    )
+    
+    return [auth_conv]
+
+
+# ================= EXPORTAR =================
+
+__all__ = [
+    'start_auth_handler',
+    'auth_callback_handler',
+    'obtener_conversation_handlers_auth',
+    'es_admin_global',
+    'agregar_admin_global',
+    'remover_admin_global',
+    'obtener_universos',
+    'obtener_universo',
+    'inicializar_universo_si_no_existe',
+    'inicializar_usuario_en_universo',
+    'esta_en_mantenimiento',
+    'obtener_mensaje_mantenimiento',
+    'universo_en_mantenimiento'
+]

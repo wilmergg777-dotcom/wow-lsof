@@ -1,0 +1,19 @@
+# Archivos ignorados automáticamente
+bot.db
+*.log
+__pycache__/
+*.pyc
+.env
+*.tmp
+*.7z
+*.zip
+*.tar.gz
+*.rar
+*.backup
+*.pid
+.env.*
+run/*
+data/*
+log/*
+data/
+data/**
