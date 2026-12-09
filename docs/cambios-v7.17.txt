@@ -1,0 +1,110 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.17 (rama: testeo)
+  Peticion del propietario (9/12/2026): igual que se hizo en Oficiales
+  (v7.15, vuelven las fotos), restaurar las imagenes en Raza y en
+  Faccion; restaurarlas tambien en la eleccion de Raza y Faccion que
+  ve el usuario cuando se crea una cuenta nueva; y en la tabla de
+  puntuacion (Estadisticas) mostrar la raza que tiene elegida cada
+  jugador.
+═════════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+1) RAZA Y FACCION SIN FOTO
+   Las tarjetas de las paginas Raza (game.php?page=race) y Faccion
+   (game.php?page=faction) habian perdido sus fotos reales: en su
+   lugar habia un escudo SVG generico (el mismo dibujo para las 6
+   razas y para las 6 facciones, solo cambiaba el color). Las fotos
+   de verdad SIEMPRE estuvieron en el tema:
+     - Razas:     styles/theme/gow/razas/raza_predators.jpg,
+                  raza_aliens.jpg, raza_charter.jpg, raza_sarcks.jpg,
+                  raza_espectros.jpg, raza_mercaderes.jpg
+     - Facciones: styles/theme/gow/facciones/fac_pirata.jpg,
+                  fac_mineros.jpg, fac_defensores.jpg,
+                  fac_tecnocratas.jpg, fac_exploradores.jpg,
+                  fac_comerciantes.jpg
+   La BD guarda la ruta en las columnas race_img / faction_img
+   (migration_10) y el PHP ya la rellenaba con un respaldo por
+   nombre/icono/ID (RaceFactionHelper) cuando la columna viene vacia;
+   el problema era SOLO de las plantillas, que pintaban el SVG y
+   tiraban la ruta.
+
+2) LA ELECCION DE CUENTA NUEVA SIN FOTO
+   Lo mismo en game.php?page=racefaction, la pantalla donde el
+   jugador nuevo elige su Raza y su Faccion al crear la cuenta:
+   tarjetas con el escudo SVG generico en vez de las fotos.
+
+3) LA TABLA DE PUNTUACION NO DECIA LA RAZA
+   En Estadisticas, la columna Jugador llevaba un mini escudo SVG
+   dibujado por codigo (v2.7), no la foto real, y de ahi no se sabia
+   el nombre de la raza de cada jugador.
+
+COMO QUEDA AHORA
+════════════════
+1) FOTOS REALES EN RAZA, FACCION Y CUENTA NUEVA (4 plantillas)
+   - page.race.default.tpl        (pag Raza)
+   - page.faction.default.tpl     (pag Faccion)
+   - page.racefaction.default.tpl (cuenta nueva: 6 razas + 6 facciones)
+   La caja del icono ahora pinta la foto de la BD:
+     class="rp_icon{if $race.race_img} rp_photo{/if}"
+     style="background-image:url('{$dpath}{$race.race_img}');"
+     ({$dpath} = styles/theme/gow/ + ruta de la BD, ej. razas/raza_predators.jpg)
+   CSS nuevo .rp_icon.rp_photo / .fp_icon.fp_photo:
+       background-size: cover        -> la foto llena la caja sin
+                                        deformarse (solo recorta)
+       background-position: center
+       background-repeat: no-repeat
+       caja fija 72x58 en PC (en movil pasa a franja de 70px de alto,
+       igual que ya hacia la regla de 900px con el icono)
+   RESPALDO: si race_img/faction_img viniera VACIA, la tarjeta vuelve
+   a mostrar el escudo SVG de siempre (el {if} de la plantilla), asi
+   nunca hay una caja rota. El PHP (ShowRacePage / ShowFactionPage /
+   ShowRacefactionPage) ya rellena la ruta por nombre/icono/ID, asi
+   que en la practica la foto sale SIEMPRE.
+
+2) ESTADISTICAS: FOTO DE LA RAZA ELEGIDA + NOMBRE
+   shared.statistics.playerTable.tpl:
+   - Fuera el escudo SVG generico; ahora cada fila muestra la FOTO
+     REAL de la raza del jugador:
+       <img src="{$dpath}{$RangeInfo.race_img}"> a 22px, redonda como
+       el avatar, borde cyan, con onerror que la oculta si faltara.
+   - Y al lado, el NOMBRE de la raza en letra pequena (10px, cursiva,
+     gris), para que la tabla diga SIEMPRE que raza tiene cada jugador
+     (Predators, Aliens, Charter, Sarcks, Espectros, Mercaderes).
+   - Si el jugador aun no eligio raza, no se pinta nada de esto.
+   El PHP de estadisticas (ShowStatisticsPage) ya cargaba race_img con
+   el mismo respaldo de RaceFactionHelper: no hizo falta tocarlo.
+
+PRUEBA ANTES DE ENTREGAR (como pediste)
+═══════════════════════════════════════
+Render REAL del navegador (Playwright) con el CSS extraido de las
+4 plantillas y las 12 fotos reales del tema, en 1280 (PC) y 390
+(movil):
+
+  - las 12 rutas que pinta la plantilla EXISTEN en el disco (12/12 OK)
+  - Raza PC:      6/6 fotos cover, sin SVG delante, caja 74x60
+  - Faccion PC:   6/6 fotos cover, sin SVG delante, caja 74x60
+  - Raza movil:   6/6 fotos en franja 169x80, sin scroll horizontal
+  - Faccion movil: 6/6 fotos 74x72, sin scroll horizontal
+  - RESPALDO: con race_img vacia el escudo SVG sigue apareciendo (OK)
+  - Estadisticas: 6/6 filas con foto de la raza cargada (22px) y
+    nombre de la raza visible, en 1280 y en 390
+  - comparativa ANTES/DESPUES: preview_v7.17_antes_despues.png
+
+ARCHIVOS CAMBIADOS (4)
+══════════════════════
+  1. styles/templates/game/page.race.default.tpl
+  2. styles/templates/game/page.faction.default.tpl
+  3. styles/templates/game/page.racefaction.default.tpl
+  4. styles/templates/game/shared.statistics.playerTable.tpl
+
+  (sin SQL, sin PHP: las rutas ya venian de la BD con respaldo, el
+   cambio es solo de plantillas)
+
+DESPUES DE COPIAR
+═════════════════
+1. En el PC: refresca con Ctrl+F5.
+2. En el MOVIL: cierra y vuelve a abrir el navegador (o borra cache).
+3. Entra en Raza, en Faccion, en la eleccion de cuenta nueva y en
+   Estadisticas: veras la foto real de cada raza/faccion y, en la
+   tabla de puntuacion, la foto y el nombre de la raza de cada jugador.

@@ -210,54 +210,62 @@
 <style>
 /* ═══ Selección 3D: cabezal y navegación compartida (Oficiales · Raza · Facción) ═══ */
 .ws-shophead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
-	padding:12px 16px; background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
-	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45); margin-bottom:12px}
+        padding:12px 16px; background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
+        border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45); margin-bottom:12px}
 .ws-shophead .brand{font-weight:900; font-size:clamp(14px,3.4vw,17px); display:flex; align-items:center; gap:8px; color:#eaf2ff; flex-wrap:wrap}
 .ws-shophead .brand .dot{width:10px; height:10px; border-radius:50%; background:#ff7a18; box-shadow:0 0 10px #ff7a18}
 .ws-shophead .brand .brand-sub{font-style:normal; font-weight:600; font-size:clamp(10px,2.2vw,11.5px); color:#8fa3c8}
 .ws-shophead .wallet{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
 .ws-coins{color:#2c1c00; background:linear-gradient(90deg,#ffd166,#ffb347); font-weight:900;
-	padding:6px 12px; border-radius:999px; font-size:clamp(11.5px,2.6vw,12.5px); font-variant-numeric:tabular-nums;
-	display:inline-flex; align-items:center; gap:6px}
+        padding:6px 12px; border-radius:999px; font-size:clamp(11.5px,2.6vw,12.5px); font-variant-numeric:tabular-nums;
+        display:inline-flex; align-items:center; gap:6px}
 .ws-chip{font-size:clamp(11px,2.4vw,12.5px); font-weight:700; padding:5px 12px; border-radius:999px; white-space:nowrap;
-	color:#8fa3c8; border:1px solid rgba(143,163,200,.35); background:rgba(10,16,32,.6);
-	display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+        color:#8fa3c8; border:1px solid rgba(143,163,200,.35); background:rgba(10,16,32,.6);
+        display:inline-flex; align-items:center; gap:6px; text-decoration:none}
 .ws-chip.cyan{color:#7ee9ff; border-color:rgba(0,240,255,.4)}
 .ws-cats{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
 .commnav{margin:0 0 12px; padding:12px 16px; border:1px solid rgba(143,163,200,.2); border-radius:14px;
-	background:#0d1124; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+        background:#0d1124; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
 .ws-cat{font-size:clamp(11px,2.5vw,12.5px); font-weight:700; color:#8fa3c8; padding:6px 13px; border-radius:999px;
-	border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
+        border:1px solid rgba(143,163,200,.3); cursor:pointer; user-select:none; transition:.2s}
 .ws-cat.here{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
 .commnav .ws-cat{display:inline-flex; align-items:center; gap:6px; text-decoration:none}
 
 /* ═══ Adaptación WAR 3D de Facción (estilo Cartas de Héroe) ═══ */
 .ev_wrap{background:rgba(13,18,40,.78); border:1px solid rgba(143,163,200,.3); border-radius:18px;
-	padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+        padding:16px; box-shadow:0 26px 50px rgba(0,0,0,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
 .ev_title{color:#eaf2ff; font-weight:900}
 .ev_subtitle{color:#8fa3c8}
 .ev_msg{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:12px}
 .ev_msg.info{border-color:rgba(0,240,255,.4)}
 .ev_tabs .ev_tab_btn{border:1px solid rgba(143,163,200,.3); border-radius:999px; background:rgba(10,16,32,.6);
-	color:#8fa3c8; font-weight:700; transition:.2s; display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+        color:#8fa3c8; font-weight:700; transition:.2s; display:inline-flex; align-items:center; gap:6px; text-decoration:none}
 .ev_tabs .ev_tab_btn.active{color:#fff; border-color:#ff7a18; background:rgba(255,122,24,.15); box-shadow:0 0 12px rgba(255,122,24,.25)}
 .fp_card{background:#121733; border:1px solid rgba(143,163,200,.3); border-radius:16px; transition:.25s;
-	box-shadow:0 10px 22px rgba(0,0,0,.4); position:relative; overflow:hidden; cursor:pointer}
+        box-shadow:0 10px 22px rgba(0,0,0,.4); position:relative; overflow:hidden; cursor:pointer}
 .fp_card::before{content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(255,255,255,.07), transparent 45%); pointer-events:none}
 .fp_card:hover{transform:translateY(-5px); border-color:rgba(0,240,255,.55); box-shadow:0 16px 34px rgba(0,240,255,.18)}
 .fp_card.current{border-color:rgba(102,255,153,.55); box-shadow:0 0 18px rgba(102,255,153,.2)}
 .fp_card_header{border-bottom:1px solid rgba(143,163,200,.2)}
+/* v7.17 — vuelve la FOTO REAL de la faccion (facciones/fac_*.jpg del tema,
+   columna faction_img con respaldo por nombre/icono/ID en RaceFactionHelper).
+   La foto cubre SIEMPRE la caja con proporcion (cover + no-repeat), nunca
+   deformada; si faction_img viniera vacia la tarjeta muestra el SVG de siempre. */
+.fp_icon.fp_photo{padding:0; min-width:72px; width:72px; height:58px; overflow:hidden;
+        background-size:cover; background-position:center; background-repeat:no-repeat;
+        background-color:rgba(10,16,24,.6); box-shadow:0 4px 10px rgba(0,0,0,.4); flex:none}
+@media (max-width:900px){ .fp_icon.fp_photo{height:70px !important} }
 .fp_icon svg{width:56px; height:56px; filter:drop-shadow(0 6px 12px rgba(0,0,0,.55))}
 .fp_name{font-weight:900; letter-spacing:.4px}
 .fp_desc{color:#8fa3c8}
 .fp_bonus{color:#a9c2dd}
 .fp_bonus .bval{color:#7ee9ff; font-weight:800}
 .fp_select_btn{display:inline-block; background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018;
-	font-weight:900; border-radius:10px; border:none; cursor:pointer;
-	box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 5px 0 #0b7290, 0 9px 20px rgba(0,240,255,.35); transition:.2s}
+        font-weight:900; border-radius:10px; border:none; cursor:pointer;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 5px 0 #0b7290, 0 9px 20px rgba(0,240,255,.35); transition:.2s}
 .fp_select_btn:hover{transform:translateY(-2px)}
 .fp_select_btn.current_btn{background:linear-gradient(180deg,#ffe9a8,#ffd166 55%,#d9a013); color:#2c1c00;
-	box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 5px 0 #8a5c10, 0 9px 20px rgba(255,209,102,.3)}
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 5px 0 #8a5c10, 0 9px 20px rgba(255,209,102,.3)}
 /* ═══ v2.7 — Misiones (pestaña interna) en 3D ═══ */
 .ev_section_title{color:#ffd166; font-weight:800}
 .ev_section_title .count{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
@@ -270,7 +278,7 @@
 .ev_progress_wrap{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.25); border-radius:10px}
 .ev_progress_bar{background:rgba(0,240,255,.35); box-shadow:0 0 10px rgba(0,240,255,.4)}
 .ev_claim_btn{background:linear-gradient(180deg,#a7f3d0,#66ff99 55%,#22c55e); color:#052e12; font-weight:800;
-	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 3px 0 #15803d, 0 6px 14px rgba(102,255,153,.3); transition:.2s}
+        border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 3px 0 #15803d, 0 6px 14px rgba(102,255,153,.3); transition:.2s}
 .ev_claim_btn:hover{transform:translateY(-2px)}
 .ev_pending_btn{background:rgba(10,16,32,.7); color:#8fa3c8; border:1px solid rgba(143,163,200,.3); border-radius:10px}
 .ev_claimed_btn{background:rgba(10,16,32,.7); color:#66ff99; border:1px solid rgba(102,255,153,.4); border-radius:10px}
@@ -336,7 +344,10 @@
                 <div class="fp_card{if $hasChosen && $myFaction && $myFaction.faction_id == $faction.faction_id} current{/if}"
                      data-id="{$faction.faction_id}">
                     <div class="fp_card_header">
-                        <div class="fp_icon"><svg viewBox="0 0 64 64" role="img" aria-label="{$faction.faction_name}"><defs><linearGradient id="fc{$faction.faction_id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{$faction.faction_color|default:'#a855f7'}"/><stop offset="1" stop-color="rgba(8,12,26,.95)"/></linearGradient></defs><path d="M6 34 C14 24 22 22 32 26 C42 22 50 24 58 34 C50 32 44 33 38 37 L32 33 L26 37 C20 33 14 32 6 34 Z" fill="url(#fc{$faction.faction_id})" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/><path d="M32 10 L43 28 L32 52 L21 28 Z" fill="url(#fc{$faction.faction_id})" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/><path d="M32 20 L38 30 L32 44 L26 30 Z" fill="rgba(255,255,255,.92)"/></svg></div>
+                        {* v7.17 — vuelve la FOTO REAL de la faccion (faction_img del
+                           tema), igual que en Oficiales: fuera el SVG generico.
+                           El SVG solo queda como respaldo si faction_img viniera vacio. *}
+                        <div class="fp_icon{if $faction.faction_img} fp_photo{/if}"{if $faction.faction_img} style="background-image:url('{$dpath}{$faction.faction_img}');"{/if} role="img" aria-label="{$faction.faction_name}">{if !$faction.faction_img}<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="fc{$faction.faction_id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{$faction.faction_color|default:'#a855f7'}"/><stop offset="1" stop-color="rgba(8,12,26,.95)"/></linearGradient></defs><path d="M6 34 C14 24 22 22 32 26 C42 22 50 24 58 34 C50 32 44 33 38 37 L32 33 L26 37 C20 33 14 32 6 34 Z" fill="url(#fc{$faction.faction_id})" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/><path d="M32 10 L43 28 L32 52 L21 28 Z" fill="url(#fc{$faction.faction_id})" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/><path d="M32 20 L38 30 L32 44 L26 30 Z" fill="rgba(255,255,255,.92)"/></svg>{/if}</div>
                         <div class="fp_name" style="color:{$faction.faction_color};">{$faction.faction_name}</div>
                     </div>
                     <div class="fp_desc">{$faction.faction_desc}</div>

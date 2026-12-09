@@ -49,12 +49,24 @@
                                 <img src="{$RangeInfo.avatar}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,224,255,.45);vertical-align:middle;margin-right:6px">
                                 <a href="#" onclick="return Dialog.Playercard({$RangeInfo.id}, '{$RangeInfo.name}');" class="rel_{$RangeInfo.relation|default:'default'}">{$RangeInfo.name}</a>
 
-                                {* v2.7 — Escudo de la raza dibujado por código (SVG con el race_color de la
-                                   tabla races), mismo diseño que la página Razas. Sustituye a la antigua
-                                   foto race_img. Sale tras el nombre, a 22px como el avatar del usuario.
-                                   Si el jugador aún no eligió raza, no se muestra. *}
+                                {* v7.17 — vuelve la FOTO REAL de la raza elegida por el
+                                   jugador (columna race_img de la tabla races, con
+                                   respaldo por nombre/icono/ID en el PHP). Igual que
+                                   en Oficiales/Raza/Faccion: fuera el escudo SVG
+                                   generico. Foto redonda a 22px como el avatar y
+                                   nombre de la raza al lado en letra pequeña, para que
+                                   la tabla diga SIEMPRE que raza tiene cada jugador.
+                                   Si la foto fallara, onerror la oculta y queda el
+                                   nombre; si el jugador no eligio raza, no se pinta
+                                   nada de esto. *}
                                 {if !empty($RangeInfo.race_img)}
-                                        <svg class="astrostat_racecrest" viewBox="0 0 64 64" role="img" aria-label="{$RangeInfo.race_name|default:'Raza'}" title="{$RangeInfo.race_name|default:'Raza'}" style="width:22px;height:22px;vertical-align:middle;margin-left:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5));"><defs><linearGradient id="rcs{$RangeInfo.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{$RangeInfo.race_color|default:'#57d2f2'}"/><stop offset="1" stop-color="rgba(8,12,26,.95)"/></linearGradient></defs><path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="url(#rcs{$RangeInfo.id})" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M32 14 L36.5 24.5 L48 25.5 L39.5 33 L42.5 44 L32 38 L21.5 44 L24.5 33 L16 25.5 L27.5 24.5 Z" fill="rgba(255,255,255,.92)"/></svg>
+                                        <img src="{$dpath}{$RangeInfo.race_img}" alt="{$RangeInfo.race_name|default:'Raza'}"
+                                                 title="Raza: {$RangeInfo.race_name|default:'Raza'}" class="astrostat_racephoto"
+                                                 style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:4px;border:1px solid rgba(0,224,255,.45);box-shadow:0 2px 4px rgba(0,0,0,.5);"
+                                                 onerror="this.style.display='none'">
+                                {/if}
+                                {if !empty($RangeInfo.race_name)}
+                                        <span class="astrostat_racename" style="color:#8fa3c8;font-size:10px;font-style:italic;vertical-align:middle;margin-left:3px;white-space:nowrap;">{$RangeInfo.race_name}</span>
                                 {/if}
 
                                 {* NUEVO: Añadir (F) si es Fuerte y (D) si es Débil *}
