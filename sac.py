@@ -36,10 +36,10 @@ from telegram.error import BadRequest
 from database import load_json, save_json, get_current_universo
 from auth_system import obtener_username, enviar_menu_con_foto
 from utils import abreviar_numero
-from .config import INVITACIONES_SAC_FILE, SAC_ACTIVOS_FILE
-from .calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta, calcular_consumo_deuterio
-from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-from .base_datos import guardar_mision, obtener_misiones_usuario
+from config import INVITACIONES_SAC_FILE, SAC_ACTIVOS_FILE
+from calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta, calcular_consumo_deuterio
+from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+from base_datos import guardar_mision, obtener_misiones_usuario
 
 logger = logging.getLogger(__name__)
 
@@ -114,7 +114,7 @@ async def crear_sac_desde_mision(update: Update, context: ContextTypes.DEFAULT_T
 
     # Obtener la misión completa
     try:
-        from .base_datos import MisionRepository
+        from base_datos import MisionRepository
         repo = MisionRepository(universo_id)
         mision = repo.get(mision_id)
     except Exception as e:
@@ -1228,7 +1228,7 @@ async def sac_callback_handler(update: Update, context: ContextTypes.DEFAULT_TYP
         if data == "sac_menu":
             # Importación local para evitar dependencias circulares
             try:
-                from .sac import sac_menu
+                from sac import sac_menu
                 await sac_menu(update, context)
             except ImportError:
                 try:
@@ -1237,7 +1237,7 @@ async def sac_callback_handler(update: Update, context: ContextTypes.DEFAULT_TYP
                     pass
         elif data == "sac_crear":
             try:
-                from .sac import sac_crear_pedir_coords
+                from sac import sac_crear_pedir_coords
                 await sac_crear_pedir_coords(update, context)
             except ImportError:
                 try:

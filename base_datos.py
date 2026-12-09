@@ -18,8 +18,8 @@ from log_config import setup_module_logger
 logger = setup_module_logger(__name__)
 
 from database import load_json, save_json, get_current_universo
-from .config import MISIONES_FLOTA_FILE, BAJAS_FLOTA_FILE
-from .modelos import Mision, EstadoMision
+from config import MISIONES_FLOTA_FILE, BAJAS_FLOTA_FILE
+from modelos import Mision, EstadoMision
 
 
 class MisionRepository:

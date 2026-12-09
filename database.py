@@ -8,6 +8,20 @@ from typing import Optional, Any
 
 from config import DATA_DIR, UNIVERSOS_DIR
 
+# ═════════════════════════════════════════════════════════════════════
+# v7.33 — PERSISTENCIA EN SQLITE (anti-corrupción con mucha población)
+#   load_json / save_json AHORA delegan en sqlite_store.py (data/botdata.db,
+#   modo WAL, escrituras atómicas). La API y la semántica multi-universo
+#   son IDÉNTICAS: los 82 módulos siguen llamando load_json/save_json.
+#   Los .json antiguos se importan solos al primer acceso y quedan
+#   archivados en data/json_original/ como respaldo inmutable.
+# ═════════════════════════════════════════════════════════════════════
+import sqlite_store
+
+# Control de migración: si se pone BOT_BACKEND_JSON=1 se vuelve al modo
+# JSON clásico (útil para diagnóstico; por defecto SIEMPRE SQLite).
+_USAR_SQLITE = os.environ.get("BOT_BACKEND_JSON", "0") != "1"
+
 # Configurar logger
 logger = logging.getLogger(__name__)
 
@@ -117,7 +131,17 @@ def is_global_file(filename: str) -> bool:
 
 def load_json(filename: str, default: Any = None, universo_id: int = None) -> Any:
     """
-    Carga un archivo JSON (soporta multi-universo)
+    Carga un archivo (SQLite desde v7.33; JSON solo con BOT_BACKEND_JSON=1)
+    """
+    if not _USAR_SQLITE:
+        return _load_json_legado(filename, default, universo_id)
+    # Delegado 100% en SQLite: mismas reglas de global/universo
+    return sqlite_store.load_json(filename, default, universo_id)
+
+
+def _load_json_legado(filename: str, default: Any = None, universo_id: int = None) -> Any:
+    """
+    Carga un archivo JSON (soporta multi-universo) — CAMINO LEGADO JSON
     """
     if default is None:
         default = {}
@@ -169,7 +193,16 @@ def load_json(filename: str, default: Any = None, universo_id: int = None) -> An
 
 def save_json(filename: str, data: Any, universo_id: int = None) -> bool:
     """
-    Guarda un archivo JSON (soporta multi-universo)
+    Guarda un archivo (SQLite desde v7.33; JSON solo con BOT_BACKEND_JSON=1)
+    """
+    if not _USAR_SQLITE:
+        return _save_json_legado(filename, data, universo_id)
+    return sqlite_store.save_json(filename, data, universo_id)
+
+
+def _save_json_legado(filename: str, data: Any, universo_id: int = None) -> bool:
+    """
+    Guarda un archivo JSON (soporta multi-universo) — CAMINO LEGADO JSON
     """
     # 🔒 FIX: inicializar filepath para que el except nunca lance NameError
     filepath = None
@@ -221,14 +254,21 @@ def listar_archivos_universo(universo_id: int = None) -> list:
         universo_id = 1
     if not universo_id:
         return []
+    # v7.33: listar los documentos del universo en SQLite (y los .json sueltos)
+    archivos = set()
+    try:
+        import sqlite_store
+        for universo, archivo in sqlite_store._con().execute(
+                "SELECT universo, archivo FROM docs WHERE universo=?", (universo_id,)):
+            archivos.add(archivo)
+    except Exception as e:
+        logger.debug(f"listar_archivos_universo sqlite: {e}")
     data_path = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}", "data")
-    if not os.path.exists(data_path):
-        return []
-    archivos = []
-    for file in os.listdir(data_path):
-        if file.endswith('.json'):
-            archivos.append(file)
-    return archivos
+    if os.path.exists(data_path):
+        for file in os.listdir(data_path):
+            if file.endswith('.json'):
+                archivos.add(file)
+    return sorted(archivos)
 
 def backup_universo(universo_id: int) -> bool:
     try:
@@ -240,14 +280,23 @@ def backup_universo(universo_id: int) -> bool:
         except (ValueError, TypeError):
             logger.error(f"❌ backup_universo: universo_id no válido '{universo_id}'")
             return False
-        universo_path = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}")
-        if not os.path.exists(universo_path):
-            return False
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        backup_path = os.path.join(UNIVERSOS_DIR, f"backup_universo_{universo_id}_{timestamp}")
-        shutil.copytree(universo_path, backup_path)
-        print(f"✅ Backup del universo {universo_id} creado en {backup_path}")
-        return True
+        # v7.33: con SQLite, el backup = copia física de la DB + export JSON
+        # de los documentos del universo (legible) en la carpeta del backup.
+        try:
+            import sqlite_store
+            ruta_db = sqlite_store.backup_seguro(os.path.join(
+                DATA_DIR, f"botdata_backup_{timestamp}.db"))
+            logger.info(f"✅ Backup SQLite completo: {ruta_db}")
+        except Exception as e:
+            logger.warning(f"⚠️ Backup físico de la DB falló: {e}")
+        universo_path = os.path.join(UNIVERSOS_DIR, f"universo_{universo_id}")
+        if os.path.exists(universo_path):
+            backup_path = os.path.join(UNIVERSOS_DIR, f"backup_universo_{universo_id}_{timestamp}")
+            shutil.copytree(universo_path, backup_path)
+            print(f"✅ Backup del universo {universo_id} creado en {backup_path}")
+            return True
+        return False
     except Exception as e:
         print(f"❌ Error creando backup del universo {universo_id}: {e}")
         return False

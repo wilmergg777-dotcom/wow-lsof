@@ -33,8 +33,8 @@ from database import get_current_universo, set_current_universo, clear_current_u
 from utils import abreviar_numero
 from modulos_config import esta_activo, MODULOS_DISPONIBLES
 
-from .base_datos import obtener_misiones_usuario
-from .animaciones import formatear_tiempo_corto, generar_animacion_vuelo, generar_barra_progreso
+from base_datos import obtener_misiones_usuario
+from animaciones import formatear_tiempo_corto, generar_animacion_vuelo, generar_barra_progreso
 
 # Imagen por defecto
 IMAGEN_BASE = "themas/miciones_base.jpg"
@@ -244,7 +244,7 @@ def verificar_limite_ataques(user_id: int, coords: dict, universo_id: int, tipo_
             return True, 0, "✅ Misión permitida (no cuenta como ataque con naves)"
 
         from database import load_json
-        from .config import ATAQUES_HISTORIAL_FILE, LIMITE_ATAQUES_24H
+        from config import ATAQUES_HISTORIAL_FILE, LIMITE_ATAQUES_24H
 
         historial = load_json(ATAQUES_HISTORIAL_FILE, {}, universo_id=universo_id)
         if not isinstance(historial, dict):
@@ -311,7 +311,7 @@ def registrar_ataque_historial(user_id: int, coords: dict, tipo_mision: str, res
             return True
 
         from database import load_json, save_json
-        from .config import ATAQUES_HISTORIAL_FILE
+        from config import ATAQUES_HISTORIAL_FILE
 
         historial = load_json(ATAQUES_HISTORIAL_FILE, {}, universo_id=universo_id)
         if not isinstance(historial, dict):
@@ -349,7 +349,7 @@ def registrar_ataque_historial(user_id: int, coords: dict, tipo_mision: str, res
 def verificar_limite_misiles(user_id: int, coords: dict, cantidad_misiles: int, universo_id: int) -> tuple:
     try:
         from database import load_json
-        from .config import MISILES_HISTORIAL_FILE, LIMITE_MISILES_24H
+        from config import MISILES_HISTORIAL_FILE, LIMITE_MISILES_24H
 
         historial = load_json(MISILES_HISTORIAL_FILE, {}, universo_id=universo_id)
         if not isinstance(historial, dict):
@@ -418,7 +418,7 @@ def verificar_limite_misiles(user_id: int, coords: dict, cantidad_misiles: int, 
 def registrar_misiles_historial(user_id: int, coords: dict, cantidad_misiles: int, universo_id: int) -> bool:
     try:
         from database import load_json, save_json
-        from .config import MISILES_HISTORIAL_FILE
+        from config import MISILES_HISTORIAL_FILE
 
         historial = load_json(MISILES_HISTORIAL_FILE, {}, universo_id=universo_id)
         if not isinstance(historial, dict):
@@ -583,7 +583,7 @@ async def recibir_coordenadas(update: Update, context: ContextTypes.DEFAULT_TYPE
 
             # 🔒 FIX: import con try/except (evita circular import)
             try:
-                from .handlers import manejar_seleccion_naves
+                from handlers import manejar_seleccion_naves
             except ImportError as e:
                 logger.error(f"❌ [misiones_base] No se pudo importar manejar_seleccion_naves: {e}")
                 mensaje = "❌ Error interno: módulo de selección no disponible."
@@ -748,7 +748,7 @@ async def recibir_coordenadas(update: Update, context: ContextTypes.DEFAULT_TYPE
 
         if esta_activo("mision_recoleccion", universo_id):
             try:
-                from .config import ESCOMBROS_FILE
+                from config import ESCOMBROS_FILE
                 from database import load_json
                 escombros_data = load_json(ESCOMBROS_FILE, {}, universo_id=universo_id)
                 if not isinstance(escombros_data, dict):
@@ -791,7 +791,7 @@ async def ver_detalle_mision(update: Update, context: ContextTypes.DEFAULT_TYPE)
         universo_id = get_current_universo() or context.user_data.get('universo_id', 1)
         mision_id = query.data.replace("mision_detalle:", "")
 
-        from .base_datos import MisionRepository
+        from base_datos import MisionRepository
         repo = MisionRepository(universo_id)
         mision = repo.get(mision_id)
 
@@ -908,8 +908,8 @@ async def virar_mision(update: Update, context: ContextTypes.DEFAULT_TYPE):
         universo_id = get_current_universo() or context.user_data.get('universo_id', 1)
         mision_id = query.data.replace("mision_virar:", "")
 
-        from .base_datos import MisionRepository
-        from .modelos import FaseMision
+        from base_datos import MisionRepository
+        from modelos import FaseMision
         repo = MisionRepository(universo_id)
         mision = repo.get(mision_id)
 
@@ -964,7 +964,7 @@ async def historial_bajas_handler(update: Update, context: ContextTypes.DEFAULT_
 
         # 🔒 FIX: import con try/except
         try:
-            from .base_datos import obtener_historial_bajas_usuario
+            from base_datos import obtener_historial_bajas_usuario
             bajas = obtener_historial_bajas_usuario(user_id, universo_id)
         except ImportError:
             logger.warning("⚠️ [misiones_base] obtener_historial_bajas_usuario no disponible")

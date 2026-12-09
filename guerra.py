@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from log_config import setup_module_logger
 logger = setup_module_logger(__name__)
 
-from .modelos import Mision, EstadoMision, FaseMision
+from modelos import Mision, EstadoMision, FaseMision
 
 
 # ================= EXCEPCIÓN CUSTOM =================

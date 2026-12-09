@@ -27,10 +27,10 @@ from utils import abreviar_numero
 from flota import CONFIG_NAVES
 from defensa import CONFIG_DEFENSAS
 
-from .animaciones import formatear_tiempo_corto
-from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-from .base_datos import guardar_mision, obtener_misiones_usuario
-from .calculos import calcular_poder_flota, calcular_consumo_deuterio
+from animaciones import formatear_tiempo_corto
+from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+from base_datos import guardar_mision, obtener_misiones_usuario
+from calculos import calcular_poder_flota, calcular_consumo_deuterio
 
 # ========== CONSTANTES ==========
 ESTADO_SIMULADOR_ESPERANDO_COORDENADAS = 50
@@ -75,7 +75,7 @@ def _simular_combate(
     Ejecuta una simulación de combate completa sin modificar nada.
     Retorna el mismo formato que 'procesar_ataque' para poder reutilizar el informe.
     """
-    from .ataque import (
+    from ataque import (
         calcular_bonificaciones_totales,
         _obtener_bonificacion_ingeniero,
         _generar_rondas,
@@ -477,7 +477,7 @@ async def recibir_coordenadas_simulador(update: Update, context: ContextTypes.DE
 
     # Redirigir al flujo de espionaje existente
     try:
-        from .handlers import _iniciar_espionaje
+        from handlers import _iniciar_espionaje
     except ImportError:
         logger.error("❌ No se pudo importar _iniciar_espionaje")
         await update.message.reply_text("❌ Módulo de espionaje no disponible.")
@@ -525,7 +525,7 @@ async def simular_combate_handler(update: Update, context: ContextTypes.DEFAULT_
 
     # Obtener la misión de espionaje
     try:
-        from .base_datos import MisionRepository
+        from base_datos import MisionRepository
         repo = MisionRepository(universo_id)
         mision = repo.get(mision_id)
     except Exception as e:
@@ -813,7 +813,7 @@ async def sim_ejecutar(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # Bonificaciones del atacante
     try:
-        from .ataque import calcular_bonificaciones_totales, _obtener_bonificacion_ingeniero
+        from ataque import calcular_bonificaciones_totales, _obtener_bonificacion_ingeniero
         bonos_atacante = calcular_bonificaciones_totales(user_id, universo_id)
         bonos_defensor = calcular_bonificaciones_totales(defensor_id, universo_id) if defensor_id else {}
     except Exception as e:
@@ -843,7 +843,7 @@ async def sim_ejecutar(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # Importar el generador de informe
     try:
-        from .procesador import _mostrar_informe_detallado
+        from procesador import _mostrar_informe_detallado
     except ImportError:
         logger.error("❌ No se pudo importar _mostrar_informe_detallado")
         await _safe_edit_sim(query, text="❌ Módulo de informes no disponible.")

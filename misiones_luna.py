@@ -38,9 +38,9 @@ from database import get_current_universo
 from auth_system import obtener_username, enviar_menu_con_foto
 from utils import abreviar_numero
 
-from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-from .base_datos import guardar_mision, obtener_misiones_usuario, MisionRepository
-from .animaciones import formatear_tiempo_corto
+from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+from base_datos import guardar_mision, obtener_misiones_usuario, MisionRepository
+from animaciones import formatear_tiempo_corto
 
 # ============================================================
 # ESTADOS Y CONSTANTES
@@ -802,8 +802,8 @@ def obtener_misiones_mo(user_id: int, universo_id: int) -> Dict:
 def guardar_mision_mo(mision_id: str, mision_data: Dict, universo_id: int) -> bool:
     """Guarda una misión de extracción MO (usando sistema central)."""
     try:
-        from .modelos import Mision
-        from .base_datos import guardar_mision
+        from modelos import Mision
+        from base_datos import guardar_mision
         mision = Mision.from_dict(mision_data)
         guardar_mision(mision_id, mision.to_dict(), universo_id)
         return True
@@ -847,3 +847,16 @@ __all__ = [
     # Helpers
     'safe_answer',
 ]
+
+
+# ═══════════════════════════════════════════════════════════════════
+# v7.33 — ALIASES que espera UltimateXnova.py (la extracción de MO
+# quedaba desactivada con fallbacks vacíos porque faltaban estos nombres)
+# ═══════════════════════════════════════════════════════════════════
+extraccion_callback_handler = exmo_callback_handler
+procesar_extraccion_background = procesar_misiones_mo_background
+
+
+def obtener_conversation_handlers_misiones_luna():
+    """La extracción de MO funciona por callbacks; sin ConversationHandlers."""
+    return []

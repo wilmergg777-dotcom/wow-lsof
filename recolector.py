@@ -29,10 +29,10 @@ from database import load_json, save_json, get_current_universo
 from auth_system import obtener_username, enviar_menu_con_foto
 from utils import abreviar_numero
 
-from .config import ESCOMBROS_FILE
-from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-from .base_datos import guardar_mision, obtener_misiones_usuario
-from .animaciones import formatear_tiempo_corto
+from config import ESCOMBROS_FILE
+from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+from base_datos import guardar_mision, obtener_misiones_usuario
+from animaciones import formatear_tiempo_corto
 
 logger = logging.getLogger(__name__)
 
@@ -112,7 +112,7 @@ def calcular_capacidad_neta_reciclaje(nave: str, distancia: int, universo_id: in
     Retorna: (capacidad_neta, consumo_deuterio)
     """
     from flota import CONFIG_NAVES
-    from .calculos import calcular_consumo_deuterio
+    from calculos import calcular_consumo_deuterio
 
     config = CONFIG_NAVES.get(nave, {})
     capacidad_total = config.get("capacidad", 0)
@@ -815,3 +815,57 @@ __all__ = [
     'ESTADO_RECOLECTOR_SELECCIONAR_NAVE',
     'ESTADO_RECOLECTOR_CONFIRMAR',
 ]
+
+
+# ═══════════════════════════════════════════════════════════════════
+# v7.33 — ALIASES que espera UltimateXnova.py (estaban ausentes y el
+# recolector quedaba desactivado con fallbacks vacíos)
+# ═══════════════════════════════════════════════════════════════════
+def obtener_conversation_handlers_recolector():
+    """El flujo del recolector funciona por callback_handler; sin ConversationHandlers."""
+    return []
+
+
+def obtener_coordenadas_con_escombros(user_id: int, universo_id: int = None):
+    """Lista de coordenadas (dict galaxia/sistema/planeta) con escombros."""
+    try:
+        orbitas = obtener_todos_escombros(universo_id)
+        coords = []
+        for orbita in orbitas or []:
+            if not isinstance(orbita, dict):
+                continue
+            gal = orbita.get("galaxia", orbita.get("g"))
+            sis = orbita.get("sistema", orbita.get("s"))
+            pla = orbita.get("planeta", orbita.get("p"))
+            if gal is None or sis is None or pla is None:
+                continue
+            if (orbita.get("metal", 0) or 0) <= 0 and (orbita.get("cristal", 0) or 0) <= 0:
+                continue
+            coords.append({"galaxia": int(gal), "sistema": int(sis), "planeta": int(pla)})
+        return coords
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).warning(f"obtener_coordenadas_con_escombros: {e}")
+        return []
+
+
+def recolectar_escombros(user_id: int, coords: dict, nave, universo_id: int = None):
+    """Recolecta los escombros de unas coordenadas a los recursos del usuario.
+    Devuelve (ok: bool, mensaje: str). Real: suma metal+cristal de la órbita."""
+    try:
+        import recursos as _rec
+        orbita = obtener_escombros_orbita(coords, universo_id) or {}
+        metal = int(orbita.get("metal", 0) or 0)
+        cristal = int(orbita.get("cristal", 0) or 0)
+        if metal <= 0 and cristal <= 0:
+            return False, "No hay escombros en esas coordenadas."
+        recs = _rec.obtener_recursos_usuario(user_id, universo_id)
+        recs["metal"] = recs.get("metal", 0) + metal
+        recs["cristal"] = recs.get("cristal", 0) + cristal
+        _rec.guardar_recursos_usuario(user_id, recs, universo_id)
+        guardar_escombros_orbita(coords, {"metal": 0, "cristal": 0}, universo_id)
+        return True, f"Recogidos {metal} metal y {cristal} cristal."
+    except Exception as e:
+        import logging
+        logging.getLogger(__name__).error(f"recolectar_escombros: {e}")
+        return False, "Error al recolectar escombros."

@@ -33,7 +33,7 @@ import json
 import sqlite3
 from pathlib import Path
 from datetime import datetime, timedelta
-from typing import List, Tuple
+from typing import Optional, List, Tuple
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.error import BadRequest
 from telegram.ext import ContextTypes, ConversationHandler, CallbackQueryHandler, MessageHandler, filters, CommandHandler

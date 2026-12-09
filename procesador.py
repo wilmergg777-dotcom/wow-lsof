@@ -28,8 +28,8 @@ from log_config import setup_module_logger
 logger = setup_module_logger(__name__)
 
 from database import get_current_universo
-from .base_datos import MisionRepository, registrar_baja
-from .modelos import Mision, EstadoMision, FaseMision
+from base_datos import MisionRepository, registrar_baja
+from modelos import Mision, EstadoMision, FaseMision
 
 
 # ============================================================
@@ -514,7 +514,7 @@ async def procesar_misiones_completadas(
                     logger.info(f"✅ Misión {mision.id} completando vuelta")
                     if mision.naves_vuelta:
                         try:
-                            from .misiones_base import devolver_naves_origen
+                            from misiones_base import devolver_naves_origen
                             devolver_naves_origen(mision, universo_id)
                             logger.info(f"✅ Naves devueltas al origen: {mision.id}")
                             if bot:
@@ -554,7 +554,7 @@ async def _procesar_evento_destino(mision: Mision, universo_id: int, bot=None) -
                 registrar_baja(mision.defensor, mision.id, resultado["bajas_defensor"], universo_id)
             if resultado:
                 try:
-                    from .misiones_base import registrar_ataque_historial
+                    from misiones_base import registrar_ataque_historial
                     coords = {
                         "galaxia": mision.destino_coords.galaxia,
                         "sistema": mision.destino_coords.sistema,
@@ -566,7 +566,7 @@ async def _procesar_evento_destino(mision: Mision, universo_id: int, bot=None) -
                     logger.warning(f"⚠️ [procesador] registrar_ataque_historial falló: {e}")
 
                 try:
-                    from .ranking import registrar_batalla_ranking
+                    from ranking import registrar_batalla_ranking
                     registrar_batalla_ranking(
                         mision_id=mision.id,
                         atacante_id=mision.atacante,
@@ -1472,7 +1472,7 @@ async def procesar_mision_especifica(mision_id: str, universo_id: Optional[int] 
             mision.fin_vuelta = ahora
             if mision.naves_vuelta:
                 try:
-                    from .misiones_base import devolver_naves_origen
+                    from misiones_base import devolver_naves_origen
                     devolver_naves_origen(mision, universo_id)
                     if bot:
                         await _notificar_regreso(mision, universo_id, bot)
@@ -1495,7 +1495,7 @@ def limpiar_misiones_antiguas(universo_id: Optional[int] = None, dias: int = 30)
         if universo_id is None:
             universo_id = get_current_universo()
 
-        from .config import MISIONES_FLOTA_FILE
+        from config import MISIONES_FLOTA_FILE
         from database import load_json, save_json
 
         data = load_json(MISIONES_FLOTA_FILE, {}, universo_id=universo_id)

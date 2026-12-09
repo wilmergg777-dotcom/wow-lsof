@@ -1168,6 +1168,18 @@ def main():
     if pid_file is None:
         sys.exit(1)
 
+    # ═══ v7.33 — PARIDAD WEB → BOT: datos reales (costos/stats/requisitos)
+    # del XNova web aplicados a edificios, investigaciones, naves, defensas
+    # y oficiales ANTES de registrar los handlers. A prueba de fallos: si
+    # algo falla el bot arranca igual y lo registra. ═══
+    try:
+        import paridad
+        informe = paridad.aplicar_paridad()
+        for k, v in informe.items():
+            print(f"{Colors.CYAN}🌐 paridad {k}: {v}{Colors.RESET}")
+    except Exception as _pe:
+        print(f"{Colors.YELLOW}⚠️ Paridad web no aplicada: {_pe}{Colors.RESET}")
+
     try:
         import requests
         response = requests.post(f"https://api.telegram.org/bot{TOKEN}/deleteWebhook", timeout=5)
@@ -1182,6 +1194,17 @@ def main():
 
     app.add_error_handler(error_handler)
     logger.info("✅ Error handler global registrado")
+
+    # ═══ v7.33 — SEGURIDAD: rate limiter global (grupo -1, corre ANTES de
+    # todos los handlers): corta el flood de mensajes/botones por usuario.
+    # Los admins no tienen límite. Bloqueos auditados en SQLite. ═══
+    try:
+        from telegram.ext import MessageHandler as _MH, TypeHandler as _TH
+        from seguridad import limitador_telegram as _lim
+        app.add_handler(_TH(_lim), group=-1)
+        logger.info("🔒 Rate limiter global de seguridad activo (grupo -1)")
+    except Exception as _se:
+        logger.warning(f"⚠️ Rate limiter no activado: {_se}")
 
     # 🔥 LIMPIAR MANTENIMIENTO TEMPORAL AL INICIO
     try:

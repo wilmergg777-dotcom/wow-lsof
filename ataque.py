@@ -20,9 +20,9 @@ from datetime import datetime
 from log_config import setup_module_logger
 logger = setup_module_logger(__name__)
 
-from .modelos import Mision
-from .calculos import calcular_poder_flota, calcular_consumo_deuterio
-from .config import PESOS_NAVES_GUERRA
+from modelos import Mision
+from calculos import calcular_poder_flota, calcular_consumo_deuterio
+from config import PESOS_NAVES_GUERRA
 from flota import CONFIG_NAVES, obtener_flota, guardar_flota as _guardar_flota_flota
 from defensa import CONFIG_DEFENSAS, obtener_defensas, guardar_defensas
 
@@ -298,8 +298,8 @@ def procesar_ataque(mision: Mision, universo_id: int, es_misil: bool = False) ->
 
     try:
         from recursos import obtener_recursos_usuario, guardar_recursos_usuario
-        from .base_datos import registrar_baja
-        from .config import (
+        from base_datos import registrar_baja
+        from config import (
             FLOTA_DESPLEGADA_FILE,
             FLOTA_ESTACIONADA_FILE,
             ESCOMBROS_FILE,
@@ -723,7 +723,7 @@ def guardar_flota(user_id: int, flota: dict, universo_id: int) -> bool:
 
 def guardar_escombros_orbita(coords: dict, escombros: dict, universo_id: int) -> bool:
     """Guarda los escombros en una órbita."""
-    from .config import ESCOMBROS_FILE
+    from config import ESCOMBROS_FILE
     from database import load_json, save_json
 
     try:

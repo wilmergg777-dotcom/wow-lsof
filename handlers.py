@@ -34,12 +34,12 @@ from database import get_current_universo, set_current_universo, clear_current_u
 from utils import abreviar_numero
 from modulos_config import esta_activo, MODULOS_DISPONIBLES
 
-from .base_datos import obtener_misiones_usuario
-from .animaciones import formatear_tiempo_corto, generar_animacion_vuelo, generar_barra_progreso
+from base_datos import obtener_misiones_usuario
+from animaciones import formatear_tiempo_corto, generar_animacion_vuelo, generar_barra_progreso
 
 # 🔒 FIX: import con try/except
 try:
-    from .procesador import procesar_misiones_completadas, _mostrar_informe_detallado
+    from procesador import procesar_misiones_completadas, _mostrar_informe_detallado
 except ImportError:
     async def procesar_misiones_completadas(*args, **kwargs):
         return 0
@@ -59,7 +59,7 @@ except ImportError:
 # IMPORTACIONES DESDE misiones_base
 # ============================================================
 try:
-    from .misiones_base import (
+    from misiones_base import (
         recibir_coordenadas,
         mision_coordenadas_inicio,
         ver_detalle_mision,
@@ -311,7 +311,7 @@ def _calcular_capacidad_total(naves: dict, universo_id: int) -> int:
 
 def _calcular_consumo_para_naves(naves: dict, distancia: int, universo_id: int, multiplicador: float = 1.0) -> int:
     try:
-        from .calculos import calcular_consumo_deuterio
+        from calculos import calcular_consumo_deuterio
         consumo = calcular_consumo_deuterio(distancia, naves)
         return int(consumo * multiplicador)
     except Exception:
@@ -350,7 +350,7 @@ async def batalla_informe_handler(update: Update, context: ContextTypes.DEFAULT_
 
         # 🔒 FIX: import correcto
         try:
-            from .base_datos import obtener_mision
+            from base_datos import obtener_mision
             mision_data = obtener_mision(mision_id, universo_id)
         except ImportError:
             mision_data = None
@@ -362,7 +362,7 @@ async def batalla_informe_handler(update: Update, context: ContextTypes.DEFAULT_
             return
 
         try:
-            from .modelos import Mision
+            from modelos import Mision
             mision = Mision.from_dict(mision_data.to_dict() if hasattr(mision_data, "to_dict") else mision_data)
         except Exception as e:
             logger.error(f"❌ [handlers] Error reconstruyendo misión: {e}")
@@ -465,7 +465,7 @@ async def mision_extracion_mo_inicio(update: Update, context: ContextTypes.DEFAU
         await enviar_menu_con_foto(update, mensaje, keyboard, "HTML", IMAGEN_MISIONES)
         return
     try:
-        from .misiones_luna import menu_extraccion_mo
+        from misiones_luna import menu_extraccion_mo
         await menu_extraccion_mo(update, context)
     except ImportError:
         mensaje = (
@@ -484,7 +484,7 @@ async def mision_extracion_mo_inicio(update: Update, context: ContextTypes.DEFAU
 
 async def sac_crear_pedir_coords(update, context):
     try:
-        from .sac import sac_crear_pedir_coords as _s
+        from sac import sac_crear_pedir_coords as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -492,7 +492,7 @@ async def sac_crear_pedir_coords(update, context):
 
 async def sac_menu(update, context):
     try:
-        from .sac import sac_menu as _s
+        from sac import sac_menu as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -500,7 +500,7 @@ async def sac_menu(update, context):
 
 async def sac_unirse_menu(update, context):
     try:
-        from .sac import sac_unirse_menu as _s
+        from sac import sac_unirse_menu as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -508,7 +508,7 @@ async def sac_unirse_menu(update, context):
 
 async def sac_invitar_aliado(update, context):
     try:
-        from .sac import sac_invitar_aliado as _s
+        from sac import sac_invitar_aliado as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -516,7 +516,7 @@ async def sac_invitar_aliado(update, context):
 
 async def sac_unirse_seleccionar(update, context):
     try:
-        from .sac import sac_unirse_seleccionar as _s
+        from sac import sac_unirse_seleccionar as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -524,7 +524,7 @@ async def sac_unirse_seleccionar(update, context):
 
 async def sac_unirse_confirmar(update, context):
     try:
-        from .sac import sac_unirse_confirmar as _s
+        from sac import sac_unirse_confirmar as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -532,7 +532,7 @@ async def sac_unirse_confirmar(update, context):
 
 async def sac_gestionar(update, context):
     try:
-        from .sac import sac_gestionar as _s
+        from sac import sac_gestionar as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -540,7 +540,7 @@ async def sac_gestionar(update, context):
 
 async def sac_lanzar(update, context):
     try:
-        from .sac import sac_lanzar as _s
+        from sac import sac_lanzar as _s
         return await _s(update, context)
     except ImportError:
         await safe_answer(update.callback_query, "Módulo SAC no disponible", show_alert=True)
@@ -656,7 +656,7 @@ async def menu_misiones_principal(update: Update, context: ContextTypes.DEFAULT_
             keyboard.append([InlineKeyboardButton("✈️ VER MIS FLOTAS EN VUELO", callback_data="mision_ver")])
 
             try:
-                from .sac import obtener_invitaciones_usuario
+                from sac import obtener_invitaciones_usuario
                 invitaciones = obtener_invitaciones_usuario(user_id, universo_id)
                 if invitaciones:
                     keyboard.append([InlineKeyboardButton("🤝 UNIRSE A SAC", callback_data="sac_unirse_menu")])
@@ -732,7 +732,7 @@ async def misiones_activas_handler(update: Update, context: ContextTypes.DEFAULT
             )
 
             keyboard = []
-            from .modelos import Mision
+            from modelos import Mision
             for idx, (mid, mision_data) in enumerate(list(misiones_activas.items())[:5], 1):
                 try:
                     mision = Mision.from_dict(mision_data)
@@ -931,7 +931,7 @@ async def _iniciar_extraccion_mo(update: Update, context: ContextTypes.DEFAULT_T
             return
 
         try:
-            from .misiones_luna import menu_extraccion_mo
+            from misiones_luna import menu_extraccion_mo
             if coords_str and coords_str != "menu":
                 c = _parsear_coords(coords_str)
                 if c:
@@ -965,7 +965,7 @@ async def _iniciar_recolector(update: Update, context: ContextTypes.DEFAULT_TYPE
             return
 
         try:
-            from .recolector import menu_recolector_escombros
+            from recolector import menu_recolector_escombros
             if coords_str and coords_str != "menu":
                 c = _parsear_coords(coords_str)
                 if c:
@@ -1233,7 +1233,7 @@ async def mostrar_menu_seleccion_naves(update: Update, context: ContextTypes.DEF
         if coords_destino and sum(seleccion.values()) > 0:
             try:
                 from galaxia import obtener_planeta_principal, calcular_distancia
-                from .calculos import calcular_tiempo_vuelo
+                from calculos import calcular_tiempo_vuelo
                 from razas_facciones import obtener_factor_velocidad
 
                 origen = obtener_planeta_principal(user_id, universo_id)
@@ -1686,11 +1686,11 @@ async def _ejecutar_despliegue_defensivo(update, context, naves_enviadas, coords
 
         from galaxia import obtener_planeta_principal, calcular_distancia
         from razas_facciones import obtener_factor_velocidad
-        from .calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta, calcular_consumo_deuterio
+        from calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta, calcular_consumo_deuterio
         from recursos import obtener_recursos_usuario, guardar_recursos_usuario
         from flota import obtener_flota, guardar_flota
-        from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-        from .base_datos import guardar_mision
+        from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+        from base_datos import guardar_mision
         import time, random
 
         origen = obtener_planeta_principal(user_id, universo_id)
@@ -1829,11 +1829,11 @@ async def _ejecutar_transporte(update, context, naves_enviadas, coords_destino, 
 
         from galaxia import obtener_planeta_principal, calcular_distancia
         from razas_facciones import obtener_factor_velocidad
-        from .calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta
+        from calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta
         from recursos import obtener_recursos_usuario, guardar_recursos_usuario
         from flota import obtener_flota, guardar_flota
-        from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-        from .base_datos import guardar_mision
+        from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+        from base_datos import guardar_mision
         import time, random
 
         recursos_disp = obtener_recursos_usuario(user_id, universo_id)
@@ -2001,11 +2001,11 @@ async def _ejecutar_mision_normal(update, context, naves_enviadas, coords_destin
 
         from galaxia import obtener_planeta_principal, calcular_distancia
         from razas_facciones import obtener_factor_velocidad
-        from .calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta, calcular_consumo_deuterio
+        from calculos import calcular_tiempo_vuelo, calcular_tiempo_vuelta, calcular_consumo_deuterio
         from recursos import obtener_recursos_usuario, guardar_recursos_usuario
         from flota import obtener_flota, guardar_flota
-        from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-        from .base_datos import guardar_mision
+        from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+        from base_datos import guardar_mision
         import time, random
 
         origen = obtener_planeta_principal(user_id, universo_id)
@@ -2210,8 +2210,8 @@ async def mostrar_menu_seleccion_misiles(update: Update, context: ContextTypes.D
         destino_str = f"{coords_destino['galaxia']}:{coords_destino['sistema']}:{coords_destino['orbita']}" if coords_destino else "Desconocido"
 
         try:
-            from .misiones_base import verificar_limite_misiles
-            from .config import LIMITE_MISILES_24H
+            from misiones_base import verificar_limite_misiles
+            from config import LIMITE_MISILES_24H
             user_id = update.effective_user.id if update.effective_user else update.callback_query.from_user.id
             universo_id = get_current_universo() or context.user_data.get('universo_id', 1)
             if coords_destino:
@@ -2365,8 +2365,8 @@ async def confirmar_ataque_misiles(update: Update, context: ContextTypes.DEFAULT
         coords_str = f"{coords_destino['galaxia']}:{coords_destino['sistema']}:{coords_destino['orbita']}"
 
         try:
-            from .misiones_base import verificar_limite_misiles, registrar_misiles_historial
-            from .config import LIMITE_MISILES_24H
+            from misiones_base import verificar_limite_misiles, registrar_misiles_historial
+            from config import LIMITE_MISILES_24H
 
             puede_enviar, tiempo_restante, mensaje_limite, misiles_usados, misiles_restantes = verificar_limite_misiles(
                 user_id, coords_destino, seleccion, universo_id
@@ -2409,8 +2409,8 @@ async def confirmar_ataque_misiles(update: Update, context: ContextTypes.DEFAULT
 
             # 3. Crear misión
             from galaxia import obtener_planeta_principal
-            from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-            from .base_datos import guardar_mision
+            from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+            from base_datos import guardar_mision
             import time, random
 
             origen = obtener_planeta_principal(user_id, universo_id)
@@ -2814,9 +2814,9 @@ async def confirmar_espionaje(update: Update, context: ContextTypes.DEFAULT_TYPE
             return ConversationHandler.END
         coords_origen = origen.get("coordenadas")
 
-        from .config import TIEMPO_ESPIONAJE_IDA, TIEMPO_ESPIONAJE_VUELTA
-        from .modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
-        from .base_datos import guardar_mision
+        from config import TIEMPO_ESPIONAJE_IDA, TIEMPO_ESPIONAJE_VUELTA
+        from modelos import Mision, TipoMision, EstadoMision, FaseMision, Coordenadas, Flota
+        from base_datos import guardar_mision
         import time, random
 
         mision_id = f"mision_{int(time.time())}_{random.randint(1000, 9999)}"
@@ -3014,7 +3014,7 @@ async def misiones_callback_handler(update: Update, context: ContextTypes.DEFAUL
             return await _iniciar_desplegar_defensa(update, context, coords_str)
         elif data.startswith("mision_sac_crear:"):
             try:
-                from .sac import crear_sac_desde_mision
+                from sac import crear_sac_desde_mision
                 return await crear_sac_desde_mision(update, context)
             except ImportError:
                 await safe_answer(query, "Módulo SAC no disponible", show_alert=True)

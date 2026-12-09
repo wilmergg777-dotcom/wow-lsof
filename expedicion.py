@@ -20,7 +20,7 @@ from datetime import datetime
 from log_config import setup_module_logger
 logger = setup_module_logger(__name__)
 
-from .modelos import Mision
+from modelos import Mision
 
 # 🔒 FIX: import con fallback
 try:
@@ -46,7 +46,7 @@ except ImportError:
 # ========== 📊 PROBABILIDADES (ÚNICA FUENTE: .config) ==========
 # 🔒 FIX: importar de .config para evitar divergencia con los valores duplicados
 try:
-    from .config import PROBABILIDADES_EXPEDICION
+    from config import PROBABILIDADES_EXPEDICION
 except (ImportError, AttributeError):
     logger.warning("⚠️ [expedicion] PROBABILIDADES_EXPEDICION no encontrada en .config, usando fallback")
     PROBABILIDADES_EXPEDICION = {
@@ -340,7 +340,7 @@ def procesar_expedicion(mision: Mision, universo_id: int) -> Optional[Dict]:
             # Acumular escombros en la órbita
             escombros_acumulados = {"metal": 0, "cristal": 0}
             try:
-                from .config import ESCOMBROS_FILE
+                from config import ESCOMBROS_FILE
                 from database import load_json, save_json
 
                 coords = mision.destino_coords.to_dict()
@@ -396,7 +396,7 @@ def procesar_expedicion(mision: Mision, universo_id: int) -> Optional[Dict]:
             # Registrar bajas
             if bajas_atacante:
                 try:
-                    from .base_datos import registrar_baja
+                    from base_datos import registrar_baja
                     registrar_baja(mision.atacante, mision.id, bajas_atacante, universo_id)
                 except Exception as e:
                     logger.error(f"❌ [expedicion] Error registrando bajas: {e}", exc_info=True)
@@ -552,7 +552,7 @@ def _aplicar_resultado_expedicion(mision: Mision, resultado: Dict, universo_id: 
         # Si hay bajas del atacante (por si acaso no se aplicaron antes)
         if resultado.get("bajas_atacante") and not resultado.get("bajas_atacante_aplicadas", False):
             try:
-                from .base_datos import registrar_baja
+                from base_datos import registrar_baja
                 registrar_baja(mision.atacante, mision.id, resultado["bajas_atacante"], universo_id)
                 resultado["bajas_atacante_aplicadas"] = True
             except Exception as e:

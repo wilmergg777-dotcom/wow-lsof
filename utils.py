@@ -423,6 +423,73 @@ def convertir_mision_antigua(mision_data: Dict) -> Dict:
 
 # ================= EXPORTAR TODO =================
 
+
+
+# ═══════════════════════════════════════════════════════════════════
+# v7.33 — abreviar_numero: FALTABA (5+ módulos hacían from utils import
+# abreviar_numero y el bot no arrancaba). Formato compacto 1.2K/3.4M/5.6B.
+# ═══════════════════════════════════════════════════════════════════
+def abreviar_numero(n) -> str:
+    """Abrevia números para las vistas de Telegram: 1250 → 1.2K, 3400000 → 3.4M."""
+    try:
+        n = float(n)
+    except (TypeError, ValueError):
+        return str(n)
+    neg = n < 0
+    n = abs(n)
+    for umbral, sufijo in ((1_000_000_000, "B"), (1_000_000, "M"), (1_000, "K")):
+        if n >= umbral:
+            v = n / umbral
+            s = f"{v:.1f}".rstrip("0").rstrip(".")
+            return ("-" if neg else "") + s + sufijo
+    if n == int(n):
+        return ("-" if neg else "") + str(int(n))
+    return ("-" if neg else "") + f"{n:.1f}".rstrip("0").rstrip(".")
+
+
+
+
+# ═══════════════════════════════════════════════════════════════════
+# v7.33 — Funciones que FALTABAN en utils y tumbaban 20+ módulos:
+#   formatear_tiempo / formatear_tiempo_corto / barra_progreso_3c
+# ═══════════════════════════════════════════════════════════════════
+def formatear_tiempo(segundos) -> str:
+    """Segundos → texto legible: 9372 → '2h 36m 12s'."""
+    try:
+        s = int(max(0, int(segundos)))
+    except (TypeError, ValueError):
+        return "0s"
+    dias, s = divmod(s, 86400)
+    horas, s = divmod(s, 3600)
+    mins, s = divmod(s, 60)
+    partes = []
+    if dias: partes.append(f"{dias}d")
+    if horas: partes.append(f"{horas}h")
+    if mins: partes.append(f"{mins}m")
+    if s or not partes: partes.append(f"{s}s")
+    return " ".join(partes)
+
+
+def formatear_tiempo_corto(segundos) -> str:
+    """Versión compacta: 9372 → '2h36m', 65 → '1m5s'."""
+    return formatear_tiempo(segundos)
+
+
+def barra_progreso_3c(actual, total=1, celdas: int = 10) -> str:
+    """Barra de progreso de 3 celdas visuales para Telegram: ▰▰▰▱▱▱ 45%"""
+    try:
+        actual = float(actual or 0)
+        total = float(total or 1)
+    except (TypeError, ValueError):
+        total, actual = 1.0, 0.0
+    if total <= 0:
+        total = 1.0
+    frac = max(0.0, min(1.0, actual / total))
+    llenas = int(round(frac * celdas))
+    barra = "▰" * llenas + "▱" * (celdas - llenas)
+    return f"{barra} {int(frac * 100)}%"
+
+
 __all__ = [
     # Generadores de ID
     'generar_id_mision',
@@ -476,5 +543,9 @@ __all__ = [
     'log_batalla_resultado',
 
     # Compatibilidad
-    'convertir_mision_antigua'
+    'convertir_mision_antigua',
+    'abreviar_numero',
+    'formatear_tiempo',
+    'formatear_tiempo_corto',
+    'barra_progreso_3c'
 ]

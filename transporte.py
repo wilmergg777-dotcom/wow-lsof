@@ -17,7 +17,7 @@
 import logging
 from typing import Dict, Optional
 
-from .modelos import Mision, TipoMision
+from modelos import Mision, TipoMision
 
 logger = logging.getLogger(__name__)
 

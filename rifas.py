@@ -1,3 +1,4 @@
+from typing import Optional
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 

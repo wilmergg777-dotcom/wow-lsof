@@ -18,7 +18,7 @@ from typing import Dict, Optional, Any
 from log_config import setup_module_logger
 logger = setup_module_logger(__name__)
 
-from .modelos import Mision
+from modelos import Mision
 
 
 # ============================================================
@@ -126,7 +126,7 @@ def _procesar_despliegue_defensivo(mision: Mision, naves: Dict, universo_id: int
     try:
         # 🔒 FIX: import con try/except
         try:
-            from .config import FLOTA_ESTACIONADA_FILE
+            from config import FLOTA_ESTACIONADA_FILE
             from database import load_json, save_json
         except ImportError as e:
             logger.error(f"❌ [despliegue] Import falló: {e}", exc_info=True)
@@ -252,7 +252,7 @@ def procesar_flotas_estacionadas_vencidas(universo_id: int = None):
 
         # 🔒 FIX: import con try/except
         try:
-            from .config import FLOTA_ESTACIONADA_FILE
+            from config import FLOTA_ESTACIONADA_FILE
             from database import load_json, save_json
             from flota import obtener_flota, guardar_flota
         except ImportError as e:

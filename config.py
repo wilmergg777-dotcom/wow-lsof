@@ -160,3 +160,58 @@ __all__ = [
     # Guerra
     "PESOS_NAVES_GUERRA",
 ]
+
+
+# ═══════════════════════════════════════════════════════════════════
+# v7.33 — CONFIGURACIÓN GLOBAL QUE FALTABA
+#   Múltiples módulos (database.py, auth_system.py, banco_principal.py,
+#   baneo.py, botones_config.py, sync_manager.py…) importaban de config
+#   nombres que NO estaban definidos → ImportError al arrancar.
+#   Se definen ahora aquí, centralizados y leyendo de variables de entorno
+#   cuando aplica (sin secretos hardcodeados).
+# ═══════════════════════════════════════════════════════════════════
+import os as _os
+
+# ---------- Versión ----------
+VERSION = "7.33"
+
+# ---------- Rutas de datos (multi-universo) ----------
+DATA_DIR = _os.environ.get("BOT_DATA_DIR", "data")
+UNIVERSOS_DIR = _os.path.join(DATA_DIR, "universos")
+
+# ---------- Administrador ----------
+# ID de Telegram del dueño del bot. ANTES era un entero en el código;
+# ahora se lee del entorno (sin secretos en el repo).
+try:
+    ADMIN_USER_ID = int(_os.environ.get("ADMIN_USER_ID", "0") or "0")
+except ValueError:
+    ADMIN_USER_ID = 0
+
+# ---------- Sesiones ----------
+DURACION_SESION_HORAS = int(_os.environ.get("DURACION_SESION_HORAS", "72") or "72")
+
+# ---------- Recursos iniciales de una cuenta nueva ----------
+# (iguales a los de login.py + campos norio/germanio de la paridad web v7.33)
+RECURSOS_INICIALES = {
+    "metal": 800,
+    "cristal": 500,
+    "deuterio": 0,
+    "nxt20": 0,
+    "energia": 0,
+    "norio": 0,
+    "germanio": 0,
+}
+
+
+class Config:
+    """Configuración de entorno del bot (tokens y secretos por env)."""
+    TOKEN = _os.environ.get("TOKEN") or _os.environ.get("BOT_TOKEN") or ""
+    # alias compatibles
+    BOT_TOKEN = TOKEN
+    GITHUB_TOKEN = _os.environ.get("GITHUB_TOKEN") or _os.environ.get("GH_TOKEN") or ""
+    GITHUB_REPO = _os.environ.get("GITHUB_REPO", "wilmergg777-dotcom/wow-lsof")
+    GITHUB_BRANCH = _os.environ.get("GITHUB_BRANCH", "xnoavamensje")
+
+    @classmethod
+    def token_valido(cls) -> bool:
+        return bool(cls.TOKEN)

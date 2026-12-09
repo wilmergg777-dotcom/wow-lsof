@@ -470,13 +470,36 @@ def remover_admin_global(telegram_id: int) -> bool:
 
 # ================= FUNCIONES DE USUARIO =================
 
+# v7.33: PBKDF2 (210k iteraciones) vía seguridad.py; verify soporta
+# el formato antiguo sha256$salt para las cuentas existentes.
+try:
+    from seguridad import (
+        hash_password as _hash_seguro,
+        verify_password as _verify_seguro,
+        necesita_rehash, permitir, auditoria, limpiar_entrada,
+        validar_nick,
+    )
+except Exception:                                    # arranque mínimo
+    _hash_seguro = None
+    _verify_seguro = None
+    necesita_rehash = lambda h: False                # noqa: E731
+    permitir = lambda *a, **k: True                  # noqa: E731
+    auditoria = lambda *a, **k: None                 # noqa: E731
+    limpiar_entrada = lambda s, m=200: str(s or "")[:m]   # noqa: E731
+    validar_nick = lambda s: (True, limpiar_entrada(s, 20), "")    # noqa: E731
+
+
 def hash_password(password: str) -> str:
+    if _hash_seguro is not None:
+        return _hash_seguro(password)
     salt = secrets.token_hex(16)
     hash_obj = hashlib.sha256((salt + password).encode())
     return f"{salt}${hash_obj.hexdigest()}"
 
 
 def verify_password(password: str, hashed: str) -> bool:
+    if _verify_seguro is not None:
+        return _verify_seguro(password, hashed)
     try:
         salt, hash_value = hashed.split("$")
         hash_obj = hashlib.sha256((salt + password).encode())
@@ -497,6 +520,20 @@ def guardar_usuario_global(telegram_id: int, datos: dict) -> bool:
 
 
 def registrar_usuario_global(telegram_id: int, username: str, password: str) -> Tuple[bool, str]:
+    # v7.33 — seguridad: nick saneado/validado + anti-flood + auditoría
+    if not permitir(telegram_id, "registro", 3, 300):
+        auditoria(telegram_id, "registro_rate_limited", str(username)[:60])
+        return False, "⏳ Demasiados intentos de registro. Espera unos minutos."
+    ok_nick, username, motivo = validar_nick(username) if False else (True, username, "")
+    try:
+        ok_nick, username, motivo = validar_nick(username)
+    except Exception:
+        ok_nick, username, motivo = True, limpiar_entrada(username, 20), ""
+    if not ok_nick:
+        return False, f"❌ {motivo}"
+    if not isinstance(password, str) or len(password) < 4:
+        return False, "❌ La contraseña debe tener al menos 4 caracteres."
+
     data = load_json(USUARIOS_GLOBAL_FILE, {})
 
     if str(telegram_id) in data:
@@ -515,6 +552,7 @@ def registrar_usuario_global(telegram_id: int, username: str, password: str) -> 
     }
 
     if save_json(USUARIOS_GLOBAL_FILE, data):
+        auditoria(telegram_id, "registro", f"nick={username}")
         return True, f"✅ Usuario '{username}' registrado correctamente."
     return False, "❌ Error al guardar."
 
@@ -532,9 +570,29 @@ def login_usuario_global(telegram_id: int, username: str, password: str) -> Tupl
     if not usuario:
         return False, "❌ Usuario o contraseña incorrectos.", None
 
+    # v7.33 — seguridad: máximo 5 intentos de sesión por minuto por cuenta
+    if not permitir(telegram_id, "login", 5, 60):
+        auditoria(telegram_id, "login_rate_limited", str(username)[:60])
+        return False, "⏳ Demasiados intentos de inicio de sesión. Espera un minuto.", None
+
     if not verify_password(password, usuario.get("password_hash", "")):
+        auditoria(telegram_id, "login_fallido", str(username)[:60])
         return False, "❌ Usuario o contraseña incorrectos.", None
 
+    # v7.33 — re-hash transparente: los hashes sha256 antiguos se suben a
+    # PBKDF2 la primera vez que la cuenta inicia sesión correctamente.
+    try:
+        if necesita_rehash(usuario.get("password_hash", "")):
+            nuevo_hash = hash_password(password)
+            data_completa = load_json(USUARIOS_GLOBAL_FILE, {})
+            if str(usuario.get("telegram_id_int")) in data_completa:
+                data_completa[str(usuario.get("telegram_id_int"))]["password_hash"] = nuevo_hash
+                save_json(USUARIOS_GLOBAL_FILE, data_completa)
+                auditoria(telegram_id, "password_rehash", "sha256 → pbkdf2")
+    except Exception:
+        pass
+
+    auditoria(telegram_id, "login_ok", str(username)[:60])
     return True, f"✅ Bienvenido {usuario['username']}!", usuario
 
 
