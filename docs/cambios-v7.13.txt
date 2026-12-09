@@ -1,0 +1,85 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.13 (rama: testeo)
+  Peticion del propietario (foto del 9/12/2026): la pagina GALAXIA
+  se ve mal en el movil — la barra de navegacion G/S sale cortada
+  por la derecha (se pierden el boton S» y el boton IR).
+═════════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA
+═══════════════════
+En el visor 3D de la Galaxia (page=galaxy) la barra flotante de
+navegacion es:
+
+    [G«] [galaxia] [G»]  [S«] [sistema] [S»] [IR]
+
+En el MOVIL esa barra medía 535px pero el visor solo 432px: los
+botones S» e IR quedaban FUERA de la pantalla (se ve la barra cortada
+justo después del segundo numero, igual que en la foto).
+
+Por qué pasaba:
+1) El CSS global del juego en movil (ingame.css, bloque <768px)
+   fuerza a TODOS los botones del juego "padding: 10px 14px;
+   font-size: 13px; min-height: 40px" con !important, y
+   war3d-adapt.css agranda tambien todos los <button> del #content.
+   Los tamaños compactos que tenia la barra en su propio CSS perdian
+   contra esas reglas (no llevaban !important) y los botones
+   crecian de más.
+2) La barra (#ag3d_navbar) solo estaba anclada por la izquierda
+   (left: 5px) y no tenia limite por la derecha, asi que podia medir
+   más que la pantalla y sobresalir.
+
+COMO QUEDA AHORA
+════════════════
+1) LA BARRA G/S NUNCA SE SALE
+   En movil la barra ocupa justo el ancho del visor (left y right a
+   5px): imposible que pase del borde derecho.
+
+2) BOTONES COMPACTOS DE VERDAD
+   Los botones G« G» S« S» IR y los dos numeros vuelven al tamaño
+   compacto pensado para el HUD (alto ~20px), ahora con !important
+   para ganar seguro a las reglas globales del juego. Los numeros de
+   galaxia/sistema se reparten el espacio sobrante y nunca empujan a
+   los botones fuera de la pantalla.
+
+3) IGUAL EN PC
+   En PC no cambia nada de lo que ya se veia bien (barra arriba a la
+   izquierda, panel de detalle a la derecha); solo se añade un
+   max-width de seguridad para que la barra tampoco pueda pasarse
+   nunca del borde en ninguna anchura.
+
+PRUEBA DE RENDER (hecha antes de entregar, como pide el propietario)
+════════════════════════════════════════════════════════════════════
+Render real (Playwright/Chromium) con el CSS COMPLETO del juego
+(ingame.css + astroio-ui.css + war3d.css + war3d-adapt.css + el CSS
+propio de la plantilla), midiendo la barra y los 7 controles:
+
+  ANTES:  462px  barra 535px -> S» e IR CORTADOS (igual que la foto)
+          430px  sistema, S» e IR CORTADOS
+          390px  sistema, S» e IR CORTADOS
+          360px  sistema, S» e IR CORTADOS
+          1280px OK
+
+  AHORA:  1280px OK   barra 416px, los 7 controles visibles
+           462px OK   barra 420px, los 7 controles visibles
+           430px OK   barra 388px, los 7 controles visibles
+           390px OK   barra 348px, los 7 controles visibles
+           360px OK   barra 318px, los 7 controles visibles
+
+  Tambien verificado: sin scroll horizontal en la pagina en ninguna
+  anchura, y el panel de detalle (al marcar un planeta) queda dentro
+  de la pantalla tanto en movil (hoja inferior) como en PC (panel
+  derecho).
+
+ARCHIVO TOCADO (1)
+══════════════════
+  styles/templates/game/page.resources... NO
+  Solo: styles/templates/game/page.galaxy.default.tpl
+        (bloque <style>: regla #ag3d_navbar base + bloque @media
+         movil, con comentarios v7.13)
+
+DESPUES DE COPIAR
+═════════════════
+1. En el PC: refresca con Ctrl+F5.
+2. En el MOVIL: cierra y vuelve a abrir el navegador (o borra cache).
+3. Entra en Galaxia: la barra G/S debe verse COMPLETA en una linea
+   (G«, numero, G», S«, numero, S», IR) sin nada cortado.

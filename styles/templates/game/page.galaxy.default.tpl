@@ -88,7 +88,9 @@
 /* v2.4.34 (petición del propietario): la cabecera verde y el panel rojo se
    eliminan; queda SOLO la barra de navegación G/S flotante arriba-izquierda */
 #ag3d_navbar {
-    position: absolute; top: 12px; left: 12px; z-index: 40;
+    /* v7.13: max-width de seguridad — la barra nunca puede pasar del borde
+       derecho del visor (en movil S» e IR quedaban fuera de la pantalla) */
+    position: absolute; top: 12px; left: 12px; right: auto; max-width: calc(100% - 24px); box-sizing: border-box; z-index: 40;
     background: rgba(11,16,30,0.78); border: 1px solid rgba(0,204,255,.4); border-radius: 10px;
     padding: 8px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.5);
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
@@ -272,14 +274,30 @@ tr.vacia td { color: #475569; font-style: italic; }
     #ag3d_marca .sub { display: none; }
     .ag3d_chip { font-size: calc(8px * var(--fz, 1)); padding: 1px 5px; }
     .ag3d_btn { font-size: calc(8.5px * var(--fz, 1)); line-height: 1.2; padding: 2px 6px; border-radius: 5px; letter-spacing: 0; }
-    /* navegación G/S en UNA sola línea, botones mini */
-    .ag3d_mini { font-size: calc(9px * var(--fz, 1)); line-height: 1.2; padding: 2px 5px; }
-    .ag3d_nav { flex-wrap: nowrap; gap: 3px; margin-bottom: 5px; }
-    .ag3d_nav input { flex: 1; min-width: 0; width: auto; padding: 2px 1px; font-size: calc(10px * var(--fz, 1)); }
-    .ag3d_nav .sep { width: 3px; }
-    .ag3d_ir { font-size: calc(9px * var(--fz, 1)); line-height: 1.2; padding: 2px 9px; }
+    /* v7.13 — FIX barra G/S cortada en movil (foto del propietario 9/12/2026):
+       ingame.css en movil fuerza a TODOS los botones "padding:10px 14px;
+       font-size:13px; min-height:40px" con !important y war3d-adapt.css agranda
+       todos los <button> del #content, asi que la barra G/S media 535px y se
+       salia de la pantalla: S» e IR quedaban FUERA. Ahora la barra ocupa justo
+       el ancho del visor (left+right 5px) y los botones vuelven al tamano
+       compacto del HUD con !important para ganar a esas reglas globales.
+       Verificado por render: todo visible desde 360px hasta PC. */
+    #ag3d_navbar { top: 5px; left: 5px; right: 5px; width: auto; max-width: none; padding: 4px 6px; }
+    #ag3d_navbar .ag3d_nav { flex-wrap: nowrap !important; gap: 3px !important; margin-bottom: 0; }
+    #ag3d_navbar .ag3d_mini, #ag3d_navbar .ag3d_ir {
+        padding: 3px 7px !important; min-height: 0 !important; height: auto !important;
+        font-size: calc(10px * var(--fz, 1)) !important; line-height: 1.2 !important;
+        border-radius: 6px !important; transform: none !important;
+    }
+    #ag3d_navbar .ag3d_mini:hover, #ag3d_navbar .ag3d_ir:hover { transform: none !important; }
+    #ag3d_navbar .ag3d_ir { padding: 3px 9px !important; }
+    #ag3d_navbar .ag3d_nav input {
+        flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;
+        height: auto !important; min-height: 0 !important;
+        padding: 3px 2px !important; font-size: calc(10px * var(--fz, 1)) !important;
+    }
+    #ag3d_navbar .ag3d_nav .sep { width: 3px; }
     /* panel de posiciones ALTO: caben las 16 posiciones sin scroll */
-    #ag3d_navbar { top: 5px; left: 5px; padding: 4px 6px; }
     #ag3d_det { top: auto; bottom: 5px; left: 5px; right: 5px; width: auto; max-height: 62%; display: none; }
     #ag3d_toasts { top: 46px; }
     /* la leyenda de colores se quita en móvil (robaba 3 filas) */
