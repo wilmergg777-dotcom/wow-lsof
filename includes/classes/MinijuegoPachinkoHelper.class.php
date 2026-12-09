@@ -18,17 +18,79 @@
 
 class MinijuegoPachinkoHelper
 {
-    /* Filas de clavijas: 9 rebotes -> 10 casillas (0..9) */
+    /* Filas de clavijas POR DEFECTO: 9 rebotes -> 10 casillas (0..9)
+       v7.28: el jugador puede elegir 8 a 12 filas (Pachinko Pirata) */
     const FILAS = 9;
 
-    /* Multiplicadores por casilla (borde alto, centro conservador).
-       Valor esperado aprox. 0.94 por unidad apostada (la casa gana ~6%). */
+    /* Filas y dificultades permitidas (v7.28, como el Plinko de la foto) */
+    public static $FILAS_PERMITIDAS = array(8, 9, 10, 11, 12);
+    public static $DIFICULTADES     = array('bajo', 'medio', 'alto', 'experto');
+
+    /* Evaporacion de la casa: el VALOR ESPERADO es 0.97 en TODAS las
+       dificultades (cambia la volatilidad, no la rentabilidad):
+       mult(casilla k) = A * r^|k - n/2| con A ajustado para EV = 0.97 */
+    const EV = 0.97;
+    private static $DIF_R = array(
+        'bajo'    => 1.25,
+        'medio'   => 1.5,
+        'alto'    => 1.85,
+        'experto' => 2.2,
+    );
+
+    /* Multiplicadores POR DEFECTO (9 filas, medio) — compatibilidad */
     const MULTIPLICADORES = array(
         8.9, 3.0, 1.4, 1.1, 0.5, 0.5, 1.1, 1.4, 3.0, 8.9,
     );
 
-    /* Apuestas permitidas de materia oscura */
+    /* Apuestas permitidas de materia oscura (MINIMO 100 DM) */
     public static $APUESTAS = array(100, 500, 1000, 5000, 10000);
+
+    /* ============================================================
+     * v7.28: MULTIPLICADORES POR FILAS + DIFICULTAD
+     * fórmula simétrica con valor esperado fijo (EV 0.97):
+     *   p(k) = C(n,k) / 2^n , d = |k - n/2|, mult(k) = A * r^d
+     *   A = EV / sum(p(k) * r^d)
+     * ============================================================ */
+    public static function multsPara($filas, $dificultad)
+    {
+        $n = (int) $filas;
+        if (!in_array($n, self::$FILAS_PERMITIDAS, true)) {
+            $n = self::FILAS;
+        }
+        $dif = ($dificultad !== null && isset(self::$DIF_R[$dificultad])) ? $dificultad : 'medio';
+        $r   = self::$DIF_R[$dif];
+
+        $sum = 0.0;
+        $pow = array();
+        for ($k = 0; $k <= $n; $k++) {
+            $d       = abs($k - $n / 2);
+            $p       = self::binom($n, $k) / pow(2, $n);
+            $pow[$k] = pow($r, $d);
+            $sum    += $p * $pow[$k];
+        }
+        $A = self::EV / $sum;
+
+        $out = array();
+        for ($k = 0; $k <= $n; $k++) {
+            $m = $A * $pow[$k];
+            $out[$k] = ($m >= 10) ? round($m, 0) : (($m >= 1) ? round($m, 1) : round($m, 2));
+        }
+        /* simetria exacta */
+        for ($k = 0; $k <= floor($n / 2); $k++) {
+            $out[$n - $k] = $out[$k];
+        }
+        return $out;
+    }
+
+    private static function binom($n, $k)
+    {
+        if ($k > $n - $k) $k = $n - $k;
+        $c = 1;
+        for ($i = 0; $i < $k; $i++) {
+            $c = $c * ($n - $i) / ($i + 1);
+        }
+        return $c;
+    }
 
     /* ============================================================
      * CONFIGURACION (tabla uni1_gamedu_config, como el Topo)
@@ -71,10 +133,13 @@ class MinijuegoPachinkoHelper
      *                        premio, saldo)
      * ============================================================ */
 
-    public static function jugar($userId, $apuesta)
+    public static function jugar($userId, $apuesta, $filas = null, $dificultad = null)
     {
         $uid     = (int) $userId;
         $apuesta = (int) $apuesta;
+        $n       = ($filas !== null && in_array((int) $filas, self::$FILAS_PERMITIDAS, true))
+                        ? (int) $filas : self::FILAS;
+        $dif     = ($dificultad !== null && isset(self::$DIF_R[$dificultad])) ? $dificultad : 'medio';
 
         if (!in_array($apuesta, self::$APUESTAS, true)) {
             return array('ok' => false, 'error' => 'bad_bet');
@@ -92,17 +157,19 @@ class MinijuegoPachinkoHelper
             return array('ok' => false, 'error' => 'sin_saldo');
         }
 
-        /* 2. La bola cae: 9 rebotes aleatorios (izquierda/derecha) */
+        /* 2. La bola cae: $n rebotes aleatorios (izquierda/derecha) */
         $path = '';
         $casilla = 0;
-        for ($i = 0; $i < self::FILAS; $i++) {
+        for ($i = 0; $i < $n; $i++) {
             $der = mt_rand(0, 1);
             $path .= $der ? 'R' : 'L';
             $casilla += $der;
         }
 
-        /* 3. Premio segun la casilla final */
-        $multip  = self::MULTIPLICADORES[$casilla];
+        /* 3. Premio segun la casilla final (multiplicadores de la
+              dificultad y las filas elegidas, EV 0.97 en todas) */
+        $mults   = self::multsPara($n, $dif);
+        $multip  = $mults[$casilla];
         $premio  = (int) floor($apuesta * $multip);
 
         /* 4. Se abona el premio (0 si cae en casilla perdida) */

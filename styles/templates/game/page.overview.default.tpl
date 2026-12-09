@@ -396,10 +396,31 @@ html, body {
     width: 70px; 
 }
 .planet-icon { font-size: 16px; line-height: 1; margin-bottom: 0px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); }
-/* v7.25: planetas/luna/asteroide REALES (imagen del juego) en el radar */
-.planet-img { display: block; width: 34px; height: 34px; border-radius: 50%; background-size: cover; background-position: center; border: 1px solid rgba(0, 224, 255, 0.45); box-shadow: 0 0 10px rgba(0, 224, 255, 0.35), inset 0 0 6px rgba(0, 0, 0, 0.55); margin: 0 auto 2px; }
-.is-attack .planet-img { border-color: rgba(255, 71, 87, 0.55); box-shadow: 0 0 10px rgba(255, 71, 87, 0.4), inset 0 0 6px rgba(0, 0, 0, 0.55); }
-.is-expedition .planet-img { border-color: rgba(0, 224, 255, 0.6); box-shadow: 0 0 12px rgba(0, 224, 255, 0.45), inset 0 0 6px rgba(0, 0, 0, 0.6); }
+/* v7.28: planetas/luna/asteroide DIBUJADOS POR CODIGO (gradientes CSS,
+   sin imagenes externas): planeta azul con terminador, luna gris con
+   crateres, asteroide roca irregular */
+.planet-img {
+	display: block; width: 34px; height: 34px; border-radius: 50%;
+	background: radial-gradient(circle at 32% 30%, #7fd4ff 0%, #2b7fb8 45%, #123a5c 100%);
+	border: 1px solid rgba(0, 224, 255, 0.45);
+	box-shadow: 0 0 10px rgba(0, 224, 255, 0.35), inset -6px -6px 12px rgba(0, 0, 10, 0.65), inset 2px 2px 6px rgba(255, 255, 255, 0.22);
+	margin: 0 auto 2px;
+}
+.planet-img.moon {
+	background:
+		radial-gradient(circle at 62% 58%, #6e7f92 0 13%, transparent 14%),
+		radial-gradient(circle at 40% 62%, #75879b 0 10%, transparent 11%),
+		radial-gradient(circle at 34% 32%, #d7dee8 0%, #8fa0b5 55%, #46576b 100%);
+}
+.planet-img.asteroid {
+	border-radius: 42% 58% 55% 45% / 48% 44% 56% 52%;
+	background:
+		radial-gradient(circle at 62% 55%, #4a3a28 0 14%, transparent 15%),
+		radial-gradient(circle at 38% 64%, #513e2c 0 10%, transparent 11%),
+		radial-gradient(circle at 34% 32%, #b9a284 0%, #8a7458 50%, #55432f 100%);
+}
+.is-attack .planet-img { border-color: rgba(255, 71, 87, 0.55); box-shadow: 0 0 10px rgba(255, 71, 87, 0.4), inset -6px -6px 12px rgba(0, 0, 10, 0.65); }
+.is-expedition .planet-img { border-color: rgba(0, 224, 255, 0.6); box-shadow: 0 0 12px rgba(0, 224, 255, 0.45), inset -6px -6px 12px rgba(0, 0, 10, 0.7); }
 .planet-name { font-size: 7px; font-weight: bold; color: #fff; text-transform: uppercase; white-space: nowrap; }
 .planet-coords { font-size: 8px; color: var(--text-muted); font-family: 'Courier New', monospace; margin-top: 0px; }
 
@@ -413,9 +434,22 @@ html, body {
 
 .traveler-container { position: absolute; top: 50%; left: 3%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 3; transition: left 1s linear; cursor: help; }
 .traveler-ship { font-size: 18px; line-height: 1; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)); }
-/* v7.27: la nave que va ENCIMA del tiempo de vuelo (GIF real del juego) */
-.traveler-ship-img img { width: 26px; height: 26px; display: block; filter: drop-shadow(0 0 6px rgba(140, 220, 255, 0.5)); }
+/* v7.28: COHETE dibujado por codigo encima del tiempo de vuelo —
+   mismo dibujo para todas las misiones, color según la tarjeta */
 .traveler-ship-img { margin-bottom: 1px; }
+.cohete-svg { width: 26px; height: 26px; display: block; filter: drop-shadow(0 0 6px rgba(140, 220, 255, 0.5)); }
+.cohete-svg .cohete-cuerpo { fill: #e6edf3; stroke: #37506d; stroke-width: 0.9; }
+.cohete-svg .cohete-tip { fill: #38bdf8; }
+.cohete-svg .cohete-aleta { fill: #2b7fb8; }
+.cohete-svg .cohete-ventana { fill: #0b1220; stroke: #37506d; stroke-width: 0.8; }
+.cohete-svg .cohete-flama { fill: #f59e0b; animation: cohete_flama 0.45s infinite alternate; }
+.cohete-svg .cohete-flama2 { fill: #fde047; animation: cohete_flama 0.45s infinite alternate; }
+@keyframes cohete_flama { from { opacity: 1; } to { opacity: 0.35; } }
+.is-attack .cohete-svg .cohete-tip { fill: #ff5566; }
+.is-attack .cohete-svg .cohete-aleta { fill: #b8323f; }
+.is-expedition .cohete-svg .cohete-tip { fill: #22d3ee; }
+.is-espionage .cohete-svg .cohete-tip { fill: #f0c040; }
+.is-transport .cohete-svg .cohete-tip { fill: #4ade80; }
 .is-incoming .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-red)); }
 .is-expedition .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-cyan)); }
 .is-attack .traveler-ship { filter: drop-shadow(0 0 8px var(--accent-red)); }
@@ -1225,7 +1259,8 @@ html, body {
     .planet-icon { font-size: 14px; }
     .traveler-ship { font-size: 16px; }
     .planet-img { width: 24px; height: 24px; }
-    .traveler-ship-img img { width: 20px; height: 20px; }
+    .traveler-ship-img svg.cohete-svg { width: 20px; height: 20px; }
+    .planet-img { width: 24px; height: 24px; }
     .planet-name { font-size: 6px; }
     .planet-coords { font-size: 7px; }
     .traveler-timer { font-size: 7px; padding: 0px 2px; margin-top: 0px; }
@@ -1629,35 +1664,21 @@ html, body {
                             {assign var="destIcon" value=""}
                         {/if}
 
-                        {* v7.25: imágenes REALES del juego en el radar
-                           (los iconos de ejemplo quedaron vacios al limpiar):
-                           - origen/retorno = el planeta del jugador
-                           - destino expedición (misión 15) = ASTEROIDE (debris)
-                           - destino luna = luna (mond), planeta = planeta enemigo *}
-                        {assign var="startImg" value=$dpath|cat:"planeten/"|cat:$planetimage|cat:".jpg"}
+                        {* v7.28: DIBUJOS POR CODIGO (sin imagenes externas, la idea
+                           original del propietario): los nodos del radar son
+                           planeta/luna/asteroide DIBUJADOS con CSS (gradientes)
+                           y la nave es un COHETE SVG dibujado en la plantilla
+                           con color según la misión *}
+                        {assign var="startCls" value=""}
+                        {if isset($fleet.start_type) && $fleet.start_type == 3}{assign var="startCls" value="moon"}{/if}
                         {if $fleet.mission == 15}
-                            {assign var="destImg" value=$dpath|cat:"planeten/debris.jpg"}
+                            {assign var="destCls" value="asteroid"}
                         {elseif isset($fleet.end_type) && $fleet.end_type == 3}
-                            {assign var="destImg" value=$dpath|cat:"planeten/mond.jpg"}
+                            {assign var="destCls" value="moon"}
                         {elseif isset($fleet.end_type) && $fleet.end_type == 2}
-                            {assign var="destImg" value=$dpath|cat:"planeten/debris.jpg"}
+                            {assign var="destCls" value="asteroid"}
                         {else}
-                            {assign var="destImg" value=$dpath|cat:"planeten/normaltempplanet04.jpg"}
-                        {/if}
-
-                        {* v7.27: GIF REAL DE NAVE del juego (gebaeude/XXX.gif) encima
-                           del tiempo de vuelo — la estetica de la misión volando de
-                           la version base: cada misión vuela con su nave *}
-                        {assign var="shipGif" value="203"} {* Carguero: transporte/despliegue/regreso *}
-                        {if $fleet.mission == 1 || $fleet.mission == 2 || ($fleet.mission >= 20 && $fleet.mission <= 23)}
-                            {assign var="shipGif" value="204"} {* Cruzero: ataque *}
-                        {elseif $fleet.mission == 15}
-                            {assign var="shipGif" value="210"} {* Reciclador: expedición *}
-                        {elseif $fleet.mission == 6}
-                            {assign var="shipGif" value="205"} {* Sonda: espionaje *}
-                        {/if}
-                        {if $fleet.state == 1}
-                            {assign var="shipGif" value="203"} {* Regreso: carguero *}
+                            {assign var="destCls" value=""}
                         {/if}
 
                         <div class="fleet-card {$fleetClass}">
@@ -1666,19 +1687,19 @@ html, body {
                             </div>
                             <div class="fleet-radar">
                                 <div class="planet-node start-node">
-                                    <span class="planet-icon planet-img" style="background-image:url({$startImg});"></span>
+                                    <span class="planet-icon planet-img {$startCls}"></span>
                                     <span class="planet-name">Origen</span>
                                     <span class="planet-coords">[{$fleet.startGalaxy}:{$fleet.startSystem}:{$fleet.startPlanet}]</span>
                                 </div>
                                 <div class="radar-track-container">
                                     <div class="radar-line"></div>
                                     <div class="planet-node center-node">
-                                        <span class="planet-icon planet-img" style="background-image:url({$destImg});"></span>
+                                        <span class="planet-icon planet-img {$destCls}"></span>
                                         <span class="planet-name">Destino</span>
                                         <span class="planet-coords">[{$fleet.endGalaxy}:{$fleet.endSystem}:{$fleet.endPlanet}]</span>
                                     </div>
                                     <div class="planet-node end-node">
-                                        <span class="planet-icon planet-img" style="background-image:url({$startImg});"></span>
+                                        <span class="planet-icon planet-img {$startCls}"></span>
                                         <span class="planet-name">Retorno</span>
                                         <span class="planet-coords">[{$fleet.startGalaxy}:{$fleet.startSystem}:{$fleet.startPlanet}]</span>
                                     </div>
@@ -1687,7 +1708,7 @@ html, body {
                                          data-fleet-id="{$fleet.id}"
                                          data-fleet-total-time="{$fleet.resttime}"
                                          data-fleet-state="{$fleet.state|default:0}">
-                                        <div class="traveler-ship traveler-ship-img"><img src="{$dpath}gebaeude/{$shipGif}.gif" alt="" width="26" height="26"></div>
+                                        <div class="traveler-ship traveler-ship-img"><svg class="cohete-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="cohete-flama" d="M11.2 13.5 L10.2 20 L12 18.2 L13.8 20 L12.8 13.5 Z"/><path class="cohete-flama2" d="M11.6 13.5 L11 17.5 L12 16.4 L13 17.5 L12.4 13.5 Z"/><path class="cohete-aleta" d="M8.4 10.2 L5.2 14.6 L8.6 13.4 Z"/><path class="cohete-aleta" d="M15.6 10.2 L18.8 14.6 L15.4 13.4 Z"/><path class="cohete-cuerpo" d="M12 1.5 C15.2 4.6 16.4 8.6 16.4 12.2 C16.4 13.2 16.2 14 15.9 14.6 L8.1 14.6 C7.8 14 7.6 13.2 7.6 12.2 C7.6 8.6 8.8 4.6 12 1.5 Z"/><path class="cohete-tip" d="M12 1.5 C13.6 3 14.7 4.6 15.4 6.4 L8.6 6.4 C9.3 4.6 10.4 3 12 1.5 Z"/><circle class="cohete-ventana" cx="12" cy="9.4" r="1.7"/></svg></div>
                                         <div class="traveler-timer" id="timer_{$index}">
                                             {pretty_fly_time({$fleet.resttime})}
                                         </div>

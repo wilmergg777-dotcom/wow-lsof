@@ -63,30 +63,41 @@ class ShowTechtreePage extends AbstractGamePage
                 'Sistemas de defensa' => array(),
                 'Misiles'             => array(),
             ),
+            // ASTROIO v7.28 — GUÍA DE OFICIALES: los oficiales (601-619) no
+            // tienen requisitos de edificio/investigación: se desbloquean y
+            // suben de nivel pagando con MATERIA OSCURA en la pestaña
+            // Oficiales (Comandante). Antes no aparecian en el arbol y no
+            // habia forma de saber como se desbloqueaban.
+            'officier' => array(
+                'Comandantes' => array(),
+            ),
         );
 
         $tabFallbacks = array(
-            'build'   => 'Instalaciones',
-            'tech'    => 'Avanzada',
-            'fleet'   => 'Flota de Combate',
-            'defense' => 'Sistemas de defensa',
+            'build'    => 'Instalaciones',
+            'tech'     => 'Avanzada',
+            'fleet'    => 'Flota de Combate',
+            'defense'  => 'Sistemas de defensa',
+            'officier' => 'Comandantes',
         );
 
         $tabNames = array(
-            'build'   => 'Edificios',
-            'tech'    => 'Investigación',
-            'fleet'   => 'Flota',
-            'defense' => 'Defensa',
+            'build'    => 'Edificios',
+            'tech'     => 'Investigación',
+            'fleet'    => 'Flota',
+            'defense'  => 'Defensa',
+            'officier' => 'Oficiales',
         );
 
         $reslists = array(
-            'build'   => isset($reslist['build']) ? $reslist['build'] : array(),
-            'tech'    => isset($reslist['tech']) ? $reslist['tech'] : array(),
-            'fleet'   => isset($reslist['fleet']) ? $reslist['fleet'] : array(),
-            'defense' => array_merge(
+            'build'    => isset($reslist['build']) ? $reslist['build'] : array(),
+            'tech'     => isset($reslist['tech']) ? $reslist['tech'] : array(),
+            'fleet'    => isset($reslist['fleet']) ? $reslist['fleet'] : array(),
+            'defense'  => array_merge(
                 isset($reslist['defense']) ? $reslist['defense'] : array(),
                 isset($reslist['missile']) ? $reslist['missile'] : array()
             ),
+            'officier' => isset($reslist['officier']) ? $reslist['officier'] : array(),
         );
 
         // Preparar los cubos por pestaña/sección (conservando el orden definido)
@@ -175,6 +186,46 @@ class ShowTechtreePage extends AbstractGamePage
                 'name'     => $tabNames[$tabKey],
                 'sections' => $secOut,
             );
+        }
+
+        // ASTROIO v7.28 — Pestaña OFICIALES con la guía de desbloqueo:
+        // los oficiales no salen de requisitos (status locked/free), se
+        // desbloquean y suben de nivel pagando con Materia Oscura en la
+        // pestaña Oficiales. Cada ficha lleva el coste del siguiente nivel
+        // (BuildFunctions::getElementPrice, +5% por nivel) y el nivel actual.
+        if (!empty($reslists['officier'])) {
+            $offItems = array();
+            foreach ($reslists['officier'] as $offId) {
+                if (!isset($resource[$offId])) {
+                    continue;
+                }
+                $nivelActual = isset($USER[$resource[$offId]]) ? (int) $USER[$resource[$offId]] : 0;
+                $costeDM     = 0;
+                try {
+                    $costeArr = BuildFunctions::getElementPrice($USER, $PLANET, $offId);
+                    if (is_array($costeArr) && isset($costeArr[921])) {
+                        $costeDM = (int) $costeArr[921];
+                    } elseif (is_array($costeArr)) {
+                        $costeDM = (int) max($costeArr);
+                    }
+                } catch (Throwable $e) {
+                    $costeDM = 0;
+                }
+                $offItems[] = array(
+                    'id'     => $offId,
+                    'name'   => isset($LNG['tech'][$offId]) ? $LNG['tech'][$offId] : $offId,
+                    'reqs'   => array(),
+                    'status' => 'officer',
+                    'guia'   => 'Se desbloquea en la pestaña OFICIALES (Comandante) pagando con MATERIA OSCURA. Nivel actual: '
+                        . $nivelActual . ' · Coste del siguiente nivel: ' . $costeDM . ' DM (+5% por nivel).',
+                );
+            }
+            if (!empty($offItems)) {
+                $techGroups['officier'] = array(
+                    'name'     => $tabNames['officier'],
+                    'sections' => array(array('name' => 'Comandantes', 'items' => $offItems)),
+                );
+            }
         }
 
         $this->assign(array(

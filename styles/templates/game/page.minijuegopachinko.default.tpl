@@ -161,6 +161,45 @@
 	padding: 7px;
 }
 .astropac_coste b { color: #ffe9a8; text-shadow: 0 0 6px rgba(255, 210, 90, 0.6); }
+/* v7.28: steppers FILAS / BOLAS (− N +) como el Plinko de la foto */
+.astropac_steps {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+@media (max-width: 420px) { .astropac_steps { grid-template-columns: 1fr; } }
+.astropac_stepper {
+	display: flex;
+	align-items: stretch;
+	justify-content: space-between;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.7), rgba(8, 16, 32, 0.85));
+	border: 1px solid rgba(94, 180, 255, 0.3);
+	border-radius: 10px;
+	overflow: hidden;
+}
+.astropac_stepper button {
+	width: 40px;
+	background: linear-gradient(180deg, rgba(40, 130, 210, 0.5), rgba(20, 70, 130, 0.6));
+	border: none;
+	border-right: 1px solid rgba(110, 210, 255, 0.35);
+	color: #eaf6ff;
+	font-size: 18px;
+	font-weight: 800;
+	cursor: pointer;
+	text-shadow: 0 0 6px rgba(120, 210, 255, 0.7);
+}
+.astropac_stepper button:last-child { border-right: none; border-left: 1px solid rgba(110, 210, 255, 0.35); }
+.astropac_stepper button:active { transform: scale(0.94); }
+.astropac_stepper span {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	font-weight: 800;
+	color: #fff;
+	text-shadow: 0 0 8px rgba(120, 210, 255, 0.6);
+}
 .astropac_play {
 	width: 100%;
 	background: linear-gradient(180deg, #f7c948, #c78f1e);
@@ -246,8 +285,26 @@
 
 	<div class="astropac_panel">
 		<div class="astropac_bets" id="astropacBets"></div>
-		<div class="astropac_balls_label">¿Cuántas bolas quieres tirar? (una detrás de otra)</div>
-		<div class="astropac_balls" id="astropacBalls"></div>
+		<div class="astropac_balls_label">Dificultad</div>
+		<div class="astropac_balls" id="astropacDif" style="grid-template-columns: repeat(4, 1fr);"></div>
+		<div class="astropac_steps">
+			<div class="astropac_step">
+				<div class="astropac_balls_label">Filas</div>
+				<div class="astropac_stepper">
+					<button type="button" id="astropacFilaMenos">−</button>
+					<span id="astropacFilaNum">9</span>
+					<button type="button" id="astropacFilaMas">+</button>
+				</div>
+			</div>
+			<div class="astropac_step">
+				<div class="astropac_balls_label">Bolas (una detrás de otra)</div>
+				<div class="astropac_stepper">
+					<button type="button" id="astropacBolaMenos">−</button>
+					<span id="astropacBolaNum">1</span>
+					<button type="button" id="astropacBolaMas">+</button>
+				</div>
+			</div>
+		</div>
 		<div class="astropac_coste" id="astropacCoste">Coste total: <b>100 DM</b></div>
 		<button class="astropac_play" id="astropacPlay">TIRAR</button>
 			<div class="astropac_hist">
@@ -300,28 +357,70 @@
 		betsEl.appendChild(btn);
 	});
 
-	/* ---- v7.26: SELECTOR DE BOLAS (1-10, una detrás de otra) ---- */
-	var ballsEl = document.getElementById('astropacBalls');
+	/* ---- v7.28: DIFICULTAD (Bajo/Medio/Alto/Experto) + STEPPERS de
+	   FILAS (8-12) y BOLAS (1-10) como el Plinko de la foto. Cada
+	   cambio pide al SERVIDOR la configuracion real (mode=info) y el
+	   tablero se redibuja con los multiplicadores oficiales. ---- */
 	var costeEl = document.getElementById('astropacCoste');
-	var BOLAS = [1, 2, 3, 5, 10];
 	var bolasN = 1;
+	var filasN = CFG.filas;
+	var dificultad = 'medio';
+	var DIFS = [['bajo', 'Bajo'], ['medio', 'Medio'], ['alto', 'Alto'], ['experto', 'Experto']];
+
 	function costeTotal() { return apuesta * bolasN; }
 	function pintaCoste() {
 		costeEl.innerHTML = 'Coste total: <b>' + costeTotal().toLocaleString('de-DE') + ' DM</b>'
 			+ ' (' + bolasN + ' bola' + (bolasN > 1 ? 's' : '') + ' × ' + apuesta + ' DM)';
 	}
-	BOLAS.forEach(function (n, i) {
+
+	/* Dificultad segmentada */
+	var difEl = document.getElementById('astropacDif');
+	DIFS.forEach(function (par, i) {
 		var btn = document.createElement('button');
-		btn.className = 'astropac_ball' + (i === 0 ? ' sel' : '');
-		btn.textContent = n;
+		btn.className = 'astropac_ball' + (par[0] === dificultad ? ' sel' : '');
+		btn.textContent = par[1];
 		btn.addEventListener('click', function () {
-			bolasN = n;
-			ballsEl.querySelectorAll('.astropac_ball').forEach(function (el) { el.classList.remove('sel'); });
+			dificultad = par[0];
+			difEl.querySelectorAll('.astropac_ball').forEach(function (el) { el.classList.remove('sel'); });
 			btn.classList.add('sel');
-			pintaCoste();
+			pideInfo();
 		});
-		ballsEl.appendChild(btn);
+		difEl.appendChild(btn);
 	});
+
+	/* Steppers FILAS y BOLAS */
+	var filaNum = document.getElementById('astropacFilaNum');
+	var bolaNum = document.getElementById('astropacBolaNum');
+	function setFilas(n) {
+		filasN = Math.min(12, Math.max(8, n));
+		filaNum.textContent = filasN;
+		pideInfo();
+	}
+	function setBolas(n) {
+		bolasN = Math.min(10, Math.max(1, n));
+		bolaNum.textContent = bolasN;
+		pintaCoste();
+	}
+	document.getElementById('astropacFilaMenos').addEventListener('click', function () { setFilas(filasN - 1); });
+	document.getElementById('astropacFilaMas').addEventListener('click', function () { setFilas(filasN + 1); });
+	document.getElementById('astropacBolaMenos').addEventListener('click', function () { setBolas(bolasN - 1); });
+	document.getElementById('astropacBolaMas').addEventListener('click', function () { setBolas(bolasN + 1); });
+
+	/* Configuracion oficial del servidor para filas+dificultad */
+	function aplicaInfo(d) {
+		if (!d || !d.ok) return;
+		FILAS = d.filas;
+		MULTS = d.multiplicadores;
+		filaNum.textContent = FILAS;
+		recalculaGeo();
+		draw(null, null);
+	}
+	function pideInfo() {
+		fetch('game.php?page=minijuegopachinko&mode=info&filas=' + filasN + '&dif=' + dificultad, { credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(aplicaInfo)
+			.catch(function () {});
+	}
 	pintaCoste();
 
 	/* ---- geometria del tablero ---- */
@@ -333,22 +432,35 @@
 	var pegGapX = W() / (FILAS + 3);
 	var centerX = W() / 2;
 
+	/* v7.28: al cambiar las FILAS el tablero se recalcula entero */
+	function recalculaGeo() {
+		pegY0 = 90;
+		pegGapY = Math.floor((H() - 150 - pegY0) / FILAS);
+		pegGapX = W() / (FILAS + 3);
+		centerX = W() / 2;
+	}
+
 	function slotX(k) { return centerX + (k - FILAS / 2) * pegGapX; }
 	function slotY() { return pegY0 + FILAS * pegGapY + 24; }
 
 	/* ---- dibujo ---- */
 	function colorSlot(k) {
 		var m = MULTS[k];
-		if (m >= 8) return '#4ade80';
-		if (m >= 3) return '#f0c040';
-		if (m >= 1) return '#38bdf8';
-		return '#64748b';
+		/* paleta de la foto del Plinko: bordes rojos, medios naranjas,
+		   centro azul oscuro */
+		if (m >= 5) return '#ef4444';
+		if (m >= 2) return '#f97316';
+		if (m >= 1) return '#fb923c';
+		if (m >= 0.7) return '#38bdf8';
+		return '#2563eb';
 	}
 
 	function draw(ballX, ballY) {
 		ctx.clearRect(0, 0, W(), H());
 		/* clavijas */
-		ctx.fillStyle = '#94a3b8';
+		ctx.fillStyle = '#e8eef5';
+		ctx.shadowColor = 'rgba(255,255,255,0.9)';
+		ctx.shadowBlur = 6;
 		for (var f = 0; f < FILAS; f++) {
 			var y = pegY0 + f * pegGapY;
 			var offset = (f % 2 === 0) ? 0 : pegGapX / 2;
@@ -359,7 +471,9 @@
 				ctx.fill();
 			}
 		}
-		/* casillas */
+		ctx.shadowBlur = 0;
+		/* casillas — colores como el Plinko de la foto: bordes rojos,
+		   medios naranjas, centro azul */
 		for (var k = 0; k <= FILAS; k++) {
 			var x = slotX(k);
 			ctx.fillStyle = colorSlot(k);
@@ -394,6 +508,7 @@
 			var y = topY + 10;
 			var t0 = null;
 			var durFila = 260;
+			var totalFilas = path.length; /* v7.28: filas elegidas por el jugador */
 
 			function paso(ts) {
 				if (t0 === null) t0 = ts;
@@ -410,7 +525,7 @@
 					y = destY;
 					fila++;
 					t0 = null;
-					if (fila >= FILAS) {
+					if (fila >= totalFilas) {
 						caidaFinal(casilla, premio);
 						done();
 						return;
@@ -485,6 +600,8 @@
 			msgEl.textContent = 'Bola ' + indice + ' de ' + bolasN + ' — la bola está cayendo...';
 			var fd = new FormData();
 			fd.append('bet', apuesta);
+			fd.append('filas', filasN);
+			fd.append('dif', dificultad);
 			fetch('game.php?page=minijuegopachinko&mode=play', { method: 'POST', body: fd, credentials: 'same-origin' })
 				.then(function (r) { return r.json(); })
 				.then(function (d) {

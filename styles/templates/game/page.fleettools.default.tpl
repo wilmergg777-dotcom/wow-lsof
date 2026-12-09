@@ -198,14 +198,21 @@
     margin: 8px 0 12px 0;
     letter-spacing: 0.5px;
 }
-/* v7.27: nave GIF real del juego volando junto a ORIGEN/DESTINO */
-.astroft_destino_badge .astroft_navimg {
+/* v7.28: cohete DIBUJADO POR CODIGO volando junto a ORIGEN/DESTINO */
+.astroft_destino_badge .astroft_navimg.cohete-svg {
     width: 26px;
     height: 26px;
     vertical-align: middle;
     margin-right: 6px;
     filter: drop-shadow(0 0 6px rgba(0, 204, 255, 0.5));
 }
+.astroft_destino_badge .cohete-cuerpo { fill: #e6edf3; stroke: #37506d; stroke-width: 0.9; }
+.astroft_destino_badge .cohete-tip { fill: #00ccff; }
+.astroft_destino_badge .cohete-aleta { fill: #1b8fb8; }
+.astroft_destino_badge .cohete-ventana { fill: #0b1220; stroke: #37506d; stroke-width: 0.8; }
+.astroft_destino_badge .cohete-flama { fill: #f59e0b; animation: astroft_flama 0.45s infinite alternate; }
+.astroft_destino_badge .cohete-flama2 { fill: #fde047; animation: astroft_flama 0.45s infinite alternate; }
+@keyframes astroft_flama { from { opacity: 1; } to { opacity: 0.35; } }
 
 /* ====== Tabla estilo "Nueva Misión" ====== */
 .astroft_fleet_table {
@@ -744,7 +751,7 @@
             <p>Todas las flotas de los planetas seleccionados se enviarán al planeta donde estás ubicado.</p>
 
             <div class="astroft_destino_badge">
-                <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                <svg class="astroft_navimg cohete-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="cohete-flama" d="M11.2 13.5 L10.2 20 L12 18.2 L13.8 20 L12.8 13.5 Z"/><path class="cohete-flama2" d="M11.6 13.5 L11 17.5 L12 16.4 L13 17.5 L12.4 13.5 Z"/><path class="cohete-aleta" d="M8.4 10.2 L5.2 14.6 L8.6 13.4 Z"/><path class="cohete-aleta" d="M15.6 10.2 L18.8 14.6 L15.4 13.4 Z"/><path class="cohete-cuerpo" d="M12 1.5 C15.2 4.6 16.4 8.6 16.4 12.2 C16.4 13.2 16.2 14 15.9 14.6 L8.1 14.6 C7.8 14 7.6 13.2 7.6 12.2 C7.6 8.6 8.8 4.6 12 1.5 Z"/><path class="cohete-tip" d="M12 1.5 C13.6 3 14.7 4.6 15.4 6.4 L8.6 6.4 C9.3 4.6 10.4 3 12 1.5 Z"/><circle class="cohete-ventana" cx="12" cy="9.4" r="1.7"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirFlotas">
@@ -832,7 +839,7 @@
             <p>Todos los recursos de los planetas seleccionados se enviarán al planeta donde estás ubicado.</p>
 
             <div class="astroft_destino_badge">
-                <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                <svg class="astroft_navimg cohete-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="cohete-flama" d="M11.2 13.5 L10.2 20 L12 18.2 L13.8 20 L12.8 13.5 Z"/><path class="cohete-flama2" d="M11.6 13.5 L11 17.5 L12 16.4 L13 17.5 L12.4 13.5 Z"/><path class="cohete-aleta" d="M8.4 10.2 L5.2 14.6 L8.6 13.4 Z"/><path class="cohete-aleta" d="M15.6 10.2 L18.8 14.6 L15.4 13.4 Z"/><path class="cohete-cuerpo" d="M12 1.5 C15.2 4.6 16.4 8.6 16.4 12.2 C16.4 13.2 16.2 14 15.9 14.6 L8.1 14.6 C7.8 14 7.6 13.2 7.6 12.2 C7.6 8.6 8.8 4.6 12 1.5 Z"/><path class="cohete-tip" d="M12 1.5 C13.6 3 14.7 4.6 15.4 6.4 L8.6 6.4 C9.3 4.6 10.4 3 12 1.5 Z"/><circle class="cohete-ventana" cx="12" cy="9.4" r="1.7"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> DESTINO: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirRecursos">
@@ -954,7 +961,7 @@
 
             {if $distribuir_info.origen && $distribuir_info.destinos}
                 <div class="astroft_destino_badge">
-                    <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                    <svg class="astroft_navimg cohete-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="cohete-flama" d="M11.2 13.5 L10.2 20 L12 18.2 L13.8 20 L12.8 13.5 Z"/><path class="cohete-flama2" d="M11.6 13.5 L11 17.5 L12 16.4 L13 17.5 L12.4 13.5 Z"/><path class="cohete-aleta" d="M8.4 10.2 L5.2 14.6 L8.6 13.4 Z"/><path class="cohete-aleta" d="M15.6 10.2 L18.8 14.6 L15.4 13.4 Z"/><path class="cohete-cuerpo" d="M12 1.5 C15.2 4.6 16.4 8.6 16.4 12.2 C16.4 13.2 16.2 14 15.9 14.6 L8.1 14.6 C7.8 14 7.6 13.2 7.6 12.2 C7.6 8.6 8.8 4.6 12 1.5 Z"/><path class="cohete-tip" d="M12 1.5 C13.6 3 14.7 4.6 15.4 6.4 L8.6 6.4 C9.3 4.6 10.4 3 12 1.5 Z"/><circle class="cohete-ventana" cx="12" cy="9.4" r="1.7"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
                 </div>
 
                 <div class="astroft_dist_info">
@@ -1099,7 +1106,7 @@
                 <p>Envía múltiples misiones de expedición con un solo clic. Las naves se reparten automáticamente entre las expediciones.</p>
 
                 <div class="astroft_destino_badge">
-                    <img src="{$dpath}gebaeude/203.gif" class="astroft_navimg" alt=""><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
+                    <svg class="astroft_navimg cohete-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="cohete-flama" d="M11.2 13.5 L10.2 20 L12 18.2 L13.8 20 L12.8 13.5 Z"/><path class="cohete-flama2" d="M11.6 13.5 L11 17.5 L12 16.4 L13 17.5 L12.4 13.5 Z"/><path class="cohete-aleta" d="M8.4 10.2 L5.2 14.6 L8.6 13.4 Z"/><path class="cohete-aleta" d="M15.6 10.2 L18.8 14.6 L15.4 13.4 Z"/><path class="cohete-cuerpo" d="M12 1.5 C15.2 4.6 16.4 8.6 16.4 12.2 C16.4 13.2 16.2 14 15.9 14.6 L8.1 14.6 C7.8 14 7.6 13.2 7.6 12.2 C7.6 8.6 8.8 4.6 12 1.5 Z"/><path class="cohete-tip" d="M12 1.5 C13.6 3 14.7 4.6 15.4 6.4 L8.6 6.4 C9.3 4.6 10.4 3 12 1.5 Z"/><circle class="cohete-ventana" cx="12" cy="9.4" r="1.7"/></svg><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ORIGEN: {$planeta_actual.name} [{$planeta_actual.galaxy}:{$planeta_actual.system}:{$planeta_actual.planet}]
                 </div>
 
                 {if $multi_exped_info.slots_libres > 0}
