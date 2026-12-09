@@ -257,14 +257,13 @@
 			<div class="astrotech_sec_name">{$sec.name}</div>
 
 			{foreach $sec.items as $item}
-			{* v7.28: las filas BLOQUEADAS (requisitos sin cumplir) se QUITAN
-			   del árbol: no se muestran las que aún no se pueden desbloquear.
-			   Las desbloqueadas (ok), sin requisitos (free) y la guía de
-			   oficiales (officer) sí aparecen. *}
-			{if $item.status != 'locked'}
+			{* v7.31: TODAS las filas se muestran (también las bloqueadas, con
+			   su estado "Bloqueado") — antes se quitaban y parecían no existir.
+			   La flecha de expandir SOLO sale si hay requisitos (o guía de
+			   oficial); sin requisitos no hay botón que no sirva para nada. *}
 			<div class="astrotech_row">
-				<div class="astrotech_row_head" onclick="astrotech_toggleRow(this)">
-					<span class="astrotech_chev"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg></span>
+				<div class="astrotech_row_head"{if $item.reqs || $item.status == 'officer'} onclick="astrotech_toggleRow(this)"{/if}>
+					{if $item.reqs || $item.status == 'officer'}<span class="astrotech_chev"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg></span>{else}<span class="astrotech_chev" style="visibility:hidden"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l12 8-12 8z"/></svg></span>{/if}
 					<a href="#" class="astrotech_row_name" onclick="event.stopPropagation(); return Dialog.info({$item.id})">{$item.name}</a>
 					<span class="astrotech_row_status st_{$item.status}">
 						{if $item.status == 'officer'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Guía en Oficiales{elseif $item.status == 'locked'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Bloqueado{elseif $item.status == 'ok'}<svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 10-7 10-7-10z"/></svg> Desbloqueado{else}Sin requisitos{/if}
@@ -286,10 +285,9 @@
 						<span>{$req.name} ({$LNG.tt_lvl} {$req.own}/{$req.count})</span>
 					</div>
 					{/foreach}
-					</div>
-					{/if}
 				</div>
 				{/if}
+			</div>
 			{/foreach}
 			{/foreach}
 		</div>

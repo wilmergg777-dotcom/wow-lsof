@@ -198,29 +198,10 @@
             <a href="game.php?page=cuevaFlota&juego=ajedrez" class="hub_btn hub_btn_gold">Jugar Ahora</a>
         </div>
 
-        <!-- JUEGO 3: Dados (BLOQUEADO) -->
-        <div class="hub_card locked">
-            <div class="hub_badge_soon">PRONTO</div>
-            <div>
-                <div class="hub_card_icon" style="opacity: 0.5;"><svg class="mico" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8.5h.01M15.5 8.5h.01M8.5 15.5h.01M15.5 15.5h.01M12 12h.01"/></svg></div>
-                <div class="hub_card_title" style="color: #94a3b8;">Dados del Capitán</div>
-                <div class="hub_card_desc">Tirá los dados contra la casa. Adiviná el número y duplicá tu apuesta al instante.</div>
-            </div>
-            <button class="hub_btn hub_btn_locked" disabled>Próximamente</button>
-        </div>
+        {* v7.31 — Dados del Capitán y Blackjack Pirata RETIRADOS de la
+           Cueva Pirata a petición del propietario: ya no aparecen aquí. *}
 
-        <!-- JUEGO 4: Blackjack (BLOQUEADO) -->
-        <div class="hub_card locked">
-            <div class="hub_badge_soon">PRONTO</div>
-            <div>
-                <div class="hub_card_icon" style="opacity: 0.5;"><svg class="mico" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 6l3 8-3-2-3 2z"/></svg></div>
-                <div class="hub_card_title" style="color: #94a3b8;">Blackjack Pirata</div>
-                <div class="hub_card_desc">El clásico juego de cartas. Sumá 21 sin pasarte y vencé al crupier para llevarte el pozo.</div>
-            </div>
-            <button class="hub_btn hub_btn_locked" disabled>Próximamente</button>
-        </div>
-
-        <!-- JUEGO 5: Pachinko (ACTIVO) — apuestas de Materia Oscura -->
+        <!-- JUEGO 3: Pachinko (ACTIVO) — apuestas de Materia Oscura -->
         <div class="hub_card active">
             <div>
                 <div class="hub_card_icon"><svg class="mico" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 10v3a7 7 0 0 0 14 0v-3"/><path d="M12 15v6"/><circle cx="6" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="10" r="1.2"/><circle cx="18" cy="10" r="1.2"/></svg></div>

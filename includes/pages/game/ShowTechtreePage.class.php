@@ -211,10 +211,28 @@ class ShowTechtreePage extends AbstractGamePage
                 } catch (Throwable $e) {
                     $costeDM = 0;
                 }
+                // v7.31 — los oficiales TAMBIÉN muestran sus requisitos
+                // (cadenas entre oficiales: Ingeniero ← Geólogo 5, etc.)
+                $reqsOff = array();
+                if (isset($requeriments[$offId])) {
+                    foreach ($requeriments[$offId] as $requireID => $redCount) {
+                        if (isset($USER[$resource[$requireID]])) {
+                            $own = (int) $USER[$resource[$requireID]];
+                        } else {
+                            $own = 0;
+                        }
+                        $reqsOff[] = array(
+                            'name'  => isset($LNG['tech'][$requireID]) ? $LNG['tech'][$requireID] : $requireID,
+                            'own'   => min($redCount, $own),
+                            'count' => $redCount,
+                            'met'   => ($own >= $redCount),
+                        );
+                    }
+                }
                 $offItems[] = array(
                     'id'     => $offId,
                     'name'   => isset($LNG['tech'][$offId]) ? $LNG['tech'][$offId] : $offId,
-                    'reqs'   => array(),
+                    'reqs'   => $reqsOff,
                     'status' => 'officer',
                     'guia'   => 'Se desbloquea en la pestaña OFICIALES (Comandante) pagando con MATERIA OSCURA. Nivel actual: '
                         . $nivelActual . ' · Coste del siguiente nivel: ' . $costeDM . ' DM (+5% por nivel).',

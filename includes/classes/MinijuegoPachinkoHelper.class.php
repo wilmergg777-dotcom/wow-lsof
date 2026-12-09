@@ -22,19 +22,21 @@ class MinijuegoPachinkoHelper
        v7.28: el jugador puede elegir 8 a 12 filas (Pachinko Pirata) */
     const FILAS = 9;
 
-    /* Filas y dificultades permitidas (v7.28, como el Plinko de la foto) */
-    public static $FILAS_PERMITIDAS = array(8, 9, 10, 11, 12);
+    /* Filas y dificultades permitidas (v7.31: hasta 16 filas, como el
+       Plinko grande de la foto) */
+    public static $FILAS_PERMITIDAS = array(8, 9, 10, 11, 12, 13, 14, 15, 16);
     public static $DIFICULTADES     = array('bajo', 'medio', 'alto', 'experto');
 
     /* Evaporacion de la casa: el VALOR ESPERADO es 0.97 en TODAS las
        dificultades (cambia la volatilidad, no la rentabilidad):
-       mult(casilla k) = A * r^|k - n/2| con A ajustado para EV = 0.97 */
+       mult(casilla k) = A * r^|k - n/2| con A ajustado para EV = 0.97
+       v7.31: ratios MAS separados — la dificultad se SIENTE al cambiarla */
     const EV = 0.97;
     private static $DIF_R = array(
-        'bajo'    => 1.25,
+        'bajo'    => 1.12,
         'medio'   => 1.5,
-        'alto'    => 1.85,
-        'experto' => 2.2,
+        'alto'    => 2.0,
+        'experto' => 2.5,
     );
 
     /* Multiplicadores POR DEFECTO (9 filas, medio) — compatibilidad */

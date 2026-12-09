@@ -4,6 +4,15 @@
 <div class="war3d-wrap">
 <div class="war3d-bg"></div>
 
+{* ═══ v7.31 — NAVEGACIÓN ENTRE LOS 4 MINIJUEGOS (mismo estilo commnav
+   que Pachinko/Crash): Hundir la Flota · Ajedrez Pirata · Pachinko · Crash ═══ *}
+<div class="ws-cats commnav gamestopnav">
+	<a href="game.php?page=cuevaFlota" class="ws-cat{if $smarty.get.juego|default:'' ne 'ajedrez'} here{/if}"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M4 13l2-7h12l2 7"/><path d="M4 13h16"/></svg> Hundir la Flota</a>
+	<a href="game.php?page=cuevaFlota&juego=ajedrez" class="ws-cat{if $smarty.get.juego|default:'' eq 'ajedrez'} here{/if}"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4c0 1.7-.9 2.9-2.2 3.4L15 17H9l1.2-6.6C8.9 9.9 8 8.7 8 7a4 4 0 0 1 4-4z"/><path d="M7 21h10"/><path d="M8 17h8"/></svg> Ajedrez Pirata</a>
+	<a href="game.php?page=minijuegopachinko" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01"/><path d="M12 16v.01"/></svg> Pachinko Pirata</a>
+	<a href="game.php?page=minijuegocrash" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg> Crash del Corsario</a>
+</div>
+
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.cueva.flota.tpl === *}
 {literal}
 <style>

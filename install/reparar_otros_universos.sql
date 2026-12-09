@@ -1,7 +1,7 @@
 /**
  * AstroIO v7.31 — REPARACIÓN DE UNIVERSOS 2..5
  * Crea en cada universo TODA tabla que le falte respecto a uni1
- * (uni2 le faltaba msg_blocked; uni3/4/5 tenían solo 6 tablas de 228)
+ * (uni2 le faltaba msg_blocked y uni3/4/5 tenían solo 6 tablas de 228)
  * y sincroniza los catálogos estáticos desde uni1.
  * Idempotente: se puede ejecutar varias veces sin romper nada.
  */
