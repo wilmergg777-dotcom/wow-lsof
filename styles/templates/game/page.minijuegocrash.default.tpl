@@ -68,16 +68,38 @@
 	.astrocrash_body { grid-template-columns: 1fr; }
 }
 .astrocrash_board {
-	background: radial-gradient(ellipse at 60% 20%, rgba(60, 30, 10, 0.55), rgba(10, 16, 30, 0.9) 65%);
+	background: linear-gradient(180deg, #3f7fe8 0%, #2b5fd0 45%, #1c3f9e 75%, #142a70 100%);
 	border: 1px solid rgba(94, 180, 255, 0.28);
 	border-radius: 14px;
 	padding: 10px;
 	position: relative;
-	min-height: 340px;
+	min-height: 360px;
 	display: flex;
 	flex-direction: column;
-	box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.45);
+	box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
 }
+/* v7.29 — chips de historial como el casino de la foto */
+.astrocrash_chips {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 6px;
+	overflow: hidden;
+	margin: 2px 2px 8px;
+	z-index: 2;
+}
+.astrocrash_chip {
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-weight: 800;
+	border-radius: 8px;
+	padding: 5px 10px;
+	background: rgba(9, 15, 32, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: #cfe0ff;
+}
+.astrocrash_chip.green { color: #2fe6a0; border-color: rgba(47, 230, 160, 0.5); }
+.astrocrash_chip.gold { color: #ffd166; border-color: rgba(255, 209, 102, 0.55); }
+.astrocrash_chip.red { color: #ff7b8a; border-color: rgba(255, 123, 138, 0.45); }
 .astrocrash_mult {
 	position: absolute;
 	top: 14px;
@@ -120,15 +142,15 @@
 }
 .astrocrash_play {
 	width: 100%;
-	background: linear-gradient(180deg, #f7c948, #c78f1e);
-	color: #1a1005;
-	border: 1px solid rgba(255, 230, 150, 0.8);
+	background: linear-gradient(180deg, #46e893, #22b358);
+	color: #04150a;
+	border: 1px solid rgba(160, 255, 190, 0.8);
 	border-radius: 10px;
 	padding: 13px;
 	font-size: 16px;
 	font-weight: 800;
 	cursor: pointer;
-	box-shadow: 0 6px 18px rgba(240, 192, 64, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	box-shadow: 0 6px 18px rgba(46, 220, 130, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
 	transition: transform .1s, box-shadow .12s;
 }
@@ -182,6 +204,12 @@
 
 	<div class="astrocrash_body">
 		<div class="astrocrash_board">
+			{* v7.29 — chips de historial como el casino de la foto *}
+			<div class="astrocrash_chips" id="astrocrashChips">
+				{foreach $historial as $h}
+				{if $h.multip}<span class="astrocrash_chip {if $h.multip >= 10}gold{elseif $h.multip >= 2}green{elseif $h.multip >= 1.2}gray{else}red{/if}">x{$h.multip}</span>{/if}
+				{/foreach}
+			</div>
 			<div class="astrocrash_mult" id="astrocrashMult">1.00×</div>
 			<canvas id="astrocrashCanvas" class="astrocrash_canvas" width="560" height="300"></canvas>
 			<div class="astrocrash_msg" id="astrocrashMsg">Apuesta y salta antes de que pete el motor</div>
@@ -250,30 +278,140 @@
 	var ronda = null; // token, crash, bet, t0, raf
 	var graf = [];    // puntos [t, mult]
 
+	/* ---- v7.29: escena tipo casino (foto de referencia): estrellas
+	   titilantes, planeta curvado abajo, ejes (multiplicadores izq.,
+	   segundos abajo), curva verde con brillo y cohete con llama
+	   dibujado por código ---- */
+	var estrellas = [];
+	(function () {
+		var seed = 1234567;
+		function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+		for (var i = 0; i < 70; i++) estrellas.push([rnd() * 560, rnd() * 190, rnd() * 1.4 + 0.4, rnd() * Math.PI * 2]);
+	})();
+
+	function fondo() {
+		var W = canvas.width, H = canvas.height;
+		var g = ctx.createLinearGradient(0, 0, 0, H);
+		g.addColorStop(0, '#3f7fe8'); g.addColorStop(.45, '#2b5fd0');
+		g.addColorStop(.75, '#1c3f9e'); g.addColorStop(1, '#142a70');
+		ctx.fillStyle = g;
+		ctx.fillRect(0, 0, W, H);
+		estrellas.forEach(function (s) {
+			ctx.globalAlpha = 0.45 + 0.55 * Math.abs(Math.sin(s[3] + Date.now() / 700));
+			ctx.fillStyle = '#ffffff';
+			ctx.beginPath();
+			ctx.arc(s[0], s[1], s[2], 0, Math.PI * 2);
+			ctx.fill();
+		});
+		ctx.globalAlpha = 1;
+		var pc = ctx.createRadialGradient(W * 0.5, H + 170, 60, W * 0.5, H + 170, 260);
+		pc.addColorStop(0, '#2f7ae0'); pc.addColorStop(.75, '#16336f'); pc.addColorStop(1, '#0e1f4a');
+		ctx.fillStyle = pc;
+		ctx.beginPath();
+		ctx.arc(W * 0.5, H + 170, 250, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.strokeStyle = 'rgba(120,220,255,.55)';
+		ctx.lineWidth = 2;
+		ctx.shadowColor = 'rgba(120,220,255,.8)';
+		ctx.shadowBlur = 14;
+		ctx.beginPath();
+		ctx.arc(W * 0.5, H + 170, 250, 0, Math.PI * 2);
+		ctx.stroke();
+		ctx.shadowBlur = 0;
+	}
+
+	function cohete(x, y, ang, t) {
+		ctx.save();
+		ctx.translate(x, y);
+		ctx.rotate(ang);
+		var fl = 10 + Math.sin(t / 40) * 4;
+		var fg = ctx.createLinearGradient(0, 10, 0, 10 + fl);
+		fg.addColorStop(0, '#ffd166'); fg.addColorStop(.6, '#ff8a3d'); fg.addColorStop(1, 'rgba(255,90,60,0)');
+		ctx.fillStyle = fg;
+		ctx.beginPath();
+		ctx.moveTo(-4, 8); ctx.lineTo(4, 8); ctx.lineTo(0, 10 + fl);
+		ctx.closePath(); ctx.fill();
+		ctx.fillStyle = '#f4f7fb';
+		ctx.strokeStyle = 'rgba(20,30,60,.5)';
+		ctx.lineWidth = 1;
+		ctx.beginPath();
+		ctx.moveTo(0, -14);
+		ctx.quadraticCurveTo(6, -4, 5, 8);
+		ctx.lineTo(-5, 8);
+		ctx.quadraticCurveTo(-6, -4, 0, -14);
+		ctx.closePath();
+		ctx.fill(); ctx.stroke();
+		ctx.fillStyle = '#ef4444';
+		ctx.beginPath();
+		ctx.moveTo(0, -14); ctx.quadraticCurveTo(4, -9, 3.4, -6); ctx.lineTo(-3.4, -6); ctx.quadraticCurveTo(-4, -9, 0, -14);
+		ctx.closePath(); ctx.fill();
+		ctx.beginPath(); ctx.moveTo(5, 2); ctx.lineTo(9, 10); ctx.lineTo(5, 8); ctx.closePath(); ctx.fill();
+		ctx.beginPath(); ctx.moveTo(-5, 2); ctx.lineTo(-9, 10); ctx.lineTo(-5, 8); ctx.closePath(); ctx.fill();
+		ctx.fillStyle = '#7ecbff';
+		ctx.beginPath(); ctx.arc(0, -2, 2.4, 0, Math.PI * 2); ctx.fill();
+		ctx.restore();
+	}
+
 	function dibuja(curva, peteEn) {
 		var W = canvas.width, H = canvas.height;
-		ctx.clearRect(0, 0, W, H);
+		fondo();
 		var maxT = Math.max(4, curva.length ? curva[curva.length - 1][0] : 4);
 		var maxM = Math.max(1.5, curva.length ? curva[curva.length - 1][1] : 1.5);
-		ctx.strokeStyle = 'rgba(148,163,184,.15)';
+		ctx.font = '11px Segoe UI, sans-serif';
+		ctx.fillStyle = 'rgba(255,255,255,.65)';
+		ctx.strokeStyle = 'rgba(255,255,255,.16)';
 		ctx.lineWidth = 1;
 		for (var i = 1; i <= 4; i++) {
 			var gy = H - 20 - (H - 40) * i / 4;
-			ctx.beginPath();
-			ctx.moveTo(0, gy);
-			ctx.lineTo(W, gy);
-			ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+			ctx.textAlign = 'left';
+			ctx.fillText((1 + (maxM - 1) * i / 4).toFixed(1) + 'x', 6, gy - 4);
+		}
+		for (var s = 2; s <= maxT; s += 2) {
+			var gx = 10 + (W - 20) * s / maxT;
+			ctx.textAlign = 'center';
+			ctx.fillText(s + 's', gx, H - 6);
 		}
 		if (curva.length < 2) return;
-		ctx.strokeStyle = peteEn ? '#ff5566' : '#f0c040';
+		var pts = curva.map(function (pt) {
+			return [10 + (W - 20) * pt[0] / maxT, H - 20 - (H - 40) * (pt[1] - 1) / Math.max(0.5, maxM - 1)];
+		});
+		ctx.strokeStyle = peteEn ? '#ff5566' : '#37e88f';
+		ctx.shadowColor = peteEn ? 'rgba(255,85,102,.8)' : 'rgba(55,232,143,.75)';
+		ctx.shadowBlur = 12;
 		ctx.lineWidth = 3;
 		ctx.beginPath();
-		curva.forEach(function (pt, i) {
-			var px = 10 + (W - 20) * pt[0] / maxT;
-			var py = H - 20 - (H - 40) * (pt[1] - 1) / Math.max(0.5, maxM - 1);
-			if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-		});
+		pts.forEach(function (pt, i) { if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
 		ctx.stroke();
+		ctx.shadowBlur = 0;
+		var n = pts.length, tip = pts[n - 1], prev = pts[Math.max(0, n - 6)];
+		var ang = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]) * 0.7;
+		cohete(tip[0], tip[1], ang, Date.now());
+	}
+
+	function dibujaIdle() {
+		var W = canvas.width, H = canvas.height;
+		fondo();
+		cohete(70, H - 36, -0.15, Date.now());
+		ctx.fillStyle = 'rgba(255,255,255,.92)';
+		ctx.font = 'bold 15px Segoe UI, sans-serif';
+		ctx.textAlign = 'center';
+		ctx.fillText('PULSA ABORDAR PARA DESPEGAR', W / 2, 64);
+		ctx.font = '12px Segoe UI, sans-serif';
+		ctx.fillStyle = 'rgba(255,255,255,.65)';
+		ctx.fillText('El motor puede petar en cualquier momento: salta antes para ganar', W / 2, 86);
+	}
+	dibujaIdle();
+
+	/* chips de historial en vivo, colores como la foto */
+	var chipsEl = document.getElementById('astrocrashChips');
+	function addChip(m) {
+		if (!chipsEl || !m) return;
+		var s = document.createElement('span');
+		s.className = 'astrocrash_chip ' + (m >= 10 ? 'gold' : m >= 2 ? 'green' : m >= 1.2 ? 'gray' : 'red');
+		s.textContent = 'x' + m.toFixed(2);
+		chipsEl.insertBefore(s, chipsEl.firstChild);
+		while (chipsEl.children.length > 9) chipsEl.removeChild(chipsEl.lastChild);
 	}
 
 	function anima(ts) {
@@ -297,6 +435,7 @@
 		multEl.textContent = ronda.crash.toFixed(2) + '×';
 		graf.push([graf.length ? graf[graf.length - 1][0] + 0.1 : 0.1, ronda.crash]);
 		dibuja(graf, true);
+		addChip(ronda.crash);
 		msgEl.className = 'astrocrash_msg bad';
 		msgEl.textContent = '¡PETÓ a ' + ronda.crash.toFixed(2) + '×! Perdiste ' + ronda.bet.toLocaleString('de-DE') + ' DM';
 		var row = document.createElement('div');
@@ -379,13 +518,15 @@
 					row.innerHTML = '<span>Retirada ' + d.multip.toFixed(2) + '×</span><span class="astrocrash_ganado">+' + (d.premio - betLocal).toLocaleString('de-DE') + '</span>';
 					histEl.insertBefore(row, histEl.firstChild);
 					while (histEl.children.length > 10) histEl.removeChild(histEl.lastChild);
+					addChip(d.multip);
 					window.cancelAnimationFrame(ronda.raf);
 					finRonda();
-				} else {
-					/* demasiado tarde: ya explotó -> pintar el pete */
-					multEl.className = 'astrocrash_mult peto';
-					msgEl.className = 'astrocrash_msg bad';
-					msgEl.textContent = '¡Demasiado tarde! El motor petó a ' + (d.crash || ronda.crash).toFixed(2) + '×';
+					} else {
+						/* demasiado tarde: ya explotó -> pintar el pete */
+						multEl.className = 'astrocrash_mult peto';
+						msgEl.className = 'astrocrash_msg bad';
+						msgEl.textContent = '¡Demasiado tarde! El motor petó a ' + (d.crash || ronda.crash).toFixed(2) + '×';
+						addChip(d.crash || ronda.crash);
 					window.cancelAnimationFrame(ronda.raf);
 					finRonda();
 				}

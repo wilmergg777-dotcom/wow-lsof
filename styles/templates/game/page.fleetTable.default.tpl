@@ -141,6 +141,19 @@
 
 .traveler-timer { margin-top: 0px; font-size: 8px; font-weight: bold; color: var(--accent-gold); background: rgba(0,0,0,0.9); padding: 0px 4px; border-radius: 4px; border: 1px solid rgba(255, 184, 0, 0.5); white-space: nowrap; font-family: var(--font-mono); }
 
+/* v7.29 — estela luminosa que sigue a la nave + vaivén de vuelo */
+.radar-trail {
+    position: absolute; top: 50%; height: 3px; margin-top: -1px;
+    left: 3%; width: 0%;
+    background: linear-gradient(90deg, rgba(0,240,255,0) 0%, rgba(0,240,255,.25) 55%, rgba(0,240,255,.65) 100%);
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(0,240,255,.45);
+    pointer-events: none;
+    transition: width .9s linear;
+}
+@keyframes traveler-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+.traveler-ship svg.cohete-svg { animation: traveler-bob 1.1s ease-in-out infinite; filter: drop-shadow(0 0 4px rgba(0,240,255,.5)); }
+
 /* ====== TOOLTIP PERSONALIZADO ====== */
 .hud-tooltip {
     position: absolute;
@@ -478,6 +491,8 @@
 
 					<div class="radar-track-container">
 						<div class="radar-line"></div>
+						{* v7.29 — estela luminosa que sigue a la nave por la línea *}
+						<div class="radar-trail" id="trail_{$smarty.foreach.FlyingFleets.iteration}"></div>
 
 						<div class="planet-node center-node">
 							<span class="planet-icon planet-img {$destCls}"></span>
@@ -495,6 +510,8 @@
 							 data-fleet-id="{$FlyingFleetRow.id}"
 							 data-fleet-end-time="{$FlyingFleetRow.returntime}"
 							 data-fleet-total-time="{$FlyingFleetRow.resttime}"
+							 data-fleet-start-ts="{$FlyingFleetRow.startts}"
+							 data-fleet-end-ts="{$FlyingFleetRow.endts}"
 							 data-fleet-state="{$FlyingFleetRow.state}">
 
 							<div class="traveler-ship"><svg class="cohete-svg" viewBox="0 0 24 24" aria-hidden="true"><path class="cohete-flama" d="M11.2 13.5 L10.2 20 L12 18.2 L13.8 20 L12.8 13.5 Z"/><path class="cohete-flama2" d="M11.6 13.5 L11 17.5 L12 16.4 L13 17.5 L12.4 13.5 Z"/><path class="cohete-aleta" d="M8.4 10.2 L5.2 14.6 L8.6 13.4 Z"/><path class="cohete-aleta" d="M15.6 10.2 L18.8 14.6 L15.4 13.4 Z"/><path class="cohete-cuerpo" d="M12 1.5 C15.2 4.6 16.4 8.6 16.4 12.2 C16.4 13.2 16.2 14 15.9 14.6 L8.1 14.6 C7.8 14 7.6 13.2 7.6 12.2 C7.6 8.6 8.8 4.6 12 1.5 Z"/><path class="cohete-tip" d="M12 1.5 C13.6 3 14.7 4.6 15.4 6.4 L8.6 6.4 C9.3 4.6 10.4 3 12 1.5 Z"/><circle class="cohete-ventana" cx="12" cy="9.4" r="1.7"/></svg></div>
@@ -677,6 +694,7 @@ document.addEventListener("DOMContentLoaded", function() {
             
             var index = traveler.id.replace('traveler_', '');
             var timerEl = document.getElementById('timer_' + index);
+            var trailEl = document.getElementById('trail_' + index);
 
             if (isNaN(endTime) || endTime === 0) {
                 if (!isNaN(totalTime) && totalTime > 0) {
@@ -689,18 +707,45 @@ document.addEventListener("DOMContentLoaded", function() {
 
             var left = endTime - now;
             var percent = 0;
-            
-            if (!isNaN(totalTime) && totalTime > 0) {
+
+            /* v7.29 — PROGRESO REAL con timestamps del servidor (estable
+               entre recargas): IDA va de ORIGEN (3%) a la MITAD (50%) y la
+               VUELTA de la MITAD (50%) al planeta del FINAL (100%). Tras
+               virar el motor intercambia start/end, así que la misma
+               pareja de timestamps sirve para ambas fases. Fallback al
+               método anterior si faltan datos. */
+            var startTs = parseInt(traveler.getAttribute('data-fleet-start-ts'), 10);
+            var endTs = parseInt(traveler.getAttribute('data-fleet-end-ts'), 10);
+            var progresoReal = false;
+            if (!isNaN(startTs) && !isNaN(endTs) && endTs > startTs && now >= startTs) {
+                var pr = (now - startTs) / (endTs - startTs);
+                if (pr < 0) pr = 0;
+                if (pr > 1) pr = 1;
+                if (state === 0)      percent = 3 + pr * 47;   /* ORIGEN → MITAD */
+                else if (state === 1) percent = 50 + pr * 50;  /* MITAD → FINAL */
+                else                  percent = 50;           /* en órbita/espera */
+                progresoReal = true;
+            } else if (!isNaN(totalTime) && totalTime > 0) {
                 var progress = (totalTime - left) / totalTime;
+                if (progress < 0) progress = 0;
+                if (progress > 1) progress = 1;
                 if (state === 0) {
                     percent = 3 + (progress * 47);
                     if (percent < 3) percent = 3;
                     if (percent > 50) percent = 50;
                 } else {
-                    percent = 50 + (progress * 47);
+                    percent = 50 + (progress * 50);
                     if (percent < 50) percent = 50;
-                    if (percent > 97) percent = 97;
+                    if (percent > 100) percent = 100;
                 }
+            } else {
+                percent = (state === 0) ? 3 : 50;
+            }
+
+            /* estela luminosa detrás de la nave */
+            if (trailEl) {
+                trailEl.style.left = '3%';
+                trailEl.style.width = Math.max(0, percent - 3) + '%';
             }
 
             traveler.style.left = percent + '%';
@@ -709,7 +754,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (!wasReloaded(fleetId)) {
                     // Primera vez que llega a 0: Recargar
                     if (timerEl) timerEl.textContent = '00:00:00';
-                    traveler.style.left = (state === 0) ? '50%' : '97%';
+                    traveler.style.left = (state === 0) ? '50%' : '100%';
                     markReloaded(fleetId);
                     shouldReload = true;
                 } else {
@@ -719,7 +764,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         timerEl.style.color = '#ef4444'; // Color rojo
                         timerEl.style.borderColor = '#ef4444';
                     }
-                    traveler.style.left = (state === 0) ? '50%' : '97%';
+                    traveler.style.left = (state === 0) ? '50%' : '100%';
                 }
             } else {
                 if (timerEl) {

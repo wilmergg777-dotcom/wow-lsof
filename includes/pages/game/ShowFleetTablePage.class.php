@@ -311,6 +311,11 @@ class ShowFleetTablePage extends AbstractGamePage
                                 'amount'                => pretty_number($fleetsRow['fleet_amount']),
                                 'returntime'    => $returnTime,
                                 'resttime'              => $returnTime - TIMESTAMP,
+                                // v7.29 — timestamps crudos para el progreso REAL del radar
+                                // (estable entre recargas: IDA usa [start,end]; tras virar
+                                // el motor intercambia start/end y sigue funcionando igual)
+                                'startts'               => (int)$fleetsRow['fleet_start_time'],
+                                'endts'                 => (int)$fleetsRow['fleet_end_time'],
                                 'FleetList'             => $FleetList[$fleetsRow['fleet_id']],
                                 'is_incoming'   => $isIncoming ? 1 : 0,
                                 

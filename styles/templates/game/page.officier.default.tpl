@@ -519,6 +519,21 @@
     line-height: 1.5;
 }
 .astroofc_card.astroofc_dm .astroofc_bonus_box { border-left-color: #aa44ff; }
+
+/* v7.29 — requisitos del oficial (cadena de dependencias) */
+.astroofc_reqs {
+    margin-top: 8px; padding: 7px 9px; border-radius: 9px;
+    background: rgba(10,16,32,.45); border: 1px solid rgba(143,163,200,.25);
+    font-size: 11px; color: #8fa3c8; line-height: 1.7;
+}
+.astroofc_reqs.ok { border-color: rgba(0,230,120,.4); }
+.astroofc_reqs.locked { border-color: rgba(255,80,80,.35); }
+.astroofc_reqs_title { font-weight: 800; letter-spacing: .3px; color: #cdd8ec; margin-bottom: 2px; }
+.astroofc_reqs.locked .astroofc_reqs_title { color: #ff8a8a; }
+.astroofc_reqs.ok .astroofc_reqs_title { color: #6ef2a8; }
+.astroofc_req { display: inline-block; margin: 1px 6px 1px 0; white-space: nowrap; }
+.astroofc_req.ok { color: #6ef2a8; }
+.astroofc_req.no { color: #ff8a8a; }
 .astroofc_bonus_box p { margin: 0; padding: 0; }
 
 .astroofc_active_box {
@@ -1214,6 +1229,18 @@
                                 {/foreach}
                             </div>
 
+                            {if !empty($Element.requirements)}
+                            {* v7.29 — requisitos del oficial: verde si cumplido, rojo si falta *}
+                            <div class="astroofc_reqs {if $Element.requirementsMet}ok{else}locked{/if}">
+                                <div class="astroofc_reqs_title">
+                                    {if $Element.requirementsMet}Requisitos cumplidos{else}Requisitos pendientes{/if}
+                                </div>
+                                {foreach $Element.requirements as $Req}
+                                <span class="astroofc_req {if $Req.current >= $Req.level}ok{else}no{/if}">{$Req.name} (Nivel {$Req.current}/{$Req.level})</span>
+                                {/foreach}
+                            </div>
+                            {/if}
+
                             {if !empty($Element.elementBonus)}
                             <div class="astroofc_bonus_box">
                                 {foreach $Element.elementBonus as $BonusName => $Bonus}{if $Bonus@iteration % 3 === 1}<p>{/if}{if $Bonus[0] < 0}-{else}+{/if}{if $Bonus[1] == 0}{abs($Bonus[0] * 100)}%{else}{$Bonus[0]}{/if} {$LNG.bonus.$BonusName}{if $Bonus@iteration % 3 === 0 || $Bonus@last}</p>{else}&nbsp;{/if}{/foreach}
@@ -1224,6 +1251,8 @@
                         <div class="astroofc_card_footer">
                             {if $Element.maxLevel <= $Element.level}
                             <span class="astroofc_btn disabled">{$LNG.bd_maxlevel}</span>
+                            {elseif !$Element.requirementsMet}
+                            <span class="astroofc_btn disabled">Requisitos pendientes</span>
                             {elseif $Element.buyable}
                             <form action="game.php?page=officier" method="post" class="astroofc_form">
                                 <input type="hidden" name="id" value="{$ID}">

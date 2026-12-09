@@ -278,7 +278,7 @@ class ShowOfficierPage extends AbstractGamePage
 	
 	public function show()
 	{
-		global $USER, $PLANET, $resource, $reslist, $LNG, $pricelist;
+		global $USER, $PLANET, $resource, $reslist, $LNG, $pricelist, $requeriments;
 		
 		$updateID	  = HTTP::_GP('id', 0);
 		$action       = HTTP::_GP('action', '');
@@ -359,9 +359,30 @@ class ShowOfficierPage extends AbstractGamePage
 		{
 			foreach($reslist['officier'] as $Element)
 			{
-				if (!BuildFunctions::isTechnologieAccessible($USER, $PLANET, $Element))
-					continue;
-					
+				// v7.29 — los requisitos ya NO ocultan al oficial: se muestra
+				// bloqueado con la lista "Nombre (Nivel actual/requerido)".
+				$officierRequirements = array();
+				$officierRequirementsMet = true;
+				if (isset($requeriments[$Element])) {
+					foreach ($requeriments[$Element] as $ReqID => $ReqLevel) {
+						$reqName = isset($LNG['tech'][$ReqID]) ? $LNG['tech'][$ReqID] : (isset($resource[$ReqID]) ? $resource[$ReqID] : $ReqID);
+						$reqCurrent = 0;
+						if (isset($resource[$ReqID]) && isset($USER[$resource[$ReqID]])) {
+							$reqCurrent = (int)$USER[$resource[$ReqID]];
+						} elseif (isset($resource[$ReqID]) && isset($PLANET[$resource[$ReqID]])) {
+							$reqCurrent = (int)$PLANET[$resource[$ReqID]];
+						}
+						if ($reqCurrent < $ReqLevel) {
+							$officierRequirementsMet = false;
+						}
+						$officierRequirements[] = array(
+							'name'    => $reqName,
+							'level'   => (int)$ReqLevel,
+							'current' => $reqCurrent,
+						);
+					}
+				}
+
 				$costResources		= BuildFunctions::getElementPrice($USER, $PLANET, $Element);
 				$buyable			= BuildFunctions::isElementBuyable($USER, $PLANET, $Element, $costResources);
 				$costOverflow		= BuildFunctions::getRestPrice($USER, $PLANET, $Element, $costResources);
@@ -399,6 +420,9 @@ class ShowOfficierPage extends AbstractGamePage
 					'buyable'			=> $buyable,
 					'costOverflow'		=> $costOverflow,
 					'elementBonus'		=> $elementBonus,
+					// v7.29 — requisitos visibles (bloqueo sin ocultar)
+					'requirements'		=> $officierRequirements,
+					'requirementsMet'	=> $officierRequirementsMet,
 				);
 			}
 		}

@@ -297,7 +297,7 @@
 				</div>
 			</div>
 			<div class="astropac_step">
-				<div class="astropac_balls_label">Bolas (una detrás de otra)</div>
+				<div class="astropac_balls_label">Bolas (salen todas a la vez)</div>
 				<div class="astropac_stepper">
 					<button type="button" id="astropacBolaMenos">−</button>
 					<span id="astropacBolaNum">1</span>
@@ -423,7 +423,7 @@
 	}
 	pintaCoste();
 
-	/* ---- geometria del tablero ---- */
+	/* ---- geometria del tablero: PIRÁMIDE como el Plinko de la foto ---- */
 	function W() { return canvas.width; }
 	function H() { return canvas.height; }
 	var topY = 40;
@@ -432,7 +432,7 @@
 	var pegGapX = W() / (FILAS + 3);
 	var centerX = W() / 2;
 
-	/* v7.28: al cambiar las FILAS el tablero se recalcula entero */
+	/* v7.29: al cambiar las FILAS el tablero se recalcula entero */
 	function recalculaGeo() {
 		pegY0 = 90;
 		pegGapY = Math.floor((H() - 150 - pegY0) / FILAS);
@@ -442,6 +442,21 @@
 
 	function slotX(k) { return centerX + (k - FILAS / 2) * pegGapX; }
 	function slotY() { return pegY0 + FILAS * pegGapY + 24; }
+	/* v7.29 — clavijas en PIRÁMIDE: la fila f tiene f+3 clavijas
+	   centradas (3 arriba → FILAS+2 abajo); los espacios de la última
+	   fila son exactamente los FILAS+1 slots de multiplicadores. */
+	function pegsFila(f) {
+		var n = f + 3;
+		var arr = [];
+		for (var i = 0; i < n; i++) arr.push(centerX + (i - (n - 1) / 2) * pegGapX);
+		return arr;
+	}
+
+	/* v7.29 — bolas paralelas: cada bola activa vive aquí y un ÚNICO
+	   bucle de animación las dibuja TODAS a la vez */
+	var bolas = [];
+	var destellos = [];
+	var rafActivo = false;
 
 	/* ---- dibujo ---- */
 	function colorSlot(k) {
@@ -455,116 +470,114 @@
 		return '#2563eb';
 	}
 
-	function draw(ballX, ballY) {
+	function drawBoard() {
 		ctx.clearRect(0, 0, W(), H());
-		/* clavijas */
+		/* clavijas en PIRÁMIDE */
 		ctx.fillStyle = '#e8eef5';
 		ctx.shadowColor = 'rgba(255,255,255,0.9)';
 		ctx.shadowBlur = 6;
 		for (var f = 0; f < FILAS; f++) {
 			var y = pegY0 + f * pegGapY;
-			var offset = (f % 2 === 0) ? 0 : pegGapX / 2;
-			var n = Math.floor((W() - 40) / pegGapX) - 1;
-			for (var i = 0; i <= n; i++) {
+			var xs = pegsFila(f);
+			for (var i = 0; i < xs.length; i++) {
 				ctx.beginPath();
-				ctx.arc(20 + offset + i * pegGapX, y, 4, 0, Math.PI * 2);
+				ctx.arc(xs[i], y, 4.5, 0, Math.PI * 2);
 				ctx.fill();
 			}
 		}
 		ctx.shadowBlur = 0;
-		/* casillas — colores como el Plinko de la foto: bordes rojos,
-		   medios naranjas, centro azul */
+		/* casillas rellenas como la foto: bordes rojos, medios naranjas,
+		   centro azul, texto blanco */
 		for (var k = 0; k <= FILAS; k++) {
 			var x = slotX(k);
 			ctx.fillStyle = colorSlot(k);
-			ctx.font = 'bold 12px Segoe UI, sans-serif';
-			ctx.textAlign = 'center';
-			ctx.fillText(MULTS[k] + 'x', x, slotY() - 12);
-			ctx.strokeStyle = colorSlot(k);
-			ctx.lineWidth = 2;
 			ctx.beginPath();
 			ctx.roundRect ? ctx.roundRect(x - pegGapX / 2 + 3, slotY() - 6, pegGapX - 6, 26, 6)
 			              : ctx.rect(x - pegGapX / 2 + 3, slotY() - 6, pegGapX - 6, 26);
-			ctx.stroke();
+			ctx.fill();
+			ctx.fillStyle = '#ffffff';
+			ctx.font = 'bold 12px Segoe UI, sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText(MULTS[k] + 'x', x, slotY() + 12);
 		}
-		/* bola */
-		if (ballX !== null) {
+	}
+
+	function pintaBola(x, y) {
+		ctx.fillStyle = '#ffcc55';
+		ctx.beginPath();
+		ctx.arc(x, y, 7, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.strokeStyle = '#fff8dc';
+		ctx.stroke();
+	}
+
+	/* bucle único: tablero + TODAS las bolas + destellos de premio */
+	function tick(ts) {
+		drawBoard();
+		for (var i = bolas.length - 1; i >= 0; i--) {
+			var b = bolas[i];
+			if (b.t0 === null) b.t0 = ts;
+			var p = Math.min(1, (ts - b.t0) / b.dur);
+			var der = b.path.charAt(b.fila) === 'R';
+			var destX = b.x + (der ? pegGapX / 2 : -pegGapX / 2);
+			var destY = pegY0 + b.fila * pegGapY;
+			var px = b.x + (destX - b.x) * p;
+			var py = b.y + (destY - b.y) * p + Math.sin(p * Math.PI) * 10;
+			pintaBola(px, py);
+			if (p >= 1) {
+				b.x = destX; b.y = destY; b.fila++; b.t0 = null;
+				if (b.fila >= b.total) {
+					bolas.splice(i, 1);
+					bolaTerminada(b); /* destello + historial + recuento */
+				}
+			}
+		}
+		for (var j = destellos.length - 1; j >= 0; j--) {
+			var d = destellos[j];
+			ctx.fillStyle = colorSlot(d.casilla) + '55';
+			ctx.fillRect(slotX(d.casilla) - pegGapX / 2 + 3, slotY() - 6, pegGapX - 6, 26);
 			ctx.fillStyle = '#ffcc55';
 			ctx.beginPath();
-			ctx.arc(ballX, ballY, 7, 0, Math.PI * 2);
+			ctx.arc(slotX(d.casilla), slotY() + 4, 7, 0, Math.PI * 2);
 			ctx.fill();
-			ctx.strokeStyle = '#fff8dc';
-			ctx.stroke();
+			if (ts - d.t > 450) destellos.splice(j, 1);
+		}
+		if (bolas.length || destellos.length) {
+			window.requestAnimationFrame(tick);
+		} else {
+			rafActivo = false;
 		}
 	}
 
-	draw(null, null);
+	function arrancaRaf() {
+		if (!rafActivo) { rafActivo = true; window.requestAnimationFrame(tick); }
+	}
 
-	/* ---- animacion de la caida siguiendo el path del servidor ---- */
-	function animar(path, casilla, premio) {
-		return new Promise(function (done) {
-			var fila = 0;
-			var x = centerX;
-			var y = topY + 10;
-			var t0 = null;
-			var durFila = 260;
-			var totalFilas = path.length; /* v7.28: filas elegidas por el jugador */
+	drawBoard();
 
-			function paso(ts) {
-				if (t0 === null) t0 = ts;
-				var p = Math.min(1, (ts - t0) / durFila);
-				var der = path.charAt(fila) === 'R';
-				var destX = x + (der ? pegGapX / 2 : -pegGapX / 2);
-				var destY = pegY0 + fila * pegGapY;
-				/* rebote: baja y lateral con seno */
-				var px = x + (destX - x) * p;
-				var py = y + (destY - y) * p + Math.sin(p * Math.PI) * 10;
-				draw(px, py);
-				if (p >= 1) {
-					x = destX;
-					y = destY;
-					fila++;
-					t0 = null;
-					if (fila >= totalFilas) {
-						caidaFinal(casilla, premio);
-						done();
-						return;
-					}
-				}
-				window.requestAnimationFrame(paso);
-			}
-			window.requestAnimationFrame(paso);
+	/* ---- animación PARALELA: cada bola cae siguiendo SU path del
+	   servidor; todas avanzan a la vez en el mismo bucle ---- */
+	function animarParalela(path, casilla, premio, alTerminar) {
+		bolas.push({
+			path: path, casilla: casilla, premio: premio, alTerminar: alTerminar,
+			fila: 0, x: centerX, y: topY + 10, t0: null,
+			dur: 260, total: path.length
 		});
+		arrancaRaf();
 	}
 
-	function caidaFinal(casilla, premio) {
-		var x = slotX(casilla);
-		var y = slotY() - 10;
-		var t0 = null;
-		function paso(ts) {
-			if (t0 === null) t0 = ts;
-			var p = Math.min(1, (ts - t0) / 220);
-			draw(x, y + p * 14);
-			if (p >= 1) {
-				/* brillo de la casilla */
-				ctx.fillStyle = colorSlot(casilla) + '55';
-				ctx.fillRect(slotX(casilla) - pegGapX / 2 + 3, slotY() - 6, pegGapX - 6, 26);
-				ctx.fillStyle = '#ffcc55';
-				ctx.beginPath();
-				ctx.arc(x, y + 14, 7, 0, Math.PI * 2);
-				ctx.fill();
-				return;
-			}
-			window.requestAnimationFrame(paso);
-		}
-		window.requestAnimationFrame(paso);
+	function bolaTerminada(b) {
+		destellos.push({ casilla: b.casilla, t: performance.now() });
+		arrancaRaf();
+		b.alTerminar(b.premio);
 	}
 
-	/* ---- v7.26: jugada con COLA de bolas ----
-	   TIRAR lanza TODAS las bolas elegidas una detrás de otra.
-	   Antes de tirar se comprueba si el saldo alcanza para el coste
-	   total (apuesta × bolas). Cuando TODAS caen, la página se
-	   refresca sola para mostrar la materia oscura real. */
+	/* ---- v7.29: jugada PARALELA ----
+	   TIRAR lanza TODAS las bolas elegidas A LA VEZ: las peticiones al
+	   servidor y las animaciones van en paralelo, SIN esperar a que una
+	   bola llegue al fondo para lanzar la siguiente (si marcas 5, salen
+	   5 bolas a la vez). El saldo se comprueba antes (apuesta × bolas);
+	   cada bola lleva su propia cuenta y su propio historial. */
 	var jugando = false;
 	playBtn.addEventListener('click', function () {
 		if (jugando) return;
@@ -581,45 +594,49 @@
 		jugando = true;
 		playBtn.disabled = true;
 		msgEl.className = 'astropac_msg';
-		msgEl.textContent = 'La bola está cayendo...';
+		msgEl.textContent = bolasN + ' bola' + (bolasN > 1 ? 's' : '') + ' cayendo a la vez...';
 
 		var premioTotal = 0;
-		var tiradas = 0;
+		var terminadas = 0;
+		var fallos = 0;
 
-		function jugarUna(indice) {
-			if (indice > bolasN) {
-				/* TODAS las bolas cayeron: resumen + refresco automático */
+		function cierraUna(premio) {
+			terminadas++;
+			if (premio !== null) premioTotal += premio;
+			/* cuando TODAS las bolas resolvieron (animación o fallo) */
+			if (terminadas + fallos >= bolasN) {
+				if (fallos >= bolasN) {
+					msgEl.className = 'astropac_msg bad';
+					msgEl.textContent = 'Se acabó tu materia oscura. Actualizando tu saldo...';
+					setTimeout(function () { location.reload(); }, 1600);
+					return;
+				}
 				msgEl.className = 'astropac_msg ' + (premioTotal >= total ? 'ok' : 'bad');
 				msgEl.textContent = 'Terminaste las ' + bolasN + ' bola' + (bolasN > 1 ? 's' : '')
 					+ ': ganaste ' + premioTotal.toLocaleString('de-DE') + ' DM de ' + total.toLocaleString('de-DE')
 					+ ' DM apostados. Actualizando tu materia oscura...';
 				setTimeout(function () { location.reload(); }, 1400);
-				return;
 			}
-			msgEl.className = 'astropac_msg';
-			msgEl.textContent = 'Bola ' + indice + ' de ' + bolasN + ' — la bola está cayendo...';
-			var fd = new FormData();
-			fd.append('bet', apuesta);
-			fd.append('filas', filasN);
-			fd.append('dif', dificultad);
-			fetch('game.php?page=minijuegopachinko&mode=play', { method: 'POST', body: fd, credentials: 'same-origin' })
-				.then(function (r) { return r.json(); })
-				.then(function (d) {
-					if (!d.ok) {
-						msgEl.className = 'astropac_msg bad';
-						msgEl.textContent = d.error === 'sin_saldo'
-							? 'Se acabó tu materia oscura en la bola ' + indice + ' de ' + bolasN + '. Actualizando...'
-							: 'No se pudo jugar, inténtalo de nuevo';
-						setTimeout(function () { location.reload(); }, 1600);
-						return null;
-					}
-					saldo = d.saldo;
-					saldoEl.textContent = Math.floor(d.saldo).toLocaleString('de-DE', { maximumFractionDigits: 0 });
-					premioTotal += d.premio;
-					tiradas++;
-					return animar(d.path, d.casilla, d.premio).then(function () {
+		}
+
+		for (var i = 1; i <= bolasN; i++) {
+			(function () {
+				var fd = new FormData();
+				fd.append('bet', apuesta);
+				fd.append('filas', filasN);
+				fd.append('dif', dificultad);
+				fetch('game.php?page=minijuegopachinko&mode=play', { method: 'POST', body: fd, credentials: 'same-origin' })
+					.then(function (r) { return r.json(); })
+					.then(function (d) {
+						if (!d.ok) {
+							fallos++;
+							cierraUna(null);
+							return;
+						}
+						saldo = d.saldo;
+						saldoEl.textContent = Math.floor(d.saldo).toLocaleString('de-DE', { maximumFractionDigits: 0 });
 						var neto = d.premio - apuesta;
-						/* historial en vivo */
+						/* historial en vivo, una fila por bola */
 						var row = document.createElement('div');
 						row.className = 'astropac_histrow';
 						row.innerHTML = '<span>' + apuesta + ' DM → ' + d.multiplicador + '×</span><span class="'
@@ -627,18 +644,16 @@
 							+ (neto >= 0 ? '+' : '-') + Math.abs(neto).toLocaleString('de-DE') + '</span>';
 						histEl.insertBefore(row, histEl.firstChild);
 						while (histEl.children.length > 10) histEl.removeChild(histEl.lastChild);
-						jugarUna(indice + 1);
+						animarParalela(d.path, d.casilla, d.premio, function (premio) {
+							cierraUna(premio);
+						});
+					})
+					.catch(function () {
+						fallos++;
+						cierraUna(null);
 					});
-				})
-				.catch(function () {
-					msgEl.className = 'astropac_msg bad';
-					msgEl.textContent = 'Sin conexión con el servidor';
-					jugando = false;
-					playBtn.disabled = false;
-				});
+			})();
 		}
-
-		jugarUna(1);
 	});
 })();
 </script>

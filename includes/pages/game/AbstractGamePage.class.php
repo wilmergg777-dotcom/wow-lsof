@@ -604,6 +604,7 @@ abstract class AbstractGamePage
 
                         $this->assign(array(
                                 'PlanetSelect'          => array(),
+                                'planetSwitchPage'      => '',
                                 'new_message'           => 0,
                                 'vacation'                      => false,
                                 'delete'                        => false,
@@ -1016,6 +1017,31 @@ abstract class AbstractGamePage
                         $warPuntos  = 0;
                 }
 
+                // v7.29 — cambiar de planeta conserva la página actual:
+                // Base de Flota → Base de Flota del planeta elegido,
+                // Edificios → Edificios del planeta elegido, etc.
+                // En páginas de estado (juego en vivo, detalle con ID,
+                // formularios) se mantiene el comportamiento clásico de
+                // volver a la vista principal.
+                $astroioSwitchPage = HTTP::_GP('page', 'overview');
+                $astroioSwitchBlacklist = array(
+                        // juegos en vivo / interacción en curso
+                        'minijuegopachinko', 'minijuegocrash', 'minijuegotopo', 'minijuegonavidad',
+                        'chat', 'cueva.partida', 'cueva.ajedrez', 'cueva.flota',
+                        'fleetStep2', 'fleetStep3', 'phalanx',
+                        // vistas de detalle / formularios que dependen de un ID
+                        'messages.view', 'messages.write', 'notes.detail', 'questions.single',
+                        'ticket.view', 'ticket.create', 'bugreport.ver', 'bugreport.newform',
+                        'search.result.default', 'search.result.ally', 'pvp.arena.view',
+                        'pvp.arenas.create', 'wallet.admin.verRetiro', 'wallet.solicitud',
+                        'war.report', 'buddyList.request', 'alliance.admin.detailApply',
+                        'alliance.admin.mangeApply', 'settings.vacation', 'trader.trade',
+                        'logout',
+                );
+                if (in_array($astroioSwitchPage, $astroioSwitchBlacklist)) {
+                        $astroioSwitchPage = '';
+                }
+
                 $this->assign(array(
                         'AIO_AVATAR_DEF'        => self::ASTROIO_DEFAULT_AVATAR,
                         'userAvatar'            => self::astroio_avatarPath(isset($USER['avatar']) ? $USER['avatar'] : ''),
@@ -1025,6 +1051,8 @@ abstract class AbstractGamePage
                         'userLangs'                     => $LNG->getAllowedLangs(false),
                         'userLang'                      => isset($USER['lang']) ? $USER['lang'] : $LNG->getLanguage(),
                         'PlanetSelect'          => $PlanetSelect,
+                        // v7.29 — página a conservar al cambiar de planeta ('' = vista principal)
+                        'planetSwitchPage'      => $astroioSwitchPage,
                         'new_message'           => $astroioUnreadMessages,
                         'vacation'                      => $USER['urlaubs_modus'] ? _date($LNG['php_tdformat'], $USER['urlaubs_until'], $USER['timezone']) : false,
                         'delete'                        => $USER['db_deaktjava'] ? sprintf($LNG['tn_delete_mode'], _date($LNG['php_tdformat'], $USER['db_deaktjava'] + ($config->del_user_manually * 86400)), $USER['timezone']) : false,
