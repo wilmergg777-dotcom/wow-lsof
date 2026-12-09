@@ -681,6 +681,11 @@ abstract class AbstractGamePage
                         $resourceTable[$resourceID]['name']                     = $resource[$resourceID];
                         $resourceTable[$resourceID]['current']          = $PLANET[$resource[$resourceID]];
                         $resourceTable[$resourceID]['max']                      = $PLANET[$resource[$resourceID].'_max'];
+                        // v7.22 — porcentaje de almacén para el formato del
+                        // propietario: "1,3 M (72%) / 1,8 M"
+                        $resourceTable[$resourceID]['pct'] = ($resourceTable[$resourceID]['max'] > 0)
+                                ? min(999, floor($resourceTable[$resourceID]['current'] / $resourceTable[$resourceID]['max'] * 100))
+                                : 0;
                         // v2.4.0 — Norium (932) / Germanium (933): sin ingreso básico de configuración
                         if ($resourceID == 932 || $resourceID == 933)
                         {

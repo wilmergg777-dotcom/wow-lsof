@@ -257,6 +257,10 @@ define('MODULE_CUEVA'               , 71);
 // AstroIO - Minijuego Navidad (Memoria Navideña)
 define('MODULE_MINIJUEGONAVIDAD'    , 72);
 
+// AstroIO v7.22 - minijuegos de casino de la Cueva (materia oscura)
+define('MODULE_MINIJUEGOPACHINKO' , 73);
+define('MODULE_MINIJUEGOCRASH'    , 74);
+
 // AstroIO - Misiones PvE (flotas reales con tiempo de vuelo)
 define('MISSION_PVE_CRISIS'           , 20);
 define('MISSION_PVE_EMPIRE'           , 21);

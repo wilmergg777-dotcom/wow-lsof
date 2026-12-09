@@ -125,6 +125,10 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.8);
 }
 
+#header .res-pct { font-size: 10px; color: rgba(255,255,255,0.55); font-weight: 400; }
+@media (max-width: 768px) {
+    #header .res-pct { font-size: 9px; }
+}
 #header .res-current.negative {
     color: #ff4488;
 }
@@ -492,7 +496,7 @@
                                         <span class="res-label">{$LNG.tech.901}</span>
                                 </span>
                                 <span class="res-values">
-                                        <span class="res-current" id="current_$resourceTable[901].name" data-real="{$resourceTable[901].current}">{shortly_number($resourceTable[901].current)}</span>
+                                        <span class="res-current" id="current_$resourceTable[901].name" data-real="{$resourceTable[901].current}">{shortly_number($resourceTable[901].current)}{if $resourceTable[901].pct} <span class="res-pct">({$resourceTable[901].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[901].name" data-real="{$resourceTable[901].max}">{shortly_number($resourceTable[901].max)}</span></span>
                                 <span class="res-rate {if $resourceTable[901].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[901].production >= 0}+{/if}{shortly_number($resourceTable[901].production)}/h</span>
                                 </span>
@@ -505,7 +509,7 @@
                                         <span class="res-label">{$LNG.tech.902}</span>
                                 </span>
                                 <span class="res-values">
-                                        <span class="res-current" id="current_$resourceTable[902].name" data-real="{$resourceTable[902].current}">{shortly_number($resourceTable[902].current)}</span>
+                                        <span class="res-current" id="current_$resourceTable[902].name" data-real="{$resourceTable[902].current}">{shortly_number($resourceTable[902].current)}{if $resourceTable[902].pct} <span class="res-pct">({$resourceTable[902].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[902].name" data-real="{$resourceTable[902].max}">{shortly_number($resourceTable[902].max)}</span></span>
                                 <span class="res-rate {if $resourceTable[902].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[902].production >= 0}+{/if}{shortly_number($resourceTable[902].production)}/h</span>
                                 </span>
@@ -518,7 +522,7 @@
                                         <span class="res-label">{$LNG.tech.903}</span>
                                 </span>
                                 <span class="res-values">
-                                        <span class="res-current" id="current_$resourceTable[903].name" data-real="{$resourceTable[903].current}">{shortly_number($resourceTable[903].current)}</span>
+                                        <span class="res-current" id="current_$resourceTable[903].name" data-real="{$resourceTable[903].current}">{shortly_number($resourceTable[903].current)}{if $resourceTable[903].pct} <span class="res-pct">({$resourceTable[903].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[903].name" data-real="{$resourceTable[903].max}">{shortly_number($resourceTable[903].max)}</span></span>
                                 <span class="res-rate {if $resourceTable[903].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[903].production >= 0}+{/if}{shortly_number($resourceTable[903].production)}/h</span>
                                 </span>
@@ -533,8 +537,10 @@
                                         <span class="res-label">{$LNG.tech.911}</span>
                                 </span>
                                 <span class="res-values">
-                                        <span class="res-current {if $resourceTable[911].max < $resourceTable[911].used}rate_neg{else}rate_pos{/if}" data-real="{$resourceTable[911].max}">{shortly_number($resourceTable[911].max)}</span>
-                                        <span class="res-max">/ <span data-real="{$resourceTable[911].used}">{shortly_number($resourceTable[911].used)}</span></span>
+                                        {* v7.22 — formato del propietario: DISPONIBLE / TOTAL
+                                           disponible = produccion - consumo; en negativo se pinta rojo *}
+                                        <span class="res-current {if $resourceTable[911].max < $resourceTable[911].used}rate_neg{else}rate_pos{/if}" data-real="{$resourceTable[911].max - $resourceTable[911].used}">{if $resourceTable[911].max >= $resourceTable[911].used}{/if}{shortly_number($resourceTable[911].max - $resourceTable[911].used)}</span>
+                                        <span class="res-max">/ <span data-real="{$resourceTable[911].max}">{shortly_number($resourceTable[911].max)}</span></span>
                                 </span>
                         </div>
         {* — fila 1 — NORIO: ocupa el puesto que tenía Cofres (v7.8: intercambio
@@ -545,7 +551,7 @@
                                         <span class="res-label">{$LNG.tech.932}</span>
                                 </span>
                                 <span class="res-values">
-                                        <span class="res-current" id="current_$resourceTable[932].name" data-real="{$resourceTable[932].current}">{shortly_number($resourceTable[932].current)}</span>
+                                        <span class="res-current" id="current_$resourceTable[932].name" data-real="{$resourceTable[932].current}">{shortly_number($resourceTable[932].current)}{if $resourceTable[932].pct} <span class="res-pct">({$resourceTable[932].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[932].name" data-real="{$resourceTable[932].max}">{shortly_number($resourceTable[932].max)}</span></span>
                                 <span class="res-rate {if $resourceTable[932].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[932].production >= 0}+{/if}{shortly_number($resourceTable[932].production)}/h</span>
                                 </span>
@@ -558,7 +564,7 @@
                                         <span class="res-label">{$LNG.tech.933}</span>
                                 </span>
                                 <span class="res-values">
-                                        <span class="res-current" id="current_$resourceTable[933].name" data-real="{$resourceTable[933].current}">{shortly_number($resourceTable[933].current)}</span>
+                                        <span class="res-current" id="current_$resourceTable[933].name" data-real="{$resourceTable[933].current}">{shortly_number($resourceTable[933].current)}{if $resourceTable[933].pct} <span class="res-pct">({$resourceTable[933].pct}%)</span>{/if}</span>
                                         <span class="res-max">/ <span id="max_$resourceTable[933].name" data-real="{$resourceTable[933].max}">{shortly_number($resourceTable[933].max)}</span></span>
                                 <span class="res-rate {if $resourceTable[933].production < 0}rate_neg{else}rate_pos{/if}">{if $resourceTable[933].production >= 0}+{/if}{shortly_number($resourceTable[933].production)}/h</span>
                                 </span>
