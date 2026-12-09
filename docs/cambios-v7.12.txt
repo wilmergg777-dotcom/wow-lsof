@@ -1,0 +1,93 @@
+═══════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.12 (rama: testeo)
+  Peticion del propietario (foto del 9/12/2026): la tabla de
+  Produccion por Instalacion del PC no se ve identica a la referencia
+  del movil (marcada en rojo) y en el PC faltan minas (marcado en
+  amarillo): la Mina de Germanio y la Mina de Norio.
+═══════════════════════════════════════════════════════════════════
+
+QUE ERA EL PROBLEMA (2 cosas)
+═════════════════════════════
+1) EN EL PC LA TABLA NO SE VEIA IDENTICA A LA REFERENCIA
+   La tabla compacta de "Produccion por Instalacion" (la de la
+   referencia del movil, marcada en rojo) solo se aplicaba en
+   pantallas de menos de 640px. En el PC la tabla volvia a tener un
+   ancho minimo de 560px: salia con una BARRA DE SCROLL horizontal
+   enorme y la ultima columna (SEMANA) se cortaba ("S..."). Ademas
+   los chips de totales salian como tarjetas grandes, no como los
+   chips compactos de la referencia.
+
+2) EN EL PC FALTABAN MINAS (marcado en amarillo)
+   El PHP de la pagina de Recursos saltaba TODOS los edificios de
+   nivel 0: los ponia FUERA de la tabla. Por eso en un planeta con
+   las minas sin subir la tabla podia quedar con UNA SOLA fila (solo
+   la Planta de fusion) y "faltaban" la Mina de Germanio y la Mina
+   de Norio (y cualquier otra mina a nivel 0).
+
+COMO QUEDA AHORA
+════════════════
+1) LA MISMA TABLA COMPACTA EN PC Y MOVIL
+   El diseno compacto de la referencia (7 columnas visibles:
+   Instalacion, Nv, %, Energia, Hora, Dia, Semana, SIN scroll
+   horizontal y SIN cortes) ahora vale en TODAS las pantallas. El
+   nombre largo de un edificio se recorta con puntos suspensivos
+   pero NINGUNA columna se pierde. Los chips de totales van en una
+   fila de 4 (Metal/Hora, Cristal/Hora, Deuterio/Hora, Energia) con
+   el estilo compacto de la referencia, en PC y movil.
+
+2) LA TABLA MUESTRA SIEMPRE TODAS LAS INSTALACIONES
+   Ya NO se salta ningun edificio de produccion: Mina de Metal,
+   Mina de Cristal, Sintetizador de Deuterio, MINA DE NORIO,
+   MINA DE GERMANIO, Planta Solar, Planta de fusion y Satelite
+   Solar salen SIEMPRE, esten al nivel que esten (una mina a nivel
+   0 sale con Nv 0, su selector al 100% y guiones en las columnas,
+   igual que en la vista de referencia). En el movil se mantiene el
+   resto del diseno aprobado en v7.10, intacto.
+
+   Detalles iguales a la referencia:
+   • El Satelite Solar muestra la cantidad con "x" (x0, x25...).
+   • Una instalacion con 0 de energia muestra "-" (no un cero),
+     como la Planta de fusion a nivel 0 de la referencia.
+   • Los chips se llaman Metal/Hora, Cristal/Hora, Deuterio/Hora
+     y Energia, como en la referencia.
+
+PRUEBAS HECHAS (navegador real headless, CSS real del juego)
+════════════════════════════════════════════════════════════
+Render de la pagina con el CSS real (ingame.css + astroio-ui.css)
+en 1200px (PC ancho), 700px (PC) y 430px (movil). Todo OK:
+• Sin scroll horizontal en la tabla y sin scroll de pagina: 1200px,
+  700px y 430px.
+• La tabla pinta SIEMPRE las 8 filas: Mina de Metal, Mina de
+  Cristal, Sintetizador de Deuterio, MINA DE NORIO, MINA DE
+  GERMANIO, Planta Solar, Planta de fusion y Satelite Solar.
+• Los 4 chips en una sola fila en los tres anchos.
+• 0 emojis: todos los iconos siguen siendo SVG dibujados por codigo.
+
+ARCHIVOS TOCADOS
+════════════════
+• includes/pages/game/ShowResourcesPage.class.php
+    - Ya no se saltan los edificios de nivel 0: la lista de
+      produccion incluye SIEMPRE todas las instalaciones (con las
+      minas de Norio y Germanio).
+    - El porcentaje de produccion vacio o menor que 1 se muestra
+      como 100% (mismo fix que ya usaba el motor desde v2.4.7),
+      para que las filas nuevas salgan con el selector en 100%.
+    - Sin cambios de formulas ni de produccion real.
+• styles/templates/game/page.resources.default.tpl
+    - La tabla compacta (sin ancho minimo, fuente y paddings
+      compactos, iconos 18px, nombre con suspensivos, selector
+      compacto) ahora vale SIEMPRE, no solo en movil.
+    - Chips de totales compactos en una fila de 4 SIEMPRE.
+    - Satelite con "x" delante de la cantidad.
+    - Energia 0 se muestra con guion.
+    - Chips renombrados Metal/Hora, Cristal/Hora, Deuterio/Hora.
+    - En el movil (<=640px) se conserva el diseno de v7.10.
+
+INSTALACION
+═══════════
+Cada archivo del ZIP va a su ruta dentro del juego (el ZIP de copia
+directa ya los trae en su sitio):
+• ShowResourcesPage.class.php     -> includes/pages/game/
+• page.resources.default.tpl      -> styles/templates/game/
+No requiere SQL ni configuracion. Despues de copiar: Ctrl+F5 en el
+PC (en el movil, cerrar y abrir el navegador).

@@ -128,14 +128,29 @@ class ShowResourcesPage extends AbstractGamePage
 
                 foreach($reslist['prod'] as $ProdID)
                 {
-                        if(isset($PLANET[$resource[$ProdID]]) && $PLANET[$resource[$ProdID]] == 0)
-                                continue;
-
-                        if(isset($USER[$resource[$ProdID]]) && $USER[$resource[$ProdID]] == 0)
-                                continue;
+                        /* ═══════════════════════════════════════════════════════
+                         * v7.12 — LA TABLA MUESTRA SIEMPRE TODAS LAS INSTALACIONES
+                         * (peticion del propietario, foto del 9/12/2026): antes se
+                         * saltaban los edificios de nivel 0 y por eso la tabla podia
+                         * quedar con una sola fila (solo la Planta de fusion) y
+                         * "faltaban" la Mina de Norio y la Mina de Germanio, igual
+                         * que pasaba con las demas minas sin subir. Ahora TODAS las
+                         * instalaciones de produccion (metal, cristal, deuterio,
+                         * NORIO, GERMANIO, planta solar, fusion y satelites) salen
+                         * SIEMPRE en la tabla, esten al nivel que esten, igual que
+                         * en la vista de referencia del movil.
+                         * ═══════════════════════════════════════════════════════ */
 
                         $elementLevel = isset($resource[$ProdID]) && isset($PLANET[$resource[$ProdID]]) ? $PLANET[$resource[$ProdID]] : 0;
                         $prodLevelPercent = isset($resource[$ProdID]) && isset($PLANET[$resource[$ProdID].'_porcent']) ? $PLANET[$resource[$ProdID].'_porcent'] : 0;
+
+                        /* v7.12 — mismo fix del motor (v2.4.7): un porcentaje vacio o
+                         * menor que 1 nunca es legitimo, se muestra 100% (10). Asi las
+                         * filas nuevas (minas a nivel 0) salen con el selector en
+                         * 100%, como en la vista de referencia. */
+                        if (empty($prodLevelPercent) || (int)$prodLevelPercent < 1) {
+                                $prodLevelPercent = 10;
+                        }
 
                         $productionList[$ProdID]        = array(
                                 'production'    => array(901 => 0, 902 => 0, 903 => 0, 911 => 0),

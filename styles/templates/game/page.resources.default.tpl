@@ -50,10 +50,11 @@
 /* Subtitulo con el nombre y coordenadas del planeta (como la referencia) */
 .astrores_planetsub { font-size: 9.5px; color: #64748b; margin-top: 3px; }
 
-/* Icono chip de cada instalacion (tamano controlado por CSS, antes inline) */
+/* Icono chip de cada instalacion (tamano controlado por CSS, antes inline)
+   v7.12: 18px SIEMPRE (antes 24px en PC) — igual que la referencia compacta */
 .astrores_el_chip {
-    width: 24px; height: 24px;
-    vertical-align: middle; margin-right: 6px;
+    width: 18px; height: 18px;
+    vertical-align: middle; margin-right: 0;
     filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
     flex-shrink: 0;
 }
@@ -157,24 +158,28 @@
     width: 100%;
     border-collapse: collapse;
     table-layout: auto;
-    font-size: 11px;
-    min-width: 560px;
+    /* v7.12: YA NO hay min-width 560px. La tabla compacta de la referencia
+       (7 columnas visibles, sin scroll horizontal) vale tambien en el PC. */
+    min-width: 0;
+    font-size: 10px;
 }
 .astrores_table thead tr {
     background: linear-gradient(135deg, #004488, #0077cc);
 }
 .astrores_table thead th {
-    padding: 6px 8px;
+    /* v7.12: compacto SIEMPRE (antes solo en movil) — igual que la referencia */
+    padding: 5px 4px;
     font-weight: 700;
-    font-size: 10px;
-    letter-spacing: 0.3px;
+    font-size: 8.5px;
+    letter-spacing: 0;
     text-align: center;
     color: #ffffff;
     border-bottom: 1px solid #00ccff;
     white-space: nowrap;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
-.astrores_table thead th:first-child { text-align: left; padding-left: 10px; }
+.astrores_table thead th svg { width: 10px; height: 10px; vertical-align: middle; }
+.astrores_table thead th:first-child { text-align: left; padding-left: 6px; }
 .astrores_table tbody tr {
     background: rgba(0, 0, 0, 0.2);
     border-bottom: 1px solid rgba(0, 204, 255, 0.06);
@@ -182,22 +187,32 @@
 }
 .astrores_table tbody tr:hover { background: rgba(0, 204, 255, 0.07); }
 .astrores_table tbody td {
-    padding: 6px 8px;
+    padding: 6px 4px;
     text-align: center;
     color: #cbd5e1;
     vertical-align: middle;
     line-height: 1.2;
     white-space: nowrap;
 }
-.astrores_table tbody td:first-child { text-align: left; padding-left: 10px; }
+.astrores_table tbody td:first-child { text-align: left; padding-left: 6px; }
 
 /* Nombre de instalación con icono */
 .astrores_el {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
     font-weight: 600;
     color: #e2e8f0;
+}
+/* v7.12: nombre recortado con suspensivos en TODAS las pantallas (en movil
+   el bloque <=640px lo deja en 96px; en PC hasta 150px). Ninguna columna se pierde. */
+.astrores_el .elname {
+    display: inline-block;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
 }
 .astrores_el img {
     width: 22px;
@@ -217,19 +232,19 @@
 
 /* Select del nivel (mismo name=prod[...] de siempre) */
 .astrores_select {
-    padding: 3px 5px;
+    padding: 2px 3px;
     background: rgba(0, 0, 0, 0.5);
     border: 1px solid rgba(0, 204, 255, 0.35);
     border-radius: 6px;
     color: #ffffff;
     font-weight: 700;
-    font-size: 10px;
+    font-size: 9px;
     font-family: inherit;
     cursor: pointer;
     outline: none;
     transition: 0.25s ease;
     width: 100%;
-    max-width: 70px;
+    max-width: 56px;
 }
 .astrores_select:hover,
 .astrores_select:focus {
@@ -242,22 +257,22 @@
 /* ====== Chips de totales por hora ====== */
 .astrores_totals {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
     margin-top: 12px;
 }
 .astrores_total_chip {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid #1e293b;
     border-radius: 10px;
-    padding: 8px 10px;
+    padding: 6px 7px;
 }
-.astrores_total_chip .ico { font-size: 15px; }
-.astrores_total_chip .lbl { font-size: 9px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
-.astrores_total_chip .val { font-size: 12px; font-weight: 800; color: #ffffff; font-family: 'Courier New', monospace; }
+.astrores_total_chip .ico { font-size: 14px; }
+.astrores_total_chip .lbl { font-size: 7.5px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.2px; }
+.astrores_total_chip .val { font-size: 10.5px; font-weight: 800; color: #ffffff; font-family: 'Courier New', monospace; }
 
 .astrores_save_row { text-align: right; margin-top: 12px; }
 
@@ -531,14 +546,18 @@
                                             <span class="elname">{$LNG.tech.$productionID}</span>
                                         </span>
                                     </td>
-                                    <td>{$productionRow.elementLevel}</td>
+                                    <td>{if $productionID == 212}x{/if}{$productionRow.elementLevel}</td>
                                     <td>
                                         {html_options name="prod[`$productionID`]" options=$prodSelector selected=$productionRow.prodLevel class="astrores_select"}
                                     </td>
                                     <td>
-                                        <span class="{if $productionRow.production.911 > 0}astrores_val_pos{elseif $productionRow.production.911 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
-                                            {$productionRow.production.911|number}
-                                        </span>
+                                        {* v7.12: con produccion de energia 0 se muestra "-" (igual que la referencia:
+                                           la Planta de fusion a nivel 0 sale con guion, no con un cero) *}
+                                        {if $productionRow.production.911 != 0}
+                                            <span class="{if $productionRow.production.911 > 0}astrores_val_pos{elseif $productionRow.production.911 < 0}astrores_val_neg{else}astrores_val_neu{/if}">
+                                                {$productionRow.production.911|number}
+                                            </span>
+                                        {else}-{/if}
                                     </td>
                                     <td>
                                         {if $main.res > 0}<span class="astrores_val_main">{shortly_number($main.hour)}</span>{else}-{/if}
@@ -560,21 +579,21 @@
                         <div class="astrores_total_chip">
                             <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3.5"/></svg></span>
                             <span>
-                                <span class="lbl">Metal</span><br>
+                                <span class="lbl">Metal/Hora</span><br>
                                 <span class="val">{shortly_number($totalProduction.901)}</span>
                             </span>
                         </div>
                         <div class="astrores_total_chip">
                             <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M12 21 8.5 9 12 3l3.5 6z"/></svg></span>
                             <span>
-                                <span class="lbl">Cristal</span><br>
+                                <span class="lbl">Cristal/Hora</span><br>
                                 <span class="val">{shortly_number($totalProduction.902)}</span>
                             </span>
                         </div>
                         <div class="astrores_total_chip">
                             <span class="ico"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 9V3"/><line x1="8.5" y1="3" x2="15.5" y2="3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg></span>
                             <span>
-                                <span class="lbl">Deuterio</span><br>
+                                <span class="lbl">Deuterio/Hora</span><br>
                                 <span class="val">{shortly_number($totalProduction.903)}</span>
                             </span>
                         </div>
