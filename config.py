@@ -1,107 +1,162 @@
-# config.py
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-import os
-import logging
 
-_logger = logging.getLogger(__name__)
+"""
+Configuraciones centralizadas para el sistema de misiones.
 
-# ================= TOKEN DEL BOT =================
-# 🔐 SEGURIDAD: El token NO debe estar hardcodeado en el código fuente.
-# Cárgalo desde variable de entorno:
-#     Linux/Mac:     export BOT_TOKEN="123456:ABC..."
-#     Windows CMD:   set BOT_TOKEN=123456:ABC...
-#     Windows PS:    $env:BOT_TOKEN="123456:ABC..."
-# Si la variable no está definida, se usa el fallback SOLO para desarrollo local.
-_FALLBACK_TOKEN = "7985985479:AAFlG5pRLnPHKO6Q29YNubwdyykK1DR4Po0"
-TOKEN = os.environ.get("BOT_TOKEN", _FALLBACK_TOKEN)
+Este módulo define TODAS las constantes usadas por el paquete `misiones`:
+- Rutas de archivos JSON (persistencia por universo)
+- Límites de colas y tiempos mínimos
+- Probabilidades de expediciones
+- Pesos de naves para puntos de guerra
 
-if TOKEN == _FALLBACK_TOKEN:
-    _logger.warning(
-        "⚠️ Usando TOKEN hardcodeado (fallback). "
-        "Por seguridad, define la variable de entorno BOT_TOKEN con un token renovado."
-    )
+🔒 NOTA: `PESOS_NAVES_GUERRA` está duplicado en `guerra.py`. Si cambias uno,
+    cambia el otro para evitar divergencias. Idealmente, uno debería importar
+    del otro (o moverlo a un `shared_config.py`).
+"""
 
-# ================= ADMIN PRINCIPAL =================
-ADMIN_USER_ID = 7470037078
-ADMIN_USERNAME = "@Neith07"
+from typing import Dict, Final
 
-# ================= VERSION =================
-VERSION = "v3.5.8"
+# ================= ARCHIVOS (nombres relativos) =================
+# Todos se guardan con `load_json(NOMBRE, ..., universo_id=X)`.
+MISIONES_FLOTA_FILE: Final[str] = "misiones_flota.json"
+BAJAS_FLOTA_FILE: Final[str] = "bajas_flota.json"
+FLOTA_DESPLEGADA_FILE: Final[str] = "flota_desplegada.json"
+FLOTA_ESTACIONADA_FILE: Final[str] = "flota_estacionada.json"
+ESCOMBROS_FILE: Final[str] = "escombros.json"
+INVITACIONES_SAC_FILE: Final[str] = "invitaciones_sac.json"
+SAC_ACTIVOS_FILE: Final[str] = "sac_activos.json"
+ATAQUES_HISTORIAL_FILE: Final[str] = "ataques_historial.json"
+MISILES_HISTORIAL_FILE: Final[str] = "misiles_historial.json"
 
-# ================= DIRECTORIOS =================
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-UNIVERSOS_DIR = os.path.join(DATA_DIR, "universos")
-LOG_DIR = os.path.join(BASE_DIR, "log")
+# ================= CONSTANTES DE MISIONES =================
+MAX_COLA_SIZE_BASE: Final[int] = 3
+TIEMPO_MINIMO_VUELO: Final[int] = 30  # segundos
 
-# Crear directorios
-os.makedirs(DATA_DIR, exist_ok=True)
-os.makedirs(UNIVERSOS_DIR, exist_ok=True)
-os.makedirs(LOG_DIR, exist_ok=True)   # 🔒 FIX: se crea LOG_DIR
+# ================= TIEMPOS DE ESPIONAJE =================
+TIEMPO_ESPIONAJE_IDA: Final[int] = 180     # 3 minutos de ida
+TIEMPO_ESPIONAJE_VUELTA: Final[int] = 180  # 3 minutos de vuelta
+TIEMPO_ESPIONAJE_TOTAL: Final[int] = 360   # 6 minutos total
 
-# ================= CONFIGURACION =================
-MAX_UNIVERSOS = 10
-DURACION_SESION_HORAS = 24
+# ================= LÍMITE DE ATAQUES CON NAVES =================
+LIMITE_ATAQUES_24H: Final[int] = 6
 
-# ================= TIMEOUTS (para evitar errores de conexion) =================
-REQUEST_TIMEOUT = 60
-CONNECTION_TIMEOUT = 30
-READ_TIMEOUT = 30
+# ================= LÍMITE DE MISILES =================
+LIMITE_MISILES_24H: Final[int] = 1000
 
-# Recursos iniciales
-RECURSOS_INICIALES = {
-    "metal": 800,
-    "cristal": 500,
-    "deuterio": 0,
-    "nxt20": 0,
-    "energia": 50
+# ================= TIPOS DE MISIONES =================
+TIPOS_MISION: Final[Dict[str, str]] = {
+    "ataque": "⚔️ Ataque",
+    "ataque_sac": "⚔️ Ataque SAC",
+    "expedicion": "🛰️ Expedición",
+    "espionaje": "🕵️ Espionaje",
+    "transporte": "📦 Transporte",
+    "transporte_interno": "📦 Transporte Interno",
+    "despliegue": "🚀 Despliegue",
+    "despliegue_defensivo": "🛡️ Despliegue Defensivo",
+    "despliegue_interno": "🚀 Despliegue Interno"
 }
 
-# ================= CLASE CONFIG PARA SINCRONIZACIÓN CON GITHUB =================
-class Config:
-    # Identidad
-    VERSION = VERSION
-    TOKEN = TOKEN
-    ADMIN_USER_ID = ADMIN_USER_ID
-    ADMIN_USERNAME = ADMIN_USERNAME
+# ================= PROBABILIDADES DE EXPEDICIONES =================
+# 🔒 NOTA: la suma debe ser 1.0. Verificado abajo.
+PROBABILIDADES_EXPEDICION: Final[Dict[str, float]] = {
+    "explosion": 0.25,
+    "ataque_pirata": 0.15,
+    "perdidos": 0.20,
+    "recursos": 0.20,
+    "escombros": 0.15,
+    "materia_oscura": 0.05
+}
 
-    # Rutas
-    BASE_DIR = BASE_DIR
-    DATA_DIR = DATA_DIR
-    UNIVERSOS_DIR = UNIVERSOS_DIR
-    DB_PATH = os.path.join(BASE_DIR, "bot.db")
-    LOG_DIR = LOG_DIR
+# ================= ANCHO DE ANIMACION =================
+ANCHO_ANIMACION: Final[int] = 20
 
-    # Logging
-    LOG_LEVEL = "INFO"
+# ================= PESOS PARA PUNTOS DE GUERRA =================
+# 🔒 ATENCIÓN: duplicado en guerra.py. Mantener sincronizados.
+PESOS_NAVES_GUERRA: Final[Dict[str, int]] = {
+    "cazador_ligero": 30,
+    "cazador_pesado": 60,
+    "crucero": 120,
+    "nave_batalla": 240,
+    "acorazado": 360,
+    "destructor": 480,
+    "ejecutor": 1500,
+    "eclipse": 2500,
+    "vengador": 3500,
+    "leviatan": 5000,
+    "aniquilador": 7000,
+    "estrella_muerte": 12000,
+    "abantar": 35000,
+    "nave_carga_pequena": 18,
+    "nave_carga_grande": 36,
+    "reciclador": 48,
+    "sonda_espionaje": 6,
+    "satelite_solar": 12
+}
 
-    # Límites / configuración general
-    MAX_UNIVERSOS = MAX_UNIVERSOS
-    DURACION_SESION_HORAS = DURACION_SESION_HORAS
 
-    # Timeouts
-    REQUEST_TIMEOUT = REQUEST_TIMEOUT
-    CONNECTION_TIMEOUT = CONNECTION_TIMEOUT
-    READ_TIMEOUT = READ_TIMEOUT
+# ================= VALIDACIÓN DE INTEGRIDAD =================
+def _validar_config() -> None:
+    """
+    🔒 Ejecuta validaciones básicas al importar el módulo.
+    Si algo está mal, se logea (no crashea la app).
+    """
+    import logging
+    _log = logging.getLogger(__name__)
 
-    # Recursos iniciales
-    RECURSOS_INICIALES = RECURSOS_INICIALES
+    # Validar que las probabilidades sumen 1.0 (±0.01 de tolerancia)
+    suma = sum(PROBABILIDADES_EXPEDICION.values())
+    if abs(suma - 1.0) > 0.01:
+        _log.warning(
+            f"⚠️ [config misiones] PROBABILIDADES_EXPEDICION suma {suma} "
+            f"(esperado 1.0). Revisar."
+        )
+
+    # Validar tiempos positivos
+    for nombre, valor in [
+        ("MAX_COLA_SIZE_BASE", MAX_COLA_SIZE_BASE),
+        ("TIEMPO_MINIMO_VUELO", TIEMPO_MINIMO_VUELO),
+        ("TIEMPO_ESPIONAJE_IDA", TIEMPO_ESPIONAJE_IDA),
+        ("TIEMPO_ESPIONAJE_VUELTA", TIEMPO_ESPIONAJE_VUELTA),
+        ("LIMITE_ATAQUES_24H", LIMITE_ATAQUES_24H),
+        ("LIMITE_MISILES_24H", LIMITE_MISILES_24H),
+        ("ANCHO_ANIMACION", ANCHO_ANIMACION),
+    ]:
+        if not isinstance(valor, int) or valor <= 0:
+            _log.warning(f"⚠️ [config misiones] {nombre} inválido: {valor}")
+
+
+# Ejecutar validación al importar
+_validar_config()
+
 
 # ================= EXPORTAR =================
 __all__ = [
-    "TOKEN",
-    "ADMIN_USER_ID",
-    "ADMIN_USERNAME",
-    "VERSION",
-    "BASE_DIR",
-    "DATA_DIR",
-    "UNIVERSOS_DIR",
-    "LOG_DIR",
-    "MAX_UNIVERSOS",
-    "DURACION_SESION_HORAS",
-    "REQUEST_TIMEOUT",
-    "CONNECTION_TIMEOUT",
-    "READ_TIMEOUT",
-    "RECURSOS_INICIALES",
-    "Config",
+    # Archivos
+    "MISIONES_FLOTA_FILE",
+    "BAJAS_FLOTA_FILE",
+    "FLOTA_DESPLEGADA_FILE",
+    "FLOTA_ESTACIONADA_FILE",
+    "ESCOMBROS_FILE",
+    "INVITACIONES_SAC_FILE",
+    "SAC_ACTIVOS_FILE",
+    "ATAQUES_HISTORIAL_FILE",
+    "MISILES_HISTORIAL_FILE",
+    # Constantes
+    "MAX_COLA_SIZE_BASE",
+    "TIEMPO_MINIMO_VUELO",
+    # Espionaje
+    "TIEMPO_ESPIONAJE_IDA",
+    "TIEMPO_ESPIONAJE_VUELTA",
+    "TIEMPO_ESPIONAJE_TOTAL",
+    # Límites
+    "LIMITE_ATAQUES_24H",
+    "LIMITE_MISILES_24H",
+    # Tipos y probabilidades
+    "TIPOS_MISION",
+    "PROBABILIDADES_EXPEDICION",
+    # Visual
+    "ANCHO_ANIMACION",
+    # Guerra
+    "PESOS_NAVES_GUERRA",
 ]

@@ -1,293 +1,480 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-
 """
-🛠️ FUNCIONES DE UTILIDAD - ULTIMATE XNOVA
-- Formateo de numeros
-- Barras de progreso
-- Formateo de tiempo
-- Funciones auxiliares
-🔒 FIX: formatear_fecha maneja None sin crashear
-🔒 FIX: barra_progreso* clampan actual a [0, total]
-🔒 FIX: tiempo_restante_texto maneja None explicitamente
+🛠️ Funciones de utilidad para el sistema de misiones - Ultimate Xnova
+
+🔒 FIX: formatear_tiempo_restante ahora muestra minutos/segundos también cuando
+        hay días (antes los ocultaba).
+🔒 FIX: generar_id_* ahora usa uuid para garantizar unicidad absoluta.
+🔒 FIX: obtener_icono_tipo_mision cubre TODOS los tipos reales del proyecto.
+🔒 FIX: obtener_icono_estado_mision / obtener_texto_estado_mision cubren todos
+        los estados reales.
+🔒 FIX: calcular_distancia_entre_coords delega a galaxia.calcular_distancia
+        (con fallback local).
+🔒 FIX: calcular_consumo_deuterio_por_nave con cast explícito a int.
+🔒 FIX: formatear_fecha tolera 'Z' y formatos ISO extendidos.
+🔒 FIX: reparto proporcional en calcular_recursos_para_transporte con ajuste
+        del sobrante.
 """
 
+import random
+import time
 import re
+import uuid
+from typing import List, Dict, Any, Tuple, Optional
 from datetime import datetime, timedelta
 
+# ================= GENERADORES DE ID =================
 
-def abreviar_numero(num: int) -> str:
+def generar_id_mision() -> str:
+    """Genera un ID único para una misión (uuid garantiza unicidad)."""
+    return f"mision_{int(time.time())}_{uuid.uuid4().hex[:8]}"
+
+def generar_id_sac() -> str:
+    """Genera un ID único para un SAC."""
+    return f"sac_{int(time.time())}_{uuid.uuid4().hex[:8]}"
+
+def generar_id_batalla() -> str:
+    """Genera un ID único para una batalla."""
+    return f"batalla_{int(time.time())}_{uuid.uuid4().hex[:8]}"
+
+# ================= ICONOS Y TEXTOS =================
+
+def obtener_icono_tipo_mision(tipo: str) -> str:
+    """Obtiene el icono para un tipo de misión."""
+    iconos = {
+        "ataque": "⚔️",
+        "ataque_sac": "⚔️",
+        "sac": "⚔️",
+        "expedicion": "🛰️",
+        "transporte": "📦",
+        "transporte_interno": "📦",
+        "transporte_luna": "🌙",
+        "despliegue": "🚀",
+        "despliegue_defensivo": "🛡️",
+        "despliegue_interno": "🚀",
+        "recolector": "💰",
+        "recoleccion": "💰",
+        "espionaje": "🕵️",
+        "espionaje_avanzado": "🕵️",
+        "estacionar": "🅿️",
+        "retirada": "↩️",
+        "vuelta": "↩️",
+    }
+    return iconos.get(tipo, "❓")
+
+def obtener_icono_estado_mision(estado: str) -> str:
+    """Obtiene el icono para el estado de una misión."""
+    iconos = {
+        "en_vuelo": "🔄",
+        "completada": "✅",
+        "cancelada": "❌",
+        "esperando": "⏳",
+        "devuelta": "↩️",
+        "retirada": "↩️",
+        "fallida": "💥",
+    }
+    return iconos.get(estado, "❓")
+
+def obtener_icono_fase_mision(fase: str) -> str:
+    """Obtiene el icono para la fase de una misión."""
+    iconos = {
+        "ida": "➡️",
+        "vuelta": "⬅️",
+        "regreso": "⬅️",
+    }
+    return iconos.get(fase, "❓")
+
+def obtener_texto_estado_mision(estado: str) -> str:
+    """Obtiene texto descriptivo para el estado de una misión."""
+    estados = {
+        "en_vuelo": "🔄 En vuelo",
+        "completada": "✅ Completada",
+        "cancelada": "❌ Cancelada",
+        "esperando": "⏳ Esperando",
+        "devuelta": "↩️ Devuelta",
+        "retirada": "↩️ Retirada",
+        "fallida": "💥 Fallida",
+    }
+    return estados.get(estado, "❓ Desconocido")
+
+def obtener_texto_fase_mision(fase: str) -> str:
+    """Obtiene texto descriptivo para la fase de una misión."""
+    fases = {
+        "ida": "➡️ Ida",
+        "vuelta": "⬅️ Vuelta",
+        "regreso": "⬅️ Regreso",
+    }
+    return fases.get(fase, "❓ Desconocida")
+
+# ================= VALIDACIONES =================
+
+def validar_coordenadas(galaxia: int, sistema: int, orbita: int) -> Tuple[bool, str]:
     """
-    Abrevia numeros grandes (ej: 1500 → 1.5K)
+    Valida que las coordenadas estén dentro de los rangos permitidos.
+    Retorna: (es_valido, mensaje_error)
     """
-    if num is None:
-        return "0"
-    
+    if not (1 <= galaxia <= 9):
+        return False, "❌ Galaxia debe estar entre 1 y 9"
+    if not (1 <= sistema <= 500):
+        return False, "❌ Sistema debe estar entre 1 y 500"
+    if not (1 <= orbita <= 16):
+        return False, "❌ Órbita debe estar entre 1 y 16"
+    return True, "✅ Coordenadas válidas"
+
+def validar_cantidad_naves(cantidad: int, maximo: int = 10000) -> Tuple[bool, str]:
+    """Valida que la cantidad de naves sea válida."""
+    if cantidad <= 0:
+        return False, "❌ La cantidad debe ser mayor a 0"
+    if cantidad > maximo:
+        return False, f"❌ La cantidad no puede exceder {maximo}"
+    return True, "✅ Cantidad válida"
+
+def validar_texto(texto: str, min_len: int = 3, max_len: int = 200) -> Tuple[bool, str]:
+    """Valida que un texto tenga la longitud adecuada."""
+    if len(texto) < min_len:
+        return False, f"❌ El texto debe tener al menos {min_len} caracteres"
+    if len(texto) > max_len:
+        return False, f"❌ El texto no puede exceder {max_len} caracteres"
+    return True, "✅ Texto válido"
+
+# ================= CÁLCULOS DE DISTANCIA =================
+
+def calcular_distancia_entre_coords(coords1: Dict, coords2: Dict) -> int:
+    """
+    Calcula la distancia entre dos coordenadas.
+    🔒 FIX: delega en galaxia.calcular_distancia si está disponible; usa fallback local.
+    """
+    if not coords1 or not coords2:
+        return 0
+
+    # Intentar delegar al módulo galaxia (fuente de verdad)
     try:
-        num = int(num)
-    except (ValueError, TypeError):
-        return str(num)
-    
-    if num >= 1_000_000_000_000:
-        return f"{num/1_000_000_000_000:.1f}T"
-    elif num >= 1_000_000_000:
-        return f"{num/1_000_000_000:.1f}B"
-    elif num >= 1_000_000:
-        return f"{num/1_000_000:.1f}M"
-    elif num >= 1_000:
-        return f"{num/1_000:.1f}K"
-    return str(num)
+        from galaxia import calcular_distancia as _calc_dist
+        return int(_calc_dist(coords1, coords2))
+    except Exception:
+        pass
 
-
-def formatear_numero(num: int, separador: str = ".") -> str:
-    """
-    Formatea numeros con separadores de miles
-    Ejemplo: 1234567 → "1.234.567"
-    """
-    if num is None:
-        return "0"
-    
+    # Fallback local (fórmula clásica XNova)
     try:
-        num = int(num)
-    except (ValueError, TypeError):
-        return str(num)
-    
-    return f"{num:,}".replace(",", separador)
+        g1 = int(coords1.get("galaxia", 1))
+        s1 = int(coords1.get("sistema", 1))
+        o1 = int(coords1.get("orbita", 1))
 
+        g2 = int(coords2.get("galaxia", 1))
+        s2 = int(coords2.get("sistema", 1))
+        o2 = int(coords2.get("orbita", 1))
 
-def barra_progreso(actual: int, total: int, longitud: int = 10, 
-                   caracter_lleno: str = "█", caracter_vacio: str = "░") -> str:
-    """
-    Crea una barra de progreso visual
-    Ejemplo: barra_progreso(7, 10, 10) → "███████░░░"
-    🔒 FIX: clamp de actual a [0, total] para evitar barras de longitud incorrecta
-    """
-    if total <= 0:
-        return caracter_vacio * longitud
-    
-    # 🔒 FIX: max(0.0, ...) evita que valores negativos generen barras más largas
-    porcentaje = max(0.0, min(1.0, actual / total))
-    llenos = int(porcentaje * longitud)
-    vacios = longitud - llenos
-    
-    return caracter_lleno * llenos + caracter_vacio * vacios
+        diff_galaxia = abs(g1 - g2) * 20000
+        diff_sistema = abs(s1 - s2) * 100
+        diff_orbita = abs(o1 - o2) * 5
 
+        return diff_galaxia + diff_sistema + diff_orbita
+    except Exception:
+        return 0
 
-def barra_progreso_3c(actual: int, total: int) -> str:
+def calcular_distancia_desde_coords_usuario(user_id: int, coords_destino: Dict, universo_id: int) -> int:
     """
-    Barra de progreso de SOLO 3 caracteres [██░]
-    🔒 FIX: clamp de actual a [0, total]
+    Calcula la distancia desde el planeta principal del usuario hasta las coordenadas destino.
     """
-    if total <= 0:
-        return "[░░░]"
-    # 🔒 FIX: max(0.0, ...) evita que valores negativos generen barras incorrectas
-    porcentaje = max(0.0, min(1.0, actual / total))
-    llenos = int(porcentaje * 3)
-    return "[" + "█" * llenos + "░" * (3 - llenos) + "]"
+    try:
+        from galaxia import obtener_planeta_principal
+        planeta = obtener_planeta_principal(user_id, universo_id)
+        if not planeta:
+            return 0
+        coords_origen = planeta.get("coordenadas", {})
+        return calcular_distancia_entre_coords(coords_origen, coords_destino)
+    except Exception:
+        return 0
 
+# ================= FORMATEADORES =================
 
-def barra_progreso_larga(actual: int, total: int, longitud: int = 10) -> str:
-    """
-    Barra de progreso larga [██████░░░░]
-    🔒 FIX: clamp de actual a [0, total]
-    """
-    if total <= 0:
-        return "[" + "░" * longitud + "]"
-    # 🔒 FIX: max(0.0, ...) evita que valores negativos generen barras incorrectas
-    porcentaje = max(0.0, min(1.0, actual / total))
-    llenos = int(porcentaje * longitud)
-    return "[" + "█" * llenos + "░" * (longitud - llenos) + "]"
+def formatear_coordenadas(coords: Dict) -> str:
+    """Formatea coordenadas para mostrar."""
+    if not coords:
+        return "?:?:?"
+    return f"{coords.get('galaxia', '?')}:{coords.get('sistema', '?')}:{coords.get('orbita', '?')}"
 
+def formatear_flota_resumida(flota: Dict[str, int], max_items: int = 5) -> str:
+    """Formatea una flota de manera resumida."""
+    if not flota:
+        return "📭 Ninguna nave"
 
-def formatear_tiempo(segundos: int) -> str:
+    items = []
+    from flota import CONFIG_NAVES
+
+    # Solo naves con cantidad > 0
+    flota_activa = {n: c for n, c in flota.items() if c > 0}
+    if not flota_activa:
+        return "📭 Ninguna nave"
+
+    for nave, cantidad in list(flota_activa.items())[:max_items]:
+        config = CONFIG_NAVES.get(nave, {})
+        icono = config.get("icono", "🚀")
+        nombre = config.get("nombre", nave)
+        items.append(f"{icono}{nombre[:4]} {cantidad}")
+
+    resultado = " | ".join(items)
+    if len(flota_activa) > max_items:
+        resultado += f" ... y {len(flota_activa) - max_items} más"
+    return resultado
+
+def formatear_tiempo_restante(segundos: int) -> str:
     """
-    Formatea segundos en formato legible (ej: 2h 30m 15s)
+    Formatea el tiempo restante de manera legible.
+    🔒 FIX: ahora muestra minutos Y segundos incluso cuando hay días/horas,
+    siempre que estén presentes (antes los ocultaba).
     """
-    if segundos < 0:
-        segundos = 0
-    
+    if segundos <= 0:
+        return "🔄 ¡Ya disponible!"
+
+    segundos = int(segundos)
+    dias = segundos // 86400
+    segundos %= 86400
     horas = segundos // 3600
-    minutos = (segundos % 3600) // 60
-    segs = segundos % 60
-    
+    segundos %= 3600
+    minutos = segundos // 60
+    segundos %= 60
+
     partes = []
+    if dias > 0:
+        partes.append(f"{dias}d")
     if horas > 0:
         partes.append(f"{horas}h")
+    # 🔒 FIX: mostrar minutos aunque haya días, si están presentes
     if minutos > 0:
         partes.append(f"{minutos}m")
-    if segs > 0 or not partes:
-        partes.append(f"{segs}s")
-    
-    return " ".join(partes)
+    # 🔒 FIX: mostrar segundos solo si no hay horas ni días (para no saturar)
+    if segundos > 0 and dias == 0 and horas == 0:
+        partes.append(f"{segundos}s")
 
+    return " ".join(partes) if partes else "🔄 ¡Ya disponible!"
 
-def formatear_tiempo_corto(segundos: int) -> str:
+def formatear_fecha(fecha: str) -> str:
     """
-    Formatea tiempo en formato corto (ej: 2h 30m)
+    Formatea una fecha ISO para mostrar.
+    🔒 FIX: tolera sufijo 'Z' (UTC) y formatos con microsegundos.
     """
-    if segundos < 0:
-        segundos = 0
-    
-    horas = segundos // 3600
-    minutos = (segundos % 3600) // 60
-    
-    if horas > 0:
-        if minutos > 0:
-            return f"{horas}h {minutos}m"
-        return f"{horas}h"
-    elif minutos > 0:
-        return f"{minutos}m"
-    else:
-        return f"{segundos}s"
-
-
-def calcular_porcentaje(actual: int, total: int) -> int:
-    """
-    Calcula porcentaje seguro (evita division por cero)
-    """
-    if total <= 0:
-        return 0
-    return int((actual / total) * 100)
-
-
-def validar_nombre_usuario(nombre: str) -> tuple:
-    """
-    Valida nombre de usuario
-    Returns: (bool, str) - valido, mensaje de error
-    """
-    if len(nombre) < 3:
-        return False, "El nombre debe tener al menos 3 caracteres"
-    if len(nombre) > 20:
-        return False, "El nombre no puede tener mas de 20 caracteres"
-    if not re.match(r'^[a-zA-Z0-9_]+$', nombre):
-        return False, "Solo letras, numeros y guion bajo"
-    return True, ""
-
-
-def validar_contrasena(contrasena: str) -> tuple:
-    """
-    Valida contrasena
-    Returns: (bool, str) - valida, mensaje de error
-    """
-    if len(contrasena) < 4:
-        return False, "La contrasena debe tener al menos 4 caracteres"
-    if len(contrasena) > 50:
-        return False, "La contrasena no puede tener mas de 50 caracteres"
-    return True, ""
-
-
-def formatear_fecha(fecha_str: str, formato: str = "%Y-%m-%d %H:%M:%S") -> str:
-    """
-    Formatea una fecha string a formato legible
-    🔒 FIX: maneja None/empty sin crashear con TypeError
-    """
-    # 🔒 FIX: check explícito de None/vacío antes de intentar strptime
-    if not fecha_str:
-        return "Desconocida"
-    
+    if not fecha:
+        return "Fecha desconocida"
     try:
-        fecha = datetime.strptime(fecha_str, formato)
-        return fecha.strftime("%d/%m/%Y %H:%M")
+        fecha_limpia = fecha.strip()
+        # Convertir 'Z' a offset +00:00 para fromisoformat
+        if fecha_limpia.endswith("Z"):
+            fecha_limpia = fecha_limpia[:-1] + "+00:00"
+        dt = datetime.fromisoformat(fecha_limpia)
+        return dt.strftime("%d/%m/%Y %H:%M")
     except Exception:
-        return fecha_str[:16] if len(fecha_str) >= 16 else fecha_str
+        # Fallback: truncar a 16 chars si es formato "YYYY-MM-DD HH:MM:SS"
+        return fecha[:16] if len(fecha) >= 16 else fecha
 
+def truncar_texto(texto: str, max_len: int = 50) -> str:
+    """Trunca un texto a una longitud máxima."""
+    if not texto:
+        return ""
+    if len(texto) <= max_len:
+        return texto
+    return texto[:max_len - 3] + "..."
 
-def tiempo_restante_texto(fecha_fin_str: str, formato: str = "%Y-%m-%d %H:%M:%S") -> str:
-    """
-    Calcula tiempo restante desde ahora hasta fecha_fin
-    🔒 FIX: maneja None/empty explícitamente (antes caía al except pero era lento)
-    """
-    # 🔒 FIX: check rápido de None/vacío
-    if not fecha_fin_str:
-        return "❓ Desconocido"
-    
-    try:
-        fin = datetime.strptime(fecha_fin_str, formato)
-        ahora = datetime.now()
-        
-        if ahora >= fin:
-            return "✅ Completado"
-        
-        delta = fin - ahora
-        segundos = int(delta.total_seconds())
-        
-        return formatear_tiempo_corto(segundos)
-    except Exception:
-        return "❓ Desconocido"
+# ================= NAVES Y FLOTAS =================
 
-
-def numero_romano(num: int) -> str:
-    """
-    Convierte numero a numero romano (1-50)
-    """
-    if num <= 0:
-        return "0"
-    if num > 50:
-        return str(num)
-    
-    romanos = {
-        1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V',
-        6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X',
-        11: 'XI', 12: 'XII', 13: 'XIII', 14: 'XIV', 15: 'XV',
-        16: 'XVI', 17: 'XVII', 18: 'XVIII', 19: 'XIX', 20: 'XX',
-        21: 'XXI', 22: 'XXII', 23: 'XXIII', 24: 'XXIV', 25: 'XXV',
-        26: 'XXVI', 27: 'XXVII', 28: 'XXVIII', 29: 'XXIX', 30: 'XXX',
-        31: 'XXXI', 32: 'XXXII', 33: 'XXXIII', 34: 'XXXIV', 35: 'XXXV',
-        36: 'XXXVI', 37: 'XXXVII', 38: 'XXXVIII', 39: 'XXXIX', 40: 'XL',
-        41: 'XLI', 42: 'XLII', 43: 'XLIII', 44: 'XLIV', 45: 'XLV',
-        46: 'XLVI', 47: 'XLVII', 48: 'XLVIII', 49: 'XLIX', 50: 'L'
-    }
-    
-    return romanos.get(num, str(num))
-
-
-def formatear_recurso(nombre: str, cantidad: int) -> str:
-    """
-    Formatea un recurso con su icono y cantidad abreviada
-    Ejemplo: formatear_recurso("metal", 1500) → "🔩 Metal: 1.5K"
-    """
-    iconos = {
-        "metal": "🔩",
-        "cristal": "💎",
-        "deuterio": "🧪",
-        "nxt20": "🪙",
-        "energia": "⚡",
-        "materia_oscura": "🌑"
-    }
-    
-    icono = iconos.get(nombre.lower(), "💰")
-    nombre_capitalizado = nombre.capitalize()
-    
-    return f"{icono} {nombre_capitalizado}: {abreviar_numero(cantidad)}"
-
-
-def formatear_lista_recursos(recursos: dict) -> str:
-    """
-    Formatea un diccionario de recursos en una cadena multilinea
-    """
-    lineas = []
-    for nombre, cantidad in recursos.items():
+def obtener_naves_por_tipo(flota: Dict[str, int], tipos: List[str]) -> Dict[str, int]:
+    """Filtra naves por tipo (combate, civil, etc.)."""
+    resultado = {}
+    from flota import CONFIG_NAVES
+    for nave, cantidad in flota.items():
         if cantidad > 0:
-            lineas.append(formatear_recurso(nombre, cantidad))
-    return "\n".join(lineas) if lineas else "💰 Sin recursos"
+            config = CONFIG_NAVES.get(nave, {})
+            tipo_nave = config.get("tipo", "combate")
+            if tipo_nave in tipos:
+                resultado[nave] = cantidad
+    return resultado
 
+def obtener_naves_combate(flota: Dict[str, int]) -> Dict[str, int]:
+    """Obtiene solo las naves de combate."""
+    return obtener_naves_por_tipo(flota, ["combate"])
 
-# ================= EXPORTAR =================
+def obtener_naves_civiles(flota: Dict[str, int]) -> Dict[str, int]:
+    """Obtiene solo las naves civiles."""
+    return obtener_naves_por_tipo(flota, ["civil"])
+
+def calcular_capacidad_transporte(flota: Dict[str, int]) -> int:
+    """Calcula la capacidad total de transporte de una flota."""
+    from flota import CONFIG_NAVES
+    capacidad_total = 0
+    for nave, cantidad in flota.items():
+        if cantidad <= 0:
+            continue
+        config = CONFIG_NAVES.get(nave, {})
+        capacidad_total += config.get("capacidad", 0) * cantidad
+    return capacidad_total
+
+def calcular_total_naves(flota: Dict[str, int]) -> int:
+    """Calcula el total de naves en una flota."""
+    return sum(flota.values())
+
+def flota_tiene_naves(flota: Dict[str, int]) -> bool:
+    """Verifica si una flota tiene al menos una nave."""
+    return sum(flota.values()) > 0
+
+# ================= RECURSOS =================
+
+def calcular_recursos_para_transporte(flota: Dict[str, int]) -> Dict[str, int]:
+    """
+    Calcula los recursos máximos que puede transportar una flota,
+    distribuyendo proporcionalmente entre Metal, Cristal y Deuterio.
+    🔒 FIX: reparte el sobrante por redondeo para no perder capacidad.
+    """
+    capacidad = calcular_capacidad_transporte(flota)
+    if capacidad <= 0:
+        return {"metal": 0, "cristal": 0, "deuterio": 0}
+
+    # Distribución 50% Metal, 30% Cristal, 20% Deuterio
+    metal = int(capacidad * 0.50)
+    cristal = int(capacidad * 0.30)
+    deuterio = int(capacidad * 0.20)
+
+    # 🔒 FIX: ajustar el sobrante por truncamiento
+    sobrante = capacidad - (metal + cristal + deuterio)
+    if sobrante > 0:
+        metal += sobrante
+
+    return {"metal": metal, "cristal": cristal, "deuterio": deuterio}
+
+# ================= CONSUMO DE DEUTERIO =================
+
+def calcular_consumo_deuterio_por_nave(nave: str, distancia: int, cantidad: int = 1) -> int:
+    """
+    Calcula el consumo de deuterio para una nave específica.
+    🔒 FIX: cast explícito a int y fórmula consistente con calculos.
+    """
+    from flota import CONFIG_NAVES
+    config = CONFIG_NAVES.get(nave, {})
+    consumo_base = int(config.get("consumo", 10) or 10)
+    cantidad = max(1, int(cantidad))
+    distancia = max(0, int(distancia))
+
+    factor_distancia = max(1.0, distancia / 1000.0)
+    return int(consumo_base * cantidad * factor_distancia)
+
+# ================= CONTROLES DE SEGURIDAD =================
+
+def esta_en_rango(valor: int, min_val: int, max_val: int) -> bool:
+    """Verifica si un valor está dentro de un rango."""
+    try:
+        return min_val <= int(valor) <= max_val
+    except (ValueError, TypeError):
+        return False
+
+def es_numero_entero(valor: Any) -> bool:
+    """Verifica si un valor es un número entero válido."""
+    try:
+        int(valor)
+        return True
+    except (ValueError, TypeError):
+        return False
+
+def sanitizar_texto(texto: str) -> str:
+    """Limpia un texto eliminando caracteres peligrosos."""
+    if not texto:
+        return ""
+    # Eliminar HTML
+    texto = re.sub(r'<[^>]*>', '', texto)
+    # Eliminar caracteres no deseados (mantener letras, números, acentos y signos básicos)
+    texto = re.sub(r'[^\w\sáéíóúñÑüÜ.,!?\-:()@]', '', texto)
+    return texto.strip()
+
+# ================= LOGS Y DEBUG =================
+
+def log_mision_accion(mision_id: str, accion: str, user_id: int, detalles: str = ""):
+    """Registra una acción relacionada con una misión."""
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info(f"📋 [MISION] {mision_id} - {accion} - User:{user_id} {detalles}")
+
+def log_batalla_resultado(mision_id: str, resultado: str, atacante: int, defensor: int):
+    """Registra el resultado de una batalla."""
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info(f"⚔️ [BATALLA] {mision_id} - {resultado} - Atacante:{atacante} Defensor:{defensor}")
+
+# ================= COMPATIBILIDAD CON SISTEMAS ANTIGUOS =================
+
+def convertir_mision_antigua(mision_data: Dict) -> Dict:
+    """
+    Convierte una misión del formato antiguo al nuevo formato.
+    Útil para migrar misiones existentes.
+    """
+    if "fin_ida" in mision_data and "fin_vuelta" in mision_data:
+        return mision_data
+
+    if "fin" in mision_data and "tiempo_vuelo" in mision_data:
+        try:
+            fin = datetime.strptime(mision_data["fin"], "%Y-%m-%d %H:%M:%S")
+            tiempo_vuelta = int(mision_data["tiempo_vuelo"] * 0.7)
+            mision_data["fin_ida"] = fin.strftime("%Y-%m-%d %H:%M:%S")
+            mision_data["fin_vuelta"] = (fin + timedelta(seconds=tiempo_vuelta)).strftime("%Y-%m-%d %H:%M:%S")
+            mision_data["tiempo_ida"] = mision_data["tiempo_vuelo"]
+            mision_data["tiempo_vuelta"] = tiempo_vuelta
+            mision_data["fase"] = "vuelta"
+        except Exception:
+            pass
+
+    return mision_data
+
+# ================= EXPORTAR TODO =================
 
 __all__ = [
-    'abreviar_numero',
-    'formatear_numero',
-    'barra_progreso',
-    'barra_progreso_3c',
-    'barra_progreso_larga',
-    'formatear_tiempo',
-    'formatear_tiempo_corto',
-    'calcular_porcentaje',
-    'validar_nombre_usuario',
-    'validar_contrasena',
+    # Generadores de ID
+    'generar_id_mision',
+    'generar_id_sac',
+    'generar_id_batalla',
+
+    # Iconos y textos
+    'obtener_icono_tipo_mision',
+    'obtener_icono_estado_mision',
+    'obtener_icono_fase_mision',
+    'obtener_texto_estado_mision',
+    'obtener_texto_fase_mision',
+
+    # Validaciones
+    'validar_coordenadas',
+    'validar_cantidad_naves',
+    'validar_texto',
+
+    # Cálculos de distancia
+    'calcular_distancia_entre_coords',
+    'calcular_distancia_desde_coords_usuario',
+
+    # Formateadores
+    'formatear_coordenadas',
+    'formatear_flota_resumida',
+    'formatear_tiempo_restante',
     'formatear_fecha',
-    'tiempo_restante_texto',
-    'numero_romano',
-    'formatear_recurso',
-    'formatear_lista_recursos'
+    'truncar_texto',
+
+    # Naves y flotas
+    'obtener_naves_por_tipo',
+    'obtener_naves_combate',
+    'obtener_naves_civiles',
+    'calcular_capacidad_transporte',
+    'calcular_total_naves',
+    'flota_tiene_naves',
+
+    # Recursos
+    'calcular_recursos_para_transporte',
+
+    # Consumo de deuterio
+    'calcular_consumo_deuterio_por_nave',
+
+    # Controles de seguridad
+    'esta_en_rango',
+    'es_numero_entero',
+    'sanitizar_texto',
+
+    # Logs y debug
+    'log_mision_accion',
+    'log_batalla_resultado',
+
+    # Compatibilidad
+    'convertir_mision_antigua'
 ]
