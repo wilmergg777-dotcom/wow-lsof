@@ -4445,7 +4445,7 @@ INSERT INTO `%PREFIX%tasks_catalog`
 (`id`, `code`, `title`, `description`, `type`, `action`, `target_amount`, `reward_type`, `reward_amount`, `external_url`, `icon`, `sort_order`, `is_active`, `created_at`)
 VALUES
 (1, 'telegram_join', 'Unirse al Grupo de Telegram', 'Vincula tu cuenta de Telegram y Ãºnete a nuestro grupo oficial para estar al dÃ­a de todo.', 'once', 'telegram_join', 1, 'darkmatter', 200, 'https://t.me/+FwdrSAJU5rA5Yzcx', 'telegram', 1, 1, 1790171124),
-(2, 'whatsapp_join', 'Unirse al Grupo de WhatsApp', 'Ãšnete a nuestro grupo oficial de WhatsApp para recibir noticias y soporte.', 'once', 'whatsapp_join', 1, 'darkmatter', 200, 'https://chat.whatsapp.com/D50zNdaNu0n2JxqxtBmKiK', 'whatsapp', 2, 1, 1790171124),
+(2, 'whatsapp_join', 'Unirse a la Comunidad Oficial de WhatsApp', 'Únete a nuestra comunidad oficial de WhatsApp para soporte directo, eventos y estar al día con la comunidad.', 'once', 'whatsapp_join', 1, 'darkmatter', 250, 'https://chat.whatsapp.com/D50zNdaNu0n2JxqxtBmKiK', 'whatsapp', 2, 1, 1790171124),
 (3, 'telegram_link', 'Vincular con el Bot de Telegram', 'Vincula tu cuenta con nuestro bot oficial. Sin este paso, no podrÃ¡s operar en el Banco ni en el Mercado Negro.', 'once', 'telegram_link', 1, 'darkmatter', 100, 'https://t.me/Astrals_IO_bot', 'telegram_link', 3, 1, 1790171124);
 
 -- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•

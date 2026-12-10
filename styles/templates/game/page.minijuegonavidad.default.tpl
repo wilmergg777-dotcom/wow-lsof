@@ -250,6 +250,14 @@
 /* cara: tapete azul noche tras la ilustración */
 .astronavidad_card_front {
     background-color: #0a1626;
+    /* v7.34 — FIX: sin background-size/position el navegador pintaba la
+       imagen a tamaño NATURAL (1248x832) dentro de una carta de ~90px y
+       solo se veía la esquina superior izquierda (fondo oscuro de la escena
+       → cartas "negras"). Ahora la imagen cubre la carta y queda centrada:
+       los jugadores ven el objeto completo para encontrar las parejas. */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     transform: rotateY(180deg);
 }
 .astronavidad_card.matched .astronavidad_card_front {
@@ -376,6 +384,16 @@
     /* v2.4.36: el reverso ya no carga reverso.png (se veía recortado y
        descentrado en las cartas); se dibuja por código, imposible de romper */
     var SVG_REVERSO = '<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"> <defs> <radialGradient id="anr_glow" cx="50%" cy="50%" r="55%"> <stop offset="0" stop-color="rgba(247,215,116,0.16)"/><stop offset="1" stop-color="rgba(247,215,116,0)"/> </radialGradient> <linearGradient id="anr_gold" x1="0" y1="0" x2="0" y2="1"> <stop offset="0" stop-color="#f7d774"/><stop offset=".5" stop-color="#dcae44"/><stop offset="1" stop-color="#b8862b"/> </linearGradient> <filter id="anr_soft" x="-40%" y="-40%" width="180%" height="180%"> <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge> </filter> </defs> <rect width="300" height="200" fill="url(#anr_glow)"/> <rect x="8" y="8" width="284" height="184" rx="9" fill="none" stroke="url(#anr_gold)" stroke-width="2.4"/> <rect x="15" y="15" width="270" height="170" rx="6" fill="none" stroke="url(#anr_gold)" stroke-width="1" opacity=".65"/> <g stroke="url(#anr_gold)" stroke-width="1.6" fill="none" opacity=".9"> <path d="M26 34 q0 -10 10 -10"/><path d="M274 34 q0 -10 -10 -10"/> <path d="M26 166 q0 10 10 10"/><path d="M274 166 q0 10 -10 10"/> </g> <g fill="url(#anr_gold)" opacity=".95"> <circle cx="36" cy="24" r="1.8"/><circle cx="264" cy="24" r="1.8"/> <circle cx="36" cy="176" r="1.8"/><circle cx="264" cy="176" r="1.8"/> <circle cx="150" cy="26" r="1.5"/><circle cx="150" cy="174" r="1.5"/> </g> <g filter="url(#anr_soft)" stroke="url(#anr_gold)" stroke-width="2.6" stroke-linecap="round" fill="none"> <g><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(60 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(120 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(180 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(240 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> <g transform="rotate(300 150 100)"><path d="M150 100 L150 46"/><path d="M150 84 L140 74"/><path d="M150 84 L160 74"/><path d="M150 67 L142 59"/><path d="M150 67 L158 59"/><path d="M150 43 l3.6 4.2 -3.6 4.2 -3.6 -4.2 z" fill="url(#anr_gold)" stroke="none"/></g> </g> <circle cx="150" cy="100" r="6.5" fill="url(#anr_gold)"/> <circle cx="150" cy="100" r="3" fill="#fff3d0"/> <g stroke="rgba(247,215,116,0.55)" stroke-width="1.3" stroke-linecap="round" fill="none"> <g transform="translate(66 52) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> <g transform="translate(234 52) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> <g transform="translate(66 148) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> <g transform="translate(234 148) scale(.85)"><path d="M0 -7 V7"/><path d="M-6 -3.5 L6 3.5"/><path d="M-6 3.5 L6 -3.5"/><path d="M-3.5 -6 L3.5 6"/><path d="M-3.5 6 L3.5 -6"/></g> </g> <g transform="translate(150 17)"><path d="M0 0 q-7 -6 -13 -1 q-6 5 2 8 q7 3 11 -7 z" fill="#2f9e44" stroke="#1e7a33" stroke-width="1"/><path d="M0 0 q7 -6 13 -1 q6 5 -2 8 q-7 3 -11 -7 z" fill="#37b24d" stroke="#1e7a33" stroke-width="1"/><circle cx="-3.5" cy="2" r="2.6" fill="#e03131"/><circle cx="1.5" cy="3.5" r="2.6" fill="#f03e3e"/><circle cx="3" cy="-.5" r="2.4" fill="#c92a2a"/></g> <g transform="translate(150 183) rotate(180)"><path d="M0 0 q-7 -6 -13 -1 q-6 5 2 8 q7 3 11 -7 z" fill="#2f9e44" stroke="#1e7a33" stroke-width="1"/><path d="M0 0 q7 -6 13 -1 q6 5 -2 8 q-7 3 -11 -7 z" fill="#37b24d" stroke="#1e7a33" stroke-width="1"/><circle cx="-3.5" cy="2" r="2.6" fill="#e03131"/><circle cx="1.5" cy="3.5" r="2.6" fill="#f03e3e"/><circle cx="3" cy="-.5" r="2.4" fill="#c92a2a"/></g> </svg>';
+
+    // v7.34 — Precarga de las 10 caras: sin esto, el primer volteo de cada
+    // pareja descargaba ~500KB al instante y la carta se veía NEGRA un
+    // instante (background-color) mientras llegaba la imagen.
+    (function precargarCartas() {
+        for (var pk in IMAGES) {
+            var imgPk = new Image();
+            imgPk.src = IMAGES[pk];
+        }
+    })();
 
     // Copiado exactamente del Topo: cooldownTimer dentro de gameState
     var gameState = {
