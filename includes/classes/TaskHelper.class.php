@@ -58,6 +58,25 @@ class TaskHelper
         $prefix = self::prefix();
         $db = Database::get();
 
+        /* v7.36 — Auto-instalacion de la tarea de la comunidad de WhatsApp.
+           Petición del propietario: debe aparecer SOLO con copiar este archivo
+           (sin ejecutar SQL). Idempotente: si la tarea ya existe con el mismo
+           contenido, no cambia nada. Recompensa 250 MO (darkmatter). */
+        try {
+            $db->insert("INSERT INTO `" . $prefix . "tasks_catalog`
+                (`code`, `title`, `description`, `type`, `action`, `target_amount`, `reward_type`, `reward_amount`, `external_url`, `icon`, `sort_order`, `is_active`, `created_at`)
+                VALUES
+                ('whatsapp_join', 'Unirse a la Comunidad Oficial de WhatsApp',
+                 'Únete a nuestra comunidad oficial de WhatsApp para soporte directo, eventos y estar al día con la comunidad.',
+                 'once', 'whatsapp_join', 1, 'darkmatter', 250,
+                 'https://chat.whatsapp.com/D50zNdaNu0n2JxqxtBmKiK', 'whatsapp', 4, 1, :ts)
+                ON DUPLICATE KEY UPDATE
+                 `reward_amount` = 250,
+                 `external_url`  = 'https://chat.whatsapp.com/D50zNdaNu0n2JxqxtBmKiK',
+                 `is_active`     = 1",
+                array(':ts' => time()));
+        } catch (Exception $e) { /* silencioso: si la tabla no existe, sigue el flujo normal */ }
+
         $tasks = $db->select("SELECT * FROM `" . $prefix . "tasks_catalog` WHERE `is_active` = 1 ORDER BY `sort_order` ASC");
         $progressRows = $db->select("SELECT * FROM `" . $prefix . "users_tasks` WHERE `user_id` = :uid", [':uid' => $userId]);
 

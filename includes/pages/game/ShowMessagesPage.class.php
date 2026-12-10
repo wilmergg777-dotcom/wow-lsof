@@ -305,10 +305,23 @@ class ShowMessagesPage extends AbstractGamePage
         $out = array();
         if ($rows) {
             foreach ($rows as $r) {
+                /* v7.36 — Las campanas del admin (tipo 100) se guardan con
+                   <span class="admin">...</span>; el panel debe mostrarlas como
+                   los demás mensajes: texto plano sin etiquetas visibles. Se
+                   limpia ADEMÁS en el JS del header por si el navegador tiene
+                   el script viejo en caché. */
+                $subject = $r['message_subject'];
+                $from    = $r['message_from'];
+                if ((int)$r['message_type'] === 100) {
+                    $subject = trim(preg_replace('/\s+/u', ' ',
+                        strip_tags(htmlspecialchars_decode($subject, ENT_QUOTES))));
+                    $from    = trim(preg_replace('/\s+/u', ' ',
+                        strip_tags(htmlspecialchars_decode($from, ENT_QUOTES))));
+                }
                 $out[] = array(
                     'id'     => (int)$r['message_id'],
-                    'from'   => $r['message_from'],
-                    'subject'=> $r['message_subject'],
+                    'from'   => $from,
+                    'subject'=> $subject,
                     'type'   => (int)$r['message_type'],
                     'unread' => (int)$r['message_unread'],
                     'time'   => $this->relTime((int)$r['message_time']),
