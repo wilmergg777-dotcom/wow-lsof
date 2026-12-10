@@ -312,7 +312,12 @@ class ShowMessagesPage extends AbstractGamePage
                    el script viejo en caché. */
                 $subject = $r['message_subject'];
                 $from    = $r['message_from'];
-                if ((int)$r['message_type'] === 100) {
+                /* v7.37 — No solo el tipo 100: el formulario del admin
+                   (ShowSendMessagesPage) envía con tipo 50 y también guarda
+                   <span class="admin">. Se limpia cualquier mensaje que
+                   traiga <span en el asunto o el remitente. */
+                if ((int)$r['message_type'] === 100 || (int)$r['message_type'] === 50
+                    || strpos($subject, '<span') !== false || strpos($from, '<span') !== false) {
                     $subject = trim(preg_replace('/\s+/u', ' ',
                         strip_tags(htmlspecialchars_decode($subject, ENT_QUOTES))));
                     $from    = trim(preg_replace('/\s+/u', ' ',

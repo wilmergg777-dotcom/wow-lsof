@@ -837,7 +837,10 @@
             /* v7.23: las campanas del ADMIN (tipo 100) llevan HTML propio
                (<span class="admin">...) y se pintan tal cual; los mensajes
                entre jugadores siguen escapados (anti-XSS) */
-            var ad = (parseInt(r.type, 10) === 100);
+            /* v7.37 — tipo 50 (envío del admin) o cualquier texto con
+               <span guardado → texto plano igual que los demás mensajes */
+            var ad = (parseInt(r.type, 10) === 100 || parseInt(r.type, 10) === 50 ||
+                      unesc(r.subject).indexOf('<span') !== -1 || unesc(r.from).indexOf('<span') !== -1);
             if (ad) { r.subject = textoPlano(r.subject); r.from = textoPlano(r.from); }
             html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages&mid=' + parseInt(r.id, 10) + '">' +
                         '<span class="bp_ico">' + ico + '</span>' +
