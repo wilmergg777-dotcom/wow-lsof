@@ -188,6 +188,28 @@
 .bell_panel_list { max-height: 320px !important; overflow-y: auto !important; }
 .bell_panel_list::-webkit-scrollbar { width: 6px !important; }
 .bell_panel_list::-webkit-scrollbar-thumb { background: #334155 !important; border-radius: 3px !important; }
+/* ─── v7.35: panel blindado en PC y móvil ─────────────────────────
+   En PC los ítems no quedaban apilados y el icono salía a la derecha
+   con el texto debajo. Con esto la lista ES una columna (cada mensaje
+   debajo del otro) y cada ítem ES una fila: icono SVG a la IZQUIERDA
+   y el texto a su lado, en la misma línea, siempre. */
+.bell_panel_list {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+}
+.bell_panel_item {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+}
+.bell_panel_item .bp_ico { order: 1 !important; }
+.bell_panel_item .bp_txt { order: 2 !important; }
+.bell_panel_item .bp_time { order: 3 !important; margin-left: 8px !important; }
 .bell_panel_item {
         display: flex !important;
         align-items: center !important;
@@ -789,6 +811,18 @@
         return t.value;
     }
 
+    /* v7.35 (petición del propietario): las campanas del admin (tipo 100)
+       llegan de la BD con etiquetas <span class="admin">...</span> dentro del
+       asunto y del remitente. Se muestran IGUAL que los demás mensajes:
+       texto plano y limpio, sin etiquetas visibles ni formato especial.
+       (unesc una vez → quitar etiquetas → escapar como cualquier mensaje) */
+    function textoPlano(s) {
+        var x = unesc(s);
+        x = x.replace(/<[^>]*>/g, ' ');
+        x = x.replace(/\s+/g, ' ').trim();
+        return x;
+    }
+
     function renderItems(rows) {
         if (!rows || !rows.length) {
             list.innerHTML = '<div class="bell_panel_empty">No tienes mensajes nuevos.</div>';
@@ -804,10 +838,10 @@
                (<span class="admin">...) y se pintan tal cual; los mensajes
                entre jugadores siguen escapados (anti-XSS) */
             var ad = (parseInt(r.type, 10) === 100);
-            if (ad) { r.subject = unesc(r.subject); r.from = unesc(r.from); }
+            if (ad) { r.subject = textoPlano(r.subject); r.from = textoPlano(r.from); }
             html += '<a class="bell_panel_item' + (r.unread ? ' unread' : '') + '" href="game.php?page=messages&mid=' + parseInt(r.id, 10) + '">' +
                         '<span class="bp_ico">' + ico + '</span>' +
-                        '<span class="bp_txt"><b>' + (ad ? r.subject : esc(r.subject)) + '</b><span>' + (ad ? r.from : esc(r.from)) + '</span></span>' +
+                        '<span class="bp_txt"><b>' + esc(r.subject) + '</b><span>' + esc(r.from) + '</span></span>' +
                         '<span class="bp_time">' + esc(r.time) + '</span>' +
                     '</a>';
         }
