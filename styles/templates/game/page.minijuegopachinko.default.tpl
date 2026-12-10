@@ -1,10 +1,18 @@
 {block name="content"}
+{* v7.39 — navegacion IGUAL que Hundir la Flota (referencia page.cueva.flota.tpl):
+   mismas 4 pastillas, nombres COMPLETOS (Pachinko Pirata / Crash del Corsario),
+   iconos SVG de la referencia (stroke 2) y el MISMO CSS commnav: war3d-adapt.css,
+   que esta pagina no cargaba y por eso las pastillas salian como texto plano.
+   El wrapper .war3d-wrap solo rodea la barra (adapt.css no define reglas base
+   para el wrapper, solo reglas hijas — no altera el resto de la pagina). *}
+<link rel="stylesheet" href="styles/theme/gow/war/war3d-adapt.css">
+<div class="war3d-wrap">
 <div class="ws-cats commnav gamestopnav">
-    {* v7.31 — navegación SOLO entre los 4 minijuegos de la Cueva Pirata *}
-    <a href="game.php?page=cuevaFlota" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M4 13l2-7h12l2 7"/><path d="M4 13h16"/></svg> Hundir la Flota</a>
-    <a href="game.php?page=cuevaFlota&juego=ajedrez" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4c0 1.7-.9 2.9-2.2 3.4L15 17H9l1.2-6.6C8.9 9.9 8 8.7 8 7a4 4 0 0 1 4-4z"/><path d="M7 21h10"/><path d="M8 17h8"/></svg> Ajedrez Pirata</a>
-    <a href="game.php?page=minijuegopachinko" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M5 10v3a7 7 0 0 0 14 0v-3"/><path d="M12 15v6"/><circle cx="6" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="14" cy="10" r="1.2"/><circle cx="18" cy="10" r="1.2"/></svg> Pachinko</a>
-    <a href="game.php?page=minijuegocrash" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l6-6"/><path d="M13 5l6 6-9 9H5v-5z"/></svg> Crash</a>
+	<a href="game.php?page=cuevaFlota" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M4 13l2-7h12l2 7"/><path d="M4 13h16"/></svg> Hundir la Flota</a>
+	<a href="game.php?page=cuevaFlota&juego=ajedrez" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4c0 1.7-.9 2.9-2.2 3.4L15 17H9l1.2-6.6C8.9 9.9 8 8.7 8 7a4 4 0 0 1 4-4z"/><path d="M7 21h10"/><path d="M8 17h8"/></svg> Ajedrez Pirata</a>
+	<a href="game.php?page=minijuegopachinko" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01"/><path d="M12 16v.01"/></svg> Pachinko Pirata</a>
+	<a href="game.php?page=minijuegocrash" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg> Crash del Corsario</a>
+</div>
 </div>
 
 <style>

@@ -545,18 +545,22 @@
                                 </span>
                                 <div class="res-bar"><div class="res-bar-fill bar_903" style="width: 0%;"></div></div>
                         </div>
-        {* — fila 1 — ENERGIA del planeta (v7.20, a la derecha del Deuterio):
-           produccion / consumo — verde si sobra energia, rojo si falta
-           (energia negativa), como en todo Xnova — *}
+        {* — fila 1 — ENERGIA del planeta (a la derecha del Deuterio):
+           v7.39 — disponible = produccion + consumo, porque el motor guarda
+           energy_used YA NEGATIVO (class.PlanetRessUpdate: temp[911]['minus']
+           se acumula con signo); verde si sobra energia, ROJO si falta
+           (negativa), como en el Xnova viejo y en ShowImperiumPage — *}
                         <div class="res-box energy" data-tooltip-content="{$LNG.tech.911}">
                                 <span class="res-top">
                                         <span class="res-icon"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
                                         <span class="res-label">{$LNG.tech.911}</span>
                                 </span>
                                 <span class="res-values">
-                                        {* v7.22 — formato del propietario: DISPONIBLE / TOTAL
-                                           disponible = produccion - consumo; en negativo se pinta rojo *}
-                                        <span class="res-current {if $resourceTable[911].max < $resourceTable[911].used}rate_neg{else}rate_pos{/if}" data-real="{$resourceTable[911].max - $resourceTable[911].used}">{if $resourceTable[911].max >= $resourceTable[911].used}{/if}{shortly_number($resourceTable[911].max - $resourceTable[911].used)}</span>
+                                        {* v7.39 — DISPONIBLE / TOTAL del propietario: disponible =
+                                           produccion + consumo (consumo ya negativo). El v7.22 restaba
+                                           el consumo negativo y SUMABA el doble: por eso salia 31,5 K
+                                           sobre 15,6 K y el rojo de energia negativa nunca saltaba *}
+                                        <span class="res-current {if ($resourceTable[911].max + $resourceTable[911].used) < 0}rate_neg{else}rate_pos{/if}" data-real="{$resourceTable[911].max + $resourceTable[911].used}">{shortly_number($resourceTable[911].max + $resourceTable[911].used)}</span>
                                         <span class="res-max">/ <span data-real="{$resourceTable[911].max}">{shortly_number($resourceTable[911].max)}</span></span>
                                 </span>
                         </div>

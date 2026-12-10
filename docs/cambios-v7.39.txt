@@ -1,0 +1,118 @@
+═════════════════════════════════════════════════════════════════════
+  XNOVA AstroIO — CAMBIOS v7.39 (rama: testeo)
+  Peticion del propietario (10/12/2026): comparando su Xnova viejo
+  (foto 1) con el nuevo (foto 2): (1) la barra de recursos/energia de
+  la version nueva NO marca el cambio cuando el jugador esta negativo
+  o en positivo — en la vieja la energia negativa salia en ROJO (-397);
+  (2) la navegacion de Pachinko Pirata y de Crash del Corsario no tiene
+  el mismo estilo que debe tener: el mismo estilo que Hundir la Flota.
+═════════════════════════════════════════════════════════════════════
+
+1) ENERGIA NEGATIVA/POSITIVA EN LA BARRA DE RECURSOS
+═══════════════════════════════════════════════════
+QUE ERA EL PROBLEMA
+  El motor guarda el consumo de energia YA NEGATIVO: en
+  ShowResourcesPage.class.php (L192) el gasto se acumula en
+  $temp[911]['minus'] con su signo, y class.PlanetRessUpdate.php
+  (L625) copia eso tal cual a $PLANET['energy_used'] — por eso
+  ShowImperiumPage (L82) lo SUMA: energy + energy_used.
+  El chip de energia del topnav (v7.20/v7.22) hacia lo contrario:
+    - disponible = max - used  ->  produccion - (consumo negativo)
+      = produccion + consumo ABSOLUTO -> salia INFLADO:
+      "31,5 K / 15,6 K" en la foto 2 (imposible: disponible mayor
+      que la produccion total).
+    - el rojo: {if max < used}rate_neg{else}rate_pos{/if} -> con used
+      negativo la condicion era IMPOSIBLE (15,6K < -15,9K es falso)
+      -> SIEMPRE verde, nunca rojo, aunque el jugador estuviera en
+      negativo. Por eso "la version nueva no marca el cambio".
+
+COMO QUEDA AHORA (styles/templates/game/main.topnav.tpl)
+  - disponible = max + used  (produccion + consumo negativo) — la
+    MISMA cuenta que ShowImperiumPage y que el Xnova viejo.
+  - rojo (rate_neg #ff5566) si disponible < 0; verde (rate_pos
+    #4ade80) si disponible >= 0 — mismas clases y mismos colores que
+    ya tenia el v7.22, ahora SI saltan.
+  - el TOTAL de la derecha sigue mostrando la produccion (max) igual
+    que la vieja: "-397 / 15,6 K" en la foto 1.
+  Ejemplo con las fotos: produccion 15,6 K, consumo 15,997 K ->
+    v7.38: "31,6 K" verde (bug)   ->   v7.39: "-397" rojo (fix)
+
+2) NAVEGACION DE PACHINKO PIRATA Y CRASH DEL CORSARIO
+════════════════════════════════════════════════════
+QUE ERA EL PROBLEMA
+  El estilo de las pastillas de navegacion (commnav: caja oscura con
+  borde redondeado y pastillas capsula, la activa en naranja) vive en
+  styles/theme/gow/war/war3d-adapt.css bajo el alcance .war3d-wrap.
+  Hundir la Flota (page.cueva.flota.tpl) y el hub de La Cueva Pirata
+  cargan ese CSS y por eso sus pastillas salen bien. Pachinko
+  (page.minijuegopachinko.default.tpl) y Crash
+  (page.minijuegocrash.default.tpl) NO cargaban ninguno de los dos
+  CSS: sus pastillas salian como texto plano azul de enlace, con
+  nombres recortados ("Pachinko", "Crash"), otros iconos y trazo 1.8
+  en vez de 2. Es el mismo caso que arreglo en v7.14 con Contenedores.
+
+COMO QUEDA AHORA (mismas 2 plantillas de minijuegos)
+  - Barra de navegacion IDENTICA a la de page.cueva.flota.tpl: las
+    mismas 4 pastillas (Hundir la Flota, Ajedrez Pirata, Pachinko
+    Pirata, Crash del Corsario), mismos nombres COMPLETOS, los mismos
+    iconos SVG de la referencia con stroke 2, y la pastilla "here"
+    (naranja) en la pagina que estas viendo (Pachinko Pirata en la
+    suya, Crash del Corsario en la suya).
+  - Ahora cargan war3d-adapt.css y la barra va envuelta en
+    <div class="war3d-wrap"> (solo alrededor de la barra: adapt.css
+    no define reglas base para el wrapper, solo reglas hijas, asi que
+    no altera el resto de la pagina — el juego 3D de Pachinko/Crash
+    queda intacto).
+
+PRUEBA ANTES DE ENTREGAR (como pediste)
+═══════════════════════════════════════
+Render REAL del navegador (Playwright) con el CSS real de las
+plantillas y la condicion {if} EXTRAIDA de cada plantilla (v7.38 y
+v7.39) evaluada con los datos de las fotos (produccion 15,6 K,
+consumo 15,997 K):
+
+  ENERGIA (3 estados x PC):
+    ANTES v7.38 negativo -> "31,6 K" VERDE rate_pos (bug de la foto 2)
+    DESPUES v7.39 negativo -> "-397" ROJO rate_neg (#ff5566)
+    DESPUES v7.39 positivo -> "15 K" VERDE rate_pos (#4ade80)
+  NAVEGACION (PC 1280 y movil 390, comparada contra la referencia
+  Hundir la Flota):
+    Pachinko: 4 pastillas, nombres completos, here solo en
+      Pachinko Pirata, estilos computados de pastilla y de caja
+      IDENTICOS a la referencia (border-radius 999px, 12.5px/11px,
+      padding 6px 13px, color rgb(143,163,200), caja rgb(13,17,36)),
+      sin scroll horizontal.
+    Crash: here solo en Crash del Corsario + mismos estilos.
+    ANTES v7.38: pastillas sin estilo (border-radius 0px) — bug.
+  21/21 comprobaciones OK, 0 errores.
+  Comparativa: preview_v7.39_antes_despues.png
+  (Nota: esta sandbox ya no trae PHP, asi que la validacion Smarty se
+   hizo evaluando la condicion extraida de la plantilla y verificando
+   el patron de aritmetica en {if}/{...} que el juego ya usa
+   ({$countRank + 2} en alliance.admin.permissions). Tras copiar,
+   refresca 2 veces o vacia la cache Smarty.)
+
+ARCHIVOS CAMBIADOS (3)
+══════════════════════
+  1. styles/templates/game/main.topnav.tpl                 (energia)
+  2. styles/templates/game/page.minijuegopachinko.default.tpl (nav)
+  3. styles/templates/game/page.minijuegocrash.default.tpl    (nav)
+
+  Sin PHP, sin SQL, sin cambios de BD. El CSS commnav ya existia en
+  war3d-adapt.css — no se toco.
+
+DESPUES DE COPIAR
+═════════════════
+1. Copia las 3 rutas al servidor (mismas carpetas).
+2. Si el juego pide regenerar plantillas: borra la cache de Smarty o
+   dale a actualizar la pagina dos veces.
+3. Comprueba:
+   - Barra de recursos: pon una instalacion que gaste mas energia de
+     la que produce (o mira una colonia en negativo): el chip de
+     ENERGIA queda ROJO con el disponible negativo; en positivo, VERDE.
+   - Cueva Pirata -> Pachinko Pirata y Crash del Corsario: arriba ven
+     la MISMA barra de pastillas que en Hundir la Flota (Hundir la
+     Flota / Ajedrez Pirata / Pachinko Pirata / Crash del Corsario),
+     con la pagina actual marcada en naranja.
+   - El juego de Pachinko y el de Crash funcionan igual que antes
+     (no se toco su codigo, solo la barra de arriba).
