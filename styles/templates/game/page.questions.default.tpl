@@ -7,14 +7,18 @@
 
 
 {* ══════════════════════════════════════════════════════════════
-   ASTROIO FAQ (default) v3.0 — Estilo Xnova (glassmorphism)
-   Prefijo: .astrofaq_
+   ASTROIO FAQ (default) v4.0 — Estilo Xnova (glassmorphism)
    Acento del módulo: Cyan (#00e0ff)
-   FIX v3.0:
-     - Patrón fleetDealer aplicado vía overrides !important (core .content_page / .title)
-     - Estilos extendidos para h2, ul, li, a del índice
-     - CRÍTICO: {foreach $LNG.questions} + {if is_numeric($questionID)} intactos
-     - CRÍTICO: href categoryID/questionID + class="left" intactos
+   v4.0 (v7.46) — VISTA MODERNA + MOVIL:
+     - ACORDEON en una sola pagina: cada pregunta se abre/cierra
+       en el sitio (antes cada pregunta navegaba a otra pagina).
+     - BUSCADOR que filtra preguntas mientras escribís.
+     - Responsive real de telefono: objetivos tactiles de 44px,
+       imgs/tablas del contenido acotadas al ancho, sin overflow.
+     - CRITICO: {foreach $LNG.questions} + {if is_numeric($questionID)}
+       intactos (el body va inline: FAQ.php ya carga todo en show()).
+     - Los enlaces viejos mode=single siguen funcionando para
+       enlaces guardados (page.questions.single.tpl).
    ══════════════════════════════════════════════════════════════ *}
 
 <style>
@@ -56,117 +60,137 @@
     color: #ffffff !important;
     padding: 12px 16px !important;
     font-weight: 700 !important;
-    font-size: 13px !important;
+    font-size: clamp(13px, 3.4vw, 16px) !important;
     letter-spacing: 0.8px !important;
     text-transform: uppercase !important;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 10px rgba(0, 224, 255, 0.4) !important;
 }
 
-/* ====== Tabla ====== */
-.content_page table {
+/* ====== v4.0 Buscador ====== */
+.astrofaq_tools { margin: 12px 0 4px; }
+.astrofaq_search {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bg-card-solid);
+    border: 1px solid rgba(0, 204, 255, 0.3);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 44px;
+}
+.astrofaq_search:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(0, 224, 255, 0.15); }
+.astrofaq_search::placeholder { color: var(--text-muted); }
+
+/* ====== Categorías (tarjetas) ====== */
+.astrofaq_cat {
     background: var(--bg-card) !important;
-    backdrop-filter: blur(6px) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-    border: 1px solid var(--border-color) !important;
-    border-top: none !important;
-    border-radius: 0 0 12px 12px !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
-    width: 100% !important;
-    border-collapse: collapse !important;
-    font-size: 11px !important;
-    overflow: hidden !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    padding: 14px;
+    margin: 12px 0;
 }
-
-.content_page table td {
-    padding: 18px 24px !important;
-    color: var(--text-main) !important;
-    vertical-align: top !important;
-}
-
-.content_page table td.left {
-    text-align: left !important;
-}
-
-/* ====== H2 (Título de categoría: Consejos, Info Avanzada, etc.) ====== */
-.content_page table h2 {
+.astrofaq_cat-h {
     color: var(--accent-cyan) !important;
     font-weight: 700 !important;
-    font-size: 14px !important;
+    font-size: clamp(13px, 3.4vw, 15px) !important;
     letter-spacing: 0.8px !important;
     text-transform: uppercase !important;
-    margin: 16px 0 10px 0 !important;
+    margin: 0 0 10px 0 !important;
     padding-bottom: 6px !important;
     border-bottom: 1px solid rgba(0, 204, 255, 0.25) !important;
     text-shadow: 0 0 10px rgba(0, 224, 255, 0.4) !important;
 }
-.content_page table h2:first-child {
-    margin-top: 0 !important;
-}
 
-/* ====== Listas (ul) ====== */
-.content_page table ul {
-    list-style: none !important;
-    padding: 0 !important;
-    margin: 0 0 12px 0 !important;
+/* ====== Items acordeón ====== */
+.astrofaq_item {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 204, 255, 0.15);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
 }
+.astrofaq_item.open { border-color: rgba(0, 204, 255, 0.5); }
+.astrofaq_q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: transparent;
+    border: 0;
+    color: var(--text-main);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: clamp(13px, 3.6vw, 14px);
+    text-align: left;
+    line-height: 1.35;
+    -webkit-tap-highlight-color: transparent;
+}
+.astrofaq_q:focus-visible { outline: 2px solid rgba(0, 224, 255, 0.6); outline-offset: -2px; }
+.astrofaq_chev {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    color: var(--accent-cyan);
+    transition: transform 0.25s ease;
+}
+.astrofaq_item.open .astrofaq_chev { transform: rotate(180deg); }
 
-/* ====== Items de lista (li) ====== */
-.content_page table li {
-    margin: 0 !important;
-    padding: 0 !important;
+/* ====== Cuerpo de la respuesta ====== */
+.astrofaq_a { display: none; padding: 4px 14px 14px; }
+.astrofaq_item.open .astrofaq_a { display: block; }
+.astrofaq_a-in {
+    background: var(--bg-inner);
+    border: 1px solid rgba(0, 204, 255, 0.12);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--text-main);
+    font-size: clamp(13px, 3.6vw, 14px);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
 }
-
-/* ====== Enlaces (preguntas) ====== */
-.content_page table ul a {
-    display: block !important;
-    padding: 8px 14px !important;
-    background: rgba(0, 0, 0, 0.3) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    border: 1px solid rgba(0, 204, 255, 0.15) !important;
-    border-radius: 8px !important;
-    color: var(--text-main) !important;
-    text-decoration: none !important;
-    font-weight: 600 !important;
-    font-size: 12px !important;
-    margin-bottom: 6px !important;
-    transition: 0.25s ease !important;
-    position: relative !important;
-    overflow: hidden !important;
+/* contenido de las respuestas (FAQ.php trae HTML: p, h3, ul, tablas, imgs) */
+.astrofaq_a-in h3 {
+    color: var(--accent-gold);
+    font-size: clamp(13px, 3.4vw, 14px);
+    margin: 14px 0 6px;
 }
-
-.content_page table ul a::before {
-    content: '' !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    height: 100% !important;
-    width: 3px !important;
-    background: var(--accent-cyan) !important;
-    transform: scaleY(0) !important;
-    transform-origin: center !important;
-    transition: transform 0.25s ease !important;
+.astrofaq_a-in h3:first-child { margin-top: 0; }
+.astrofaq_a-in p { margin: 8px 0; }
+.astrofaq_a-in ul, .astrofaq_a-in ol { margin: 8px 0; padding-left: 20px; }
+.astrofaq_a-in li { margin: 4px 0; }
+.astrofaq_a-in a { color: var(--accent-cyan); text-decoration: none; border-bottom: 1px dashed rgba(0, 224, 255, 0.4); }
+.astrofaq_a-in img { max-width: 100%; height: auto; }
+.astrofaq_a-in table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 13px;
 }
-
-.content_page table ul a:hover {
-    background: rgba(0, 204, 255, 0.1) !important;
-    border-color: rgba(0, 204, 255, 0.5) !important;
-    color: #ffffff !important;
-    transform: translateX(4px) !important;
-    box-shadow: 0 3px 10px rgba(0, 224, 255, 0.3) !important;
-    padding-left: 18px !important;
-}
-
-.content_page table ul a:hover::before {
-    transform: scaleY(1) !important;
-}
+.astrofaq_a-in table td, .astrofaq_a-in table th { border: 1px solid var(--border-color); padding: 6px 8px; }
+.astrofaq_a-in pre { white-space: pre-wrap; overflow-x: auto; }
+.astrofaq_a-in b, .astrofaq_a-in strong { color: #fff; }
 
 /* ====== Responsive ====== */
 @media (max-width: 720px) {
     .content_page { padding: 10px; }
-    .content_page table td { padding: 14px 16px !important; }
-    .content_page table h2 { font-size: 13px !important; }
-    .content_page table ul a { font-size: 11px !important; padding: 7px 12px !important; }
+    .astrofaq_cat { padding: 10px; margin: 10px 0; }
+    .astrofaq_q { padding: 10px 12px; }
+    .astrofaq_a { padding: 2px 10px 12px; }
 }
 </style>
 
@@ -175,22 +199,62 @@
 		{$LNG.faq_overview}
 	</div>
 
-	<div>
-		<table style="width: 100%;">
-			<tr>
-				<td class="left">{foreach $LNG.questions as $categoryID => $categoryRow}<h2>{$categoryRow.category}</h2>
-				<ul>
-				{foreach $categoryRow as $questionID => $questionRow}
-				{if is_numeric($questionID)}
-					<li><a href="game.php?page=questions&amp;mode=single&amp;categoryID={$categoryID}&amp;questionID={$questionID}">{$questionRow.title}</a></li>
-				{/if}
-				{/foreach}
-				</ul>
-				{/foreach}</td>
-			</tr>
-		</table>
+	{* v4.0 — buscador (filtra preguntas mientras escribís) *}
+	<div class="astrofaq_tools">
+		<input class="astrofaq_search" id="astrofaqSearch" type="search" autocomplete="off" placeholder="Buscar en las preguntas frecuentes...">
 	</div>
+
+	{foreach $LNG.questions as $categoryID => $categoryRow}
+	<div class="astrofaq_cat" data-cat="{$categoryID}">
+		<h2 class="astrofaq_cat-h">{$categoryRow.category}</h2>
+		<div class="astrofaq_list">
+		{foreach $categoryRow as $questionID => $questionRow}
+		{if is_numeric($questionID)}
+			<div class="astrofaq_item">
+				<button class="astrofaq_q" type="button">
+					<span class="astrofaq_qt">{$questionRow.title}</span>
+					<svg class="astrofaq_chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+				</button>
+				<div class="astrofaq_a"><div class="astrofaq_a-in">{$questionRow.body}</div></div>
+			</div>
+		{/if}
+		{/foreach}
+		</div>
+	</div>
+	{/foreach}
 </div>
 </div>
+
+<script>
+(function () {
+	/* v4.0 — acordeon + buscador (sin dependencias, delegacion de eventos) */
+	document.addEventListener('click', function (e) {
+		var q = e.target.closest ? e.target.closest('.astrofaq_q') : null;
+		if (!q) return;
+		e.preventDefault();
+		var item = q.parentNode;
+		item.classList.toggle('open');
+	});
+
+	/* buscador: filtra por titulo y por contenido; abre los que matchean */
+	var input = document.getElementById('astrofaqSearch');
+	if (input) {
+		input.addEventListener('input', function () {
+			var t = input.value.trim().toLowerCase();
+			document.querySelectorAll('.astrofaq_cat').forEach(function (cat) {
+				var visibles = 0;
+				cat.querySelectorAll('.astrofaq_item').forEach(function (item) {
+					var txt = (item.textContent || '').toLowerCase();
+					var ok = t === '' || txt.indexOf(t) !== -1;
+					item.style.display = ok ? '' : 'none';
+					if (ok) visibles++;
+					if (t.length >= 2) item.classList.toggle('open', ok);
+				});
+				cat.style.display = visibles > 0 ? '' : 'none';
+			});
+		});
+	}
+})();
+</script>
 
 {/block}

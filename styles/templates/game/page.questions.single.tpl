@@ -104,6 +104,13 @@
     text-align: left !important;
 }
 
+/* ====== v3.1 (v7.46) — contenido a prueba de movil ====== */
+.content_page table td.left { overflow-wrap: anywhere; }
+.content_page table td img { max-width: 100% !important; height: auto !important; }
+.content_page table td { overflow-x: auto; }
+.content_page table td pre { white-space: pre-wrap; }
+.content_page table td table { min-width: 260px; }
+
 /* ====== Enlaces internos del body (si los hay) ====== */
 .content_page table td a {
     color: var(--accent-cyan) !important;
@@ -153,10 +160,10 @@
 /* ====== Responsive ====== */
 @media (max-width: 720px) {
     .content_page { padding: 10px; }
-    .content_page table td { padding: 14px 16px !important; font-size: 11px !important; }
-    .content_page table tr.title th { font-size: 13px !important; padding: 12px 16px !important; }
-    .content_page table tr:last-child th { padding: 10px 16px !important; }
-    .content_page table tr:last-child th a { width: 100% !important; text-align: center !important; padding: 10px !important; }
+    .content_page table td { padding: 14px 14px !important; font-size: 13px !important; line-height: 1.65 !important; }
+    .content_page table tr.title th { font-size: 14px !important; padding: 12px 14px !important; }
+    .content_page table tr:last-child th { padding: 10px 14px !important; }
+    .content_page table tr:last-child th a { width: 100% !important; text-align: center !important; padding: 12px !important; min-height: 44px !important; box-sizing: border-box !important; }
 }
 </style>
 

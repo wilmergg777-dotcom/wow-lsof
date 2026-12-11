@@ -197,6 +197,24 @@
 }
 .astrocrash_jump:hover { transform: translateY(-1px); }
 .astrocrash_jump:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+/* v7.46 — boton ABORDAR TODO: cobra todas las apuestas activas de golpe */
+.astrocrash_all {
+	width: 100%;
+	background: linear-gradient(180deg, #ffd166, #d29b1d);
+	color: #241a02;
+	border: 1px solid rgba(255, 235, 170, 0.9);
+	border-radius: 10px;
+	padding: 11px 10px;
+	font-size: 14px;
+	font-weight: 900;
+	letter-spacing: .5px;
+	cursor: pointer;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+	box-shadow: 0 0 14px rgba(240, 192, 64, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+	transition: all .12s;
+}
+.astrocrash_all:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(255, 209, 102, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.astrocrash_all:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 /* v7.45 — registro de resultados de la ronda (visible para todos) */
 .astrocrash_resbox {
 	margin-top: 14px;
@@ -246,6 +264,8 @@
 			</div>
 			<div class="astrocrash_bets" id="astrocrashBets"></div>
 			<div class="astrocrash_hint" id="astrocrashHint">Cada click es UNA apuesta independiente: podés apostar varias veces y cobrar cada una cuando quieras.</div>
+			{* v7.46 — cobra TODAS las apuestas activas de una sola vez *}
+			<button class="astrocrash_all" id="astrocrashAll" style="display:none;">ABORDAR TODO</button>
 			<div class="astrocrash_box">
 				<h4>Mis apuestas de esta ronda</h4>
 				<div id="astrocrashMine"><div class="astrocrash_histrow"><span>Sin apuestas todavía</span></div></div>
@@ -307,6 +327,7 @@
 	var resTitle = document.getElementById('astrocrashResTitle');
 	var resCd = document.getElementById('astrocrashResCd');
 	var resBody = document.getElementById('astrocrashResBody');
+	var allBtn = document.getElementById('astrocrashAll');
 
 	var S = {
 		d: null,          /* ultimo estado del servidor */
@@ -656,6 +677,18 @@
 				pintaMisJugadas(d.mis_jugadas);
 				pintaBotones(d.fase);
 				pintaFase(d.fase);
+				/* v7.46 — boton ABORDAR TODO visible solo volando y con apuestas activas */
+				var nAct = 0;
+				(d.apuestas || []).forEach(function (b) {
+					if (b.user_id === CFG.uid && b.status === 'activa') nAct++;
+				});
+				if (d.fase === 'vuelo' && nAct > 0) {
+					allBtn.style.display = '';
+					allBtn.disabled = false;
+					allBtn.textContent = 'ABORDAR TODO (' + nAct + ')';
+				} else {
+					allBtn.style.display = 'none';
+				}
 				if (d.fase === 'explotada') {
 					pintaResultados(d);
 					if (faseAntes !== 'explotada') {
@@ -710,6 +743,35 @@
 				.catch(function () { S.busy = false; });
 		});
 		betsEl.appendChild(btn);
+	});
+
+	/* ============================================================
+	   v7.46 — ABORDAR TODO: cobra TODAS las apuestas activas a la vez,
+	   al multiplicador de un solo instante del reloj del servidor.
+	   ============================================================ */
+	allBtn.addEventListener('click', function () {
+		if (allBtn.disabled || S.fase !== 'vuelo') return;
+		allBtn.disabled = true;
+		fetch('game.php?page=minijuegocrash&mode=abordartodo', { method: 'POST', credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(function (d) {
+				if (d.ok) {
+					escribeSaldo(d.saldo);
+					msgEl.className = 'astrocrash_msg ok';
+					msgEl.textContent = '\u00a1Abordaste ' + d.cobradas + ' apuesta' + (d.cobradas === 1 ? '' : 's') + ' a x' + d.multip.toFixed(2) + '! +' + fmt(d.total_premio) + ' DM \u2014 la nave sigue volando';
+				} else if (d.error === 'tarde') {
+					msgEl.className = 'astrocrash_msg bad';
+					msgEl.textContent = '\u00a1Demasiado tarde! La nave explot\u00f3 a x' + (d.crash || 0).toFixed(2);
+				} else if (d.error === 'sin_apuestas_activas') {
+					msgEl.className = 'astrocrash_msg';
+					msgEl.textContent = 'No ten\u00e9s apuestas activas en esta ronda';
+				} else {
+					msgEl.className = 'astrocrash_msg bad';
+					msgEl.textContent = 'No se pudo cobrar';
+				}
+				poll();
+			})
+			.catch(function () { allBtn.disabled = false; });
 	});
 
 	/* ============================================================

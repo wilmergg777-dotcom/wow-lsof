@@ -29,9 +29,14 @@
  *   game.php?page=minijuegocrash&mode=estado  -> AJAX: estado del ciclo (poll)
  *   game.php?page=minijuegocrash&mode=apostar -> AJAX: apuesta en fase apuestas
  *   game.php?page=minijuegocrash&mode=abordar -> AJAX: saltar una apuesta activa
+ *   game.php?page=minijuegocrash&mode=abordartodo -> AJAX: saltar TODAS las apuestas
+ *
+ * v7.46: DIFICULTAD BALANCEABLE — gamedu_config crash_dificultad (def 95,
+ * rango 30..300): <100 mas dificil, >100 mas facil. El punto de explosion
+ * sigue siendo azar puro en cada ronda.
  *
  * @package AstroIO
- * @version 2.0 (v7.45)
+ * @version 2.1 (v7.46)
  */
 
 class MinijuegoCrashHelper
@@ -39,6 +44,7 @@ class MinijuegoCrashHelper
     const CAP_X100 = 10000;              /* explosion maxima 100.00x */
     const TAPUESTAS_DEF = 7;             /* segundos de fase de apuestas */
     const TRESULTADOS_DEF = 8;           /* segundos mostrando resultados */
+    const DIFICULTAD_DEF = 95;           /* v7.46: factor de dificultad (un poco mas duro que 100 neutral) */
     const MAX_POR_JUGADOR = 10;          /* apuestas por jugador y ronda */
     const BORRADO = 86400;               /* limpieza de rondas > 24h */
 
@@ -141,7 +147,10 @@ class MinijuegoCrashHelper
     private static function tirarCrashX100()
     {
         $u = mt_rand() / mt_getrandmax();
-        $x100 = (int) floor(97.0 / max(0.0001, 1.0 - $u));
+        /* v7.46: el punto de explosion sigue siendo AZAR puro en cada ronda,
+           pero escalado por la dificultad balanceable (crash_dificultad,
+           def 95 = un poco mas duro que el 100 neutral; ver dificultad()) */
+        $x100 = (int) floor((97.0 / max(0.0001, 1.0 - $u)) * (self::dificultad() / 100.0));
         if ($x100 < 100) {
             $x100 = 100; /* nunca menos de 1.00x */
         }
@@ -192,6 +201,18 @@ class MinijuegoCrashHelper
     public static function tresultados()
     {
         return self::cfgInt('crash_resultados_segs', self::TRESULTADOS_DEF);
+    }
+
+    /* v7.46 — DIFICULTAD BALANCEABLE (gamedu_config crash_dificultad).
+       Porcentaje que escala el punto de explosion sorteado en cada ronda:
+         - < 100 = MAS dificil (la nave peta antes, se pierde mas)
+         - 100   = neutral (mismo reparto que antes)
+         - > 100 = mas facil (rondas mas largas, se gana mas)
+       El punto sigue siendo aleatorio: solo cambia la dificultad media,
+       asi que el capitán puede ajustar el balance cuando quiera. */
+    public static function dificultad()
+    {
+        return min(300, max(30, self::cfgInt('crash_dificultad', self::DIFICULTAD_DEF)));
     }
 
     private static function explotar($ronda)
@@ -381,6 +402,76 @@ class MinijuegoCrashHelper
             'multip' => $x100 / 100,
             'premio' => $premio,
             'saldo'  => self::getSaldo($uid),
+        );
+    }
+
+    /* ============================================================
+     * v7.46 — ABORDAR TODO: salta TODAS las apuestas activas del jugador
+     * en esta ronda, al MISMO multiplicador (un solo instante del reloj
+     * del servidor). Un solo claim atomico por lote.
+     * ============================================================ */
+
+    public static function abordarTodo($userId)
+    {
+        $ronda = self::procesar();
+        $uid   = (int) $userId;
+        $db    = Database::get();
+        $p     = DB_PREFIX;
+
+        if ($ronda === false || $ronda === null) {
+            return array('ok' => false, 'error' => 'sin_ronda');
+        }
+        if ($ronda['status'] !== 'vuelo') {
+            return array('ok' => false, 'error' => 'tarde', 'crash' => (int) $ronda['crash_x100'] / 100);
+        }
+
+        $x100 = self::multX100Ahora($ronda);
+        if ($x100 >= (int) $ronda['crash_x100']) {
+            return array('ok' => false, 'error' => 'tarde', 'crash' => (int) $ronda['crash_x100'] / 100);
+        }
+
+        $activas = $db->select(
+            "SELECT id, amount FROM `".$p."crash_bets`
+             WHERE round_id = ".((int) $ronda['id'])." AND user_id = ".$uid." AND status = 'activa';"
+        );
+        if (!is_array($activas) || count($activas) === 0) {
+            return array('ok' => false, 'error' => 'sin_apuestas_activas');
+        }
+
+        $ids = array();
+        foreach ($activas as $b) {
+            $ids[] = (int) $b['id'];
+        }
+        $listaIds = implode(',', $ids);
+
+        /* claim atomico del lote: el premio por fila es floor(amount * x100/100) */
+        $db->query(
+            "UPDATE `".$p."crash_bets`
+             SET status = 'cobrada', cash_x100 = ".$x100.", premio = FLOOR(amount * ".$x100." / 100)
+             WHERE id IN (".$listaIds.") AND status = 'activa';"
+        );
+        $cobradas = (int) $db->rowCount();
+
+        $fila = $db->selectSingle(
+            "SELECT COALESCE(SUM(premio), 0) AS t FROM `".$p."crash_bets`
+             WHERE id IN (".$listaIds.") AND status = 'cobrada' AND cash_x100 = ".$x100.";",
+            array(), 't'
+        );
+        $total = (int) $fila;
+
+        if ($total > 0) {
+            $db->query(
+                "UPDATE `".$p."users` SET darkmatter = darkmatter + ".$total."
+                 WHERE id = ".$uid." LIMIT 1"
+            );
+        }
+
+        return array(
+            'ok'           => true,
+            'cobradas'     => $cobradas,
+            'multip'       => $x100 / 100,
+            'total_premio' => $total,
+            'saldo'        => self::getSaldo($uid),
         );
     }
 

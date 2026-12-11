@@ -1,0 +1,61 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.46 — ABORDAR TODO + dificultad balanceable + FAQ moderna/móvil
+(11/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) CRASH PIRATA
+   1) BOTON "ABORDAR TODO" (pedido del propietario): cuando tenés varias
+      apuestas activas en la ronda, un solo botón cobra TODAS de golpe.
+      Aparece solo en fase de vuelo con el conteo "ABORDAR TODO (N)",
+      al pulsarlo todas se cobran al MISMO multiplicador (un único
+      instante del reloj del servidor), suma el premio y se oculta solo.
+      Server: MinijuegoCrashHelper::abordarTodo() con un solo claim
+      atómico por lote (UPDATE ... WHERE id IN (...) AND status='activa',
+      premio = FLOOR(amount*x100/100) por fila) + endpoint
+      mode=abordartodo. Cada apuesta sigue pudiendo saltarse sola.
+   2) EXPLOSIÓN AL AZAR CON DIFICULTAD BALANCEABLE: el punto de explosión
+      sigue siendo azar puro en cada ronda (97/(1-u)), pero ahora lo
+      escala gamedu_config crash_dificultad (rango 30..300, DEFECTO 95):
+      - < 100 = más difícil (la nave peta antes, se pierde más)
+      - 100   = neutral (reparto anterior)
+      - > 100 = más fácil (rondas más largas)
+      El capitán puede ajustar el balance cuando quiera desde la tabla
+      gamedu_config sin tocar código.
+
+   PRUEBAS (Playwright sobre la plantilla real + servidor simulado):
+   8/8 OK — contador; 2 apuestas independientes; nave sale sola;
+   ABORDAR individual cobra y el gráfico SIGUE (x1.02 -> x1.06);
+   registro de la ronda con netos; ABORDAR TODO cobra 2 apuestas a
+   x1.00 (+600 DM), sube el saldo y el botón se oculta; el ciclo
+   reinicia solo y la ronda 2 explota sola (x2.20); 0 errores; móvil
+   390px sin overflow.
+
+B) PREGUNTAS FRECUENTES (game.php?page=questions) — VISTA MODERNA + MÓVIL
+   El índice ya tenía el estilo moderno Xnova (glassmorphism), pero cada
+   pregunta abría una PÁGINA SEPARADA (flujo viejo) y en móvil se veía mal.
+   v4.0 del índice (page.questions.default.tpl):
+   - ACORDEÓN EN UNA SOLA PÁGINA: cada pregunta se abre/cierra en el
+     sitio con chevron animado (mismo estilo moderno, tarjetas por
+     categoría). Ya no navega a otra página.
+   - BUSCADOR: filtra preguntas mientras escribís (abre los que
+     matchean, oculta categorías vacías, se limpia al borrar).
+   - MÓVIL REAL: objetivos táctiles de 44px, tipografía con clamp(),
+     imágenes del contenido acotadas (max-width 100%), tablas y <pre>
+     del contenido con scroll horizontal dentro del bloque, sin
+     overflow de página a 390px.
+   - Los bodies de FAQ.php van inline (show() ya carga todo; los
+     foreach/if is_numeric quedaron intactos).
+   page.questions.single.tpl (enlaces viejos guardados) v3.1:
+   - contenido a prueba de móvil (overflow-wrap, img acotada, <pre>
+     plegable, scroll en tablas internas) y letra legible 13px con
+     botón Volver de 44px de alto.
+   El controlador ShowQuestionsPage NO cambia (mo y single siguen).
+
+Ficheros: includes/classes/MinijuegoCrashHelper.class.php,
+          includes/pages/game/ShowMinijuegocrashPage.class.php,
+          styles/templates/game/page.minijuegocrash.default.tpl,
+          styles/templates/game/page.questions.default.tpl,
+          styles/templates/game/page.questions.single.tpl,
+          docs/cambios-v7.46.txt
+NOTAS servidor: gamedu_config opcional crash_dificultad (95 por defecto;
+30..300). Limpiar cache de Smarty.

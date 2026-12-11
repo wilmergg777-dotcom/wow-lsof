@@ -100,4 +100,21 @@ class ShowMinijuegocrashPage extends AbstractGamePage
         echo json_encode(MinijuegoCrashHelper::abordar($USER['id'], $betId));
         exit;
     }
+
+    /* AJAX v7.46: saltar TODAS las apuestas activas a la vez (un solo
+       multiplicador: el instante exacto en que llega la peticion) */
+    public function abordartodo()
+    {
+        global $USER;
+
+        header('Content-Type: application/json; charset=UTF-8');
+
+        if (!MinijuegoCrashHelper::isEnabled()) {
+            echo json_encode(array('ok' => false, 'error' => 'disabled'));
+            exit;
+        }
+
+        echo json_encode(MinijuegoCrashHelper::abordarTodo($USER['id']));
+        exit;
+    }
 }
