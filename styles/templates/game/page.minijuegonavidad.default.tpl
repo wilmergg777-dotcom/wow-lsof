@@ -229,6 +229,7 @@
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden; /* v7.44 — volteo fiable en todos los navegadores */
     overflow: hidden;
     border-radius: 10px;
     display: flex;
@@ -259,6 +260,47 @@
     background-position: center;
     background-repeat: no-repeat;
     transform: rotateY(180deg);
+}
+/* v7.44 — identidad de la cara: icono en medallon + nombre en cinta dorada */
+.astronavidad_face_stack {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7%;
+    z-index: 2;
+}
+.astronavidad_face_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52%;
+    aspect-ratio: 1 / 1;
+    padding: 9%;
+    box-sizing: border-box;
+    background: rgba(6, 12, 22, 0.66);
+    border: 1.5px solid rgba(217, 169, 60, 0.55);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+.astronavidad_face_icon svg { display: block; width: 100%; height: 100%; }
+.astronavidad_face_name {
+    font-weight: 800;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    color: #ffe9b0;
+    background: rgba(6, 12, 22, 0.78);
+    border: 1px solid rgba(217, 169, 60, 0.55);
+    border-radius: 6px;
+    padding: 3px 7px;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 720px) {
+    .astronavidad_face_name { font-size: 9px; padding: 2px 5px; }
 }
 .astronavidad_card.matched .astronavidad_card_front {
     border-color: #4aff88;
@@ -369,17 +411,33 @@
     var PAIRS = 10;
     var BASE_PATH = 'styles/theme/gow/minijuego/navidad/';
     var IMAGES = { 
-        1: BASE_PATH + 'metal.png', 
-        2: BASE_PATH + 'cristal.png', 
-        3: BASE_PATH + 'deuterio.png', 
-        4: BASE_PATH + 'nave.png', 
-        5: BASE_PATH + 'defensa.png', 
-        6: BASE_PATH + 'mo.png', 
-        7: BASE_PATH + 'cofres.png', 
-        8: BASE_PATH + 'especial.png',
+        1: BASE_PATH + 'metal.jpg', 
+        2: BASE_PATH + 'cristal.jpg', 
+        3: BASE_PATH + 'deuterio.jpg', 
+        4: BASE_PATH + 'nave.jpg', 
+        5: BASE_PATH + 'defensa.jpg', 
+        6: BASE_PATH + 'mo.jpg', 
+        7: BASE_PATH + 'cofres.jpg', 
+        8: BASE_PATH + 'especial.jpg',
         // ASTROIO v2.4.13 — recursos nuevos
-        9: BASE_PATH + 'norio.png', 
-        10: BASE_PATH + 'germanio.png'
+        9: BASE_PATH + 'norio.jpg', 
+        10: BASE_PATH + 'germanio.jpg'
+    };
+    /* v7.44 — identidad de cada carta: icono SVG por codigo (cero emojis,
+       convencion del proyecto) + nombre. Es lo que el jugador ve SIEMPRE al
+       voltear, aunque la foto tarde: las dos cartas de una pareja son
+       identicas entre si y distinguibles de las demas. */
+    var FACE_META = {
+        1:  {name: 'METAL',     icon: '<svg viewBox="0 0 64 64"><path d="M8 50 H56 L51 43 H13 Z" fill="#9aa3b2" stroke="#6c7583" stroke-width="2"/><path d="M10 43 L18 35 H34 L42 43 Z" fill="#cfd6e0" stroke="#7d8794" stroke-width="2"/><path d="M26 35 L32 28 H46 L52 35 Z" fill="#e9eef5" stroke="#7d8794" stroke-width="2"/></svg>'},
+        2:  {name: 'CRISTAL',   icon: '<svg viewBox="0 0 64 64"><path d="M32 8 L44 26 L32 56 L20 26 Z" fill="#7fe4ff" stroke="#2aa7cc" stroke-width="2"/><path d="M32 8 L38 26 L32 56 L26 26 Z" fill="#c8f4ff"/><path d="M16 30 L22 38 L14 50 Z" fill="#9feaff" stroke="#2aa7cc" stroke-width="2"/><path d="M48 30 L42 38 L50 50 Z" fill="#9feaff" stroke="#2aa7cc" stroke-width="2"/></svg>'},
+        3:  {name: 'DEUTERIO',  icon: '<svg viewBox="0 0 64 64"><rect x="26" y="8" width="12" height="8" rx="2" fill="#9ae66e"/><path d="M28 16 V26 L16 48 a6 6 0 0 0 6 8 h20 a6 6 0 0 0 6-8 L36 26 V16 Z" fill="#123c1e" stroke="#3ecf5a" stroke-width="2"/><path d="M22 36 h20 l6 12 a6 6 0 0 1-6 8 H22 a6 6 0 0 1-6-8 Z" fill="#37d24a"/><circle cx="28" cy="44" r="2.4" fill="#c9ffd0"/><circle cx="36" cy="47" r="1.8" fill="#c9ffd0"/></svg>'},
+        4:  {name: 'NAVE',      icon: '<svg viewBox="0 0 64 64"><path d="M6 40 Q22 28 42 30 L58 34 L42 40 Z" fill="#e8eef6" stroke="#5a7896" stroke-width="2"/><path d="M24 30 Q36 18 50 26 L42 30 Z" fill="#7cc4ff" stroke="#5a7896" stroke-width="2"/><circle cx="46" cy="34" r="3" fill="#37e0ff"/><path d="M10 40 L2 47 L16 45 Z" fill="#ff9d3c"/></svg>'},
+        5:  {name: 'DEFENSA',   icon: '<svg viewBox="0 0 64 64"><rect x="26" y="16" width="26" height="9" rx="3" fill="#a8723a" stroke="#5e3a17" stroke-width="2" transform="rotate(20 39 20)"/><circle cx="54" cy="30" r="4" fill="#7d5326" stroke="#5e3a17" stroke-width="2"/><circle cx="32" cy="42" r="11" fill="#8a5a2b" stroke="#5e3a17" stroke-width="2"/><circle cx="32" cy="42" r="4.5" fill="#ffd77a"/></svg>'},
+        6:  {name: 'M. OSCURA', icon: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" fill="#2a0a3e"/><path d="M32 20 A12 12 0 0 1 44 32" stroke="#b06cff" stroke-width="3" fill="none"/><path d="M32 25 A7 7 0 0 1 39 32" stroke="#d9a9ff" stroke-width="2.5" fill="none"/><path d="M32 44 A12 12 0 0 1 20 32" stroke="#8a4bd6" stroke-width="3" fill="none"/><circle cx="32" cy="32" r="3.4" fill="#e8ccff"/></svg>'},
+        7:  {name: 'COFRES',    icon: '<svg viewBox="0 0 64 64"><path d="M10 28 Q10 14 32 14 Q54 14 54 28 Z" fill="#a8723a" stroke="#5e3a17" stroke-width="2"/><rect x="10" y="28" width="44" height="22" rx="3" fill="#8a5a2b" stroke="#5e3a17" stroke-width="2"/><rect x="28" y="24" width="8" height="12" rx="2" fill="#ffd77a" stroke="#8a6a1a" stroke-width="1.5"/><circle cx="32" cy="29" r="1.6" fill="#8a6a1a"/></svg>'},
+        8:  {name: 'ESPECIAL',  icon: '<svg viewBox="0 0 64 64"><rect x="12" y="26" width="40" height="26" rx="3" fill="#c0392b" stroke="#7e1f14" stroke-width="2"/><rect x="28" y="26" width="8" height="26" fill="#ffd77a"/><path d="M32 26 C26 12 16 14 20 22 C23 27 28 26 32 26 Z" fill="#ffb347"/><path d="M32 26 C38 12 48 14 44 22 C41 27 36 26 32 26 Z" fill="#ffb347"/><circle cx="32" cy="39" r="3.5" fill="#ffe08a"/></svg>'},
+        9:  {name: 'NORIO',     icon: '<svg viewBox="0 0 64 64"><path d="M18 18 H46 L49 52 a4 4 0 0 1-4 4 H19 a4 4 0 0 1-4-4 Z" fill="#c0392b" stroke="#7e1f14" stroke-width="2"/><ellipse cx="32" cy="18" rx="14" ry="4" fill="#e05d3a"/><path d="M32 30 c5 6 7 9 7 13 a7 7 0 0 1-14 0 c0-4 2-7 7-13 Z" fill="#ff9d3c"/><path d="M32 36 c2.5 3.5 3.5 5.5 3.5 8 a3.5 3.5 0 0 1-7 0 c0-2.5 1-4.5 3.5-8 Z" fill="#ffe08a"/></svg>'},
+        10: {name: 'GERMANIO',  icon: '<svg viewBox="0 0 64 64"><path d="M20 14 H44 L54 28 L32 54 L10 28 Z" fill="#9fe8ff" stroke="#2a86b8" stroke-width="2"/><path d="M20 14 L26 28 L32 14 L38 28 L44 14 M10 28 H54 M26 28 L32 54 L38 28" stroke="#2a86b8" stroke-width="1.6" fill="none"/><path d="M20 14 L44 14 L54 28 H10 Z" fill="#c8f4ff" opacity=".7"/></svg>'}
     };
     /* v2.4.36: el reverso ya no carga reverso.png (se veía recortado y
        descentrado en las cartas); se dibuja por código, imposible de romper */
@@ -462,6 +520,13 @@
             if (IMAGES[pairId]) {
                 front.style.backgroundImage = 'url(' + IMAGES[pairId] + ')';
             }
+            /* v7.44 — identidad SIEMPRE visible: icono + nombre dibujados en
+               el DOM. Si la foto tarda o falla, la carta sigue siendo
+               reconocible y las dos de la pareja son identicas. */
+            var meta = FACE_META[pairId] || {icon: '', name: '?'};
+            front.innerHTML = '<div class="astronavidad_face_stack">' +
+                '<span class="astronavidad_face_icon">' + meta.icon + '</span>' +
+                '<span class="astronavidad_face_name">' + meta.name + '</span></div>';
 
             inner.appendChild(back); inner.appendChild(front); card.appendChild(inner); elBoard.appendChild(card);
             gameState.cards.push(card);

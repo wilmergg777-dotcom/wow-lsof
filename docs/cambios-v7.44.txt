@@ -1,0 +1,48 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.44 — Memoria Navideña 100% jugable (11/12/2026)
+════════════════════════════════════════════════════════════════════
+SÍNTOMAS (reportados por el propietario)
+  1) Al voltear las cartas NO se ve la imagen (cara azul vacía).
+  2) "Las imágenes no coinciden": los jugadores no pueden identificar
+     las cartas y por tanto no encuentran las parejas.
+
+CAUSAS (revisadas con el código y las 10 imágenes reales)
+  1) PESO: las caras eran PNG de 1248x832 de 326-525 KB cada una
+     (3.7 MB en total). En conexiones lentas la imagen no llega a
+     tiempo: la carta volteada muestra solo el tapete azul oscuro.
+  2) IDENTIDAD: las 10 caras son escenas navideñas densas con fondos
+     casi iguales; a tamaño de carta (~90px) el objeto se pierde y hay
+     pares prácticamente indistinguibles (cofres vs especial, cristal
+     vs germanio, metal y m.oscura casi negras). La lógica de pares del
+     JS era CORRECTA (mismo pairId -> misma imagen); el problema era de
+     identificación visual, no de emparejamiento.
+
+FIX v7.44 (page.minijuegonavidad.default.tpl + 10 imágenes nuevas)
+  1) Caras optimizadas: .jpg 560px de ancho, ~26-45 KB cada una
+     (total 0.4 MB, 10x más ligero) -> la cara se ve AL INSTANTE al
+     voltear, incluso en conexiones lentas. Las rutas del mapa IMAGES
+     pasan de .png a .jpg (la precarga sigue funcionando).
+  2) Identidad en el DOM de cada cara (FACE_META): icono SVG dibujado
+     por código (cero emojis, convención del proyecto) dentro de un
+     medallón + cinta con el NOMBRE del recurso (METAL, CRISTAL,
+     DEUTERIO, NAVE, DEFENSA, M. OSCURA, COFRES, ESPECIAL, NORIO,
+     GERMANIO). Las dos cartas de cada pareja muestran EXACTAMENTE el
+     mismo icono y el mismo nombre -> parejas encontrables sin depender
+     de la foto, y cada par distinguible de los demás.
+  3) -webkit-backface-visibility en las caras (volteo fiable en todos
+     los navegadores).
+
+PRUEBAS (Playwright sobre la plantilla real, arnés con Smarty stub)
+  6/6 OK: 0 errores de consola/página; tablero 20 cartas con los 10
+  pares exactos; las 2 cartas de cada par con nombre/fondo/icono
+  idénticos; cara visible al voltear y la imagen .jpg carga (naturalWidth
+  > 0); partida completa 10/10 con finish OK; móvil 390px sin overflow.
+  Captura visual: las parejas volteadas se ven idénticas (foto + icono
+  + nombre) y el reverso mantiene el copo dorado.
+
+Ficheros: styles/templates/game/page.minijuegonavidad.default.tpl,
+          styles/theme/gow/minijuego/navidad/*.jpg (10 nuevas),
+          docs/cambios-v7.44.txt
+NOTA servidor: subir las 10 imágenes .jpg nuevas junto al tpl y limpiar
+la caché de Smarty. Los .png originales quedan en el repo por si se
+quieren conservar (ya no se usan).
