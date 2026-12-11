@@ -1,0 +1,88 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.45 — Crash Pirata AUTOMATICO global + Comerciante corregido
+(11/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) CRASH PIRATA — CICLO AUTOMATICO GLOBAL (peticion del propietario)
+   Antes: cada jugador lanzaba SU ronda (sesion propia) y al retirarse
+   el grafico se congelaba (cancelAnimationFrame en el cashout).
+   Ahora el juego es automatico y compartido por todos los conectados:
+
+   1) FASE APUESTAS (7s): contador grande visible en el tablero y en
+      el panel ("LA NAVE SALE EN X.Xs"). Cada click de monto es UNA
+      apuesta INDEPENDIENTE (un jugador puede apostar varias veces,
+      max 10 activas por ronda; no se juntan: cada una se cobra o
+      pierde por separado).
+   2) FASE VUELO: la nave sale SOLA al agotarse el contador. El
+      multiplicador sube m(t)=exp(0.045t) y EL GRAFICO NUNCA SE PARA
+      por un salto: sigue subiendo hasta la explosion (el cliente
+      pinta por fase; el rAF ya no se cancela al cobrar). Cada
+      apuesta activa tiene su boton ABORDAR propio; al saltar ves
+      "Saltaste a xN +DM" y la nave sigue. El feed "Jugadores en la
+      nave" muestra en vivo quien salto, en que multiplicador y
+      cuanto gano.
+   3) FASE EXPLOTADA (8s): TODOS ven el REGISTRO COMPLETO de la
+      ronda: jugador, apuesta, multiplicador de salto (o petó) y
+      NETO +/-, con las filas propias resaltadas + "Nueva ronda en
+      Xs". Chips de las ultimas rondas (punto de explosion) +
+      "Tus ultimas jugadas" (ultimas 8 apuestas saldadas).
+   4) Vuelve a 1) solo, indefinidamente.
+
+   SERVIDOR (MinijuegoCrashHelper v2.0):
+   - Tablas nuevas (se crean solas): {p}crash_rounds (ronda global:
+     bet_end, launch_at, crash_x100 secreto, status) y {p}crash_bets
+     (apuesta individual: usuario, monto, cash_x100, premio, status).
+   - Maquina de estados perezosa procesar() llamada en cada poll, con
+     claim atomico por UPDATE ... WHERE status='...' (dos polls no
+     explotan dos veces, no se crean dos rondas: INSERT..WHERE NOT
+     EXISTS) — mismo patron que el sistema WAR de v7.42.
+   - El punto de explosion se sortea al crear la ronda (97/(1-u),
+     tope 100x) y NO se revela hasta explotar. El multiplicador del
+     salto lo calcula el SERVIDOR con su reloj (el cliente no manda
+     nada: no hay trampas). Cobro y premio atomicos.
+   - Limpieza ligera 1%: rondas/apuestas de mas de 24h.
+   - Endpoints: mode=estado (poll 700ms), mode=apostar, mode=abordar
+     (reemplazan a start/cashout/bust que dependian de sesion).
+
+   CLIENTE (tpl reescrito, canvas v7.29/7.42 conservado): poll 700ms,
+   offset de reloj del servidor, fases con clase propia, contador con
+   decimales, apuestas multiples, ABORDAR por apuesta, feed en vivo,
+   tabla de resultados, chips, mis jugadas, movil 390px sin overflow.
+
+   PRUEBAS (Playwright sobre la plantilla real + servidor simulado que
+   replica la logica PHP): 7/7 OK — contador visible; 2 apuestas
+   independientes registradas; nave sale sola; ABORDAR cobra (+510 DM)
+   y el grafico SIGUE subiendo (x1.02 -> x1.11 tras el salto);
+   explosion -> registro con netos +/- y chip x1.50; ciclo reinicia
+   SOLO y la ronda 2 explota sola (x2.20, 2 chips); 0 errores de
+   consola/pagina; 390px sin overflow.
+
+B) COMERCIANTE DE RECURSOS — reparto corregido (peticion del propietario)
+   1) PAR CRUZADO VOLTEADO: estaba 1 Germanio = 2 Norio (germanio
+      premium). Ahora EL NORIO ES EL PREMIUM (recurso raro de
+      migracion/guerra): 1 Norio = 2 Germanio y 2 Germanio = 1 Norio.
+   2) EL DEUTERIO VOLVIO A LA ECUACION: ahora intercambia con los 4
+      recursos (antes solo metal/cristal): 1 Norio = 187 deuterio,
+      1 Germanio = 125, comprar 1 Norio cuesta 1.875 deuterio y
+      1 Germanio 1.250 (mismo spread x10 que metal/cristal).
+   3) AUDITORIA SIN ARBITRAJE: para que el flip no abriera huecos,
+      norio y germanio intercambian su premium en TODAS las rutas:
+      Norio->metal 750 / cristal 400 (antes 500/250);
+      Germanio->metal 500 / cristal 250 (antes 750/400);
+      metal->Norio 7.500 / Germanio 5.000 (antes al reves);
+      cristal->Norio 3.750 / Germanio 2.500 (antes al reves).
+      Verificado por script: matriz completa 5x4 (20 pares), NINGUN
+      ciclo de conversion completo gana (spread x10 conservado), y el
+      par directo sigue siendo recíproco sin coste como antes.
+   La UI del comerciante toma las tasas del helper (sin numeros
+   hardcodeados en la plantilla): los selectores y equivalencias se
+   actualizan solos. Limites diarios anti-arbitraje sin cambios.
+
+Ficheros: includes/classes/MinijuegoCrashHelper.class.php,
+          includes/pages/game/ShowMinijuegocrashPage.class.php,
+          styles/templates/game/page.minijuegocrash.default.tpl,
+          includes/classes/ResourceTraderHelper.class.php,
+          docs/cambios-v7.45.txt
+NOTAS servidor: las tablas del crash se crean solas al primer uso; los
+gamedu_config crash_apuestas_segs / crash_resultados_segs (min 3) son
+opcionales para ajustar los 7s/8s. Limpiar cache de Smarty.

@@ -1,24 +1,22 @@
 <?php
 
 /**
- * AstroIO - Minijuego CRASH de la Cueva Pirata
+ * AstroIO - Minijuego CRASH de la Cueva Pirata (ciclo automatico global)
  *
- *   game.php?page=minijuegocrash             -> vista
- *   game.php?page=minijuegocrash&mode=start   -> AJAX: apuesta + ronda
- *   game.php?page=minijuegocrash&mode=cashout -> AJAX: retirarse
- *   game.php?page=minijuegocrash&mode=bust    -> AJAX: se peto
+ *   game.php?page=minijuegocrash              -> vista
+ *   game.php?page=minijuegocrash&mode=estado  -> AJAX: estado del ciclo (poll ~700ms)
+ *   game.php?page=minijuegocrash&mode=apostar -> AJAX: apuesta (fase apuestas)
+ *   game.php?page=minijuegocrash&mode=abordar -> AJAX: saltar una apuesta (fase vuelo)
  *
  * @package AstroIO
- * @version 1.0 (v7.22)
+ * @version 2.0 (v7.45)
  */
 
 require_once ROOT_PATH.'includes/classes/MinijuegoCrashHelper.class.php';
 
 class ShowMinijuegocrashPage extends AbstractGamePage
 {
-    /* v7.23: SIN modulo asociado (como las descargas): el propietario no
-         tiene que activar nada en el admin para que el juego funcione.
-         La palanca de apagado es gamedu_config (pachinko/crash_enabled). */
+    /* SIN modulo asociado: la palanca de apagado es gamedu_config (crash_enabled) */
     public static $requireModule = 0;
 
     public function __construct()
@@ -38,21 +36,23 @@ class ShowMinijuegocrashPage extends AbstractGamePage
             return;
         }
 
-        // v7.23: SIN tablas — la ronda abierta vive en la sesion del jugador
+        MinijuegoCrashHelper::ensureTablas();
 
         $this->assign(array(
-            'saldo'          => MinijuegoCrashHelper::getSaldo($USER['id']),
-            'apuestas'       => json_encode(MinijuegoCrashHelper::$APUESTAS),
-            'historial'      => MinijuegoCrashHelper::getHistorial(),
-            'crashConfigJson' => json_encode(array(
-                'apuestas' => MinijuegoCrashHelper::$APUESTAS,
+            'saldo'            => MinijuegoCrashHelper::getSaldo($USER['id']),
+            'crashConfigJson'  => json_encode(array(
+                'apuestas'    => MinijuegoCrashHelper::$APUESTAS,
+                'tapuestas'   => MinijuegoCrashHelper::tapuestas(),
+                'tresultados' => MinijuegoCrashHelper::tresultados(),
+                'max_bets'    => MinijuegoCrashHelper::MAX_POR_JUGADOR,
+                'uid'         => (int) $USER['id'],
             )),
         ));
         $this->display('page.minijuegocrash.default.tpl');
     }
 
-    /* AJAX: apuesta y abre ronda (el punto de explosion queda en el server) */
-    public function start()
+    /* AJAX: estado completo del ciclo global (poll) */
+    public function estado()
     {
         global $USER;
 
@@ -63,48 +63,41 @@ class ShowMinijuegocrashPage extends AbstractGamePage
             exit;
         }
 
-        $apuesta = isset($_REQUEST['bet']) ? (int) $_REQUEST['bet'] : 0;
-        $res = MinijuegoCrashHelper::iniciar($USER['id'], $apuesta);
-
-        echo json_encode($res);
+        echo json_encode(MinijuegoCrashHelper::estado($USER['id']));
         exit;
     }
 
-    /* AJAX: retirarse al multiplicador indicado (validado contra el server) */
-    public function cashout()
+    /* AJAX: apuesta individual (solo fase apuestas; varias por jugador) */
+    public function apostar()
     {
         global $USER;
 
         header('Content-Type: application/json; charset=UTF-8');
 
-        $token = isset($_REQUEST['token']) ? (string) $_REQUEST['token'] : '';
-        $x100  = isset($_REQUEST['x100'])  ? (int) $_REQUEST['x100']   : 0;
-
-        $res = MinijuegoCrashHelper::cashout($USER['id'], $token, $x100);
-        if ($res['ok']) {
-            MinijuegoCrashHelper::addHistorial('win', isset($res['bet']) ? (int) $res['bet'] : 0, $res['multip'], $res['premio']);
+        if (!MinijuegoCrashHelper::isEnabled()) {
+            echo json_encode(array('ok' => false, 'error' => 'disabled'));
+            exit;
         }
 
-        echo json_encode($res);
+        $imp = isset($_REQUEST['bet']) ? (int) $_REQUEST['bet'] : 0;
+        echo json_encode(MinijuegoCrashHelper::apostar($USER['id'], $USER['username'], $imp));
         exit;
     }
 
-    /* AJAX: el multiplicador peto antes de retirarse */
-    public function bust()
+    /* AJAX: saltar (cobrar) una apuesta concreta durante el vuelo */
+    public function abordar()
     {
         global $USER;
 
         header('Content-Type: application/json; charset=UTF-8');
 
-        $token = isset($_REQUEST['token']) ? (string) $_REQUEST['token'] : '';
-        $res = MinijuegoCrashHelper::bust($USER['id'], $token);
-        /* v7.42 — solo registrar en el historial si la ronda existia: sin esto,
-           un doble pete (token ya cerrado) metia filas "Pete -0" */
-        if (isset($res['bet']) && (int) $res['bet'] > 0) {
-            MinijuegoCrashHelper::addHistorial('bust', (int) $res['bet'], 0, 0);
+        if (!MinijuegoCrashHelper::isEnabled()) {
+            echo json_encode(array('ok' => false, 'error' => 'disabled'));
+            exit;
         }
 
-        echo json_encode($res);
+        $betId = isset($_REQUEST['bet_id']) ? (int) $_REQUEST['bet_id'] : 0;
+        echo json_encode(MinijuegoCrashHelper::abordar($USER['id'], $betId));
         exit;
     }
 }

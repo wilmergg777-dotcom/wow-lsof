@@ -19,7 +19,8 @@
 /* ============================================================
    ASTROIO — MINIJUEGO CRASH de la Cueva
    Prefijo: .astrocrash_   |   Apuestas de Materia Oscura
-   v7.26: INTERFAZ 3D con el MISMO estilo del proyecto
+   v7.45: CICLO AUTOMATICO GLOBAL (7s apuestas con contador -> vuelo
+   -> explota -> registro de resultados visible para todos -> repite)
    ============================================================ */
 .astrocrash_wrap {
 	background: linear-gradient(180deg, rgba(18, 34, 60, 0.82), rgba(10, 20, 40, 0.88));
@@ -83,7 +84,7 @@
 	flex-direction: column;
 	box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
 }
-/* v7.29 — chips de historial como el casino de la foto */
+/* chips de historial: punto de explosion de las ultimas rondas */
 .astrocrash_chips {
 	display: flex;
 	flex-wrap: nowrap;
@@ -118,10 +119,35 @@
 	pointer-events: none;
 	z-index: 2;
 }
+/* v7.45 — contador grande de salida en fase de apuestas */
+.astrocrash_mult.cdown { color: #ffd166; text-shadow: 0 0 22px rgba(255, 209, 102, 0.6); }
 .astrocrash_mult.peto { color: #ff5566; text-shadow: 0 0 22px rgba(255, 85, 102, 0.6); }
 .astrocrash_mult.retirado { color: #4ade80; text-shadow: 0 0 22px rgba(74, 222, 128, 0.5); }
 .astrocrash_canvas { width: 100%; height: 300px; display: block; touch-action: manipulation; }
 .astrocrash_panel { display: flex; flex-direction: column; gap: 10px; }
+/* v7.45 — indicador de fase + contador textual */
+.astrocrash_fase {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.75), rgba(8, 16, 32, 0.85));
+	border: 1px solid rgba(94, 180, 255, 0.25);
+	border-radius: 10px;
+	padding: 8px 10px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #bfe4ff;
+}
+.astrocrash_fase .astrocrash_cdnum {
+	font-size: 20px;
+	font-weight: 900;
+	color: #ffd166;
+	text-shadow: 0 0 10px rgba(255, 209, 102, 0.6);
+	font-variant-numeric: tabular-nums;
+}
+.astrocrash_fase.f_vuelo .astrocrash_cdnum { color: #37e88f; }
+.astrocrash_fase.f_explotada .astrocrash_cdnum { color: #ff5566; }
 .astrocrash_bets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 @media (max-width: 420px) { .astrocrash_bets { grid-template-columns: repeat(2, 1fr); } }
 .astrocrash_bet {
@@ -138,60 +164,58 @@
 	transition: all .12s;
 }
 .astrocrash_bet:hover { transform: translateY(-1px); box-shadow: 0 0 16px rgba(80, 180, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
-.astrocrash_bet.sel {
-	background: linear-gradient(180deg, rgba(240, 192, 64, 0.32), rgba(160, 110, 20, 0.42));
-	border-color: #f0c040;
-	color: #ffe9a8;
-	text-shadow: 0 0 6px rgba(255, 210, 90, 0.8);
-	box-shadow: 0 0 14px rgba(240, 192, 64, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-.astrocrash_play {
-	width: 100%;
-	background: linear-gradient(180deg, #46e893, #22b358);
-	color: #04150a;
-	border: 1px solid rgba(160, 255, 190, 0.8);
-	border-radius: 10px;
-	padding: 13px;
-	font-size: 16px;
-	font-weight: 800;
-	cursor: pointer;
-	box-shadow: 0 6px 18px rgba(46, 220, 130, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
-	transition: transform .1s, box-shadow .12s;
-}
-.astrocrash_play:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(240, 192, 64, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
-.astrocrash_play:disabled { opacity: .55; cursor: not-allowed; transform: none; }
-.astrocrash_cashout {
-	width: 100%;
-	background: linear-gradient(180deg, #4ade80, #1f8f4a);
-	color: #04150a;
-	border: 1px solid rgba(160, 255, 190, 0.7);
-	border-radius: 10px;
-	padding: 13px;
-	font-size: 16px;
-	font-weight: 800;
-	cursor: pointer;
-	box-shadow: 0 6px 18px rgba(74, 222, 128, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
-	display: none;
-}
-.astrocrash_hist {
+.astrocrash_bet:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.astrocrash_hint { font-size: 11px; color: #8fb8d8; line-height: 1.4; text-align: center; }
+/* listas: mis apuestas / jugadores de la ronda / mis jugadas */
+.astrocrash_box {
 	background: linear-gradient(180deg, rgba(10, 24, 44, 0.75), rgba(8, 16, 32, 0.85));
 	border: 1px solid rgba(94, 180, 255, 0.25);
 	border-radius: 14px;
 	padding: 10px;
 	box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
-	flex: 1;
-	min-height: 90px;
 }
-.astrocrash_hist h4 { margin: 0 0 8px; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; }
-.astrocrash_histrow { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed rgba(148, 163, 184, .18); }
+.astrocrash_box h4 { margin: 0 0 8px; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .5px; }
+.astrocrash_histrow { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dashed rgba(148, 163, 184, .18); }
 .astrocrash_histrow:last-child { border-bottom: none; }
 .astrocrash_ganado { color: #4ade80; font-weight: 700; }
 .astrocrash_perdido { color: #ff5566; font-weight: 700; }
 .astrocrash_msg { min-height: 20px; font-size: 13px; color: #94a3b8; text-align: center; }
 .astrocrash_msg.ok { color: #4ade80; font-weight: 700; }
 .astrocrash_msg.bad { color: #ff5566; font-weight: 700; }
+/* v7.45 — boton ABORDAR por apuesta */
+.astrocrash_jump {
+	background: linear-gradient(180deg, #f0c040, #b8862b);
+	color: #241a02;
+	border: 1px solid rgba(255, 225, 140, 0.8);
+	border-radius: 8px;
+	padding: 4px 10px;
+	font-size: 11px;
+	font-weight: 800;
+	cursor: pointer;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+	transition: transform .1s;
+}
+.astrocrash_jump:hover { transform: translateY(-1px); }
+.astrocrash_jump:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+/* v7.45 — registro de resultados de la ronda (visible para todos) */
+.astrocrash_resbox {
+	margin-top: 14px;
+	background: linear-gradient(180deg, rgba(10, 24, 44, 0.75), rgba(8, 16, 32, 0.85));
+	border: 1px solid rgba(255, 85, 102, 0.35);
+	border-radius: 14px;
+	padding: 12px;
+}
+.astrocrash_resbox h4 {
+	margin: 0 0 10px; font-size: 13px; color: #ff9aa5;
+	text-transform: uppercase; letter-spacing: 1px;
+	display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+.astrocrash_resbox h4 .astrocrash_rescd { color: #ffd166; font-variant-numeric: tabular-nums; }
+.astrocrash_restable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.astrocrash_restable th { text-align: left; color: #94a3b8; font-weight: 700; padding: 4px 6px; border-bottom: 1px solid rgba(148, 163, 184, .25); }
+.astrocrash_restable td { padding: 4px 6px; border-bottom: 1px dashed rgba(148, 163, 184, .15); }
+.astrocrash_restable tr.astrocrash_mine td { background: rgba(240, 192, 64, 0.08); }
+.astrocrash_reswrap { overflow-x: auto; }
 .astrocrash_rules { font-size: 12px; color: #8fb8d8; line-height: 1.5; background: linear-gradient(180deg, rgba(10, 24, 44, 0.7), rgba(8, 16, 32, 0.8)); border: 1px dashed rgba(94, 180, 255, 0.3); border-radius: 12px; padding: 10px; }
 </style>
 
@@ -209,88 +233,105 @@
 
 	<div class="astrocrash_body">
 		<div class="astrocrash_board">
-			{* v7.29 — chips de historial como el casino de la foto *}
-			<div class="astrocrash_chips" id="astrocrashChips">
-				{foreach $historial as $h}
-				{if $h.multip}<span class="astrocrash_chip {if $h.multip >= 10}gold{elseif $h.multip >= 2}green{elseif $h.multip >= 1.2}gray{else}red{/if}">x{$h.multip}</span>{/if}
-				{/foreach}
-			</div>
-			<div class="astrocrash_mult" id="astrocrashMult">1.00×</div>
+			<div class="astrocrash_chips" id="astrocrashChips"></div>
+			<div class="astrocrash_mult cdown" id="astrocrashMult">--</div>
 			<canvas id="astrocrashCanvas" class="astrocrash_canvas" width="560" height="300"></canvas>
-			<div class="astrocrash_msg" id="astrocrashMsg">Apuesta y salta antes de que pete el motor</div>
+			<div class="astrocrash_msg" id="astrocrashMsg">Conectando con la ronda...</div>
 		</div>
 
 		<div class="astrocrash_panel">
-			<div class="astrocrash_bets" id="astrocrashBets"></div>
-			<button class="astrocrash_play" id="astrocrashPlay">ABORDAR</button>
-			<button class="astrocrash_cashout" id="astrocrashCash">RETIRARSE</button>
-			<div class="astrocrash_hist">
-				<h4>Últimas jugadas</h4>
-				<div id="astrocrashHist">
-					{foreach $historial as $h}
-					<div class="astrocrash_histrow">
-						<span>{if $h.tipo == 'win'}Retirada {elseif $h.tipo == 'bust'}Pete{/if}</span>
-						<span>{if $h.tipo == 'win'}<span class="astrocrash_ganado">{$h.multip}× +{$h.premio - $h.bet|number}</span>{else}<span class="astrocrash_perdido">-{$h.bet|number}</span>{/if}</span>
-					</div>
-					{/foreach}
-				</div>
+			<div class="astrocrash_fase" id="astrocrashFase">
+				<span id="astrocrashFaseTxt">Preparando ronda...</span>
+				<span class="astrocrash_cdnum" id="astrocrashCd">--</span>
 			</div>
-			<div class="astrocrash_rules">
-				El multiplicador sube desde 1.00× y el motor puede petar en
-				cualquier momento. Si te retiras antes del pete, ganas tu
-				apuesta por el multiplicador del instante del salto; si no,
-				la pierdes. El punto de explosión lo guarda el servidor y
-				cada salto se valida ahí: no hay trampas.
+			<div class="astrocrash_bets" id="astrocrashBets"></div>
+			<div class="astrocrash_hint" id="astrocrashHint">Cada click es UNA apuesta independiente: podés apostar varias veces y cobrar cada una cuando quieras.</div>
+			<div class="astrocrash_box">
+				<h4>Mis apuestas de esta ronda</h4>
+				<div id="astrocrashMine"><div class="astrocrash_histrow"><span>Sin apuestas todavía</span></div></div>
+			</div>
+			<div class="astrocrash_box">
+				<h4>Jugadores en la nave</h4>
+				<div id="astrocrashFeed"><div class="astrocrash_histrow"><span>—</span></div></div>
+			</div>
+			<div class="astrocrash_box">
+				<h4>Tus últimas jugadas</h4>
+				<div id="astrocrashHist"><div class="astrocrash_histrow"><span>—</span></div></div>
 			</div>
 		</div>
+	</div>
+
+	{* v7.45 — registro completo de la ronda que acaba de explotar: lo ve todo
+	   el que estuvo en la ronda (quien salto, en que multiplicador, neto) *}
+	<div class="astrocrash_resbox" id="astrocrashRes" style="display:none;">
+		<h4><span id="astrocrashResTitle">Registro de la ronda</span><span class="astrocrash_rescd" id="astrocrashResCd"></span></h4>
+		<div class="astrocrash_reswrap">
+			<table class="astrocrash_restable">
+				<thead><tr><th>Jugador</th><th>Apuesta</th><th>Salto</th><th>Resultado</th></tr></thead>
+				<tbody id="astrocrashResBody"></tbody>
+			</table>
+		</div>
+	</div>
+
+	<div class="astrocrash_rules" style="margin-top:12px;">
+		Ciclo automático: <b>7 segundos</b> de apuestas (con contador) → la nave sale
+		sola y el multiplicador sube → saltás con ABORDAR cuando quieras (cada apuesta
+		se cobra por separado; el gráfico sigue subiendo hasta la explosión) → la nave
+		explota y TODOS ven el registro de la ronda (quién ganó y quién perdió) →
+		arranca el próximo ciclo solo.
 	</div>
 </div>
 
 <script>
 (function () {
-	var saldo = {$saldo};
+	/* v7.45 — CICLO AUTOMATICO GLOBAL: el servidor abre rondas de 7s, la nave
+	   sale sola, el grafico NUNCA se para por un salto y al explotar TODOS ven
+	   el registro de la ronda. El cliente solo pinta: todo se valida en server. */
+	var CFG = {$crashConfigJson};
+	var APUESTAS = CFG.apuestas;
+
 	var multEl = document.getElementById('astrocrashMult');
 	var canvas = document.getElementById('astrocrashCanvas');
 	var ctx = canvas.getContext('2d');
 	var msgEl = document.getElementById('astrocrashMsg');
 	var saldoEl = document.getElementById('astrocrashSaldo');
-	var playBtn = document.getElementById('astrocrashPlay');
-	var cashBtn = document.getElementById('astrocrashCash');
-	var histEl = document.getElementById('astrocrashHist');
+	var chipsEl = document.getElementById('astrocrashChips');
+	var faseEl = document.getElementById('astrocrashFase');
+	var faseTxtEl = document.getElementById('astrocrashFaseTxt');
+	var cdEl = document.getElementById('astrocrashCd');
 	var betsEl = document.getElementById('astrocrashBets');
+	var mineEl = document.getElementById('astrocrashMine');
+	var feedEl = document.getElementById('astrocrashFeed');
+	var histEl = document.getElementById('astrocrashHist');
+	var resBox = document.getElementById('astrocrashRes');
+	var resTitle = document.getElementById('astrocrashResTitle');
+	var resCd = document.getElementById('astrocrashResCd');
+	var resBody = document.getElementById('astrocrashResBody');
 
-	/* v7.42 — apuestas SOLO desde el config JSON del servidor (unica fuente,
-	   como Pachinko). El bug: la plantilla leia el primer caracter del STRING
-	   JSON de Smarty para la apuesta inicial y el navegador recibia un
-	   SyntaxError -> TODO el juego muerto (sin botones de apuesta, canvas en
-	   blanco, ABORDAR sin funcion). */
-	var CFG = {$crashConfigJson};
-	var APUESTAS = CFG.apuestas;
-	var apuesta = APUESTAS[0];
+	var S = {
+		d: null,          /* ultimo estado del servidor */
+		srvOff: 0,        /* offset reloj servidor - cliente (seg) */
+		fase: 'cargando',
+		roundId: 0,
+		launchAt: 0,
+		betEnd: 0,
+		finResult: 0,
+		resShown: 0,      /* round_id del ultimo registro mostrado */
+		busy: false
+	};
 
-	/* ---- botones de apuesta ---- */
-	APUESTAS.forEach(function (b, i) {
-		var btn = document.createElement('button');
-		btn.className = 'astrocrash_bet' + (i === 0 ? ' sel' : '');
-		btn.textContent = (b >= 1000 ? (b / 1000) + 'K' : b) + ' DM';
-		btn.addEventListener('click', function () {
-			apuesta = b;
-			betsEl.querySelectorAll('.astrocrash_bet').forEach(function (el) { el.classList.remove('sel'); });
-			btn.classList.add('sel');
-		});
-		betsEl.appendChild(btn);
-	});
-
-	/* ---- curva (la MISMA que valida el servidor) ---- */
+	function nowServ() { return Date.now() / 1000 + S.srvOff; }
 	function mult(t) { return Math.exp(0.045 * t); }
+	function fmt(n) { return Math.round(n).toLocaleString('de-DE'); }
 
-	var ronda = null; // token, crash, bet, t0, raf
-	var graf = [];    // puntos [t, mult]
+	function escribeSaldo(v) {
+		saldoEl.textContent = fmt(v);
+	}
 
-	/* ---- v7.29: escena tipo casino (foto de referencia): estrellas
-	   titilantes, planeta curvado abajo, ejes (multiplicadores izq.,
-	   segundos abajo), curva verde con brillo y cohete con llama
-	   dibujado por código ---- */
+	/* ============================================================
+	   CANVAS (escena de v7.29/7.42 reutilizada) — el bucle pinta SIEMPRE
+	   por fase y jamas se cancela por un salto de un jugador
+	   ============================================================ */
 	var estrellas = [];
 	(function () {
 		var seed = 1234567;
@@ -398,158 +439,316 @@
 		cohete(tip[0], tip[1], ang, Date.now());
 	}
 
-	function dibujaIdle() {
-		var W = canvas.width, H = canvas.height;
-		fondo();
-		cohete(70, H - 36, -0.15, Date.now());
-		ctx.fillStyle = 'rgba(255,255,255,.92)';
-		ctx.font = 'bold 15px Segoe UI, sans-serif';
-		ctx.textAlign = 'center';
-		ctx.fillText('PULSA ABORDAR PARA DESPEGAR', W / 2, 64);
-		ctx.font = '12px Segoe UI, sans-serif';
-		ctx.fillStyle = 'rgba(255,255,255,.65)';
-		ctx.fillText('El motor puede petar en cualquier momento: salta antes para ganar', W / 2, 86);
-	}
-	dibujaIdle();
-
-	/* chips de historial en vivo, colores como la foto */
-	var chipsEl = document.getElementById('astrocrashChips');
-	function addChip(m) {
-		if (!chipsEl || !m) return;
-		var s = document.createElement('span');
-		s.className = 'astrocrash_chip ' + (m >= 10 ? 'gold' : m >= 2 ? 'green' : m >= 1.2 ? 'gray' : 'red');
-		s.textContent = 'x' + m.toFixed(2);
-		chipsEl.insertBefore(s, chipsEl.firstChild);
-		while (chipsEl.children.length > 9) chipsEl.removeChild(chipsEl.lastChild);
+	function curvaHasta(tFin, mFin) {
+		/* puntos m(t)=exp(0.045t) de 0 a tFin (mFin opcional en la explosion) */
+		var c = [];
+		if (tFin <= 0) return c;
+		var N = 90, i, t;
+		for (i = 0; i <= N; i++) {
+			t = tFin * i / N;
+			c.push([t, mult(t)]);
+		}
+		if (mFin) {
+			c.push([tFin + 0.06, mFin]);
+		}
+		return c;
 	}
 
-	function anima(ts) {
-		if (!ronda) return;
-		var t = (ts - ronda.t0) / 1000;
-		var m = mult(t);
-		if (m >= ronda.crash) {
-			m = ronda.crash;
-			pete();
+	function pinta() {
+		var F = S.fase;
+		if (F === 'vuelo') {
+			/* el grafico sigue SIEMPRE hasta la explosion, salten o no los jugadores */
+			var t = Math.max(0.03, nowServ() - S.launchAt);
+			var m = mult(t);
+			multEl.className = 'astrocrash_mult';
+			multEl.textContent = m.toFixed(2) + '\u00d7';
+			dibuja(curvaHasta(t), false);
+		} else if (F === 'explotada') {
+			var tC = Math.log(Math.max(1, S.d.crash)) / 0.045;
+			var rest = Math.max(0, S.finResult - nowServ());
+			multEl.className = 'astrocrash_mult peto';
+			multEl.textContent = S.d.crash.toFixed(2) + '\u00d7';
+			dibuja(curvaHasta(tC, S.d.crash), true);
+			ctx.fillStyle = 'rgba(255,255,255,.95)';
+			ctx.font = 'bold 16px Segoe UI, sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('\u00a1LA NAVE EXPLOT\u00d3!', canvas.width / 2, 96);
+			if (resCd) resCd.textContent = 'Nueva ronda en ' + rest.toFixed(1) + 's';
+			cdEl.textContent = rest.toFixed(1) + 's';
+		} else if (F === 'apuestas') {
+			var cd = Math.max(0, S.betEnd - nowServ());
+			multEl.className = 'astrocrash_mult cdown';
+			multEl.textContent = cd.toFixed(1) + 's';
+			fondo();
+			cohete(70, canvas.height - 36, -0.15, Date.now());
+			ctx.fillStyle = 'rgba(255,255,255,.92)';
+			ctx.font = 'bold 16px Segoe UI, sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('LA NAVE SALE EN ' + cd.toFixed(1) + 's', canvas.width / 2, 62);
+			ctx.font = '12px Segoe UI, sans-serif';
+			ctx.fillStyle = 'rgba(255,255,255,.7)';
+			ctx.fillText('Apuesta ya: cada click es una apuesta independiente', canvas.width / 2, 86);
+			cdEl.textContent = cd.toFixed(1) + 's';
+		} else {
+			fondo();
+			cohete(70, canvas.height - 36, -0.15, Date.now());
+			multEl.className = 'astrocrash_mult';
+			multEl.textContent = '--';
+		}
+		window.requestAnimationFrame(pinta);
+	}
+	window.requestAnimationFrame(pinta);
+
+	/* ============================================================
+	   LISTAS (mis apuestas / feed de jugadores / resultados / historial)
+	   ============================================================ */
+
+	function chipClass(x) { return x >= 10 ? 'gold' : x >= 2 ? 'green' : x >= 1.2 ? 'gray' : 'red'; }
+
+	function pintaChips(rondas) {
+		if (!chipsEl) return;
+		chipsEl.innerHTML = '';
+		(rondas || []).forEach(function (r) {
+			var x = r.crash_x100 / 100;
+			var s = document.createElement('span');
+			s.className = 'astrocrash_chip ' + chipClass(x);
+			s.textContent = 'x' + x.toFixed(2);
+			chipsEl.appendChild(s);
+		});
+	}
+
+	function nombreBet(b) {
+		return (b.user_id === CFG.uid) ? 'Vos' : (b.username || 'Piloto');
+	}
+
+	function pintaMine(bets, fase) {
+		var mios = (bets || []).filter(function (b) { return b.user_id === CFG.uid; }).reverse();
+		if (!mios.length) {
+			mineEl.innerHTML = '<div class="astrocrash_histrow"><span>Sin apuestas en esta ronda</span></div>';
 			return;
 		}
-		multEl.textContent = m.toFixed(2) + '×';
-		graf.push([t, m]);
-		dibuja(graf, false);
-		ronda.raf = window.requestAnimationFrame(anima);
+		mineEl.innerHTML = '';
+		mios.forEach(function (b) {
+			var row = document.createElement('div');
+			row.className = 'astrocrash_histrow';
+			var izq = '<span>' + fmt(b.amount) + ' DM</span>';
+			var der = '';
+			if (b.status === 'cobrada') {
+				der = '<span class="astrocrash_ganado">salt\u00f3 x' + (b.cash_x100 / 100).toFixed(2) + ' +' + fmt(b.premio - b.amount) + '</span>';
+			} else if (b.status === 'perdida') {
+				der = '<span class="astrocrash_perdido">-' + fmt(b.amount) + '</span>';
+			} else if (fase === 'vuelo') {
+				der = '<button class="astrocrash_jump" data-bid="' + b.id + '">ABORDAR</button>';
+			} else {
+				der = '<span style="color:#94a3b8">en la nave</span>';
+			}
+			row.innerHTML = izq + der;
+			mineEl.appendChild(row);
+		});
 	}
 
-	function pete() {
-		if (!ronda) return;
-		multEl.className = 'astrocrash_mult peto';
-		multEl.textContent = ronda.crash.toFixed(2) + '×';
-		graf.push([graf.length ? graf[graf.length - 1][0] + 0.1 : 0.1, ronda.crash]);
-		dibuja(graf, true);
-		addChip(ronda.crash);
-		msgEl.className = 'astrocrash_msg bad';
-		msgEl.textContent = '¡PETÓ a ' + ronda.crash.toFixed(2) + '×! Perdiste ' + ronda.bet.toLocaleString('de-DE') + ' DM';
-		var row = document.createElement('div');
-		row.className = 'astrocrash_histrow';
-		row.innerHTML = '<span>Pete</span><span class="astrocrash_perdido">-' + ronda.bet.toLocaleString('de-DE') + '</span>';
-		histEl.insertBefore(row, histEl.firstChild);
-		while (histEl.children.length > 10) histEl.removeChild(histEl.lastChild);
-		var fd = new FormData();
-		fd.append('token', ronda.token);
-		fetch('game.php?page=minijuegocrash&mode=bust', { method: 'POST', body: fd, credentials: 'same-origin' });
-		finRonda();
-	}
-
-	function finRonda() {
-		ronda = null;
-		cashBtn.style.display = 'none';
-		playBtn.style.display = '';
-		playBtn.disabled = false;
-	}
-
-	function escribeSaldo(v) {
-		saldo = v;
-		saldoEl.textContent = v.toLocaleString('de-DE', { maximumFractionDigits: 0 });
-	}
-
-	playBtn.addEventListener('click', function () {
-		if (ronda) return;
-		if (apuesta > saldo) {
-			msgEl.className = 'astrocrash_msg bad';
-			msgEl.textContent = 'No tienes materia oscura para esa apuesta';
+	function pintaFeed(bets) {
+		var bs = (bets || []).slice(-20);
+		if (!bs.length) {
+			feedEl.innerHTML = '<div class="astrocrash_histrow"><span>A\u00fan no hay apuestas en esta ronda</span></div>';
 			return;
 		}
-		msgEl.className = 'astrocrash_msg';
-		msgEl.textContent = 'Subiendo el multiplicador...';
-		var fd = new FormData();
-		fd.append('bet', apuesta);
-		fetch('game.php?page=minijuegocrash&mode=start', { method: 'POST', body: fd, credentials: 'same-origin' })
+		feedEl.innerHTML = '';
+		bs.forEach(function (b) {
+			var row = document.createElement('div');
+			row.className = 'astrocrash_histrow';
+			var der;
+			if (b.status === 'cobrada') {
+				der = '<span class="astrocrash_ganado">salt\u00f3 x' + (b.cash_x100 / 100).toFixed(2) + ' +' + fmt(b.premio - b.amount) + '</span>';
+			} else if (b.status === 'perdida') {
+				der = '<span class="astrocrash_perdido">pet\u00f3 -' + fmt(b.amount) + '</span>';
+			} else {
+				der = '<span style="color:#94a3b8">' + fmt(b.amount) + ' DM en juego</span>';
+			}
+			row.innerHTML = '<span>' + String(nombreBet(b)).replace(/[<>&]/g, '') + '</span>' + der;
+			feedEl.appendChild(row);
+		});
+	}
+
+	function pintaMisJugadas(rows) {
+		if (!rows || !rows.length) {
+			histEl.innerHTML = '<div class="astrocrash_histrow"><span>Todav\u00eda no jugaste</span></div>';
+			return;
+		}
+		histEl.innerHTML = '';
+		rows.forEach(function (r) {
+			var row = document.createElement('div');
+			row.className = 'astrocrash_histrow';
+			var izq = '<span>ronda x' + (r.crash_x100 / 100).toFixed(2) + '</span>';
+			var der;
+			if (r.status === 'cobrada') {
+				der = '<span class="astrocrash_ganado">x' + (r.cash_x100 / 100).toFixed(2) + ' +' + fmt(r.premio - r.amount) + '</span>';
+			} else {
+				der = '<span class="astrocrash_perdido">-' + fmt(r.amount) + '</span>';
+			}
+			row.innerHTML = izq + der;
+			histEl.appendChild(row);
+		});
+	}
+
+	function pintaResultados(d) {
+		if (d.fase !== 'explotada') {
+			if (S.fase === 'explotada') { /* sigue visible hasta que la poll cambia de fase */ }
+			else resBox.style.display = 'none';
+			return;
+		}
+		resBox.style.display = '';
+		resTitle.textContent = '\u00a1Explot\u00f3 a x' + d.crash.toFixed(2) + '! \u2014 Registro de la ronda #' + d.round_id;
+		resBody.innerHTML = '';
+		var bs = (d.apuestas || []).slice();
+		if (!bs.length) {
+			resBody.innerHTML = '<tr><td colspan="4">Nadie apost\u00f3 en esta ronda</td></tr>';
+			return;
+		}
+		bs.forEach(function (b) {
+			var tr = document.createElement('tr');
+			if (b.user_id === CFG.uid) tr.className = 'astrocrash_mine';
+			var salto = b.status === 'cobrada' ? 'x' + (b.cash_x100 / 100).toFixed(2) : '\u2014';
+			var res;
+			if (b.status === 'cobrada') res = '<span class="astrocrash_ganado">+' + fmt(b.premio - b.amount) + ' DM</span>';
+			else res = '<span class="astrocrash_perdido">-' + fmt(b.amount) + ' DM</span>';
+			tr.innerHTML = '<td>' + String(nombreBet(b)).replace(/[<>&]/g, '') + '</td><td>' + fmt(b.amount) + '</td><td>' + salto + '</td><td>' + res + '</td>';
+			resBody.appendChild(tr);
+		});
+	}
+
+	function pintaFase(fase) {
+		faseEl.className = 'astrocrash_fase f_' + fase;
+		if (fase === 'apuestas') faseTxtEl.textContent = 'Fase de apuestas \u2014 la nave sale en:';
+		else if (fase === 'vuelo') faseTxtEl.textContent = 'Vuelo \u2014 salt\u00e1 antes de que explote:';
+		else faseTxtEl.textContent = '\u00a1Explot\u00f3! \u2014 nueva ronda en:';
+	}
+
+	function pintaBotones(fase) {
+		betsEl.querySelectorAll('.astrocrash_bet').forEach(function (el) {
+			el.disabled = fase !== 'apuestas';
+		});
+	}
+
+	/* ============================================================
+	   POLL del estado (700ms) — la unica fuente de verdad
+	   ============================================================ */
+	function poll() {
+		fetch('game.php?page=minijuegocrash&mode=estado', { credentials: 'same-origin' })
 			.then(function (r) { return r.json(); })
 			.then(function (d) {
-				if (!d.ok) {
-					msgEl.className = 'astrocrash_msg bad';
-					msgEl.textContent = d.error === 'sin_saldo' ? 'Materia oscura insuficiente'
-						: (d.error === 'ronda_abierta' ? 'Ya tienes una ronda abierta' : 'No se pudo jugar');
-					return;
+				if (!d || !d.ok) return;
+				S.d = d;
+				S.srvOff = d.now - Date.now() / 1000;
+				if (d.round_id !== S.roundId) {
+					S.roundId = d.round_id;
+					S.resShown = 0;
 				}
+				var faseAntes = S.fase;
+				S.fase = d.fase;
+				S.launchAt = d.launch_at;
+				S.betEnd = d.bet_end;
+				S.finResult = d.fin_result;
 				escribeSaldo(d.saldo);
-				graf = [];
-				multEl.className = 'astrocrash_mult';
-				multEl.textContent = '1.00×';
-				ronda = { token: d.token, crash: d.crash, bet: d.bet, t0: performance.now(), raf: null };
-				playBtn.style.display = 'none';
-				/* v7.42 — display:'' cae al display:none de la clase .astrocrash_cashout y el botón
-				   RETIRARSE NUNCA aparecía: no se podía cobrar. 'block' lo muestra */
-				cashBtn.style.display = 'block';
-				ronda.raf = window.requestAnimationFrame(anima);
+				pintaChips(d.rondas);
+				pintaMine(d.apuestas, d.fase);
+				pintaFeed(d.apuestas);
+				pintaMisJugadas(d.mis_jugadas);
+				pintaBotones(d.fase);
+				pintaFase(d.fase);
+				if (d.fase === 'explotada') {
+					pintaResultados(d);
+					if (faseAntes !== 'explotada') {
+						msgEl.className = 'astrocrash_msg bad';
+						msgEl.textContent = '\u00a1Explot\u00f3 a x' + d.crash.toFixed(2) + '\u00d7! Mir\u00e1 el registro de la ronda';
+					}
+				} else {
+					resBox.style.display = 'none';
+				}
+				if (d.fase === 'apuestas' && faseAntes !== 'apuestas') {
+					msgEl.className = 'astrocrash_msg';
+					msgEl.textContent = 'Nueva ronda: apuestas abiertas por ' + d.tapuestas + ' segundos';
+				}
 			})
 			.catch(function () {
 				msgEl.className = 'astrocrash_msg bad';
-				msgEl.textContent = 'Sin conexión con el servidor';
+				msgEl.textContent = 'Reconectando con el servidor...';
 			});
+	}
+	setInterval(poll, 700);
+	poll();
+
+	/* ============================================================
+	   APOSTAR: cada click de monto es UNA apuesta independiente
+	   ============================================================ */
+	APUESTAS.forEach(function (b) {
+		var btn = document.createElement('button');
+		btn.className = 'astrocrash_bet';
+		btn.textContent = (b >= 1000 ? (b / 1000) + 'K' : b) + ' DM';
+		btn.addEventListener('click', function () {
+			if (S.fase !== 'apuestas' || S.busy) return;
+			S.busy = true;
+			var fd = new FormData();
+			fd.append('bet', b);
+			fetch('game.php?page=minijuegocrash&mode=apostar', { method: 'POST', body: fd, credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (d) {
+					S.busy = false;
+					if (d.ok) {
+						escribeSaldo(d.saldo);
+						msgEl.className = 'astrocrash_msg ok';
+						msgEl.textContent = 'Apuesta de ' + fmt(b) + ' DM en la ronda \u2014 pod\u00e9s agregar otra si quer\u00e9s';
+					} else {
+						msgEl.className = 'astrocrash_msg bad';
+						msgEl.textContent = d.error === 'sin_saldo' ? 'No ten\u00e9s materia oscura para esa apuesta'
+							: (d.error === 'vuelo_iniciado' ? 'La nave ya sali\u00f3 \u2014 esper\u00e1 la pr\u00f3xima ronda'
+							: (d.error === 'muchas_apuestas' ? 'M\u00e1ximo ' + CFG.max_bets + ' apuestas activas por ronda'
+							: 'No se pudo apostar'));
+					}
+					poll();
+				})
+				.catch(function () { S.busy = false; });
+		});
+		betsEl.appendChild(btn);
 	});
 
-	cashBtn.addEventListener('click', function () {
-		if (!ronda) return;
-		var betLocal = ronda.bet;
-		var t = (performance.now() - ronda.t0) / 1000;
-		var x100 = Math.floor(mult(t) * 100);
+	/* ============================================================
+	   ABORDAR por apuesta (cada apuesta se cobra por separado)
+	   El grafico NO se para: la nave sigue subiendo hasta explotar.
+	   ============================================================ */
+	mineEl.addEventListener('click', function (e) {
+		var btn = e.target.closest ? e.target.closest('.astrocrash_jump') : null;
+		if (!btn || btn.disabled) return;
+		if (S.fase !== 'vuelo') {
+			msgEl.className = 'astrocrash_msg';
+			msgEl.textContent = 'Solo pod\u00e9s saltar mientras la nave vuela';
+			return;
+		}
+		btn.disabled = true;
 		var fd = new FormData();
-		fd.append('token', ronda.token);
-		fd.append('x100', x100);
-		fetch('game.php?page=minijuegocrash&mode=cashout', { method: 'POST', body: fd, credentials: 'same-origin' })
+		fd.append('bet_id', btn.getAttribute('data-bid'));
+		fetch('game.php?page=minijuegocrash&mode=abordar', { method: 'POST', body: fd, credentials: 'same-origin' })
 			.then(function (r) { return r.json(); })
 			.then(function (d) {
 				if (d.ok) {
-					multEl.className = 'astrocrash_mult retirado';
-					multEl.textContent = d.multip.toFixed(2) + '×';
-					msgEl.className = 'astrocrash_msg ok';
-					msgEl.textContent = '¡Retirada a ' + d.multip.toFixed(2) + '×! +' + d.premio.toLocaleString('de-DE') + ' DM';
 					escribeSaldo(d.saldo);
-					var row = document.createElement('div');
-					row.className = 'astrocrash_histrow';
-					row.innerHTML = '<span>Retirada ' + d.multip.toFixed(2) + '×</span><span class="astrocrash_ganado">+' + (d.premio - betLocal).toLocaleString('de-DE') + '</span>';
-					histEl.insertBefore(row, histEl.firstChild);
-					while (histEl.children.length > 10) histEl.removeChild(histEl.lastChild);
-					addChip(d.multip);
-					window.cancelAnimationFrame(ronda.raf);
-					finRonda();
-					} else if (d.error === 'prisa') {
-						/* v7.42 — el servidor aún no ve ese multiplicador (reloj):
-						   NO matamos la ronda, la apuesta sigue en juego y el
-						   bucle sigue animando (antes cualquier error cerraba
-						   la ronda y el saldo quedaba bloqueado 30 min). */
-						msgEl.className = 'astrocrash_msg';
-						msgEl.textContent = 'Sincronizando con el servidor... sigue saltando';
-					} else {
-						/* tarde / ronda_cerrada: ya explotó -> pintar el pete */
-						multEl.className = 'astrocrash_mult peto';
-						msgEl.className = 'astrocrash_msg bad';
-						msgEl.textContent = '¡Demasiado tarde! El motor petó a ' + (d.crash || ronda.crash).toFixed(2) + '×';
-						addChip(d.crash || ronda.crash);
-					window.cancelAnimationFrame(ronda.raf);
-					finRonda();
+					msgEl.className = 'astrocrash_msg ok';
+					msgEl.textContent = '\u00a1Saltaste a x' + d.multip.toFixed(2) + '! +' + fmt(d.premio) + ' DM \u2014 la nave sigue volando';
+				} else if (d.error === 'tarde') {
+					msgEl.className = 'astrocrash_msg bad';
+					msgEl.textContent = '\u00a1Demasiado tarde! La nave explot\u00f3 a x' + (d.crash || 0).toFixed(2);
+				} else if (d.error === 'ya_cobrada') {
+					msgEl.className = 'astrocrash_msg';
+					msgEl.textContent = 'Esa apuesta ya se cobr\u00f3';
+				} else {
+					msgEl.className = 'astrocrash_msg bad';
+					msgEl.textContent = 'No se pudo cobrar';
 				}
-			});
+				poll();
+			})
+			.catch(function () { btn.disabled = false; });
 	});
 })();
 </script>
+
 {/block}

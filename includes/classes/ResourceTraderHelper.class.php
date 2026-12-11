@@ -60,28 +60,51 @@ class ResourceTraderHelper
      *  - metal    -> germanium: 7.500 metal por Germanio (antes 6.000)  (0.00013333)
      *  - crystal  -> germanium: 3.750 cristal por Germanio (antes 3.000) (0.00026667)
      *
-     * 2) NUEVO par cruzado norio <-> germanio ANTES inconsistente
-     *    (por un lado 1 germanio = 1 norio y por otro 2 norio = 1 germanio).
-     *    Ahora es SIMÉTRICO en ambos sentidos: 2 Norio = 1 Germanio.
-     *  - norium   -> germanium : tasa 0.5  (2 Norio = 1 Germanio)
-     *  - germanium-> norium    : tasa 2.0  (1 Germanio = 2 Norio)
+     * v7.45 — REPARTO CORREGIDO (peticion del propietario):
+     *
+     * 1) EL PAR CRUZADO NORIO <-> GERMANIO ESTABA AL REVES: daba
+     *    1 Germanio = 2 Norio (el germanio salia premium). Ahora el
+     *    NORIO es el premium (es el recurso raro de la migracion/guerra):
+     *  - norium   -> germanium : tasa 2.0  (1 Norio = 2 Germanio)
+     *  - germanium-> norium    : tasa 0.5  (2 Germanio = 1 Norio)
+     *
+     * 2) EL DEUTERIO VOLVIO A LA ECUACION: ahora intercambia con TODO
+     *    (valor 4 metal, mismo spread x10 de compra/venta que metal/cristal):
+     *  - norium   -> deuterium : 187.5  (1 Norio = 187 deuterio)
+     *  - germanium-> deuterium : 125    (1 Germanio = 125 deuterio)
+     *  - deuterium-> norium    : 0.00053333 (1.875 deuterio = 1 Norio)
+     *  - deuterium-> germanium : 0.0008     (1.250 deuterio = 1 Germanio)
+     *
+     * 3) Para que el flip no rompa la coherencia (arbitraje), norio y
+     *    germanio intercambian su premium TAMBIEN contra metal/cristal:
+     *  - norium   -> metal 750 / cristal 400   (antes 500 / 250)
+     *  - germanium-> metal 500 / cristal 250   (antes 750 / 400)
+     *  - metal    -> norium 0.00013333 (7.500 metal/Norio)    (antes 5.000)
+     *  - metal    -> germanium 0.0002 (5.000 metal/Germanio)  (antes 7.500)
+     *  - cristal  -> norium 0.00026667 (3.750 cristal/Norio)  (antes 2.500)
+     *  - cristal  -> germanium 0.0004 (2.500 cristal/Germanio)(antes 3.750)
+     *    Se mantiene el spread x10 de compra/venta: cualquier ciclo
+     *    completo metal->X->metal pierde (no hay arbitraje).
      */
     private static $TASAS = [
-        'metal'     => ['crystal'   => 0.5,    'deuterium' => 0.25],
-        'crystal'   => ['metal'     => 2.0,    'deuterium' => 0.5],
-        'deuterium' => ['metal'     => 4.0,    'crystal'   => 2.0],
-        'norium'    => ['metal'     => 500.0,  'crystal'   => 250.0, 'germanium' => 0.5],
-        'germanium' => ['metal'     => 750.0,  'crystal'   => 400.0, 'norium'    => 2.0],
+        'metal'     => ['crystal'   => 0.5,      'deuterium' => 0.25],
+        'crystal'   => ['metal'     => 2.0,      'deuterium' => 0.5],
+        'deuterium' => ['metal'     => 4.0,      'crystal'   => 2.0, 'norium' => 0.00053333, 'germanium' => 0.0008],
+        'norium'    => ['metal'     => 750.0,    'crystal'   => 400.0, 'deuterium' => 187.5, 'germanium' => 2.0],
+        'germanium' => ['metal'     => 500.0,    'crystal'   => 250.0, 'deuterium' => 125.0, 'norium'    => 0.5],
     ];
 
     /**
      * v2.6 — Pares de compra contra los recursos nuevos
      * (metal/crystal -> norium/germanium) con su tasa inversa.
      * v2.4.31 — Comprar está MÁS CARO (recursos nuevos menos accesibles).
+     * v7.45 — norio AHORA es el premium (se intercambia el papel que
+     * antes tenia el germanio, ver $TASAS): comprar 1 Norio cuesta
+     * 7.500 metal y comprar 1 Germanio 5.000 (antes al revés).
      */
     private static $TASAS_COMPRA = [
-        'metal'     => ['norium'   => 0.0002,     'germanium' => 0.00013333],
-        'crystal'   => ['norium'   => 0.0004,     'germanium' => 0.00026667],
+        'metal'     => ['norium'   => 0.00013333, 'germanium' => 0.0002],
+        'crystal'   => ['norium'   => 0.00026667, 'germanium' => 0.0004],
     ];
 
     private static $NOMBRES = [
