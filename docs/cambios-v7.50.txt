@@ -1,0 +1,88 @@
+════════════════════════════════════════════════════════════════
+ASTROIO v7.50 — VERIFICACION CONTRA LAS 2 FOTOS DEL PROPIETARIO
+               (vista movil que "todavia se ve mal")
+               + chips del historial deslizables
+               + objetivos tactiles garantizados contra el CSS global
+(12/12/2026)
+════════════════════════════════════════════════════════════════
+
+A) LO QUE REPORTO EL PROPIETARIO (2 fotos)
+   Foto 1: PREGUNTAS FRECUENTES en la vista movil "se ve mal" (los
+   botones gigantes y el texto cortado: "El Banco (Wallet), los
+   Contenedores y el Banco..." se sale del borde).
+   Foto 2: CRASH PIRATA en la vista movil "se ve mal": el "5.3x",
+   "LA NAVE SA...", los botones 500/10K y los textos se cortan en el
+   borde derecho de una ventana de ~490px.
+   Ademas confirmo que las naves de MEJORAS DE NAVES son desde la
+   202 hasta la 237.
+
+B) DIAGNOSTICO: LAS FOTOS MUESTRAN EL SERVIDOR SIN ESTOS ARCHIVOS
+   - La FAQ de la foto 1 es el diseño VIEJO (botones cian brillantes
+     apilados), anterior incluso al glassmorphism v3.0: el servidor
+     tiene el FAQ de hace muchas versiones. El FAQ nuevo (v4.1, ya
+     en el ZIP de v7.48/v7.49) es OTRO diseño: acordeon oscuro con
+     buscador, y el texto jamas se sale (verificado abajo).
+   - El Crash de la foto 2 es el estado v7.45/46: canvas fijo y
+     historial de chips que estira la pagina. Se REPRODUJO en el
+     laboratorio: plantilla v7.46 (git d72906e) en una ventana de
+     escritorio de 490px con 8 rondas en el historial = scrollWidth
+     536px (la pagina se ensancha 46px y todo se corta a la derecha,
+     EXACTAMENTE la foto 2). Con la plantilla actual (v7.47+49) la
+     misma ventana mide 490px y no se corta nada.
+   CONCLUSION: no falta re-hacer la vista movil; falta COPIAR los
+   archivos v7.47/v7.48/v7.49 (y ahora v7.50) al servidor y limpiar
+   la cache de Smarty y del navegador.
+
+C) MEJORAS REALES INCLUIDAS EN v7.50 (al probar con el CSS global
+   del juego se encontraron 2 detalles que quedaban a medias):
+   1. page.minijuegocrash.default.tpl:
+      a) Los chips del historial ahora SE DESLIZAN en horizontal
+         (overflow-x: auto, scrollbar fina) en vez de quedarse
+         cortados como en la foto 2. El contenedor esta acotado por
+         el minmax(0,1fr) del board (fix v7.49), asi que deslizar no
+         puede ensanchar la pagina.
+      b) Los objetivos tactiles de <= 480px llevan !important: el
+         CSS global del juego (ingame.css) activa en pantallas de
+         768px o menos "button { min-height: 40px !important }" y
+         PISABA los 44px de los botones de apuesta y los 48px de
+         ABORDAR TODO. Ahora los 44/48px quedan garantizados (se
+         midieron 44px y 48px reales CON ingame.css cargado).
+   2. page.questions.default.tpl: el boton de cada pregunta lleva
+      min-height 44px !important por la misma razon (el global lo
+      bajaba a 40px).
+
+D) VERIFICACION PLAYWRIGHT 104/104 (scripts/render_check_v750.py,
+   plantillas REALES del repo + roster real de install.sql/TECH.php
+   + ingame.css global cargado + servidor simulado del ciclo Crash):
+   - CRASH: ANTES v7.46 reproducido (490px y 392px: scrollWidth 536,
+     el bug de la foto 2); DESPUES 490px/392px (ventana de escritorio
+     estrecha, como las fotos) y 360px/390px (telefono real) y PC
+     1280: 0 overflow al cargar, durante TODO el ciclo (apostar ->
+     ABORDAR -> explota -> refresco unico) y con 8 chips acumulados;
+     canvas a resolucion fisica (490px x DPR, 390px DPR3 = 1002x900);
+     TODOS los botones de apuesta dentro del ancho visible (foto 2:
+     500/10K cortados); ABORDAR TODO 48px; refresco automatico al
+     explotar una sola vez sin bucle; 0 errores JS.
+   - FAQ: 490px/392px/360px/390px/1280px sin overflow al cargar y
+     con la respuesta hostil abierta (div 1200px inline, tabla
+     width=1100, img width=1000, iframe 900px, palabra sin espacios:
+     NADA se sale del recuadro, hace scroll adentro); el boton con
+     el titulo largo de la foto ("El Banco (Wallet), los
+     Contenedores y el Banco...") entra completo y el texto envuelve
+     (no se corta); acordeon y buscador funcionan; PC 1280 columna
+     de 900px centrada; 0 errores JS.
+   - MEJORAS DE NAVES (rango confirmado por el propietario): el
+     selector tiene EXACTAMENTE las 36 naves 202..237 sin huecos +
+     las 22 defensas 401..422; las 58 fotos gebaeude/{id}.gif
+     existen; la pagina de la nave 232 muestra SU foto
+     (gebaeude/232.gif), SU nombre oficial en el selector y SU
+     titulo ("Acorazado de Norio") — el bug de "se muestra la nave
+     que no es" sigue corregido; 490px y 390px sin overflow.
+E) ARCHIVOS CAMBIADOS EN v7.50
+   - styles/templates/game/page.minijuegocrash.default.tpl (chips
+     deslizables + !important tactil)
+   - styles/templates/game/page.questions.default.tpl (!important
+     tactil en los botones de pregunta)
+   (ShowImprovementsPage.class.php y page.questions.single.tpl no
+   cambian en v7.50: los de v7.49/v7.48 siguen vigentes y van en el
+   ZIP para que el servidor quede completo.)

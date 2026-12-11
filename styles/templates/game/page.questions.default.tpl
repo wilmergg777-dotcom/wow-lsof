@@ -131,7 +131,9 @@
     gap: 10px;
     width: 100%;
     box-sizing: border-box;
-    min-height: 44px;
+    /* v7.50: !important para ganar al CSS global (ingame.css activa
+       button { min-height: 40px !important } en <= 768px) */
+    min-height: 44px !important;
     padding: 10px 14px;
     background: transparent;
     border: 0;
@@ -216,65 +218,65 @@
 </style>
 
 <div class="content_page">
-	<div class="title">
-		{$LNG.faq_overview}
-	</div>
+        <div class="title">
+                {$LNG.faq_overview}
+        </div>
 
-	{* v4.0 — buscador (filtra preguntas mientras escribís) *}
-	<div class="astrofaq_tools">
-		<input class="astrofaq_search" id="astrofaqSearch" type="search" autocomplete="off" placeholder="Buscar en las preguntas frecuentes...">
-	</div>
+        {* v4.0 — buscador (filtra preguntas mientras escribís) *}
+        <div class="astrofaq_tools">
+                <input class="astrofaq_search" id="astrofaqSearch" type="search" autocomplete="off" placeholder="Buscar en las preguntas frecuentes...">
+        </div>
 
-	{foreach $LNG.questions as $categoryID => $categoryRow}
-	<div class="astrofaq_cat" data-cat="{$categoryID}">
-		<h2 class="astrofaq_cat-h">{$categoryRow.category}</h2>
-		<div class="astrofaq_list">
-		{foreach $categoryRow as $questionID => $questionRow}
-		{if is_numeric($questionID)}
-			<div class="astrofaq_item">
-				<button class="astrofaq_q" type="button">
-					<span class="astrofaq_qt">{$questionRow.title}</span>
-					<svg class="astrofaq_chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-				</button>
-				<div class="astrofaq_a"><div class="astrofaq_a-in">{$questionRow.body}</div></div>
-			</div>
-		{/if}
-		{/foreach}
-		</div>
-	</div>
-	{/foreach}
+        {foreach $LNG.questions as $categoryID => $categoryRow}
+        <div class="astrofaq_cat" data-cat="{$categoryID}">
+                <h2 class="astrofaq_cat-h">{$categoryRow.category}</h2>
+                <div class="astrofaq_list">
+                {foreach $categoryRow as $questionID => $questionRow}
+                {if is_numeric($questionID)}
+                        <div class="astrofaq_item">
+                                <button class="astrofaq_q" type="button">
+                                        <span class="astrofaq_qt">{$questionRow.title}</span>
+                                        <svg class="astrofaq_chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                                </button>
+                                <div class="astrofaq_a"><div class="astrofaq_a-in">{$questionRow.body}</div></div>
+                        </div>
+                {/if}
+                {/foreach}
+                </div>
+        </div>
+        {/foreach}
 </div>
 </div>
 
 <script>
 (function () {
-	/* v4.0 — acordeon + buscador (sin dependencias, delegacion de eventos) */
-	document.addEventListener('click', function (e) {
-		var q = e.target.closest ? e.target.closest('.astrofaq_q') : null;
-		if (!q) return;
-		e.preventDefault();
-		var item = q.parentNode;
-		item.classList.toggle('open');
-	});
+        /* v4.0 — acordeon + buscador (sin dependencias, delegacion de eventos) */
+        document.addEventListener('click', function (e) {
+                var q = e.target.closest ? e.target.closest('.astrofaq_q') : null;
+                if (!q) return;
+                e.preventDefault();
+                var item = q.parentNode;
+                item.classList.toggle('open');
+        });
 
-	/* buscador: filtra por titulo y por contenido; abre los que matchean */
-	var input = document.getElementById('astrofaqSearch');
-	if (input) {
-		input.addEventListener('input', function () {
-			var t = input.value.trim().toLowerCase();
-			document.querySelectorAll('.astrofaq_cat').forEach(function (cat) {
-				var visibles = 0;
-				cat.querySelectorAll('.astrofaq_item').forEach(function (item) {
-					var txt = (item.textContent || '').toLowerCase();
-					var ok = t === '' || txt.indexOf(t) !== -1;
-					item.style.display = ok ? '' : 'none';
-					if (ok) visibles++;
-					if (t.length >= 2) item.classList.toggle('open', ok);
-				});
-				cat.style.display = visibles > 0 ? '' : 'none';
-			});
-		});
-	}
+        /* buscador: filtra por titulo y por contenido; abre los que matchean */
+        var input = document.getElementById('astrofaqSearch');
+        if (input) {
+                input.addEventListener('input', function () {
+                        var t = input.value.trim().toLowerCase();
+                        document.querySelectorAll('.astrofaq_cat').forEach(function (cat) {
+                                var visibles = 0;
+                                cat.querySelectorAll('.astrofaq_item').forEach(function (item) {
+                                        var txt = (item.textContent || '').toLowerCase();
+                                        var ok = t === '' || txt.indexOf(t) !== -1;
+                                        item.style.display = ok ? '' : 'none';
+                                        if (ok) visibles++;
+                                        if (t.length >= 2) item.classList.toggle('open', ok);
+                                });
+                                cat.style.display = visibles > 0 ? '' : 'none';
+                        });
+                });
+        }
 })();
 </script>
 

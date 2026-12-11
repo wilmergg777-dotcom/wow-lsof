@@ -78,32 +78,40 @@
         gap: 14px;
 }
 @media (max-width: 760px) {
-		/* v7.49: minmax(0, 1fr) en movil — el 1fr simple deja que el min-content
-		   de los chips del historial (nowrap) estire la columna y desborde la
-		   pagina en telefonos de 360px cuando ya hay varias rondas jugadas */
-		.astrocrash_body { grid-template-columns: minmax(0, 1fr); }
+                /* v7.49: minmax(0, 1fr) en movil — el 1fr simple deja que el min-content
+                   de los chips del historial (nowrap) estire la columna y desborde la
+                   pagina en telefonos de 360px cuando ya hay varias rondas jugadas */
+                .astrocrash_body { grid-template-columns: minmax(0, 1fr); }
 }
 .astrocrash_board {
-		background: linear-gradient(180deg, #3f7fe8 0%, #2b5fd0 45%, #1c3f9e 75%, #142a70 100%);
-		border: 1px solid rgba(94, 180, 255, 0.28);
-		border-radius: 14px;
-		padding: 10px;
-		position: relative;
-		min-height: 360px;
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
+                background: linear-gradient(180deg, #3f7fe8 0%, #2b5fd0 45%, #1c3f9e 75%, #142a70 100%);
+                border: 1px solid rgba(94, 180, 255, 0.28);
+                border-radius: 14px;
+                padding: 10px;
+                position: relative;
+                min-height: 360px;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
 }
-/* chips de historial: punto de explosion de las ultimas rondas */
+/* chips de historial: punto de explosion de las ultimas rondas.
+   v7.50: en vez de quedarse CORTADOS (como en la foto del propietario)
+   se deslizan solos en horizontal; el contenedor esta acotado por el
+   minmax(0,1fr) del board asi que NO pueden ensanchar la pagina */
 .astrocrash_chips {
         display: flex;
         flex-wrap: nowrap;
         gap: 6px;
-        overflow: hidden;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
         margin: 2px 2px 8px;
         z-index: 2;
 }
+.astrocrash_chips::-webkit-scrollbar { height: 4px; }
+.astrocrash_chips::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25); border-radius: 4px; }
 .astrocrash_chip {
         flex: 0 0 auto;
         font-size: 13px;
@@ -227,12 +235,15 @@
 .astrocrash_all:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(255, 209, 102, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .astrocrash_all:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 /* v7.47 — vista móvil real: compactación y objetivos táctiles >= 44px */
+/* v7.50: !important para GANAR al CSS global del juego (ingame.css activa
+   button { min-height: 40px !important } en <= 768px y pisaba estos
+   objetivos tactiles); con !important los 44/48px quedan garantizados */
 @media (max-width: 480px) {
         .astrocrash_wrap { padding: 12px; margin: 10px 6px; }
         .astrocrash_board { min-height: 300px; padding: 8px; }
-        .astrocrash_bet { font-size: 14px; padding: 10px 4px; min-height: 44px; }
-        .astrocrash_jump { font-size: 12.5px; padding: 8px 14px; min-height: 40px; }
-        .astrocrash_all { font-size: 15px; min-height: 48px; }
+        .astrocrash_bet { font-size: 14px !important; padding: 10px 4px !important; min-height: 44px !important; }
+        .astrocrash_jump { font-size: 12.5px !important; padding: 8px 14px !important; min-height: 40px !important; }
+        .astrocrash_all { font-size: 15px !important; min-height: 48px !important; }
         .astrocrash_hint { font-size: 12px; }
         .astrocrash_rules { font-size: 12.5px; }
         .astrocrash_histrow { font-size: 13px; }
