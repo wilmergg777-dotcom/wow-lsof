@@ -111,6 +111,15 @@
 .content_page table td pre { white-space: pre-wrap; }
 .content_page table td table { min-width: 260px; }
 
+/* ====== v3.2 (v7.48) — estilos inline viejos del body no escapan del recuadro ======
+   FAQ.php puede traer width fijos en px (divs/tablas/imagenes): lo ancho hace
+   scroll DENTRO de la celda; nada ensancha la pagina (PC ni celular). */
+.content_page table td iframe, .content_page table td video,
+.content_page table td embed, .content_page table td object { max-width: 100% !important; height: auto !important; }
+.content_page table td [style*="width"] { max-width: 100% !important; box-sizing: border-box; }
+.content_page table td table[width] { width: auto !important; }
+.content_page table td code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* ====== Enlaces internos del body (si los hay) ====== */
 .content_page table td a {
     color: var(--accent-cyan) !important;

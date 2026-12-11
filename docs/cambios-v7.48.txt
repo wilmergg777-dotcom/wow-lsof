@@ -1,0 +1,69 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.48 — CRASH: refresco automatico al explotar
+                 + FAQ: contencion total (movil y PC)
+(11/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) CRASH PIRATA — REFRESCO AUTOMATICO AL EXPLOTAR (pedido del propietario)
+   Cuando la nave explota, la pagina se refresca SOLA 2.5 segundos
+   despues (se ve la explosion y el aviso "Actualizando la pagina...").
+   Al volver, el saldo y el registro de la ronda se re-lean del
+   servidor y el jugador queda en el MISMO punto de scroll donde
+   estaba (se guarda y restituye por sessionStorage).
+   Seguridad anti-bucle:
+   - Un SOLO refresco por ronda (guarda el round_id ya refrescado).
+   - Solo refresca si esta pagina vio las fases anteriores: quien abre
+     la pagina en plena explosion NO dispara refrescos en cadena.
+   - El ciclo automatico global (apuestas -> vuelo -> explosion ->
+     registro -> repite) NO cambia; el refresco no afecta a las
+     apuestas ni a los premios (todo se valida en el servidor).
+   Fichero: styles/templates/game/page.minijuegocrash.default.tpl
+
+B) PREGUNTAS FRECUENTES — CONTENCION TOTAL (movil que no se ajustaba
+   + recuadros de PC con contenido por fuera)
+   Causa: los bodies de FAQ.php traen HTML viejo con estilos inline
+   fijos (divs/tablas/imagenes/iframes con width en px, ej. 1100px).
+   Esos estilos inline le GANABAN al CSS de v7.46: en PC se salian de
+   los recuadros y en el celular ensanchaban la pagina entera.
+   Solucion (page.questions.default.tpl v4.1):
+   - La tarjeta de la respuesta (.astrofaq_a-in) hace scroll ella
+     misma (overflow-x): lo ancho NUNCA ensancha la pagina.
+   - img/iframe/video/embed/object: max-width 100% !important (le
+     gana a los estilos inline) + height auto.
+   - Todo elemento con width en estilos inline: max-width 100%
+     !important y box-sizing border-box (el DIV de 1200px de la
+     captura ahora cabe en su recuadro).
+   - Tablas: vuelven a ser tablas REALES (se elimino el hack
+     display:block que apilaba las celdas): min-width 100% para que
+     las chicas ocupen el ancho y las anchas hagan scroll en la
+     tarjeta. Tablas anidadas (layout viejo) renderizan bien.
+   - Atributo width de tablas viejo neutralizado; code con
+     overflow-wrap; categoria con overflow hidden (doble contencion).
+   - Movil <= 720px: padding mas compacto y tabla a 12.5px.
+   page.questions.single.tpl v3.2: mismas coberturas (iframe/video/
+   embed/object, estilos inline, atributo width, code).
+   Ficheros: styles/templates/game/page.questions.default.tpl,
+             styles/templates/game/page.questions.single.tpl
+
+C) PRUEBAS (Playwright sobre las plantillas reales)
+   CRASH v7.48: 9/9 OK — contador; 2 apuestas independientes; nave
+   sale sola; ABORDAR cobra y el grafico sigue; registro con netos;
+   ABORDAR TODO (+600 DM) y se oculta solo; ciclo reinicia solo y la
+   ronda 2 explota sola (x2.20); REFRESCO AUTOMATICO verificado: 2
+   recargas (una por explosion) con el servidor simulado persistente
+   en sessionStorage, saldo intacto (9.900) y el ciclo sigue; movil
+   390px sin overflow; 0 errores de consola/pagina.
+   FAQ v4.1: 4/4 OK — acordeon y buscador; PC 1200px con contenido
+   HOSTIL (div 1200px, tabla inline 1100px, img 1000px, iframe 900px,
+   tabla con width=900): pagina se mantiene en 1200px y 0 elementos
+   fuera de su recuadro; movil 390px con todo abierto sin overflow y
+   boton tactil 44px; 0 errores.
+
+Ficheros: styles/templates/game/page.minijuegocrash.default.tpl
+          styles/templates/game/page.questions.default.tpl
+          styles/templates/game/page.questions.single.tpl
+          docs/cambios-v7.48.txt
+NOTAS servidor: subir las 3 plantillas y limpiar la cache de Smarty +
+   fuerza-recargar en el navegador. No hay cambios de PHP ni SQL. El
+   Pachinko queda pendiente de la misma revision cuando se tenga su
+   plantilla actual (no venia en los paquetes guardados).

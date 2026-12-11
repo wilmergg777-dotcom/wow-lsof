@@ -26,6 +26,8 @@
    del dibujo escalan con DPR: el grafico deja de verse chico y
    borroso en el navegador del celular. Botones tactiles >= 44px y
    compactacion <= 480px. La logica del juego NO cambia.
+   v7.48: al explotar la nave la pagina se REFRESCA SOLA (2.5s despues,
+   una vez por ronda, con retorno al punto de scroll donde estabas).
    ============================================================ */
 .astrocrash_wrap {
 	background: linear-gradient(180deg, rgba(18, 34, 60, 0.82), rgba(10, 20, 40, 0.88));
@@ -356,8 +358,21 @@
 		betEnd: 0,
 		finResult: 0,
 		resShown: 0,      /* round_id del ultimo registro mostrado */
+		vioVuelo: false,  /* v7.48: esta pagina vio apuestas/vuelo (evita recargar al abrir en plena explosion) */
+		recargoRonda: 0,  /* v7.48: round_id ya refrescado (un solo refresco por ronda) */
 		busy: false
 	};
+
+	/* v7.48 — si llegamos aca por el refresco automatico, volver al punto de
+	   scroll donde estaba el jugador (registro y saldo se re-lean del server) */
+	try {
+		var _sy = parseInt(sessionStorage.getItem('astrocrashScroll') || '0', 10);
+		if (_sy > 0) {
+			window.scrollTo(0, _sy);
+			window.addEventListener('load', function () { window.scrollTo(0, _sy); });
+			sessionStorage.removeItem('astrocrashScroll');
+		}
+	} catch (e) {}
 
 	function nowServ() { return Date.now() / 1000 + S.srvOff; }
 	function mult(t) { return Math.exp(0.045 * t); }
@@ -705,6 +720,7 @@
 				}
 				var faseAntes = S.fase;
 				S.fase = d.fase;
+				if (d.fase === 'apuestas' || d.fase === 'vuelo') S.vioVuelo = true; /* v7.48 */
 				S.launchAt = d.launch_at;
 				S.betEnd = d.bet_end;
 				S.finResult = d.fin_result;
@@ -730,8 +746,21 @@
 				if (d.fase === 'explotada') {
 					pintaResultados(d);
 					if (faseAntes !== 'explotada') {
-						msgEl.className = 'astrocrash_msg bad';
-						msgEl.textContent = '\u00a1Explot\u00f3 a x' + d.crash.toFixed(2) + '\u00d7! Mir\u00e1 el registro de la ronda';
+						/* v7.48 — refresco automatico de la pagina al explotar la nave:
+						   una sola vez por ronda y solo si esta pagina vio fases
+						   anteriores (quien abre la pagina en plena explosion no
+						   dispara refrescos en bucle). Al volver, el registro y el
+						   saldo se re-muestran desde el server y se restituye el scroll. */
+						if (S.vioVuelo && S.recargoRonda !== d.round_id) {
+							S.recargoRonda = d.round_id;
+							msgEl.className = 'astrocrash_msg bad';
+							msgEl.textContent = '\u00a1Explot\u00f3 a x' + d.crash.toFixed(2) + '\u00d7! Actualizando la p\u00e1gina...';
+							try { sessionStorage.setItem('astrocrashScroll', String(window.scrollY || 0)); } catch (e) {}
+							setTimeout(function () { window.location.reload(); }, 2500);
+						} else {
+							msgEl.className = 'astrocrash_msg bad';
+							msgEl.textContent = '\u00a1Explot\u00f3 a x' + d.crash.toFixed(2) + '\u00d7! Mir\u00e1 el registro de la ronda';
+						}
 					}
 				} else {
 					resBox.style.display = 'none';

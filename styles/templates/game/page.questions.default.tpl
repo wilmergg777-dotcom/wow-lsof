@@ -19,6 +19,11 @@
        intactos (el body va inline: FAQ.php ya carga todo en show()).
      - Los enlaces viejos mode=single siguen funcionando para
        enlaces guardados (page.questions.single.tpl).
+   v4.1 (v7.48) — CONTENCION TOTAL de las respuestas: FAQ.php trae
+     HTML viejo con estilos inline fijos (divs/tablas/imagenes con
+     width en px) que se escapaban de los recuadros en PC y
+     ensanchaban la pagina en el celular. Ahora la tarjeta de la
+     respuesta hace scroll ella misma y nada puede salirse.
    ══════════════════════════════════════════════════════════════ *}
 
 <style>
@@ -175,9 +180,8 @@
 .astrofaq_a-in a { color: var(--accent-cyan); text-decoration: none; border-bottom: 1px dashed rgba(0, 224, 255, 0.4); }
 .astrofaq_a-in img { max-width: 100%; height: auto; }
 .astrofaq_a-in table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
+    width: auto;
+    min-width: 100%;
     border-collapse: collapse;
     font-size: 13px;
 }
@@ -185,12 +189,29 @@
 .astrofaq_a-in pre { white-space: pre-wrap; overflow-x: auto; }
 .astrofaq_a-in b, .astrofaq_a-in strong { color: #fff; }
 
+/* ====== v4.1 (v7.48) — contencion total del body de las respuestas ======
+   El contenido viene de FAQ.php y puede traer estilos inline viejos
+   (width en px en divs/tablas/imagenes): nada puede escaparse del
+   recuadro; lo ancho hace scroll DENTRO de la tarjeta de la respuesta. */
+.astrofaq_a-in { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.astrofaq_a-in img, .astrofaq_a-in iframe, .astrofaq_a-in video,
+.astrofaq_a-in embed, .astrofaq_a-in object {
+    max-width: 100% !important;
+    height: auto !important;
+}
+.astrofaq_a-in [style*="width"] { max-width: 100% !important; box-sizing: border-box; }
+.astrofaq_a-in table[width] { width: auto !important; }
+.astrofaq_a-in code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.astrofaq_cat { overflow: hidden; }
+
 /* ====== Responsive ====== */
 @media (max-width: 720px) {
     .content_page { padding: 10px; }
     .astrofaq_cat { padding: 10px; margin: 10px 0; }
     .astrofaq_q { padding: 10px 12px; }
     .astrofaq_a { padding: 2px 10px 12px; }
+    .astrofaq_a-in { padding: 10px; }
+    .astrofaq_a-in table { font-size: 12.5px; }
 }
 </style>
 
