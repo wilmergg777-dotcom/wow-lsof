@@ -21,6 +21,11 @@
    Prefijo: .astrocrash_   |   Apuestas de Materia Oscura
    v7.45: CICLO AUTOMATICO GLOBAL (7s apuestas con contador -> vuelo
    -> explota -> registro de resultados visible para todos -> repite)
+   v7.47: VISTA MOVIL REAL — el canvas se renderiza a la resolucion
+   fisica del telefono (devicePixelRatio) y todas las medidas fijas
+   del dibujo escalan con DPR: el grafico deja de verse chico y
+   borroso en el navegador del celular. Botones tactiles >= 44px y
+   compactacion <= 480px. La logica del juego NO cambia.
    ============================================================ */
 .astrocrash_wrap {
 	background: linear-gradient(180deg, rgba(18, 34, 60, 0.82), rgba(10, 20, 40, 0.88));
@@ -215,6 +220,19 @@
 }
 .astrocrash_all:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(255, 209, 102, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
 .astrocrash_all:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+/* v7.47 — vista móvil real: compactación y objetivos táctiles >= 44px */
+@media (max-width: 480px) {
+	.astrocrash_wrap { padding: 12px; margin: 10px 6px; }
+	.astrocrash_board { min-height: 300px; padding: 8px; }
+	.astrocrash_bet { font-size: 14px; padding: 10px 4px; min-height: 44px; }
+	.astrocrash_jump { font-size: 12.5px; padding: 8px 14px; min-height: 40px; }
+	.astrocrash_all { font-size: 15px; min-height: 48px; }
+	.astrocrash_hint { font-size: 12px; }
+	.astrocrash_rules { font-size: 12.5px; }
+	.astrocrash_histrow { font-size: 13px; }
+	.astrocrash_msg { font-size: 13px; }
+	.astrocrash_restable { font-size: 13px; }
+}
 /* v7.45 — registro de resultados de la ronda (visible para todos) */
 .astrocrash_resbox {
 	margin-top: 14px;
@@ -351,14 +369,32 @@
 
 	/* ============================================================
 	   CANVAS (escena de v7.29/7.42 reutilizada) — el bucle pinta SIEMPRE
-	   por fase y jamas se cancela por un salto de un jugador
+	   por fase y jamas se cancela por un salto de un jugador.
+	   v7.47: el canvas se renderiza a la resolucion FISICA del telefono
+	   (clientWidth x devicePixelRatio) y todas las medidas fijas del
+	   dibujo (fuentes, cohete, planeta, lineas) escalan con DPR, asi el
+	   grafico se ve nitido y legible en el navegador del celular.
+	   La logica (curva, fases, coordenadas proporcionales) no cambia.
 	   ============================================================ */
 	var estrellas = [];
-	(function () {
+	var DPR = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+	function regenEstrellas(w, h) {
+		estrellas.length = 0;
 		var seed = 1234567;
 		function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-		for (var i = 0; i < 70; i++) estrellas.push([rnd() * 560, rnd() * 190, rnd() * 1.4 + 0.4, rnd() * Math.PI * 2]);
-	})();
+		for (var i = 0; i < 70; i++) estrellas.push([rnd() * w, rnd() * h, (rnd() * 1.4 + 0.4) * DPR, rnd() * Math.PI * 2]);
+	}
+	regenEstrellas(560 * DPR, 190 * DPR);
+	function ajustaCanvas() {
+		/* ajusta la resolucion interna al tamano CSS real x DPR (rotacion, resize) */
+		var cw = canvas.clientWidth || 560, ch = canvas.clientHeight || 300;
+		var w = Math.round(cw * DPR), h = Math.round(ch * DPR);
+		if (canvas.width !== w || canvas.height !== h) {
+			canvas.width = w; canvas.height = h;
+			regenEstrellas(w, h * 0.63);
+		}
+	}
+	ajustaCanvas();
 
 	function fondo() {
 		var W = canvas.width, H = canvas.height;
@@ -375,18 +411,18 @@
 			ctx.fill();
 		});
 		ctx.globalAlpha = 1;
-		var pc = ctx.createRadialGradient(W * 0.5, H + 170, 60, W * 0.5, H + 170, 260);
+		var pc = ctx.createRadialGradient(W * 0.5, H + 170 * DPR, 60 * DPR, W * 0.5, H + 170 * DPR, 260 * DPR);
 		pc.addColorStop(0, '#2f7ae0'); pc.addColorStop(.75, '#16336f'); pc.addColorStop(1, '#0e1f4a');
 		ctx.fillStyle = pc;
 		ctx.beginPath();
-		ctx.arc(W * 0.5, H + 170, 250, 0, Math.PI * 2);
+		ctx.arc(W * 0.5, H + 170 * DPR, 250 * DPR, 0, Math.PI * 2);
 		ctx.fill();
 		ctx.strokeStyle = 'rgba(120,220,255,.55)';
-		ctx.lineWidth = 2;
+		ctx.lineWidth = 2 * DPR;
 		ctx.shadowColor = 'rgba(120,220,255,.8)';
-		ctx.shadowBlur = 14;
+		ctx.shadowBlur = 14 * DPR;
 		ctx.beginPath();
-		ctx.arc(W * 0.5, H + 170, 250, 0, Math.PI * 2);
+		ctx.arc(W * 0.5, H + 170 * DPR, 250 * DPR, 0, Math.PI * 2);
 		ctx.stroke();
 		ctx.shadowBlur = 0;
 	}
@@ -395,6 +431,7 @@
 		ctx.save();
 		ctx.translate(x, y);
 		ctx.rotate(ang);
+		ctx.scale(DPR, DPR); /* v7.47: geometria en unidades de diseño, nitida a cualquier DPR */
 		var fl = 10 + Math.sin(t / 40) * 4;
 		var fg = ctx.createLinearGradient(0, 10, 0, 10 + fl);
 		fg.addColorStop(0, '#ffd166'); fg.addColorStop(.6, '#ff8a3d'); fg.addColorStop(1, 'rgba(255,90,60,0)');
@@ -428,29 +465,29 @@
 		fondo();
 		var maxT = Math.max(4, curva.length ? curva[curva.length - 1][0] : 4);
 		var maxM = Math.max(1.5, curva.length ? curva[curva.length - 1][1] : 1.5);
-		ctx.font = '11px Segoe UI, sans-serif';
+		ctx.font = (11 * DPR) + 'px Segoe UI, sans-serif';
 		ctx.fillStyle = 'rgba(255,255,255,.65)';
 		ctx.strokeStyle = 'rgba(255,255,255,.16)';
-		ctx.lineWidth = 1;
+		ctx.lineWidth = DPR;
 		for (var i = 1; i <= 4; i++) {
-			var gy = H - 20 - (H - 40) * i / 4;
+			var gy = H - 20 * DPR - (H - 40 * DPR) * i / 4;
 			ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
 			ctx.textAlign = 'left';
-			ctx.fillText((1 + (maxM - 1) * i / 4).toFixed(1) + 'x', 6, gy - 4);
+			ctx.fillText((1 + (maxM - 1) * i / 4).toFixed(1) + 'x', 6 * DPR, gy - 4 * DPR);
 		}
 		for (var s = 2; s <= maxT; s += 2) {
-			var gx = 10 + (W - 20) * s / maxT;
+			var gx = 10 * DPR + (W - 20 * DPR) * s / maxT;
 			ctx.textAlign = 'center';
-			ctx.fillText(s + 's', gx, H - 6);
+			ctx.fillText(s + 's', gx, H - 6 * DPR);
 		}
 		if (curva.length < 2) return;
 		var pts = curva.map(function (pt) {
-			return [10 + (W - 20) * pt[0] / maxT, H - 20 - (H - 40) * (pt[1] - 1) / Math.max(0.5, maxM - 1)];
+			return [10 * DPR + (W - 20 * DPR) * pt[0] / maxT, H - 20 * DPR - (H - 40 * DPR) * (pt[1] - 1) / Math.max(0.5, maxM - 1)];
 		});
 		ctx.strokeStyle = peteEn ? '#ff5566' : '#37e88f';
 		ctx.shadowColor = peteEn ? 'rgba(255,85,102,.8)' : 'rgba(55,232,143,.75)';
-		ctx.shadowBlur = 12;
-		ctx.lineWidth = 3;
+		ctx.shadowBlur = 12 * DPR;
+		ctx.lineWidth = 3 * DPR;
 		ctx.beginPath();
 		pts.forEach(function (pt, i) { if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
 		ctx.stroke();
@@ -476,6 +513,7 @@
 	}
 
 	function pinta() {
+		ajustaCanvas(); /* v7.47: resolucion interna siempre = CSS x DPR */
 		var F = S.fase;
 		if (F === 'vuelo') {
 			/* el grafico sigue SIEMPRE hasta la explosion, salten o no los jugadores */
@@ -491,9 +529,9 @@
 			multEl.textContent = S.d.crash.toFixed(2) + '\u00d7';
 			dibuja(curvaHasta(tC, S.d.crash), true);
 			ctx.fillStyle = 'rgba(255,255,255,.95)';
-			ctx.font = 'bold 16px Segoe UI, sans-serif';
+			ctx.font = 'bold ' + (16 * DPR) + 'px Segoe UI, sans-serif';
 			ctx.textAlign = 'center';
-			ctx.fillText('\u00a1LA NAVE EXPLOT\u00d3!', canvas.width / 2, 96);
+			ctx.fillText('\u00a1LA NAVE EXPLOT\u00d3!', canvas.width / 2, 96 * DPR);
 			if (resCd) resCd.textContent = 'Nueva ronda en ' + rest.toFixed(1) + 's';
 			cdEl.textContent = rest.toFixed(1) + 's';
 		} else if (F === 'apuestas') {
@@ -501,18 +539,18 @@
 			multEl.className = 'astrocrash_mult cdown';
 			multEl.textContent = cd.toFixed(1) + 's';
 			fondo();
-			cohete(70, canvas.height - 36, -0.15, Date.now());
+			cohete(70 * DPR, canvas.height - 36 * DPR, -0.15, Date.now());
 			ctx.fillStyle = 'rgba(255,255,255,.92)';
-			ctx.font = 'bold 16px Segoe UI, sans-serif';
+			ctx.font = 'bold ' + (16 * DPR) + 'px Segoe UI, sans-serif';
 			ctx.textAlign = 'center';
-			ctx.fillText('LA NAVE SALE EN ' + cd.toFixed(1) + 's', canvas.width / 2, 62);
-			ctx.font = '12px Segoe UI, sans-serif';
+			ctx.fillText('LA NAVE SALE EN ' + cd.toFixed(1) + 's', canvas.width / 2, 62 * DPR);
+			ctx.font = (12 * DPR) + 'px Segoe UI, sans-serif';
 			ctx.fillStyle = 'rgba(255,255,255,.7)';
-			ctx.fillText('Apuesta ya: cada click es una apuesta independiente', canvas.width / 2, 86);
+			ctx.fillText('Apuesta ya: cada click es una apuesta independiente', canvas.width / 2, 86 * DPR);
 			cdEl.textContent = cd.toFixed(1) + 's';
 		} else {
 			fondo();
-			cohete(70, canvas.height - 36, -0.15, Date.now());
+			cohete(70 * DPR, canvas.height - 36 * DPR, -0.15, Date.now());
 			multEl.className = 'astrocrash_mult';
 			multEl.textContent = '--';
 		}

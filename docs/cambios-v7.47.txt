@@ -1,0 +1,66 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.47 — CRASH DEL CORSARIO: VISTA MOVIL REAL (nítida y táctil)
+(11/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) DIAGNOSTICO (reportado por el propietario con captura del telefono)
+   En el navegador del celular la pagina del Crash se veia mal: el
+   grafico chico y borroso y habia que agrandar la pantalla con los
+   dedos para jugar comodo. En la vista PC se veia bien.
+   CAUSA: el canvas se dibuja en una matriz interna FIJA de 560x300 y
+   el navegador la reescalaba al ancho real del telefono (~310 px CSS):
+   el texto de 11px del grafico quedaba a ~7px fisicos y SIN densidad
+   de pixeles (borroso). La vista PC no lo notaba (canvas ~704 px CSS,
+   casi 1:1) y la APK maneja su propio viewport.
+
+B) SOLUCION (solo styles/templates/game/page.minijuegocrash.default.tpl;
+   NO cambia la logica del juego ni el servidor: curva exp(0.045t),
+   rondas, apuestas, ABORDAR, ABORDAR TODO y premios quedan igual)
+   1) CANVAS A RESOLUCION FISICA: la matriz interna ahora es
+      clientWidth x devicePixelRatio (tope 3), reajustada sola en
+      resize/rotacion. En un telefono 390px DPR3 el grafico se dibuja
+      a 930x900 en vez de 560x300 reescalado: texto y curva NITIDOS.
+      El texto dentro del grafico (contador, LA NAVE SALE EN,
+      eje 1.0x.., marcas 2s..10s) conserva su tamano visual en px.
+   2) TODAS LAS MEDIDAS FIJAS DEL DIBUJO escalan x DPR (fuentes,
+      cohete, planeta, lineas de grilla, brillos): mismo diseño,
+      pixeles nítidos en cualquier densidad.
+   3) OBJETIVOS TACTILES >= 44px en <= 480px: botones de apuesta
+      44px de alto con letra 14px (antes ~33px), ABORDAR 40px,
+      ABORDAR TODO 48px con letra 15px.
+   4) COMPACTACION <= 480px: padding/margenes reducidos del panel,
+      listas/tablas/avisos a 13px, reglas a 12.5px: todo entra a
+      390px SIN overflow horizontal y sin achicar el grafico.
+   5) PC INTACTO: el canvas ahora se dibuja a su tamaño CSS exacto
+      (ej. 704px) en vez de 560 estirado: mismo aspecto, mas nítido.
+      Grid 2 columnas (>760px), 1 columna en movil, apuestas 3 col
+      (2 col a <=420px): sin cambios.
+
+C) NOTA SOBRE LA PLANTILLA DEL PAQUETE
+   El zip incluye la plantilla v7.46 FINAL: la que trae el boton
+   ABORDAR TODO completo (CSS .astrocrash_all, markup #astrocrashAll,
+   conteo ABORDAR TODO (N) en vuelo y endpoint mode=abordartodo).
+   Si el VPS ya tenía la v7.46 final, no hay diferencia en eso; si el
+   zip v7.46 que se subió era el de la versión intermedia, esta tpl
+   completa el botón. El helper PHP no cambia (v7.46 sirve).
+
+D) PRUEBAS (Playwright sobre la plantilla real + servidor simulado)
+   8/8 OK — contador de salida; 2 apuestas independientes; la nave
+   sale sola; ABORDAR cobra y el grafico SIGUE (x1.02 -> x1.06);
+   registro de la ronda con netos; ABORDAR TODO cobra 2 apuestas
+   (+600 DM) y se oculta solo; el ciclo reinicia solo y la ronda 2
+   explota sola (x2.20); 0 errores de consola/pagina.
+   Movil 390px DPR3: sin overflow horizontal (scrollWidth 390),
+   canvas interno 930x900 = CSS x DPR exacto, botones >= 44px,
+   capturas verificadas (grafico legible sin zoom con los dedos).
+   Desktop 1280: captura de regresion — mismo layout que v7.46.
+
+Ficheros: styles/templates/game/page.minijuegocrash.default.tpl
+          docs/cambios-v7.47.txt
+NOTAS servidor: subir solo esa plantilla y limpiar la cache de Smarty
+   (includes/compiled o el mecanismo habitual) + fuerza-recargar en el
+   navegador del telefono. Probarla SIN el ajuste "Version PC / Sitio
+   de escritorio" del navegador movil. El viewport del sitio ya sirve
+   device-width (verificado en el login; game usa el mismo header
+   v7.40). El Pachinko puede recibir la misma mejora cuando se tenga
+   su plantilla actual a mano (no venia en los paquetes guardados).
