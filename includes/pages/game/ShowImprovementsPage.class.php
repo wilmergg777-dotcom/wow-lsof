@@ -5,96 +5,57 @@ class ShowImprovementsPage extends AbstractGamePage {
 
     public $defaultController = 'show';
 
-    // Mapa de nombres de naves y defensas
-    private $unitNames = [
-        202 => 'Reciclador',
-        203 => 'Carguero Pequeño',
-        204 => 'Caza Ligero',
-        205 => 'Caza Pesado',
-        206 => 'Crucero',
-        207 => 'Nave de Batalla',
-        208 => 'Acorazado',
-        209 => 'Bombardero',
-        210 => 'Destructor',
-        211 => 'Estrella de la Muerte',
-        212 => 'Crucero de Batalla',
-        213 => 'Acorazado de Batalla',
-        214 => 'Explorador',
-        215 => 'Carguero Grande',
-        216 => 'Colonizador',
-        217 => 'Nave de Espionaje',
-        218 => 'Nave de Reciclaje',
-        219 => 'Nave de Carga',
-        220 => 'Nave de Colonizacion',
-        401 => 'Lanzamisiles',
-        402 => 'Laser Pequeño',
-        403 => 'Laser Grande',
-        404 => 'Cañon Gauss',
-        405 => 'Cañon Ionico',
-        406 => 'Cañon de Plasma',
-        407 => 'Cupula Pequeña',
-        408 => 'Cupula Grande',
-        409 => 'Misil Interplanetario',
-        410 => 'Laser de Defensa',
-        411 => 'Blindaje Adicional'
-    ];
-
-    // Listas separadas para el selector
-    private $ships = [
-        202 => 'Reciclador',
-        203 => 'Carguero Pequeño',
-        204 => 'Caza Ligero',
-        205 => 'Caza Pesado',
-        206 => 'Crucero',
-        207 => 'Nave de Batalla',
-        208 => 'Acorazado',
-        209 => 'Bombardero',
-        210 => 'Destructor',
-        211 => 'Estrella de la Muerte',
-        212 => 'Crucero de Batalla',
-        213 => 'Acorazado de Batalla',
-        214 => 'Explorador',
-        215 => 'Carguero Grande',
-        216 => 'Colonizador',
-        217 => 'Nave de Espionaje',
-        218 => 'Nave de Reciclaje',
-        219 => 'Nave de Carga',
-        220 => 'Nave de Colonizacion'
-    ];
-
-    private $defenses = [
-        401 => 'Lanzamisiles',
-        402 => 'Laser Pequeño',
-        403 => 'Laser Grande',
-        404 => 'Cañon Gauss',
-        405 => 'Cañon Ionico',
-        406 => 'Cañon de Plasma',
-        407 => 'Cupula Pequeña',
-        408 => 'Cupula Grande',
-        409 => 'Misil Interplanetario',
-        410 => 'Laser de Defensa',
-        411 => 'Blindaje Adicional'
-    ];
+    // v7.49: ya NO hay listas fijas de naves/defensas aqui. Antes este
+    // archivo tenia hardcodeado el roster ESTANDAR de 2Moons con IDs que
+    // NO coinciden con las naves reales del universo (ej. el selector
+    // llamaba "Reciclador" a la 202 N.C pequena, y "Acorazado" a la 208
+    // Colonizador): al elegir una nave la foto no coincidia con el nombre,
+    // y las naves nuevas del juego (221-237) y las defensas nuevas
+    // (412-422) NO salian en el selector.
+    // Ahora el roster se arma SOLO con datos del juego: $reslist['fleet']
+    // y $reslist['defense'] (tabla vars del universo) + los nombres
+    // oficiales $LNG['tech'] (los mismos que ve el Hangar y el combate).
+    // Cualquier nave/defensa nueva que se agregue en el futuro aparece
+    // sola en Mejoras, sin tocar este archivo.
 
     public function __construct() {
         parent::__construct();
     }
 
     public function show() {
+        global $LNG, $reslist;
+
         $userId = isset($GLOBALS['USER']['id']) ? (int)$GLOBALS['USER']['id'] : 0;
         $unitId = isset($_GET['unit_id']) ? (int)$_GET['unit_id'] : 204;
         $tab = isset($_GET['tab']) ? $_GET['tab'] : 'equipar';
         $filter = isset($_GET['filter']) ? $_GET['filter'] : 'all';
 
         $category = ($unitId >= 400) ? 'defense' : 'ship';
-        $unitName = isset($this->unitNames[$unitId]) ? $this->unitNames[$unitId] : ('Unidad ' . $unitId);
+        // v7.49: nombre oficial de la unidad, el mismo del resto del juego
+        $unitName = isset($LNG['tech'][$unitId]) ? $LNG['tech'][$unitId] : ('Unidad ' . $unitId);
+
+        // v7.49: selector armado con el roster REAL del universo
+        // ($reslist['fleet'] = naves de la tabla vars, $reslist['defense']
+        // = defensas) y los nombres oficiales $LNG['tech']. Las 36 naves
+        // (202-237) y las 22 defensas (401-422) salen siempre, en orden
+        // por ID, y cualquier unidad nueva aparece sola.
+        $shipList = [];
+        foreach ($reslist['fleet'] as $id) {
+            $shipList[$id] = isset($LNG['tech'][$id]) ? $LNG['tech'][$id] : ('Nave ' . $id);
+        }
+        ksort($shipList);
+        $defenseList = [];
+        foreach ($reslist['defense'] as $id) {
+            $defenseList[$id] = isset($LNG['tech'][$id]) ? $LNG['tech'][$id] : ('Defensa ' . $id);
+        }
+        ksort($defenseList);
 
         // Construir array del selector (naves + defensas)
         $selector = [];
-        foreach ($this->ships as $id => $name) {
+        foreach ($shipList as $id => $name) {
             $selector[] = ['id' => $id, 'name' => $name, 'cat' => 'ship'];
         }
-        foreach ($this->defenses as $id => $name) {
+        foreach ($defenseList as $id => $name) {
             $selector[] = ['id' => $id, 'name' => $name, 'cat' => 'defense'];
         }
 

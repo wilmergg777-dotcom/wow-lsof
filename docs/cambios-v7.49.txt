@@ -1,0 +1,100 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.49 — MEJORAS DE NAVES con el roster REAL del universo
+               + Crash: overflow de 360px corregido
+               + v7.47/v7.48 incorporados al repositorio
+(12/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) LO QUE REPORTO EL PROPIETARIO
+   En el apartado MEJORAS DE NAVES, al elegir una nave se mostraba
+   "la nave que no es" (el nombre del selector no coincidia con la
+   foto) y ademas faltaban MUCHAS de las naves nuevas que se pusieron
+   al juego.
+
+B) CAUSA (ShowImprovementsPage.class.php)
+   El selector de la pagina Mejoras salia de una lista FIJA escrita a
+   mano con el roster ESTANDAR de 2Moons, pero el universo AstroIO usa
+   un roster PROPIO. Resultado: la 202 decia "Reciclador" (es la N.C
+   pequena), la 208 "Acorazado" (es el Colonizador), la 214 "Explorador"
+   (es la Estrella de la Muerte), la 216 "Colonizador" (es la Luna
+   Negra), la 219 "Nave de Carga" (es el Mega-Reciclador), etc. La foto
+   siempre fue la correcta (gebaeude/{id}.gif, la misma convencion del
+   Hangar): lo que no coincidia era el NOMBRE del selector.
+   Y la lista se cortaba en 202-220 + 401-411, asi que NO salian ni las
+   17 naves nuevas (221 Titan Estelar, 222 Coloso de Guerra, 223
+   Acorazado de Elite, 224 Fragata Pesada, 225 Corbeta de Asalto, 226
+   Acorazado de Asedio, 227 Super Carguero, 228 Cazador Furtivo, 229
+   Fragata de Plasma, 230 Crucero Blindado, 231 Nodriza Ligera, 232
+   Acorazado de Norio, 233 Portaestaciones, 234 Taladrador de Norio,
+   235 Corbeta del Destructor, 236 Fragata del General, 237 Dreadnought
+   del Emperador) ni las 11 defensas nuevas (412 Torreta de Riel, 413
+   Canon de Antimateria, 414 Bastion Estelar, 415 Escudo Deflector, 416
+   Canon de Plasma Pesado, 417 Torre de Iones Avanzada, 418 Red
+   Antimisiles Orbital, 419 Escudo Planetario, 420 Canon Gravitonico
+   Mejorado, 421 Torre del Defensor, 422 Bastion del Bunker).
+
+C) SOLUCION (v7.49)
+   Se borran las 3 listas fijas y el selector se arma SOLO con datos
+   del propio juego, la misma fuente de todas las demas paginas:
+   - $reslist['fleet'] y $reslist['defense'] (tabla vars del universo)
+   - nombres oficiales $LNG['tech'] (los mismos del Hangar y combate)
+   Ahora el selector muestra las 36 naves (202-237) y las 22 defensas
+   (401-422) con su nombre real, ordenadas por ID, el titulo y la foto
+   de la unidad usan el mismo ID (se elige una nave y SIEMPRE se ve esa
+   nave), y cualquier unidad nueva que se agregue en el futuro aparece
+   sola en Mejoras sin tocar el codigo. Las estadisticas del panel ya
+   salian del motor (getUnitInfo usa pricelist/CombatCaps del motor),
+   asi que las naves nuevas muestran sus stats reales tambien.
+
+D) CRASH DEL CORSARIO — overflow en telefonos de 360px (v7.49)
+   En la plantilla v7.47/48 quedaba un caso sin cubrir: el grid
+   mobil usaba 1fr simple y los chips del historial de rondas (fila
+   nowrap) estiraban la pagina a 398px en pantallas de 360px cuando ya
+   habia varias rondas jugadas. Corregido: la columna mobil pasa a
+   minmax(0, 1fr) y el board tiene min-width: 0. Probado con apuestas y
+   4+ rondas: scrollWidth se queda en 360 exacto durante todo el ciclo.
+
+E) v7.47 y v7.48 QUEDAN PARTE DEL REPOSITORIO
+   Los paquetes CAMBIOS_v7.47.zip y CAMBIOS_v7.48.zip del propietario
+   (11/12/2026, no estaban en el repo ni aplicados al servidor) se
+   incorporan como commits propios:
+   - v7.47: Crash VISTA MOVIL REAL (canvas a resolucion fisica
+     clientWidth x devicePixelRatio, medidas del dibujo escaladas x
+     DPR, botones tactiles >= 44px, compactacion <= 480px, PC intacto).
+   - v7.48: Crash refresco automatico al explotar (2.5s, un solo
+     refresco por ronda, scroll restituido por sessionStorage, sin
+     bucle) + FAQ contencion total movil y PC (page.questions.default
+     v4.1 y page.questions.single v3.2).
+
+F) PRUEBAS (Playwright sobre las plantillas reales + datos reales del
+   universo extraidos de install.sql y language/es/TECH.php)
+   MEJORAS 23/23 OK en PC 1280 y movil 390: 36 naves + 22 defensas en
+   el selector; la 202 se llama "Nave pequena de carga" y NO
+   "Reciclador"; 221-237 y 412-422 presentes con nombres oficiales
+   (Titan Estelar, Acorazado de Norio, Dreadnought del Emperador,
+   Torreta de Riel, Bastion del Bunker); unidad 216 seleccionada con
+   titulo "Luna Negra"; foto gebaeude/{id}.gif existe para las 58
+   unidades y se muestra; 0 errores JS. El ANTES se reproduce con la
+   lista vieja: la 202 decia "Reciclador" y faltaban 221/232/237/412/422.
+   CRASH 27/27 OK: ANTES v7.46 en movil reproducido (canvas fijo 560,
+   botones 33px); DESPUES movil 390 DPR3 sin overflow, canvas interno
+   1002x900 = clientWidth x 3, grafico pintado, 3 botones de apuesta
+   44px/14px, ABORDAR TODO (1) 48px/15px, apostar descuenta saldo
+   (10.000 -> 9.900), la nave sale sola, ABORDAR cobra x1.05 +104 DM y
+   el grafico sigue, la ronda explota sola x1.15 con aviso "Actualizando
+   la pagina...", la pagina se recarga sola y NO hay bucle (maximo un
+   refresco por ronda), saldo re-leido del server; movil 360 DPR2 sin
+   overflow en todo el ciclo con apuestas y chips acumulados (bug v7.49
+   reproducido a 398px antes del fix); PC 1280 regresion intacta (canvas
+   704 = CSS exacto, grilla 2 columnas, botones PC).
+   Comparativa: preview_v7.49_antes_despues.png
+
+Ficheros: includes/pages/game/ShowImprovementsPage.class.php
+          styles/templates/game/page.minijuegocrash.default.tpl
+          docs/cambios-v7.49.txt
+NOTAS servidor: subir los 2 ficheros (el crash tpl si el VPS todavia
+   tiene la v7.46; si ya tenia la v7.47/48 del paquete, esta tpl solo
+   agrega el fix de 360px), limpiar la cache de Smarty (includes/
+   compiled o el mecanismo habitual) y fuerza-recargar en el navegador.
+   Este ZIP incluye TAMBIEN la FAQ v7.48 (2 plantillas) por si el VPS
+   no recibio ese paquete: son las versiones finales del repo.
