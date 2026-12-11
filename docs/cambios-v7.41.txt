@@ -1,0 +1,80 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.41 — FLOTAS: reunir recursos / reunir flotas / distribuir
+Auditoría completa del flujo + arreglos (11/12/2026)
+════════════════════════════════════════════════════════════════════
+
+QUÉ REPORTÓ EL PROPIETARIO
+  Al usar Reunir Recursos / Reunir Flotas: al mandar las naves daba error;
+  al refrescar la página NO se descontaban los recursos; y al darle atrás la
+  flota entregaba recursos que nunca se habían descontado.
+
+CAUSA RAÍZ ENCONTRADA (dos bugs que se combinaban)
+  1) DISTRIBUTING/REDIRECT (el principal): el redirectTo() del motor llama a
+     save() -> SavePlanetToDB(), que ESCRIBE el planeta actual con los valores
+     de memoria cargados AL INICIO del request. distribuirRecursos() descontaba
+     por SQL directo y NO actualizaba $PLANET en memoria -> el save del redirect
+     DESHACÍA la deducción. La flota ya estaba en vuelo con la carga, así que al
+     llegar ENTREGABA recursos que nunca salieron del planeta: creación de
+     recursos de la nada. (El envío oficial ShowFleetStep3Page siempre restó
+     también en $PLANET por eso no sufría este bug.)
+  2) RE-POST (atrás/F5): los 4 formularios de FleetTools no tenían token de un
+     solo uso; al volver atrás el navegador re-lanza el POST -> segunda flota
+     con la misma carga y deducciones de nuevo (hasta saldos NEGATIVOS).
+  Además: sin mensajes de feedback en la plantilla (los redirects llevaban
+  error=...&success=... que NADIE mostraba), fallos de sendFleet sin
+  compensación, fleettools_log sin try/catch (si la tabla no existe, el error
+  tumbaba un envío ya hecho), y el preview no coincidía con el envío real.
+
+ARREGLOS v7.41 (4 ficheros)
+  ShowFleettoolsPage.class.php
+   - Token de un solo uso por sesión (consumirToken()): cada render genera un
+     token, la acción lo consume; un re-POST llega con token usado -> redirect
+     con error=duplicado SIN tocar nada. Aplicado a reunirFlotas,
+     reunirRecursos, distribuirRecursos y multiExpediciones.
+   - distribuirRecursos: restar TAMBIÉN en $PLANET (memoria) = mismo mecanismo
+     del envío oficial -> la deducción sobrevive al save() del redirect. Solo se
+     descuenta lo que salió en flotas (antes se restaba el total pedido aunque
+     parte se saltara). GREATEST(0,...) en la deducción.
+   - reunirFlotas: deuterio con GREATEST(0,...); try/catch en sendFleet con
+     devolución del deuterio si la flota no se crea; motivo del skip
+     (sin_deuterio / sin_naves) en el redirect.
+   - reunirRecursos: capacidad CON bonus (GetFleetRoomTotal, la misma cuenta del
+     envío oficial y del preview; antes usaba la base y partía a la mitad);
+     norium/germanium también viajan y se descuentan (solo si la migración 17
+     está aplicada); GREATEST(0,...) en todas las deducciones; try/catch en
+     sendFleet con compensación completa (metal/cristal/deuterio/norium/
+     germanium) si la flota no se crea.
+   - show(): genera el token y pasa a la plantilla ft_token, ft_error,
+     ft_success, ft_enviadas, ft_saltadas, ft_motivo.
+  FleetToolsHelper.class.php
+   - getPlanetasParaReunirRecursos: el tiempo/consumo se calculan ANTES de la
+     carga y el preview ofrece deuterium - consumo (EXACTAMENTE lo que el envío
+     carga). Antes el preview ofrecía el deuterium completo.
+   - log(): try/catch — un fallo del log jamás tumba un envío ya hecho.
+  class.FleetFunctions.php
+   - sendFleet(): las naves se descuentan con GREATEST(0, naves - X): un doble
+     envío jamás deja naves NEGATIVAS en ningún planeta (protección global,
+     beneficia también al envío oficial).
+  page.fleettools.default.tpl
+   - Token oculto en los 4 formularios.
+   - BLOQUE DE MENSAJES nuevo (éxito con nº de flotas, error con motivo,
+     aviso de envío duplicado) + clases CSS astroft_msg_ok / astroft_msg_err.
+   - Anti doble click en los botones (se reactivan al volver con atrás).
+
+PRUEBAS (sandbox sin PHP, simulador del flujo exacto — 6/6 OK)
+  S1 envío normal: descuento == entrega, sin negativos
+  S2 re-POST con el mismo token (atrás/F5): BLOQUEADO, no crea flota ni descuenta
+  S3 sin deuterio: planeta saltado, recursos intactos, motivo visible
+  S4 sendFleet falla: compensación devuelve TODO (recursos y naves intactos)
+  S5 capacidad con bonus 3x: carga hasta la capacidad real, sin sobrecarga,
+     lo que no cabe se queda en el origen
+  S6 el bug reportado REPRODUCIDO con el código viejo (+70.000 recursos de la
+     nada) y CORREGIDO con v7.41 (entrega == descuento tras el redirect)
+  Además: balance de llaves/paréntesis OK en los 3 PHP y {if}/{foreach}/
+  {literal} balanceados en la plantilla.
+
+NOTAS DE DESPLIEGUE
+  - No requiere SQL nuevo.
+  - Borrar la caché de Smarty tras copiar los ficheros.
+  - La vista móvil del navegador (v7.40) va incluida en la rama: los headers
+    ya no fuerzan width=1024, Chrome móvil coge la vista móvil como la APK.

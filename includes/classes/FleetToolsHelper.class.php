@@ -331,62 +331,10 @@ class FleetToolsHelper
                 $capacidadTotal = (int)floor(FleetFunctions::GetFleetRoomTotal($navesPorId, $USER));
             }
 
-            $cargaMetal = 0;
-            $cargaCrystal = 0;
-            $cargaDeut = 0;
-            $cargaNorium = 0;
-            $cargaGermanium = 0;
-
-            if (!$esDestino && $totalRecursos > 0 && $capacidadTotal > 0) {
-                if ($capacidadTotal >= $totalRecursos) {
-                    $cargaMetal = $metal;
-                    $cargaCrystal = $crystal;
-                    $cargaDeut = $deuterium;
-                    $cargaNorium = $norium;
-                    $cargaGermanium = $germanium;
-                } else {
-                    $cargaMetal = (int)floor($metal * 0.5);
-                    $cargaCrystal = (int)floor($crystal * 0.5);
-                    $cargaDeut = (int)floor($deuterium * 0.5);
-                    $cargaNorium = (int)floor($norium * 0.5);
-                    $cargaGermanium = (int)floor($germanium * 0.5);
-                    $cargaTotal = $cargaMetal + $cargaCrystal + $cargaDeut + $cargaNorium + $cargaGermanium;
-
-                    if ($cargaTotal < $capacidadTotal) {
-                        $sobra = $capacidadTotal - $cargaTotal;
-                        $restoMetal = $metal - $cargaMetal;
-                        $restoCrystal = $crystal - $cargaCrystal;
-                        $restoDeut = $deuterium - $cargaDeut;
-                        $restoNorium = $norium - $cargaNorium;
-                        $restoGermanium = $germanium - $cargaGermanium;
-                        $restoTotal = $restoMetal + $restoCrystal + $restoDeut + $restoNorium + $restoGermanium;
-
-                        if ($restoTotal > 0) {
-                            $factor = $sobra / $restoTotal;
-                            $cargaMetal += (int)floor($restoMetal * $factor);
-                            $cargaCrystal += (int)floor($restoCrystal * $factor);
-                            $cargaDeut += (int)floor($restoDeut * $factor);
-                            $cargaNorium += (int)floor($restoNorium * $factor);
-                            $cargaGermanium += (int)floor($restoGermanium * $factor);
-                        }
-                    } elseif ($cargaTotal > $capacidadTotal) {
-                        $factor = $capacidadTotal / $cargaTotal;
-                        $cargaMetal = (int)floor($cargaMetal * $factor);
-                        $cargaCrystal = (int)floor($cargaCrystal * $factor);
-                        $cargaDeut = (int)floor($cargaDeut * $factor);
-                        $cargaNorium = (int)floor($cargaNorium * $factor);
-                        $cargaGermanium = (int)floor($cargaGermanium * $factor);
-                    }
-                }
-
-                // Cinturón y tirantes: nunca cargar más de lo que hay
-                $cargaMetal      = min($cargaMetal, $metal);
-                $cargaCrystal    = min($cargaCrystal, $crystal);
-                $cargaDeut       = min($cargaDeut, $deuterium);
-                $cargaNorium     = min($cargaNorium, $norium);
-                $cargaGermanium  = min($cargaGermanium, $germanium);
-            }
-
+            // v7.41 — el tiempo y el consumo se calculan ANTES de la carga:
+            // el preview ahora ofrece deuterium - consumo, EXACTAMENTE lo que el
+            // envío real carga (antes el preview ofrecía el deuterium completo y
+            // el envío cargaba deuterium - consumo -> cifras distintas).
             $tiempoViaje = 0;
             $tiempoStr = '-';
             $consumo = 0;
@@ -421,6 +369,66 @@ class FleetToolsHelper
                         );
                     }
                 }
+            }
+
+            // v7.41 — deuterium cargable = deuterium - consumo (igual que el envío)
+            $deutCargable = ($deuterium >= $consumo) ? ($deuterium - $consumo) : 0;
+            $totalRecursos = $metal + $crystal + $deutCargable + $norium + $germanium;
+
+            $cargaMetal = 0;
+            $cargaCrystal = 0;
+            $cargaDeut = 0;
+            $cargaNorium = 0;
+            $cargaGermanium = 0;
+
+            if (!$esDestino && $totalRecursos > 0 && $capacidadTotal > 0) {
+                if ($capacidadTotal >= $totalRecursos) {
+                    $cargaMetal = $metal;
+                    $cargaCrystal = $crystal;
+                    $cargaDeut = $deutCargable;
+                    $cargaNorium = $norium;
+                    $cargaGermanium = $germanium;
+                } else {
+                    $cargaMetal = (int)floor($metal * 0.5);
+                    $cargaCrystal = (int)floor($crystal * 0.5);
+                    $cargaDeut = (int)floor($deutCargable * 0.5);
+                    $cargaNorium = (int)floor($norium * 0.5);
+                    $cargaGermanium = (int)floor($germanium * 0.5);
+                    $cargaTotal = $cargaMetal + $cargaCrystal + $cargaDeut + $cargaNorium + $cargaGermanium;
+
+                    if ($cargaTotal < $capacidadTotal) {
+                        $sobra = $capacidadTotal - $cargaTotal;
+                        $restoMetal = $metal - $cargaMetal;
+                        $restoCrystal = $crystal - $cargaCrystal;
+                        $restoDeut = $deutCargable - $cargaDeut;
+                        $restoNorium = $norium - $cargaNorium;
+                        $restoGermanium = $germanium - $cargaGermanium;
+                        $restoTotal = $restoMetal + $restoCrystal + $restoDeut + $restoNorium + $restoGermanium;
+
+                        if ($restoTotal > 0) {
+                            $factor = $sobra / $restoTotal;
+                            $cargaMetal += (int)floor($restoMetal * $factor);
+                            $cargaCrystal += (int)floor($restoCrystal * $factor);
+                            $cargaDeut += (int)floor($restoDeut * $factor);
+                            $cargaNorium += (int)floor($restoNorium * $factor);
+                            $cargaGermanium += (int)floor($restoGermanium * $factor);
+                        }
+                    } elseif ($cargaTotal > $capacidadTotal) {
+                        $factor = $capacidadTotal / $cargaTotal;
+                        $cargaMetal = (int)floor($cargaMetal * $factor);
+                        $cargaCrystal = (int)floor($cargaCrystal * $factor);
+                        $cargaDeut = (int)floor($cargaDeut * $factor);
+                        $cargaNorium = (int)floor($cargaNorium * $factor);
+                        $cargaGermanium = (int)floor($cargaGermanium * $factor);
+                    }
+                }
+
+                // Cinturón y tirantes: nunca cargar más de lo que hay
+                $cargaMetal      = min($cargaMetal, $metal);
+                $cargaCrystal    = min($cargaCrystal, $crystal);
+                $cargaDeut       = min($cargaDeut, $deutCargable);
+                $cargaNorium     = min($cargaNorium, $norium);
+                $cargaGermanium  = min($cargaGermanium, $germanium);
             }
 
             $tieneSuficiente = ($deuterium >= $consumo);
@@ -867,13 +875,18 @@ class FleetToolsHelper
         $prefix = self::prefix();
         $db = self::db();
         $sql = "INSERT INTO `".$prefix."fleettools_log` (`user_id`, `action`, `detalle`, `ip`, `fecha`) VALUES (:uid, :action, :detalle, :ip, :now)";
-        $db->insert($sql, array(
-            ':uid'     => $userId,
-            ':action'  => $action,
-            ':detalle' => $detalle,
-            ':ip'      => isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '',
-            ':now'     => time(),
-        ));
+        try {
+            $db->insert($sql, array(
+                ':uid'     => $userId,
+                ':action'  => $action,
+                ':detalle' => $detalle,
+                ':ip'      => isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '',
+                ':now'     => time(),
+            ));
+        } catch (Exception $e) {
+            // v7.41 — el log JAMÁS debe tumbar un envío ya hecho (p. ej. si la
+            // tabla fleettools_log no existe todavía en este universo)
+        }
     }
 
     public static function guardarFavorito($userId, $name, $galaxy, $system, $planet, $type = 1)

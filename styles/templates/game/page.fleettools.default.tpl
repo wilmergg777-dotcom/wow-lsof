@@ -372,7 +372,9 @@
     color: #66ccff;
     font-family: 'Courier New', monospace;
 }
-.astroft_submit_row {
+    .astroft_msg_ok { background:rgba(74,222,128,.12); border:1px solid rgba(74,222,128,.5); color:#bbf7d0; border-radius:10px; padding:10px 14px; margin:0 0 14px; font-size:12.5px }
+    .astroft_msg_err { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.5); color:#fecaca; border-radius:10px; padding:10px 14px; margin:0 0 14px; font-size:12.5px }
+    .astroft_submit_row {
     text-align: center;
     padding-top: 12px;
     margin-top: 12px;
@@ -709,6 +711,31 @@
         <a href="game.php?page=fleettools&tab=multi-exped" class="astroft_tab {if $tab_active=='multi-exped'}active{/if}"><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8h.01M15 10h.01M11 15h.01M16 15h.01M7 12h.01"/><path d="M12 3a9 9 0 0 0 0 18"/></svg> Multi-Exped</a>
     </div>
 
+    {* v7.41 — feedback de los envíos (éxito / error / re-POST bloqueado) *}
+    {if $ft_error || $ft_success}
+        <div class="astroft_panel {if $ft_error}astroft_msg_err{else}astroft_msg_ok{/if}">
+            {if $ft_success == 'ok'}
+                Envío completado: {$ft_enviadas} flota(s) enviada(s){if $ft_saltadas > 0}, {$ft_saltadas} planeta(s) saltado(s){/if}.
+            {elseif $ft_error == 'duplicado'}
+                Aviso: ese envío ya se había procesado. Volver atrás o refrescar NO vuelve a enviar flotas ni gasta recursos.
+            {elseif $ft_error == 'no_enviadas'}
+                Error: no se envió ninguna flota{if $ft_saltadas > 0} ({$ft_saltadas} planeta(s) saltado(s){if $ft_motivo == 'sin_deuterio'}: sin deuterio para el viaje{elseif $ft_motivo == 'sin_naves'}: sin naves disponibles{/if}){/if}.
+            {elseif $ft_error == 'no_planetas'}
+                Error: no marcaste ningún planeta para enviar.
+            {elseif $ft_error == 'no_recursos'}
+                Error: no indicaste recursos para distribuir.
+            {elseif $ft_error == 'not_enough_resources'}
+                Error: el planeta origen no tiene esos recursos.
+            {elseif $ft_error == 'no_ships'}
+                Error: no hay naves de carga en el planeta origen.
+            {elseif $ft_error == 'not_enough_capacity'}
+                Error: la carga no cabe en las naves de carga disponibles.
+            {elseif $ft_error == 'no_origen'}
+                Error: no se encontró el planeta origen.
+            {/if}
+        </div>
+    {/if}
+
     {* ============================================ *}
     {* TAB: DASHBOARD                                *}
     {* ============================================ *}
@@ -755,6 +782,7 @@
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirFlotas">
+                <input type="hidden" name="ft_token" value="{$ft_token}">
                 <label>Velocidad:</label>
                 <select name="velocidad" class="astroft_select" onchange="astroftCambiarVelocidad(this.value)">
                     <option value="10" {if $velocidad_actual==10}selected{/if}>100%</option>
@@ -843,6 +871,7 @@
             </div>
 
             <form method="post" action="game.php?page=fleettools&mode=reunirRecursos">
+                <input type="hidden" name="ft_token" value="{$ft_token}">
                 <label>Velocidad:</label>
                 <select name="velocidad" class="astroft_select" onchange="astroftCambiarVelocidad(this.value)">
                     <option value="10" {if $velocidad_actual==10}selected{/if}>100%</option>
@@ -985,6 +1014,7 @@
                 </div>
 
                 <form method="post" action="game.php?page=fleettools&mode=distribuirRecursos">
+                <input type="hidden" name="ft_token" value="{$ft_token}">
                     <label>Velocidad:</label>
                     <select name="velocidad" class="astroft_select" onchange="astroftCambiarVelocidad(this.value)">
                         <option value="10" {if $velocidad_actual==10}selected{/if}>100%</option>
@@ -1121,6 +1151,7 @@
                     </div>
 
                     <form method="post" action="game.php?page=fleettools&mode=multiExpediciones" id="astroft_exped_form">
+                <input type="hidden" name="ft_token" value="{$ft_token}">
                         <div class="astroft_exped_options">
                             <div>
                                 <label><svg class="mico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg> Velocidad:</label>
@@ -1984,3 +2015,23 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 {/block}
+
+<script>
+/* v7.41 — FleetTools: evitar doble click en los envíos; el botón se
+   reactiva al volver a la página con "atrás" (bfcache). El guard real
+   es el token de un solo uso del servidor. */
+(function(){
+    var forms = document.querySelectorAll('form[action*="fleettools"]');
+    function habilitar(){ for (var j = 0; j < forms.length; j++) {
+        var b = forms[j].querySelector('button[type="submit"]');
+        if (b) { b.disabled = false; }
+    } }
+    for (var i = 0; i < forms.length; i++) {
+        forms[i].addEventListener('submit', function(){
+            var b = this.querySelector('button[type="submit"]');
+            if (b) { b.disabled = true; }
+        });
+    }
+    window.addEventListener('pageshow', function(ev){ if (ev.persisted) { habilitar(); } });
+})();
+</script>

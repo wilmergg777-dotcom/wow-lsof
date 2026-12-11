@@ -966,7 +966,9 @@ class FleetFunctions
                 $planetQuery    = array();
                 foreach($fleetArray as $ShipID => $ShipCount) {
                         $fleetData[]    = $ShipID.','.floatToString($ShipCount);
-                        $planetQuery[]  = $resource[$ShipID]." = ".$resource[$ShipID]." - :".$resource[$ShipID];
+                        // v7.41 — GREATEST(0,...): un doble envío jamás deja
+                        // naves negativas en el planeta (corrupción global)
+                        $planetQuery[]  = $resource[$ShipID]." = GREATEST(0, ".$resource[$ShipID]." - :".$resource[$ShipID].")";
 
                         $params[':'.$resource[$ShipID]] = floatToString($ShipCount);
                 }

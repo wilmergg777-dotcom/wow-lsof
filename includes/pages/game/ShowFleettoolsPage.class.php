@@ -169,6 +169,28 @@ class ShowFleetToolsPage extends AbstractGamePage
         // FIN ASTROIO v2.7
         // ============================================
 
+        // ============================================
+        // v7.41 — TOKEN DE UN SOLO USO (anti doble envío): cada render genera
+        // un token nuevo guardado en la sesión; la acción POST lo consume.
+        // El re-POST del navegador (botón "atrás" o refresco del POST) llega
+        // con un token ya usado y NO vuelve a enviar flotas ni a deducir.
+        // ============================================
+        $ftToken = bin2hex(random_bytes(8));
+        if (!isset($_SESSION['fleettools_tokens']) || !is_array($_SESSION['fleettools_tokens'])) {
+            $_SESSION['fleettools_tokens'] = array();
+        }
+        $_SESSION['fleettools_tokens'][] = $ftToken;
+        if (count($_SESSION['fleettools_tokens']) > 12) {
+            $_SESSION['fleettools_tokens'] = array_slice($_SESSION['fleettools_tokens'], -12);
+        }
+
+        // v7.41 — feedback real del envío (antes la plantilla no mostraba nada)
+        $ftError    = isset($_GET['error'])    ? (string)$_GET['error']    : '';
+        $ftSuccess  = isset($_GET['success'])  ? (string)$_GET['success']  : '';
+        $ftEnviadas = isset($_GET['enviadas']) ? (int)$_GET['enviadas']    : 0;
+        $ftSaltadas = isset($_GET['saltadas']) ? (int)$_GET['saltadas']    : 0;
+        $ftMotivo   = isset($_GET['motivo'])   ? (string)$_GET['motivo']   : '';
+
         $favoritos     = FleetToolsHelper::getFavoritos($USER['id']);
 
         $this->assign(array(
@@ -193,6 +215,12 @@ class ShowFleetToolsPage extends AbstractGamePage
             'velocidad_actual'     => $velocidadActual,
             'slots_libres'         => $slotsLibres,
             'favoritos'            => $favoritos,
+            'ft_token'             => $ftToken,
+            'ft_error'             => $ftError,
+            'ft_success'           => $ftSuccess,
+            'ft_enviadas'          => $ftEnviadas,
+            'ft_saltadas'          => $ftSaltadas,
+            'ft_motivo'            => $ftMotivo,
             'vip_activo'           => $vipActivo,
             'planeta_actual'       => array(
                 'id'     => $PLANET['id'],
@@ -204,6 +232,25 @@ class ShowFleetToolsPage extends AbstractGamePage
         ));
 
         $this->display('page.fleettools.default.tpl');
+    }
+
+    // =====================================================
+    // v7.41 — anti doble envío: valida y CONSUME el token de un solo uso.
+    // true = POST original; false = re-POST (atrás/F5) o envío sin token.
+    // =====================================================
+    private function consumirToken()
+    {
+        $token = isset($_POST['ft_token']) ? (string)$_POST['ft_token'] : '';
+        if ($token === '' || !isset($_SESSION['fleettools_tokens']) || !is_array($_SESSION['fleettools_tokens'])) {
+            return false;
+        }
+        $pos = array_search($token, $_SESSION['fleettools_tokens'], true);
+        if ($pos === false) {
+            return false;
+        }
+        unset($_SESSION['fleettools_tokens'][$pos]);
+        $_SESSION['fleettools_tokens'] = array_values($_SESSION['fleettools_tokens']);
+        return true;
     }
 
     // =====================================================
@@ -219,6 +266,12 @@ class ShowFleetToolsPage extends AbstractGamePage
 
         if ($velocidad < 1 || $velocidad > 10) {
             $velocidad = 10;
+        }
+
+        // v7.41 — anti doble envío (atrás/F5 re-lanza el POST)
+        if (!$this->consumirToken()) {
+            $this->redirectTo('game.php?page=fleettools&tab=reunir-flotas&error=duplicado');
+            return;
         }
 
         if (empty($planetas)) {
@@ -256,6 +309,8 @@ class ShowFleetToolsPage extends AbstractGamePage
 
         $enviadas = 0;
         $saltadas = 0;
+        $saltDeut = 0;
+        $saltNaves = 0;
 
         foreach ($planetas as $planetaId) {
             $planetaId = (int)$planetaId;
@@ -281,6 +336,7 @@ class ShowFleetToolsPage extends AbstractGamePage
             }
 
             if (empty($navesVoladoras)) {
+                $saltNaves++;
                 continue;
             }
 
@@ -323,11 +379,13 @@ class ShowFleetToolsPage extends AbstractGamePage
             $deuterioPlaneta = (int)$origen['deuterium'];
             if ($deuterioPlaneta < $consumo) {
                 $saltadas++;
+                $saltDeut++;
                 continue;
             }
 
+            // v7.41 — GREATEST(0,...): la deducción jamás deja deuterio negativo
             if ($consumo > 0) {
-                $sql = "UPDATE `".$prefix."planets` SET `deuterium` = `deuterium` - :cons WHERE `id` = :pid";
+                $sql = "UPDATE `".$prefix."planets` SET `deuterium` = GREATEST(0, `deuterium` - :cons) WHERE `id` = :pid";
                 $db->update($sql, array(':cons' => $consumo, ':pid' => $planetaId));
             }
 
@@ -336,16 +394,26 @@ class ShowFleetToolsPage extends AbstractGamePage
             $fleetStay    = $now + $duracion;
             $fleetEnd     = $now + $duracion;
 
-            FleetFunctions::sendFleet(
-                $navesVoladoras,
-                4,
-                $USER['id'],
-                $origen['id'], $origen['galaxy'], $origen['system'], $origen['planet'], 1,
-                $USER['id'],
-                $destino['id'], $destino['galaxy'], $destino['system'], $destino['planet'], 1,
-                array(901 => 0, 902 => 0, 903 => 0),
-                $fleetStart, $fleetStay, $fleetEnd, 0, 0
-            );
+            try {
+                FleetFunctions::sendFleet(
+                    $navesVoladoras,
+                    4,
+                    $USER['id'],
+                    $origen['id'], $origen['galaxy'], $origen['system'], $origen['planet'], 1,
+                    $USER['id'],
+                    $destino['id'], $destino['galaxy'], $destino['system'], $destino['planet'], 1,
+                    array(901 => 0, 902 => 0, 903 => 0),
+                    $fleetStart, $fleetStay, $fleetEnd, 0, 0
+                );
+            } catch (Exception $e) {
+                // v7.41 — compensación: la flota no se creó, devolver el deuterio
+                if ($consumo > 0) {
+                    $sql = "UPDATE `".$prefix."planets` SET `deuterium` = `deuterium` + :cons WHERE `id` = :pid";
+                    $db->update($sql, array(':cons' => $consumo, ':pid' => $planetaId));
+                }
+                $saltadas++;
+                continue;
+            }
 
             $enviadas++;
         }
@@ -359,7 +427,13 @@ class ShowFleetToolsPage extends AbstractGamePage
         if ($enviadas > 0) {
             $this->redirectTo('game.php?page=fleettools&tab=reunir-flotas&success=ok&enviadas=' . $enviadas . '&saltadas=' . $saltadas);
         } else {
-            $this->redirectTo('game.php?page=fleettools&tab=reunir-flotas&error=no_enviadas&saltadas=' . $saltadas);
+            $motivo = '';
+            if ($saltDeut > 0) {
+                $motivo = '&motivo=sin_deuterio';
+            } elseif ($saltNaves > 0) {
+                $motivo = '&motivo=sin_naves';
+            }
+            $this->redirectTo('game.php?page=fleettools&tab=reunir-flotas&error=no_enviadas&saltadas=' . $saltadas . $motivo);
         }
     }
 
@@ -376,6 +450,12 @@ class ShowFleetToolsPage extends AbstractGamePage
 
         if ($velocidad < 1 || $velocidad > 10) {
             $velocidad = 10;
+        }
+
+        // v7.41 — anti doble envío (atrás/F5 re-lanza el POST)
+        if (!$this->consumirToken()) {
+            $this->redirectTo('game.php?page=fleettools&tab=reunir-recursos&error=duplicado');
+            return;
         }
 
         if (empty($planetas)) {
@@ -398,6 +478,8 @@ class ShowFleetToolsPage extends AbstractGamePage
 
         $enviadas = 0;
         $saltadas = 0;
+        $saltDeut = 0;
+        $saltNaves = 0;
 
         foreach ($planetas as $planetaId) {
             $planetaId = (int)$planetaId;
@@ -412,23 +494,36 @@ class ShowFleetToolsPage extends AbstractGamePage
             }
 
             $navesPorId = array();
-            $capacidadTotal = 0;
             foreach ($cargoShips as $shipId => $info) {
                 $col = $info['column'];
                 $qty = isset($origen[$col]) ? (int)$origen[$col] : 0;
                 if ($qty > 0) {
                     $navesPorId[$shipId] = $qty;
-                    $capacidadTotal += $info['capacity'] * $qty;
                 }
             }
 
-            if (empty($navesPorId) || $capacidadTotal <= 0) {
+            if (empty($navesPorId)) {
+                $saltNaves++;
+                continue;
+            }
+
+            // v7.41 — capacidad CON bonus (GetFleetRoomTotal), la MISMA cuenta del
+            // envío oficial y del preview; antes se usaba la base y el envío real
+            // partía a la mitad cuando el preview decía que cabía todo.
+            $capacidadTotal = (int)floor(FleetFunctions::GetFleetRoomTotal($navesPorId, $USER));
+            if ($capacidadTotal <= 0) {
                 continue;
             }
 
             $metal = (int)$origen['metal'];
             $crystal = (int)$origen['crystal'];
             $deuterium = (int)$origen['deuterium'];
+
+            // v7.41 — norium/germanium también viajan (igual que el preview y el
+            // envío oficial); solo si la migración 17 está aplicada en el universo
+            $hayResNuevos    = FleetFunctions::hasNewResCols();
+            $noriumOrigen    = ($hayResNuevos && isset($origen['norium']))    ? max(0, (int)$origen['norium'])    : 0;
+            $germaniumOrigen = ($hayResNuevos && isset($origen['germanium'])) ? max(0, (int)$origen['germanium']) : 0;
 
             $maxFleetSpeed = 0;
             foreach ($navesPorId as $shipId => $qty) {
@@ -467,6 +562,7 @@ class ShowFleetToolsPage extends AbstractGamePage
 
             if ($deuterium < $consumo) {
                 $saltadas++;
+                $saltDeut++;
                 continue;
             }
 
@@ -475,7 +571,7 @@ class ShowFleetToolsPage extends AbstractGamePage
                 $deutParaCarga = 0;
             }
 
-            $totalRecursos = $metal + $crystal + $deutParaCarga;
+            $totalRecursos = $metal + $crystal + $deutParaCarga + $noriumOrigen + $germaniumOrigen;
 
             if ($totalRecursos <= 0) {
                 $saltadas++;
@@ -485,67 +581,114 @@ class ShowFleetToolsPage extends AbstractGamePage
             $cargaMetal = 0;
             $cargaCrystal = 0;
             $cargaDeut = 0;
+            $cargaNorium = 0;
+            $cargaGermanium = 0;
 
             if ($capacidadTotal >= $totalRecursos) {
                 $cargaMetal = $metal;
                 $cargaCrystal = $crystal;
                 $cargaDeut = $deutParaCarga;
+                $cargaNorium = $noriumOrigen;
+                $cargaGermanium = $germaniumOrigen;
             } else {
                 $cargaMetal = (int)floor($metal * 0.5);
                 $cargaCrystal = (int)floor($crystal * 0.5);
                 $cargaDeut = (int)floor($deutParaCarga * 0.5);
-                $cargaTotal = $cargaMetal + $cargaCrystal + $cargaDeut;
+                $cargaNorium = (int)floor($noriumOrigen * 0.5);
+                $cargaGermanium = (int)floor($germaniumOrigen * 0.5);
+                $cargaTotal = $cargaMetal + $cargaCrystal + $cargaDeut + $cargaNorium + $cargaGermanium;
 
                 if ($cargaTotal < $capacidadTotal) {
                     $sobra = $capacidadTotal - $cargaTotal;
                     $restoMetal = $metal - $cargaMetal;
                     $restoCrystal = $crystal - $cargaCrystal;
                     $restoDeut = $deutParaCarga - $cargaDeut;
-                    $restoTotal = $restoMetal + $restoCrystal + $restoDeut;
+                    $restoNorium = $noriumOrigen - $cargaNorium;
+                    $restoGermanium = $germaniumOrigen - $cargaGermanium;
+                    $restoTotal = $restoMetal + $restoCrystal + $restoDeut + $restoNorium + $restoGermanium;
 
                     if ($restoTotal > 0) {
                         $factor = $sobra / $restoTotal;
                         $cargaMetal += (int)floor($restoMetal * $factor);
                         $cargaCrystal += (int)floor($restoCrystal * $factor);
                         $cargaDeut += (int)floor($restoDeut * $factor);
+                        $cargaNorium += (int)floor($restoNorium * $factor);
+                        $cargaGermanium += (int)floor($restoGermanium * $factor);
                     }
                 } elseif ($cargaTotal > $capacidadTotal) {
                     $factor = $capacidadTotal / $cargaTotal;
                     $cargaMetal = (int)floor($cargaMetal * $factor);
                     $cargaCrystal = (int)floor($cargaCrystal * $factor);
                     $cargaDeut = (int)floor($cargaDeut * $factor);
+                    $cargaNorium = (int)floor($cargaNorium * $factor);
+                    $cargaGermanium = (int)floor($cargaGermanium * $factor);
                 }
             }
 
+            // Cinturón y tirantes: nunca cargar más de lo que hay
             if ($cargaMetal > $metal) $cargaMetal = $metal;
             if ($cargaCrystal > $crystal) $cargaCrystal = $crystal;
             if ($cargaDeut > $deutParaCarga) $cargaDeut = $deutParaCarga;
+            if ($cargaNorium > $noriumOrigen) $cargaNorium = $noriumOrigen;
+            if ($cargaGermanium > $germaniumOrigen) $cargaGermanium = $germaniumOrigen;
 
             $deuterioTotalARestar = $consumo + $cargaDeut;
 
-            $sql = "UPDATE `".$prefix."planets` SET `metal` = `metal` - :m, `crystal` = `crystal` - :c, `deuterium` = `deuterium` - :d WHERE `id` = :pid";
-            $db->update($sql, array(
+            // v7.41 — GREATEST(0,...): ninguna deducción deja saldos negativos
+            $sqlUpd = "UPDATE `".$prefix."planets` SET `metal` = GREATEST(0, `metal` - :m), `crystal` = GREATEST(0, `crystal` - :c), `deuterium` = GREATEST(0, `deuterium` - :d)";
+            $paramsUpd = array(
                 ':m'   => $cargaMetal,
                 ':c'   => $cargaCrystal,
                 ':d'   => $deuterioTotalARestar,
                 ':pid' => $planetaId
-            ));
+            );
+            if ($hayResNuevos) {
+                $sqlUpd .= ", `norium` = GREATEST(0, `norium` - :n932), `germanium` = GREATEST(0, `germanium` - :n933)";
+                $paramsUpd[':n932'] = $cargaNorium;
+                $paramsUpd[':n933'] = $cargaGermanium;
+            }
+            $db->update($sqlUpd, $paramsUpd);
 
             $now = TIMESTAMP;
             $fleetStart = $now + $duracion;
             $fleetStay  = $now + $duracion;
             $fleetEnd   = $now + $duracion;
 
-            FleetFunctions::sendFleet(
-                $navesPorId,
-                3,
-                $USER['id'],
-                $origen['id'], $origen['galaxy'], $origen['system'], $origen['planet'], 1,
-                $USER['id'],
-                $destino['id'], $destino['galaxy'], $destino['system'], $destino['planet'], 1,
-                array(901 => $cargaMetal, 902 => $cargaCrystal, 903 => $cargaDeut),
-                $fleetStart, $fleetStay, $fleetEnd, 0, 0
-            );
+            $fleetResource = array(901 => $cargaMetal, 902 => $cargaCrystal, 903 => $cargaDeut);
+            if ($hayResNuevos) {
+                $fleetResource[932] = $cargaNorium;
+                $fleetResource[933] = $cargaGermanium;
+            }
+
+            try {
+                FleetFunctions::sendFleet(
+                    $navesPorId,
+                    3,
+                    $USER['id'],
+                    $origen['id'], $origen['galaxy'], $origen['system'], $origen['planet'], 1,
+                    $USER['id'],
+                    $destino['id'], $destino['galaxy'], $destino['system'], $destino['planet'], 1,
+                    $fleetResource,
+                    $fleetStart, $fleetStay, $fleetEnd, 0, 0
+                );
+            } catch (Exception $e) {
+                // v7.41 — compensación: la flota no se creó, devolver TODO lo descontado
+                $sqlBack = "UPDATE `".$prefix."planets` SET `metal` = `metal` + :m, `crystal` = `crystal` + :c, `deuterium` = `deuterium` + :d";
+                $paramsBack = array(
+                    ':m'   => $cargaMetal,
+                    ':c'   => $cargaCrystal,
+                    ':d'   => $deuterioTotalARestar,
+                    ':pid' => $planetaId
+                );
+                if ($hayResNuevos) {
+                    $sqlBack .= ", `norium` = `norium` + :n932, `germanium` = `germanium` + :n933";
+                    $paramsBack[':n932'] = $cargaNorium;
+                    $paramsBack[':n933'] = $cargaGermanium;
+                }
+                $db->update($sqlBack, $paramsBack);
+                $saltadas++;
+                continue;
+            }
 
             $enviadas++;
         }
@@ -559,7 +702,13 @@ class ShowFleetToolsPage extends AbstractGamePage
         if ($enviadas > 0) {
             $this->redirectTo('game.php?page=fleettools&tab=reunir-recursos&success=ok&enviadas=' . $enviadas . '&saltadas=' . $saltadas);
         } else {
-            $this->redirectTo('game.php?page=fleettools&tab=reunir-recursos&error=no_enviadas&saltadas=' . $saltadas);
+            $motivo = '';
+            if ($saltDeut > 0) {
+                $motivo = '&motivo=sin_deuterio';
+            } elseif ($saltNaves > 0) {
+                $motivo = '&motivo=sin_naves';
+            }
+            $this->redirectTo('game.php?page=fleettools&tab=reunir-recursos&error=no_enviadas&saltadas=' . $saltadas . $motivo);
         }
     }
 
@@ -581,6 +730,13 @@ class ShowFleetToolsPage extends AbstractGamePage
         if ($velocidad < 1 || $velocidad > 10) {
             $velocidad = 10;
         }
+
+        // v7.41 — anti doble envío (atrás/F5 re-lanza el POST)
+        if (!$this->consumirToken()) {
+            $this->redirectTo('game.php?page=fleettools&tab=distribuir&error=duplicado');
+            return;
+        }
+
         if ($mision != 3 && $mision != 4) {
             $mision = 3;
         }
@@ -636,6 +792,9 @@ class ShowFleetToolsPage extends AbstractGamePage
             return;
         }
 
+        $metalARestar   = 0;
+        $crystalARestar = 0;
+        $deutARestar    = 0;
         $destinos = array();
         foreach ($planetas as $destinoId) {
             $destinoId = (int)$destinoId;
@@ -771,30 +930,52 @@ class ShowFleetToolsPage extends AbstractGamePage
             $fleetStay  = $now + $duracion;
             $fleetEnd   = $now + $duracion;
 
-            FleetFunctions::sendFleet(
-                $navesDestino,
-                $mision,
-                $USER['id'],
-                $origen['id'], $origen['galaxy'], $origen['system'], $origen['planet'], 1,
-                $USER['id'],
-                $destino['id'], $destino['galaxy'], $destino['system'], $destino['planet'], 1,
-                array(901 => $mD, 902 => $cD, 903 => $dD),
-                $fleetStart, $fleetStay, $fleetEnd, 0, 0
-            );
+            try {
+                FleetFunctions::sendFleet(
+                    $navesDestino,
+                    $mision,
+                    $USER['id'],
+                    $origen['id'], $origen['galaxy'], $origen['system'], $origen['planet'], 1,
+                    $USER['id'],
+                    $destino['id'], $destino['galaxy'], $destino['system'], $destino['planet'], 1,
+                    array(901 => $mD, 902 => $cD, 903 => $dD),
+                    $fleetStart, $fleetStay, $fleetEnd, 0, 0
+                );
+            } catch (Exception $e) {
+                // v7.41 — la flota no salió: esa parte no se descuenta
+                $saltadas++;
+                continue;
+            }
 
             $consumoTotal += $consumo;
+            $metalARestar   += $mD;
+            $crystalARestar += $cD;
+            $deutARestar    += $dD;
             $enviadas++;
         }
 
-        $deuterioTotalARestar = $deuterium + $consumoTotal;
+        // v7.41 — se descuenta SOLO lo que salió en flotas (antes se restaba el
+        // total pedido aunque parte se hubiera saltado -> recursos desaparecidos)
+        $deuterioTotalARestar = $deutARestar + $consumoTotal;
 
-        $sql = "UPDATE `".$prefix."planets` SET `metal` = `metal` - :m, `crystal` = `crystal` - :c, `deuterium` = `deuterium` - :d WHERE `id` = :pid";
+        // v7.41 — GREATEST(0,...): la deducción jamás deja saldos negativos
+        $sql = "UPDATE `".$prefix."planets` SET `metal` = GREATEST(0, `metal` - :m), `crystal` = GREATEST(0, `crystal` - :c), `deuterium` = GREATEST(0, `deuterium` - :d) WHERE `id` = :pid";
         $db->update($sql, array(
-            ':m'   => $metal,
-            ':c'   => $crystal,
+            ':m'   => $metalARestar,
+            ':c'   => $crystalARestar,
             ':d'   => $deuterioTotalARestar,
             ':pid' => $PLANET['id']
         ));
+
+        // v7.41 — FIX PRINCIPAL (el bug reportado): restar TAMBIÉN en $PLANET
+        // (memoria). redirectTo() llama a save() -> SavePlanetToDB(), que escribe
+        // el planeta ACTUAL con los valores de memoria; sin esta resta, el save
+        // DESHACÍA la deducción SQL: el refresco mostraba los recursos intactos
+        // y la flota entregaba recursos que nunca se habían descontado. Es el
+        // mismo mecanismo que usa el envío oficial (ShowFleetStep3Page).
+        $PLANET['metal']     = max(0, (float)$PLANET['metal'] - $metalARestar);
+        $PLANET['crystal']   = max(0, (float)$PLANET['crystal'] - $crystalARestar);
+        $PLANET['deuterium'] = max(0, (float)$PLANET['deuterium'] - $deuterioTotalARestar);
 
         FleetToolsHelper::log(
             $USER['id'],
@@ -835,6 +1016,12 @@ class ShowFleetToolsPage extends AbstractGamePage
     public function multiExpediciones()
     {
         global $USER, $PLANET, $resource;
+
+        // v7.41 — anti doble envío (atrás/F5 re-lanza el POST)
+        if (!$this->consumirToken()) {
+            $this->redirectTo('game.php?page=fleettools&tab=multi-exped&error=duplicado');
+            return;
+        }
 
         $velocidad     = isset($_POST['velocidad'])       ? (int)$_POST['velocidad']       : 10;
         $cantidad      = isset($_POST['cantidad'])        ? (int)$_POST['cantidad']        : 1;
