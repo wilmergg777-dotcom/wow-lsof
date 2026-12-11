@@ -61,6 +61,37 @@ class WarProcessor
         $db     = self::db();
         $warId  = (int)$battle['id'];
 
+        // v7.42 — RECLAMO ATOMICO (transaccion + FOR UPDATE, sin cambiar el
+        // ENUM de estado): dos requests simultaneos (dos overviews disparan
+        // process()) finalizaron la MISMA batalla dos veces -> dobles
+        // puntos/cofres/cartas y dobles devoluciones. El primero toma el LOCK
+        // de la fila y ve 'en_curso'; el segundo ve otro estado y sale limpio.
+        $pdo = $db->getHandle();
+        try {
+            $pdo->beginTransaction();
+            $row = $db->nativeQuery(
+                "SELECT estado FROM `{$p}war_battles` WHERE `id` = {$warId} FOR UPDATE"
+            );
+            if (empty($row) || !isset($row[0]['estado']) || $row[0]['estado'] !== 'en_curso') {
+                $pdo->rollBack();
+                return false;
+            }
+            self::_finalizeBattleLocked($battle);
+            $pdo->commit();
+        } catch (Exception $e) {
+            try { $pdo->rollBack(); } catch (Exception $e2) { }
+            return false;
+        }
+        return true;
+    }
+
+    /** Cuerpo de la finalizacion, llamado CON el lock de la batalla tomado. */
+    private static function _finalizeBattleLocked($battle)
+    {
+        $p      = self::prefix();
+        $db     = self::db();
+        $warId  = (int)$battle['id'];
+
         // 1) Cargar participantes
         $parts = $db->select(
             "SELECT * FROM `{$p}war_participants` WHERE `battle_id` = {$warId}"
@@ -83,12 +114,26 @@ class WarProcessor
             if (!is_array($naves)) $naves = array();
             if (!is_array($defs))  $defs  = array();
 
-            $participantes[$uid] = array(
-                'user_id'   => $uid,
-                'alliance'  => $pAlly,
-                'naves'     => $naves,
-                'defensas'  => $defs,
-            );
+            // v7.42 — MERGE por usuario: un jugador puede enviar flota VARIAS
+            // veces a la misma guerra (cada envio es una fila). Antes este
+            // array SOBREESCRIBIA el envio anterior: el peso, los puntos y la
+            // DEVOLUCION de supervivientes contaban SOLO el ultimo envio y las
+            // naves de los envios anteriores se PERDIAN.
+            if (isset($participantes[$uid])) {
+                foreach ($naves as $k => $c) {
+                    $participantes[$uid]['naves'][$k] = (isset($participantes[$uid]['naves'][$k]) ? $participantes[$uid]['naves'][$k] : 0) + (int)$c;
+                }
+                foreach ($defs as $k => $c) {
+                    $participantes[$uid]['defensas'][$k] = (isset($participantes[$uid]['defensas'][$k]) ? $participantes[$uid]['defensas'][$k] : 0) + (int)$c;
+                }
+            } else {
+                $participantes[$uid] = array(
+                    'user_id'   => $uid,
+                    'alliance'  => $pAlly,
+                    'naves'     => $naves,
+                    'defensas'  => $defs,
+                );
+            }
 
             if ($pAlly === $atkId) {
                 foreach ($naves as $k => $c) $navesA[$k] = (isset($navesA[$k]) ? $navesA[$k] : 0) + (int)$c;
@@ -409,6 +454,19 @@ class WarProcessor
         $supA = $result['supervivientesA'];
         $supD = $result['supervivientesD'];
 
+        // v7.42 — ratio de supervivencia POR BANDO: supervivientes del bando /
+        // unidades enviadas por el bando. El calculo viejo (supBando /
+        // supTOTALES de los DOS bandos) devolvia naves de la nada cuando el
+        // enemigo perdio mucho, y se comia supervivientes legitimos al reves.
+        $enviadosBanda = array('A' => 0, 'D' => 0);
+        foreach ($participantes as $uid => $data) {
+            $suma = 0;
+            foreach ($data['naves'] as $k => $c)    $suma += (int)$c;
+            foreach ($data['defensas'] as $k => $c) $suma += (int)$c;
+            if ((int)$data['alliance'] === $atkId) $enviadosBanda['A'] += $suma;
+            else                                   $enviadosBanda['D'] += $suma;
+        }
+
         foreach ($participantes as $uid => $data) {
             $uid   = (int)$uid;
             $pAlly = (int)$data['alliance'];
@@ -420,13 +478,16 @@ class WarProcessor
             $totalEnviado = array_sum($navesEnviadas) + array_sum($defensasEnviadas);
             if ($totalEnviado <= 0) continue;
 
-            $sups = ($pAlly === $atkId) ? $supA : $supD;
-            $totalSup = array_sum($sups);
-
-            $factor = $totalSup > 0 ? ($totalSup / max(1, array_sum($supA) + array_sum($supD))) : 0;
-            // Mejor: aplicar proporcion directa por unidades enviadas
-            $factor = 1.0;
-            if ($totalSup <= 0) $factor = 0;
+            if ($pAlly === $atkId) {
+                $supBanda      = array_sum($supA);
+                $enviadosBando = $enviadosBanda['A'];
+            } else {
+                $supBanda      = array_sum($supD);
+                $enviadosBando = $enviadosBanda['D'];
+            }
+            $ratio = ($enviadosBando > 0) ? ($supBanda / $enviadosBando) : 0;
+            if ($ratio < 0) $ratio = 0;
+            if ($ratio > 1) $ratio = 1;
 
             // Devolver proporcionalmente segun lo enviado
             $row = $db->selectSingle(
@@ -439,9 +500,6 @@ class WarProcessor
                 "SELECT * FROM `{$p}planets` WHERE `id` = {$planetId} LIMIT 1"
             );
             if (!$planet) continue;
-
-            // Calcular devolucion proporcional: aplicamos el ratio de supervivencia global
-            $ratio = $totalSup / max(1, array_sum($supA) + array_sum($supD));
 
             $updates = array();
             foreach ($navesEnviadas as $col => $cant) {
@@ -492,11 +550,14 @@ class WarProcessor
             );
             if (!empty($cnt) && (int)$cnt['c'] > 0) continue;
 
+            // v7.42 — guard de estado: sin el AND estado='en_curso' esta
+            // cancelacion podia PISAR una batalla ya finalizada (carrera con
+            // processFinished) y sus participantes perdian lo enviado.
             self::db()->query(
                 "UPDATE `{$p}war_battles`
                  SET `estado` = 'cancelada',
                      `resultado_final` = 'cancelada'
-                 WHERE `id` = {$battleId}"
+                 WHERE `id` = {$battleId} AND `estado` = 'en_curso'"
             );
             WarHelper::log(0, 'battle_cancelled',
                 "Batalla #{$battleId} cancelada por inactividad", $battleId);

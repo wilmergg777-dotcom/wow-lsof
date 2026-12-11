@@ -443,10 +443,12 @@ class ShowWarPage extends AbstractGamePage
         }
 
         // Descontar de cada planeta
+        // v7.42 — GREATEST(0,...): un doble envio (doble click / atras re-POST)
+        // jamas deja naves o defensas NEGATIVAS en los planetas.
         foreach ($updatesPlanetas as $pid => $upds) {
             $sets = array();
             foreach ($upds as $col => $cant) {
-                $sets[] = "`" . $col . "` = `" . $col . "` - " . (int)$cant;
+                $sets[] = "`" . $col . "` = GREATEST(0, `" . $col . "` - " . (int)$cant . ")";
             }
             if (!empty($sets)) {
                 $db->query(

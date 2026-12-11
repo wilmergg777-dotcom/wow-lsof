@@ -1,0 +1,84 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.42 — CRASH DEL CORSARIO funcionando + SISTEMA WAR audito
+al 100% (11/12/2026)
+════════════════════════════════════════════════════════════════════
+
+PARTE 1 — CRASH DEL CORSARIO (no funcionaba nada)
+  C1 (CRITICO) La plantilla hacia  var apuesta = {$apuestas[0]}  pero el
+     servidor pasa 'apuestas' como STRING JSON: Smarty entregaba el primer
+     CARACTER ("[") y el navegador recibia "var apuesta = [;" -> SyntaxError
+     -> TODO el script muerto: sin botones de apuesta (se crean por JS),
+     canvas en blanco, ABORDAR sin funcion. Era la causa de que el juego
+     "no estuviera funcional". Fix: las apuestas se leen del config JSON
+     (CFG.apuestas), unica fuente, igual que hace Pachinko.
+  C2 (CRITICO) El boton RETIRARSE nunca aparecia: al abrir la ronda se hacia
+     cashBtn.style.display = '' y eso cae al display:none de la clase CSS
+     .astrocrash_cashout -> el jugador solo podia mirar hasta el pete y
+     SIEMPRE perdian la apuesta. Fix: display = 'block'.
+  C3 El error 'prisa' del cashout ya NO mata la ronda del cliente (la apuesta
+     sigue en juego; solo 'tarde'/'ronda_cerrada' pintan el pete).
+  C4 El historial ya no mete filas "Pete -0" cuando el token ya estaba
+     cerrado (doble pete / token viejo).
+
+  PRUEBAS (Playwright sobre la plantilla real, sandbox sin PHP): 6/6 OK
+   - 0 errores de consola (antes el SyntaxError mataba todo)
+   - 5 botones de apuesta desde CFG, canvas pintado (idle y en juego)
+   - Ronda 1: ABORDAR -> subir multiplicador -> RETIRARSE a 1.51x -> premio
+     +750 DM, saldo 49.750, chip verde, fila "Retirada" en historial, el
+     boton ABORDAR vuelve
+   - Ronda 2: pete a 1.02x -> mensaje rojo, chip, AJAX bust enviado, boton
+     vuelve
+   - Movil 390px: sin overflow horizontal y la ronda abre (captura OK)
+
+PARTE 2 — SISTEMA DE GUERRA WAR (flujo completo con varias alianzas)
+  Auditoria de TODO el ciclo: temporada -> declaracion (emparejamiento
+  adaptativo) -> participacion (varios envios) -> combate por rondas ->
+  finalizacion (puntos/cofres/cartas/bonos) -> devolucion de supervivientes
+  -> cancelacion por inactividad -> cooldown -> ranking.
+
+  P1 (GRAVE) finalizeBattle SOBREESCRIBIA el participante: si un jugador
+     enviaba flota dos veces (permitido), el peso, los puntos y sobre todo
+     la DEVOLUCION de supervivientes contaban SOLO el ultimo envio y las
+     naves del primer envio se PERDIAN para siempre. Fix: MERGE por usuario.
+  P2 (GRAVE) devolverSupervivientes usaba el ratio equivocado (supervivientes
+     de tu bando / supervivientes TOTALES de los dos bandos, en vez de /
+     enviados por tu bando): si el enemigo perdio mucho, te devolvia MAS
+     naves de las que sobrevivieron (naves creadas de la nada); al reves, se
+     comia supervivientes legitimos. Fix: ratio por bando con tope [0,1] y
+     limpieza del codigo muerto.
+  P3 (MEDIO) Doble finalizacion por carrera: dos overviews simultaneos
+     disparan WarProcessor::process() y ambos finalizaron la misma batalla
+     (dobles puntos/cofres/cartas/devoluciones). Fix: transaccion +
+     SELECT ... FOR UPDATE (reclamo atomico, sin cambiar el ENUM de estado).
+  P4 (MEDIO) processExpired cancelaba SIN guard de estado: podia poner
+     'cancelada' una batalla ya finalizada. Fix: AND estado='en_curso'.
+  P5 (MEDIO) sendFleet descontaba naves/defensas SIN suelo: doble click /
+     atras re-envia el POST y los saldos quedaban NEGATIVOS. Fix:
+     GREATEST(0, ...).
+  P6 (MENOR) createBattle: re-chequeo de batalla activa justo antes del
+     INSERT (dos lideres declarando a la vez ya no crean dos guerras).
+  P7 (RENDIMIENTO) getRivals hacia 20 x N consultas (con varias alianzas,
+     cientos por vista). Fix: 2 consultas (alianzas + danos agrupados) y el
+     bucle de factores en PHP. Mismo resultado y orden.
+
+  PRUEBAS (simulador del ciclo de vida exacto, 8/8 con 4 alianzas):
+   T1 declaracion con emparejamiento por dano      T2 guerras PARALELAS
+   T3 bloqueos (guerra activa / defensor / cooldown) T4 suelo + MERGE de
+      envios repetidos
+   T5 finalizacion: puntos por peso (merge incluido), cofres (ganador todos,
+      perdedor top-2), cartas, bonos y DEVOLUCION = ratio por bando EXACTO
+      (A devuelve 97/99, D devuelve 13/13; el codigo viejo habria creado o
+      comido naves)
+   T6 doble finalize -> el segundo no repite pagos (lock)
+   T7 expiracion: sin participantes 48h -> cancelada; con participantes ->
+      intocable
+   T8 cooldown desde el inicio de la batalla: bloquea tras el fin y se
+      libera solo; ranking acumulado entre batallas
+   Balance de llaves/parentesis OK en los 3 PHP modificados.
+
+NOTAS DE DESPLIEGUE
+  - No requiere SQL nuevo (el reclamo atomico usa la tabla existente).
+  - Borrar la caché de Smarty tras copiar los ficheros.
+  - Ficheros: page.minijuegocrash.default.tpl, ShowMinijuegocrashPage.class.php,
+    WarProcessor.class.php, WarHelper.class.php, ShowWarPage.class.php,
+    docs/cambios-v7.42.txt

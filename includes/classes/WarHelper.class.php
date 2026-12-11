@@ -507,45 +507,67 @@ class WarHelper
         $db = self::db();
 
         $myDamage = self::getAllyDamage($myAllyId);
-        $rivals   = array();
 
-        // Busqueda adaptativa por rango de dano
+        // v7.42 — ANTES: 20 factores x N alianzas con getAllyDamage() por rival
+        // y por factor = cientos de consultas con varias alianzas. AHORA: dos
+        // consultas (alianzas validas + danos agrupados) y el bucle de factores
+        // en PHP. Mismo resultado: cercania de dano, escudos, MAX_RIVALES,
+        // fallback y orden por diff.
+        $rows = $db->select(
+            "SELECT a.`id`, a.`ally_name`, a.`ally_tag`, a.`ally_members`, a.`ally_owner`
+             FROM `" . $p . "alliance` a
+             WHERE a.`id` != " . $myAllyId . "
+               AND a.`ally_members` >= " . self::MIN_MIEMBROS_ALIANZA . "
+             LIMIT 30"
+        );
+        if (!$rows) $rows = array();
+
+        $danos = array();
+        $rowsD = $db->select(
+            "SELECT u.`ally_id`, COALESCE(SUM(wp.`puntos`), 0) AS total
+             FROM `" . $p . "war_points` wp
+             INNER JOIN `" . $p . "users` u ON u.`id` = wp.`user_id`
+             WHERE u.`ally_id` > 0
+             GROUP BY u.`ally_id`"
+        );
+        if (!$rowsD) $rowsD = array();
+        foreach ($rowsD as $d) {
+            $danos[(int)$d['ally_id']] = (int)$d['total'];
+        }
+
+        // Descartar de entrada los que no pueden ser atacados
+        $candidatos = array();
+        foreach ($rows as $r) {
+            $rid = (int)$r['id'];
+            if (isset($candidatos[$rid])) continue;
+
+            // El rival tambien debe poder ser atacado
+            $canDecl = self::canAllyDeclare($rid);
+            if (empty($canDecl['ok'])) continue;
+
+            // Los escudos de la Tienda de Guerra protegen al objetivo
+            if (class_exists('WarShopHelper') && WarShopHelper::isEscudado($rid)) continue;
+
+            $dmg = isset($danos[$rid]) ? $danos[$rid] : 0;
+            $r['damage']   = $dmg;
+            $r['diff']     = abs($dmg - $myDamage);
+            $r['diff_pct'] = ($myDamage > 0)
+                ? (int)round((abs($dmg - $myDamage) / $myDamage) * 100)
+                : 0;
+            $candidatos[$rid] = $r;
+        }
+
+        // Emparejamiento adaptativo por rango de dano: +-5% y sube hasta +-100%
+        $rivals = array();
         for ($factor = 0.05; $factor <= 1.00; $factor += 0.05) {
+            $min = (int)floor($myDamage * (1 - $factor));
+            $max = (int)ceil($myDamage * (1 + $factor));
+            if ($min < 0) $min = 0;
 
-            // Traer alianzas validas
-            $rows = $db->select(
-                "SELECT a.`id`, a.`ally_name`, a.`ally_tag`, a.`ally_members`, a.`ally_owner`
-                 FROM `" . $p . "alliance` a
-                 WHERE a.`id` != " . $myAllyId . "
-                   AND a.`ally_members` >= " . self::MIN_MIEMBROS_ALIANZA . "
-                 LIMIT 30"
-            );
-            if (!$rows) $rows = array();
-
-            foreach ($rows as $r) {
-                $rid = (int)$r['id'];
+            foreach ($candidatos as $rid => $r) {
                 if (isset($rivals[$rid])) continue;
-
-                $dmg = self::getAllyDamage($rid);
-                $min = (int)floor($myDamage * (1 - $factor));
-                $max = (int)ceil($myDamage * (1 + $factor));
-                if ($min < 0) $min = 0;
-
-                if ($dmg < $min || $dmg > $max) continue;
-
-                // El rival tambien debe poder ser atacado
-                $canDecl = self::canAllyDeclare($rid);
-                if (empty($canDecl['ok'])) continue;
-
-                // Los escudos de la Tienda de Guerra protegen al objetivo
-                if (class_exists('WarShopHelper') && WarShopHelper::isEscudado($rid)) continue;
-
-                $r['damage']   = $dmg;
-                $r['diff']     = abs($dmg - $myDamage);
-                $r['diff_pct'] = ($myDamage > 0)
-                    ? (int)round((abs($dmg - $myDamage) / $myDamage) * 100)
-                    : 0;
-                $rivals[$rid]  = $r;
+                if ($r['damage'] < $min || $r['damage'] > $max) continue;
+                $rivals[$rid] = $r;
             }
 
             if (count($rivals) >= self::MAX_RIVALES_MOSTRAR) break;
@@ -553,33 +575,7 @@ class WarHelper
 
         // Fallback: si no encontro nada, ampliar a cualquier alianza valida
         if (empty($rivals)) {
-            $rows = $db->select(
-                "SELECT a.`id`, a.`ally_name`, a.`ally_tag`, a.`ally_members`
-                 FROM `" . $p . "alliance` a
-                 WHERE a.`id` != " . $myAllyId . "
-                   AND a.`ally_members` >= " . self::MIN_MIEMBROS_ALIANZA . "
-                 LIMIT 30"
-            );
-            if (!$rows) $rows = array();
-
-            foreach ($rows as $r) {
-                $rid = (int)$r['id'];
-                if (isset($rivals[$rid])) continue;
-
-                $canDecl = self::canAllyDeclare($rid);
-                if (empty($canDecl['ok'])) continue;
-
-                // Los escudos de la Tienda de Guerra protegen al objetivo
-                if (class_exists('WarShopHelper') && WarShopHelper::isEscudado($rid)) continue;
-
-                $dmg = self::getAllyDamage($rid);
-                $r['damage']   = $dmg;
-                $r['diff']     = abs($dmg - $myDamage);
-                $r['diff_pct'] = ($myDamage > 0)
-                    ? (int)round((abs($dmg - $myDamage) / $myDamage) * 100)
-                    : 0;
-                $rivals[$rid]  = $r;
-            }
+            $rivals = $candidatos;
         }
 
         // Ordenar por cercania de dano y cortar a MAX
@@ -635,6 +631,12 @@ class WarHelper
 
         $now = (int)TIMESTAMP;
         $fin = $now + $duracionSeg;
+
+        // v7.42 — re-chequeo justo antes del INSERT: dos lideres declarando a
+        // la vez podian crear DOS batallas activas para la misma alianza
+        // (TOCTOU entre canAllyDeclare y el INSERT).
+        if (!empty(self::getActiveBattleForAlly($atkId))) return false;
+        if (!empty(self::getActiveBattleForAlly($defId))) return false;
 
         // Nombres
         $atkName = self::esc(self::getAllyName($atkId));

@@ -259,10 +259,14 @@
 	var histEl = document.getElementById('astrocrashHist');
 	var betsEl = document.getElementById('astrocrashBets');
 
-	var apuesta = {$apuestas[0]};
-	/* apuestas desde el servidor */
+	/* v7.42 — apuestas SOLO desde el config JSON del servidor (unica fuente,
+	   como Pachinko). El bug: la plantilla leia el primer caracter del STRING
+	   JSON de Smarty para la apuesta inicial y el navegador recibia un
+	   SyntaxError -> TODO el juego muerto (sin botones de apuesta, canvas en
+	   blanco, ABORDAR sin funcion). */
 	var CFG = {$crashConfigJson};
 	var APUESTAS = CFG.apuestas;
+	var apuesta = APUESTAS[0];
 
 	/* ---- botones de apuesta ---- */
 	APUESTAS.forEach(function (b, i) {
@@ -492,7 +496,9 @@
 				multEl.textContent = '1.00×';
 				ronda = { token: d.token, crash: d.crash, bet: d.bet, t0: performance.now(), raf: null };
 				playBtn.style.display = 'none';
-				cashBtn.style.display = '';
+				/* v7.42 — display:'' cae al display:none de la clase .astrocrash_cashout y el botón
+				   RETIRARSE NUNCA aparecía: no se podía cobrar. 'block' lo muestra */
+				cashBtn.style.display = 'block';
 				ronda.raf = window.requestAnimationFrame(anima);
 			})
 			.catch(function () {
@@ -526,8 +532,15 @@
 					addChip(d.multip);
 					window.cancelAnimationFrame(ronda.raf);
 					finRonda();
+					} else if (d.error === 'prisa') {
+						/* v7.42 — el servidor aún no ve ese multiplicador (reloj):
+						   NO matamos la ronda, la apuesta sigue en juego y el
+						   bucle sigue animando (antes cualquier error cerraba
+						   la ronda y el saldo quedaba bloqueado 30 min). */
+						msgEl.className = 'astrocrash_msg';
+						msgEl.textContent = 'Sincronizando con el servidor... sigue saltando';
 					} else {
-						/* demasiado tarde: ya explotó -> pintar el pete */
+						/* tarde / ronda_cerrada: ya explotó -> pintar el pete */
 						multEl.className = 'astrocrash_mult peto';
 						msgEl.className = 'astrocrash_msg bad';
 						msgEl.textContent = '¡Demasiado tarde! El motor petó a ' + (d.crash || ronda.crash).toFixed(2) + '×';

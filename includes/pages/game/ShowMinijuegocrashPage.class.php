@@ -97,8 +97,12 @@ class ShowMinijuegocrashPage extends AbstractGamePage
         header('Content-Type: application/json; charset=UTF-8');
 
         $token = isset($_REQUEST['token']) ? (string) $_REQUEST['token'] : '';
-        $res   = MinijuegoCrashHelper::bust($USER['id'], $token);
-        MinijuegoCrashHelper::addHistorial('bust', isset($res['bet']) ? (int) $res['bet'] : 0, 0, 0);
+        $res = MinijuegoCrashHelper::bust($USER['id'], $token);
+        /* v7.42 — solo registrar en el historial si la ronda existia: sin esto,
+           un doble pete (token ya cerrado) metia filas "Pete -0" */
+        if (isset($res['bet']) && (int) $res['bet'] > 0) {
+            MinijuegoCrashHelper::addHistorial('bust', (int) $res['bet'], 0, 0);
+        }
 
         echo json_encode($res);
         exit;
