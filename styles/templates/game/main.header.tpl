@@ -22,21 +22,13 @@
 	   Ancho fijo 1024 en vez de device-width: el teléfono carga el interfaz completo
 	   de PC escalado a la pantalla (zoom con los dedos para acercar). *}
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	{* v3.6: la vista de PC solo en teléfonos/tabletas (petición del propietario:
-	   el celular debe ver el interfaz de PC; el ordenador NO cambia nada). *}
-	{* v7.19: la APP (UA AstroIOMobile) ya NO se fuerza a 1024 — abre la vista movil (device-width); PC y Chrome del celular siguen igual que en v3.6. *}
-	{literal}
-	<script>
-	(function(){try{
-		var ua = navigator.userAgent || '';
-		var esApp = /AstroIOMobile/i.test(ua);
-		if (!esApp && (window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(ua))) {
-			var m = document.querySelector('meta[name="viewport"]');
-			if (m) { m.setAttribute('content', 'width=1024'); }
-		}
-	}catch(e){}})();
-	</script>
-	{/literal}
+	{* v3.6 (petición antigua): el celular veia el interfaz de PC escalado a 1024. *}
+	{* v7.19: la APP (UA AstroIOMobile) ya NO se forzaba a 1024. *}
+	{* v7.40 (petición del propietario): TODOS los navegadores móviles (Chrome del
+	   celular incluido) abren la vista MOVIL: se elimina el forzado a width=1024
+	   y el viewport queda en device-width, igual que ya hacia la APK. Los
+	   media queries del tema (760px y war3d-adapt 390px) activan la vista móvil
+	   y el ordenador NO cambia nada (su ventana sigue siendo device-width). *}
 	<meta name="theme-color" content="#0f1624">
 
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/base/boilerplate.css?v={$REV}">
