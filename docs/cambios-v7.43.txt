@@ -1,0 +1,45 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.43 — Contador "24h: 7/41" alineado con la tabla de
+Estadisticas (11/12/2026)
+════════════════════════════════════════════════════════════════════
+SINTOMA
+  La barra superior muestra "24h: 7/41" (41 cuentas) y la tabla de
+  Estadisticas (puntuacion) llega hasta la posicion 44: "faltan 3
+  jugadores" en el total del contador.
+
+CAUSA (dos diferencias entre las dos consultas)
+  Barra superior (AbstractGamePage):
+      COUNT(*) FROM uni1_users
+      WHERE universe = 1 AND email NOT LIKE '%@noreply.local'
+  Tabla Estadisticas (ShowStatisticsPage):
+      COUNT(*) FROM uni1_statpoints s INNER JOIN uni1_users u
+      WHERE s.universe = 1 AND s.stat_type = 1
+        AND u.email NOT LIKE '%@noreply.local'
+  1) La barra filtra el universo de la CUENTA (u.universe) y la tabla
+     el de la FILA (s.universe): cuentas con users.universe distinto de 1
+     (fantasmas PvE/PvP de la faccion ALIENS, cuentas de herramientas
+     admin o migraciones) aparecian en el ranking (44) pero no contaban
+     en la barra (41).
+  2) El conteo de la tabla era COUNT(*) sin DISTINCT: filas duplicadas
+     de statpoints para el mismo jugador hinchan el total (el listado
+     usa DISTINCT y no las colapsa si los puntos difieren).
+
+FIX v7.43 (ShowStatisticsPage.class.php)
+  - Los 4 queries (count/list x stat==2/stat!=2) anaden
+    AND u.universe = :universe: mismo criterio de universo que la barra.
+  - El conteo pasa a COUNT(DISTINCT s.id_owner): los duplicados ya no
+    hinchan el total.
+  No cambia nada para los jugadores reales del universo actual: solo
+  saca del ranking lo que de todas formas no contaba la barra.
+
+DIAGNOSTICO EN EL SERVIDOR (para saber QUIENES son los 3)
+  download/diagnostico_3_jugadores.sql (phpMyAdmin):
+   - Query 1: nombres de las cuentas que estan en el ranking pero no en
+     la barra (con ultima conexion y email).
+   - Query 2: filas duplicadas de statpoints.
+   - Query 3: los dos totales lado a lado (tras el fix quedan iguales).
+   - Query 4 (opcional): limpieza de filas de otro universo/duplicadas.
+  Tras copiar el fix, limpiar la cache de Smarty.
+
+Ficheros: includes/pages/game/ShowStatisticsPage.class.php,
+          docs/cambios-v7.43.txt

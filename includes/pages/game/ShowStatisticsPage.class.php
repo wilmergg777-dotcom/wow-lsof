@@ -87,9 +87,14 @@ class ShowStatisticsPage extends AbstractGamePage
         {
             case 1:
                 if ($config->stat == 2) {
-                    $sqlCount = "SELECT COUNT(*) as state FROM %%STATPOINTS%% as s
+                    /* v7.43 — COUNT(DISTINCT) + universo de la CUENTA: el total de la tabla
+        de Estadisticas ahora usa el MISMO criterio que el contador "24h: x/y"
+        de la barra superior (que filtra u.universe), y los duplicados de
+        statpoints ya no hinchan el numero. */
+                    $sqlCount = "SELECT COUNT(DISTINCT s.id_owner) as state FROM %%STATPOINTS%% as s
                                  INNER JOIN %%USERS%% as u ON u.id = s.id_owner
-                                 WHERE s.universe = :universe AND s.stat_type = 1 
+                                 WHERE s.universe = :universe AND s.stat_type = 1
+                                   AND u.universe = :universe
                                    AND u.authlevel < :authLevel
                                    AND u.email NOT LIKE '%@noreply.local';";
                     $MaxUsers = (int) $db->selectSingle($sqlCount, array(
@@ -97,9 +102,10 @@ class ShowStatisticsPage extends AbstractGamePage
                         ':authLevel' => $config->stat_level,
                     ), 'state');
                 } else {
-                    $sqlCount = "SELECT COUNT(*) as state FROM %%STATPOINTS%% as s
+                    $sqlCount = "SELECT COUNT(DISTINCT s.id_owner) as state FROM %%STATPOINTS%% as s
                                  INNER JOIN %%USERS%% as u ON u.id = s.id_owner
                                  WHERE s.universe = :universe AND s.stat_type = 1
+                                   AND u.universe = :universe
                                    AND u.email NOT LIKE '%@noreply.local';";
                     $MaxUsers = (int) $db->selectSingle($sqlCount, array(
                         ':universe' => Universe::current(),
@@ -128,6 +134,7 @@ class ShowStatisticsPage extends AbstractGamePage
                                         INNER JOIN %%USERS%% as u ON u.id = s.id_owner
                                         LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
                                         WHERE s.universe = :universe AND s.stat_type = 1 AND u.authlevel < :authLevel
+                                          AND u.universe = :universe
                                           AND u.email NOT LIKE '%@noreply.local'
                                         ORDER BY ".$Order." ASC LIMIT :offset, :limit;";
                                         $query = $db->select($sql, array(
@@ -142,6 +149,7 @@ class ShowStatisticsPage extends AbstractGamePage
                                         INNER JOIN %%USERS%% as u ON u.id = s.id_owner
                                         LEFT JOIN %%ALLIANCE%% as a ON a.id = s.id_ally
                                         WHERE s.universe = :universe AND s.stat_type = 1
+                                          AND u.universe = :universe
                                           AND u.email NOT LIKE '%@noreply.local'
                                         ORDER BY ".$Order." ASC LIMIT :offset, :limit;";
                                         $query = $db->select($sql, array(
