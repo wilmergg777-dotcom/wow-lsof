@@ -24,8 +24,8 @@ require 'includes/pages/game/ShowErrorPage.class.php';
 require 'includes/common.php';
 /** @var $LNG Language */
 
-$page 		= HTTP::_GP('page', 'overview');
-$mode 		= HTTP::_GP('mode', 'show');
+$page           = HTTP::_GP('page', 'overview');
+$mode           = HTTP::_GP('mode', 'show');
 
 // ═══════════════════════════════════════════════════════════════════════
 // ASTROIO: MAPEO DE PÁGINAS CON NOMBRE PERSONALIZADO
@@ -33,41 +33,41 @@ $mode 		= HTTP::_GP('mode', 'show');
 // se mapean aquí explícitamente. El resto sigue el flujo dinámico normal.
 // ═══════════════════════════════════════════════════════════════════════
 $customPages = array(
-	'unified_base' => array(
-		'class' => 'UnifiedBase',
-		'file'  => 'includes/pages/game/UnifiedBase.class.php',
-	),
+        'unified_base' => array(
+                'class' => 'UnifiedBase',
+                'file'  => 'includes/pages/game/UnifiedBase.class.php',
+        ),
 );
 
 if (isset($customPages[$page])) {
-	$pageClass = $customPages[$page]['class'];
-	$path      = $customPages[$page]['file'];
+        $pageClass = $customPages[$page]['class'];
+        $path      = $customPages[$page]['file'];
 } else {
-	$page		= str_replace(array('_', '\\', '/', '.', "\0"), '', $page);
-	$pageClass	= 'Show'.ucwords($page).'Page';
-	$path		= 'includes/pages/game/'.$pageClass.'.class.php';
+        $page           = str_replace(array('_', '\\', '/', '.', "\0"), '', $page);
+        $pageClass      = 'Show'.ucwords($page).'Page';
+        $path           = 'includes/pages/game/'.$pageClass.'.class.php';
 }
 
-	if(!file_exists($path)) {
-		// ASTROIO v4.3: resolución tolerante a mayúsculas/minúsculas.
-		// En Linux el archivo se llama ShowWarShopPage pero la URL usa
-		// page=warshop (ucwords da Warshop). Si el nombre exacto no
-		// existe, buscamos el mismo archivo ignorando el caso. Esto
-		// arregla de golpe warshop, warcards, warmerchant, fleetstep1..3,
-		// resourcetrader (minúsculas), battlesimulator, etc.
-		$__dir = dirname($path);
-		$__base = basename($path);
-		foreach (scandir($__dir) as $__f) {
-			if (strcasecmp($__f, $__base) === 0) {
-				$path = $__dir . '/' . $__f;
-				break;
-			}
-		}
-	}
+        if(!file_exists($path)) {
+                // ASTROIO v4.3: resolución tolerante a mayúsculas/minúsculas.
+                // En Linux el archivo se llama ShowWarShopPage pero la URL usa
+                // page=warshop (ucwords da Warshop). Si el nombre exacto no
+                // existe, buscamos el mismo archivo ignorando el caso. Esto
+                // arregla de golpe warshop, warcards, warmerchant, fleetstep1..3,
+                // resourcetrader (minúsculas), battlesimulator, etc.
+                $__dir = dirname($path);
+                $__base = basename($path);
+                foreach (scandir($__dir) as $__f) {
+                        if (strcasecmp($__f, $__base) === 0) {
+                                $path = $__dir . '/' . $__f;
+                                break;
+                        }
+                }
+        }
 
-	if(!file_exists($path)) {
-		ShowErrorPage::printError($LNG['page_doesnt_exist']);
-	}
+        if(!file_exists($path)) {
+                ShowErrorPage::printError($LNG['page_doesnt_exist']);
+        }
 
 // Added Autoload in feature Versions
 require $path;
@@ -135,7 +135,7 @@ if ($reqModule > 0 && !isModuleAvailable($reqModule)) {
 //     jugador quedaría atrapado sin poder elegir).
 //   - Se excluyen: la propia racefaction y logout.
 // ═══════════════════════════════════════════════════════════════════════
-$onboardingPages = array('racefaction', 'logout');
+$onboardingPages = array('racefaction', 'tutorial', 'logout');
 if (!in_array($page, $onboardingPages)
     && isset($GLOBALS['USER']) && !empty($GLOBALS['USER']['id'])
     && (int)$GLOBALS['USER']['authlevel'] === AUTH_USR
@@ -144,15 +144,36 @@ if (!in_array($page, $onboardingPages)
     && isModuleAvailable(MODULE_FACTIONS)) {
     HTTP::redirectTo('game.php?page=racefaction');
 }
+
+// ═══════════════════════════════════════════════════════════════════════
+// v7.51 ASTROIO: ONBOARDING — MINI TUTORIAL DE CUENTAS NUEVAS
+// Tras elegir raza y facción, la cuenta nueva pasa UNA vez por el mini
+// tutorial (page=tutorial): lo básico del juego en 8 pasos, omitible.
+// Reglas:
+//   - Solo jugadores normales (admins/moderadores no se bloquean).
+//   - Solo cuentas creadas DESPUÉS del despliegue v7.51: las cuentas
+//     veteranas (register_time anterior al corte) se marcan como vistas
+//     solas dentro de OnboardingTutorialHelper y NUNCA lo ven.
+//   - El estado vive en la tabla {p}tutorial_state, que se crea sola
+//     (no hay que ejecutar SQL a mano).
+//   - Se excluyen: racefaction, el propio tutorial y logout.
+// ═══════════════════════════════════════════════════════════════════════
+require_once 'includes/classes/OnboardingTutorialHelper.class.php';
+if (!in_array($page, $onboardingPages)
+    && isset($GLOBALS['USER']) && !empty($GLOBALS['USER']['id'])
+    && (int)$GLOBALS['USER']['authlevel'] === AUTH_USR
+    && !OnboardingTutorialHelper::estaVisto((int)$GLOBALS['USER']['id'])) {
+    HTTP::redirectTo('game.php?page=tutorial');
+}
 // ═══════════════════════════════════════════════════════════════════════
 
-$pageObj	= new $pageClass;
+$pageObj        = new $pageClass;
 
-if(!is_callable(array($pageObj, $mode))) {	
-	if(!isset($pageProps['defaultController']) || !is_callable(array($pageObj, $pageProps['defaultController']))) {
-		ShowErrorPage::printError($LNG['page_doesnt_exist']);
-	}
-	$mode	= $pageProps['defaultController'];
+if(!is_callable(array($pageObj, $mode))) {      
+        if(!isset($pageProps['defaultController']) || !is_callable(array($pageObj, $pageProps['defaultController']))) {
+                ShowErrorPage::printError($LNG['page_doesnt_exist']);
+        }
+        $mode   = $pageProps['defaultController'];
 }
 
 $pageObj->{$mode}();
@@ -170,35 +191,35 @@ $pageObj->{$mode}();
 // ============================================
 
 try {
-	$cronCacheDir  = ROOT_PATH.'cache/';
-	$cronCacheFile = $cronCacheDir.'astroio_cron_last_check.txt';
-	$cronInterval  = 300; // 5 minutos
+        $cronCacheDir  = ROOT_PATH.'cache/';
+        $cronCacheFile = $cronCacheDir.'astroio_cron_last_check.txt';
+        $cronInterval  = 300; // 5 minutos
 
-	// Verificar si el directorio cache existe y es escribible
-	if (is_dir($cronCacheDir) && is_writable($cronCacheDir)) {
+        // Verificar si el directorio cache existe y es escribible
+        if (is_dir($cronCacheDir) && is_writable($cronCacheDir)) {
 
-		$lastCheck = 0;
-		if (file_exists($cronCacheFile)) {
-			$lastCheck = (int) @file_get_contents($cronCacheFile);
-		}
+                $lastCheck = 0;
+                if (file_exists($cronCacheFile)) {
+                        $lastCheck = (int) @file_get_contents($cronCacheFile);
+                }
 
-		if (TIMESTAMP - $lastCheck >= $cronInterval) {
-			// Marcar el chequeo ANTES de ejecutar (evita concurrencia)
-			@file_put_contents($cronCacheFile, TIMESTAMP, LOCK_EX);
+                if (TIMESTAMP - $lastCheck >= $cronInterval) {
+                        // Marcar el chequeo ANTES de ejecutar (evita concurrencia)
+                        @file_put_contents($cronCacheFile, TIMESTAMP, LOCK_EX);
 
-			require_once 'includes/classes/Cronjob.class.php';
+                        require_once 'includes/classes/Cronjob.class.php';
 
-			$cronjobsTodo = Cronjob::getNeedTodoExecutedJobs();
+                        $cronjobsTodo = Cronjob::getNeedTodoExecutedJobs();
 
-			foreach ($cronjobsTodo as $cronjobID) {
-				try {
-					Cronjob::execute($cronjobID);
-				} catch (Exception $e) {
-					// Ignorar errores individuales para no romper el juego
-				}
-			}
-		}
-	}
+                        foreach ($cronjobsTodo as $cronjobID) {
+                                try {
+                                        Cronjob::execute($cronjobID);
+                                } catch (Exception $e) {
+                                        // Ignorar errores individuales para no romper el juego
+                                }
+                        }
+                }
+        }
 } catch (Exception $e) {
-	// Ignorar cualquier error del cronjob para no afectar al usuario
+        // Ignorar cualquier error del cronjob para no afectar al usuario
 }

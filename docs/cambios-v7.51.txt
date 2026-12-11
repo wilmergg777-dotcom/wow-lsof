@@ -1,0 +1,130 @@
+════════════════════════════════════════════════════════════════════
+ ASTROIO v7.51 — MINI TUTORIAL PARA CUENTAS NUEVAS (guia inicial)
+════════════════════════════════════════════════════════════════════
+
+QUE ES
+------
+Igual que muchos juegos tienen una guia para jugadores nuevos, ahora
+cuando alguien crea una cuenta nueva y elige su RAZA y su FACCIÓN, el
+juego lo lleva directo a un MINI TUTORIAL que le ensena lo basico del
+juego en 8 pasos. Se puede OMITIR en cualquier momento y NUNCA vuelve
+a salir a quien ya lo vio (ni a las cuentas veteranas).
+
+EL FLUJO COMPLETO DE UNA CUENTA NUEVA
+-------------------------------------
+1. Registro -> cuenta con race_id=0 y faction_id=0.
+2. El gate v4.0 de game.php lleva al jugador a page=racefaction para
+   elegir Raza y Faccion (intacto, sigue igual).
+3. NUEVO v7.51: al confirmar Raza + Faccion, el jugador pasa por
+   page=tutorial (la guia inicial).
+4. Al TERMINAR el ultimo paso ("A jugar!") o al pulsar OMITIR, el
+   juego guarda que la vio y pasa a la vista principal (overview).
+5. La guia nunca vuelve a salir a esa cuenta.
+
+CONTENIDO DE LA GUIA (8 PASOS)
+------------------------------
+ 1. BIENVENIDA      que es el juego, la guia se puede omitir.
+ 2. RAZA Y FACCIÓN  las tarjetas de la raza y faccion REALES que el
+                    jugador eligio (nombre, color, descripcion y FOTO
+                    real del tema razas/ y facciones/; si no hay foto,
+                    escudo SVG de respaldo). Explica que los bonos se
+                    suman y donde verlos/mejorarlos (talentos).
+ 3. RECURSOS        Metal, Cristal, Deuterio, Energia, Norium y
+                    Germanium (los 6 de la barra superior) + Materia
+                    Oscura: como se producen y para que sirven.
+ 4. EDIFICIOS       como mejorar las minas (Produccion y almacenes /
+                    Edificios), la energia y los almacenes. Con las
+                    FOTOS REALES del juego: mina de metal, cristal,
+                    sintetizador de deuterio, planta solar, mina de
+                    Norio y mina de Germanio.
+ 5. HANGAR          naves y defensas (fotos reales: Hangar, nave de
+                    carga, lanzamisiles) y donde se gestiona la flota.
+ 6. INVESTIGACION   technologies, universidad y arbol tecnologico.
+ 7. MAPA Y FLOTA    colonizar, espionaje, transporte, expediciones,
+                    PvE/PvP, saqueo y la importancia de la Alianza.
+ 8. COMUNIDAD Y EXTRAS  Mensajes, Chat, Alianza, Mercado, Comerciante,
+                    Mercado de Flotas (mejoras de naves), Banco,
+                    Contenedores, Oficiales, Tienda NTX-20, Pase de
+                    Batalla y los minijuegos (Crash del Corsario,
+                    Memoria, Pachinko, Topo) donde se gana Materia
+                    Oscura + 5 consejos finales para empezar.
+
+SOLO PARA CUENTAS NUEVAS
+------------------------
+Las cuentas que YA existian antes de desplegar v7.51 NO ven el
+tutorial: en la primera entrada el helper las marca como vistas
+automaticamente comparando users.register_time con la fecha de corte
+del despliegue (constante CORTE_EXISTENTES = 1797033600 =
+12/12/2026 00:00 UTC en OnboardingTutorialHelper.class.php). Los
+admins y moderadores tampoco lo ven. Si en el futuro se quiere que
+una cuenta concreta lo vuelva a ver: DELETE FROM uni1_tutorial_state
+WHERE userid = X; (el tutorial le saldra de nuevo en la proxima
+entrada, es omitible).
+
+ARCHIVOS NUEVOS
+---------------
+  includes/classes/OnboardingTutorialHelper.class.php   (nuevo)
+      El estado del tutorial. Tabla {p}tutorial_state SE CREA SOLA
+      (CREATE TABLE IF NOT EXISTS, mismo patron que las tablas del
+      Crash): userid PK, done, updated_at. NO hay que ejecutar SQL
+      a mano en el servidor. Cache por request + marcado automatico
+      de cuentas veteranas por register_time.
+  includes/pages/game/ShowTutorialPage.class.php        (nuevo)
+      page=tutorial con dos modos: show() (la guia; si ya esta vista
+      redirige a overview) y done() (marca vista y pasa a overview).
+      requireModule=0: funciona aunque algun modulo este apagado.
+  styles/templates/game/page.tutorial.default.tpl       (nuevo)
+      La guia: wizard de 8 pasos con barra de progreso, puntos,
+      botones Atras / Siguiente / A jugar! y boton OMITIR siempre
+      visible (form POST a page=tutorial&mode=done). Estilo
+      glassmorphism oscuro con acento cian + violeta del juego,
+      iconos SVG inline (0 emoji), fotos reales gebaeude/*.gif,
+      razas/ y facciones/.
+      Movil real: compactacion <=760px y <=480px, botones de 44-46px
+      garantizados con !important (contra el button{min-height:40px
+      !important} del ingame.css global), sin overflow horizontal en
+      360 / 390 / 490 y PC 1280 centrado.
+
+ARCHIVOS MODIFICADOS
+--------------------
+  game.php
+      El bloque onboarding v4.0 ahora excluye tambien page=tutorial
+      y añade el GATE v7.51: cualquier pagina del juego redirige a
+      page=tutorial mientras la cuenta nueva no haya visto la guia
+      (solo jugadores normales, solo cuentas post-despliegue).
+  includes/pages/game/ShowRacefactionPage.class.php
+      Al confirmar Raza + Faccion: si el tutorial no esta visto ->
+      page=tutorial; si ya esta visto (cuentas veteranas) -> overview
+      como siempre.
+
+PRUEBAS (Playwright, plantilla real + servidor simulado) 53/53
+--------------------------------------------------------------
+ A) Movil 390x844 DPR3 — flujo completo:
+    el gate de page=buildings lleva al tutorial; Paso 1 de 8 con
+    barra 12.5%; paso 2 con PREDATORS + Pirata y SU foto real
+    (razas/raza_predators.jpg); paso 3 con los 6 recursos; paso 4
+    con las 6 fotos gebaeude cargando (naturalWidth>0); paso 5 con
+    Hangar/202/401; Atras y re-avance hasta Paso 8; boton A jugar!
+    visible; Omitir 44px y A jugar 46px medidos CON ingame.css
+    cargado; SIN overflow horizontal en los pasos 1/2/3/4/5/8;
+    A jugar! hace POST mode=done -> overview; recargar tutorial ->
+    overview (no vuelve a salir); recargar buildings -> gate
+    liberado; 0 errores de consola/pagina.
+ B) Movil 360 — OMITIR en el paso 1: 44px de objetivo tactil,
+    POST done -> overview y la guia no vuelve; 0 errores.
+ C) PC 1280x900 — caja centrada (880px), sin overflow, flujo hasta
+    paso 4 con fotos cargando, omitir -> overview; 0 errores.
+ D) Movil 390 SIN foto de raza/faccion (race_img vacio): escudo SVG
+    de respaldo x2, sin background-image roto, sin overflow.
+ E) Ventana 490px (la que uso en mis capturas): sin overflow en
+    pasos 1 y 2.
+
+VERIFICACION ESTATICA: balance de llaves/parentesis en los 4 PHP,
+balance {if}/{literal}/{block} del tpl, 8 pasos presentes, 0 emoji.
+
+COMO ACTIVAR EN EL SERVIDOR
+---------------------------
+Copiar los archivos del ZIP (rutas reales), limpiar la cache de
+Smarty y entrar con una cuenta NUEVA: registro -> raza/faccion ->
+guia inicial. Las cuentas que ya existen siguen jugando igual que
+antes (no se les muestra nada nuevo).

@@ -6,6 +6,10 @@
  *  Compatible con 2Moons 2.0.git (PDO) y PHP 8.2
  */
 
+// v7.51 — el helper del mini tutorial decide a dónde va el jugador nuevo
+// después de confirmar raza + facción (page=tutorial una sola vez).
+require_once ROOT_PATH.'includes/classes/OnboardingTutorialHelper.class.php';
+
 class ShowRacefactionPage extends AbstractGamePage
 {
     function __construct()
@@ -82,7 +86,13 @@ class ShowRacefactionPage extends AbstractGamePage
                     $USER['faction_id'] = $factionId;
 
                     // v4.0 — Onboarding completo: tras elegir raza+facción
-                    // el jugador va DIRECTO a la vista principal (overview).
+                    // el jugador pasa por el MINI TUTORIAL (v7.51, una sola
+                    // vez, omitible) y luego a la vista principal (overview).
+                    // Las cuentas veteranas ya tienen el tutorial marcado
+                    // como visto: van directas al overview como siempre.
+                    if (!OnboardingTutorialHelper::estaVisto((int)$USER['id'])) {
+                        HTTP::redirectTo('game.php?page=tutorial');
+                    }
                     HTTP::redirectTo('game.php?page=overview');
 
                     $message = isset($LNG['ra_success']) ? $LNG['ra_success'] : 'Elección confirmada.';
