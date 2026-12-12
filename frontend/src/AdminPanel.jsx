@@ -56,6 +56,32 @@ const AdminPanel = ({ user, onBack }) => {
     }
   };
 
+  // 🔥 RONDA 4: interruptores de módulos (on/off para todo el casino)
+  const [modules, setModules] = useState([]);
+  const loadModules = useCallback(async () => {
+    try {
+      const r = await fetch(`${API_URL}/api/modules`, { headers: authHeaders() });
+      if (r.ok) setModules(await r.json());
+    } catch (e) { showToast('Error cargando módulos', 'error'); }
+  }, []);
+  const toggleModule = async (m) => {
+    const next = !m.enabled;
+    setModules(list => list.map(x => x.module_key === m.module_key ? { ...x, enabled: next ? 1 : 0 } : x));
+    try {
+      const r = await fetch(`${API_URL}/api/admin/modules`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        body: JSON.stringify({ module_key: m.module_key, enabled: next }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      showToast(d.message || 'Módulo actualizado');
+    } catch (e) {
+      setModules(list => list.map(x => x.module_key === m.module_key ? { ...x, enabled: m.enabled } : x));
+      showToast(e.message, 'error');
+    }
+  };
+  useEffect(() => { if (tab === 'modules') loadModules(); }, [tab, loadModules]);
+
   const fmt = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const Row = ({ r, kind }) => (
@@ -98,7 +124,7 @@ const AdminPanel = ({ user, onBack }) => {
     <div style={{ backgroundColor: '#0b0b0d', minHeight: '100vh', color: 'white', paddingBottom: '40px' }}>
       <div style={{ display: 'flex', alignItems: 'center', padding: '15px 20px', position: 'sticky', top: 0, backgroundColor: '#0b0b0d', zIndex: 10 }}>
         <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'white', fontSize: '24px', cursor: 'pointer', marginRight: '15px' }}>‹</button>
-        <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, flex: 1 }}>Admin · Billetera</h2>
+        <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, flex: 1 }}>Admin · Gestión del Casino</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#1c1c1e', border: '1px solid #2a2a2c', padding: '7px 16px', borderRadius: '20px' }}>
           <span style={{ color: '#718096', fontSize: '12px' }}>Fondo del Proyecto</span>
           <span style={{ color: '#e2b04a', fontWeight: 'bold' }}>{fmt(pending.reserves?.balance_ntx)} NTX-20</span>
@@ -106,7 +132,7 @@ const AdminPanel = ({ user, onBack }) => {
       </div>
 
       <div style={{ display: 'flex', gap: '9px', padding: '8px 20px 4px' }}>
-        {[['pending', 'Pendientes'], ['taken', 'Mis solicitudes tomadas']].map(([key, label]) => (
+        {[['pending', 'Pendientes'], ['taken', 'Mis solicitudes tomadas'], ['modules', 'Módulos']].map(([key, label]) => (
           <button key={key} onClick={() => setTab(key)} style={{
             padding: '9px 18px', borderRadius: '10px', cursor: 'pointer', fontWeight: '600', fontSize: '13.5px',
             background: tab === key ? '#3a3a3d' : '#1c1c1e',
@@ -119,6 +145,25 @@ const AdminPanel = ({ user, onBack }) => {
       <div style={{ padding: '16px 20px' }}>
         {loading ? (
           <p style={{ color: '#666' }}>Cargando...</p>
+        ) : tab === 'modules' ? (
+          <>
+            <h3 style={{ color: '#00e676', fontSize: '1rem' }}>Módulos del casino (activar / desactivar)</h3>
+            <p style={{ color: '#718096', fontSize: '0.78rem', marginBottom: '12px' }}>
+              Desactivado = la página y sus entradas de navegación desaparecen para los usuarios. Los cambios son instantáneos.
+            </p>
+            {modules.map(m => (
+              <div key={m.module_key} style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', padding: '12px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '8px' }}>
+                <div>
+                  <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.92rem' }}>{m.label}</div>
+                  <div style={{ color: '#718096', fontSize: '0.72rem' }}>{m.module_key} · {m.enabled ? 'ACTIVO' : 'DESACTIVADO'}</div>
+                </div>
+                <div onClick={() => toggleModule(m)} style={{ width: '52px', height: '28px', borderRadius: '14px', background: m.enabled ? '#00b86b' : '#3a3a3d', position: 'relative', cursor: 'pointer', transition: 'background 0.2s', flexShrink: 0 }}>
+                  <div style={{ position: 'absolute', top: '3px', left: m.enabled ? '27px' : '3px', width: '22px', height: '22px', borderRadius: '50%', background: '#fff', transition: 'left 0.2s' }} />
+                </div>
+              </div>
+            ))}
+            {!modules.length && <p style={{ color: '#666', fontSize: '0.85rem' }}>Sin módulos cargados.</p>}
+          </>
         ) : tab === 'pending' ? (
           <>
             <h3 style={{ color: '#00e676', fontSize: '1rem' }}>Depósitos pendientes ({pending.deposits?.length || 0})</h3>

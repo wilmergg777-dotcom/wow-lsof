@@ -935,4 +935,34 @@ router.delete('/admin/users/:id', validateIdParam, async (req, res) => {
     }
 });
 
+// ═══════════ RONDA 4: MÓDULOS ACTIVABLES ═══════════
+// GET /api/modules -> lista pública (para pintar/ocultar la navegación)
+router.get('/modules', verifyToken, async (req, res) => {
+    try {
+        const [rows] = await pool.query(
+            'SELECT module_key, label, enabled, sort_order FROM app_modules ORDER BY sort_order'
+        );
+        res.json(rows);
+    } catch (error) {
+        console.error('modules GET:', error.message);
+        res.status(500).json({ error: 'Error al cargar módulos' });
+    }
+});
+
+// PUT /api/admin/modules -> activar/desactivar { module_key, enabled }
+router.put('/admin/modules', verifyToken, requireAdmin, async (req, res) => {
+    try {
+        const { module_key, enabled } = req.body || {};
+        if (!module_key || typeof enabled !== 'boolean') {
+            return res.status(400).json({ error: 'module_key y enabled son obligatorios' });
+        }
+        const [r] = await pool.query('UPDATE app_modules SET enabled = ? WHERE module_key = ?', [enabled ? 1 : 0, module_key]);
+        if (r.affectedRows === 0) return res.status(404).json({ error: 'Módulo no encontrado' });
+        res.json({ message: `Módulo ${module_key} ${enabled ? 'activado' : 'desactivado'}` });
+    } catch (error) {
+        console.error('modules PUT:', error.message);
+        res.status(500).json({ error: 'Error al actualizar módulo' });
+    }
+});
+
 module.exports = router;

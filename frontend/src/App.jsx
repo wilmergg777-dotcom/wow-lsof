@@ -26,6 +26,40 @@ const Mailbox = lazy(() => import('./Mailbox'));
 const ActivityCenter = lazy(() => import('./ActivityCenter'));
 const Tienda = lazy(() => import('./Tienda'));
 
+// 🔥 R4: fila "Messages" estilo MTT en el home (últimas notificaciones + Leer todas)
+const MessagesRow = ({ user, onOpenMail }) => {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    if (!user) return;
+    fetch(`${API_URL}/api/user/notifications`, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => setItems(Array.isArray(d) ? d.slice(0, 3) : (d?.notifications || []).slice(0, 3)))
+      .catch(() => {});
+  }, [user?.id]);
+  if (!items.length) return null;
+  return (
+    <div style={{ marginBottom: '1.2rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+        <span style={{ color: '#fff', fontSize: '1.05rem', fontWeight: 800 }}>Mensajes</span>
+        <span onClick={onOpenMail} style={{ color: '#a0aec0', fontSize: '0.8rem', cursor: 'pointer' }}>📖 Leer todas</span>
+      </div>
+      {items.map((n, i) => (
+        <div key={n.id || i} style={{
+          display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px', borderRadius: '10px',
+          padding: '10px 14px', background: 'linear-gradient(90deg, rgba(42,88,168,0.35), rgba(24,48,92,0.35))',
+          border: '1px solid rgba(90,140,220,0.25)',
+        }}>
+          <span style={{ fontSize: '1.1rem' }}>📩</span>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.85rem' }}>{n.title || 'Aviso'} </span>
+            <span style={{ color: '#c8d4e4', fontSize: '0.8rem' }}>{(n.message || n.body || '').slice(0, 70)}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 // Pantalla de carga estilo MTT Sports: ficha de poker girando sobre fondo oscuro
 const PageLoader = () => (
   <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px' }}>
@@ -176,6 +210,16 @@ const PlaceholderPage = ({ title, icon, onBack }) => (
 function App() {
   const [user, setUser] = useState(null);
   const [balance, setBalance] = useState(0);
+  // 🔥 R4: módulos activables desde el admin — {module_key: bool}
+  const [modules, setModules] = useState({});
+  const modOn = (k) => modules[k] !== false;   // por defecto todo activo
+  useEffect(() => {
+    if (!user) return;
+    fetch(`${API_URL}/api/modules`, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(list => { if (Array.isArray(list)) setModules(Object.fromEntries(list.map(m => [m.module_key, !!m.enabled]))); })
+      .catch(() => {});
+  }, [user?.id]);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(() => {
     return localStorage.getItem('royalbet_currentPage') || 'lobby';
@@ -778,11 +822,11 @@ function App() {
           {isSidebarOpen && (
             <div className="sidebar-dropdown-menu">
               <div className="sidebar-item" onClick={() => { setCurrentPage('lobby'); setIsSidebarOpen(false); }}><Icons.Home /> Inicio</div>
-              <div className="sidebar-item" onClick={() => { setCurrentPage('casual'); setIsSidebarOpen(false); }}><Icons.Cards /> Casual Rooms</div>
-              <div className="sidebar-item" onClick={() => { setCurrentPage('tournaments'); setIsSidebarOpen(false); }}><Icons.Trophy /> Torneos</div>
-              <div className="sidebar-item" onClick={() => { setCurrentPage('mail'); setIsSidebarOpen(false); }}><Icons.News /> Noticias / Mail</div>
-              <div className="sidebar-item" onClick={() => { setCurrentPage('tienda'); setIsSidebarOpen(false); }}><Icons.Market /> Tienda</div>
-              {SHOW_CLUB_MODULE && (
+              {modOn('casual') && <div className="sidebar-item" onClick={() => { setCurrentPage('casual'); setIsSidebarOpen(false); }}><Icons.Cards /> Casual Rooms</div>}
+              {modOn('tournaments') && <div className="sidebar-item" onClick={() => { setCurrentPage('tournaments'); setIsSidebarOpen(false); }}><Icons.Trophy /> Torneos</div>}
+              {modOn('mailbox') && <div className="sidebar-item" onClick={() => { setCurrentPage('mail'); setIsSidebarOpen(false); }}><Icons.News /> Noticias / Mail</div>}
+              {modOn('mall') && <div className="sidebar-item" onClick={() => { setCurrentPage('tienda'); setIsSidebarOpen(false); }}><Icons.Market /> Tienda</div>}
+              {SHOW_CLUB_MODULE && modOn('clubs') && (
                 <div className="sidebar-item" onClick={() => { setCurrentPage('club'); setIsSidebarOpen(false); }}><Icons.Club /> Club</div>
               )}
               <div className="sidebar-item" onClick={() => { setCurrentPage('changelog'); setIsSidebarOpen(false); }}><Icons.ChangeLog /> Registro de cambio</div>
@@ -797,13 +841,13 @@ function App() {
 
         <div className="nav-center">
           <span onClick={() => setCurrentPage('lobby')} style={{ cursor: 'pointer' }}>Inicio</span>
-          <span onClick={() => setCurrentPage('casual')} style={{ cursor: 'pointer' }}>Casual Rooms</span>
-          <span onClick={() => setCurrentPage('tournaments')} style={{ cursor: 'pointer' }}>Torneos</span>
-          <span onClick={() => setCurrentPage('futures')} style={{ cursor: 'pointer' }}>Futures Games</span>
-          <span onClick={() => setCurrentPage('slots')} style={{ cursor: 'pointer' }}>Tragamonedas</span>
-          <span onClick={() => setCurrentPage('minigames')} style={{ cursor: 'pointer' }}>Minijuego</span>
-          <span onClick={() => setCurrentPage('mail')} style={{ cursor: 'pointer' }}>Noticias</span>
-          <span onClick={() => setCurrentPage('tienda')} style={{ cursor: 'pointer' }}>Tienda</span>
+          {modOn('casual') && <span onClick={() => setCurrentPage('casual')} style={{ cursor: 'pointer' }}>Casual Rooms</span>}
+          {modOn('tournaments') && <span onClick={() => setCurrentPage('tournaments')} style={{ cursor: 'pointer' }}>Torneos</span>}
+          {modOn('futures') && <span onClick={() => setCurrentPage('futures')} style={{ cursor: 'pointer' }}>Futures Games</span>}
+          {modOn('slots') && <span onClick={() => setCurrentPage('slots')} style={{ cursor: 'pointer' }}>Tragamonedas</span>}
+          {modOn('minigames') && <span onClick={() => setCurrentPage('minigames')} style={{ cursor: 'pointer' }}>Minijuego</span>}
+          {modOn('mailbox') && <span onClick={() => setCurrentPage('mail')} style={{ cursor: 'pointer' }}>Noticias</span>}
+          {modOn('mall') && <span onClick={() => setCurrentPage('tienda')} style={{ cursor: 'pointer' }}>Tienda</span>}
         </div>
 
         <div className="nav-right">
@@ -892,6 +936,9 @@ function App() {
               </div>
             </div>
 
+            {/* 🔥 R4: fila Messages estilo MTT en el home */}
+            <MessagesRow user={user} onOpenMail={() => setCurrentPage('mail')} />
+
             <div style={{ position: 'relative', width: '100%', aspectRatio: '1248 / 490', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.5rem', border: '1px solid #2d3748', backgroundColor: '#1a202c' }}>
               <div style={{ display: 'flex', transition: 'transform 0.5s ease-in-out', transform: `translateX(-${currentBannerIndex * 100}%)`, height: '100%' }}>
                 {bannersData.map((banner, index) => (
@@ -945,8 +992,8 @@ function App() {
         </main>
       )}
 
-      {currentPage === 'casual' && <CasualRooms onBack={() => setCurrentPage('lobby')} onJoinTable={joinTable} />}
-      {currentPage === 'tournaments' && (
+      {currentPage === 'casual' && modOn('casual') && <CasualRooms onBack={() => setCurrentPage('lobby')} onJoinTable={joinTable} />}
+      {currentPage === 'tournaments' && modOn('tournaments') && (
         <LazyPage><TournamentHub
           user={user}
           onBack={() => setCurrentPage('lobby')}
@@ -954,16 +1001,16 @@ function App() {
           showToast={setToast}
         /></LazyPage>
       )}
-      {currentPage === 'futures' && <FuturesGames onBack={() => setCurrentPage('lobby')} onEnterTournament={setActiveTournament} />}
-      {currentPage === 'slots' && <PlaceholderPage title="Tragamonedas" icon="Slot" onBack={() => setCurrentPage('lobby')} />}
-      {currentPage === 'minigames' && <LazyPage><Minigames user={user} balance={balance} setBalance={setBalance} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
-      {currentPage === 'mail' && <LazyPage><Mailbox user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
-      {currentPage === 'tienda' && <LazyPage><Tienda user={user} onBack={() => setCurrentPage('lobby')} fetchBalance={fetchBalance} onGoWallet={() => setCurrentPage('wallet')} /></LazyPage>}
+      {currentPage === 'futures' && modOn('futures') && <FuturesGames onBack={() => setCurrentPage('lobby')} onEnterTournament={setActiveTournament} />}
+      {currentPage === 'slots' && modOn('slots') && <PlaceholderPage title="Tragamonedas" icon="Slot" onBack={() => setCurrentPage('lobby')} />}
+      {currentPage === 'minigames' && modOn('minigames') && <LazyPage><Minigames user={user} balance={balance} setBalance={setBalance} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'mail' && modOn('mailbox') && <LazyPage><Mailbox user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'tienda' && modOn('mall') && <LazyPage><Tienda user={user} onBack={() => setCurrentPage('lobby')} fetchBalance={fetchBalance} onGoWallet={() => setCurrentPage('wallet')} /></LazyPage>}
       {currentPage === 'market' && <PlaceholderPage title="Mercado de Fichas" icon="Market" onBack={() => setCurrentPage('lobby')} />}
 
-      {currentPage === 'activity' && <LazyPage><ActivityCenter user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'activity' && modOn('activity') && <LazyPage><ActivityCenter user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
 
-      {SHOW_CLUB_MODULE && currentPage === 'club' && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
+      {SHOW_CLUB_MODULE && currentPage === 'club' && modOn('clubs') && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
 
       {currentPage === 'changelog' && (
         <main className="main-area">
@@ -984,9 +1031,9 @@ function App() {
         </main>
       )}
 
-      {currentPage === 'wallet' && <LazyPage><Wallet balance={balance} user={user} fetchBalance={fetchBalance} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'wallet' && modOn('wallet') && <LazyPage><Wallet balance={balance} user={user} fetchBalance={fetchBalance} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
       {currentPage === 'admin-billetera' && <LazyPage><AdminPanel user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
-      {currentPage === 'invite' && <LazyPage><InviteFriends user={user} referralStats={referralStats} /></LazyPage>}
+      {currentPage === 'invite' && modOn('referrals') && <LazyPage><InviteFriends user={user} referralStats={referralStats} /></LazyPage>}
 
       {currentPage === 'security' && (
         <LazyPage><Security
@@ -1025,7 +1072,7 @@ function App() {
         /></LazyPage>
       )}
 
-      {currentPage === 'profile' && (
+      {currentPage === 'profile' && modOn('profile') && (
         <LazyPage><Profile
           user={user}
           balance={balance}
@@ -1045,15 +1092,15 @@ function App() {
         <div className={`mbn-item ${currentPage === 'lobby' ? 'active' : ''}`} onClick={() => setCurrentPage('lobby')}>
           <Icons.Home /><span>Inicio</span>
         </div>
-        <div className={`mbn-item ${currentPage === 'tournaments' ? 'active' : ''}`} onClick={() => setCurrentPage('tournaments')}>
+        {modOn('tournaments') && <div className={`mbn-item ${currentPage === 'tournaments' ? 'active' : ''}`} onClick={() => setCurrentPage('tournaments')}>
           <Icons.Trophy /><span>Torneos</span>
-        </div>
-        <div className={`mbn-item ${currentPage === 'casual' ? 'active' : ''}`} onClick={() => setCurrentPage('casual')}>
+        </div>}
+        {modOn('casual') && <div className={`mbn-item ${currentPage === 'casual' ? 'active' : ''}`} onClick={() => setCurrentPage('casual')}>
           <Icons.Cards /><span>Mesas</span>
-        </div>
-        <div className={`mbn-item ${currentPage === 'mail' ? 'active' : ''}`} onClick={() => setCurrentPage('mail')}>
+        </div>}
+        {modOn('mailbox') && <div className={`mbn-item ${currentPage === 'mail' ? 'active' : ''}`} onClick={() => setCurrentPage('mail')}>
           <Icons.News /><span>Mail</span>
-        </div>
+        </div>}
         <div className={`mbn-item ${currentPage === 'tienda' ? 'active' : ''}`} onClick={() => setCurrentPage('tienda')}>
           <Icons.Market /><span>Tienda</span>
         </div>

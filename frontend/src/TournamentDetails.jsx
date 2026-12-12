@@ -65,11 +65,32 @@ export default function TournamentDetails({ tournament, onBack, onJoin }) {
           {/* Contenido de Pestañas */}
           <div style={{ background: '#1a202c', borderRadius: '0 0 12px 12px', padding: '20px', marginTop: '10px', minHeight: '300px' }}>
             {activeTab === 'info' && (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                <div><p style={{ color: '#a0aec0' }}>Tipo de juego</p><p style={{ fontWeight: 'bold' }}>NL Hold'em</p></div>
-                <div><p style={{ color: '#a0aec0' }}>Hora de inicio</p><p style={{ fontWeight: 'bold' }}>{startTimeFormatted}</p></div>
-                <div><p style={{ color: '#a0aec0' }}>Fichas iniciales</p><p style={{ fontWeight: 'bold' }}>120,000</p></div>
-                <div><p style={{ color: '#a0aec0' }}>Ciegas</p><p style={{ fontWeight: 'bold' }}>0.5 / 1 MTT</p></div>
+              <div>
+                {/* 🔥 R4: cabecera estilo sala de registro MTT (Registrados / In the Money / Estado) */}
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '18px' }}>
+                  <div style={{ background: '#12161f', border: '1px solid #2d3748', borderRadius: '10px', padding: '10px 18px', textAlign: 'center' }}>
+                    <div style={{ color: '#fff', fontWeight: 900, fontSize: '1.3rem' }}>{tournament?.registered ?? 0}</div>
+                    <div style={{ color: '#a0aec0', fontSize: '0.72rem' }}>Registrados</div>
+                  </div>
+                  <div style={{ background: '#12161f', border: '1px solid #2d3748', borderRadius: '10px', padding: '10px 18px', textAlign: 'center' }}>
+                    <div style={{ color: '#fff', fontWeight: 900, fontSize: '1.3rem' }}>{tournament?.prize ? Math.floor(tournament.prize / (tournament?.entry || 1100)) : 0}</div>
+                    <div style={{ color: '#a0aec0', fontSize: '0.72rem' }}>In the Money</div>
+                  </div>
+                  <div style={{ background: isStarted ? 'rgba(59,130,246,0.14)' : 'rgba(0,230,118,0.12)', border: `1px solid ${isStarted ? 'rgba(59,130,246,0.4)' : 'rgba(0,230,118,0.4)'}`, borderRadius: '10px', padding: '10px 18px', textAlign: 'center' }}>
+                    <div style={{ color: isStarted ? '#3b82f6' : '#00e676', fontWeight: 900, fontSize: '1.05rem' }}>{isStarted ? 'EN JUEGO' : 'PRÓXIMO'}</div>
+                    <div style={{ color: '#a0aec0', fontSize: '0.72rem' }}>Estado del torneo</div>
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px' }}>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Juego</p><p style={{ fontWeight: 'bold' }}>NL Hold'em</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Hora de inicio</p><p style={{ fontWeight: 'bold' }}>{startTimeFormatted}</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Registro abre</p><p style={{ fontWeight: 'bold' }}>1 hora antes del inicio</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Registro tardío</p><p style={{ fontWeight: 'bold' }}>{tournament?.lateRegMin ?? 35} minutos</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Re-Entrada</p><p style={{ fontWeight: 'bold' }}>1 ( Ilimitadas )</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Duración estimada</p><p style={{ fontWeight: 'bold' }}>{tournament?.estDuration || '1 Hora 5 Min'}</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Fichas iniciales</p><p style={{ fontWeight: 'bold' }}>120,000</p></div>
+                  <div><p style={{ color: '#a0aec0', fontSize: '0.8rem' }}>Ciegas</p><p style={{ fontWeight: 'bold' }}>400 / 800 MTT</p></div>
+                </div>
               </div>
             )}
             {activeTab === 'prize' && (
