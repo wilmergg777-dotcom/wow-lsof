@@ -1,0 +1,86 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.53 — FIX: ERROR SMARTY AL ABRIR LA MEMORIA NAVIDENA
+               ("Syntax error ... Unexpected ':' ... {name: 'METAL',
+                icon: ''}" en page.minijuegonavidad.default.tpl)
+               + 3 latentes iguales encontrados y corregidos
+(12/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) EL ERROR REPORTADO
+   Al abrir game.php?page=minijuegonavidad el servidor moria con:
+     Syntax error in template "page.minijuegonavidad.default.tpl"
+     on line 431 "1: {name: 'METAL', icon: ''}," - Unexpected ": "
+   CAUSA: el JS del juego usa object literals y cada "{name:" o
+   "{icon:" que sale ASI lo intenta compilar SMARTY como etiqueta
+   suya (el bloque <script> del juego NO tenia literal). Con la
+   version del servidor (iconos vacios) y con la del repositorio
+   (iconos SVG) explota igual: era una bomba latente.
+
+B) SOLUCION EN LA MEMORIA NAVIDENA (page.minijuegonavidad.default.tpl)
+   - El JS entero va ahora dentro de un bloque literal: SMARTY NO LO
+     TOCA. La logica del juego NO cambia ni una linea.
+   - Los 2 valores que venian de PHP se pasan por 2 variables
+     globales ANTES del bloque literal:
+       NAVIDAD_CONFIG        (el JSON de configuracion)
+       NAVIDAD_COOLDOWN_LEFT (los segundos de cooldown, 0 si puede jugar)
+   - El if de cooldown del final ahora es JS puro con esa variable.
+   - El boton Iniciar Juego, el temporizador, las parejas, los
+     puntos y el cooldown funcionan EXACTAMENTE igual que antes.
+
+C) 3 ERRORES LATENTES IGUALES (encontrados al pasar el compilador
+   REAL de Smarty a las 293 plantillas del juego, el mismo motor del
+   servidor; cualquiera podia ser el proximo reporte)
+   1) game/page.cueva.ajedrez.tpl (AJEDREZ PIRATA):
+      Al CSS se le olvido CERRAR el literal (linea 42 sin cierre):
+      el HTML del tablero quedaba sin procesar (mi_nombre, estado,
+      turno, url_lobby salian como texto crudo) y SMARTY NO PODIA
+      COMPILAR LA PAGINA (el mismo tipo de error que la navidad).
+      Ahora el literal del CSS cierra donde termina el estilo y el
+      HTML del juego se procesa bien: el "Volver al Lobby" vuelve a
+      llevar a game.php?page=cueva y los estados del juego aparecen.
+   2) game/page.cueva.partida.tpl (HUNDIR LA FLOTA):
+      EXACTAMENTE el mismo fallo (literal del CSS sin cerrar en la
+      linea 33). Misma solucion. La fase de colocacion, el tablero
+      y el rival vuelven a procesarse.
+   3) game/page.search.result.ally.tpl (busqueda de alianzas):
+      El comentario de la cabecera contenia una llave con asterisco
+      que CERRABA el comentario antes de tiempo -> "Unexpected }" al
+      compilar. Comentario reescrito sin eso.
+   4) install/ins_upgrade.tpl (solo se compila si alguin corre el
+      instalador): el html_options venia sin el nombre del atributo
+      (options) y no compilaba. Corregido para que el instalador
+      nunca sea el proximo susto.
+
+D) COMPROBACION GLOBAL NUEVA
+   Se compilo TODAS las plantillas del repositorio (293: game, adm,
+   login, install) con el SMARTY REAL del juego (el mismo del
+   servidor) con las funciones del juego registradas:
+     RESULTADO: 293/293 COMPILADAS SIN ERRORES.
+   Este chequeo queda guardado en scripts/smarty_compile_all.php
+   para re-usarlo en cada version.
+
+E) PRUEBAS PLAYWRIGHT (scripts/render_check_v753.py, 20/20 OK)
+   - MEMORIA NAVIDENA renderizada por el SMARTY REAL con datos de
+     prueba: la pagina abre SIN error de Smarty en movil 390 y PC;
+     NAVIDAD_CONFIG llega al JS; tablero con las 20 cartas; las 10
+     caras META con sus iconos SVG en el DOM (20 svg); 0 errores JS.
+   - AJEDREZ: el enlace Volver al Lobby apunta a game.php?page=cueva
+     (variable de PHP procesada, antes salia el texto crudo), sin
+     textoSmarty crudo en la pagina, 0 errores JS.
+   - HUNDIR LA FLOTA: fase de colocacion procesada, tablero de 100
+     celdas, sin textoSmarty crudo, 0 errores JS.
+
+F) ARCHIVOS DEL PAQUETE (rutas reales del servidor)
+   styles/templates/game/page.minijuegonavidad.default.tpl  (fix error)
+   styles/templates/game/page.cueva.ajedrez.tpl             (fix latente)
+   styles/templates/game/page.cueva.partida.tpl             (fix latente)
+   styles/templates/game/page.search.result.ally.tpl        (fix latente)
+   styles/templates/install/ins_upgrade.tpl                 (fix instalador)
+   docs/cambios-v7.53.txt                                   (lista)
+
+G) COMO ACTIVAR EN EL SERVIDOR
+   Copiar el ZIP en la raiz del juego (extraer y sobreescribir) y
+   limpiar la cache de Smarty. No hay SQL. La Memoria Navidena abre
+   de nuevo; el Ajedrez Pirata y Hundir la Flota (Cueva Pirata)
+   quedan a prueba del mismo error; si al copiar no se ve el cambio,
+   limpiar tambien la cache del navegador.

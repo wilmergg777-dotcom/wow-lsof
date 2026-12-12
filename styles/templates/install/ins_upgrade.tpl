@@ -25,7 +25,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 {include file="ins_header.tpl"}
 <tr>
 	<td colspan="2">
-		<div id="lang" align="right">{$LNG.intro_lang}:&nbsp;<select id="lang" name="lang" onchange="document.location = '?lang='+$(this).val();">{html_options =$Selector selected=$lang}</select></div>
+		<div id="lang" align="right">{$LNG.intro_lang}:&nbsp;<select id="lang" name="lang" onchange="document.location = '?lang='+$(this).val();">{html_options options=$Selector selected=$lang}</select></div><!-- v7.53: el html_options venia sin el nombre del atributo (options) y Smarty no podia compilar la pantalla de upgrade -->
 		<div id="main" align="left">
 			<h2>{$LNG.intro_welcome}</h2>
 			<p>{$LNG.intro_text}</p>

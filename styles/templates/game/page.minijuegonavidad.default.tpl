@@ -404,10 +404,22 @@
 
 {block name="script" append}
 <script>
+/* v7.53 — FIX ERROR SMARTY "Unexpected ':'": el JS de arriba usa object
+   literals que Smarty intentaba compilar como etiquetas suyas -> Syntax
+   error al compilar la pagina (la linea del literal de METAL). Ahora el
+   JS entero va dentro de un bloque literal: Smarty NO lo toca. Los 2
+   valores que venian de PHP se pasan por variables globales ANTES del
+   bloque literal:
+     NAVIDAD_CONFIG        (antes var CONFIG con el JSON de PHP)
+     NAVIDAD_COOLDOWN_LEFT (antes el if de Smarty dentro del JS)
+   La logica del juego NO cambia ni una linea. */
+var NAVIDAD_CONFIG = {$navidad_config_json};
+var NAVIDAD_COOLDOWN_LEFT = {if !$navidad_stats.can_play}{$navidad_stats.cooldown_left}{else}0{/if};
+{literal}
 (function() {
     'use strict';
     
-    var CONFIG = {$navidad_config_json};
+    var CONFIG = NAVIDAD_CONFIG;
     var PAIRS = 10;
     var BASE_PATH = 'styles/theme/gow/minijuego/navidad/';
     var IMAGES = { 
@@ -722,15 +734,17 @@
 
         elStartBtn.addEventListener('click', function() { if (!elStartBtn.disabled) startGame(); });
         
-        // Arrancar countdown si está en cooldown
-        {if !$navidad_stats.can_play}
-            startCooldownCountdown({$navidad_stats.cooldown_left});
-        {/if}
+        // Arrancar countdown si está en cooldown (v7.53: valor por global,
+        // sin etiquetas Smarty dentro del JS)
+        if (NAVIDAD_COOLDOWN_LEFT > 0) {
+            startCooldownCountdown(NAVIDAD_COOLDOWN_LEFT);
+        }
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+{/literal}
 </script>
 
 {/block}

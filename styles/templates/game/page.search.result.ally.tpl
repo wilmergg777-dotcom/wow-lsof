@@ -13,7 +13,10 @@
      - Patrón fleetDealer aplicado (tabla glassmorphism, header cyan)
      - Wrapper con class
      - CRÍTICO: id="resulttable" intacto (usado por JS)
-     - CRÍTICO: foreach, href, {$searchRow.*}, {$LNG.sh_*} intactos
+     - CRÍTICO: las variables de busqueda y del idioma intactas
+       (v7.53: el texto viejo contenia una llave con asterisco que
+       CERRABA este comentario antes de tiempo y Smarty moria con
+       "Unexpected }" al compilar la pagina)
    ============================================================ *}
 
 <style>
@@ -108,20 +111,20 @@
 </style>
 
 <table class="astrosrchra_table" style="width:100%;" id="resulttable">
-	<tr>
-		<th>{$LNG.sh_tag}</th>
-		<th>{$LNG.sh_name}</th>
-		<th>{$LNG.sh_members}</th>
-		<th>{$LNG.sh_points}</th>
-	</tr>
-	{foreach $searchList as $searchRow}
-	<tr>
-		<td><a href="game.php?page=alliance&amp;mode=info&amp;tag={$searchRow.allytag}">{$searchRow.allytag}</a></td>
-		<td>{$searchRow.allyname}</td>
-		<td>{$searchRow.allymembers}</td>
-		<td>{$searchRow.allypoints}</td>
-	</tr>
-	{/foreach}
+        <tr>
+                <th>{$LNG.sh_tag}</th>
+                <th>{$LNG.sh_name}</th>
+                <th>{$LNG.sh_members}</th>
+                <th>{$LNG.sh_points}</th>
+        </tr>
+        {foreach $searchList as $searchRow}
+        <tr>
+                <td><a href="game.php?page=alliance&amp;mode=info&amp;tag={$searchRow.allytag}">{$searchRow.allytag}</a></td>
+                <td>{$searchRow.allyname}</td>
+                <td>{$searchRow.allymembers}</td>
+                <td>{$searchRow.allypoints}</td>
+        </tr>
+        {/foreach}
 </table>
 </div>
 

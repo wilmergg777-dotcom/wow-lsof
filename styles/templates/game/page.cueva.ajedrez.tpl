@@ -7,10 +7,10 @@
 {* ═══ v7.31 — NAVEGACIÓN ENTRE LOS 4 MINIJUEGOS (mismo estilo commnav
    que Pachinko/Crash): Hundir la Flota · Ajedrez Pirata · Pachinko · Crash ═══ *}
 <div class="ws-cats commnav gamestopnav">
-	<a href="game.php?page=cuevaFlota" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M4 13l2-7h12l2 7"/><path d="M4 13h16"/></svg> Hundir la Flota</a>
-	<a href="game.php?page=cuevaFlota&juego=ajedrez" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4c0 1.7-.9 2.9-2.2 3.4L15 17H9l1.2-6.6C8.9 9.9 8 8.7 8 7a4 4 0 0 1 4-4z"/><path d="M7 21h10"/><path d="M8 17h8"/></svg> Ajedrez Pirata</a>
-	<a href="game.php?page=minijuegopachinko" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01"/><path d="M12 16v.01"/></svg> Pachinko Pirata</a>
-	<a href="game.php?page=minijuegocrash" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg> Crash del Corsario</a>
+        <a href="game.php?page=cuevaFlota" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M4 13l2-7h12l2 7"/><path d="M4 13h16"/></svg> Hundir la Flota</a>
+        <a href="game.php?page=cuevaFlota&juego=ajedrez" class="ws-cat here"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 0 1 4 4c0 1.7-.9 2.9-2.2 3.4L15 17H9l1.2-6.6C8.9 9.9 8 8.7 8 7a4 4 0 0 1 4-4z"/><path d="M7 21h10"/><path d="M8 17h8"/></svg> Ajedrez Pirata</a>
+        <a href="game.php?page=minijuegopachinko" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01"/><path d="M12 16v.01"/></svg> Pachinko Pirata</a>
+        <a href="game.php?page=minijuegocrash" class="ws-cat"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg> Crash del Corsario</a>
 </div>
 
 {* === ASTROIO v3.0 - estilo nuevo aplicado archivo por archivo: styles/templates/game/page.cueva.ajedrez.tpl === *}
@@ -118,6 +118,10 @@
 .cp_jaque { position:absolute; inset:-2px; border-radius:12px; pointer-events:none; animation:cpJaqueA 1s ease-out forwards; box-shadow:0 0 0 2px rgba(239,68,68,.9), 0 0 24px rgba(239,68,68,.6); }
 @keyframes cpJaqueA { 0% { opacity:0 } 25% { opacity:1 } 100% { opacity:0 } }
 </style>
+{/literal}<!-- v7.53: cierre del literal del CSS; sin esta linea el literal de
+linea 42 seguia abierto y el HTML de abajo (mi_nombre, estado, turno,
+url_lobby...) se quedaba SIN procesar y Smarty moria con el error de
+"missing or misspelled literal closing tag" al compilar la pagina -->
 
 <div class="cp_wrap">
 

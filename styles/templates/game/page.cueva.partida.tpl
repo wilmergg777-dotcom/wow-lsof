@@ -133,6 +133,10 @@
 .cp_shake { animation:cpShake .55s ease; }
 @keyframes cpShake { 0%,100% { transform:translate(0,0) } 20% { transform:translate(-6px,3px) } 40% { transform:translate(5px,-4px) } 60% { transform:translate(-4px,2px) } 80% { transform:translate(3px,-2px) } }
 </style>
+{/literal}<!-- v7.53: cierre del literal del CSS; sin esta linea el literal de
+linea 33 seguia abierto y el HTML de abajo (rival_nombre, fase, tablero,
+url_lobby...) se quedaba SIN procesar y Smarty moria con el error de
+"missing or misspelled literal closing tag" al compilar la pagina -->
 
 <div class="cp_wrap">
 
