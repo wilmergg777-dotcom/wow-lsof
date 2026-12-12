@@ -53,12 +53,10 @@ INSERT IGNORE INTO reserves (id, currency) VALUES (1, 'NTX20');
 
 -- Sesiones activas (cerrar sesion desde otro dispositivo / limpieza horaria)
 CREATE TABLE IF NOT EXISTS active_sessions (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    token_hash VARCHAR(128) NOT NULL,
-    expires_at TIMESTAMP NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_sessions_user (user_id),
+    user_id INT NOT NULL PRIMARY KEY,
+    token_hash CHAR(64) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_sessions_expires (expires_at)
 );
 
@@ -384,6 +382,9 @@ INSERT IGNORE INTO wallet_settings (setting_key, setting_value) VALUES
 -- NO existían en este init_db.sql (tienda y fichas de club).
 -- En una instalación fresca fallaban shop.js y clubs.js.
 -- ============================================================
+-- Sesión activa por usuario (login único por dispositivo): la usa
+-- middlewares/auth.js — la definición principal vive al inicio del archivo.
+
 CREATE TABLE IF NOT EXISTS shop_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
     item_type VARCHAR(20) NOT NULL,          -- 'emote' | 'card_style' | 'gift'

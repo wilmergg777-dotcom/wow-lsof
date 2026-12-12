@@ -25,6 +25,7 @@ const jwt = require('jsonwebtoken');
 const PokerTable = require('./pokerGame');
 // 🔥 CONEXIÓN A BASE DE DATOS
 const db = require('./db');
+const shop = require('./services/shop'); // 🔥 TIENDA: emojis y regalos en mesas reales
 
 const PORT = 3001;
 const PLAYERS_PER_MESA = 9; // 🔥 default global
@@ -250,6 +251,74 @@ io.on('connection', (socket) => {
     socket.join(tableId);
     socketToTable[socket.id] = tableId;
     console.log(`[Poker] ${socket.id} se unió a la sala ${tableId}`);
+  });
+
+  // 🔥 MTT SPORTS: emoji con efecto en mesas REALES — solo si lo compró en la Tienda
+  socket.on('table:emote', async (data) => {
+    const authUser = socket.data.user;
+    if (!authUser || !authUser.id) return socket.emit('errorMsg', 'Debes iniciar sesión para usar emojis');
+
+    const emote = typeof data === 'string' ? data : data?.emote;
+    if (!emote || typeof emote !== 'string' || emote.length > 40) {
+      return socket.emit('errorMsg', 'Emoji inválido');
+    }
+    try {
+      const owned = await shop.ownsEmote(authUser.id, emote);
+      if (!owned) return socket.emit('errorMsg', 'Ese emoji no está en tu inventario. Cómpralo en la Tienda.');
+    } catch (err) {
+      console.error('[Poker][Shop] Error validando emote:', err.message);
+      return;
+    }
+
+    const room = socketToTable[socket.id];
+    if (!room) return;
+    // 🔥 MTT: asiento AUTORITATIVO desde el estado del servidor (el cliente
+    // puede enviar -1 tras una reconexión). El FX se pinta en la silla real.
+    const tbl = activeTables[room];
+    const seatIdx = tbl ? tbl.seats.findIndex(p => p && p.userId === authUser.id) : -1;
+    console.log(`[Poker][Emote] room=${room} tbl=${!!tbl} seatIdx=${seatIdx} userId=${authUser.id} seats=[${tbl ? tbl.seats.map(p => p ? `${p.userId}:${p.username}` : 'null').join(',') : '-'}]`); // 🔍 DEBUG temporal
+    const seat = seatIdx >= 0 ? seatIdx : (Number.isInteger(data?.seat) && data.seat >= 0 ? data.seat : null);
+    io.to(room).emit('table:emote', {
+      userId: authUser.id,
+      username: authUser.username,
+      emote: emote.slice(0, 40),
+      seat,
+      ts: Date.now(),
+    });
+  });
+
+  // 🔥 MTT SPORTS: regalo a la mesa (consume 1 unidad del inventario de la Tienda)
+  socket.on('table:gift', async (data) => {
+    const authUser = socket.data.user;
+    if (!authUser || !authUser.id) return socket.emit('errorMsg', 'Debes iniciar sesión para enviar regalos');
+
+    const gift = typeof data === 'string' ? data : data?.gift;
+    if (!gift || typeof gift !== 'string' || gift.length > 40) {
+      return socket.emit('errorMsg', 'Regalo inválido');
+    }
+    let sent;
+    try {
+      sent = await shop.consumeGift(authUser.id, gift);
+    } catch (err) {
+      console.error('[Poker][Shop] Error consumiendo regalo:', err.message);
+      return socket.emit('errorMsg', err.message || 'No se pudo enviar el regalo');
+    }
+
+    const room = socketToTable[socket.id];
+    if (!room) return;
+    // 🔥 MTT: asiento autoritativo (ver comentario en table:emote)
+    const tbl = activeTables[room];
+    const seatIdx = tbl ? tbl.seats.findIndex(p => p && p.userId === authUser.id) : -1;
+    const seat = seatIdx >= 0 ? seatIdx : (Number.isInteger(data?.seat) && data.seat >= 0 ? data.seat : null);
+    io.to(room).emit('table:gift', {
+      userId: authUser.id,
+      username: authUser.username,
+      gift: sent.icon || '🎁',
+      giftName: sent.name,
+      giftValue: sent.value,
+      seat,
+      ts: Date.now(),
+    });
   });
 
   // 🔥 SEGURIDAD: identidad SIEMPRE del JWT (antes se confiaba en data.userId

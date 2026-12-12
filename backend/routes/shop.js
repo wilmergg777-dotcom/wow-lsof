@@ -52,13 +52,13 @@ router.get('/shop/equipped', verifyToken, async (req, res) => {
     }
 });
 
-// Inventario simple (ids de artículos poseídos)
+// Inventario (artículos poseídos con cantidad — regalos consumibles)
 router.get('/shop/inventory', verifyToken, async (req, res) => {
     try {
         const [rows] = await pool.query(
-            `SELECT si.id, si.item_type, si.name, si.value, si.price_ntx
+            `SELECT si.id, si.item_type, si.name, si.value, si.icon, si.price_ntx, si.consumable, ui.qty
              FROM user_items ui JOIN shop_items si ON si.id = ui.item_id
-             WHERE ui.user_id = ? ORDER BY si.item_type, si.sort_order`,
+             WHERE ui.user_id = ? AND ui.qty > 0 ORDER BY si.item_type, si.sort_order`,
             [req.user.id]
         );
         res.json(rows);

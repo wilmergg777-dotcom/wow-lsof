@@ -711,7 +711,20 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   const [tournamentFinished, setTournamentFinished] = useState(null);
   const [mttInfo, setMttInfo] = useState({ blindLevel: 1, smallBlind: 25, bigBlind: 50 });
 
-  const buyInLimits = table?.buyInLimit?.split(' - ') || ['20', '100'];
+  // 🔥 LÍMITES DE BUY-IN alineados con el SERVIDOR (pokerServer.js TABLE_CONFIGS).
+  // Antes venían del texto de la tarjeta y podían NO coincidir con la validación
+  // real del backend ("Buy-in debe estar entre X y Y") → nadie podía sentarse.
+  // Fuente de verdad: el tableId de la mesa.
+  const TABLE_BUYIN_LIMITS = {
+    'omaha-05-1': [20, 100],
+    'holdem-1-2': [100, 250],
+    'holdem-2-4': [250, 500],
+    'holdem-5-10': [500, 1000],
+    'shortdeck-10-20': [1000, 2000],
+  };
+  const limitsTableId = (tableConfig?.tableId || tableConfig?.tableData?.id || table?.id || '').toString();
+  const limitsFromId = TABLE_BUYIN_LIMITS[limitsTableId];
+  const buyInLimits = limitsFromId || table?.buyInLimit?.split(' - ') || ['20', '100'];
   const minBuyIn = isPractice ? 0 : Number(buyInLimits[0]);
   const maxBuyIn = isPractice ? 400 : Number(buyInLimits[1]);
 
@@ -960,9 +973,12 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     // 🔥 MTT: emojis con efecto — aparecen animados sobre el asiento del que los envía
     socket.on('table:emote', (data) => {
       if (!data?.emote) return;
+      const realSeat = (Number.isInteger(data.seat) && data.seat >= 0)
+        ? data.seat
+        : state.seats.findIndex(p => p?.username === data.username);
       const fx = {
         id: `${data.userId}-${data.ts}`,
-        visualSeat: visualSeatFor(Number.isInteger(data.seat) ? data.seat : state.seats.findIndex(p => p?.username === data.username)),
+        visualSeat: visualSeatFor(realSeat),
         emoji: data.emote,
         username: data.username,
         kind: 'emote',
@@ -973,9 +989,12 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     // 🔥 MTT: regalo enviado a la mesa — vuela al centro + banner para todos
     socket.on('table:gift', (data) => {
       if (!data?.gift) return;
+      const realSeat = (Number.isInteger(data.seat) && data.seat >= 0)
+        ? data.seat
+        : state.seats.findIndex(p => p?.username === data.username);
       const fx = {
         id: `gift-${data.userId}-${data.ts}`,
-        visualSeat: visualSeatFor(Number.isInteger(data.seat) ? data.seat : state.seats.findIndex(p => p?.username === data.username)),
+        visualSeat: visualSeatFor(realSeat),
         emoji: data.gift,
         username: data.username,
         giftName: data.giftName,
@@ -1021,7 +1040,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         const apiBase = isLocal ? 'http://localhost:3000' : '';
         const res = await fetch(`${apiBase}/api/wallet`, { headers: { Authorization: `Bearer ${token}` } });
         const data = await res.json();
-        if (res.ok) setUserBalance(data.balance_ntx);
+        if (res.ok) setUserBalance(Number(data.balance_ntx) || 0);
       };
       fetchBalance();
     }
@@ -1151,7 +1170,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         throw new Error(ack.error || 'No se pudo sentar. Buy-in reembolsado.');
       }
 
-      setUserBalance(data.newBalance);
+      setUserBalance(Number(data.newBalance) || 0);
       setShowBuyInModal(false);
       setIsSpectatorMode(false);
     } catch (err) {
