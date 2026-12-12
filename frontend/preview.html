@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Preview Mesa RoyalBET</title>
+    <style>html, body { margin: 0; padding: 0; background: #0d0f14; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // 🔥 DIAGNÓSTICO: muestra el error de runtime en pantalla (solo preview)
+      window.addEventListener('error', function (e) {
+        var d = document.createElement('pre');
+        d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#7a0b0b;color:#fff;padding:10px;white-space:pre-wrap;font-size:11px;margin:0';
+        d.textContent = 'ERR: ' + ((e.error && e.error.stack) || e.message);
+        (document.body || document.documentElement).appendChild(d);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var d = document.createElement('pre');
+        d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#7a5b0b;color:#fff;padding:10px;white-space:pre-wrap;font-size:11px;margin:0';
+        d.textContent = 'REJ: ' + ((e.reason && e.reason.stack) || e.reason);
+        (document.body || document.documentElement).appendChild(d);
+      });
+    </script>
+    <script type="module" src="/src/preview-main.jsx"></script>
+  </body>
+</html>
