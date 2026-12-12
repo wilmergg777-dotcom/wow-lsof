@@ -153,21 +153,45 @@ const createSoundEngine = () => {
       src.start();
     } catch (e) {}
   };
+  // 🔊 MTT REAL: voces y efectos originales de MTT Sports (/mtt/sounds/*.mp3).
+  // Se reproducen con <audio> clonable (varias voces pueden solaparse); si el
+  // mp3 falla, cada acción conserva su respaldo sintetizado de abajo.
+  const mp3 = (file, vol = 1) => {
+    try {
+      const c = getCtx();
+      const a = new Audio(`${import.meta.env.BASE_URL || '/'}mtt/sounds/${file}`);
+      a.volume = Math.min(1, vol * masterVolume);
+      a.play().catch(() => {});
+      return a;
+    } catch (e) {}
+    return null;
+  };
   return {
     setVolume: (v) => { masterVolume = Math.max(0, Math.min(1, v)); },
+    // 🔊 MTT: voces del anunciante (fold / call / check / bet / raise / all-in)
+    voiceFold:   () => mp3('voice-fold.mp3', 0.9),
+    voiceCall:   () => mp3('voice-call.mp3', 0.9),
+    voiceCheck:  () => mp3('voice-check.mp3', 0.9),
+    voiceBet:    () => mp3('voice-bet.mp3', 0.9),
+    voiceRaise:  () => mp3('voice-raise.mp3', 0.9),
+    voiceAllIn:  () => mp3('voice-allin.mp3', 1),
+    // 🔊 MTT: silla al sentarse + knockout + victoria (efectos reales)
+    sit:         () => mp3('dothit.mp3', 0.8),
+    knockout:    () => mp3('knock-out.mp3', 0.9),
+    knockedOut:  () => mp3('knocked-out.mp3', 1),
     cardDeal:   () => { noise(0.15, 0.15); tone(1200, 0.05, 'triangle', 0.05); },
-    chipBet:    () => { tone(2200, 0.04, 'square', 0.05); tone(2600, 0.04, 'square', 0.05, 0.05); tone(2400, 0.05, 'square', 0.04, 0.10); },
+    chipBet:    () => { mp3('dothit.mp3', 0.7); tone(2200, 0.04, 'square', 0.05); tone(2600, 0.04, 'square', 0.05, 0.05); tone(2400, 0.05, 'square', 0.04, 0.10); },
     turnAlert:  () => { tone(880, 0.15, 'sine', 0.10); tone(1320, 0.20, 'sine', 0.08, 0.18); },
-    win:        () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.35, 'triangle', 0.10, i * 0.10)); },
+    win:        () => { mp3('win.mp3', 1); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.35, 'triangle', 0.10, i * 0.10)); },
     lose:       () => { tone(392, 0.25, 'sine', 0.07); tone(261.63, 0.4, 'sine', 0.07, 0.22); },
-    fold:       () => { noise(0.08, 0.10); },
-    check:      () => { tone(600, 0.08, 'sine', 0.06); },
-    call:       () => { tone(900, 0.07, 'sine', 0.07); tone(700, 0.08, 'sine', 0.05, 0.07); },
+    fold:       () => { mp3('voice-fold.mp3', 0.9); noise(0.08, 0.10); },
+    check:      () => { mp3('voice-check.mp3', 0.9); },
+    call:       () => { mp3('voice-call.mp3', 0.9); tone(900, 0.07, 'sine', 0.07); tone(700, 0.08, 'sine', 0.05, 0.07); },
     click:      () => { tone(1000, 0.04, 'square', 0.04); },
-    allIn:      () => { [400, 500, 600, 700, 800, 900].forEach((f, i) => tone(f, 0.12, 'sawtooth', 0.07, i * 0.04)); },
+    allIn:      () => { mp3('voice-allin.mp3', 1); [400, 500, 600, 700, 800, 900].forEach((f, i) => tone(f, 0.12, 'sawtooth', 0.07, i * 0.04)); },
     levelUp:    () => { [659.25, 783.99, 987.77].forEach((f, i) => tone(f, 0.22, 'triangle', 0.09, i * 0.12)); },
     timeWarn:   () => { tone(1400, 0.06, 'square', 0.07); },
-    eliminated: () => { [440, 349.23, 261.63].forEach((f, i) => tone(f, 0.3, 'sawtooth', 0.08, i * 0.16)); },
+    eliminated: () => { mp3('knocked-out.mp3', 1); [440, 349.23, 261.63].forEach((f, i) => tone(f, 0.3, 'sawtooth', 0.08, i * 0.16)); },
   };
 };
 
@@ -261,8 +285,9 @@ const PlayingCard = ({ cardString, width = '100px', height = '140px', style = {}
     if (suit === 'h') suit = '♥';
     if (suit === 'd') suit = '♦';
     if (suit === 'c') suit = '♣';
-    // 🔥 MTT: cartas coloreadas por PALO (♣ verde, ♦ azul, ♥ rojo, ♠ oscuro)
-    const suitColor = { '♠': '#1f2937', '♥': '#d32f2f', '♦': '#2563eb', '♣': '#15803d' }[suit] || '#111';
+    // 🔥 MTT (capturas 12-dic): cartas coloreadas por PALO — ♣ verde, ♦ azul,
+    // ♥ rojo, ♠ negro. Rank GIGANTE abajo-centro y palo arriba-centro.
+    const suitColor = { '♠': '#232838', '♥': '#e05252', '♦': '#3b82f6', '♣': '#2e9e4f' }[suit] || '#111';
     color = skin.textColor || suitColor;
   }
 
@@ -270,14 +295,23 @@ const PlayingCard = ({ cardString, width = '100px', height = '140px', style = {}
   const fontSizeSuit = isTiny ? '0.45rem' : (isSmall ? '0.58rem' : '1.05rem');
   const padding = isTiny ? '1px' : (isSmall ? '2px 3px' : '5px 7px');
 
+  // 🔥 MTT REAL: el dorso rojo ornamental de MTT solo reemplaza al estilo
+  // "Clásico"; los estilos comprados en la Tienda conservan su diseño.
+  const useMttBack = (styleKey || ACTIVE_CARD_STYLE) === 'clasico';
   const backFaceStyle = {
     position: 'absolute', width: '100%', height: '100%',
     backfaceVisibility: 'hidden',
     WebkitBackfaceVisibility: 'hidden',
     transform: 'rotateY(0deg)',
     background: skin.back,
+    ...(useMttBack ? {
+      backgroundImage: `url(${import.meta.env.BASE_URL || '/'}mtt/img/card-back.png)`,
+      backgroundSize: '100% 100%',
+      backgroundRepeat: 'no-repeat',
+      backgroundColor: 'transparent',
+      border: '1px solid rgba(120, 30, 30, 0.9)',
+    } : {}),
     borderRadius: radius,
-    border: `1px solid ${skin.border}`,
     boxShadow: '0 6px 12px rgba(0,0,0,0.8)',
     display: 'flex', justifyContent: 'center', alignItems: 'center',
   };
@@ -320,14 +354,17 @@ const PlayingCard = ({ cardString, width = '100px', height = '140px', style = {}
           <div style={frontFaceStyle}>
             {cardString && (
               <>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1 }}>
-                  <span style={{ fontSize: fontSizeRank, fontWeight: '900' }}>{rank}</span>
-                  <span style={{ fontSize: fontSizeSuit }}>{suit}</span>
-                </div>
-                {/* pips inferiores ELIMINADOS: estilo GoP — solo rank+suit
-                    arriba-izquierda + figura central */}
-                {!isTiny && (
-                  <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontSize: isSmall ? '1.15rem' : '2.9rem', opacity: 0.85 }}>{suit}</div>
+                {isTiny ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1 }}>
+                    <span style={{ fontSize: fontSizeRank, fontWeight: '900' }}>{rank}</span>
+                    <span style={{ fontSize: fontSizeSuit }}>{suit}</span>
+                  </div>
+                ) : (
+                  /* 🔥 MTT (capturas 12-dic): palo ARRIBA-centro + rank GIGANTE abajo */
+                  <>
+                    <div style={{ alignSelf: 'center', marginTop: isSmall ? '1px' : '3px', fontSize: isSmall ? '0.85rem' : '1.3rem', lineHeight: 1, opacity: 0.95 }}>{suit}</div>
+                    <div style={{ alignSelf: 'center', marginBottom: isSmall ? '1px' : '2px', fontSize: isSmall ? '1.5rem' : '2.4rem', fontWeight: '900', lineHeight: 0.82, letterSpacing: '-1px' }}>{rank}</div>
+                  </>
                 )}
               </>
             )}
@@ -344,21 +381,20 @@ const PlayingCard = ({ cardString, width = '100px', height = '140px', style = {}
 // de fichas abajo" que se tapaba con las cartas comunitarias.
 // ============================================================
 const PotDisplay = ({ amount, isMobile }) => {
+  // 🔥 MTT: pilas con la ficha REAL de MTT (chip-vector.png) al lado del bote
   const chipCount = Math.min(12, Math.max(1, Math.floor(amount / 10)));
-  const colors = ['#e53935', '#1e88e5', '#43a047', '#fdd835'];
   const rows = [];
   for (let start = 0; start < chipCount; start += 6) {
     rows.push(Array.from({ length: Math.min(6, chipCount - start) }, (_, k) => {
       const i = start + k;
       return (
-        <div key={i} style={{
-          width: '16px', height: '16px', borderRadius: '50%',
-          background: colors[i % colors.length],
-          border: '2px dashed #fff',
-          boxShadow: '0 2px 4px rgba(0,0,0,0.8), inset 0 0 4px rgba(0,0,0,0.4)',
-          marginLeft: k > 0 ? '-9px' : '0',
-          zIndex: k, position: 'relative',
-        }} />
+        <img key={i} src={`${import.meta.env.BASE_URL || '/'}mtt/img/chip-vector.png`} alt=""
+          style={{
+            width: '15px', height: '15px',
+            marginLeft: k > 0 ? '-8px' : '0',
+            zIndex: k, position: 'relative',
+            filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.8))',
+          }} />
       );
     }));
   }
@@ -366,9 +402,9 @@ const PotDisplay = ({ amount, isMobile }) => {
     <div style={{
       display: 'flex', alignItems: 'center', gap: isMobile ? '6px' : '10px',
       flexDirection: isMobile ? 'column' : 'row',
-      background: 'linear-gradient(180deg, rgba(17,17,17,0.97), rgba(10,10,10,0.97))',
+      background: 'rgba(22, 24, 30, 0.92)',
       padding: isMobile ? '4px 18px' : '5px 16px',
-      borderRadius: isMobile ? '16px' : '18px', border: '1px solid rgba(245,230,99,0.45)',
+      borderRadius: isMobile ? '16px' : '18px', border: '1px solid rgba(255,255,255,0.14)',
       boxShadow: '0 4px 10px rgba(0,0,0,0.8)',
     }}>
       {/* 🔥 CLUBGG (refs 4-dic): en móvil el pot es una píldora vertical
@@ -380,13 +416,14 @@ const PotDisplay = ({ amount, isMobile }) => {
           ))}
         </div>
       )}
+      {/* 🔥 MTT (capturas 12-dic): "Pot:" en blanco y el MONTO en amarillo */}
       {isMobile ? (
         <>
           <span style={{ color: '#9fb3c8', fontWeight: 'bold', fontSize: '0.6rem', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>Bote total</span>
           <span style={{ color: '#F5E663', fontWeight: '900', fontSize: '0.95rem', whiteSpace: 'nowrap', marginTop: '-3px' }}>{amount}</span>
         </>
       ) : (
-        <span style={{ color: '#F5E663', fontWeight: 'bold', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>Pot: {amount}</span>
+        <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{amount}</span></span>
       )}
     </div>
   );
@@ -398,42 +435,41 @@ const PotDisplay = ({ amount, isMobile }) => {
 const ChipStack = ({ amount, small = false, showLabel = true }) => {
   if (amount <= 0) return null;
 
-  const chipCount = Math.min(small ? 5 : 8, Math.max(1, Math.floor(amount / 10)));
-  const colors = ['#e53935', '#1e88e5', '#43a047', '#fdd835'];
-  const chipSize = small ? '20px' : '26px';
+  // 🔥 MTT (capturas 12-dic): fichas REALES de MTT (azul/dorada, chip-vector.png)
+  // apiladas en línea + UNA píldora oscura con el monto en blanco debajo.
+  const chipCount = Math.min(small ? 3 : 4, Math.max(1, Math.round(amount / 50) || 1));
+  const chipSize = small ? '18px' : '26px';
 
   const chips = [];
   for (let i = 0; i < chipCount; i++) {
     chips.push(
-      <div key={i} style={{
-        width: chipSize, height: chipSize,
-        borderRadius: '50%',
-        background: colors[i % colors.length],
-        border: small ? '2px dashed #fff' : '3px dashed #fff',
-        boxShadow: '0 4px 8px rgba(0,0,0,0.8), inset 0 0 6px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,0,0,0.3)',
-        marginTop: i > 0 ? `-${small ? '15px' : '20px'}` : '0',
-        position: 'relative',
-        zIndex: i
-      }} />
+      <img key={i} src={`${import.meta.env.BASE_URL || '/'}mtt/img/chip-vector.png`} alt=""
+        style={{
+          width: chipSize, height: chipSize,
+          marginTop: i > 0 ? `-${small ? '12px' : '17px'}` : '0',
+          position: 'relative',
+          zIndex: i,
+          filter: 'drop-shadow(0 3px 4px rgba(0,0,0,0.7))',
+        }} />
     );
   }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'none', animation: 'popIn 0.3s ease-out' }}>
-      <div style={{ display: 'flex', flexDirection: 'column-reverse', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {chips}
       </div>
       {showLabel && (
         <div style={{
-          background: 'linear-gradient(180deg, rgba(20,20,20,0.95), rgba(0,0,0,0.95))',
-          color: '#fdd835',
+          background: 'rgba(22, 24, 30, 0.92)',
+          color: '#fff',
           padding: small ? '1px 8px' : '2px 10px',
           borderRadius: '12px',
           fontSize: small ? '0.72rem' : '0.85rem',
           fontWeight: '900',
-          marginTop: '5px',
-          border: '1px solid #fdd835',
-          boxShadow: '0 2px 6px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.1)',
+          marginTop: '4px',
+          border: '1px solid rgba(255,255,255,0.12)',
+          boxShadow: '0 2px 6px rgba(0,0,0,0.9)',
           whiteSpace: 'nowrap'
         }}>
           {amount}
@@ -588,6 +624,29 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   });
   const [myCards, setMyCards] = useState([]);
   const [mySocketId, setMySocketId] = useState(null);
+
+  // 🔥 MTT: efecto de SENTARSE — detecta asientos que pasan de vacío → ocupado
+  // (bounce-in real de MTT + aro teal + sonido de silla). vive por asiento VISUAL.
+  const prevOccupiedRef = useRef([]);
+  const [sitFxSeats, setSitFxSeats] = useState({});
+  useEffect(() => {
+    const occ = state.seats.map(p => !!p);
+    const prevOcc = prevOccupiedRef.current;
+    prevOccupiedRef.current = occ;
+    if (prevOcc.length === 0) return; // primera carga: sin efecto
+    const total = state.seats.length;
+    const base = offsetRef.current;
+    const newly = {};
+    occ.forEach((o, i) => { if (o && !prevOcc[i]) newly[(i - base + total) % total] = Date.now(); });
+    if (!Object.keys(newly).length) return;
+    setSitFxSeats(prev => ({ ...prev, ...newly }));
+    if (soundEnabledRef.current && isFocusedRef.current) {
+      try { soundEngineRef.current?.sit(); } catch (e) {}
+    }
+    Object.keys(newly).forEach(k => setTimeout(() => {
+      setSitFxSeats(prev => { const n = { ...prev }; delete n[k]; return n; });
+    }, 1700));
+  }, [state.seats]);
 
   // 🔥 REGLAS: tipo de juego de la mesa (holdem | omaha | shortdeck). Lo manda
   // el estado público del motor; Omaha reparte 4 cartas en mano y exige usar
@@ -810,17 +869,40 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     }
 
     if (soundEnabled && eng) {
+      // 🔊 MTT REAL: detectar QUÉ acción hizo cada jugador (subió, igualó, pasó,
+      // all-in) comparando las apuestas asiento por asiento con la mano anterior.
+      const prevBets = prev.seatBets || [];
+      const seatBets = state.seats.map(p => p?.currentBet || 0);
+      let actedVoice = null;
+      for (let i = 0; i < state.seats.length; i++) {
+        const p = state.seats[i];
+        if (!p || p.socketId === mySocketId) continue;
+        const diff = seatBets[i] - (prevBets[i] || 0);
+        if (diff > 0.0001) {
+          const bb = state.bigBlind || 1;
+          actedVoice = diff >= bb * 1.5 ? 'raise' : 'bet';  // subida fuerte = Raise
+          break;
+        }
+      }
       // Cartas comunitarias nuevas
       if (state.communityCards.length > prev.communityCount) {
         const diff = state.communityCards.length - prev.communityCount;
         for (let i = 0; i < diff; i++) setTimeout(() => eng.cardDeal(), i * 120);
       }
-      // Fichas apostadas
-      if (totalBets > prev.totalBets + 0.01) eng.chipBet();
-      // 🔊 NUEVO: alguien pasó (fold)
-      if (foldedCount > prev.foldedCount) eng.fold();
-      // 🔊 NUEVO: alguien se fue all-in
-      if (allInCount > prev.allInCount) eng.allIn();
+      // Fichas apostadas (fichas reales + voz Bet/Raise del anunciante)
+      if (totalBets > prev.totalBets + 0.01) {
+        eng.chipBet();
+        if (actedVoice === 'raise') eng.voiceRaise();
+        else if (actedVoice === 'bet') eng.voiceBet();
+      }
+      // 🔊 MTT: el que pasa → voz "Fold"
+      if (foldedCount > prev.foldedCount) eng.voiceFold();
+      // 🔊 MTT: el que se va all-in → voz "All-in"
+      if (allInCount > prev.allInCount) eng.voiceAllIn();
+      // 🔊 MTT: el turno cambió sin apuestas nuevas → voz "Check"
+      if (!actedVoice && state.currentTurn && prev.currentTurn && state.currentTurn !== prev.currentTurn && totalBets <= prev.totalBets + 0.01 && foldedCount === prev.foldedCount) {
+        eng.voiceCheck();
+      }
       // Es mi turno
       if (myTurnStarted) eng.turnAlert();
       // Showdown: fanfarria SI gano, tono descendente si no (🔥 FIX del bug que sonaba igual)
@@ -829,6 +911,12 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         const iWin = winners.some(w => w.username === user.username);
         if (iWin) eng.win();
         else eng.lose();
+      }
+      // 🔊 MTT: knockout — un jugador quedó a 0 tras haber tenido fichas
+      for (let i = 0; i < state.seats.length; i++) {
+        const p = state.seats[i];
+        const was = prev.seatChips?.[i] || 0;
+        if (p && was > 0 && p.chips <= 0) eng.knockout();
       }
     }
 
@@ -839,6 +927,8 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       phase: state.phase,
       foldedCount,
       allInCount,
+      seatBets: state.seats.map(p => p?.currentBet || 0),
+      seatChips: state.seats.map(p => p?.chips || 0),
     };
   }, [state, mySocketId, soundEnabled, showdownData, user.username]);
 
@@ -1219,6 +1309,9 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   const isBroke = me && me.chips === 0 && !isHandInProgress;
   const isBettingPhase = state.seats.some(p => p !== null && p.currentBet > 0);
   const offset = mySeatIndex !== -1 ? mySeatIndex : 0;
+  // 🔥 MTT: espejo del offset para los efectos (ref legible dentro de efectos)
+  const offsetRef = useRef(0);
+  useEffect(() => { offsetRef.current = offset; }, [offset]);
   const iAmWinner = isShowdown && showdownData?.winners?.some(w => w.username === user.username);
   // 🔊 MTT: sonido de victoria/derrota al mostrar el showdown (clon de MTT Sports)
   useEffect(() => {
@@ -1266,8 +1359,14 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   return (
     <div
       className={animationsEnabled ? '' : 'no-animations'}
-      style={{ height: '100vh', width: '100vw', backgroundColor: '#0d0f14', display: 'flex', flexDirection: 'column', overflow: 'hidden', fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif', position: 'relative', backgroundImage: 'radial-gradient(circle at center, #1a1f2e 0%, #0d0f14 100%)' }}
+      style={{ height: '100vh', width: '100vw', backgroundColor: '#26282e', display: 'flex', flexDirection: 'column', overflow: 'hidden', fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif', position: 'relative', backgroundImage: 'radial-gradient(circle at 50% 42%, #3a3d45 0%, #2b2d34 52%, #1e1f26 100%)' }}
     >
+      {/* 🔥 MTT: textura de tela oscura del fondo de la sala */}
+      <div style={{
+        position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0,
+        backgroundImage: `url(${import.meta.env.BASE_URL || '/'}mtt/img/rail-texture.png)`,
+        backgroundSize: '420px', opacity: 0.35, mixBlendMode: 'overlay',
+      }} />
 
       {/* 🔥 BARRA DE TIEMPO EN EL BORDE SUPERIOR 🔥 */}
       {isMyTurn && (
@@ -1317,6 +1416,30 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
           55%  { transform: scale(1.15); opacity: 1; }
           100% { transform: scale(1); opacity: 1; }
         }
+        /* 🔥 MTT REAL (MttTable.css): bounce-in exacto de MTT — se dispara al
+           SENTARSE un jugador nuevo en la mesa */
+        @keyframes mttBounceIn {
+          0%   { opacity: 0; transform: scale3d(.3, .3, .3); }
+          20%  { transform: scale3d(1.1, 1.1, 1.1); }
+          40%  { transform: scale3d(.9, .9, .9); }
+          60%  { opacity: 1; transform: scale3d(1.03, 1.03, 1.03); }
+          80%  { transform: scale3d(.97, .97, .97); }
+          100% { opacity: 1; transform: scale3d(1, 1, 1); }
+        }
+        /* 🔥 MTT: aro teal que pulsa una vez sobre el asiento que se acaba de ocupar */
+        @keyframes mttSitGlow {
+          0%   { box-shadow: 0 0 0 0 rgba(64, 224, 208, 0.85), 0 0 22px rgba(64, 224, 208, 0.6); }
+          100% { box-shadow: 0 0 0 16px rgba(64, 224, 208, 0), 0 0 0 rgba(64, 224, 208, 0); }
+        }
+        /* 🔥 MTT (panel de acciones): slider con AGARRADERA BLANCA tipo píldora */
+        .mtt-slider { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 6px; background: linear-gradient(180deg, #14161b, #1d2027); outline: none; border: 1px solid rgba(255,255,255,0.08); }
+        .mtt-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 38px; height: 26px; border-radius: 9px; background: linear-gradient(180deg, #f7f8fa, #d9dbdf); border: none; box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 0 #fff; cursor: pointer; }
+        .mtt-slider::-moz-range-thumb { width: 38px; height: 26px; border-radius: 9px; background: linear-gradient(180deg, #f7f8fa, #d9dbdf); border: none; box-shadow: 0 3px 6px rgba(0,0,0,0.55); cursor: pointer; }
+        .mtt-slider:disabled::-webkit-slider-thumb { background: linear-gradient(180deg, #5a5e66, #3a3d43); cursor: not-allowed; }
+        /* 🔥 MTT: botones de sizing (2BB..6BB / All-In) */
+        .mtt-sizing { background: #26282e; color: #e8eaee; border: 1px solid rgba(255,255,255,0.10); border-radius: 8px; font-weight: 600; cursor: pointer; padding: 7px 0; transition: background 0.15s; }
+        .mtt-sizing:hover:enabled { background: #30333b; }
+        .mtt-sizing:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .no-animations * { animation: none !important; }
 
@@ -1513,41 +1636,59 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         {/* 🔥 MÓVIL: mesa fluida que ocupa la pantalla (sin transform:scale hack) */}
         <div className="table-wrapper" style={{ position: 'relative', ...(isMobile ? { width: '94vw', maxWidth: '520px', height: 'min(58vh, 440px)' } : { width: 'min(1000px, 94vw)', height: 'min(550px, calc(100vh - 230px))' }) }}>
 
-          {/* FONDO DE LA MESA ESTILO CASINO VINTAGE */}
+          {/* 🔥 MTT (capturas 12-dic): mesa idéntica a MTT Sports — rail ANTRACITA
+              con textura de fieltro oscuro, paño VERDE con luz radial, doble logo
+              de marca de agua, texto de la sala al centro y mazo rojo del dealer */}
           <div style={{
             position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-            background: 'linear-gradient(180deg, #5c3a1f 0%, #3a220e 50%, #1e1208 100%)',
+            background: 'linear-gradient(180deg, #2b2e35 0%, #20222a 55%, #17181e 100%)',
             borderRadius: isMobile ? '160px' : '275px',
-            border: isMobile ? '5px solid #1a0f04' : '8px solid #1a0f04',
-            boxShadow: '0 40px 80px rgba(0,0,0,1), 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(0,0,0,0.6)'
+            border: isMobile ? '5px solid #101116' : '8px solid #101116',
+            boxShadow: '0 40px 80px rgba(0,0,0,1), 0 10px 30px rgba(0,0,0,0.8), inset 0 2px 3px rgba(255,255,255,0.10), inset 0 -6px 14px rgba(0,0,0,0.65)'
           }}>
+            {/* Textura de fieltro del rail (textura real de MTT: rail-texture.png) */}
+            <div style={{
+              position: 'absolute', inset: 0, borderRadius: 'inherit',
+              backgroundImage: `url(${import.meta.env.BASE_URL || '/'}mtt/img/rail-texture.png)`,
+              backgroundSize: '340px', opacity: 0.5, mixBlendMode: 'overlay',
+              pointerEvents: 'none',
+            }} />
             <div style={{
               width: '100%', height: '100%',
-              background: 'linear-gradient(180deg, #8b5a2b 0%, #6b4520 100%)',
+              background: 'linear-gradient(180deg, #34373f 0%, #24262e 100%)',
               borderRadius: isMobile ? '154px' : '267px',
               padding: isMobile ? '4px' : '6px',
               boxSizing: 'border-box',
+              position: 'relative',
             }}>
+              {/* Línea de acento dorada fina entre rail y paño (detalle MTT) */}
               <div style={{
                 width: '100%', height: '100%',
-                // 🔥 VISUAL: el paño cambia de tinte según la variante (Omaha azul,
-                // Short Deck púrpura, Hold'em verde clásico) para distinguir salas de un vistazo
-                background: isOmaha
-                  ? 'radial-gradient(ellipse at center, #1e5a8a 0%, #123c5e 40%, #0a2540 100%)'
-                  : (isShortDeck
-                    ? 'radial-gradient(ellipse at center, #4a2470 0%, #35185a 40%, #1d0d33 100%)'
-                    : 'radial-gradient(ellipse at center, #2e7d32 0%, #1b5e20 40%, #0d3b13 100%)'),
                 borderRadius: isMobile ? '150px' : '260px',
-                boxShadow: 'inset 0 0 100px rgba(0,0,0,0.75), inset 0 0 30px rgba(0,0,0,0.5)',
-                border: '2px solid rgba(0,0,0,0.3)',
+                border: '1.5px solid rgba(212,175,55,0.35)',
+                background: isOmaha
+                  ? 'radial-gradient(ellipse at center, #2b6fae 0%, #1a4a7d 45%, #0d2c50 100%)'
+                  : (isShortDeck
+                    ? 'radial-gradient(ellipse at center, #5b3a8e 0%, #3c2568 45%, #1d1035 100%)'
+                    : 'radial-gradient(ellipse at center, #3a9c68 0%, #256d45 45%, #145233 100%)'),
+                boxShadow: 'inset 0 0 100px rgba(0,0,0,0.55), inset 0 0 26px rgba(0,0,0,0.4), inset 0 4px 16px rgba(255,255,255,0.10)',
                 position: 'relative',
                 overflow: 'hidden'
               }}>
+                {/* Textura del paño (patrón real de MTT con palos, baja opacidad) */}
                 <div style={{
-                  position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-                  backgroundImage: 'radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px)',
-                  backgroundSize: '4px 4px',
-                  opacity: 0.6,
+                  position: 'absolute', inset: 0,
+                  backgroundImage: `url(${import.meta.env.BASE_URL || '/'}mtt/img/felt-pattern.png)`,
+                  backgroundSize: '520px', opacity: 0.18, mixBlendMode: 'overlay',
+                  pointerEvents: 'none',
+                }} />
+                {/* 🔥 VISUAL: haz de luz del dealer hacia el centro (como MTT) */}
+                <div style={{
+                  position: 'absolute', top: '-6%', left: '50%', transform: 'translateX(-50%)',
+                  width: isMobile ? '42%' : '30%', height: '62%',
+                  background: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 55%, transparent 100%)',
+                  clipPath: 'polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%)',
+                  pointerEvents: 'none', opacity: 0.55,
                 }} />
                 {/* 🔥 VISUAL: halo suave detrás de las cartas comunitarias */}
                 <div style={{
@@ -1557,13 +1698,46 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                   background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.035) 45%, transparent 70%)',
                   pointerEvents: 'none'
                 }} />
-                <h1 style={{
-                  margin: 0, color: 'rgba(255,255,255,0.05)', fontSize: isMobile ? '2.2rem' : '5rem',
-                  fontStyle: 'italic', fontWeight: '900', letterSpacing: isMobile ? '4px' : '10px',
-                  position: 'absolute', top: '50%', left: '50%',
-                  transform: 'translate(-50%, -50%)', userSelect: 'none', whiteSpace: 'nowrap',
-                  textShadow: '0 2px 4px rgba(0,0,0,0.3)'
-                }}>RoyalBET</h1>
+                {/* 🔥 MTT: doble logo de marca de agua (izquierda y derecha del centro) */}
+                {[{ left: '13%' }, { right: '13%' }].map((pos, i) => (
+                  <div key={i} style={{
+                    position: 'absolute', top: '38%', ...pos,
+                    color: 'rgba(255,255,255,0.13)', textAlign: 'center',
+                    fontWeight: '900', fontStyle: 'italic',
+                    fontSize: isMobile ? '1.5rem' : '3.2rem', lineHeight: 0.95,
+                    letterSpacing: isMobile ? '2px' : '6px', userSelect: 'none', pointerEvents: 'none',
+                    textShadow: '0 2px 6px rgba(0,0,0,0.25)', whiteSpace: 'nowrap',
+                  }}>
+                    ROYALBET<br />
+                    <span style={{ fontSize: isMobile ? '1rem' : '2rem', letterSpacing: isMobile ? '5px' : '12px', fontWeight: '700' }}>SPORTS</span>
+                  </div>
+                ))}
+                {/* 🔥 MTT: texto de la sala al centro (Players / Blinds / mesa) */}
+                <div style={{
+                  position: 'absolute', top: '52%', left: '50%', transform: 'translate(-50%, -50%)',
+                  textAlign: 'center', color: 'rgba(9, 44, 26, 0.55)',
+                  fontWeight: 'bold', userSelect: 'none', pointerEvents: 'none', whiteSpace: 'nowrap',
+                }}>
+                  <div style={{ fontSize: isMobile ? '0.6rem' : '0.85rem' }}>Players {SEAT_COUNT} - Max</div>
+                  <div style={{ fontSize: isMobile ? '0.6rem' : '0.85rem' }}>Blinds: {state.smallBlind}/{state.bigBlind}</div>
+                  <div style={{ fontSize: isMobile ? '0.72rem' : '1.05rem' }}>{gameTypeLabel.replace(' · 4 cartas', '')} {state.smallBlind}/{state.bigBlind} {isTournament ? 'MTT' : 'NTX-20'}</div>
+                </div>
+                {/* 🔥 MTT: mazo rojo del dealer (dorso real) a la derecha de la línea superior */}
+                <div style={{
+                  position: 'absolute', top: isMobile ? '9%' : '8%', left: '58%',
+                  display: 'flex', zIndex: 4, pointerEvents: 'none',
+                }}>
+                  {[2, 1, 0].map(i => (
+                    <div key={i} style={{
+                      width: isMobile ? '26px' : '42px', height: isMobile ? '36px' : '58px',
+                      marginLeft: i > 0 ? `-${isMobile ? '22px' : '36px'}` : 0,
+                      backgroundImage: `url(${import.meta.env.BASE_URL || '/'}mtt/img/card-back.png)`,
+                      backgroundSize: '100% 100%',
+                      borderRadius: '4px',
+                      boxShadow: '0 3px 8px rgba(0,0,0,0.6)',
+                    }} />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -1724,10 +1898,40 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
             return (
               <div key={visualIndex}>
 
-                {/* ASIENTO */}
-                <div style={{ position: 'absolute', ...pos, zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                {/* ASIENTO — 🔥 MTT: bounce-in real al sentarse un jugador */}
+                <div
+                  style={{
+                    position: 'absolute', ...pos, zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center',
+                    animation: sitFxSeats[visualIndex] && animationsEnabled ? 'mttBounceIn 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both' : undefined,
+                  }}
+                >
                   {player ? (
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: player.status === 'folded' ? 0.4 : 1, transition: 'all 0.2s' }}>
+
+                      {/* 🔥 MTT (capturas 12-dic): píldora de ACCIÓN/POSICIÓN encima
+                          del asiento — Fold / Check / All-In / Small Blind / Big Blind */}
+                      {(() => {
+                        let pill = null;
+                        if (player.status === 'folded') pill = { t: 'Fold', c: '#e8eaee' };
+                        else if (player.status === 'all-in') pill = { t: 'All-In', c: '#ff5c5c' };
+                        else if (isHandInProgress && state.communityCards.length === 0 && player.currentBet > 0) {
+                          const total = state.seats.length;
+                          const sbIdx = (state.dealerIndex + 1) % total;
+                          const bbIdx = (state.dealerIndex + 2) % total;
+                          if (realIndex === sbIdx) pill = { t: 'Small Blind', c: '#e8eaee' };
+                          else if (realIndex === bbIdx) pill = { t: 'Big Blind', c: '#e8eaee' };
+                        }
+                        if (!pill) return null;
+                        return (
+                          <div style={{
+                            position: 'absolute', top: '-24px', left: '50%', transform: 'translateX(-50%)', zIndex: 24,
+                            background: 'rgba(14, 16, 20, 0.92)', border: pill.t === 'All-In' ? '1px solid rgba(255,92,92,0.5)' : '1px solid rgba(255,255,255,0.14)',
+                            color: pill.c, fontWeight: 'bold', fontSize: isMobile ? '0.6rem' : '0.78rem',
+                            padding: '2px 12px', borderRadius: '14px', whiteSpace: 'nowrap',
+                            boxShadow: '0 4px 10px rgba(0,0,0,0.6)',
+                          }}>{pill.t}</div>
+                        );
+                      })()}
 
                       {/* 🔥 RANURA DEL ASIENTO (5-dic tarde): abanico EN LUGAR del
                           avatar mientras haya cartas — mías reveladas, rivales
@@ -1759,16 +1963,27 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                           <>
                             <div style={{
                               width: isMobile ? '44px' : '64px', height: isMobile ? '44px' : '64px', borderRadius: '50%', background: '#111',
-                              border: isWinner ? '3px solid #e2b04a' : (isTurn ? '3px solid #7CFF00' : '3px solid #333'),
+                              // 🔥 MTT (capturas 12-dic): anillo VERDE NEÓN para rivales,
+                              // DORADO para MÍ cuando es mi turno
+                              border: isWinner ? '3px solid #e2b04a' : (isTurn ? `3px solid ${isMe ? '#e2b04a' : '#7CFF00'}` : '3px solid #26282e'),
                               display: 'flex', justifyContent: 'center', alignItems: 'center',
-                              boxShadow: isWinner ? '0 0 25px rgba(226, 176, 74, 0.8)' : (isTurn ? '0 0 20px #7CFF00' : '0 10px 20px rgba(0,0,0,0.9)'),
-                              position: 'relative', overflow: 'hidden', zIndex: 2
+                              boxShadow: isWinner ? '0 0 25px rgba(226, 176, 74, 0.8)' : (isTurn ? `0 0 20px ${isMe ? '#e2b04a' : '#7CFF00'}` : '0 10px 20px rgba(0,0,0,0.9)'),
+                              position: 'relative', overflow: 'hidden', zIndex: 2,
+                              animation: sitFxSeats[visualIndex] && animationsEnabled ? 'mttSitGlow 1.2s ease-out 1' : undefined,
                             }}>
                               <img src={avatarUrl} alt="avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                              {/* 🔥 MTT: contador de segundos DENTRO del avatar en turno */}
+                              {isTurn && !seatShowsFan && (
+                                <div style={{
+                                  position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                  background: 'rgba(0,0,0,0.45)', color: '#fff', fontWeight: '900',
+                                  fontSize: isMobile ? '1.05rem' : '1.5rem', textShadow: '0 2px 5px rgba(0,0,0,0.9)', zIndex: 4,
+                                }}>{turnTime}</div>
+                              )}
                             </div>
                             {isTurn && !isShowdown && (
                               <svg style={{ position: 'absolute', top: '-5px', left: '-5px', width: isMobile ? '54px' : '74px', height: isMobile ? '54px' : '74px', transform: 'rotate(-90deg)', zIndex: 3 }}>
-                                <circle cx={isMobile ? 27 : 37} cy={isMobile ? 27 : 37} r={isMobile ? 24 : 33} stroke="#7CFF00" strokeWidth="4" fill="none" strokeDasharray={isMobile ? 151 : 207} strokeDashoffset={(isMobile ? 151 : 207) - (turnTime / 50) * (isMobile ? 151 : 207)} style={{ transition: 'stroke-dashoffset 1s linear', filter: 'drop-shadow(0 0 5px #7CFF00)' }} />
+                                <circle cx={isMobile ? 27 : 37} cy={isMobile ? 27 : 37} r={isMobile ? 24 : 33} stroke={isMe ? '#e2b04a' : '#7CFF00'} strokeWidth="4" fill="none" strokeDasharray={isMobile ? 151 : 207} strokeDashoffset={(isMobile ? 151 : 207) - (turnTime / 50) * (isMobile ? 151 : 207)} style={{ transition: 'stroke-dashoffset 1s linear', filter: `drop-shadow(0 0 5px ${isMe ? '#e2b04a' : '#7CFF00'})` }} />
                               </svg>
                             )}
                           </>
@@ -1781,11 +1996,11 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                         )}
                       </div>
 
-                      {/* Caja de Nombre y Fichas — SIEMPRE debajo de la ranura,
-                          en los 9 asientos por igual (móvil y escritorio) */}
-                      <div style={{ order: 1, background: '#0B1220', color: '#fff', fontSize: isMobile ? '0.58rem' : '0.78rem', padding: isMobile ? '2px 6px' : '3px 9px', borderRadius: isMobile ? '6px' : '8px', marginTop: isMobile ? '-8px' : '-10px', width: 'auto', minWidth: isMobile ? '54px' : '76px', textAlign: 'center', border: isTurn ? '1px solid #7CFF00' : '1px solid #333', zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: isTurn ? '0 0 12px rgba(124,255,0,0.35)' : '0 4px 8px rgba(0,0,0,0.8)' }}>
-                        <span className={isTurn ? 'seat-name-turn' : undefined} style={{ fontWeight: 'bold', color: isTurn ? '#fff' : '#ccc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: isMobile ? '52px' : '72px' }}>{player.username}</span>
-                        <span style={{ color: '#F5E663', fontWeight: '900', fontSize: isMobile ? '0.66rem' : '0.9rem' }}>{player.chips}</span>
+                      {/* Caja de Nombre y Fichas — 🔥 MTT (capturas 12-dic): píldora
+                          negra translúcida, nombre blanco y STACK en AMARILLO */}
+                      <div style={{ order: 1, background: 'rgba(12, 13, 17, 0.88)', color: '#fff', fontSize: isMobile ? '0.58rem' : '0.78rem', padding: isMobile ? '2px 6px' : '3px 9px', borderRadius: isMobile ? '6px' : '8px', marginTop: isMobile ? '-8px' : '-10px', width: 'auto', minWidth: isMobile ? '54px' : '76px', textAlign: 'center', border: isTurn ? `1px solid ${isMe ? '#e2b04a' : 'rgba(124,255,0,0.7)'}` : '1px solid rgba(255,255,255,0.10)', zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 4px 8px rgba(0,0,0,0.8)' }}>
+                        <span className={isTurn ? 'seat-name-turn' : undefined} style={{ fontWeight: 'bold', color: isTurn ? '#fff' : '#d6d9de', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: isMobile ? '52px' : '72px' }}>{player.username}</span>
+                        <span style={{ color: '#ffd966', fontWeight: '900', fontSize: isMobile ? '0.66rem' : '0.9rem' }}>{player.chips}</span>
                       </div>
 
                       {/* 🔥 (5-dic tarde): la miniatura de la jugada ya NO va en el
@@ -1809,15 +2024,15 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                     <div
                       onClick={() => !isBuyingIn && handleSeatClick(realIndex)}
                       style={{
-                        width: isMobile ? '40px' : '64px', height: isMobile ? '40px' : '64px', borderRadius: '50%', background: '#1B1C24',
-                        border: '2px dashed #444', display: 'flex', justifyContent: 'center', alignItems: 'center',
+                        width: isMobile ? '40px' : '64px', height: isMobile ? '40px' : '64px', borderRadius: '50%', background: '#1a1c21',
+                        border: '2px solid #34373f', display: 'flex', justifyContent: 'center', alignItems: 'center',
                         cursor: (mySeatIndex !== -1 || isBuyingIn) ? 'default' : 'pointer',
                         boxShadow: 'inset 0 4px 10px rgba(0,0,0,0.8)', transition: 'all 0.2s', pointerEvents: 'auto', zIndex: 30
                       }}
-                      onMouseOver={(e) => { if (mySeatIndex === -1 && !isBuyingIn) e.currentTarget.style.border = '2px solid #D4AF37'; }}
-                      onMouseOut={(e) => { if (mySeatIndex === -1 && !isBuyingIn) e.currentTarget.style.border = '2px dashed #444'; }}
+                      onMouseOver={(e) => { if (mySeatIndex === -1 && !isBuyingIn) e.currentTarget.style.border = '2px solid #e2b04a'; }}
+                      onMouseOut={(e) => { if (mySeatIndex === -1 && !isBuyingIn) e.currentTarget.style.border = '2px solid #34373f'; }}
                     >
-                      <span style={{ fontSize: isMobile ? '1.2rem' : '2rem', color: '#555', fontWeight: '300', userSelect: 'none' }}>+</span>
+                      <span style={{ fontSize: isMobile ? '1.2rem' : '2rem', color: '#4d525c', fontWeight: '300', userSelect: 'none' }}>+</span>
                     </div>
                   )}
                 </div>
@@ -1957,21 +2172,36 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       <div ref={actionPanelRef} className="action-panel" style={{ position: 'absolute', bottom: isMobile ? 0 : '20px', right: isMobile ? 0 : '20px', left: isMobile ? 0 : 'auto', zIndex: 100, display: 'flex', flexDirection: 'column', gap: isMobile ? '5px' : '8px', width: isMobile ? '100%' : '360px', padding: isMobile ? '0 8px calc(6px + env(safe-area-inset-bottom))' : '0', background: 'transparent', borderTop: 'none', borderRadius: '0' }}>
 
         {!isMobile && isHandInProgress && !isBroke && mySeatIndex !== -1 && !isSpectatorMode && (
-          <div style={{ display: 'flex', gap: '4px', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-            <button onClick={() => { setRaiseAmount(Math.max(Math.floor(state.pot * 0.33), minValidRaise)); setShowManualBet(true); }} style={{ flex: 1, padding: isMobile ? '8px 0' : '6px 0', background: '#1B1C24', color: '#aaa', border: '1px solid #333', borderRadius: '5px', cursor: 'pointer', fontSize: isMobile ? '0.7rem' : '0.75rem' }}>33%</button>
-            <button onClick={() => { setRaiseAmount(Math.max(Math.floor(state.pot * 0.50), minValidRaise)); setShowManualBet(true); }} style={{ flex: 1, padding: isMobile ? '8px 0' : '6px 0', background: '#1B1C24', color: '#aaa', border: '1px solid #333', borderRadius: '5px', cursor: 'pointer', fontSize: isMobile ? '0.7rem' : '0.75rem' }}>50%</button>
-            <button onClick={() => { setRaiseAmount(Math.max(Math.floor(state.pot * 0.75), minValidRaise)); setShowManualBet(true); }} style={{ flex: 1, padding: isMobile ? '8px 0' : '6px 0', background: '#1B1C24', color: '#aaa', border: '1px solid #333', borderRadius: '5px', cursor: 'pointer', fontSize: isMobile ? '0.7rem' : '0.75rem' }}>75%</button>
-            <button onClick={() => { setRaiseAmount(me ? me.chips + me.currentBet : 0); setShowManualBet(true); }} style={{ flex: 1, padding: isMobile ? '8px 0' : '6px 0', background: '#1B1C24', color: '#D4AF37', border: '1px solid #D4AF37', borderRadius: '5px', cursor: 'pointer', fontSize: isMobile ? '0.7rem' : '0.75rem', fontWeight: 'bold' }}>All-In</button>
+          /* 🔥 MTT (capturas 12-dic): botones de sizing en BIG BLINDS —
+             2BB 3BB 4BB 5BB 6BB y All-In, cajas oscuras con texto blanco */
+          <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+            {[2, 3, 4, 5, 6].map(mult => {
+              const amt = Math.min((state.bigBlind || 1) * mult, me ? me.chips + me.currentBet : 0);
+              const off = !isMyTurn || amt < minValidRaise;
+              return (
+                <button key={mult} className="mtt-sizing" disabled={off}
+                  onClick={() => { setRaiseAmount(Math.max(amt, minValidRaise)); setShowManualBet(true); playSound('click'); }}
+                  style={{ flex: 1, fontSize: isMobile ? '0.7rem' : '0.8rem' }}>
+                  {mult} BB
+                </button>
+              );
+            })}
+            <button className="mtt-sizing" disabled={!isMyTurn}
+              onClick={() => { setRaiseAmount(me ? me.chips + me.currentBet : 0); setShowManualBet(true); playSound('click'); }}
+              style={{ flex: 1, color: '#ffd966', fontWeight: 'bold', fontSize: isMobile ? '0.7rem' : '0.8rem' }}>
+              All-In
+            </button>
           </div>
         )}
 
         {!isMobile && isHandInProgress && !isBroke && mySeatIndex !== -1 && !isSpectatorMode && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#0B1220', padding: isMobile ? '6px 8px' : '10px', borderRadius: '8px', border: '1px solid #333' }}>
-            <button onClick={() => setRaiseAmount(prev => Math.max(minValidRaise, prev - (state.bigBlind || 1)))} style={{ width: isMobile ? '32px' : '25px', height: isMobile ? '32px' : '25px', background: '#333', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>-</button>
-            <input type="range" value={raiseAmount} onChange={e => { setRaiseAmount(Number(e.target.value)); setShowManualBet(true); }} min={minValidRaise} step={state.bigBlind || 1} max={me ? me.chips + me.currentBet : 100} disabled={!isMyTurn} style={{ flex: 1, accentColor: '#D4AF37' }} />
-            <button onClick={() => setRaiseAmount(prev => Math.min(me ? me.chips + me.currentBet : 100, prev + (state.bigBlind || 1)))} style={{ width: isMobile ? '32px' : '25px', height: isMobile ? '32px' : '25px', background: '#333', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>+</button>
+          /* 🔥 MTT: slider con AGARRADERA BLANCA + caja del monto a la derecha */
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(20, 22, 28, 0.94)', padding: isMobile ? '6px 8px' : '10px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.10)' }}>
+            <button onClick={() => setRaiseAmount(prev => Math.max(minValidRaise, prev - (state.bigBlind || 1)))} style={{ width: isMobile ? '32px' : '34px', height: isMobile ? '32px' : '30px', background: '#26282e', color: '#fff', border: '1px solid rgba(255,255,255,0.10)', borderRadius: '7px', cursor: 'pointer', fontWeight: 'bold' }}>-</button>
+            <input className="mtt-slider" type="range" value={raiseAmount} onChange={e => { setRaiseAmount(Number(e.target.value)); setShowManualBet(true); }} min={minValidRaise} step={state.bigBlind || 1} max={me ? me.chips + me.currentBet : 100} disabled={!isMyTurn} style={{ flex: 1 }} />
+            <button onClick={() => setRaiseAmount(prev => Math.min(me ? me.chips + me.currentBet : 100, prev + (state.bigBlind || 1)))} style={{ width: isMobile ? '32px' : '34px', height: isMobile ? '32px' : '30px', background: '#26282e', color: '#fff', border: '1px solid rgba(255,255,255,0.10)', borderRadius: '7px', cursor: 'pointer', fontWeight: 'bold' }}>+</button>
             {!isMobile ? (
-              <input type="number" value={raiseAmount} onChange={e => { setRaiseAmount(Number(e.target.value)); setShowManualBet(true); }} style={{ width: isMobile ? '58px' : '60px', background: '#1B1C24', color: '#fff', border: '1px solid #333', padding: '5px', borderRadius: '4px', textAlign: 'center', fontWeight: 'bold' }} />
+              <input type="number" value={raiseAmount} onChange={e => { setRaiseAmount(Number(e.target.value)); setShowManualBet(true); }} style={{ width: isMobile ? '58px' : '70px', background: '#14161b', color: '#fff', border: '1px solid rgba(255,255,255,0.14)', padding: '6px', borderRadius: '7px', textAlign: 'center', fontWeight: 'bold' }} />
             ) : (
               <button disabled={!isMyTurn} onClick={() => { playSound('chipBet'); action('raise', actualRaiseAmount); }} style={{ padding: '7px 12px', background: isMyTurn ? 'linear-gradient(180deg, #e2b04a, #b48521)' : '#1a1a1a', color: isMyTurn ? '#000' : '#444', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '0.78rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>
                 {toCall > 0 ? `Subir ${actualRaiseAmount}` : `Apostar ${actualRaiseAmount}`}
@@ -1988,14 +2218,14 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
               slider fino vive tras el botón ⌃ (ya no flota sobre la mesa
               chocando con mi asiento). Altura total ~90px en vez de ~330px. */}
           <div style={{ display: 'flex', gap: '5px' }}>
-            <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('fold'); action('fold'); }} style={{ flex: '0.85', height: '46px', background: isMyTurn ? 'rgba(16,20,28,0.92)' : '#12151c', color: isMyTurn ? '#fff' : '#555', border: '1px solid #2d3748', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.85rem', cursor: isMyTurn ? 'pointer' : 'not-allowed' }}>No ir</button>
-            <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound(toCall > 0 ? 'call' : 'check'); action(toCall > 0 ? 'call' : 'check'); }} style={{ flex: '1.1', height: '46px', background: isMyTurn ? 'rgba(16,20,28,0.92)' : '#12151c', color: isMyTurn ? '#fff' : '#555', border: '1px solid #2d3748', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.85rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>
-              {toCall > 0 ? <span><span style={{ color: '#cfd8e3' }}>Igualar </span><span style={{ color: '#F5C542' }}>{toCall}</span></span> : 'Pasar'}
+            <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('fold'); action('fold'); }} style={{ flex: '0.85', height: '46px', background: isMyTurn ? 'linear-gradient(180deg, #d05a52, #a53c35)' : '#12151c', color: isMyTurn ? '#fff' : '#555', border: 'none', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.85rem', cursor: isMyTurn ? 'pointer' : 'not-allowed' }}>No ir</button>
+            <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound(toCall > 0 ? 'call' : 'check'); action(toCall > 0 ? 'call' : 'check'); }} style={{ flex: '1.1', height: '46px', background: isMyTurn ? 'linear-gradient(180deg, #4a94d8, #2e6fae)' : '#12151c', color: isMyTurn ? '#fff' : '#555', border: 'none', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.85rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>
+              {toCall > 0 ? <span><span style={{ color: '#cfd8e3' }}>Igualar </span><span style={{ color: '#ffd966' }}>{toCall}</span></span> : 'Pasar'}
             </button>
-            <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('chipBet'); action('raise', actualRaiseAmount); }} style={{ flex: '1.3', height: '46px', background: isMyTurn ? 'linear-gradient(180deg, #e2b04a, #b48521)' : '#1a1a1a', color: isMyTurn ? '#000' : '#444', border: 'none', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.8rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>
+            <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('chipBet'); action('raise', actualRaiseAmount); }} style={{ flex: '1.3', height: '46px', background: isMyTurn ? 'linear-gradient(180deg, #e0a53f, #b5822a)' : '#1a1a1a', color: isMyTurn ? '#fff' : '#444', border: 'none', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.8rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>
               {toCall > 0 ? `Subir ${actualRaiseAmount}` : `Apostar ${actualRaiseAmount}`}
             </button>
-            <button className="action-btn" disabled={!isMyTurn} onClick={() => { const stack = me ? me.chips + me.currentBet : 0; if (!stack) return; playSound('chipBet'); action('raise', stack); }} style={{ flex: '0.8', height: '46px', background: isMyTurn ? 'rgba(16,20,28,0.92)' : '#12151c', color: isMyTurn ? '#D4AF37' : '#555', border: isMyTurn ? '1px solid #D4AF37' : '1px solid #2d3748', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.8rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>All-In</button>
+            <button className="action-btn" disabled={!isMyTurn} onClick={() => { const stack = me ? me.chips + me.currentBet : 0; if (!stack) return; playSound('chipBet'); action('raise', stack); }} style={{ flex: '0.8', height: '46px', background: isMyTurn ? 'rgba(16,20,28,0.92)' : '#12151c', color: isMyTurn ? '#ffd966' : '#555', border: isMyTurn ? '1px solid rgba(255,217,102,0.5)' : '1px solid #2d3748', borderRadius: '9px', fontWeight: 'bold', fontSize: '0.8rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap' }}>All-In</button>
           </div>
           <div style={{ display: 'flex', gap: '5px', alignItems: 'stretch' }}>
             {(() => {
@@ -2050,13 +2280,20 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
           ) : !isHandInProgress ? (
             <span style={{ color: '#888', fontWeight: 'bold', width: '100%', textAlign: 'center', background: '#0B1220', padding: '15px', borderRadius: '8px' }}>Esperando nueva mano...</span>
           ) : !isMobile ? (
+            /* 🔥 MTT (capturas 12-dic): botones GRANDES — Fold ROJO, Call AZUL
+               (monto debajo) y Raise NARANJA (monto debajo) */
             <>
-              <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('fold'); action('fold'); }} style={{ flex: 1, padding: isMobile ? '14px 0' : '15px 0', minHeight: isMobile ? '48px' : undefined, background: isMyTurn ? 'linear-gradient(180deg, #d32f2f 0%, #b71c1c 100%)' : '#1a1a1a', color: isMyTurn ? '#fff' : '#444', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: isMobile ? '0.95rem' : '1rem', cursor: isMyTurn ? 'pointer' : 'not-allowed' }}>Pasar</button>
-              <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound(toCall > 0 ? 'call' : 'check'); action(toCall > 0 ? 'call' : 'check'); }} style={{ flex: 1.4, padding: isMobile ? '14px 0' : '15px 0', minHeight: isMobile ? '48px' : undefined, background: isMyTurn ? 'linear-gradient(180deg, #1976d2 0%, #0d47a1 100%)' : '#1a1a1a', color: isMyTurn ? '#fff' : '#444', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: isMobile ? '0.95rem' : '1rem', cursor: isMyTurn ? 'pointer' : 'not-allowed' }}>
-                {toCall > 0 ? `Igualar ${toCall}` : 'Pasar turno'}
+              <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('fold'); action('fold'); }} style={{ flex: 1, padding: '6px 0', minHeight: '56px', background: isMyTurn ? 'linear-gradient(180deg, #d05a52 0%, #a53c35 100%)' : '#1a1c21', color: isMyTurn ? '#fff' : '#444', border: 'none', borderRadius: '10px', fontWeight: 'bold', fontSize: '1rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: isMyTurn ? '0 4px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)' : 'none' }}>
+                <span>Pasar</span>
+                <span style={{ fontSize: '0.66rem', fontWeight: '600', opacity: 0.85 }}>Fold</span>
               </button>
-              <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('chipBet'); action('raise', actualRaiseAmount); }} style={{ flex: 1.4, padding: isMobile ? '14px 0' : '15px 0', minHeight: isMobile ? '48px' : undefined, background: isMyTurn ? 'linear-gradient(180deg, #e2b04a 0%, #b48521 100%)' : '#1a1a1a', color: isMyTurn ? '#000' : '#444', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: isMobile ? '0.95rem' : '1rem', cursor: isMyTurn ? 'pointer' : 'not-allowed' }}>
-                {toCall > 0 ? `Subir a ${actualRaiseAmount}` : `Apostar ${actualRaiseAmount}`}
+              <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound(toCall > 0 ? 'call' : 'check'); action(toCall > 0 ? 'call' : 'check'); }} style={{ flex: 1.25, padding: '6px 0', minHeight: '56px', background: isMyTurn ? 'linear-gradient(180deg, #4a94d8 0%, #2e6fae 100%)' : '#1a1c21', color: isMyTurn ? '#fff' : '#444', border: 'none', borderRadius: '10px', fontWeight: 'bold', fontSize: '1rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: isMyTurn ? '0 4px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)' : 'none' }}>
+                <span>{toCall > 0 ? 'Igualar' : 'Pasar turno'}</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: isMyTurn ? '#ffd966' : '#444' }}>{toCall > 0 ? toCall : 'Check'}</span>
+              </button>
+              <button className="action-btn" disabled={!isMyTurn} onClick={() => { playSound('chipBet'); action('raise', actualRaiseAmount); }} style={{ flex: 1.25, padding: '6px 0', minHeight: '56px', background: isMyTurn ? 'linear-gradient(180deg, #e0a53f 0%, #b5822a 100%)' : '#1a1c21', color: isMyTurn ? '#fff' : '#444', border: 'none', borderRadius: '10px', fontWeight: 'bold', fontSize: '1rem', cursor: isMyTurn ? 'pointer' : 'not-allowed', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: isMyTurn ? '0 4px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.25)' : 'none' }}>
+                <span>{toCall > 0 ? 'Subir' : 'Apostar'}</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: '700', color: isMyTurn ? '#fff' : '#444' }}>{actualRaiseAmount}</span>
               </button>
             </>
           ) : null}
