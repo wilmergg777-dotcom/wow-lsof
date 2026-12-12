@@ -25,10 +25,17 @@ const Mailbox = lazy(() => import('./Mailbox'));
 const ActivityCenter = lazy(() => import('./ActivityCenter'));
 const Tienda = lazy(() => import('./Tienda'));
 
-// Pantalla de carga mientras llega el chunk de la página
+// Pantalla de carga estilo MTT Sports: ficha de poker girando sobre fondo oscuro
 const PageLoader = () => (
-  <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D4AF37', fontSize: '1rem', fontWeight: 'bold' }}>
-    Cargando...
+  <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px' }}>
+    <div style={{
+      width: '56px', height: '56px', borderRadius: '50%',
+      background: 'radial-gradient(circle at 50% 50%, #e2b04a 0%, #e2b04a 34%, #12161f 36%, #12161f 44%, #D4AF37 45%, #D4AF37 55%, #12161f 56%, #12161f 64%, #00e676 65%, #00e676 74%, #12161f 75%)',
+      border: '3px solid #D4AF37', boxShadow: '0 0 24px rgba(212,175,55,0.35)',
+      animation: 'royalbetSpin 0.9s linear infinite',
+    }} />
+    <span style={{ color: '#D4AF37', fontSize: '0.95rem', fontWeight: 'bold', letterSpacing: '1px' }}>Cargando...</span>
+    <style>{`@keyframes royalbetSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
   </div>
 );
 const LazyPage = ({ children }) => <Suspense fallback={<PageLoader />}>{children}</Suspense>;

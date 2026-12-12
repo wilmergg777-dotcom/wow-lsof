@@ -261,8 +261,9 @@ const PlayingCard = ({ cardString, width = '100px', height = '140px', style = {}
     if (suit === 'h') suit = '♥';
     if (suit === 'd') suit = '♦';
     if (suit === 'c') suit = '♣';
-    const isRed = suit === '♥' || suit === '♦';
-    color = skin.textColor || (isRed ? '#d32f2f' : '#111');
+    // 🔥 MTT: cartas coloreadas por PALO (♣ verde, ♦ azul, ♥ rojo, ♠ oscuro)
+    const suitColor = { '♠': '#1f2937', '♥': '#d32f2f', '♦': '#2563eb', '♣': '#15803d' }[suit] || '#111';
+    color = skin.textColor || suitColor;
   }
 
   const fontSizeRank = isTiny ? '0.5rem' : (isSmall ? '0.72rem' : '1.3rem');
@@ -607,6 +608,14 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   const [ownedGifts, setOwnedGifts] = useState([]);      // regalos comprados (con qty)
   const [showGiftPicker, setShowGiftPicker] = useState(false);
   const [giftBanner, setGiftBanner] = useState(null);    // {id, text}
+  // 🔊 MTT: píldora "haz clic para activar el sonido" (restricciones del navegador)
+  const [soundGate, setSoundGate] = useState(true);
+  useEffect(() => {
+    const off = () => setSoundGate(false);
+    window.addEventListener('pointerdown', off, { once: true });
+    window.addEventListener('keydown', off, { once: true });
+    return () => { window.removeEventListener('pointerdown', off); window.removeEventListener('keydown', off); };
+  }, []);
 
   // Real seat index -> visual index (mi asiento siempre es el visual 0)
   const visualSeatFor = (realSeat) => {
@@ -1211,6 +1220,14 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   const isBettingPhase = state.seats.some(p => p !== null && p.currentBet > 0);
   const offset = mySeatIndex !== -1 ? mySeatIndex : 0;
   const iAmWinner = isShowdown && showdownData?.winners?.some(w => w.username === user.username);
+  // 🔊 MTT: sonido de victoria/derrota al mostrar el showdown (clon de MTT Sports)
+  useEffect(() => {
+    if (state.phase !== 'showdown' || !showdownData) return;
+    const eng = soundEngineRef.current;
+    if (!eng || !soundEnabledRef.current) return;
+    const won = showdownData.winners?.some(w => w.username === user.username);
+    if (won) eng.win(); else eng.lose();
+  }, [state.phase]);
 
   useEffect(() => {
     if (isBroke && mySeatIndex !== -1 && !isSpectatorMode && !showBustModal) {
@@ -1293,6 +1310,12 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
           12%  { transform: translate(-50%, 0); opacity: 1; }
           88%  { transform: translate(-50%, 0); opacity: 1; }
           100% { transform: translate(-50%, -10px); opacity: 0; }
+        }
+        /* 🔥 MTT: destello dorado WIN del ganador en el showdown */
+        @keyframes winBurstPop {
+          0%   { transform: scale(0.3); opacity: 0; }
+          55%  { transform: scale(1.15); opacity: 1; }
+          100% { transform: scale(1); opacity: 1; }
         }
 
         .no-animations * { animation: none !important; }
@@ -1614,6 +1637,52 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
               animation: 'giftBannerIn 3.4s ease-out forwards',
             }}>
               <span style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '0.82rem' }}>{giftBanner.text}</span>
+            </div>
+          )}
+
+          {/* 🔥 MTT: destello dorado "WIN" sobre el asiento del ganador (showdown) */}
+          {isShowdown && animationsEnabled && (showdownData?.winners || []).map((w, wi) => {
+            const rIdx = state.seats.findIndex(p => p?.username === w.username);
+            const vs = visualSeatFor(rIdx);
+            if (vs == null) return null;
+            const pos = (isMobile ? mobileSeatPositions : seatPositions)[vs] || { top: '50%', left: '50%' };
+            const st = { ...pos }; st.transform = (st.transform ? st.transform + ' ' : '') + 'translate(-50%, -50%)';
+            return (
+              <div key={`win-${wi}-${w.username}`} style={{ position: 'absolute', zIndex: 85, pointerEvents: 'none', animation: 'winBurstPop 0.5s ease-out both', ...st }}>
+                <div style={{
+                  background: 'radial-gradient(circle, rgba(255,215,0,0.30), rgba(255,215,0,0) 72%)',
+                  borderRadius: '50%', width: isMobile ? '66px' : '88px', height: isMobile ? '66px' : '88px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  boxShadow: '0 0 26px rgba(255,193,7,0.55)',
+                }}>
+                  <span style={{ color: '#ffd700', fontWeight: '900', fontSize: isMobile ? '0.95rem' : '1.25rem', textShadow: '0 2px 6px rgba(120,70,0,0.9)', letterSpacing: '2px' }}>WIN</span>
+                </div>
+              </div>
+            );
+          })}
+
+          {/* 🔥 MTT: mensaje de resultado de la mano (ganas/pierdes), visible hasta la próxima mano */}
+          {isShowdown && mySeatIndex !== -1 && (
+            <div style={{
+              position: 'absolute', top: '17%', left: '50%', transform: 'translateX(-50%)', zIndex: 86, pointerEvents: 'none',
+              background: iAmWinner ? 'linear-gradient(90deg, rgba(18,74,42,0.95), rgba(28,104,58,0.95))' : 'linear-gradient(90deg, rgba(88,24,24,0.95), rgba(126,34,34,0.95))',
+              border: `1px solid ${iAmWinner ? 'rgba(124,255,0,0.5)' : 'rgba(239,68,68,0.55)'}`,
+              borderRadius: '18px', padding: '8px 20px', whiteSpace: 'nowrap', maxWidth: '90%',
+            }}>
+              <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.85rem' }}>
+                {iAmWinner ? '🏆 ¡Ganaste la mano!' : '😮 Perdiste la mano — suerte en la próxima'}
+              </span>
+            </div>
+          )}
+
+          {/* 🔊 MTT: píldora para activar el sonido (clon de "click to enable sound") */}
+          {soundGate && (
+            <div onClick={() => { setSoundGate(false); try { soundEngineRef.current?.click(); } catch (e) {} }} style={{
+              position: 'absolute', bottom: '17%', left: '50%', transform: 'translateX(-50%)', zIndex: 90,
+              background: 'rgba(10,12,16,0.92)', border: '1px solid #3a4552', borderRadius: '10px',
+              padding: '7px 16px', cursor: 'pointer', whiteSpace: 'nowrap', maxWidth: '92%',
+            }}>
+              <span style={{ color: '#cfd8e3', fontSize: '0.78rem' }}>🔊 Debido a las restricciones del navegador, haz clic para activar el sonido.</span>
             </div>
           )}
 
