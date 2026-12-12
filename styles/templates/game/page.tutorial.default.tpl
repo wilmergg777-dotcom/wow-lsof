@@ -1,13 +1,22 @@
 {block name="title" prepend}Guía inicial{/block}
 {block name="content"}
 {* ══════════════════════════════════════════════════════════════
-   ASTROIO MINI TUTORIAL v1.0 (v7.51) — Guía inicial de cuenta nueva
+   ASTROIO MINI TUTORIAL v1.1 (v7.52) — Guía inicial de cuenta nueva
    ══════════════════════════════════════════════════════════════
    Sale UNA vez a las cuentas creadas DESPUES del despliegue v7.51,
    justo despues de elegir Raza y Faccion (gate racefaction v4.0).
    Se puede OMITIR en cualquier momento (boton arriba) y al terminar
    (o omitir) el juego guarda {p}tutorial_state y el jugador pasa a
    la vista principal. NUNCA vuelve a salir.
+
+   v1.1 (v7.52) — peticion del propietario: la guia tiene que ensenar
+   CLARAMENTE que hacer PRIMERO: (1) subir la ENERGIA a nivel 2,
+   (2) subir la MINA DE METAL a nivel 1 y (3) subir la MINA DE
+   CRISTAL a nivel 1 (bloque "Tu primer objetivo" en el paso 4,
+   con el orden exacto y donde esta cada boton Mejorar); explicar
+   que SON los edificios (que hace cada tipo); y ensenar BASE DE
+   FLOTAS: que naves construir al principio y COMO se envia una
+   flota paso a paso (Flota -> naves -> destino -> mision).
 
    - 8 pasos: Bienvenida, Raza y Faccion (los datos REALES elegidos),
      Recursos, Edificios, Hangar y Defensas, Investigacion, Mapa y
@@ -111,12 +120,22 @@
           <svg class="tut-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="30" width="12" height="24" fill="rgba(103,232,255,.75)"/><rect x="24" y="20" width="12" height="34" fill="rgba(124,92,255,.75)"/><rect x="38" y="10" width="12" height="44" fill="rgba(255,212,92,.75)"/><path d="M41 6 L50 10 L41 14 Z" fill="#ffd45c"/></svg>
           Construye y mejora tus edificios
         </h2>
-        <p class="tut-text">El corazón del principio del juego son las <strong>minas</strong>. Están en el menú, en <strong>Producción y almacenes</strong> (y en <strong>Edificios</strong>): pulsa <strong>Mejorar</strong> para subir de nivel una mina y producirá más. La <strong>Energía</strong> alimenta las minas: si falta, mejora la Planta solar.</p>
+        <p class="tut-text">¿Qué son los <strong>edificios</strong>? Son las construcciones de tu planeta, y cada uno hace algo distinto: las <strong>minas</strong> producen recursos, los <strong>almacenes</strong> guardan lo producido, el <strong>Hangar</strong> fabrica naves y defensas, la <strong>Universidad</strong> investiga y otros edificios desbloquean funciones nuevas. Están en el menú, en <strong>Producción y almacenes</strong> (y en <strong>Edificios</strong>): pulsa <strong>Mejorar</strong> para subir de nivel un edificio y cada nivel produce o permite más.</p>
+        <div class="tut-plan">
+          <div class="tut-plan-t">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7cf0b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            Tu PRIMER objetivo — hazlo en este orden
+          </div>
+          <div class="tut-plan-step"><span class="tut-plan-n">1</span><div class="tut-plan-txt"><strong>Sube la ENERGÍA hasta nivel 2</strong>: entra en <strong>Producción y almacenes</strong> y pulsa <strong>Mejorar</strong> en la <strong>Planta de energía solar</strong> hasta nivel 2. La energía alimenta las minas: sin energía, las minas no producen al máximo.</div></div>
+          <div class="tut-plan-step"><span class="tut-plan-n">2</span><div class="tut-plan-txt"><strong>Sube la MINA DE METAL hasta nivel 1</strong>: el metal es el recurso que más vas a usar al principio (naves, edificios, defensas).</div></div>
+          <div class="tut-plan-step"><span class="tut-plan-n">3</span><div class="tut-plan-txt"><strong>Sube la MINA DE CRISTAL hasta nivel 1</strong>: con la energía ya asegurada, el cristal es el segundo recurso clave para casi todo lo que construyas.</div></div>
+        </div>
+        <p class="tut-text">Después sigue subiendo <strong>metal y cristal</strong> (y la energía cuando falte): es el ritmo clásico del principio del juego. Cuando el planeta crezca, añade el <strong>Sintetizador de deuterio</strong> y tus primeros <strong>almacenes</strong>.</p>
         <div class="tut-foto-grid">
           <div class="tut-foto"><img src="{$dpath}gebaeude/1.gif" alt="Mina de metal" loading="lazy"><span>Mina de metal</span></div>
           <div class="tut-foto"><img src="{$dpath}gebaeude/2.gif" alt="Mina de cristal" loading="lazy"><span>Mina de cristal</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/3.gif" alt="Sintetizador de deuterio" loading="lazy"><span>Sintetizador de deutério</span></div>
           <div class="tut-foto"><img src="{$dpath}gebaeude/4.gif" alt="Planta de energía solar" loading="lazy"><span>Planta solar</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/3.gif" alt="Sintetizador de deuterio" loading="lazy"><span>Sintetizador de deutério</span></div>
           <div class="tut-foto"><img src="{$dpath}gebaeude/7.gif" alt="Mina de Norio" loading="lazy"><span>Mina de Norio</span></div>
           <div class="tut-foto"><img src="{$dpath}gebaeude/17.gif" alt="Mina de Germanio" loading="lazy"><span>Mina de Germanio</span></div>
         </div>
@@ -135,7 +154,7 @@
           <div class="tut-foto"><img src="{$dpath}gebaeude/202.gif" alt="Nave de carga pequeña" loading="lazy"><span>Nave de carga</span></div>
           <div class="tut-foto"><img src="{$dpath}gebaeude/401.gif" alt="Lanzamisiles" loading="lazy"><span>Lanzamisiles</span></div>
         </div>
-        <p class="tut-note">Tu flota completa se gestiona en <strong>Flota</strong>, y cada nave tiene su ficha en el <strong>Árbol tecnológico</strong>. Consejo: empieza con naves de carga pequeñas para mover recursos entre tus planetas.</p>
+        <p class="tut-note">Tu flota completa se gestiona en <strong>Flota</strong>, y cada nave tiene su ficha en el <strong>Árbol tecnológico</strong>. <strong>Base de flotas</strong> para empezar: <strong>naves de carga pequeña</strong> para mover recursos, unas pocas <strong>sondas de espionaje</strong> para mirar antes de saltar y, cuando tengas energía y cristal, tus primeros <strong>cazadores</strong> para defender y atacar.</p>
       </section>
 
       {* ── PASO 6 — INVESTIGACIÓN ───────────────────────────────── *}
@@ -158,9 +177,18 @@
           Mapa, flota y expediciones
         </h2>
         <p class="tut-text">En el <strong>Mapa</strong> ves tu sistema y el de alrededor: planetas de otros jugadores, escombros y posiciones libres. Para <strong>colonizar</strong> un planeta nuevo necesitas una nave colonizadora; para <strong>ver</strong> lo que tiene otro jugador, envía sondas de espionaje.</p>
+        <div class="tut-plan">
+          <div class="tut-plan-t">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7cf0b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+            Cómo se envía una flota — paso a paso
+          </div>
+          <div class="tut-plan-step"><span class="tut-plan-n">1</span><div class="tut-plan-txt"><strong>Elige las naves</strong>: menú <strong>Flota</strong>, marca cuántas naves de cada tipo envías (cargas, sondas, cazadores...) y pulsa continuar.</div></div>
+          <div class="tut-plan-step"><span class="tut-plan-n">2</span><div class="tut-plan-txt"><strong>Elige el destino</strong>: galaxia, sistema y planeta (o posición 16 para expediciones) y la <strong>velocidad</strong> del viaje.</div></div>
+          <div class="tut-plan-step"><span class="tut-plan-n">3</span><div class="tut-plan-txt"><strong>Elige la misión</strong> y confirma: transporte, despliegue, expedición, saqueo, ataque... cada misión tiene su casilla.</div></div>
+        </div>
         <ul class="tut-list">
           <li><strong>Transporte</strong> — mueve recursos entre tus planetas o a un amigo.</li>
-          <li><strong>Expediciones</strong> — manda flota a posiciones 16 y gana recursos, naves o Materia Oscura (con riesgo).</li>
+          <li><strong>Expediciones</strong> — manda flota a posiciones 16 y gana recursos, naves o Materia Oscura (con riesgo); con suerte también caen <strong>cofres del juego</strong> (comunes, raros o legendarios) para abrir en Contenedores.</li>
           <li><strong>PvE / PvP</strong> — misiones contra enemigos del juego y retos contra otros jugadores.</li>
           <li><strong>Saqueo</strong> — ataca planetas con recursos y trae botín; cuidado con las defensas y con las venganzas.</li>
         </ul>
@@ -273,6 +301,21 @@
   border-radius:10px; padding:10px 12px; margin:10px 0 2px; }
 .tut-note strong{ color:#cfeeff; }
 
+/* v7.52 — plan numerado ("Tu PRIMER objetivo" / "Cómo se envía una flota") */
+.tut-plan{ margin:12px 0 4px; border:1px solid rgba(124,240,178,.32); border-radius:12px;
+  background:rgba(124,240,178,.06); padding:12px; }
+.tut-plan-t{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800;
+  color:#a7f3cf; letter-spacing:.02em; margin:0 0 10px; text-transform:uppercase; }
+.tut-plan-t svg{ width:20px; height:20px; flex:0 0 auto; }
+.tut-plan-step{ display:flex; align-items:flex-start; gap:10px; margin:8px 0; min-width:0; }
+.tut-plan-n{ flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(124,240,178,.35), rgba(0,224,255,.25));
+  border:1px solid rgba(124,240,178,.5); color:#ecfff5; font-weight:800; font-size:13px; }
+.tut-plan-txt{ font-size:13.5px; line-height:1.55; color:#d6e0f5; min-width:0;
+  overflow-wrap:anywhere; }
+.tut-plan-txt strong{ color:#fff; }
+
 .tut-cards2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; min-width:0; }
 .tut-card{ border:1.5px solid rgba(103,232,255,.4); border-radius:14px;
   background:rgba(255,255,255,.045); padding:14px; text-align:center; min-width:0; }
@@ -381,6 +424,10 @@
   .tut-chip{ font-size:11.5px; padding:6px 10px; min-height:34px; }
   .tut-foto span{ font-size:9.5px; }
   .tut-res-name{ font-size:10px; }
+  .tut-plan{ padding:10px; }
+  .tut-plan-t{ font-size:12.5px; }
+  .tut-plan-txt{ font-size:13px; }
+  .tut-plan-n{ width:24px; height:24px; font-size:12px; }
 }
 </style>
 

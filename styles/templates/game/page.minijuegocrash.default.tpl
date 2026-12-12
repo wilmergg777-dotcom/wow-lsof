@@ -28,6 +28,9 @@
    compactacion <= 480px. La logica del juego NO cambia.
    v7.48: al explotar la nave la pagina se REFRESCA SOLA (2.5s despues,
    una vez por ronda, con retorno al punto de scroll donde estabas).
+   v7.52: MAS CORTO en telefono chico (peticion del propietario):
+   cabecera mas baja, tablero y canvas mas cortos <= 480px; nada se
+   corta a la derecha y todo cabe en 360px. La logica NO cambia.
    ============================================================ */
 .astrocrash_wrap {
         background: linear-gradient(180deg, rgba(18, 34, 60, 0.82), rgba(10, 20, 40, 0.88));
@@ -249,6 +252,18 @@
         .astrocrash_histrow { font-size: 13px; }
         .astrocrash_msg { font-size: 13px; }
         .astrocrash_restable { font-size: 13px; }
+        /* v7.52 — MAS CORTO en telefono chico (peticion del propietario:
+           "demasiado ancho, debe ser mas corto"): cabecera mas baja,
+           tablero y canvas mas cortos, todo cabe en 360px sin ancho extra */
+        .astrocrash_wrap { padding: 10px; margin: 8px 4px; max-width: 100%; }
+        .astrocrash_head { gap: 8px; margin-bottom: 10px; }
+        .astrocrash_head > * { min-width: 0; }
+        .astrocrash_title { font-size: 16px; }
+        .astrocrash_saldo { padding: 6px 10px; font-size: 12.5px; }
+        .astrocrash_board { min-height: 270px; }
+        .astrocrash_canvas { height: 250px; }
+        .astrocrash_fase { font-size: 11.5px; padding: 7px 9px; }
+        .astrocrash_fase .astrocrash_cdnum { font-size: 18px; }
 }
 /* v7.45 — registro de resultados de la ronda (visible para todos) */
 .astrocrash_resbox {

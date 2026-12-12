@@ -77,6 +77,16 @@
  *   - El cofre de DOMINIO NO cae en expedición (solo tienda/MN).
  *   - try/catch para no romper la expedición si el UPDATE falla.
  *   - Se ejecuta SIEMPRE, sin importar el resultado (cases 1-9).
+ *
+ * AstroIO v7.52 (COFRES DEL JUEGO en expedición):
+ *   - Nuevo drop al volver de expedición con los cofres de la página
+ *     Contenedores (users_market.box_common / box_rare / box_legendary):
+ *       0.20% → Cofre Legendario x1
+ *       0.80% → Cofre Raro x1-2
+ *       2.00% → Cofre Común x1-3
+ *     Roll jerárquico: el común es el porcentaje más grande y el total
+ *     (3%) es muy bajo frente al 10% del contenedor genérico. El oficial
+ *     Navegante (+5%/nivel) escala las tres probabilidades.
  */
 
 // ============================================
@@ -941,6 +951,90 @@ HTML;
                 } catch (Throwable $e) {
                         // No romper la expedición si la columna aún no existe
                         // (migración 20 pendiente de aplicar).
+                }
+                // ============================================
+
+                // ============================================
+                // ASTROIO v7.52 — COFRES DEL JUEGO en expedición
+                // ------------------------------------------------------------
+                // Petición del propietario (12/12/2026): que las expediciones
+                // también den los CONTENEDORES DEL JUEGO (los cofres que se
+                // abren en la página Contenedores: Cofre Común / Cofre Raro /
+                // Cofre Legendario = users_market.box_common / box_rare /
+                // box_legendary), pero con drop MUY BAJO y con la probabilidad
+                // más grande siempre en los comunes.
+                //
+                // Roll único jerárquico de 0.01 a 100.00 (mismo patrón que los
+                // cofres climáticos de arriba):
+                //   roll ≤ 0.20          → Cofre LEGENDARIO x1   (0.20%)
+                //   0.20 < roll ≤ 1.00   → Cofre RARO x1-2       (0.80%)
+                //   1.00 < roll ≤ 3.00   → Cofre COMÚN x1-3      (2.00%)
+                //   roll > 3.00          → nada                  (97.00%)
+                // Orden pedido: Común (2.00%) > Raro (0.80%) > Legendario
+                // (0.20%) y el total (3.00%) es muy bajo comparado con el 10%
+                // del contenedor genérico de arriba.
+                // Cantidad máxima por hallazgo: común 3, raro 2, legendario 1.
+                //
+                // - Oficial NAVEGANTE (618): +5% por nivel a las tres
+                //   probabilidades, igual que en los cofres climáticos
+                //   ($totalExpeNavegante ya viene de arriba).
+                // - ON DUPLICATE KEY UPDATE crea la fila si el jugador no la
+                //   tenía (mismo patrón del bloque climático).
+                // - try/catch: un fallo de BD no rompe la expedición.
+                // - Se ejecuta SIEMPRE, sin importar el resultado (cases 1-9),
+                //   y UNA sola vez por flota (el guard de idempotencia de
+                //   arriba ya lo garantiza).
+                // ============================================
+                $gameChestDrop = null;
+                $gameChestQty  = 0;
+                $gameChestRoll = mt_rand(1, 10000) / 100; // 0.01 a 100.00
+
+                $navChestBonusV752 = (1 + $totalExpeNavegante);
+                $gcLegendaryPct    = 0.20 * $navChestBonusV752;
+                $gcRarePct         = 1.00 * $navChestBonusV752;
+                $gcCommonPct       = 3.00 * $navChestBonusV752;
+
+                if ($gameChestRoll <= $gcCommonPct) {
+                        if ($gameChestRoll <= $gcLegendaryPct) {
+                                $gameChestDrop = 'legendary';
+                                $gameChestCol  = 'box_legendary';
+                                $gameChestName = 'Cofre Legendario';
+                                $gameChestQty  = 1;
+                        } elseif ($gameChestRoll <= $gcRarePct) {
+                                $gameChestDrop = 'rare';
+                                $gameChestCol  = 'box_rare';
+                                $gameChestName = 'Cofre Raro';
+                                $gameChestQty  = mt_rand(1, 2);
+                        } else {
+                                $gameChestDrop = 'common';
+                                $gameChestCol  = 'box_common';
+                                $gameChestName = 'Cofre Común';
+                                $gameChestQty  = mt_rand(1, 3);
+                        }
+
+                        try {
+                                $db = Database::get();
+                                $prefix = 'uni1_';
+                                if (defined('DB_PREFIX')) $prefix = DB_PREFIX;
+                                elseif (defined('PREFIX')) $prefix = PREFIX;
+
+                                $db->insert(
+                                        "INSERT INTO `".$prefix."users_market` (user_id, `".$gameChestCol."`)
+                                         VALUES (:uid, :qty)
+                                         ON DUPLICATE KEY UPDATE `".$gameChestCol."` = `".$gameChestCol."` + VALUES(`".$gameChestCol."`)",
+                                        array(
+                                                ':uid' => (int) $this->_fleet['fleet_owner'],
+                                                ':qty' => (int) $gameChestQty,
+                                        )
+                                );
+
+                                $Message .= '<br><br> <strong>¡Has encontrado '.$gameChestQty.' '
+                                        . ($gameChestQty > 1 ? str_replace('Cofre', 'Cofres', $gameChestName) : $gameChestName)
+                                        . '!</strong> Al volver a casa lo puedes abrir en <strong>Contenedores</strong>.';
+                        } catch (Exception $e) {
+                                // No romper la expedición por un fallo del INSERT
+                                $gameChestDrop = null;
+                        }
                 }
                 // ============================================
 

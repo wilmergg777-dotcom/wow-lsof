@@ -24,6 +24,10 @@
      width en px) que se escapaban de los recuadros en PC y
      ensanchaban la pagina en el celular. Ahora la tarjeta de la
      respuesta hace scroll ella misma y nada puede salirse.
+   v4.2 (v7.52) — MAS COMPACTO en telefono chico (el propietario pide
+     "menos ancho, mas corto"): media query <= 480px con paddings
+     reducidos, acordeon mas bajo y titulos que envuelven sin
+     ensanchar nunca la tarjeta (.astrofaq_qt con overflow-wrap).
    ══════════════════════════════════════════════════════════════ *}
 
 <style>
@@ -147,6 +151,10 @@
     -webkit-tap-highlight-color: transparent;
 }
 .astrofaq_q:focus-visible { outline: 2px solid rgba(0, 224, 255, 0.6); outline-offset: -2px; }
+/* v7.52: el titulo de la pregunta NUNCA empuja el ancho de la pagina:
+   sin min-width el flex puede ensanchar la tarjeta con textos largos */
+.astrofaq_q { min-width: 0; }
+.astrofaq_qt { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
 .astrofaq_chev {
     flex: 0 0 auto;
     width: 16px;
@@ -214,6 +222,27 @@
     .astrofaq_a { padding: 2px 10px 12px; }
     .astrofaq_a-in { padding: 10px; }
     .astrofaq_a-in table { font-size: 12.5px; }
+}
+/* ====== v7.52 — mas COMPACTO en telefono chico (peticion del propietario:
+   "demasiado ancho, debe ser mas corto"): menos aire a los lados, chips y
+   acordeon mas bajos, titulos que envuelven sin ensanchar la tarjeta ====== */
+@media (max-width: 480px) {
+    .content_page { padding: 8px 8px 12px; max-width: 100%; }
+    .astrofaq_tools { margin: 10px 0 2px; }
+    .astrofaq_search { padding: 10px 12px; font-size: 13.5px; }
+    .astrofaq_cat { padding: 9px; margin: 9px 0; border-radius: 11px; }
+    .astrofaq_cat-h { margin: 0 0 8px 0 !important; padding-bottom: 5px !important; }
+    .astrofaq_item { margin-bottom: 7px; border-radius: 9px; }
+    /* v7.52: !important porque ingame.css activa en <= 768px
+       button { padding: 10px 14px !important; font-size: 13px !important }
+       y pisaba la compactacion (mismo caso que el min-height de v7.50) */
+    .astrofaq_q { min-height: 44px !important; padding: 9px 11px !important; gap: 8px; font-size: 13px !important; }
+    .astrofaq_chev { width: 14px; height: 14px; }
+    .astrofaq_a { padding: 2px 9px 10px; }
+    .astrofaq_a-in { padding: 9px; font-size: 13px; border-radius: 7px; }
+    .astrofaq_a-in ul, .astrofaq_a-in ol { padding-left: 17px; }
+    .astrofaq_a-in table { font-size: 12px; }
+    .astrofaq_a-in table td, .astrofaq_a-in table th { padding: 5px 6px; }
 }
 </style>
 

@@ -1,0 +1,138 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.52 — COFRES DEL JUEGO EN EXPEDICIONES
+               + MINI TUTORIAL v1.1 (primer objetivo exacto:
+                 Energia nivel 2 -> Mina de metal nivel 1 ->
+                 Mina de cristal nivel 1, edificios y base de flotas)
+               + FAQ y Crash MAS CORTOS en telefono chico
+(12/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) LO QUE PIDIO EL PROPIETARIO
+   1. EXPEDICIONES: que los contenedores del juego (los cofres que se
+      abren en la pagina Contenedores: Cofre Comun / Cofre Raro /
+      Cofre Legendario) TAMBIEN se puedan ganar en las expediciones,
+      pero con drop MUY BAJO; maximo por hallazgo: comunes 1 a 3,
+      raros 1 a 2, legendarios 1; y el porcentaje mas grande siempre
+      para los comunes (asi los jugadores tienen la posibilidad de
+      conseguirlos jugando, sin que sea facil).
+   2. MINI TUTORIAL: la guia inicial tiene que ensenar CLARAMENTE
+      que son los EDIFICIOS y que hacer PRIMERO: lo primero es subir
+      la ENERGIA hasta nivel 2, despues subir la MINA DE METAL hasta
+      nivel 1 y la MINA DE CRISTAL hasta nivel 1. Ademas tiene que
+      ensenar BASE DE FLOTAS entre otras cosas.
+   3. MOVIL: el frontal "todavia se ve mal" porque le esta dando
+      DEMASIADO ANCHO: debe ser MAS CORTO (2 fotos nuevas: FAQ y
+      Crash Pirata con el borde derecho cortado).
+
+B) 1. COFRES DEL JUEGO EN EXPEDICIONES
+   includes/classes/missions/MissionCaseExpedition.class.php
+   - Nuevo bloque al volver de expedicion (dentro de EndStayEvent,
+     despues del hallazgo de los planos del Plasma Pesado y ANTES de
+     enviar el mensaje): roll unico jerarquico de 0.01 a 100.00,
+     el MISMO patron ya probado de los cofres climaticos:
+        roll <= 0.20           -> Cofre LEGENDARIO x1   (0.20%)
+        0.20 < roll <= 1.00    -> Cofre RARO x1-2       (0.80%)
+        1.00 < roll <= 3.00    -> Cofre COMUN x1-3      (2.00%)
+        roll > 3.00            -> nada                  (97.00%)
+   - Orden pedido garantizado: Comun (2.00%) > Raro (0.80%) >
+     Legendario (0.20%), con el total en 3.00% = drop MUY BAJO
+     frente al 10% del contenedor generico (que se queda igual).
+   - Cantidades maximas pedidas: comun 3, raro 2, legendario 1.
+   - Se guarda en uni1_users_market.box_common / box_rare /
+     box_legendary (los MISMOS cofres que se abren en Contenedores)
+     con INSERT ... ON DUPLICATE KEY UPDATE: crea la fila si el
+     jugador no la tenia.
+   - Oficial NAVEGANTE (618): +5% por nivel a las tres
+     probabilidades, igual que los cofres climaticos (nivel 5 ->
+     comun 3.00%, raro 1.20%, legendario 0.30%).
+   - try/catch: un fallo de BD no rompe la expedicion.
+   - Se ejecuta SIEMPRE, sin importar el resultado (cases 1-9), y
+     UNA sola vez por flota (el guard de idempotencia v1.4).
+   - El mensaje de la expedicion lo dice claro: "Has encontrado X
+     Cofre(s) ... Al volver a casa lo puedes abrir en Contenedores."
+
+C) 2. MINI TUTORIAL v1.1 (page.tutorial.default.tpl)
+   - PASO 4 (Construye y mejora tus edificios):
+       a) Empieza explicando QUE SON los edificios: las minas
+          producen, los almacenes guardan, el Hangar fabrica naves
+          y defensas, la Universidad investiga y otros desbloquean
+          funciones.
+       b) Bloque nuevo TU PRIMER OBJETIVO — HAZLO EN ESTE ORDEN,
+          numerado 1-2-3 con acento verde:
+          1) Sube la ENERGIA hasta nivel 2 (Planta de energia solar,
+             boton Mejorar en Produccion y almacenes) — la energia
+             alimenta las minas.
+          2) Sube la MINA DE METAL hasta nivel 1 (el recurso que mas
+             se usa al principio).
+          3) Sube la MINA DE CRISTAL hasta nivel 1 (con la energia
+             ya asegurada).
+          y despues: sigue subiendo metal y cristal, y energia
+          cuando falte (el ritmo clasico del inicio).
+   - PASO 5 (Hangar): BASE DE FLOTAS para empezar: naves de carga
+     pequena para mover recursos, sondas de espionaje para mirar
+     antes de saltar y primeros cazadores cuando haya energia y
+     cristal.
+   - PASO 7 (Mapa, flota y expediciones): bloque nuevo COMO SE ENVIA
+     UNA FLOTA — paso a paso: 1) elegir las naves en el menu Flota,
+     2) destino (galaxia/sistema/planeta, o posicion 16) y
+     velocidad, 3) mision y confirmar. Y las expediciones ahora
+     mencionan que con suerte caen los cofres del juego.
+   - CSS nuevo .tut-plan (tarjeta verde con numeros), compactado
+     tambien en <=480px. 0 emoji, iconos SVG. La logica del wizard
+     (8 pasos, omitir, guardar) NO cambia.
+
+D) 3. FAQ Y CRASH MAS CORTOS EN TELEFONO CHICO (<=480px)
+   styles/templates/game/page.questions.default.tpl (v4.2)
+   - Titulos de preguntas que envuelven sin ensanchar la tarjeta:
+     .astrofaq_qt con overflow-wrap:anywhere y .astrofaq_q con
+     min-width:0 (un titulo largo nunca vuelve a empujar el ancho).
+   - Media query nueva <=480px: pagina y tarjetas con menos aire a
+     los lados (paddings 8-9px), acordeon mas bajo, letra mas chica.
+   - IMPORTANTE: el CSS global del juego (ingame.css) activa en
+     <=768px button { padding: 10px 14px !important } y PISABA la
+     compactacion; ahora .astrofaq_q lleva padding 9px 11px
+     !important y font-size 13px !important (medido: se aplican).
+   styles/templates/game/page.minijuegocrash.default.tpl (v7.52)
+   - <=480px: cabecera mas baja (titulo 16px, saldo mas compacto),
+     tablero min-height 270px y CANVAS 250px de alto (antes 300px):
+     la pagina queda MAS CORTA y no se corta nada a la derecha.
+     El grafico sigue nítido (v7.47 redibuja al tamano real x DPR).
+   NOTA sobre las 2 fotos: muestran el SERVIDOR con archivos viejos
+   (FAQ del diseno cian antiguo y Crash de v7.46): con los archivos
+   de v7.47-v7.52 la vista movil ya no se corta; este paquete ademas
+   lo deja MAS CORTO y compacto. Si despues de copiar el ZIP se ve
+   igual, falta limpiar la cache de Smarty y del navegador.
+
+E) PRUEBAS (scripts/render_check_v752.py, 79/79 OK)
+   - ESTATICA del bloque PHP: probabilidades 0.20/1.00/3.00,
+     cantidades (1-3 / 1-2 / 1), ON DUPLICATE KEY UPDATE, try/catch,
+     Navegante, bloque dentro de EndStayEvent y antes de sendMessage;
+     MONTE CARLO de 400.000 rolls: comun 2.03% / raro 0.81% /
+     legendario 0.19% (exactamente el orden pedido).
+   - TUTORIAL (plantilla real + mini-Smarty + Playwright): paso 4
+     con los 3 pasos numerados en el orden EXACTO energia->metal->
+     cristal; "que son los edificios"; paso 7 con naves->destino->
+     mision; fotos gebaeude reales cargando; SIN overflow en 390,
+     360, 490 y PC 1280 (centrado, desvio 0px); 0 errores JS.
+   - FAQ v4.2: sin overflow en 360/390/490 con contenido hostil
+     (div 1200px inline) abierto dentro; paddings 9px 11px y
+     overflow-wrap aplicados medidos con ingame.css cargado;
+     buscador filtra; PC 1280 columna 900px igual que antes.
+   - CRASH v7.52: sin overflow en 360/390/490 durante TODO el ciclo
+     (apuestas -> vuelo -> explota) con 8 rondas en el historial;
+     canvas medido 250px en movil; 0 errores JS.
+   - Verificacion estatica de plantillas: llaves Smarty balanceadas.
+
+F) ARCHIVOS DEL PAQUETE (rutas reales del servidor)
+   includes/classes/missions/MissionCaseExpedition.class.php   (modificado)
+   styles/templates/game/page.tutorial.default.tpl             (modificado)
+   styles/templates/game/page.questions.default.tpl            (modificado)
+   styles/templates/game/page.minijuegocrash.default.tpl       (modificado)
+   docs/cambios-v7.52.txt                                      (nuevo)
+
+G) COMO ACTIVAR EN EL SERVIDOR
+   Copiar el ZIP en la raiz del juego (extraer y sobreescribir),
+   limpiar la cache de Smarty. Las expediciones ya existentes no
+   cambian: el drop nuevo sale cada vez que una flota VUELVE de su
+   expedicion. El tutorial solo cambia de texto (no vuelve a salir
+   a quien ya lo termino).
