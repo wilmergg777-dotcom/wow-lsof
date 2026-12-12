@@ -49,8 +49,10 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Cabecera en pantallas pequeñas ----------
    El buscador baja a su propia línea y los iconos se compactan para que la
-   barra no desborde horizontalmente en móvil (se comprobó a 375px). */
-@media (max-width: 640px) {
+   barra no desborde. El corte es a 860px (igual que el panel admin) para que
+   en cualquier teléfono o tablet vertical — y en las WebViews que reportan
+   anchos raros — el buscador SIEMPRE quede en su fila separada. */
+@media (max-width: 860px) {
   .topbar-inner { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
   /* flex-basis 100%: hace que el buscador SALTE a su propia fila. Sin esto,
      la base flex es 0% y el buscador se queda apretado en la primera fila
@@ -205,26 +207,26 @@ a.badge:hover { filter: brightness(.96); }
 .cat-card { background: #fff; border: 1px solid var(--violet-border); border-radius: var(--radius); padding: 16px 10px; text-align: center; font-weight: 700; color: var(--violet-dark); }
 .cat-card:hover { border-color: var(--violet); text-decoration: none; }
 .cat-card .em { font-size: 26px; margin-bottom: 6px; }
-/* ---------- Categorías en móvil: tarjetas más pequeñas, 3 por fila ----------
-   Antes auto-fill dejaba 2 tarjetas grandes por fila en el móvil; ahora van
-   3 por fila compactas para ver todas las categorías sin tanto scroll. */
-@media (max-width: 640px) {
-  .grid-cats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .cat-card { padding: 10px 4px 8px; font-size: 12.5px; border-radius: 10px; line-height: 1.25; }
-  .cat-card .cat-ic { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 4px; }
-  .cat-card .cat-ic svg { width: 19px; height: 19px; }
-  .cat-card .em { font-size: 20px; margin-bottom: 3px; }
+/* ---------- Categorías en móvil: tarjetas CHIQUITAS, 3 por fila ----------
+   Corte a 860px (como el resto de las reglas de móvil) para que se aplique
+   también en tablets verticales y en cualquier WebView. */
+@media (max-width: 860px) {
+  .grid-cats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cat-card { padding: 8px 3px 7px; font-size: 11.5px; border-radius: 9px; line-height: 1.2; }
+  .cat-card .cat-ic { width: 30px; height: 30px; border-radius: 8px; margin-bottom: 3px; }
+  .cat-card .cat-ic svg { width: 16px; height: 16px; }
+  .cat-card .em { font-size: 18px; margin-bottom: 2px; }
 }
 @media (max-width: 360px) {
-  .cat-card { font-size: 11.5px; }
-  .grid-cats { gap: 8px; }
+  .cat-card { font-size: 11px; }
+  .grid-cats { gap: 7px; }
 }
 
 /* ---------- Móvil: portada con productos de dos en dos ----------
    Las ofertas y las novedades de la portada salen 2 por fila con tarjetas
    más grandes. Máximo 6 ofertas; para ver las demás está el botón
    "Ver todas las ofertas". */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .grid-products.grid-home-2 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .grid-products.grid-home-2 .product-card .info { padding: 9px 10px 11px; gap: 4px; }
   .grid-products.grid-home-2 .product-card .title { font-size: 12.5px; }
@@ -236,7 +238,7 @@ a.badge:hover { filter: brightness(.96); }
 /* ---------- Móvil: catálogo y tienda con productos de 3 en 3 (compactos) ----------
    La página "Ver todas las ofertas" (productos.php), el catálogo y la página
    de cada tienda muestran los productos en rejilla compacta de 3 por fila. */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .grid-products.grid-listado { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .grid-products.grid-listado .product-card .info { padding: 7px 8px 9px; gap: 3px; }
   .grid-products.grid-listado .product-card .title { font-size: 11.5px; }
@@ -249,7 +251,7 @@ a.badge:hover { filter: brightness(.96); }
 
 /* ---------- Móvil: mini tiendas de la comunidad, 3 por fila ----------
    Tarjetas compactas de tienda en la portada y en tiendas.php. */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .grid-stores { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .store-card { padding: 10px 6px 12px; }
   .store-card img.logo { width: 46px; height: 46px; border-width: 2px; margin-bottom: 6px; }
@@ -265,7 +267,7 @@ a.badge:hover { filter: brightness(.96); }
 /* ---------- Móvil: títulos de sección con su enlace como botón ----------
    El enlace "Ver todas las ofertas →" se ve como un botón pequeño y puede
    pasar a su propia fila si el título no cabe. */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .section-title { flex-wrap: wrap; row-gap: 8px; margin: 22px 0 12px; }
   .section-title a { display: inline-flex; align-items: center; gap: 4px; background: var(--violet-bg); border: 1px solid var(--violet-border); color: var(--violet-dark); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
 }
@@ -437,6 +439,11 @@ h1 svg, h2 svg, h3 svg { vertical-align: middle; margin-right: 4px; color: var(-
 .upload-list .up { position: relative; }
 .upload-list img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 2.5px solid var(--green); }
 .upload-list .del { position: absolute; top: -7px; right: -7px; background: var(--red); color: #fff; border: 0; border-radius: 999px; width: 22px; height: 22px; font-weight: 800; cursor: pointer; font-size: 12px; }
+/* Estados de la subida al vuelo de las fotos de producto */
+.upload-list .up.subiendo img { border-color: var(--yellow); animation: kc-pulso 1s ease-in-out infinite; }
+.upload-list .up.fallo img { border-color: var(--red); }
+.upload-list .up.fallo { opacity: .85; }
+@keyframes kc-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
 
 /* ============================================================
  * Captcha de imagen (letras y números)

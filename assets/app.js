@@ -197,6 +197,7 @@ function removeUpload(btn) {
 
   function preparar(input) {
     if (!esImagen(input) || input.dataset.fotoComp === '1') return;
+    if (input.dataset.xhrFoto === '1') return; // lo sube el módulo de subida al vuelo (abajo)
     input.dataset.fotoComp = '1';
     // Contenedor de miniaturas: en publicar es #preview-nuevas; en el resto
     // se crea justo debajo del input.
@@ -228,4 +229,89 @@ function removeUpload(btn) {
     });
   }
   Array.prototype.slice.call(document.querySelectorAll('input[type="file"]')).forEach(preparar);
+  // Reutilizable por el módulo de subida al vuelo de las fotos de producto.
+  window.kcComprimir = comprimir;
+})();
+
+/* ============================================================
+ * Fotos de producto: SUBIDA AL VUELO, una foto por vez.
+ * ¿Por qué? El selector múltiple fallaba en el WebView de la app (se elegía
+ * la foto y no pasaba nada: la miniatura no aparecía y el producto salía sin
+ * foto), mientras que la subida de UNA foto — el logo de la mini tienda —
+ * funciona 100% siempre. Ahora publicar.php usa ese mismo patrón: se toca
+ * "Elegir una foto", la foto se comprime y se manda sola en su petición a
+ * subir-foto.php, y la miniatura con su ruta aparece enseguida. Al publicar
+ * el producto solo viaja el JSON de rutas, sin archivos pesados.
+ * ============================================================ */
+(function () {
+  var inp = document.getElementById('foto_una');
+  var prev = document.getElementById('preview-nuevas');
+  var jInput = document.getElementById('photos_input');
+  var form = document.getElementById('form-publicar');
+  if (!inp || !prev || !jInput || !form) return;
+
+  var MAX = 1600; // lado mayor de la foto de producto (igual que el compresor)
+  var csrf = '';
+  var csrfIn = form.querySelector('input[name="csrf"]');
+  if (csrfIn) csrf = csrfIn.value;
+
+  function rutas() {
+    try { var a = JSON.parse(jInput.value || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function ponRuta(p) {
+    var a = rutas();
+    if (a.indexOf(p) === -1 && a.length < 6) { a.push(p); jInput.value = JSON.stringify(a); return true; }
+    return false;
+  }
+
+  function fila(file) {
+    var d = document.createElement('div');
+    d.className = 'up subiendo';
+    var im = document.createElement('img');
+    im.src = URL.createObjectURL(file); im.alt = '';
+    var t = document.createElement('span');
+    t.textContent = 'Subiendo…';
+    t.style.cssText = 'font-size:11px;color:#6B6580;display:block;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+    d.appendChild(im); d.appendChild(t);
+    prev.appendChild(d);
+    return { d: d, t: t, im: im };
+  }
+
+  function terminar(filaUI, texto, ok) {
+    filaUI.d.classList.remove('subiendo');
+    filaUI.d.classList.add(ok ? 'lista' : 'fallo');
+    filaUI.t.textContent = texto;
+    filaUI.t.style.color = ok ? '#14532D' : '#B91C1C';
+  }
+
+  inp.addEventListener('change', function () {
+    var f = inp.files && inp.files[0];
+    inp.value = ''; // permite elegir la misma foto otra vez
+    if (!f) return;
+    if (rutas().length >= 6) { terminar(fila(f), 'Máximo 6 fotos', false); return; }
+    var filaUI = fila(f);
+    (window.kcComprimir || function (x, max, done) { done(x); })(f, MAX, function (salida) {
+      filaUI.im.src = URL.createObjectURL(salida);
+      var fd = new FormData();
+      fd.append('csrf', csrf);
+      fd.append('foto', salida, salida.name || 'foto.jpg');
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', 'subir-foto.php', true);
+      xhr.onload = function () {
+        var r = null;
+        try { r = JSON.parse(xhr.responseText); } catch (e) {}
+        if (!r) { terminar(filaUI, 'Sin respuesta: ¿sesión caducada? Recarga la página.', false); return; }
+        if (!r.ok) { terminar(filaUI, r.msg || 'No se pudo subir.', false); return; }
+        if (!ponRuta(r.path)) { terminar(filaUI, 'Ya no caben más fotos (máx 6).', false); return; }
+        filaUI.im.setAttribute('data-src', r.path); // removeUpload() la quita del JSON
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'del'; del.setAttribute('aria-label', 'Quitar');
+        del.textContent = '\u00d7'; del.onclick = function () { removeUpload(del); };
+        filaUI.d.appendChild(del);
+        terminar(filaUI, Math.round((r.kb || salida.size / 1024)) + ' KB \u2713', true);
+      };
+      xhr.onerror = function () { terminar(filaUI, 'Sin conexión: la foto no se subió. Vuelve a intentarlo.', false); };
+      xhr.send(fd);
+    });
+  });
 })();

@@ -188,9 +188,17 @@ include __DIR__ . '/includes/header.php';
     <div>
       <label class="f">Fotos del producto * (hasta 6)</label>
       <input type="hidden" name="photos" id="photos_input" value="<?= e(json_encode($existing)) ?>">
-      <input class="input" style="width:auto" type="file" name="photo_files[]" id="photo_files" accept=".jpg,.jpeg,.png,.webp,.gif" multiple>
+      <!-- Subida AL VUELO de una foto por vez: el mismo patrón de la foto del
+         logo de la mini tienda (una sola foto, una petición), que funciona
+         siempre en el teléfono. Cada foto elegida se comprime y se sube
+         inmediatamente; la miniatura y su ruta (JSON) aparecen al momento. -->
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <label class="btn btn-outline" for="foto_una" style="cursor:pointer;font-weight:600">Elegir una foto</label>
+        <input class="input" style="width:auto" type="file" name="foto_una" id="foto_una" accept=".jpg,.jpeg,.png,.webp,.gif" data-xhr-foto="1">
+      </div>
       <div class="upload-list" id="preview-nuevas" style="margin-top:8px"></div>
-      <p class="help">Elige una o varias fotos de tu galería: se ajustan solas al tamaño correcto antes de subirse (aunque pesen varios MB) y aquí se ve enseguida la miniatura de cada una. Máximo <?= (int)MAX_UPLOAD_MB ?> MB por foto si tu navegador no las reduce.</p>
+      <p class="help">Toca «Elegir una foto» las veces que quieras para agregar hasta 6. Cada una se ajusta sola al tamaño correcto (aunque pese varios MB) y se sube al momento: aquí se ve la miniatura enseguida. Máximo <?= (int)MAX_UPLOAD_MB ?> MB por foto si tu navegador no las reduce.</p>
+      <?php if (!$editing): ?><noscript><div class="help mb" style="margin-top:6px">Sin JavaScript: usa este selector para subir varias fotos juntas.</div><input class="input" style="width:auto" type="file" name="photo_files[]" accept=".jpg,.jpeg,.png,.webp,.gif" multiple></noscript><?php endif; ?>
 
       <?php if ($existing): ?>
         <p class="help mb">Fotos actuales (botón ✕ para quitar):</p>
