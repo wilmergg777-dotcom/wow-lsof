@@ -19,6 +19,8 @@ const AdminPanel = lazy(() => import('./AdminPanel'));
 const InviteFriends = lazy(() => import('./InviteFriends'));
 const Security = lazy(() => import('./Security'));
 const Settings = lazy(() => import('./Settings'));
+const Ranking = lazy(() => import('./Ranking'));
+const Guia = lazy(() => import('./Guia'));
 const Club = lazy(() => import('./Club'));
 const ServerConfig = lazy(() => import('./ServerConfig'));
 const Profile = lazy(() => import('./Profile'));
@@ -832,6 +834,9 @@ function App() {
               {SHOW_CLUB_MODULE && modOn('clubs') && (
                 <div className="sidebar-item" onClick={() => { setCurrentPage('club'); setIsSidebarOpen(false); }}><Icons.Club /> Club</div>
               )}
+              {/* 🔥 MTT (captura 12-dic): menú lateral con Ranking y Guía para principiantes */}
+              <div className="sidebar-item" onClick={() => { setCurrentPage('ranking'); setIsSidebarOpen(false); }}><Icons.Trophy /> Ranking</div>
+              <div className="sidebar-item" onClick={() => { setCurrentPage('guia'); setIsSidebarOpen(false); }}><Icons.News /> Guía Principiantes</div>
               <div className="sidebar-item" onClick={() => { setCurrentPage('changelog'); setIsSidebarOpen(false); }}><Icons.ChangeLog /> Registro de cambio</div>
             </div>
           )}
@@ -1015,8 +1020,11 @@ function App() {
 
       {SHOW_CLUB_MODULE && currentPage === 'club' && modOn('clubs') && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
 
-      {currentPage === 'changelog' && (
-        <main className="main-area">
+      {/* 🔥 MTT (captura 12-dic): páginas Ranking y Guía para principiantes */}
+      {currentPage === 'ranking' && <LazyPage><Ranking onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'guia' && <LazyPage><Guia onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+
+      {currentPage === 'changelog' && (        <main className="main-area">
           <div className="changelog-container">
             <h1 className="changelog-title">Registro de cambios</h1>
             {changelogData.map((item, index) => (

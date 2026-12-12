@@ -225,6 +225,32 @@ router.get('/futures-games/mtt-live', (req, res) => {
     res.json(mtt.getActiveTournamentSummaries());
 });
 
+// 🔥 RANKING (estilo MTT, captura 12-dic): top jugadores por fichas en wallet.
+// Público igual que en MTT; nunca expone email/teléfono.
+router.get('/ranking', async (req, res) => {
+    try {
+        const limit = Math.min(parseInt(req.query.limit, 10) || 50, 100);
+        const [rows] = await pool.query(
+            `SELECT u.id, u.username, u.avatar_url, w.balance_ntx
+             FROM users u
+             JOIN wallets w ON w.user_id = u.id
+             ORDER BY w.balance_ntx DESC, u.id ASC
+             LIMIT ?`,
+            [limit]
+        );
+        res.json(rows.map((r, i) => ({
+            rank: i + 1,
+            id: r.id,
+            username: r.username,
+            avatar_url: r.avatar_url || null,
+            balance_ntx: Number(r.balance_ntx) || 0,
+        })));
+    } catch (e) {
+        console.error('[ranking] error:', e.message);
+        res.status(500).json({ error: 'No se pudo calcular el ranking' });
+    }
+});
+
 // 🔥 MTT NUEVO: ¿en qué mesa de torneo está este jugador? (para reconectar al entrar)
 router.get('/futures-games/my-seat', verifyToken, (req, res) => {
     const found = mtt.findTableByUser(req.user.id);
