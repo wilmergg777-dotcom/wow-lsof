@@ -51,3 +51,33 @@ Se rediseñó `frontend/src/PokerTable.jsx` para que la mesa se vea **igual a MT
 2. En `frontend/`: `npm install` (si es install limpio) y luego `npm run build`.
 3. Reinicia el proceso del frontend (`pm2 restart <nombre>` según `ecosystem.config.js`).
 4. Recarga la mesa con Ctrl+F5 (los navegadores cachean los mp3).
+
+---
+
+# 🔥 RONDA 13-dic — ZONA PRIVADA MTT COMPLETA (sesión real con login)
+
+## Análisis hecho dentro de MTT (sesión logueada de verdad)
+Con el código de verificación se entró a la cuenta real y se capturaron:
+- **Mini juegos**: Plinko (tablero+bet+ROWS/BALLS+Difficulty+Public Bets), Crash (cohete, auto-withdraw, tabla de jugadores), **Video Poker** (tabla de pagos exacta), y descubiertos **Mines y Flip**.
+- **Mesa real jugando**: paño azul con borde madera, jackpot 777, fichas con monto, píldoras Fold/Check/Call, Big Blind con anillo timer.
+- **Paneles "arriba del bar"**: chat con frases rápidas de MTT (12 frases reales) y grid de emojis 3D de poker.
+- **Multimesa**: tabs arriba (Finish verde / Spectating azul / activa naranja) + límite de 4 salas con reemplazo de la más antigua.
+- **Tab "Me"**: menú completo de perfil (Wallet, Tickets, Backpack, Friends Room, Career, My Games, VIP Center, Invite Friends, Marked Hands, Tags, Identity Verification, Account Security, Settings…).
+- **Invite Friends**: banner compartido, rebate multinivel (10%/4%/4% en MTT), link + Copy/Share, Income/User stats.
+- **Settings**: tabs Sounds/Display/Notifications/Theme/Bet, toggles iOS menta, selector de voz, vibration.
+
+## Implementado en este proyecto (commit ae0c708d)
+1. **Settings**: estilo MTT — tabs con subrayado MENTA, toggles iOS menta (#3cf2b6), panels oscuros redondeados, fondo negro.
+2. **Perfil = hub "Me"**: al abrir Perfil se ve el menú MTT (avatar + @handle + cards agrupadas con navegación a Cartera/Tienda/Actividad/Salas/Carrera/Mis Juegos/Invitar Amigos/Seguridad/Ajustes). La vista anterior es "Carrera".
+3. **Invite Friends**: banda dorada de REBATE MULTINIVEL con el **25% real** (backend `referral_rake_share=25`), link + Copiar + **Compartir** (Web Share API).
+4. **Mesa — frases rápidas**: las 12 frases reales de MTT traducidas, en el chat desktop y móvil; al tocar se envían.
+5. **Tabs multimesa estilo MTT**: píldoras arriba-centro (verde = mesa, naranja = activa) con botón ✕ para salir de cada una; solo cuando hay más de 1 mesa.
+6. **3 mini juegos nuevos** en Mini Juegos:
+   - **Video Poker**: tabla de pagos EXACTA de MTT (Royal 4,000 → Jacks or Better 5), HOLD de cartas, coin value ×2/÷2, 5 monedas por mano.
+   - **Mines**: grid 5×5, 3/5/10 minas, multiplicador matemático justo (edge 1%) y retiro en cualquier momento.
+   - **Flip**: cara/cruz con pago x1.98 y animación de giro.
+   - (Plinko y Crash ya existían; renombrados a Plinko/Crash en el selector.)
+
+## Endpoints afectados
+- `GET /api/games/ranking` (nuevo, público) — top por balance_ntx.
+- No se cambió ninguna otra ruta de backend.
