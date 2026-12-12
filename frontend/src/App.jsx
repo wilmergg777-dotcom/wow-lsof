@@ -678,20 +678,23 @@ function App() {
   }, [user?.id]);
 
   if (loading) {
+    // 🔥 MTT REAL (captura 12-dic móvil): splash idéntico al de MTT Sports —
+    // fondo NEGRO puro, logo centrado y nombre con dos pesos (negrita + light)
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0b0e14', color: '#00e676', flexDirection: 'column' }}>
-        <img src="/logo.png" alt="RoyalBET" style={{ width: '120px', height: '120px', marginBottom: '20px', animation: 'pulse 1.5s infinite' }} />
-        <h1 style={{ fontSize: '2.5rem', fontWeight: '900', marginBottom: '30px', letterSpacing: '2px', textShadow: '0 0 10px rgba(0, 230, 118, 0.5)' }}>RoyalBET</h1>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <div style={{ width: '15px', height: '15px', background: '#00e676', animation: 'spin 1s infinite alternate' }}></div>
-          <div style={{ width: '15px', height: '15px', background: '#00e676', animation: 'spin 1s infinite alternate 0.2s' }}></div>
-          <div style={{ width: '15px', height: '15px', background: '#00e676', animation: 'spin 1s infinite alternate 0.4s' }}></div>
-          <div style={{ width: '15px', height: '15px', background: '#00e676', animation: 'spin 1s infinite alternate 0.6s' }}></div>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#000000', color: '#ffffff', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', animation: 'mttSplashIn 0.9s ease-out both', transform: 'translateY(-4%)' }}>
+          <img src="/logo.png" alt="RoyalBET" style={{ width: '92px', height: '92px', marginBottom: '14px', filter: 'drop-shadow(0 4px 18px rgba(60, 220, 160, 0.25))' }} />
+          <h1 style={{ margin: 0, fontSize: '1.55rem', letterSpacing: '1.5px', whiteSpace: 'nowrap' }}>
+            <span style={{ fontWeight: 900, color: '#ffffff' }}>ROYALBET</span>
+            <span style={{ fontWeight: 300, color: '#e8eaee', marginLeft: '8px' }}>SPORTS</span>
+          </h1>
         </div>
         <style>
           {`
-            @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-            @keyframes spin { 0% { transform: rotate(0deg); opacity: 0.3; } 100% { transform: rotate(180deg); opacity: 1; } }
+            @keyframes mttSplashIn {
+              0% { opacity: 0; transform: scale(0.92) translateY(-4%); }
+              100% { opacity: 1; transform: scale(1) translateY(-4%); }
+            }
           `}
         </style>
       </div>

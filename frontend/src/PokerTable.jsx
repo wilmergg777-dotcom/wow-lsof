@@ -416,12 +416,9 @@ const PotDisplay = ({ amount, isMobile }) => {
           ))}
         </div>
       )}
-      {/* 🔥 MTT (capturas 12-dic): "Pot:" en blanco y el MONTO en amarillo */}
+      {/* 🔥 MTT (captura móvil 12-dic): en móvil TAMBIÉN es píldora horizontal "Pot: X" */}
       {isMobile ? (
-        <>
-          <span style={{ color: '#9fb3c8', fontWeight: 'bold', fontSize: '0.6rem', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>Bote total</span>
-          <span style={{ color: '#F5E663', fontWeight: '900', fontSize: '0.95rem', whiteSpace: 'nowrap', marginTop: '-3px' }}>{amount}</span>
-        </>
+        <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{amount}</span></span>
       ) : (
         <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{amount}</span></span>
       )}
@@ -1633,8 +1630,9 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       {/* CONTENEDOR PRINCIPAL DE LA MESA */}
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative', overflow: 'hidden' }}>
 
-        {/* 🔥 MÓVIL: mesa fluida que ocupa la pantalla (sin transform:scale hack) */}
-        <div className="table-wrapper" style={{ position: 'relative', ...(isMobile ? { width: '94vw', maxWidth: '520px', height: 'min(58vh, 440px)' } : { width: 'min(1000px, 94vw)', height: 'min(550px, calc(100vh - 230px))' }) }}>
+        {/* 🔥 MÓVIL: mesa fluida que ocupa la pantalla (sin transform:scale hack)
+            🔥 MTT móvil (captura 12-dic): en retrato la mesa es MÁS ALTA y REDONDA */}
+        <div className="table-wrapper" style={{ position: 'relative', ...(isMobile ? { width: '96vw', maxWidth: '520px', height: 'min(64vh, 520px)' } : { width: 'min(1000px, 94vw)', height: 'min(550px, calc(100vh - 230px))' }) }}>
 
           {/* 🔥 MTT (capturas 12-dic): mesa idéntica a MTT Sports — rail ANTRACITA
               con textura de fieltro oscuro, paño VERDE con luz radial, doble logo
@@ -1642,7 +1640,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
           <div style={{
             position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
             background: 'linear-gradient(180deg, #2b2e35 0%, #20222a 55%, #17181e 100%)',
-            borderRadius: isMobile ? '160px' : '275px',
+            borderRadius: isMobile ? '190px' : '275px',
             border: isMobile ? '5px solid #101116' : '8px solid #101116',
             boxShadow: '0 40px 80px rgba(0,0,0,1), 0 10px 30px rgba(0,0,0,0.8), inset 0 2px 3px rgba(255,255,255,0.10), inset 0 -6px 14px rgba(0,0,0,0.65)'
           }}>
@@ -1656,7 +1654,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
             <div style={{
               width: '100%', height: '100%',
               background: 'linear-gradient(180deg, #34373f 0%, #24262e 100%)',
-              borderRadius: isMobile ? '154px' : '267px',
+              borderRadius: isMobile ? '182px' : '267px',
               padding: isMobile ? '4px' : '6px',
               boxSizing: 'border-box',
               position: 'relative',
@@ -1664,7 +1662,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
               {/* Línea de acento dorada fina entre rail y paño (detalle MTT) */}
               <div style={{
                 width: '100%', height: '100%',
-                borderRadius: isMobile ? '150px' : '260px',
+                borderRadius: isMobile ? '176px' : '260px',
                 border: '1.5px solid rgba(212,175,55,0.35)',
                 background: isOmaha
                   ? 'radial-gradient(ellipse at center, #2b6fae 0%, #1a4a7d 45%, #0d2c50 100%)'
@@ -1698,18 +1696,19 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                   background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.035) 45%, transparent 70%)',
                   pointerEvents: 'none'
                 }} />
-                {/* 🔥 MTT: doble logo de marca de agua (izquierda y derecha del centro) */}
-                {[{ left: '13%' }, { right: '13%' }].map((pos, i) => (
+                {/* 🔥 MTT: doble logo de marca de agua — en RETRATO móvil va uno
+                    ARRIBA y otro ABAJO del centro (como la app real de MTT) */}
+                {[{ left: '13%', mt: '26%' }, { right: '13%', mt: '58%' }].map((pos, i) => (
                   <div key={i} style={{
-                    position: 'absolute', top: '38%', ...pos,
+                    position: 'absolute', top: isMobile ? pos.mt : '38%', ...pos,
                     color: 'rgba(255,255,255,0.13)', textAlign: 'center',
                     fontWeight: '900', fontStyle: 'italic',
-                    fontSize: isMobile ? '1.5rem' : '3.2rem', lineHeight: 0.95,
-                    letterSpacing: isMobile ? '2px' : '6px', userSelect: 'none', pointerEvents: 'none',
+                    fontSize: isMobile ? '1.15rem' : '3.2rem', lineHeight: 0.95,
+                    letterSpacing: isMobile ? '1px' : '6px', userSelect: 'none', pointerEvents: 'none',
                     textShadow: '0 2px 6px rgba(0,0,0,0.25)', whiteSpace: 'nowrap',
                   }}>
                     ROYALBET<br />
-                    <span style={{ fontSize: isMobile ? '1rem' : '2rem', letterSpacing: isMobile ? '5px' : '12px', fontWeight: '700' }}>SPORTS</span>
+                    <span style={{ fontSize: isMobile ? '0.72rem' : '2rem', letterSpacing: isMobile ? '3px' : '12px', fontWeight: '700' }}>SPORTS</span>
                   </div>
                 ))}
                 {/* 🔥 MTT: texto de la sala al centro (Players / Blinds / mesa) */}

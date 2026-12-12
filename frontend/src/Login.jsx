@@ -244,9 +244,13 @@ export default function Login({ onLoginSuccess, referralCode }) {
   return (
     <div className="app-container">
       <div className="login-card">
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <img src="/logo.png" alt="Logo" style={{ height: '90px', width: '90px', objectFit: 'cover', borderRadius: '50%', border: '3px solid #00e676', marginBottom: '10px' }} />
-          <h2 style={{ color: '#00e676', fontWeight: '800', fontSize: '1.8rem' }}>RoyalBET</h2>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1.8rem' }}>
+          <img src="/logo.png" alt="Logo" style={{ height: '86px', width: '86px', objectFit: 'cover', marginBottom: '12px', filter: 'drop-shadow(0 4px 18px rgba(60, 220, 160, 0.25))' }} />
+          {/* 🔥 MTT REAL: nombre con dos pesos (negrita + light) sobre negro */}
+          <h2 style={{ margin: 0, fontSize: '1.35rem', letterSpacing: '1.2px', whiteSpace: 'nowrap' }}>
+            <span style={{ fontWeight: 900, color: '#ffffff' }}>ROYALBET</span>
+            <span style={{ fontWeight: 300, color: '#e8eaee', marginLeft: '7px' }}>SPORTS</span>
+          </h2>
         </div>
         
         {/* ?? RENDERIZADO CONDICIONAL: CORREO OBLIGATORIO, VERIFICACI¨®N, RECUPERACI¨®N O LOGIN NORMAL */}

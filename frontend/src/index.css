@@ -13,38 +13,40 @@ body {
   overflow-x: hidden;
 }
 
-/* --- LOGIN --- */
+/* --- LOGIN (🔥 estilo MTT real: pantalla negra, pestañas píldora y botón menta) --- */
 .app-container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 1rem;
-  background: radial-gradient(circle at top, #1e293b 0%, #0b0e14 60%);
+  background: #000000;
 }
 
 .login-card {
-  background: rgba(20, 25, 35, 0.8);
-  backdrop-filter: blur(12px);
-  padding: 2.5rem;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 1.5rem 1.25rem 2.5rem;
   border-radius: 16px;
-  border: 1px solid #2d3748;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  border: none;
+  box-shadow: none;
   width: 100%;
   max-width: 420px;
 }
 
-.login-title { text-align: center; font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; color: #00e676; }
-.tabs { display: flex; background: #0f1115; border-radius: 8px; padding: 4px; margin-bottom: 1.5rem; border: 1px solid #2d3748; }
-.tab-btn { flex: 1; padding: 0.6rem; background: transparent; color: #a0aec0; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
-.tab-btn.active { background: #2d3748; color: #00e676; }
+.login-title { text-align: left; font-size: 1.55rem; font-weight: 800; margin-bottom: 1.4rem; color: #ffffff; letter-spacing: 0.3px; }
+.tabs { display: flex; background: #101114; border-radius: 12px; padding: 4px; margin-bottom: 1.5rem; border: 1px solid #23252b; }
+.tab-btn { flex: 1; padding: 0.6rem; background: transparent; color: #9aa0aa; border: none; border-radius: 9px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+.tab-btn.active { background: #33363d; color: #ffffff; }
 .input-group { margin-bottom: 1rem; }
-.input-group input { width: 100%; padding: 0.85rem; border-radius: 8px; border: 1px solid #2d3748; background: #0f1115; color: white; }
-.input-group input:focus { outline: none; border-color: #00e676; }
-.btn { width: 100%; padding: 0.85rem; border-radius: 8px; border: none; background: #00e676; color: #000; font-weight: 800; font-size: 1rem; cursor: pointer; transition: 0.2s; }
-.btn:hover { background: #00c853; }
-.btn-social { background: #5865F2; color: white; border: none; margin-top: 0.5rem; }
-.btn-social:hover { background: #4752C4; }
+.input-group input { width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid #2b2e35; background: #121418; color: white; font-size: 1rem; }
+.input-group input::placeholder { color: #5a5f69; }
+.input-group input:focus { outline: none; border-color: #3cf2b6; background: #16181d; }
+.btn { width: 100%; padding: 1rem; border-radius: 12px; border: none; background: linear-gradient(180deg, #45f7bc 0%, #2fe3a4 100%); color: #062018; font-weight: 800; font-size: 1.02rem; cursor: pointer; transition: 0.2s; box-shadow: 0 6px 18px rgba(47, 227, 164, 0.25); }
+.btn:hover { filter: brightness(1.06); }
+.btn-social { background: #1a1c21; color: #e8eaee; border: 1px solid #2b2e35; margin-top: 0.7rem; border-radius: 12px; }
+.btn-social:hover { background: #24262c; }
+
 
 /* --- BARRA SUPERIOR --- */
 .lobby-layout { display: flex; flex-direction: column; min-height: 100vh; width: 100vw; }
