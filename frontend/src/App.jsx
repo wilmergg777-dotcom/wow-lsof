@@ -803,6 +803,19 @@ function App() {
             <img src="/ntx.png" alt="NTX" style={{ width: '20px', height: '20px', borderRadius: '50%', objectFit: 'cover' }} onError={(e) => { e.target.style.display = 'none'; }} />
             {balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} NTX-20
           </div>
+          {/* 🔥 MTT: botón amarillo de recarga junto al saldo (Add Assets) */}
+          <button
+            onClick={() => setCurrentPage('wallet')}
+            title="Añadir fichas"
+            style={{
+              background: 'linear-gradient(180deg, #ffc93c 0%, #f5a623 100%)', color: '#111',
+              border: 'none', borderRadius: '10px', width: '32px', height: '32px',
+              fontWeight: '900', fontSize: '1.15rem', cursor: 'pointer', lineHeight: 1,
+              boxShadow: '0 2px 8px rgba(245,166,35,0.35)',
+            }}
+          >
+            +
+          </button>
           <div className="user-profile" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             
             <div className="user-avatar" style={{ overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent' }}>
@@ -855,7 +868,22 @@ function App() {
       {currentPage === 'lobby' && (
         <main className="main-area">
           <div className="content-scroll" style={{ padding: '1.5rem' }}>
-            
+
+            {/* 🔥 MTT: bienvenida del jugador ("Welcome, Neit / 652 days") */}
+            <div style={{ marginBottom: '1.1rem' }}>
+              <div style={{ color: '#fff', fontSize: '1.55rem', fontWeight: 800, letterSpacing: '0.2px' }}>
+                Welcome, {user?.username || 'Jugador'}
+              </div>
+              <div style={{ color: '#8b95a5', fontSize: '0.92rem', marginTop: '2px' }}>
+                {(() => {
+                  const created = user?.created_at || user?.createdAt;
+                  if (!created) return 'Bienvenido de nuevo al casino.';
+                  const days = Math.max(1, Math.floor((Date.now() - new Date(created).getTime()) / 86400000));
+                  return `${days} ${days === 1 ? 'day' : 'days'} on RoyalBET.`;
+                })()}
+              </div>
+            </div>
+
             <div style={{ position: 'relative', width: '100%', aspectRatio: '1248 / 490', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.5rem', border: '1px solid #2d3748', backgroundColor: '#1a202c' }}>
               <div style={{ display: 'flex', transition: 'transform 0.5s ease-in-out', transform: `translateX(-${currentBannerIndex * 100}%)`, height: '100%' }}>
                 {bannersData.map((banner, index) => (
@@ -922,7 +950,7 @@ function App() {
       {currentPage === 'slots' && <PlaceholderPage title="Tragamonedas" icon="Slot" onBack={() => setCurrentPage('lobby')} />}
       {currentPage === 'minigames' && <PlaceholderPage title="Minijuegos" icon="Gamepad" onBack={() => setCurrentPage('lobby')} />}
       {currentPage === 'mail' && <LazyPage><Mailbox user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
-      {currentPage === 'tienda' && <LazyPage><Tienda user={user} onBack={() => setCurrentPage('lobby')} fetchBalance={fetchBalance} /></LazyPage>}
+      {currentPage === 'tienda' && <LazyPage><Tienda user={user} onBack={() => setCurrentPage('lobby')} fetchBalance={fetchBalance} onGoWallet={() => setCurrentPage('wallet')} /></LazyPage>}
       {currentPage === 'market' && <PlaceholderPage title="Mercado de Fichas" icon="Market" onBack={() => setCurrentPage('lobby')} />}
 
       {currentPage === 'activity' && <LazyPage><ActivityCenter user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}

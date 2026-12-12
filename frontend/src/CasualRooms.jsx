@@ -23,6 +23,20 @@ const resolveBlinds = (table) => {
   return '0.5/1';
 };
 
+// 🔥 MTT SPORTS: posiciones de los asientos alrededor del óvalo en la
+// tarjeta de mesa (9-max), igual que la miniatura del lobby de MTT.
+const CARD_SEAT_POSITIONS = [
+  { bottom: '5%',  left: '50%' },
+  { bottom: '8%',  left: '20%' },
+  { bottom: '8%',  right: '20%' },
+  { bottom: '34%', right: '3.5%' },
+  { top: '30%',    right: '4%' },
+  { top: '8%',     left: '50%' },
+  { top: '30%',    left: '4%' },
+  { bottom: '34%', left: '3.5%' },
+  { bottom: '24%', left: '9%' },
+];
+
 export default function CasualRooms({ onBack, onJoinTable }) {
   const [tables, setTables] = useState({ real: [], practice: [] });
   const [loading, setLoading] = useState(true);
@@ -174,41 +188,81 @@ export default function CasualRooms({ onBack, onJoinTable }) {
           </div>
         )}
 
+        {/* 🔥 MTT: vista previa de mesa — óvalo verde con marco oscuro, badge
+            de asientos arriba-izquierda (verde abierto / rojo lleno), nombre
+            en etiqueta dorada y asientos alrededor como la lobby de MTT */}
         <div style={{
-          height: '140px',
+          height: '150px',
           position: 'relative',
-          background: `linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url("${tableImage}")`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          background: 'radial-gradient(circle at 50% 30%, #1c2129 0%, #12151b 70%)',
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '12px',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '10px',
         }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <span style={{ color: '#fff', fontWeight: 800, fontSize: '1rem', textShadow: '0 2px 4px #000' }}>
-              {displayName}
-            </span>
-            <span style={{
-              background: statusColor,
-              color: '#000',
-              padding: '2px 6px',
-              borderRadius: '4px',
-              fontSize: '0.65rem',
-              fontWeight: 'bold',
-            }}>
-              {currentPlayers}/{maxPlayers}
-            </span>
+          <div style={{
+            position: 'absolute', top: '8px', left: '8px', zIndex: 6,
+            background: isFull ? '#ef4444' : '#22c55e', color: '#fff',
+            padding: '2px 9px', borderRadius: '5px', fontSize: '0.72rem', fontWeight: 'bold',
+          }}>
+            {currentPlayers}/{maxPlayers}
+          </div>
+          <div style={{
+            position: 'absolute', top: '8px', right: '8px', zIndex: 6, maxWidth: '52%',
+            background: 'rgba(212,175,55,0.14)', border: '1px solid rgba(212,175,55,0.5)',
+            color: '#e2b04a', padding: '2px 9px', borderRadius: '5px', fontSize: '0.66rem', fontWeight: 'bold',
+            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          }}>
+            {displayName}
           </div>
 
-          <div style={{ textAlign: 'center', marginTop: 'auto', marginBottom: '5px' }}>
-            <span style={{ color: '#a0aec0', fontSize: '0.65rem', fontWeight: 'bold', display: 'block', marginBottom: '2px', letterSpacing: '1px' }}>
-              {isPractice ? 'MODO PRÁCTICA' : 'LÍMITES DE ENTRADA'}
+          {/* Óvalo de la mesa */}
+          <div style={{
+            width: '80%', height: '74%', borderRadius: '50%',
+            background: 'radial-gradient(ellipse at center, #2e7d32 0%, #1b5e20 60%, #14471a 100%)',
+            border: '5px solid #232a33',
+            boxShadow: '0 8px 18px rgba(0,0,0,0.65), inset 0 0 22px rgba(0,0,0,0.45)',
+            display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+            position: 'relative', zIndex: 3,
+          }}>
+            <span style={{ color: '#fbbf24', fontSize: '0.58rem', fontWeight: 900, letterSpacing: '1px', fontStyle: 'italic' }}>NO-LIMIT</span>
+            <span style={{ color: '#fbbf24', fontSize: '0.58rem', fontWeight: 900, letterSpacing: '1px', fontStyle: 'italic', marginTop: '-3px' }}>HOLD'EM</span>
+            <span style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 800, margin: '2px 0' }}>
+              {isPractice ? (table.blinds || 'Freeroll') : `Blind ${table.blindsResolved || `${table.buyInLimit} NTX-20`}`}
             </span>
-            <div style={{ color: '#fbbf24', fontSize: '1.3rem', fontWeight: 900, textShadow: '0 2px 4px #000' }}>
-              {isPractice ? (table.blinds || 'Freeroll') : `${table.buyInLimit} NTX-20`}
-            </div>
+            <span style={{ color: '#a7b4c4', fontSize: '0.6rem' }}>Action time 15s | {maxPlayers}-Max</span>
           </div>
+
+          {/* Asientos alrededor del óvalo (ocupados con avatar, libres en gris) */}
+          {CARD_SEAT_POSITIONS.slice(0, maxPlayers).map((p, i) => {
+            const occupied = i < currentPlayers;
+            const pl = occupied ? table.players?.[i] : null;
+            return (
+              <div key={i} style={{
+                position: 'absolute', ...p, transform: 'translate(-50%, -50%)', zIndex: 5,
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1px',
+              }}>
+                <div style={{
+                  width: '26px', height: '26px', borderRadius: '50%', overflow: 'hidden',
+                  background: occupied ? '#2d3748' : '#2a2f38',
+                  border: occupied ? '1.5px solid #00e676' : '1.5px solid #3d4450',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: '0.6rem', color: '#718096', fontWeight: 'bold',
+                }}>
+                  {occupied
+                    ? (pl?.avatar_url
+                        ? <img src={pl.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        : (pl?.username?.[0]?.toUpperCase() || '·'))
+                    : '＋'}
+                </div>
+                {occupied && (
+                  <span style={{ color: '#cfd8e3', fontSize: '0.55rem', fontWeight: 600, maxWidth: '54px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {pl?.username || ''}
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         <div style={{ padding: '12px', background: '#1a202c', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
