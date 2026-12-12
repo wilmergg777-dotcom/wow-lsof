@@ -74,6 +74,8 @@ app.use('/api', require('./routes/admin'));
 app.use('/api', require('./routes/clubs'));
 app.use('/api', require('./routes/games'));
 app.use('/api', require('./routes/shop'));
+app.use('/api', require('./routes/minigames'));   // 🔥 RONDA 3: Pachinko + Crash del Corsario
+app.use('/uploads', require('express').static(require('path').join(__dirname, 'uploads'))); // 🔥 avatares
 
 // ═══════════ 6. Servidor + Socket.IO con CORS cerrado ═══════════
 const server = http.createServer(app);

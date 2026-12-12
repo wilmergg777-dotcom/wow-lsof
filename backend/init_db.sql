@@ -478,3 +478,33 @@ INSERT IGNORE INTO shop_items (id, item_type, name, value, icon, description, co
     (72, 'card_style', 'Esmeralda', 'esmeralda', '🃏', 'Verde casino elegante', 0, 2, 3, 1),
     (73, 'card_style', 'Dorado', 'dorado', '🃏', 'Oro puro para campeones', 0, 3, 4, 1),
     (74, 'card_style', 'Royal', 'royal', '🃏', 'Morado de la realeza', 0, 3, 5, 1);
+-- ============================================================
+-- RONDA 3 — Pachinko, Crash del Corsario, avatar y bonos de referido
+-- Ejecutar contra la base de datos del casino (MySQL).
+-- Nota: users.referred_by y users.avatar_url YA existen en init_db.sql,
+--       por eso esta migración solo crea las 2 tablas nuevas.
+-- ============================================================
+
+-- Bonos de bienvenida por referido (invitador +500 / invitado +200 NTX)
+CREATE TABLE IF NOT EXISTS referral_bonuses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    referrer_id INT NOT NULL,
+    referred_id INT NOT NULL,
+    referrer_bonus DECIMAL(18,2) NOT NULL,
+    referred_bonus DECIMAL(18,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_ref_pair (referrer_id, referred_id)
+);
+
+-- Historial de los minijuegos (pachinko / crash)
+CREATE TABLE IF NOT EXISTS minigames_history (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    game VARCHAR(20) NOT NULL,
+    bet DECIMAL(18,2) NOT NULL,
+    payout DECIMAL(18,2) NOT NULL DEFAULT 0,
+    multiplier DECIMAL(10,2) DEFAULT NULL,
+    meta JSON NULL,
+    played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_mg_user (user_id, played_at)
+);

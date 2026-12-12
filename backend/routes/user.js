@@ -59,6 +59,46 @@ router.put('/user/profile', verifyToken, validateProfileUpdate, async (req, res)
     }
 });
 
+// ?? NUEVO: subir foto de avatar (base64 -> archivo en /uploads/avatars)
+const AVATAR_DIR = require('path').join(__dirname, '..', 'uploads', 'avatars');
+router.post('/user/avatar', verifyToken, async (req, res) => {
+    try {
+        const { dataUrl } = req.body || {};
+        const m = /^data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=\s]+)$/.exec(dataUrl || '');
+        if (!m) return res.status(400).json({ error: 'Imagen no valida (PNG/JPG/WEBP en base64)' });
+        const buf = Buffer.from(m[2], 'base64');
+        if (buf.length > 400 * 1024) return res.status(400).json({ error: 'La imagen supera 400KB' });
+        const fs = require('fs');
+        fs.mkdirSync(AVATAR_DIR, { recursive: true });
+        const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
+        const fname = `${req.user.id}-${Date.now()}.${ext}`;
+        fs.writeFileSync(require('path').join(AVATAR_DIR, fname), buf);
+        const url = `/uploads/avatars/${fname}`;
+        await pool.query('UPDATE users SET avatar_url = ? WHERE id = ?', [url, req.user.id]);
+        res.json({ message: 'Avatar actualizado', avatar_url: url });
+    } catch (error) {
+        console.error('avatar upload:', error);
+        res.status(500).json({ error: 'Error al guardar la imagen' });
+    }
+});
+
+// ?? NUEVO: mapa username -> avatar_url para pintar los asientos del poker
+router.get('/user/avatars', verifyToken, async (req, res) => {
+    try {
+        const names = String(req.query.usernames || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 12);
+        if (!names.length) return res.json({});
+        const [rows] = await pool.query(
+            `SELECT username, avatar_url FROM users WHERE username IN (${names.map(() => '?').join(',')})`,
+            names
+        );
+        const map = {};
+        rows.forEach(r => { if (r.avatar_url) map[r.username] = r.avatar_url; });
+        res.json(map);
+    } catch (error) {
+        res.status(500).json({ error: 'Error al cargar avatares' });
+    }
+});
+
 // ?? NUEVA RUTA PARA ACTUALIZAR EL TELeFONO
 router.put('/user/phone', verifyToken, validatePhoneUpdate, async (req, res) => {
     const { phone } = req.body;

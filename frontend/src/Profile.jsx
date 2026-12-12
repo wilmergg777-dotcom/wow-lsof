@@ -97,8 +97,28 @@ export default function Profile({
                     <input type="text" value={profileData.username} onChange={e => setProfileData({...profileData, username: e.target.value})} required style={{ width: '100%', padding: '10px', background: '#0d0f14', border: '1px solid #2d3748', color: '#fff', borderRadius: '6px' }} />
                   </div>
                   <div>
-                    <label style={{ color: '#a0aec0', fontSize: '0.8rem', display: 'block', marginBottom: '5px' }}>URL de tu Foto de Perfil</label>
-                    <input type="url" placeholder="https://ejemplo.com/foto.jpg" value={profileData.avatar_url || ''} onChange={e => setProfileData({...profileData, avatar_url: e.target.value})} style={{ width: '100%', padding: '10px', background: '#0d0f14', border: '1px solid #2d3748', color: '#fff', borderRadius: '6px' }} />
+                    <label style={{ color: '#a0aec0', fontSize: '0.8rem', display: 'block', marginBottom: '5px' }}>Tu Foto de Perfil (sube una imagen)</label>
+                    <input type="file" accept="image/png,image/jpeg,image/webp" onChange={async e => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      if (file.size > 400 * 1024) { alert('La imagen supera 400KB'); return; }
+                      const reader = new FileReader();
+                      reader.onload = async () => {
+                        try {
+                          const r = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/user/avatar`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
+                            body: JSON.stringify({ dataUrl: reader.result }),
+                          });
+                          const d = await r.json();
+                          if (!r.ok) { alert(d.error || 'Error al subir'); return; }
+                          setProfileData(p => ({ ...p, avatar_url: d.avatar_url }));
+                          alert('¡Foto de perfil actualizada! Se verá en la mesa al volver a sentarte.');
+                        } catch { alert('Sin conexión con el servidor'); }
+                      };
+                      reader.readAsDataURL(file);
+                    }} style={{ width: '100%', padding: '7px', background: '#0d0f14', border: '1px solid #2d3748', color: '#a0aec0', borderRadius: '6px', fontSize: '0.8rem' }} />
+                    <div style={{ color: '#5b6a7f', fontSize: '0.7rem', marginTop: '4px' }}>PNG/JPG/WEBP · máx. 400KB · se ve en la mesa de póker</div>
                   </div>
                 </div>
                 <button type="submit" style={{ marginTop: '1.5rem', padding: '10px 24px', background: '#00e676', color: '#000', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>Guardar Cambios</button>

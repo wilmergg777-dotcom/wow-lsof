@@ -3,6 +3,7 @@ import { changelogData } from './changelogData';
 import PokerTable from './PokerTable';
 import CasualRooms from './CasualRooms';
 import FuturesGames from './FuturesGames';
+import Minigames from './Minigames';   // 🎮 RONDA 3: Pachinko + Crash del Corsario
 import Login from './Login';
 import { API_URL } from './config';
 import { setSoundPref, readRoyalSettings } from './soundPrefs';
@@ -955,7 +956,7 @@ function App() {
       )}
       {currentPage === 'futures' && <FuturesGames onBack={() => setCurrentPage('lobby')} onEnterTournament={setActiveTournament} />}
       {currentPage === 'slots' && <PlaceholderPage title="Tragamonedas" icon="Slot" onBack={() => setCurrentPage('lobby')} />}
-      {currentPage === 'minigames' && <PlaceholderPage title="Minijuegos" icon="Gamepad" onBack={() => setCurrentPage('lobby')} />}
+      {currentPage === 'minigames' && <LazyPage><Minigames user={user} balance={balance} setBalance={setBalance} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
       {currentPage === 'mail' && <LazyPage><Mailbox user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
       {currentPage === 'tienda' && <LazyPage><Tienda user={user} onBack={() => setCurrentPage('lobby')} fetchBalance={fetchBalance} onGoWallet={() => setCurrentPage('wallet')} /></LazyPage>}
       {currentPage === 'market' && <PlaceholderPage title="Mercado de Fichas" icon="Market" onBack={() => setCurrentPage('lobby')} />}

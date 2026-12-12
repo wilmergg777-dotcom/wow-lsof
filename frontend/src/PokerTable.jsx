@@ -2267,7 +2267,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.85)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 200, backdropFilter: 'blur(5px)' }}>
           <div style={{ background: '#1a1d24', padding: '25px 35px', borderRadius: '12px', width: '400px', border: '1px solid #333', boxShadow: '0 20px 50px rgba(0,0,0,0.9)' }}>
             <h2 style={{ color: '#fff', margin: '0 0 5px 0', fontSize: '1.5rem', textAlign: 'center' }}>Comprar Fichas</h2>
-            <p style={{ color: '#888', margin: '0 0 20px 0', fontSize: '0.9rem', textAlign: 'center' }}>Saldo: {userBalance.toFixed(2)} NTX</p>
+            <p style={{ color: '#888', margin: '0 0 20px 0', fontSize: '0.9rem', textAlign: 'center' }}>Saldo: {Number(userBalance || 0).toFixed(2)} NTX</p>
             <input type="range" min={minBuyIn} max={maxBuyIn} value={buyInAmount} onChange={(e) => setBuyInAmount(Number(e.target.value))} style={{ width: '100%', accentColor: '#D4AF37' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px', color: '#D4AF37', fontWeight: 'bold' }}>
               <span>{minBuyIn}</span><span style={{ fontSize: '1.2rem' }}>{buyInAmount}</span><span>{maxBuyIn}</span>
