@@ -602,10 +602,44 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   const [cardStyleState, setCardStyleState] = useState(ACTIVE_CARD_STYLE);
   const [ownedEmotes, setOwnedEmotes] = useState([]);
   const [showEmotePicker, setShowEmotePicker] = useState(false);
-  const [emoteBubbles, setEmoteBubbles] = useState([]);
+  // 🔥 MTT SPORTS: efectos de emojis/regalos sobre el asiento del que los envía
+  const [tableFx, setTableFx] = useState([]);            // {id, visualSeat, emoji, username, kind, giftName}
+  const [ownedGifts, setOwnedGifts] = useState([]);      // regalos comprados (con qty)
+  const [showGiftPicker, setShowGiftPicker] = useState(false);
+  const [giftBanner, setGiftBanner] = useState(null);    // {id, text}
+
+  // Real seat index -> visual index (mi asiento siempre es el visual 0)
+  const visualSeatFor = (realSeat) => {
+    if (realSeat == null || realSeat < 0) return null;
+    const n = state.seats.length || SEAT_COUNT;
+    return mySeatIndex === -1 ? realSeat : ((realSeat - mySeatIndex) % n + n) % n;
+  };
+
+  const pushTableFx = (fx, ttl = 2400) => {
+    setTableFx(prev => [...prev.slice(-8), fx]);
+    setTimeout(() => setTableFx(prev => prev.filter(f => f.id !== fx.id)), ttl);
+  };
+
   const sendEmote = (emote) => {
     setShowEmotePicker(false);
-    socketRef.current?.emit('table:emote', { emote });
+    socketRef.current?.emit('table:emote', { emote, seat: mySeatIndex });
+  };
+
+  // 🔥 REGALOS: consume 1 unidad del inventario (server) y lo anima en la mesa
+  const sendGift = (giftItem) => {
+    setShowGiftPicker(false);
+    socketRef.current?.emit('table:gift', {
+      gift: giftItem.value,
+      seat: mySeatIndex,
+    });
+    // Refresca inventario (el servidor descontó 1 unidad)
+    const token = localStorage.getItem('token');
+    if (token) {
+      fetch(`${API_URL}/api/shop/inventory`, { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => r.ok ? r.json() : null)
+        .then(items => { if (Array.isArray(items)) setOwnedGifts(items.filter(i => i.item_type === 'gift' && i.qty > 0)); })
+        .catch(() => {});
+    }
   };
 
   // 🔥 TIENDA: cargar el estilo de cartas equipado y el inventario de emojis
@@ -618,7 +652,13 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       .catch(() => {});
     fetch(`${API_URL}/api/shop/inventory`, { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.ok ? r.json() : null)
-      .then(items => { if (Array.isArray(items)) setOwnedEmotes(items.filter(i => i.item_type === 'emote')); })
+      .then(items => {
+        if (Array.isArray(items)) {
+          setOwnedEmotes(items.filter(i => i.item_type === 'emote'));
+          // 🔥 REGALOS: solo unidades disponibles (consumibles)
+          setOwnedGifts(items.filter(i => i.item_type === 'gift' && (i.qty || 0) > 0));
+        }
+      })
       .catch(() => {});
   }, []);
   const [error, setError] = useState('');
@@ -917,12 +957,34 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       setChatMessages(prev => [...prev, normalized]);
     });
 
-    // 🔥 TIENDA: emojis enviados por los jugadores de esta mesa
+    // 🔥 MTT: emojis con efecto — aparecen animados sobre el asiento del que los envía
     socket.on('table:emote', (data) => {
       if (!data?.emote) return;
-      const bubble = { id: `${data.userId}-${data.ts}`, username: data.username, emote: data.emote };
-      setEmoteBubbles(prev => [...prev.slice(-4), bubble]);
-      setTimeout(() => setEmoteBubbles(prev => prev.filter(b => b.id !== bubble.id)), 3500);
+      const fx = {
+        id: `${data.userId}-${data.ts}`,
+        visualSeat: visualSeatFor(Number.isInteger(data.seat) ? data.seat : state.seats.findIndex(p => p?.username === data.username)),
+        emoji: data.emote,
+        username: data.username,
+        kind: 'emote',
+      };
+      pushTableFx(fx, 2600);
+    });
+
+    // 🔥 MTT: regalo enviado a la mesa — vuela al centro + banner para todos
+    socket.on('table:gift', (data) => {
+      if (!data?.gift) return;
+      const fx = {
+        id: `gift-${data.userId}-${data.ts}`,
+        visualSeat: visualSeatFor(Number.isInteger(data.seat) ? data.seat : state.seats.findIndex(p => p?.username === data.username)),
+        emoji: data.gift,
+        username: data.username,
+        giftName: data.giftName,
+        kind: 'gift',
+      };
+      pushTableFx(fx, 3000);
+      const banner = { id: fx.id, text: `${data.gift} ${data.username} envió "${data.giftName || 'un regalo'}" a la mesa` };
+      setGiftBanner(banner);
+      setTimeout(() => setGiftBanner(prev => (prev && prev.id === banner.id ? null : prev)), 3500);
     });
 
     socket.on('yourCards', ({ cards }) => {
@@ -1191,6 +1253,28 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         @keyframes pulse-ring { 0% { box-shadow: 0 0 15px #7CFF00, 0 0 30px #7CFF00; } 50% { box-shadow: 0 0 25px #7CFF00, 0 0 50px #7CFF00; } 100% { box-shadow: 0 0 15px #7CFF00, 0 0 30px #7CFF00; } }
         @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
         @keyframes settingsPop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        /* 🔥 MTT: emoji con efecto — brota sobre el asiento, flota y se desvanece */
+        @keyframes emoteFxPop {
+          0%   { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+          18%  { transform: translate(-50%, -55%) scale(1.25); opacity: 1; }
+          30%  { transform: translate(-50%, -60%) scale(1); opacity: 1; }
+          70%  { transform: translate(-50%, -75%) scale(1.05); opacity: 1; }
+          100% { transform: translate(-50%, -100%) scale(0.85); opacity: 0; }
+        }
+        /* 🔥 MTT: regalo que brota en el centro de la mesa para todos */
+        @keyframes giftFxBurst {
+          0%   { transform: translate(-50%, -50%) scale(0.2) rotate(-12deg); opacity: 0; }
+          20%  { transform: translate(-50%, -50%) scale(1.35) rotate(4deg); opacity: 1; }
+          35%  { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+          80%  { transform: translate(-50%, -58%) scale(1.08) rotate(-2deg); opacity: 1; }
+          100% { transform: translate(-50%, -70%) scale(0.9) rotate(0deg); opacity: 0; }
+        }
+        @keyframes giftBannerIn {
+          0%   { transform: translate(-50%, -14px); opacity: 0; }
+          12%  { transform: translate(-50%, 0); opacity: 1; }
+          88%  { transform: translate(-50%, 0); opacity: 1; }
+          100% { transform: translate(-50%, -10px); opacity: 0; }
+        }
 
         .no-animations * { animation: none !important; }
 
@@ -1465,6 +1549,54 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
               {state.communityCards.map((card, i) => <PlayingCard key={i} cardString={card} width={isMobile ? '44px' : '85px'} height={isMobile ? '60px' : '115px'} animate={true} />)}
             </div>
           </div>
+
+          {/* 🔥 MTT: CAPA DE EFECTOS — emojis y regalos animados sobre la mesa */}
+          {tableFx.map(fx => {
+            if (fx.kind === 'gift') {
+              return (
+                <div key={fx.id} style={{
+                  position: 'absolute', top: '42%', left: '50%', zIndex: 60, pointerEvents: 'none',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
+                  animation: 'giftFxBurst 2.9s ease-out forwards',
+                }}>
+                  <span style={{ fontSize: isMobile ? '2.6rem' : '3.6rem', lineHeight: 1, filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.7))' }}>{fx.emoji}</span>
+                  <span style={{ background: 'rgba(10,14,18,0.9)', border: '1px solid #D4AF37', color: '#fff', fontSize: '0.72rem', padding: '3px 10px', borderRadius: '12px', whiteSpace: 'nowrap' }}>
+                    {fx.username}
+                  </span>
+                </div>
+              );
+            }
+            const vs = fx.visualSeat;
+            if (vs == null) return null;
+            const pos = (isMobile ? mobileSeatPositions : seatPositions)[vs] || { top: '50%', left: '50%' };
+            const style = { ...pos };
+            if (!style.transform) style.transform = 'translate(-50%, -50%)';
+            else style.transform = style.transform + ' translate(-50%, -50%)';
+            return (
+              <div key={fx.id} style={{
+                position: 'absolute', zIndex: 70, pointerEvents: 'none',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px',
+                animation: 'emoteFxPop 2.5s ease-out forwards',
+                ...style,
+              }}>
+                <span style={{ fontSize: isMobile ? '1.9rem' : '2.5rem', lineHeight: 1, filter: 'drop-shadow(0 5px 12px rgba(0,0,0,0.75))' }}>{fx.emoji}</span>
+                <span style={{ color: '#cfd8e3', fontSize: '0.62rem', fontWeight: 600, textShadow: '0 2px 4px rgba(0,0,0,0.9)', whiteSpace: 'nowrap' }}>{fx.username}</span>
+              </div>
+            );
+          })}
+
+          {/* Banner de regalo (MTT: aviso para toda la mesa) */}
+          {giftBanner && (
+            <div style={{
+              position: 'absolute', top: '9%', left: '50%', zIndex: 80, pointerEvents: 'none',
+              background: 'linear-gradient(90deg, rgba(20,26,34,0.95), rgba(30,38,48,0.95))',
+              border: '1px solid rgba(212,175,55,0.55)', borderRadius: '20px',
+              padding: '7px 18px', whiteSpace: 'nowrap', maxWidth: '92%',
+              animation: 'giftBannerIn 3.4s ease-out forwards',
+            }}>
+              <span style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '0.82rem' }}>{giftBanner.text}</span>
+            </div>
+          )}
 
           {/* JUGADORES */}
           {Array.from({ length: state.seats.length }).map((_, visualIndex) => {
@@ -2062,36 +2194,74 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         </div>
       )}
 
-      {/* 🔥 TIENDA: burbujas de emojis de los jugadores en la mesa */}
-      <div style={{ position: 'fixed', bottom: isMobile ? '190px' : '140px', left: '14px', zIndex: 9500, display: 'flex', flexDirection: 'column', gap: '6px', pointerEvents: 'none' }}>
-        {emoteBubbles.map(b => (
-          <div key={b.id} style={{ background: 'rgba(20,24,32,0.92)', border: '1px solid #2d3748', borderRadius: '16px', padding: '6px 12px', color: '#fff', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '8px', animation: 'popIn 0.25s ease-out', boxShadow: '0 4px 14px rgba(0,0,0,0.6)' }}>
-            <span style={{ fontSize: '1.4rem' }}>{b.emote}</span>
-            <span style={{ color: '#a0aec0' }}>{b.username}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* 🔥 TIENDA: botón + selector de emojis (solo los comprados).
-          En escritorio se coloca a la IZQUIERDA del panel de acciones para no
-          tapar el botón de All-In; en móvil queda sobre el panel. */}
-      <div style={{ position: 'fixed', bottom: isMobile ? panelH + 24 : '30px', right: isMobile ? '14px' : '420px', zIndex: 9501 }}>
-        {showEmotePicker && (
-          <div style={{ position: 'absolute', bottom: '55px', right: 0, background: '#1a1d24', border: '1px solid #2d3748', borderRadius: '12px', padding: '10px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', boxShadow: '0 10px 30px rgba(0,0,0,0.8)', animation: 'settingsPop 0.2s ease-out' }}>
-            {ownedEmotes.length === 0 ? (
-              <div style={{ gridColumn: '1 / -1', color: '#888', fontSize: '0.78rem', textAlign: 'center', padding: '6px', maxWidth: '180px' }}>Sin emojis todavía. Cómpralos en la Tienda</div>
-            ) : ownedEmotes.map(e => (
-              <button key={e.id} onClick={() => sendEmote(e.value)} style={{ background: '#12141a', border: '1px solid #2d3748', borderRadius: '10px', fontSize: '1.5rem', padding: '8px', cursor: 'pointer' }}>{e.value}</button>
-            ))}
-          </div>
-        )}
-        <button
-          onClick={() => setShowEmotePicker(v => !v)}
-          style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#1a1d24', border: '1px solid #2d3748', fontSize: '1.3rem', cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,0.6)' }}
-          title="Emojis"
-        >
-          😀
-        </button>
+      {/* 🔥 MTT: botones de EMOJIS y REGALOS + selectores estilo Mall.
+          En escritorio quedan a la IZQUIERDA del panel de acciones; en móvil
+          sobre el panel. Los pickers usan grid de 5 columnas como MTT. */}
+      <div style={{ position: 'fixed', bottom: isMobile ? panelH + 24 : '30px', right: isMobile ? '14px' : '420px', zIndex: 9501, display: 'flex', gap: '10px', alignItems: 'flex-end' }}>
+        {/* 🎁 REGALOS */}
+        <div style={{ position: 'relative' }}>
+          {showGiftPicker && (
+            <div style={{
+              position: 'absolute', bottom: '55px', right: 0, width: '272px', background: 'rgba(16,18,22,0.97)',
+              border: '1px solid #2d3748', borderRadius: '14px', padding: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.8)',
+              animation: 'settingsPop 0.2s ease-out', maxHeight: '300px', overflowY: 'auto',
+            }}>
+              <div style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '0.78rem', marginBottom: '8px', textAlign: 'center' }}>Envía un regalo a la mesa</div>
+              {ownedGifts.length === 0 ? (
+                <div style={{ color: '#888', fontSize: '0.78rem', textAlign: 'center', padding: '8px' }}>
+                  Sin regalos todavía. Cómpralos en la Tienda 🎁
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '6px' }}>
+                  {ownedGifts.map(g => (
+                    <button key={g.id} onClick={() => sendGift(g)} title={`${g.name} (x${g.qty})`}
+                      style={{ position: 'relative', background: '#12141a', border: '1px solid #2d3748', borderRadius: '10px', fontSize: '1.5rem', padding: '9px 0', cursor: 'pointer', lineHeight: 1 }}>
+                      {g.icon || g.value}
+                      <span style={{ position: 'absolute', top: '-4px', right: '-2px', background: '#0f3d26', color: '#00e676', borderRadius: '9px', fontSize: '9px', fontWeight: 'bold', padding: '1px 5px' }}>{g.qty}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          <button
+            onClick={() => { setShowGiftPicker(v => !v); setShowEmotePicker(false); }}
+            style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#1a1d24', border: '1px solid #2d3748', fontSize: '1.25rem', cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,0.6)' }}
+            title="Regalos"
+          >
+            🎁
+          </button>
+        </div>
+        {/* 😀 EMOJIS */}
+        <div style={{ position: 'relative' }}>
+          {showEmotePicker && (
+            <div style={{
+              position: 'absolute', bottom: '55px', right: 0, width: '272px', background: 'rgba(16,18,22,0.97)',
+              border: '1px solid #2d3748', borderRadius: '14px', padding: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.8)',
+              animation: 'settingsPop 0.2s ease-out', maxHeight: '300px', overflowY: 'auto',
+            }}>
+              {ownedEmotes.length === 0 ? (
+                <div style={{ color: '#888', fontSize: '0.78rem', textAlign: 'center', padding: '8px' }}>Sin emojis todavía. Cómpralos en la Tienda 😀</div>
+              ) : (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '6px' }}>
+                  {ownedEmotes.map(e => (
+                    <button key={e.id} onClick={() => sendEmote(e.value)} title={e.name}
+                      style={{ background: '#12141a', border: '1px solid #2d3748', borderRadius: '10px', fontSize: '1.5rem', padding: '9px 0', cursor: 'pointer', lineHeight: 1 }}>
+                      {e.value}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+          <button
+            onClick={() => { setShowEmotePicker(v => !v); setShowGiftPicker(false); }}
+            style={{ width: '44px', height: '44px', borderRadius: '50%', background: '#1a1d24', border: '1px solid #2d3748', fontSize: '1.3rem', cursor: 'pointer', boxShadow: '0 4px 14px rgba(0,0,0,0.6)' }}
+            title="Emojis"
+          >
+            😀
+          </button>
+        </div>
       </div>
     </div>
   );

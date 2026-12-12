@@ -170,6 +170,39 @@ module.exports = function setupPokerSockets(io) {
             });
         });
 
+        // 🔥 REGALOS (estilo props interactivos de MTT): se consumen del
+        // inventario al enviarlos y llegan a TODA la mesa con animación.
+        socket.on('table:gift', async (data) => {
+            if (!user) return socket.emit('errorMsg', 'Debes iniciar sesión para enviar regalos');
+
+            const gift = typeof data === 'string' ? data : data?.gift;
+            if (!gift || typeof gift !== 'string' || gift.length > 40) {
+                return socket.emit('errorMsg', 'Regalo inválido');
+            }
+
+            let sent;
+            try {
+                sent = await shop.consumeGift(user.id, gift);
+            } catch (err) {
+                console.error('[Shop] Error consumiendo regalo:', err.message);
+                return socket.emit('errorMsg', err.message || 'No se pudo enviar el regalo');
+            }
+
+            const rooms = Array.from(socket.rooms).filter(r => r !== socket.id);
+            const room = rooms[0];
+            if (!room) return;
+
+            io.to(room).emit('table:gift', {
+                userId: user.id,
+                username: user.username,
+                gift: sent.icon || '🎁',
+                giftName: sent.name,
+                giftValue: sent.value,
+                seat: Number.isInteger(data?.seat) ? data.seat : null,
+                ts: Date.now(),
+            });
+        });
+
         socket.on('join_practice_table', async (userData) => {
             if (!user) return socket.emit('error_mesa', 'Debes iniciar sesion');
 

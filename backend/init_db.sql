@@ -386,9 +386,12 @@ INSERT IGNORE INTO wallet_settings (setting_key, setting_value) VALUES
 -- ============================================================
 CREATE TABLE IF NOT EXISTS shop_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    item_type VARCHAR(20) NOT NULL,          -- 'emote' | 'card_style'
+    item_type VARCHAR(20) NOT NULL,          -- 'emote' | 'card_style' | 'gift'
     name VARCHAR(60) NOT NULL,
     value VARCHAR(60) NOT NULL,
+    icon VARCHAR(32) NULL,                   -- emoji/ícono mostrado en Tienda y mesa
+    description VARCHAR(160) NULL,           -- descripción estilo Mall (MTT)
+    consumable TINYINT(1) NOT NULL DEFAULT 0,-- 1 = regalos (se consumen al usar)
     price_ntx DECIMAL(18,2) NOT NULL DEFAULT 0,
     sort_order INT NOT NULL DEFAULT 0,
     active TINYINT(1) NOT NULL DEFAULT 1,
@@ -399,6 +402,7 @@ CREATE TABLE IF NOT EXISTS user_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     item_id INT NOT NULL,
+    qty INT NOT NULL DEFAULT 1,              -- cantidad (regalos consumibles)
     acquired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uk_user_item (user_id, item_id),
     INDEX idx_ui_user (user_id)
@@ -424,8 +428,52 @@ CREATE TABLE IF NOT EXISTS club_chip_tx (
     INDEX idx_cct_club (club_id, created_at)
 );
 
--- Semilla mínima del catálogo: el estilo Clásico es gratis y obligatorio
--- (shop.purchaseItem lo trata como "ya incorporado"). El resto del catálogo
--- se agrega por SQL/panel según lo que decida el equipo.
-INSERT IGNORE INTO shop_items (id, item_type, name, value, price_ntx, sort_order, active) VALUES
-    (1, 'card_style', 'Clásico', 'classic', 0, 0, 1);
+-- Catálogo completo (estilo Mall de MTT Sports):
+--   Emojis con efecto para la mesa (se usan todas las veces que quieras)
+--   Regalos interactivos (se CONSUMEN al enviarlos, como los props de MTT)
+--   Estilos de cartas (Clásico gratis y obligatorio)
+INSERT IGNORE INTO shop_items (id, item_type, name, value, icon, description, consumable, price_ntx, sort_order, active) VALUES
+    (1, 'card_style', 'Clásico', 'classic', '🃏', 'El estilo original, gratis para todos.', 0, 0, 0, 1),
+    -- 🎭 Emojis con efecto (reacción en la mesa, animación al enviar)
+    (10, 'emote', 'Palmadita', '🤣', '🤣', 'Risas a carcajadas', 0, 1, 1, 1),
+    (11, 'emote', 'Vergüenza', '😅', '😅', 'Uy... qué momento', 0, 1, 2, 1),
+    (12, 'emote', 'Pensando', '🤔', '🤔', 'Estoy calculando tu bluff', 0, 1, 3, 1),
+    (13, 'emote', 'Fiesta', '🎉', '🎉', '¡Celebra la mano ganada!', 0, 2, 4, 1),
+    (14, 'emote', 'Corazón', '😍', '😍', 'Qué jugada tan hermosa', 0, 2, 5, 1),
+    (15, 'emote', 'Llorando', '😭', '😭', 'Bad beat... otra vez', 0, 1, 6, 1),
+    (16, 'emote', 'Cool', '😎', '😎', 'Todo bajo control', 0, 2, 7, 1),
+    (17, 'emote', 'Cara de póker', '😐', '😐', 'Sin expresión. Nada que ver.', 0, 3, 8, 1),
+    (18, 'emote', 'Sorpresa', '😲', '😲', '¡No lo puedo creer!', 0, 1, 9, 1),
+    (19, 'emote', 'Pulgares', '👍', '👍', 'Bien jugado', 0, 1, 10, 1),
+    (20, 'emote', 'Saludo', '👋', '👋', 'Hola a todos en la mesa', 0, 1, 11, 1),
+    (21, 'emote', 'Furia', '😡', '😡', '¡Ese river fue injusto!', 0, 2, 12, 1),
+    (22, 'emote', 'Bostezo', '🥱', '🥱', 'Rápido con la acción...', 0, 1, 13, 1),
+    (23, 'emote', 'Dinero', '🤑', '🤑', 'Ese pot es mío', 0, 2, 14, 1),
+    (24, 'emote', 'Espíritu', '👻', '👻', 'Soy invisible, no me veis', 0, 2, 15, 1),
+    (25, 'emote', 'Truco', '🃏', '🃏', 'Carta comodín en la manga', 0, 3, 16, 1),
+    (26, 'emote', 'Fuego', '🔥', '🔥', '¡Estoy en racha!', 0, 3, 17, 1),
+    (27, 'emote', 'Cien', '💯', '💯', 'Perfecto, ni un error', 0, 2, 18, 1),
+    (28, 'emote', 'Vomitooo', '🤮', '🤮', 'Qué mano tan fea', 0, 2, 19, 1),
+    (29, 'emote', 'Risa', '😂', '😂', 'Me muero de risa', 0, 1, 20, 1),
+    (30, 'emote', 'Cohete', '🚀', '🚀', '¡Subiendo como un cohete!', 0, 3, 21, 1),
+    (31, 'emote', 'Medita', '🧘', '🧘', 'Paciencia, ya llegará la mano', 0, 2, 22, 1),
+    (32, 'emote', 'Popcorn', '🍿', '🍿', 'Viendo el espectáculo', 0, 2, 23, 1),
+    -- 🎁 Regalos interactivos (consumibles: se envían a toda la mesa)
+    (50, 'gift', 'Cerveza', 'beer', '🍺', '¡Brindemos por la victoria!', 1, 8, 1, 1),
+    (51, 'gift', 'Balón', 'football', '⚽', 'Un clásico porró de fútbol', 1, 8, 2, 1),
+    (52, 'gift', 'Apretón', 'handshake', '🤝', 'Saludo deportivo entre rivales', 1, 6, 3, 1),
+    (53, 'gift', 'Rosas', 'roses', '🌹', 'Transmite amor sin fin', 1, 10, 4, 1),
+    (54, 'gift', 'Navidad', 'christmas', '🎄', '¡Feliz navidad en la mesa!', 1, 12, 5, 1),
+    (55, 'gift', 'Cohete auto', 'racecar', '🏎️', '¡Velocidad y adrenalina!', 1, 25, 6, 1),
+    (56, 'gift', 'Ramo', 'bouquet', '💐', 'Un ramo espectacular', 1, 20, 7, 1),
+    (57, 'gift', 'Torta', 'cake', '🎂', '¡Felicidades en tu día!', 1, 12, 8, 1),
+    (58, 'gift', 'Suerte', 'clover', '🍀', 'Que la suerte te acompañe', 1, 6, 9, 1),
+    (59, 'gift', 'Diamante', 'diamond', '💎', 'El regalo más lujoso', 1, 60, 10, 1),
+    (60, 'gift', 'Cohete', 'rocket', '🚀', '¡Despega con estilo!', 1, 18, 11, 1),
+    (61, 'gift', 'Corona', 'crown', '👑', 'Para el rey de la mesa', 1, 30, 12, 1),
+    -- 🎴 Estilos de cartas (los que previsualiza la Tienda)
+    (70, 'card_style', 'Neón', 'neon', '🃏', 'Cartas con brillo cian', 0, 2, 1, 1),
+    (71, 'card_style', 'Vintage', 'vintage', '🃏', 'Papel antiguo clásico', 0, 2, 2, 1),
+    (72, 'card_style', 'Esmeralda', 'esmeralda', '🃏', 'Verde casino elegante', 0, 2, 3, 1),
+    (73, 'card_style', 'Dorado', 'dorado', '🃏', 'Oro puro para campeones', 0, 3, 4, 1),
+    (74, 'card_style', 'Royal', 'royal', '🃏', 'Morado de la realeza', 0, 3, 5, 1);

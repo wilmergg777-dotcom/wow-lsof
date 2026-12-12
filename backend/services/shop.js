@@ -1,13 +1,13 @@
 // backend/services/shop.js
 // ============================================================
 // 🔥 TIENDA — RoyalBet
-// Vende EMOJIS (para usar en las mesas mientras se juega) y
-// ESTILOS DE CARTAS (visual de las cartas del jugador).
-//   Emojis        : precios de 1 a 4 NTX-20
+// Vende EMOJIS (para usar en las mesas mientras se juega),
+// REGALOS interactivos (se consumen al enviarlos, estilo Mall
+// de MTT Sports) y ESTILOS DE CARTAS.
+//   Emojis        : precios de 1 a 4 NTX-20 (uso ilimitado)
+//   Regalos       : precios de 5 a 100 NTX-20 (consumibles, qty)
 //   Estilos cartas: precios de 1 a 3 NTX-20 (Clásico gratis)
 // El NTX-20 pagado se acumula en el FONDO DEL PROYECTO (bank_reserves).
-// Las fichas de club NO se canjean ni se compran aquí (eso es del dueño
-// del club, 1 NTX-20 = 1 ficha de club, en /clubs/chips/purchase).
 // ============================================================
 const pool = require('../db');
 
@@ -16,7 +16,30 @@ const pool = require('../db');
 const CATALOG_RULES = {
     emote:      { min: 1, max: 4 },
     card_style: { min: 1, max: 3 },
+    gift:       { min: 1, max: 100 },
 };
+
+// 🔥 MIGRACIÓN IDEMPOTENTE: instancias previas no tienen icon/description/
+// consumable (shop_items) ni qty (user_items). Se agregan una sola vez.
+let schemaReady = null;
+async function ensureShopColumns() {
+    if (schemaReady) return schemaReady;
+    schemaReady = (async () => {
+        const [colsShop] = await pool.query(
+            "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'shop_items'"
+        );
+        const have = new Set(colsShop.map(c => c.COLUMN_NAME));
+        if (!have.has('icon')) await pool.query("ALTER TABLE shop_items ADD COLUMN icon VARCHAR(32) NULL AFTER value");
+        if (!have.has('description')) await pool.query("ALTER TABLE shop_items ADD COLUMN description VARCHAR(160) NULL AFTER icon");
+        if (!have.has('consumable')) await pool.query("ALTER TABLE shop_items ADD COLUMN consumable TINYINT(1) NOT NULL DEFAULT 0 AFTER description");
+        const [colsUi] = await pool.query(
+            "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'user_items'"
+        );
+        const haveUi = new Set(colsUi.map(c => c.COLUMN_NAME));
+        if (!haveUi.has('qty')) await pool.query("ALTER TABLE user_items ADD COLUMN qty INT NOT NULL DEFAULT 1 AFTER item_id");
+    })().catch(err => { schemaReady = null; throw err; });
+    return schemaReady;
+}
 
 const OWNERSHIP_CACHE_TTL_MS = 30 * 1000;
 const ownershipCache = new Map(); // `${userId}:${value}` -> { owned, at }
@@ -36,24 +59,30 @@ function isPriceValidForType(itemType, price) {
     return Number.isFinite(p) && p >= rule.min && p <= rule.max;
 }
 
-// Lista el catálogo activo + marca lo que el usuario ya posee
+// Lista el catálogo activo + marca lo que el usuario ya posee (y qty de regalos)
 async function listShop(userId = null) {
+    await ensureShopColumns();
     const [items] = await pool.query(
-        'SELECT id, item_type, name, value, price_ntx, sort_order FROM shop_items WHERE active = 1 ORDER BY item_type, sort_order'
+        'SELECT id, item_type, name, value, icon, description, consumable, price_ntx, sort_order FROM shop_items WHERE active = 1 ORDER BY item_type, sort_order'
     );
-    let owned = new Set();
+    let owned = new Map(); // item_id -> qty
     let equippedCardStyle = null;
     if (userId) {
-        const [rows] = await pool.query('SELECT item_id FROM user_items WHERE user_id = ?', [userId]);
-        owned = new Set(rows.map(r => r.item_id));
+        const [rows] = await pool.query('SELECT item_id, qty FROM user_items WHERE user_id = ? AND qty > 0', [userId]);
+        owned = new Map(rows.map(r => [r.item_id, r.qty]));
         const [prefs] = await pool.query('SELECT equipped_card_style FROM user_preferences WHERE user_id = ?', [userId]);
         equippedCardStyle = prefs[0]?.equipped_card_style ?? null;
     }
     return {
         emotes: items.filter(i => i.item_type === 'emote').map(i => ({ ...i, owned: owned.has(i.id) })),
-        cardStyles: items.filter(i => i.item_type === 'card_style').map(i => ({
+        gifts: items.filter(i => i.item_type === 'gift').map(i => ({
             ...i,
             owned: owned.has(i.id),
+            qty: owned.get(i.id) || 0,
+        })),
+        cardStyles: items.filter(i => i.item_type === 'card_style').map(i => ({
+            ...i,
+            owned: owned.has(i.id) || Number(i.price_ntx) === 0,
             equipped: equippedCardStyle === i.id,
         })),
         equippedCardStyle,
@@ -77,10 +106,12 @@ async function purchaseItem(userId, itemId) {
         }
 
         const [dupe] = await connection.query(
-            'SELECT id FROM user_items WHERE user_id = ? AND item_id = ? FOR UPDATE',
+            'SELECT id, qty FROM user_items WHERE user_id = ? AND item_id = ? FOR UPDATE',
             [userId, itemId]
         );
-        if (dupe.length > 0) throw new Error('Ya tienes este artículo');
+        // 🔥 REGALOS CONSUMIBLES: se pueden recomprar (qty+1), como los props
+        // de MTT. Emotes/estilos siguen siendo únicos.
+        if (dupe.length > 0 && !item.consumable) throw new Error('Ya tienes este artículo');
 
         // El estilo Clásico es gratis y lo tiene todo el mundo: no se compra
         if (item.item_type === 'card_style' && Number(item.price_ntx) === 0) {
@@ -101,10 +132,18 @@ async function purchaseItem(userId, itemId) {
             'UPDATE wallets SET balance_ntx = balance_ntx - ? WHERE user_id = ?',
             [price, userId]
         );
-        await connection.query(
-            'INSERT INTO user_items (user_id, item_id) VALUES (?, ?)',
-            [userId, itemId]
-        );
+        if (dupe.length > 0) {
+            // Regalo que ya tenía: incrementa cantidad
+            await connection.query(
+                'UPDATE user_items SET qty = qty + 1 WHERE user_id = ? AND item_id = ?',
+                [userId, itemId]
+            );
+        } else {
+            await connection.query(
+                'INSERT INTO user_items (user_id, item_id, qty) VALUES (?, ?, 1)',
+                [userId, itemId]
+            );
+        }
         // El dinero de la Tienda entra al FONDO DEL PROYECTO
         await connection.query(
             'UPDATE bank_reserves SET balance_ntx = balance_ntx + ? WHERE id = 1',
@@ -175,13 +214,55 @@ async function ownsEmote(userId, emoteValue) {
     return owned;
 }
 
+// 🔥 REGALO: valida y consume 1 unidad del inventario (estilo props de MTT).
+// Devuelve el ítem enviado para que el socket lo difunda.
+async function consumeGift(userId, giftValue) {
+    await ensureShopColumns();
+    invalidateOwnershipCache(userId);
+    const connection = await pool.getConnection();
+    try {
+        await connection.beginTransaction();
+        const [items] = await connection.query(
+            "SELECT id, name, value, icon, consumable FROM shop_items WHERE value = ? AND item_type = 'gift' AND active = 1 FOR UPDATE",
+            [String(giftValue).slice(0, 40)]
+        );
+        const item = items[0];
+        if (!item) throw new Error('Regalo no encontrado');
+        if (!item.consumable) throw new Error('Regalo inválido');
+
+        const [rows] = await connection.query(
+            'SELECT id, qty FROM user_items WHERE user_id = ? AND item_id = ? FOR UPDATE',
+            [userId, item.id]
+        );
+        if (!rows[0] || rows[0].qty < 1) {
+            throw new Error('No tienes unidades de este regalo. Cómpralo en la Tienda.');
+        }
+        if (rows[0].qty === 1) {
+            await connection.query('DELETE FROM user_items WHERE id = ?', [rows[0].id]);
+        } else {
+            await connection.query('UPDATE user_items SET qty = qty - 1 WHERE id = ?', [rows[0].id]);
+        }
+        await connection.commit();
+        invalidateOwnershipCache(userId);
+        return { ok: true, id: item.id, name: item.name, icon: item.icon || '🎁', value: item.value };
+    } catch (err) {
+        await connection.rollback();
+        invalidateOwnershipCache(userId);
+        throw err;
+    } finally {
+        connection.release();
+    }
+}
+
 module.exports = {
     CATALOG_RULES,
     isPriceValidForType,
+    ensureShopColumns,
     listShop,
     purchaseItem,
     equipCardStyle,
     getEquippedStyle,
     ownsEmote,
+    consumeGift,
     invalidateOwnershipCache,
 };

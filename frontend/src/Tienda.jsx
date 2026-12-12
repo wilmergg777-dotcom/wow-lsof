@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { API_URL } from './config';
 
+// 🔥 TIENDA estilo Mall de MTT Sports:
+//   - Chips de categoría (Todos / Emojis / Regalos / Cartas)
+//   - Tarjetas de ítem con ícono, descripción y precio en píldora dorada
+//   - Regalos consumibles con contador de unidades (x3), como los props de MTT
+//   - Estilos de cartas equipables con mini-vista previa
+
 // 🔥 PREVISUALIZACIÓN de los estilos de cartas (igual que en la mesa)
 const STYLE_PREVIEWS = {
   clasico:   { face: 'linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%)', back: 'repeating-linear-gradient(45deg, #1a202c, #1a202c 10px, #2d3748 10px, #2d3748 20px)', border: '#555', color: '#111' },
@@ -20,18 +26,26 @@ const MiniCard = ({ styleKey }) => {
   );
 };
 
+// Píldora de precio con moneda NTX (estilo MTT: fondo oscuro + moneda dorada)
 const PriceTag = ({ price }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-    <img src="/ntx.png" alt="NTX" style={{ width: '16px', height: '16px', borderRadius: '50%' }} onError={(e) => { e.target.style.display = 'none'; }} />
-    <span style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '13px' }}>
-      {Number(price) === 0 ? 'Gratis' : `${Number(price).toFixed(0)} NTX-20`}
+  <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#262628', padding: '3px 10px', borderRadius: '14px' }}>
+    <img src="/ntx.png" alt="NTX" style={{ width: '14px', height: '14px', borderRadius: '50%' }} onError={(e) => { e.target.style.display = 'none'; }} />
+    <span style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '12.5px' }}>
+      {Number(price) === 0 ? 'Gratis' : `${Number(price).toFixed(0)}`}
     </span>
   </div>
 );
 
-const Tienda = ({ user, onBack, fetchBalance }) => {
-  const [tab, setTab] = useState('emotes');
-  const [items, setItems] = useState({ emotes: [], cardStyles: [] });
+const CATEGORIES = [
+  { key: 'all', label: 'Todos' },
+  { key: 'emotes', label: '😀 Emojis' },
+  { key: 'gifts', label: '🎁 Regalos' },
+  { key: 'cardStyles', label: '🂡 Cartas' },
+];
+
+const Tienda = ({ user, onBack, fetchBalance, onGoWallet }) => {
+  const [cat, setCat] = useState('all');
+  const [items, setItems] = useState({ emotes: [], gifts: [], cardStyles: [] });
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
   const [toast, setToast] = useState(null);
@@ -57,7 +71,11 @@ const Tienda = ({ user, onBack, fetchBalance }) => {
   useEffect(() => { loadShop(); }, [loadShop]);
 
   const buyItem = async (item) => {
-    if (!window.confirm(`¿Comprar "${item.name}" por ${Number(item.price_ntx).toFixed(0)} NTX-20?`)) return;
+    const consumable = item.consumable || item.qty != null;
+    const msg = consumable
+      ? `¿Comprar 1x "${item.name}" por ${Number(item.price_ntx).toFixed(0)} NTX-20? (se consume al enviarlo en la mesa)`
+      : `¿Comprar "${item.name}" por ${Number(item.price_ntx).toFixed(0)} NTX-20?`;
+    if (!window.confirm(msg)) return;
     setBusyId(item.id);
     try {
       const token = localStorage.getItem('token');
@@ -98,96 +116,127 @@ const Tienda = ({ user, onBack, fetchBalance }) => {
     }
   };
 
-  const list = tab === 'emotes' ? items.emotes : items.cardStyles;
+  const allItems = [...(items.gifts || []), ...(items.emotes || []), ...(items.cardStyles || [])];
+  const list = cat === 'all' ? allItems : (items[cat] || []);
+  const countFor = (key) => key === 'all' ? allItems.length : (items[key] || []).length;
+
+  // 🔥 Tarjeta de ítem estilo Mall: ícono grande a la izquierda, nombre +
+  // descripción a la derecha, precio en píldora y botón de acción abajo.
+  const renderCard = (item) => {
+    const isGift = item.item_type === 'gift' || cat === 'gifts' || (cat === 'all' && item.consumable);
+    const isCardStyle = item.item_type === 'card_style';
+    const busy = busyId === item.id;
+    return (
+      <div key={`${item.item_type}-${item.id}`} style={{
+        background: '#1c1c1e', borderRadius: '14px', padding: '14px',
+        display: 'flex', gap: '12px', alignItems: 'center', minHeight: '118px',
+        border: isCardStyle && item.equipped ? '2px solid #00b86b' : '1px solid #2a2a2c',
+      }}>
+        {/* Ícono */}
+        <div style={{ width: '64px', height: '64px', flexShrink: 0, borderRadius: '12px', background: 'radial-gradient(circle at 35% 30%, #2e2e31, #171719)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isCardStyle ? '1rem' : '2.2rem', lineHeight: 1 }}>
+          {isCardStyle ? <MiniCard styleKey={item.value} /> : (item.icon || item.value)}
+        </div>
+        {/* Nombre + descripción + precio */}
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <div style={{ color: 'white', fontWeight: 'bold', fontSize: '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {item.name}
+            {isGift && item.qty > 0 && (
+              <span style={{ marginLeft: '8px', background: '#0f3d26', color: '#00e676', borderRadius: '10px', padding: '1px 8px', fontSize: '11px', fontWeight: 'bold' }}>x{item.qty}</span>
+            )}
+          </div>
+          {item.description && (
+            <div style={{ color: '#9a9a9e', fontSize: '12px', lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+              {item.description}
+            </div>
+          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
+            <PriceTag price={item.price_ntx} />
+            {isGift && <span style={{ color: '#6f6f74', fontSize: '10.5px' }}>se consume al usar</span>}
+          </div>
+        </div>
+        {/* Acción */}
+        <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'stretch' }}>
+          {isCardStyle ? (
+            Number(item.price_ntx) === 0 || item.owned ? (
+              item.equipped ? (
+                <div style={{ color: '#00b86b', fontSize: '12px', fontWeight: 'bold', padding: '8px 10px' }}>✓ Equipado</div>
+              ) : (
+                <button onClick={() => equipStyle(item)} disabled={busy}
+                  style={{ padding: '9px 14px', background: 'transparent', color: '#00b86b', border: '2px solid #00b86b', borderRadius: '9px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px' }}>
+                  Equipar
+                </button>
+              )
+            ) : (
+              <button onClick={() => buyItem(item)} disabled={busy}
+                style={{ padding: '9px 14px', background: '#00b86b', color: 'white', border: 'none', borderRadius: '9px', fontWeight: 'bold', cursor: busy ? 'wait' : 'pointer', fontSize: '13px' }}>
+                {busy ? '...' : 'Comprar'}
+              </button>
+            )
+          ) : (
+            item.owned ? (
+              isGift ? (
+                <button onClick={() => buyItem(item)} disabled={busy}
+                  style={{ padding: '9px 14px', background: '#262628', color: '#e2b04a', border: '1px solid #3a3a3c', borderRadius: '9px', fontWeight: 'bold', cursor: busy ? 'wait' : 'pointer', fontSize: '13px' }}>
+                  {busy ? '...' : '+ Más'}
+                </button>
+              ) : (
+                <div style={{ color: '#00b86b', fontSize: '12px', fontWeight: 'bold', padding: '8px 10px' }}>✓ Listo</div>
+              )
+            ) : (
+              <button onClick={() => buyItem(item)} disabled={busy}
+                style={{ padding: '9px 14px', background: '#00b86b', color: 'white', border: 'none', borderRadius: '9px', fontWeight: 'bold', cursor: busy ? 'wait' : 'pointer', fontSize: '13px' }}>
+                {busy ? '...' : 'Comprar'}
+              </button>
+            )
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <div style={{ backgroundColor: '#0a0a0a', minHeight: '100vh', color: 'white', paddingBottom: '40px' }}>
-      {/* Cabecera */}
-      <div style={{ display: 'flex', alignItems: 'center', padding: '15px 20px', borderBottom: '1px solid #222', position: 'sticky', top: 0, backgroundColor: '#0a0a0a', zIndex: 10 }}>
+    <div style={{ backgroundColor: '#0b0b0d', minHeight: '100vh', color: 'white', paddingBottom: '40px' }}>
+      {/* Cabecera estilo Mall: título + pill de saldo + botón amarillo de recarga */}
+      <div style={{ display: 'flex', alignItems: 'center', padding: '15px 20px', position: 'sticky', top: 0, backgroundColor: '#0b0b0d', zIndex: 10 }}>
         <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'white', fontSize: '24px', cursor: 'pointer', marginRight: '15px' }}>‹</button>
-        <h2 style={{ margin: 0, fontSize: '18px', flex: 1 }}>Tienda</h2>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#1e1e1e', padding: '6px 12px', borderRadius: '20px' }}>
-          <img src="/ntx.png" alt="NTX" style={{ width: '16px', height: '16px', borderRadius: '50%' }} onError={(e) => { e.target.style.display = 'none'; }} />
-          <span style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '13px' }}>NTX-20</span>
+        <h2 style={{ margin: 0, fontSize: '26px', fontWeight: 800, flex: 1 }}>Tienda</h2>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#1c1c1e', border: '1px solid #2a2a2c', padding: '6px 6px 6px 14px', borderRadius: '24px' }}>
+          <img src="/ntx.png" alt="NTX" style={{ width: '18px', height: '18px', borderRadius: '50%' }} onError={(e) => { e.target.style.display = 'none'; }} />
+          <span style={{ color: '#e2b04a', fontWeight: 'bold', fontSize: '14px' }}>NTX-20</span>
+          <button onClick={() => (onGoWallet ? onGoWallet() : showToast('Recarga fichas desde tu Billetera'), undefined)} style={{
+            background: '#ffc107', color: '#111', border: 'none', borderRadius: '18px', padding: '7px 14px', fontWeight: 'bold', fontSize: '13px', cursor: 'pointer',
+          }}>+ Añadir</button>
         </div>
       </div>
 
-      {/* Aviso */}
-      <div style={{ margin: '15px 20px 0', background: '#141414', border: '1px solid #222', borderRadius: '10px', padding: '12px 15px', color: '#aaa', fontSize: '13px' }}>
-        🛍️ Compra <strong style={{ color: '#00b86b' }}>emojis</strong> para usar en las mesas mientras juegas y <strong style={{ color: '#e2b04a' }}>estilos de cartas</strong> para personalizar tu visual. Lo pagado se suma al Fondo del Proyecto.
-      </div>
-
-      {/* Pestañas */}
-      <div style={{ display: 'flex', gap: '10px', padding: '15px 20px' }}>
-        {[['emotes', '😀 Emojis'], ['cardStyles', '🂡 Estilos de cartas']].map(([key, label]) => (
-          <button
-            key={key}
-            onClick={() => setTab(key)}
-            style={{
-              flex: 1, padding: '12px', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px',
-              background: tab === key ? '#00b86b' : '#1e1e1e',
-              color: tab === key ? 'white' : '#888',
-              border: tab === key ? 'none' : '1px solid #333',
-            }}
-          >
-            {label}
+      {/* Chips de categoría (fila horizontal como MTT) */}
+      <div style={{ display: 'flex', gap: '9px', padding: '8px 20px 4px', flexWrap: 'wrap' }}>
+        {CATEGORIES.map(c => (
+          <button key={c.key} onClick={() => setCat(c.key)} style={{
+            padding: '9px 18px', borderRadius: '10px', cursor: 'pointer', fontWeight: '600', fontSize: '13.5px',
+            background: cat === c.key ? '#3a3a3d' : '#1c1c1e',
+            color: cat === c.key ? 'white' : '#9a9a9e',
+            border: cat === c.key ? '1px solid #4a4a4d' : '1px solid #2a2a2c',
+          }}>
+            {c.label}
           </button>
         ))}
       </div>
 
-      {/* Contenido */}
+      {/* Título de sección con conteo */}
+      <div style={{ padding: '14px 20px 10px', color: 'white', fontWeight: 'bold', fontSize: '16px' }}>
+        {cat === 'all' ? 'Destacados' : CATEGORIES.find(c => c.key === cat)?.label} ({countFor(cat)})
+      </div>
+
+      {/* Contenido: grid de tarjetas estilo Mall */}
       <div style={{ padding: '0 20px' }}>
         {loading ? (
           <div style={{ textAlign: 'center', color: '#666', padding: '40px' }}>Cargando tienda...</div>
+        ) : list.length === 0 ? (
+          <div style={{ textAlign: 'center', color: '#666', padding: '40px' }}>No hay artículos en esta categoría todavía.</div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '12px' }}>
-            {list.map(item => (
-              <div key={item.id} style={{ background: '#1e1e1e', borderRadius: '12px', padding: '15px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', border: item.equipped ? '2px solid #00b86b' : '1px solid #333' }}>
-                {tab === 'emotes' ? (
-                  <div style={{ fontSize: '2.6rem', lineHeight: 1 }}>{item.value}</div>
-                ) : (
-                  <MiniCard styleKey={item.value} />
-                )}
-                <div style={{ color: 'white', fontSize: '14px', fontWeight: 'bold' }}>{item.name}</div>
-                <PriceTag price={item.price_ntx} />
-
-                {tab === 'emotes' ? (
-                  item.owned ? (
-                    <div style={{ color: '#00b86b', fontSize: '12px', fontWeight: 'bold', padding: '8px 0' }}>✓ Comprado</div>
-                  ) : (
-                    <button
-                      onClick={() => buyItem(item)}
-                      disabled={busyId === item.id}
-                      style={{ width: '100%', padding: '9px', background: '#00b86b', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: busyId === item.id ? 'wait' : 'pointer', fontSize: '13px' }}
-                    >
-                      {busyId === item.id ? '...' : 'Comprar'}
-                    </button>
-                  )
-                ) : (
-                  Number(item.price_ntx) === 0 || item.owned ? (
-                    item.equipped ? (
-                      <div style={{ color: '#00b86b', fontSize: '12px', fontWeight: 'bold', padding: '8px 0' }}>✓ Equipado</div>
-                    ) : (
-                      <button
-                        onClick={() => equipStyle(item)}
-                        disabled={busyId === item.id}
-                        style={{ width: '100%', padding: '9px', background: 'transparent', color: '#00b86b', border: '2px solid #00b86b', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer', fontSize: '13px' }}
-                      >
-                        Equipar
-                      </button>
-                    )
-                  ) : (
-                    <button
-                      onClick={() => buyItem(item)}
-                      disabled={busyId === item.id}
-                      style={{ width: '100%', padding: '9px', background: '#00b86b', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: busyId === item.id ? 'wait' : 'pointer', fontSize: '13px' }}
-                    >
-                      {busyId === item.id ? '...' : 'Comprar'}
-                    </button>
-                  )
-                )}
-              </div>
-            ))}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '12px' }}>
+            {list.map(renderCard)}
           </div>
         )}
       </div>
