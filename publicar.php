@@ -194,7 +194,7 @@ include __DIR__ . '/includes/header.php';
          inmediatamente; la miniatura y su ruta (JSON) aparecen al momento. -->
       <div class="row" style="gap:10px;flex-wrap:wrap">
         <label class="btn btn-outline" for="foto_una" style="cursor:pointer;font-weight:600">Elegir una foto</label>
-        <input class="input" style="width:auto" type="file" name="foto_una" id="foto_una" accept=".jpg,.jpeg,.png,.webp,.gif" data-xhr-foto="1">
+        <input type="file" name="foto_una" id="foto_una" accept=".jpg,.jpeg,.png,.webp,.gif" data-xhr-foto="1" class="input-foto-oculto">
       </div>
       <div class="upload-list" id="preview-nuevas" style="margin-top:8px"></div>
       <p class="help">Toca «Elegir una foto» las veces que quieras para agregar hasta 6. Cada una se ajusta sola al tamaño correcto (aunque pese varios MB) y se sube al momento: aquí se ve la miniatura enseguida. Máximo <?= (int)MAX_UPLOAD_MB ?> MB por foto si tu navegador no las reduce.</p>

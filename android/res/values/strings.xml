@@ -4,4 +4,14 @@
     <string name="sin_conexion">Sin conexión a internet</string>
     <string name="sin_conexion_msj">No se pudo conectar con la tienda. Revisa tu wifi o tus datos móviles y vuelve a intentarlo.</string>
     <string name="reintentar">Reintentar</string>
+    <string name="notif_canal_avisos">Avisos de la tienda</string>
+    <string name="notif_canal_avisos_desc">Pedidos, ventas, inversiones y noticias de KlikCuba</string>
+    <string name="crash_titulo">La app se cerró por un error la última vez</string>
+    <string name="crash_msj">Guarda o comparte este detalle y pulsa «Borrar e iniciar» para abrir la tienda con normalidad.</string>
+    <string name="crash_copiar">Copiar</string>
+    <string name="crash_borrar">Borrar e iniciar</string>
+    <string name="version_titulo">Nueva versión disponible</string>
+    <string name="version_msj">La tienda publicó una versión nueva con mejoras y correcciones. Actualízala desde «App Android».</string>
+    <string name="version_actualizar">Actualizar ahora</string>
+    <string name="version_luego">Ahora no</string>
 </resources>

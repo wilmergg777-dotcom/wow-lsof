@@ -444,6 +444,10 @@ h1 svg, h2 svg, h3 svg { vertical-align: middle; margin-right: 4px; color: var(-
 .upload-list .up.fallo img { border-color: var(--red); }
 .upload-list .up.fallo { opacity: .85; }
 @keyframes kc-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+/* El selector de archivo real queda oculto a la vista (NO display:none: así
+   el botón «Elegir una foto» abre el selector en todos los navegadores y
+   WebViews, incluida la APK) y no se ve el «Choose File» en inglés. */
+.input-foto-oculto { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); margin: -1px; }
 
 /* ============================================================
  * Captcha de imagen (letras y números)
