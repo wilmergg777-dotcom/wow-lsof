@@ -10,7 +10,9 @@ export default function Profile({
   handleSaveProfile,
   profileTab,
   setProfileTab,
-  Icons
+  Icons,
+  onNavigate,
+  modOn
 }) {
   // 🔥 Lógica para el avatar por defecto (DiceBear) si no hay uno personalizado
   const defaultAvatar = `https://api.dicebear.com/7.x/adventurer/svg?seed=${user?.username || 'player'}`;
@@ -54,6 +56,71 @@ export default function Profile({
 
   const filteredAchievements = mockAchievements.filter(a => achievementFilter === 'Todos' || a.category === achievementFilter);
   const unlockedCount = mockAchievements.filter(a => a.unlocked).length;
+
+  // 🔥 MTT (captura tab "Me" 12-dic): hub de PERFIL estilo MTT — avatar + nombre +
+  // @handle arriba y CARDS AGRUPADAS que navegan a las páginas existentes.
+  const nav = onNavigate || (() => {});
+  const can = modOn || (() => true);
+  const gruposMe = [
+    [
+      { label: 'Cartera', icon: '👛', page: 'wallet', gate: 'wallet' },
+      { label: 'Tienda', icon: '🎫', page: 'tienda', gate: 'mall' },
+      { label: 'Actividad', icon: '🎒', page: 'activity', gate: 'activity' },
+    ],
+    [
+      { label: 'Salas Casual', icon: '👥', page: 'casual', gate: 'casual' },
+      { label: 'Carrera', icon: '🏅', accion: () => setProfileTab('torneo') },
+    ],
+    [
+      { label: 'Mis Juegos', icon: '🎴', page: 'casual', gate: 'casual' },
+      { label: 'Invitar Amigos', icon: '✉️', page: 'invite', gate: 'referrals' },
+    ],
+    [
+      { label: 'Verificación de Identidad', icon: '🛡️', page: 'security' },
+      { label: 'Seguridad de Cuenta', icon: '🔐', page: 'security' },
+      { label: 'Ajustes', icon: '⚙️', accion: () => nav('settings') },
+    ],
+  ];
+
+  if (profileTab === 'hub') {
+    return (
+      <main className="main-area" style={{ backgroundColor: '#0a0c10', minHeight: '100vh', color: '#fff', paddingBottom: '60px' }}>
+        {/* Cabecera de perfil estilo MTT */}
+        <div onClick={() => setProfileTab('torneo')} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '28px 18px 18px', cursor: 'pointer' }}>
+          <img src={avatarToShow} alt="Avatar" style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover', background: '#1a202c' }} />
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: '1.25rem', fontWeight: 900 }}>{profileData.username}</div>
+            <div style={{ color: '#8b919c', fontSize: '0.85rem' }}>@{user?.unique_id || user?.username || 'usuario'}</div>
+          </div>
+          <div style={{ color: '#8b919c', fontSize: '1.2rem' }}>›</div>
+        </div>
+
+        {/* Cards agrupadas (como el menú Me de MTT) */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: '0 14px' }}>
+          {gruposMe.map((grupo, gi) => (
+            <div key={gi} style={{ background: '#12151b', border: '1px solid #20242c', borderRadius: 16, overflow: 'hidden' }}>
+              {grupo.map((item, ii) => (item.gate && !can(item.gate)) ? null : (
+                <div key={ii}
+                  onClick={() => { if (item.accion) item.accion(); else if (item.page) nav(item.page); }}
+                  style={{
+                    display: 'flex', alignItems: 'center', gap: 12, padding: '15px 16px',
+                    borderBottom: ii < grupo.length - 1 ? '1px solid #20242c' : 'none',
+                    cursor: 'pointer', transition: 'background 0.15s',
+                  }}
+                  onMouseEnter={e => e.currentTarget.style.background = '#171b23'}
+                  onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                >
+                  <span style={{ fontSize: '1.1rem' }}>{item.icon}</span>
+                  <span style={{ flex: 1, fontWeight: 700, fontSize: '0.95rem' }}>{item.label}</span>
+                  <span style={{ color: '#5a5f69' }}>›</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="main-area" style={{ backgroundColor: '#0d0f14', minHeight: '100vh', color: '#fff', paddingBottom: '50px' }}>

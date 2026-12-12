@@ -354,17 +354,307 @@ export default function Minigames({ user, balance, setBalance, onBack }) {
           <h1 style={{ margin: 0, fontSize: 'clamp(1.3rem, 4vw, 1.9rem)', fontWeight: '900' }}>🎮 Mini Juegos</h1>
           <span style={{ marginLeft: 'auto', background: '#11151d', border: '1px solid #232a38', borderRadius: '20px', padding: '7px 14px', color: '#00e676', fontWeight: 'bold', fontSize: '0.9rem' }}>🪙 {Number(balance || 0).toFixed(2)}</span>
         </div>
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
-          {[['pachinko', '🎯 Pachinko'], ['crash', '🏴‍☠️ Crash del Corsario']].map(([k, label]) => (
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
+          {[['pachinko', '🎯 Plinko'], ['crash', '🚀 Crash'], ['vpoker', '🃏 Video Poker'], ['mines', '💣 Mines'], ['flip', '🪙 Flip']].map(([k, label]) => (
             <button key={k} onClick={() => setTab(k)}
-              style={{ padding: '10px 20px', borderRadius: '10px', border: tab === k ? '1px solid #e2b04a' : '1px solid #232a38', background: tab === k ? 'rgba(226,176,74,0.12)' : '#11151d', color: tab === k ? '#ffd60a' : '#8fa1b8', fontWeight: 'bold', cursor: 'pointer', fontSize: '0.92rem' }}>
+              style={{ padding: '10px 20px', borderRadius: '10px', border: tab === k ? '1px solid #3cf2b6' : '1px solid #232a38', background: tab === k ? 'rgba(60,242,182,0.12)' : '#11151d', color: tab === k ? '#3cf2b6' : '#8fa1b8', fontWeight: 'bold', cursor: 'pointer', fontSize: '0.92rem' }}>
               {label}
             </button>
           ))}
         </div>
-        {tab === 'pachinko'
-          ? <Pachinko balance={balance} setBalance={setBalance} />
-          : <CrashCorsario balance={balance} setBalance={setBalance} />}
+        {tab === 'pachinko' && <Pachinko balance={balance} setBalance={setBalance} />}
+        {tab === 'crash' && <CrashCorsario balance={balance} setBalance={setBalance} />}
+        {tab === 'vpoker' && <VideoPoker balance={balance} setBalance={setBalance} />}
+        {tab === 'mines' && <Mines balance={balance} setBalance={setBalance} />}
+        {tab === 'flip' && <FlipCoin balance={balance} setBalance={setBalance} />}
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════ VIDEO POKER (🔥 clon MTT, captura 12-dic) ═══════════════
+// Tabla de pagos EXACTA de la app real (por moneda, 5 monedas por mano):
+// Royal flush 4,000 · Straight flush 250 · Four of a kind 125 · Full house 45 ·
+// Flush 30 · Straight 20 · Three of a kind 15 · Two pair 10 · Jacks or Better 5
+const PAGOS_VPOKER = [
+  ['Royal flush', 4000], ['Straight flush', 250], ['Four of a kind', 125],
+  ['Full house', 45], ['Flush', 30], ['Straight', 20],
+  ['Three of a kind', 15], ['Two pair', 10], ['Jacks or Better', 5],
+];
+
+function VideoPoker({ balance, setBalance }) {
+  const [coinValue, setCoinValue] = useState(1);
+  const apuesta = 5 * coinValue;                       // 5 monedas por mano (como MTT)
+  const [cartas, setCartas] = useState([]);            // {r, s} 1-13, 0-3
+  const [held, setHeld] = useState([false, false, false, false, false]);
+  const [fase, setFase] = useState('bet');             // bet | draw | resultado
+  const [msg, setMsg] = useState('Confirma tu apuesta y pulsa [Repartir] para empezar');
+  const [ultimoPago, setUltimoPago] = useState(null);
+
+  const PALOS = ['♠', '♥', '♦', '♣'];
+  const RANGOS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+
+  const nuevaBaraja = () => {
+    const b = [];
+    for (let s = 0; s < 4; s++) for (let r = 0; r < 13; r++) b.push({ r, s });
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  };
+
+  const evaluarMano = (mano) => {
+    const rs = mano.map(c => c.r).sort((a, b) => a - b);
+    const palos = new Set(mano.map(c => c.s));
+    const contar = {};
+    rs.forEach(r => contar[r] = (contar[r] || 0) + 1);
+    const vals = Object.values(contar).sort((a, b) => b - a);
+    const flush = palos.size === 1;
+    // escalera: 5 consecutivas o A-2-3-4-5 (r: 0,12,11,10,9)
+    let straight = false;
+    if (new Set(rs).size === 5) {
+      if (rs[4] - rs[0] === 4) straight = true;
+      if (rs.join(',') === '0,9,10,11,12') straight = true;
+    }
+    const royal = flush && straight && rs.join(',') === '0,9,10,11,12';
+    if (royal) return 'Royal flush';
+    if (flush && straight) return 'Straight flush';
+    if (vals[0] === 4) return 'Four of a kind';
+    if (vals[0] === 3 && vals[1] === 2) return 'Full house';
+    if (flush) return 'Flush';
+    if (straight) return 'Straight';
+    if (vals[0] === 3) return 'Three of a kind';
+    if (vals[0] === 2 && vals[1] === 2) return 'Two pair';
+    // Jacks or Better: un par de J/Q/K/A
+    if (vals[0] === 2) {
+      const rPar = Number(Object.keys(contar).find(r => contar[r] === 2));
+      if (rPar >= 10) return 'Jacks or Better'; // 10=J, 11=Q, 12=K (A=0 par también cuenta como... no)
+      if (rPar === 0) return 'Jacks or Better';
+    }
+    return null;
+  };
+
+  const repartir = () => {
+    if (balance < apuesta) return setMsg('Saldo insuficiente para esta apuesta');
+    setBalance(b => b - apuesta);
+    setUltimoPago(null);
+    setCartas(nuevaBaraja().slice(0, 5));
+    setHeld([false, false, false, false, false]);
+    setFase('draw');
+    setMsg('Toca tus cartas para MANTENER (HOLD) y pulsa [Cambiar]');
+  };
+
+  const cambiar = () => {
+    const restantes = nuevaBaraja().slice(0, 5);
+    const mano = cartas.map((c, i) => held[i] ? c : restantes[i]);
+    setCartas(mano);
+    const jugada = evaluarMano(mano);
+    if (jugada) {
+      const pago = PAGOS_VPOKER.find(p => p[0] === jugada)[1] * coinValue;
+      setBalance(b => b + pago);
+      setUltimoPago({ jugada, pago });
+      setMsg(`¡${jugada}! Ganaste ${pago.toLocaleString('es')} NTX`);
+    } else {
+      setMsg('Sin premio esta mano — vuelve a intentarlo');
+    }
+    setFase('bet');
+  };
+
+  return (
+    <div style={{ maxWidth: 560, margin: '0 auto' }}>
+      {/* Tabla de pagos estilo MTT (celdas azul oscuro con ficha) */}
+      <div style={{ background: '#12203a', borderRadius: 16, padding: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 14 }}>
+        {PAGOS_VPOKER.map(([nombre, monto]) => (
+          <div key={nombre} style={{ background: '#0d1b33', border: '1px solid #1e3a5f', borderRadius: 8, padding: '7px 10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ color: '#e8eaee', fontWeight: 700, fontSize: '0.82rem' }}>{nombre}</span>
+            <span style={{ color: '#3cf2b6', fontWeight: 900, fontSize: '0.82rem' }}>🪙 {monto.toLocaleString('es')}</span>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ textAlign: 'center', color: '#8b919c', fontWeight: 700, fontSize: '0.9rem', marginBottom: 12 }}>{msg}</div>
+
+      {/* 5 cartas */}
+      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginBottom: 16 }}>
+        {[0, 1, 2, 3, 4].map(i => {
+          const c = cartas[i];
+          const rojo = c && (c.s === 1 || c.s === 2);
+          return (
+            <button key={i} onClick={() => { if (fase === 'draw') { const h = [...held]; h[i] = !h[i]; setHeld(h); } }}
+              style={{
+                width: 58, height: 84, borderRadius: 8, cursor: fase === 'draw' ? 'pointer' : 'default',
+                background: c ? '#fff' : '#2a2e36', border: held[i] ? '3px solid #3cf2b6' : '2px solid #111',
+                color: c ? (rojo ? '#d32f2f' : '#111') : '#555', fontWeight: 900, fontSize: '1.1rem',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 0,
+                transform: held[i] ? 'translateY(-8px)' : 'none', transition: 'transform 0.15s',
+              }}>
+              {c ? (<>{RANGOS[c.r]}<span style={{ fontSize: '1.3rem' }}>{PALOS[c.s]}</span>{held[i] && <span style={{ fontSize: '0.55rem', color: '#0a7a55' }}>HOLD</span>}</>) : '🂠'}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Stats y botones estilo MTT */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 10, alignItems: 'center', marginBottom: 12 }}>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <div style={{ background: '#12151b', border: '1px solid #20242c', borderRadius: 10, padding: '8px 12px', flex: 1 }}>
+            <div style={{ color: '#8b919c', fontSize: '0.65rem', fontWeight: 700 }}>ÚLTIMA GANANCIA</div>
+            <div style={{ color: '#ffd966', fontWeight: 900 }}>🪙 {ultimoPago ? ultimoPago.pago.toLocaleString('es') : 0}</div>
+          </div>
+          <div style={{ background: '#12151b', border: '1px solid #20242c', borderRadius: 10, padding: '8px 12px', flex: 1 }}>
+            <div style={{ color: '#8b919c', fontSize: '0.65rem', fontWeight: 700 }}>APUESTA TOTAL</div>
+            <div style={{ color: '#e8eaee', fontWeight: 900 }}>🪙 {apuesta}</div>
+          </div>
+        </div>
+        {fase === 'draw' ? (
+          <button onClick={cambiar} style={{ background: 'linear-gradient(180deg,#45f7bc,#2fe3a4)', color: '#062018', fontWeight: 900, border: 'none', borderRadius: 12, padding: '14px 26px', cursor: 'pointer', fontSize: '0.95rem' }}>Cambiar</button>
+        ) : (
+          <button onClick={repartir} style={{ background: 'linear-gradient(180deg,#45f7bc,#2fe3a4)', color: '#062018', fontWeight: 900, border: 'none', borderRadius: 12, padding: '14px 26px', cursor: 'pointer', fontSize: '0.95rem' }}>Repartir 🪙 {apuesta}</button>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center' }}>
+        <span style={{ color: '#8b919c', fontSize: '0.8rem' }}>Valor de moneda</span>
+        <button onClick={() => setCoinValue(v => Math.max(0.5, Number((v / 2).toFixed(2))))} style={{ background: '#1a1c21', color: '#fff', border: '1px solid #2b2e35', borderRadius: 8, width: 34, height: 30, cursor: 'pointer' }}>−</button>
+        <span style={{ color: '#3cf2b6', fontWeight: 900, minWidth: 54, textAlign: 'center' }}>🪙 {coinValue}</span>
+        <button onClick={() => setCoinValue(v => v * 2)} style={{ background: '#1a1c21', color: '#fff', border: '1px solid #2b2e35', borderRadius: 8, width: 34, height: 30, cursor: 'pointer' }}>+</button>
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════ MINES (🔥 estilo MTT, descubierto 12-dic) ═══════════════
+function Mines({ balance, setBalance }) {
+  const [minas, setMinas] = useState(5);
+  const [tablero, setTablero] = useState(Array(25).fill(false));   // reveladas
+  const [minasPos, setMinasPos] = useState([]);
+  const [activo, setActivo] = useState(false);
+  const [apuesta, setApuesta] = useState(10);
+  const [gemas, setGemas] = useState(0);
+  const [msg, setMsg] = useState('Pulsa [Empezar] para abrir la partida');
+
+  // Multiplicador justo ( house edge 1% ): M = 0.99 * C(25,k) / C(25-m, k)
+  const multiplicador = (k) => {
+    let m = 1;
+    for (let i = 0; i < k; i++) m *= (25 - minas - i) / (25 - i);
+    return Number((0.99 / m).toFixed(2));
+  };
+
+  const empezar = () => {
+    if (balance < apuesta) return setMsg('Saldo insuficiente');
+    setBalance(b => b - apuesta);
+    const pos = new Set();
+    while (pos.size < minas) pos.add(Math.floor(Math.random() * 25));
+    setMinasPos([...pos]);
+    setTablero(Array(25).fill(false));
+    setGemas(0);
+    setActivo(true);
+    setMsg('Revela gemas y retírate antes de pisar una mina');
+  };
+
+  const revelar = (i) => {
+    if (!activo || tablero[i]) return;
+    if (minasPos.includes(i)) {
+      setTablero(t => { const n = [...t]; n[i] = true; return n; });
+      setActivo(false);
+      setMsg('💥 ¡Pisaste una mina! Perdiste la apuesta');
+      return;
+    }
+    const n = [...tablero]; n[i] = true; setTablero(n);
+    const g = gemas + 1; setGemas(g);
+    setMsg(`Gema ${g} — multiplicador actual x${multiplicador(g)}`);
+    if (g === 25 - minas) { setActivo(false); setMsg(`¡Tablero completo! x${multiplicador(g)}`); retirar(g); }
+  };
+
+  const retirar = (g = gemas) => {
+    if (!activo || g === 0) return;
+    const pago = apuesta * multiplicador(g);
+    setBalance(b => b + pago);
+    setActivo(false);
+    setMsg(`✅ Retirado con ${g} gemas: +${pago.toFixed(2)} NTX (x${multiplicador(g)})`);
+  };
+
+  return (
+    <div style={{ maxWidth: 520, margin: '0 auto', textAlign: 'center' }}>
+      <div style={{ color: '#8b919c', fontSize: '0.85rem', marginBottom: 12 }}>{msg}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6, marginBottom: 14 }}>
+        {tablero.map((rev, i) => {
+          const esMina = minasPos.length > 0 && minasPos.includes(i);
+          return (
+            <button key={i} onClick={() => revelar(i)} disabled={!activo}
+              style={{
+                aspectRatio: '1', borderRadius: 10, border: '1px solid #20242c', cursor: activo ? 'pointer' : 'default', fontSize: '1.3rem',
+                background: rev ? (esMina ? '#3a0d0d' : '#0e3d2e') : '#12151b',
+                boxShadow: rev && !esMina ? '0 0 12px rgba(60,242,182,0.25)' : 'none',
+              }}>{rev ? (esMina ? '💥' : '💎') : ''}</button>
+          );
+        })}
+      </div>
+      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
+        {!activo ? (
+          <>
+            <span style={{ color: '#8b919c', fontSize: '0.85rem' }}>Minas</span>
+            {[3, 5, 10].map(m => (
+              <button key={m} onClick={() => setMinas(m)} style={{ background: minas === m ? '#1d4ed8' : '#12151b', color: '#fff', border: '1px solid #20242c', borderRadius: 8, padding: '6px 12px', fontWeight: 800, cursor: 'pointer' }}>{m}</button>
+            ))}
+            <span style={{ color: '#8b919c', fontSize: '0.85rem', marginLeft: 8 }}>Apuesta</span>
+            <input type="number" min={1} value={apuesta} onChange={e => setApuesta(Math.max(1, Number(e.target.value) || 1))} style={{ width: 80, background: '#12151b', color: '#fff', border: '1px solid #20242c', borderRadius: 8, padding: '6px 10px' }} />
+            <button onClick={empezar} style={{ background: 'linear-gradient(180deg,#45f7bc,#2fe3a4)', color: '#062018', fontWeight: 900, border: 'none', borderRadius: 10, padding: '10px 22px', cursor: 'pointer' }}>Empezar</button>
+          </>
+        ) : (
+          <>
+            <span style={{ color: '#3cf2b6', fontWeight: 900 }}>x{multiplicador(gemas)}</span>
+            <button onClick={() => retirar()} disabled={gemas === 0} style={{ background: gemas === 0 ? '#1a1c21' : 'linear-gradient(180deg,#45f7bc,#2fe3a4)', color: gemas === 0 ? '#555' : '#062018', fontWeight: 900, border: 'none', borderRadius: 10, padding: '10px 22px', cursor: gemas === 0 ? 'not-allowed' : 'pointer' }}>Retirar 🪙 {(apuesta * multiplicador(gemas)).toFixed(2)}</button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ═══════════════ FLIP (🔥 estilo MTT, descubierto 12-dic) ═══════════════
+function FlipCoin({ balance, setBalance }) {
+  const [lado, setLado] = useState('cara');
+  const [apuesta, setApuesta] = useState(10);
+  const [auto, setAuto] = useState(0);        // número de tiradas automáticas pendientes
+  const [girando, setGirando] = useState(false);
+  const [resultado, setResultado] = useState(null);
+  const [msg, setMsg] = useState('Elige cara o cruz y lanza la moneda (pago x1.98)');
+
+  const tirar = () => {
+    if (girando) return;
+    if (balance < apuesta) { setMsg('Saldo insuficiente'); return; }
+    setGirando(true);
+    setBalance(b => b - apuesta);
+    setTimeout(() => {
+      const sale = Math.random() < 0.5 ? 'cara' : 'cruz';
+      const gano = sale === lado;
+      setResultado(sale);
+      if (gano) { const pago = apuesta * 1.98; setBalance(b => b + pago); setMsg(`${sale === 'cara' ? '🪙 CARA' : '🌑 CRUZ'} — ¡Ganaste ${(pago).toFixed(2)} NTX (x1.98)!`); }
+      else setMsg(`${sale === 'cara' ? '🪙 CARA' : '🌑 CRUZ'} — Perdiste, suerte en la próxima`);
+      setGirando(false);
+    }, 900);
+  };
+
+  return (
+    <div style={{ maxWidth: 480, margin: '0 auto', textAlign: 'center' }}>
+      <div style={{ color: '#8b919c', fontSize: '0.85rem', marginBottom: 16 }}>{msg}</div>
+      <div style={{
+        width: 120, height: 120, borderRadius: '50%', margin: '0 auto 16px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3.2rem',
+        background: 'radial-gradient(circle at 35% 30%, #ffd966, #b8860b)',
+        boxShadow: girando ? '0 0 40px rgba(255,217,102,0.5)' : '0 8px 24px rgba(0,0,0,0.6)',
+        animation: girando ? 'flipSpin 0.9s linear' : 'none',
+        border: '4px solid #8a6a1a',
+      }}>{girando ? '🌀' : (resultado === 'cruz' ? '🌑' : '🪙')}</div>
+      <style>{`@keyframes flipSpin { from { transform: rotateY(0deg); } to { transform: rotateY(720deg); } }`}</style>
+      <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginBottom: 14 }}>
+        {[['cara', '🪙 Cara'], ['cruz', '🌑 Cruz']].map(([v, label]) => (
+          <button key={v} onClick={() => setLado(v)} style={{ background: lado === v ? '#1d4ed8' : '#12151b', color: '#fff', border: '1px solid #20242c', borderRadius: 12, padding: '12px 24px', fontWeight: 900, cursor: 'pointer', fontSize: '1rem' }}>{label}</button>
+        ))}
+      </div>
+      <div style={{ display: 'flex', gap: 8, justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
+        <span style={{ color: '#8b919c', fontSize: '0.85rem' }}>Apuesta</span>
+        <input type="number" min={1} value={apuesta} onChange={e => setApuesta(Math.max(1, Number(e.target.value) || 1))} style={{ width: 84, background: '#12151b', color: '#fff', border: '1px solid #20242c', borderRadius: 8, padding: '8px 10px' }} />
+        <button onClick={tirar} disabled={girando} style={{ background: girando ? '#1a1c21' : 'linear-gradient(180deg,#45f7bc,#2fe3a4)', color: girando ? '#555' : '#062018', fontWeight: 900, border: 'none', borderRadius: 10, padding: '10px 24px', cursor: girando ? 'not-allowed' : 'pointer' }}>{girando ? 'Girando…' : 'Lanzar'}</button>
       </div>
     </div>
   );

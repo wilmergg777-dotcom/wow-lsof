@@ -1154,6 +1154,38 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     }
   };
 
+  // 🔥 MTT (captura mesa 12-dic): FRASES RÁPIDAS del chat — lista de la app real,
+  // traducida al español; al tocarla se envía directamente al chat de la mesa.
+  const FRASES_RAPIDAS_MTT = [
+    '¡Hola, encantado de conoceros!',
+    '¡Vaya, estás ganando dinero!',
+    '¡Otra vez desconectado, qué frustrante!',
+    'Dejad de discutir, mejor centrémonos en la partida.',
+    '¡Tengo que irme, hasta la próxima!',
+    'Eso no es muy deportivo.',
+    '¡Parece que somos rivales!',
+    'XD quería tirarme pero le di a subir!',
+    '¡Increíble, qué suerte!',
+    'Estoy casi fuera, ¿me tocan cartas buenas ya?',
+    'Perdón, me ausento un momento.',
+    'Date prisa, por favor.',
+  ];
+  const sendQuickPhrase = (texto) => {
+    if (socketRef.current) {
+      socketRef.current.emit('chatMessage', { user: user.username || 'Tú', text: texto, type: 'user' });
+    }
+  };
+  const renderFrasesRapidas = () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginBottom: '6px' }}>
+      {FRASES_RAPIDAS_MTT.map((f, i) => (
+        <button key={i} type="button" onClick={() => sendQuickPhrase(f)} style={{
+          background: '#12151b', border: '1px solid #2b2e35', color: '#c8cdd6',
+          borderRadius: '999px', padding: '4px 10px', fontSize: '0.72rem', cursor: 'pointer', whiteSpace: 'nowrap',
+        }}>{f}</button>
+      ))}
+    </div>
+  );
+
   const executeLeaveTable = () => {
     setError('');
     setShowExitConfirm(false);
@@ -2117,6 +2149,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         {isChatOpen && (
           <div style={{ width: '260px', height: '160px', background: 'rgba(11, 18, 32, 0.9)', border: '1px solid #333', borderRadius: '8px', display: 'flex', flexDirection: 'column', padding: '10px' }}>
             <div style={{ flex: 1, overflowY: 'auto', color: '#ccc', fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+              {renderFrasesRapidas()}
               {chatMessages.map((msg, i) => (<div key={i}><span style={{ color: msg.type === 'system' ? '#3b82f6' : '#D4AF37', fontWeight: 'bold' }}>{msg.user}:</span> {msg.text}</div>))}
               <div ref={chatEndRef} />
             </div>
@@ -2140,6 +2173,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
               <button onClick={() => setIsChatOpen(false)} style={{ background: 'transparent', border: 'none', color: '#888', cursor: 'pointer', fontSize: '1.2rem' }}>✕</button>
             </div>
             <div style={{ flex: 1, overflowY: 'auto', padding: '10px 14px', color: '#ccc', fontSize: '0.82rem', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {renderFrasesRapidas()}
               {chatMessages.map((msg, i) => (<div key={i}><span style={{ color: msg.type === 'system' ? '#3b82f6' : '#D4AF37', fontWeight: 'bold' }}>{msg.user}:</span> {msg.text}</div>))}
               <div ref={chatEndRef} />
             </div>

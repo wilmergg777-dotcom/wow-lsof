@@ -256,7 +256,7 @@ function App() {
 
   const [profileData, setProfileData] = useState({ username: '', email: '', phone: '', avatar_url: '' });
   const [isEditingProfile, setIsEditingProfile] = useState(false);
-  const [profileTab, setProfileTab] = useState('torneo');
+  const [profileTab, setProfileTab] = useState('hub'); // 🔥 MTT: el perfil abre como hub "Me"
 
   const [referralCode, setReferralCode] = useState(null);
   const [referralStats, setReferralStats] = useState({ total_referrals: 0, referrals: [] });
@@ -716,6 +716,34 @@ function App() {
       const focused = focusedTableId === id;
       return (
         <div key={id} style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 99999, display: focused ? 'block' : 'none' }}>
+          {/* 🔥 MTT (captura mesa real 12-dic): TABS MULTIMESA arriba centradas —
+              píldoras verdes por mesa (naranja la activa) con botón ✕ para salir.
+              Igual que el sistema real de MTT para ir de mesa a mesa. */}
+          {activeTables.length > 1 && (
+            <div style={{ position: 'fixed', top: 'calc(6px + env(safe-area-inset-top))', left: '50%', transform: 'translateX(-50%)', zIndex: 100001, display: 'flex', gap: '6px', alignItems: 'center', maxWidth: '96vw', overflowX: 'auto' }}>
+              {activeTables.map((c2) => {
+                const id2 = c2.tableData?.id || c2.id;
+                const isFocused = focusedTableId === id2;
+                return (
+                  <div key={id2} style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+                    <button onClick={() => setFocusedTableId(id2)} style={{
+                      background: isFocused ? '#e8791e' : '#0f5c3d',
+                      color: '#fff', border: 'none', borderRadius: '16px',
+                      padding: '6px 12px', fontWeight: 800, fontSize: '0.72rem',
+                      cursor: 'pointer', whiteSpace: 'nowrap', boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
+                    }}>
+                      {c2.tableData?.name || c2.name || 'Mesa'} {String(id2).slice(-4)}
+                    </button>
+                    <button onClick={() => handleExitGame(id2)} title="Salir de esta mesa" style={{
+                      background: 'rgba(11,14,20,0.85)', color: '#9aa0aa', border: '1px solid #2b2e35',
+                      borderRadius: '50%', width: '22px', height: '22px', fontSize: '0.65rem',
+                      cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                    }}>✕</button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
           <PokerTable
             user={user}
             tableConfig={config}
@@ -1095,6 +1123,8 @@ function App() {
           profileTab={profileTab}
           setProfileTab={setProfileTab}
           Icons={Icons}
+          onNavigate={setCurrentPage}
+          modOn={modOn}
         /></LazyPage>
       )}
 

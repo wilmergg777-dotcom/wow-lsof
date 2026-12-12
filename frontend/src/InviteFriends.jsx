@@ -186,17 +186,37 @@ export default function InviteFriends({ user, referralStats }) {
               </button>
             </div>
             
-            <div style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '12px', padding: '1.5rem', marginBottom: '2rem' }}>
+            {/* 🔥 MTT (captura Invite Friends 12-dic): banda dorada de REBATE MULTINIVEL */}
+            <div style={{ background: 'linear-gradient(115deg, #2a2208 0%, #1a202c 55%, #10141b 100%)', border: '1px solid #5c4a24', borderRadius: '16px', padding: '1.2rem', marginBottom: '1rem' }}>
+              <div style={{ textAlign: 'center', marginBottom: '0.8rem' }}>
+                <div style={{ color: '#e2b04a', fontWeight: 900, fontSize: '1.05rem' }}>🎁 Rebate Multi-Nivel</div>
+                <div style={{ color: '#8b919c', fontSize: '0.8rem', marginTop: 2 }}>Comparte una vez y gana durante cuatro años</div>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {[
+                  { label: 'Salas Casual', pct: '25%' },
+                ].map((n, i) => (
+                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#12161f', border: '1px solid #2d3748', borderRadius: 10, padding: '8px 14px' }}>
+                    <span style={{ color: '#c8cdd6', fontWeight: 700, fontSize: '0.9rem' }}>{n.label}</span>
+                    <span style={{ color: '#ffd966', fontWeight: 900, fontSize: '1.05rem' }}>{n.pct}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ background: '#12151b', border: '1px solid #20242c', borderRadius: '12px', padding: '1.5rem', marginBottom: '2rem' }}>
               <p style={{ color: '#a0aec0', fontSize: '0.9rem', marginBottom: '1rem' }}>Comparte tu enlace y gana el 25% del Rake de tus amigos.</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#12161f', padding: '10px', borderRadius: '8px', border: '1px solid #2d3748' }}>
-                <span style={{ fontSize: '1.5rem' }}>🎁</span>
-                <div style={{ flex: 1 }}>
-                  <h4 style={{ color: '#f8fafc', fontSize: '0.95rem', margin: 0 }}>Comparte una vez y gana durante cuatro años</h4>
-                </div>
-                <div style={{ background: '#0b0e14', padding: '0.5rem 1rem', borderRadius: '6px', border: '1px solid #2d3748', color: '#a0aec0', fontSize: '0.9rem', width: '300px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#0f1218', padding: '10px', borderRadius: '10px', border: '1px solid #20242c', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '1.5rem' }}>🔗</span>
+                <div style={{ flex: 1, minWidth: '160px', background: '#0b0e14', padding: '0.5rem 1rem', borderRadius: '8px', border: '1px solid #20242c', color: '#c8cdd6', fontSize: '0.9rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   <span>{referralLink}</span>
                 </div>
-                <button className="btn" onClick={handleCopyLink} style={{ width: 'auto', padding: '0.5rem 1rem', background: copied ? '#10b981' : '#2d3748', color: 'white' }}>{copied ? '¡Copiado!' : 'Copiar Enlace'}</button>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button className="btn" onClick={handleCopyLink} style={{ width: 'auto', padding: '0.5rem 1rem', background: copied ? '#10b981' : '#1d4ed8', color: 'white' }}>{copied ? '¡Copiado!' : 'Copiar Enlace'}</button>
+                  {navigator.share && (
+                    <button className="btn" onClick={async () => { try { await navigator.share({ title: 'RoyalBET', url: referralLink }); } catch {} }} style={{ width: 'auto', padding: '0.5rem 1rem', background: '#1a1c21', color: '#e8eaee', border: '1px solid #2b2e35' }}>Compartir</button>
+                  )}
+                </div>
               </div>
             </div>
             

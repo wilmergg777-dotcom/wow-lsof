@@ -378,22 +378,23 @@ body {
 
 /* Interruptor (Toggle Switch) */
 .toggle-switch {
-  width: 44px;
-  height: 24px;
-  background: #232836;
+  width: 48px;
+  height: 28px;
+  background: #2a2e36;
   border-radius: 20px;
   position: relative;
   cursor: pointer;
   transition: 0.3s;
 }
 
+/* 🔥 MTT (captura Settings 12-dic): toggles MENTA estilo iOS */
 .toggle-switch.active {
-  background: #00e676;
+  background: #3cf2b6;
 }
 
 .toggle-circle {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   background: #fff;
   border-radius: 50%;
   position: absolute;
@@ -417,7 +418,7 @@ body {
   border-top: none;
 }
 
-/* --- ESTILOS DE AJUSTES (SETTINGS) --- */
+/* --- ESTILOS DE AJUSTES (🔥 MTT captura 12-dic: fondo negro, tabs subrayado menta, cards oscuras) --- */
 .settings-container {
   max-width: 1000px;
   margin: 0 auto;
@@ -426,40 +427,44 @@ body {
 }
 
 .settings-title {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 2rem;
-  color: #f8fafc;
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 1.6rem;
+  color: #ffffff;
 }
 
 .settings-tabs {
   display: flex;
-  gap: 2rem;
-  border-bottom: 1px solid #2d3748;
-  margin-bottom: 2rem;
+  gap: 1.6rem;
+  border-bottom: 1px solid #1c1f26;
+  margin-bottom: 1.4rem;
   overflow-x: auto;
 }
 
 .settings-tab {
-  padding-bottom: 1rem;
-  color: #a0aec0;
+  padding-bottom: 0.8rem;
+  color: #8b919c;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 800;
+  font-size: 0.95rem;
   white-space: nowrap;
   transition: 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
 }
 
 .settings-tab.active {
-  color: #00e676;
-  border-bottom: 2px solid #00e676;
+  color: #ffffff;
+  border-bottom: 2px solid #3cf2b6;
 }
 
 .settings-panel {
-  background-color: #171b24;
-  border-radius: 12px;
-  border: 1px solid #232836;
+  background-color: #12151b;
+  border-radius: 16px;
+  border: 1px solid #20242c;
   padding: 1rem 0;
-  margin-bottom: 2rem;
+  margin-bottom: 1.4rem;
 }
 
 .setting-item {
