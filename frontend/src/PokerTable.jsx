@@ -1175,7 +1175,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify({ amount: buyInAmount }),
         }).catch(() => {});
-        setUserBalance(prev => prev + buyInAmount);
+        setUserBalance(prev => Number(prev) + Number(buyInAmount || 0));
         throw new Error(ack.error || 'No se pudo sentar. Buy-in reembolsado.');
       }
 
