@@ -123,7 +123,9 @@ const Tienda = ({ user, onBack, fetchBalance, onGoWallet }) => {
   // 🔥 Tarjeta de ítem estilo Mall: ícono grande a la izquierda, nombre +
   // descripción a la derecha, precio en píldora y botón de acción abajo.
   const renderCard = (item) => {
-    const isGift = item.item_type === 'gift' || cat === 'gifts' || (cat === 'all' && item.consumable);
+    // 🔥 FIX "Fiesta0" (13-dic): con cat==='all' y consumable=0 numérico la
+    // expresión devolvía 0 y JSX lo pintaba tras el nombre. ¡¡ lo evita !!
+    const isGift = item.item_type === 'gift' || cat === 'gifts' || (cat === 'all' && !!item.consumable);
     const isCardStyle = item.item_type === 'card_style';
     const busy = busyId === item.id;
     return (

@@ -76,6 +76,7 @@ app.use('/api', require('./routes/games'));
 app.use('/api', require('./routes/shop'));
 app.use('/api', require('./routes/minigames'));   // 🔥 RONDA 3: Pachinko + Crash del Corsario
 app.use('/api', require('./routes/tournaments')); // 🔥 RONDA 16: torneos clasificatorios (premio NTX-20 automático al 1º)
+app.use('/api', require('./routes/support'));     // 🔥 RONDA 17: soporte / bugs / sugerencias (idea de la rama tienda)
 app.use('/uploads', require('express').static(require('path').join(__dirname, 'uploads'))); // 🔥 avatares
 
 // ═══════════ 6. Servidor + Socket.IO con CORS cerrado ═══════════

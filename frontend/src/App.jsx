@@ -23,6 +23,7 @@ const Ranking = lazy(() => import('./Ranking'));
 const Guia = lazy(() => import('./Guia'));
 const Club = lazy(() => import('./Club'));
 const TournamentClasificatoria = lazy(() => import('./TournamentClasificatoria'));
+const Soporte = lazy(() => import('./Soporte'));
 const ServerConfig = lazy(() => import('./ServerConfig'));
 const Profile = lazy(() => import('./Profile'));
 const Mailbox = lazy(() => import('./Mailbox'));
@@ -905,7 +906,6 @@ function App() {
           {modOn('casual') && <span onClick={() => setCurrentPage('casual')} style={{ cursor: 'pointer' }}>Casual Rooms</span>}
           {modOn('tournaments') && <span onClick={() => setCurrentPage('tournaments')} style={{ cursor: 'pointer' }}>Torneos</span>}
           {modOn('futures') && <span onClick={() => setCurrentPage('futures')} style={{ cursor: 'pointer' }}>Futures Games</span>}
-          {modOn('slots') && <span onClick={() => setCurrentPage('slots')} style={{ cursor: 'pointer' }}>Tragamonedas</span>}
           {modOn('minigames') && <span onClick={() => setCurrentPage('minigames')} style={{ cursor: 'pointer' }}>Minijuego</span>}
           {modOn('mailbox') && <span onClick={() => setCurrentPage('mail')} style={{ cursor: 'pointer' }}>Noticias</span>}
           {modOn('mall') && <span onClick={() => setCurrentPage('tienda')} style={{ cursor: 'pointer' }}>Tienda</span>}
@@ -1055,7 +1055,7 @@ function App() {
               <div className="category-icon" onClick={() => setCurrentPage('casual')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.Cards /></div><span>Casual Rooms</span></div>
               <div className="category-icon" onClick={() => setCurrentPage('tournaments')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.Trophy /></div><span>Torneos</span></div>
               <div className="category-icon" onClick={() => setCurrentPage('minigames')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.Star /></div><span>Minijuego</span></div>
-              <div className="category-icon" onClick={() => setCurrentPage('slots')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.Gamepad /></div><span>Tragamonedas</span></div>
+              <div className="category-icon" onClick={() => setCurrentPage('soporte')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.News /></div><span>Soporte</span></div>
               <div className="category-icon" onClick={() => setCurrentPage('mail')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.MailIcon /></div><span>Mail</span></div>
               <div className="category-icon" onClick={() => setCurrentPage('market')} style={{ cursor: 'pointer' }}><div className="icon-circle"><Icons.Wallet /></div><span>Mercado</span></div>
             </div>
@@ -1088,7 +1088,6 @@ function App() {
         /></LazyPage>
       )}
       {currentPage === 'futures' && modOn('futures') && <FuturesGames onBack={() => setCurrentPage('lobby')} onEnterTournament={setActiveTournament} />}
-      {currentPage === 'slots' && modOn('slots') && <PlaceholderPage title="Tragamonedas" icon="Slot" onBack={() => setCurrentPage('lobby')} />}
       {currentPage === 'minigames' && modOn('minigames') && <LazyPage><Minigames user={user} balance={balance} setBalance={setBalance} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
       {currentPage === 'mail' && modOn('mailbox') && <LazyPage><Mailbox user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
       {currentPage === 'tienda' && modOn('mall') && <LazyPage><Tienda user={user} onBack={() => setCurrentPage('lobby')} fetchBalance={fetchBalance} onGoWallet={() => setCurrentPage('wallet')} /></LazyPage>}
@@ -1098,6 +1097,7 @@ function App() {
 
       {clubOn && currentPage === 'club' && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
       {currentPage === 'clasificatoria' && <LazyPage><TournamentClasificatoria user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'soporte' && <LazyPage><Soporte user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
 
       {/* 🔥 MTT (captura 12-dic): páginas Ranking y Guía para principiantes */}
       {currentPage === 'ranking' && <LazyPage><Ranking onBack={() => setCurrentPage('lobby')} /></LazyPage>}

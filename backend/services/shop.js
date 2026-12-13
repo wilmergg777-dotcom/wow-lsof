@@ -15,7 +15,7 @@ const pool = require('../db');
 // vive en shop_items y se siembra con la base de datos).
 const CATALOG_RULES = {
     emote:      { min: 1, max: 4 },
-    card_style: { min: 1, max: 3 },
+    card_style: { min: 0, max: 50 },
     gift:       { min: 1, max: 100 },
 };
 
@@ -44,6 +44,72 @@ async function ensureShopColumns() {
 const OWNERSHIP_CACHE_TTL_MS = 30 * 1000;
 const ownershipCache = new Map(); // `${userId}:${value}` -> { owned, at }
 
+// 🔥 AUTO-SEED DEL CATÁLOGO (13-dic): el seed anterior solo corría al
+// re-importar init_db.sql, así que la Tienda salía VACÍA (sección de emojis
+// sin nada). Ahora el backend siembra el catálogo solo al arrancar.
+// INSERT IGNORE con IDs fijos: no duplica si ya existen las filas.
+const CATALOG_SEED = [
+    // Estilos de cartas (value = clave de CARD_STYLES en PokerTable.jsx)
+    [1, 'card_style', 'Clásico', 'clasico', '🃏', 'El estilo original, gratis para todos.', 0, 0, 0],
+    [2, 'card_style', 'Neón', 'neon', '💠', 'Cartas oscuras con borde cian brillante.', 0, 5, 1],
+    [3, 'card_style', 'Vintage', 'vintage', '🎩', 'Papel antiguo estilo salón del oeste.', 0, 8, 2],
+    [4, 'card_style', 'Esmeralda', 'esmeralda', '🍀', 'Verde casino con brillo esmeralda.', 0, 12, 3],
+    [5, 'card_style', 'Real Púrpura', 'royal', '👑', 'Estilo de la realeza, púrpura brillante.', 0, 20, 4],
+    [6, 'card_style', 'Dorado', 'dorado', '🏆', 'Oro puro en cada mano que ganes.', 0, 30, 5],
+    // 🎭 Emojis con efecto (reacción en la mesa, animación al enviar)
+    [10, 'emote', 'Palmadita', '🤣', '🤣', 'Risas a carcajadas', 0, 1, 1],
+    [11, 'emote', 'Vergüenza', '😅', '😅', 'Uy... qué momento', 0, 1, 2],
+    [12, 'emote', 'Pensando', '🤔', '🤔', 'Estoy calculando tu bluff', 0, 1, 3],
+    [13, 'emote', 'Fiesta', '🎉', '🎉', '¡Celebra la mano ganada!', 0, 2, 4],
+    [14, 'emote', 'Corazón', '😍', '😍', 'Qué jugada tan hermosa', 0, 2, 5],
+    [15, 'emote', 'Llorando', '😭', '😭', 'Bad beat... otra vez', 0, 1, 6],
+    [16, 'emote', 'Cool', '😎', '😎', 'Todo bajo control', 0, 2, 7],
+    [17, 'emote', 'Cara de póker', '😐', '😐', 'Sin expresión. Nada que ver.', 0, 3, 8],
+    [18, 'emote', 'Sorpresa', '😲', '😲', '¡No lo puedo creer!', 0, 1, 9],
+    [19, 'emote', 'Pulgares', '👍', '👍', 'Bien jugado', 0, 1, 10],
+    [20, 'emote', 'Saludo', '👋', '👋', 'Hola a todos en la mesa', 0, 1, 11],
+    [21, 'emote', 'Furia', '😡', '😡', '¡Ese river fue injusto!', 0, 2, 12],
+    [22, 'emote', 'Bostezo', '🥱', '🥱', 'Rápido con la acción...', 0, 1, 13],
+    [23, 'emote', 'Dinero', '🤑', '🤑', 'Ese pot es mío', 0, 2, 14],
+    [24, 'emote', 'Espíritu', '👻', '👻', 'Soy invisible, no me veis', 0, 2, 15],
+    [25, 'emote', 'Truco', '🃏', '🃏', 'Carta comodín en la manga', 0, 3, 16],
+    [26, 'emote', 'Fuego', '🔥', '🔥', '¡Estoy en racha!', 0, 3, 17],
+    [27, 'emote', 'Cien', '💯', '💯', 'Perfecto, ni un error', 0, 2, 18],
+    [28, 'emote', 'Vomitooo', '🤮', '🤮', 'Qué mano tan fea', 0, 2, 19],
+    [29, 'emote', 'Risa', '😂', '😂', 'Me muero de risa', 0, 1, 20],
+    [30, 'emote', 'Cohete', '🚀', '🚀', '¡Subiendo como un cohete!', 0, 3, 21],
+    [31, 'emote', 'Medita', '🧘', '🧘', 'Paciencia, ya llegará la mano', 0, 2, 22],
+    [32, 'emote', 'Popcorn', '🍿', '🍿', 'Viendo el espectáculo', 0, 2, 23],
+    // 🎁 Regalos interactivos (consumibles: se envían a toda la mesa)
+    [50, 'gift', 'Cerveza', 'beer', '🍺', '¡Brindemos por la victoria!', 1, 8, 1],
+    [51, 'gift', 'Balón', 'football', '⚽', 'Un clásico porró de fútbol', 1, 8, 2],
+    [52, 'gift', 'Apretón', 'handshake', '🤝', 'Saludo deportivo entre rivales', 1, 6, 3],
+    [53, 'gift', 'Rosas', 'roses', '🌹', 'Transmite amor sin fin', 1, 10, 4],
+    [54, 'gift', 'Navidad', 'christmas', '🎄', '¡Feliz navidad en la mesa!', 1, 12, 5],
+    [55, 'gift', 'Cohete auto', 'racecar', '🏎️', '¡Velocidad y adrenalina!', 1, 25, 6],
+    [56, 'gift', 'Ramo', 'bouquet', '💐', 'Un ramo espectacular', 1, 20, 7],
+    [57, 'gift', 'Torta', 'cake', '🎂', '¡Felicidades en tu día!', 1, 12, 8],
+];
+
+let catalogReady = null;
+async function ensureCatalog() {
+    if (!catalogReady) {
+        catalogReady = (async () => {
+            await ensureShopColumns();
+            await pool.query(
+                `INSERT IGNORE INTO shop_items (id, item_type, name, value, icon, description, consumable, price_ntx, sort_order, active)
+                 VALUES ${CATALOG_SEED.map(() => '(?, ?, ?, ?, ?, ?, ?, ?, ?, 1)').join(', ')}`,
+                CATALOG_SEED.flat()
+            );
+            // Corrige el desajuste viejo: el seed inicial guardaba 'classic' (EN)
+            // pero la mesa usa la clave 'clasico' (ES) → el estilo equipado no pegaba.
+            await pool.query("UPDATE shop_items SET value = 'clasico' WHERE item_type = 'card_style' AND value = 'classic'");
+        })().catch(err => { catalogReady = null; throw err; });
+    }
+    return catalogReady;
+}
+ensureCatalog().catch(e => console.error('[shop] ensureCatalog:', e.message));
+
 function invalidateOwnershipCache(userId = null) {
     if (userId === null) return ownershipCache.clear();
     for (const key of ownershipCache.keys()) {
@@ -61,7 +127,7 @@ function isPriceValidForType(itemType, price) {
 
 // Lista el catálogo activo + marca lo que el usuario ya posee (y qty de regalos)
 async function listShop(userId = null) {
-    await ensureShopColumns();
+    await ensureCatalog();
     const [items] = await pool.query(
         'SELECT id, item_type, name, value, icon, description, consumable, price_ntx, sort_order FROM shop_items WHERE active = 1 ORDER BY item_type, sort_order'
     );

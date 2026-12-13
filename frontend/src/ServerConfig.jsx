@@ -680,7 +680,7 @@ const ServerConfig = ({ onBack }) => {
               </div>
 
               <div style={{ marginBottom: '15px' }}>
-                <label style={labelStyle}>Mensaje del Anuncio</label>
+                <label style={labelStyle}>Mensaje del Anuncio — sin límite de caracteres, llega al Buzón de Mensajes de TODOS los usuarios</label>
                 <textarea 
                   value={announcementData.message} 
                   onChange={e => setAnnouncementData({...announcementData, message: e.target.value})} 

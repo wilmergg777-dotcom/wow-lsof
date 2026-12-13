@@ -434,7 +434,13 @@ CREATE TABLE IF NOT EXISTS club_chip_tx (
 --   Regalos interactivos (se CONSUMEN al enviarlos, como los props de MTT)
 --   Estilos de cartas (Clásico gratis y obligatorio)
 INSERT IGNORE INTO shop_items (id, item_type, name, value, icon, description, consumable, price_ntx, sort_order, active) VALUES
-    (1, 'card_style', 'Clásico', 'classic', '🃏', 'El estilo original, gratis para todos.', 0, 0, 0, 1),
+    (1, 'card_style', 'Clásico', 'clasico', '🃏', 'El estilo original, gratis para todos.', 0, 0, 0, 1),
+    -- 🔥 13-dic: estilos de cartas comprables (value = clave de CARD_STYLES en PokerTable.jsx)
+    (2, 'card_style', 'Neón', 'neon', '💠', 'Cartas oscuras con borde cian brillante.', 0, 5, 1, 1),
+    (3, 'card_style', 'Vintage', 'vintage', '🎩', 'Papel antiguo estilo salón del oeste.', 0, 8, 2, 1),
+    (4, 'card_style', 'Esmeralda', 'esmeralda', '🍀', 'Verde casino con brillo esmeralda.', 0, 12, 3, 1),
+    (5, 'card_style', 'Real Púrpura', 'royal', '👑', 'Estilo de la realeza, púrpura brillante.', 0, 20, 4, 1),
+    (6, 'card_style', 'Dorado', 'dorado', '🏆', 'Oro puro en cada mano que ganes.', 0, 30, 5, 1),
     -- 🎭 Emojis con efecto (reacción en la mesa, animación al enviar)
     (10, 'emote', 'Palmadita', '🤣', '🤣', 'Risas a carcajadas', 0, 1, 1, 1),
     (11, 'emote', 'Vergüenza', '😅', '😅', 'Uy... qué momento', 0, 1, 2, 1),

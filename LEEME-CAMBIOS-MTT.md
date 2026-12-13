@@ -132,3 +132,31 @@ Basado en la captura de ClubGG ("Crear Una Tabla De Clasificación") subida por 
 ## Archivos tocados
 - backend/routes/tournaments.js (NUEVO), server.js (mount), pokerGame.js (snapshot + reportScores), routes/wallet.js (fix), init_db.sql (tablas)
 - frontend: TournamentClasificatoria.jsx (NUEVO), App.jsx (burbuja + ruta + poll), ServerConfig.jsx (pestaña Clasificatoria), AdminPanel.jsx (2 interruptores funcionales)
+
+---
+
+# 🛍️ RONDA 17 (13-dic) — TIENDA LLENA + SOPORTE (idea de la rama `tienda`)
+
+## 1. La Tienda ya NO sale vacía (emojis y cartas en venta)
+- **Causa**: el catálogo vivía solo en init_db.sql y en la BD del servidor nunca se re-importó → sección de emojis sin nada.
+- **Fix**: el backend ahora **siembra el catálogo solo al arrancar** (`services/shop.js → ensureCatalog()`, INSERT IGNORE con IDs fijos, no duplica): 24 emojis con efecto (1-4 NTX-20), 8 regalos consumibles (6-100 NTX-20) y **6 estilos de cartas**.
+- **Estilos de cartas nuevos comprables**: Clásico (gratis), **Neón 5**, **Vintage 8**, **Esmeralda 12**, **Real Púrpura 20**, **Dorado 30 NTX-20**. La mesa los usa al equiparlos en la Tienda (PokerTable CARD_STYLES) y la Tienda los previsualiza.
+- 🔥 Corregido el desajuste `classic`(EN) vs `clasico`(ES): el estilo equipado ahora sí pega en la mesa.
+- 🔥 Corregido el "Fiesta0": en la pestaña "Todos" JSX pintaba un `0` tras el nombre (`cat==='all' && item.consumable` con consumable=0 numérico).
+- Los emojis comprados salen disponibles en el selector de la mesa (solo se pueden enviar los propios; `table:emote` valida con X-Internal... con ownership).
+
+## 2. Tragamonedas ELIMINADO por completo
+- Quitado del nav móvil, del lobby (icono) y su ruta placeholder. En su lugar quedó el icono **🎧 Soporte** en el lobby.
+
+## 3. Anuncio del admin → Buzón de Mensajes de TODOS los usuarios
+- Ya existía (Anuncios Globales: buzón + correo opcional); ahora es **sin límite práctico de caracteres** (validador de 5000 → 50000; la columna es TEXT de 65k). Etiqueta actualizada en la UI.
+
+## 4. 🎧 Sistema de Soporte (copiado de la idea de tu rama `tienda`)
+- **Usuario (página nueva Soporte, icono en el lobby)**: 3 pestañas **Soporte (5 máx) / Bugs (10 máx) / Sugerencias (5 máx)** con contador "X de N abiertos"; "+ Abrir un ticket" (asunto 120 + descripción 5000); lista con insignias de estado; conversación por ticket con respuestas del EQUIPO destacadas en verde; responder; cerrar/reabrir (responder en uno cerrado no rompe: se avisa; cerrar libera cupo). Límites aplicados EN EL SERVIDOR.
+- **Admin (Admin → pestaña 🎧 Soporte)**: resumen por tipo (abiertos/total), filtros (tipo, solo abiertos, búsqueda), detalle con conversación completa, **responder como equipo** (notifica al buzón del usuario), **cambiar estado** (Abierto/En revisión/Resuelto/Cerrado) y **prioridad** (Baja/Normal/Alta), eliminar ticket con confirmación.
+- Tablas nuevas auto-creadas al arrancar: `support_tickets` y `support_messages` (no hay que importar SQL).
+- Cada respuesta/cambio de estado avisa al usuario por el buzón.
+
+## Archivos tocados
+- backend: services/shop.js (ensureCatalog + regla de precios), routes/support.js (NUEVO), server.js (mount), middlewares/validators.js (anuncio 50000), init_db.sql (estilos)
+- frontend: Tienda.jsx (fix 0), Soporte.jsx (NUEVO), App.jsx (ruta Soporte, sin Tragamonedas), AdminPanel.jsx (pestaña Soporte), ServerConfig.jsx (etiqueta anuncio)

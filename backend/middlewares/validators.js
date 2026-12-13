@@ -239,7 +239,8 @@ const validateSmtpTest = [
 
 const validateAnnouncement = [
   body('title').isString().trim().isLength({ min: 1, max: 200 }),
-  body('message').isString().trim().isLength({ min: 1, max: 5000 }),
+  // 🔥 13-dic: anuncio SIN límite práctico de caracteres (la columna es TEXT, 65k)
+  body('message').isString().trim().isLength({ min: 1, max: 50000 }),
   body('sendToWeb').optional().isBoolean().toBoolean(),
   body('sendToEmail').optional().isBoolean().toBoolean(),
   handleValidation,

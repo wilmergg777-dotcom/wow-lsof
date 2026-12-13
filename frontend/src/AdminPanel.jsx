@@ -94,11 +94,105 @@ const AdminPanel = ({ user, onBack }) => {
     }
   };
 
-  // 🔥 13-dic: el interruptor de INVERSIONES / RETIRO queda MUERTO (decorativo):
-  // esas funciones son fijas y están siempre activas. La gestión de los demás
-  // módulos se movió a Config Servidor → pestaña 🧩 Módulo.
-
   const fmt = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // 🎧 13-dic: SOPORTE (soporte / bugs / sugerencias — idea de la rama tienda)
+  const TIPO_META = { soporte: { icon: '🎧', label: 'Soporte' }, bug: { icon: '🐛', label: 'Bug' }, sugerencia: { icon: '💡', label: 'Sugerencia' } };
+  const ESTADO_BADGE = {
+    abierto: { text: 'ABIERTO', bg: '#00b86b', color: '#04140c' },
+    revision: { text: 'EN REVISIÓN', bg: '#3b82f6', color: '#fff' },
+    resuelto: { text: 'RESUELTO', bg: '#e2b04a', color: '#231a05' },
+    cerrado: { text: 'CERRADO', bg: '#3a3a3d', color: '#cfcfcf' },
+  };
+  const [supList, setSupList] = useState({ tickets: [], resumen: [], pendientes: 0 });
+  const [supFilters, setSupFilters] = useState({ tipo: '', soloAbiertos: true, q: '' });
+  const [supDetail, setSupDetail] = useState(null);
+  const [supReply, setSupReply] = useState('');
+  const [supBusy, setSupBusy] = useState(null);
+  const supHeaders = () => ({ 'Content-Type': 'application/json', ...authHeaders() });
+
+  const loadSoporte = useCallback(async (f = supFilters) => {
+    try {
+      const qs = new URLSearchParams();
+      if (f.tipo) qs.set('tipo', f.tipo);
+      if (f.soloAbiertos) qs.set('soloAbiertos', '1');
+      if (f.q) qs.set('q', f.q);
+      const r = await fetch(`${API_URL}/api/support/admin/list?${qs}`, { headers: authHeaders() });
+      const d = await r.json();
+      if (r.ok) setSupList(d); else showToast(d.error || 'Error cargando soporte', 'error');
+    } catch (e) {
+      showToast('Error cargando soporte', 'error');
+    }
+  }, []);
+
+  const abrirTicket = async (id) => {
+    try {
+      const r = await fetch(`${API_URL}/api/support/admin/tickets/${id}`, { headers: authHeaders() });
+      const d = await r.json();
+      if (r.ok) setSupDetail(d); else showToast(d.error || 'Error', 'error');
+    } catch (e) {
+      showToast('Error cargando el ticket', 'error');
+    }
+  };
+
+  const supResponder = async () => {
+    if (!supReply.trim() || !supDetail) return;
+    setSupBusy('reply');
+    try {
+      const r = await fetch(`${API_URL}/api/support/admin/tickets/${supDetail.ticket.id}/reply`, {
+        method: 'POST', headers: supHeaders(), body: JSON.stringify({ mensaje: supReply }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      showToast(d.message);
+      setSupReply('');
+      abrirTicket(supDetail.ticket.id);
+    } catch (e) {
+      showToast(e.message, 'error');
+    } finally {
+      setSupBusy(null);
+    }
+  };
+
+  const supEstado = async (estado, prioridad) => {
+    if (!supDetail) return;
+    setSupBusy('estado');
+    try {
+      const r = await fetch(`${API_URL}/api/support/admin/tickets/${supDetail.ticket.id}/status`, {
+        method: 'POST', headers: supHeaders(), body: JSON.stringify({ estado, prioridad }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      showToast(d.message);
+      abrirTicket(supDetail.ticket.id);
+      loadSoporte();
+    } catch (e) {
+      showToast(e.message, 'error');
+    } finally {
+      setSupBusy(null);
+    }
+  };
+
+  const supEliminar = async () => {
+    if (!supDetail) return;
+    if (!window.confirm(`¿Eliminar el ticket #${supDetail.ticket.id} con toda su conversación?`)) return;
+    setSupBusy('delete');
+    try {
+      const r = await fetch(`${API_URL}/api/support/admin/tickets/${supDetail.ticket.id}`, { method: 'DELETE', headers: authHeaders() });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      showToast(d.message);
+      setSupDetail(null);
+      loadSoporte();
+    } catch (e) {
+      showToast(e.message, 'error');
+    } finally {
+      setSupBusy(null);
+    }
+  };
+
+  // Carga la lista de soporte al entrar a la pestaña (y refresca al volver)
+  useEffect(() => { if (tab === 'soporte') { setSupDetail(null); loadSoporte(); } }, [tab]); // eslint-disable-line
 
   const Row = ({ r, kind }) => (
     <div style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', padding: '12px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '8px' }}>
@@ -148,7 +242,7 @@ const AdminPanel = ({ user, onBack }) => {
       </div>
 
       <div style={{ display: 'flex', gap: '9px', padding: '8px 20px 4px' }}>
-        {[['pending', 'Pendientes'], ['taken', 'Mis solicitudes tomadas'], ['inversiones', 'Inversiones · Retiro']].map(([key, label]) => (
+        {[['pending', 'Pendientes'], ['taken', 'Mis solicitudes tomadas'], ['inversiones', 'Inversiones · Retiro'], ['soporte', '🎧 Soporte']].map(([key, label]) => (
           <button key={key} onClick={() => setTab(key)} style={{
             padding: '9px 18px', borderRadius: '10px', cursor: 'pointer', fontWeight: '600', fontSize: '13.5px',
             background: tab === key ? '#3a3a3d' : '#1c1c1e',
@@ -197,6 +291,99 @@ const AdminPanel = ({ user, onBack }) => {
               Las demás funciones del casino (módulos) se administran en Configuración del Sistema → pestañas 🧩 Módulo y 🏆 Clasificatoria.
             </p>
           </>
+        ) : tab === 'soporte' ? (
+          supDetail ? (
+            /* ── DETALLE DEL TICKET: conversación + responder + estado ── */
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                <button onClick={() => setSupDetail(null)} style={{ background: '#1c1c1e', border: '1px solid #2a2a2c', color: '#fff', borderRadius: '8px', padding: '6px 12px', cursor: 'pointer', fontSize: '12.5px' }}>‹ Volver</button>
+                <h3 style={{ color: '#00e676', fontSize: '1rem', margin: 0, flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {TIPO_META[supDetail.ticket.tipo]?.icon} #{supDetail.ticket.id} · {supDetail.ticket.asunto}
+                </h3>
+                <span style={{ background: ESTADO_BADGE[supDetail.ticket.estado].bg, color: ESTADO_BADGE[supDetail.ticket.estado].color, fontSize: '10px', fontWeight: 800, padding: '3px 9px', borderRadius: '14px', whiteSpace: 'nowrap' }}>
+                  {ESTADO_BADGE[supDetail.ticket.estado].text}
+                </span>
+              </div>
+              <p style={{ color: '#718096', fontSize: '0.74rem', marginTop: 0 }}>
+                {supDetail.ticket.username} · {TIPO_META[supDetail.ticket.tipo]?.label} · prioridad {supDetail.ticket.prioridad} · {new Date(supDetail.ticket.created_at).toLocaleString()}
+              </p>
+              {supDetail.messages.map(m => (
+                <div key={m.id} style={{ maxWidth: '88%', marginBottom: '8px', padding: '9px 12px', borderRadius: '12px', marginLeft: m.es_equipo ? 'auto' : 0, background: m.es_equipo ? 'rgba(0,230,118,0.08)' : '#1a202c', border: m.es_equipo ? '1px solid #1f6b45' : '1px solid #2d3748' }}>
+                  <div style={{ fontSize: '10px', fontWeight: 800, color: m.es_equipo ? '#00e676' : '#718096', marginBottom: '3px' }}>
+                    {m.es_equipo ? '🎧 EQUIPO' : supDetail.ticket.username} · {new Date(m.created_at).toLocaleString()}
+                  </div>
+                  <div style={{ fontSize: '13px', lineHeight: 1.5, color: '#e2e8f0', whiteSpace: 'pre-wrap' }}>{m.mensaje}</div>
+                </div>
+              ))}
+              <textarea value={supReply} onChange={e => setSupReply(e.target.value)} rows={3} placeholder="Responder como el EQUIPO (llega al buzón del usuario)..."
+                style={{ width: '100%', maxWidth: '560px', background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', color: '#fff', padding: '11px 13px', fontSize: '13px', marginTop: '8px', resize: 'vertical' }} />
+              <div style={{ display: 'flex', gap: '8px', marginTop: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+                <button onClick={supResponder} disabled={supBusy === 'reply' || !supReply.trim()} style={btnStyle('#2b6cb0')}>{supBusy === 'reply' ? 'Enviando...' : '📤 Responder al usuario'}</button>
+                <select value={supDetail.ticket.estado} onChange={e => supEstado(e.target.value, supDetail.ticket.prioridad)} disabled={supBusy === 'estado'}
+                  style={{ background: '#1a202c', color: '#fff', border: '1px solid #2d3748', borderRadius: '8px', padding: '8px 10px', fontSize: '13px', cursor: 'pointer' }}>
+                  <option value="abierto">Estado: Abierto</option>
+                  <option value="revision">Estado: En revisión</option>
+                  <option value="resuelto">Estado: Resuelto</option>
+                  <option value="cerrado">Estado: Cerrado</option>
+                </select>
+                <select value={supDetail.ticket.prioridad} onChange={e => supEstado(supDetail.ticket.estado, e.target.value)} disabled={supBusy === 'estado'}
+                  style={{ background: '#1a202c', color: '#fff', border: '1px solid #2d3748', borderRadius: '8px', padding: '8px 10px', fontSize: '13px', cursor: 'pointer' }}>
+                  <option value="baja">Prioridad: Baja</option>
+                  <option value="normal">Prioridad: Normal</option>
+                  <option value="alta">Prioridad: Alta</option>
+                </select>
+                <button onClick={supEliminar} disabled={supBusy === 'delete'} style={btnStyle('#e53e3e')}>🗑 Eliminar</button>
+              </div>
+            </>
+          ) : (
+            /* ── LISTA DE TICKETS + RESUMEN + FILTROS ── */
+            <>
+              <h3 style={{ color: '#00e676', fontSize: '1rem', marginTop: 0 }}>🎧 Soporte — {supList.pendientes} pendientes</h3>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+                {['soporte', 'bug', 'sugerencia'].map(t => {
+                  const r = supList.resumen.find(x => x.tipo === t);
+                  return (
+                    <span key={t} style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', padding: '6px 12px', fontSize: '12px' }}>
+                      {TIPO_META[t].icon} {TIPO_META[t].label}: <b style={{ color: r?.abiertos ? '#e2b04a' : '#00e676' }}>{r?.abiertos || 0}</b> abiertos / {r?.total || 0} total
+                    </span>
+                  );
+                })}
+              </div>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
+                <select value={supFilters.tipo} onChange={e => { const f = { ...supFilters, tipo: e.target.value }; setSupFilters(f); loadSoporte(f); }}
+                  style={{ background: '#1a202c', color: '#fff', border: '1px solid #2d3748', borderRadius: '8px', padding: '8px 10px', fontSize: '13px', cursor: 'pointer' }}>
+                  <option value="">Todos los tipos</option>
+                  <option value="soporte">🎧 Soporte</option>
+                  <option value="bug">🐛 Bugs</option>
+                  <option value="sugerencia">💡 Sugerencias</option>
+                </select>
+                <label style={{ color: '#ccc', fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <input type="checkbox" checked={supFilters.soloAbiertos} onChange={e => { const f = { ...supFilters, soloAbiertos: e.target.checked }; setSupFilters(f); loadSoporte(f); }} style={{ width: '16px', height: '16px', cursor: 'pointer' }} />
+                  Solo abiertos
+                </label>
+                <input type="text" value={supFilters.q} placeholder="Buscar asunto o usuario..." onChange={e => { const f = { ...supFilters, q: e.target.value }; setSupFilters(f); loadSoporte(f); }}
+                  style={{ background: '#1a202c', color: '#fff', border: '1px solid #2d3748', borderRadius: '8px', padding: '8px 12px', fontSize: '13px', width: '200px' }} />
+              </div>
+              {supList.tickets.map(t => {
+                const badge = ESTADO_BADGE[t.estado];
+                return (
+                  <div key={t.id} onClick={() => abrirTicket(t.id)} style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', padding: '11px 14px', marginBottom: '8px', cursor: 'pointer', maxWidth: '640px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span>{TIPO_META[t.tipo]?.icon}</span>
+                      <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.88rem', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        #{t.id} · {t.asunto}
+                      </span>
+                      <span style={{ background: badge.bg, color: badge.color, fontSize: '9.5px', fontWeight: 800, padding: '3px 8px', borderRadius: '14px', whiteSpace: 'nowrap' }}>{badge.text}</span>
+                    </div>
+                    <div style={{ color: '#718096', fontSize: '0.72rem', marginTop: '4px' }}>
+                      {t.username} · 💬 {t.mensajes} · {new Date(t.updated_at).toLocaleString()}
+                    </div>
+                  </div>
+                );
+              })}
+              {!supList.tickets.length && <p style={{ color: '#666', fontSize: '0.85rem' }}>No hay tickets con esos filtros.</p>}
+            </>
+          )
         ) : tab === 'pending' ? (
           <>
             <h3 style={{ color: '#00e676', fontSize: '1rem' }}>Depósitos pendientes ({pending.deposits?.length || 0})</h3>
