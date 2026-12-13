@@ -474,7 +474,10 @@ function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const ref = params.get('ref');
-    if (ref) setReferralCode(ref);
+    // 🔥 R11: solo referidos NUMÉRICOS — un enlace mangleado ("abc",
+    // "undefined", con texto pegado) hacía fallar el registro de TODOS los
+    // invitados con un error genérico porque referred_by debe ser un número.
+    if (ref && /^\d+$/.test(String(ref).trim())) setReferralCode(Number(String(ref).trim()));
   }, []);
 
   useEffect(() => {

@@ -7,7 +7,13 @@ const { body, param, validationResult } = require('express-validator');
 const handleValidation = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    return res.status(400).json({ errors: errors.array() });
+    const list = errors.array();
+    // 🔥 R11: además del array `errors`, un campo `error` con el primer motivo
+    // en texto plano — el frontend muestra data.error y el usuario ve el
+    // motivo real (ej: "Debe tener mayúscula, minúscula y número") en vez
+    // del genérico "Error en el servidor" que ocultaba por qué no podía
+    // registrarse.
+    return res.status(400).json({ error: list[0].msg, errors: list });
   }
   next();
 };

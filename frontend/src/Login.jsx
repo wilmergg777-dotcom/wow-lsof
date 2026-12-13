@@ -85,7 +85,9 @@ export default function Login({ onLoginSuccess, referralCode }) {
         return;
       }
 
-      if (!response.ok) throw new Error(data.error || 'Error en el servidor');
+      // 🔥 R11: mostrar el motivo real — el backend ahora manda `error` con el
+      // primer motivo de validación (y si viene solo `errors`, lo leemos aquí).
+      if (!response.ok) throw new Error(data.error || (data.errors && data.errors[0] && data.errors[0].msg) || 'Error en el servidor');
 
       if (isLogin) {
         // LLAMAMOS A LA FUNCION QUE NOS PASA APP.JSX PARA GUARDAR LA SESION
