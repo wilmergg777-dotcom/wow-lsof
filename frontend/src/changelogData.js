@@ -1,5 +1,24 @@
 export const changelogData = [
   {
+    version: "RoyalBET Beta v0.0.3",
+    date: "13.12.2026",
+    changes: [
+      { title: "🔊 Voces reales de la mesa: el frontend detecta la acción de cada rival y pone la voz correcta (subió → 'Raise', igualó → 'Call', pasó → 'Fold', check → 'Check', all-in → 'All-in') con sonidos de victoria y knockout." },
+      { title: "🎰 Mesa estilo MTT Sports real: rail antracita, paño verde MTT, cartas coloreadas por palo con rank gigante, dorso rojo MTT, fichas reales y panel de sizing 2BB-6BB con slider blanco." },
+      { title: "⏱️ Anillo de turno con segundos y efecto bounce-in al sentarse en la mesa." },
+      { title: "📱 Vista móvil estilo MTT: mesa retrato más alta y redonda, pot horizontal, marcas de agua y splash negro con logo + login negro con pestañas y botón menta." },
+      { title: "🔒 Zona privada completa: Settings con pestañas menta y toggles iOS, hub Me en el Perfil con tarjetas agrupadas e Invite Friends con banda de rebate 25%." },
+      { title: "💬 Frases rápidas de chat en la mesa: 12 frases estilo MTT que se envían con un toque." },
+      { title: "🗂️ Tabs multimesa estilo MTT: píldoras verde/naranja para saltar entre mesas abiertas y cerrarlas." },
+      { title: "🎮 3 mini juegos nuevos: Video Poker (con tabla de pagos exacta), Mines y Flip." },
+      { title: "🏆 Ranking renovado con podio de plata/oro/bronce y pestañas, conectado al nuevo endpoint del servidor." },
+      { title: "📚 Guía de Principiantes con buscador, pestañas y artículos completos." },
+      { title: "🛠️ Fix: el Ranking ahora consulta la ruta correcta del API (antes quedaba vacío)." },
+      { title: "🚪 Salida de mesa de dinero real renovada: al confirmar se libera el asiento, se muestra pantalla de carga y la página se refresca sola con el saldo actualizado." },
+      { title: "💰 Recarga de fichas fiable: el botón de pagar acredita al primer toque, con reintento automático y saldo siempre fresco de la wallet." }
+    ]
+  },
+  {
     version: "RoyalBET Beta v0.0.2",
     date: "12.11.2026",
     changes: [
