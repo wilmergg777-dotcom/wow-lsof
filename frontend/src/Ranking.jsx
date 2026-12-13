@@ -79,7 +79,7 @@ export default function Ranking({ onBack }) {
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    fetch(`${API_URL}/api/games/ranking?limit=50`)
+    fetch(`${API_URL}/api/ranking?limit=50`)
       .then(r => r.json())
       .then(data => { if (alive) setPlayers(Array.isArray(data) ? data : []); })
       .catch(() => {})
