@@ -1200,8 +1200,18 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   );
 
   // 🔥 R5: salida completa — pantalla de carga + refresco automático de la página (saldo siempre fresco)
+  // 🔥 R8: antes de recargar se limpian las claves de navegación para que la app
+  //        abra SIEMPRE en el lobby (antes royalbet_currentPage / active_tables /
+  //        focused_table reabrían la mesa y el usuario quedaba atrapado en ella).
   const exitWithLoading = () => {
     setShowLoadingExit(true);
+    try {
+      localStorage.removeItem('royalbet_currentPage');
+      localStorage.removeItem('royalbet_active_tables');
+      localStorage.removeItem('royalbet_focused_table');
+      localStorage.removeItem('royalbet_table_config');
+      localStorage.removeItem('royalbet_in_game');
+    } catch (e) {}
     setTimeout(() => { window.location.reload(); }, 900);
   };
 
@@ -2502,7 +2512,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         <div style={{ position: 'fixed', inset: 0, background: 'radial-gradient(circle at 50% 40%, #16181d 0%, #0b0e14 70%)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 999999 }}>
           <style>{'@keyframes rbSpin{to{transform:rotate(360deg)}}'}</style>
           <div style={{ width: '70px', height: '70px', borderRadius: '50%', border: '6px solid #1f2937', borderTopColor: '#D4AF37', animation: 'rbSpin 1s linear infinite' }} />
-          <p style={{ color: '#D4AF37', marginTop: '18px', fontWeight: 'bold', letterSpacing: '1px', margin: '18px 0 0 0' }}>Cobrando y saliendo de la mesa…</p>
+          <p style={{ color: '#D4AF37', marginTop: '18px', fontWeight: 'bold', letterSpacing: '1px', margin: '18px 0 0 0' }}>{isSpectatorMode ? 'Saliendo de la mesa…' : 'Cobrando y saliendo de la mesa…'}</p>
           <p style={{ color: '#718096', fontSize: '0.8rem', margin: '6px 0 0 0' }}>Actualizando tu saldo</p>
         </div>
       )}
