@@ -186,18 +186,35 @@ function Pachinko({ balance, setBalance }) {
 const btnDark = { width: '38px', height: '38px', background: '#1c2230', color: '#cfd8e3', border: '1px solid #2d3748', borderRadius: '8px', fontSize: '1.1rem', cursor: 'pointer' };
 
 // ═══════════════ CRASH DEL CORSARIO ═══════════════
+// Port del Crash del Corsario del Xnova (rama testeo v7.45/7.46):
+// ciclo APUESTAS (7s con cuenta atrás) → VUELO (curva m(t)=exp(0.045t), la
+// nave sale sola) → EXPLOTADA / ABORDADO (8s) y vuelve a empezar. El punto
+// de explosión vive en el servidor y NO se revela hasta explotar: el cliente
+// consulta /state cada 700 ms y el cobro (ABORDAR) lo hace el reloj del
+// servidor (el cliente NO manda el multiplicador: nada que falsificar).
+const T_APUESTAS = 7;
+const T_RESULTADOS = 8;
+const DIFICULTADES_CRASH = [[130, '🌊 Fácil'], [95, '⚔️ Normal'], [70, '💀 Difícil']];
+
 function CrashCorsario({ balance, setBalance }) {
   const [bet, setBet] = useState(10);
+  const [dif, setDif] = useState(95);
   const [autoTarget, setAutoTarget] = useState(2);
   const [autoOn, setAutoOn] = useState(false);
-  const [phase, setPhase] = useState('idle'); // idle | flying | crashed | cashed
+  const [phase, setPhase] = useState('apuestas'); // apuestas | lanzando | vuelo | explotada | cobrado
   const [mult, setMult] = useState(1);
+  const [cuenta, setCuenta] = useState(T_APUESTAS); // cuenta atrás de la fase de apuestas
+  const [apuestaLista, setApuestaLista] = useState(false); // ya apostó en esta ronda
   const [history, setHistory] = useState([]);
   const [msg, setMsg] = useState('');
   const roundRef = useRef(null);
   const rafRef = useRef(0);
-  const t0Ref = useRef(0);
-  const stateRef = useRef({ phase: 'idle', mult: 1, roundId: null });
+  const pollRef = useRef(0);
+  const cdRef = useRef(0);
+  const finRef = useRef(0);
+  const stateRef = useRef({ phase: 'apuestas', mult: 1, roundId: null, launchAt: 0, srvOff: 0 });
+  const autoRef = useRef({ on: false, target: 2 });
+  const listaRef = useRef(false);
   const canvasRef = useRef(null);
 
   const draw = useCallback((m, phaseNow) => {
@@ -235,7 +252,7 @@ function CrashCorsario({ balance, setBalance }) {
     ctx.fillText('⚓', W - 34, seaY - 8);
   }, []);
 
-  const stopLoop = () => cancelAnimationFrame(rafRef.current);
+  const stopLoop = () => { cancelAnimationFrame(rafRef.current); clearInterval(pollRef.current); };
 
   const finishRound = (phaseNow, extra) => {
     stopLoop();
@@ -244,66 +261,116 @@ function CrashCorsario({ balance, setBalance }) {
     setMsg(extra);
   };
 
-  const loop = () => {
-    const t = performance.now() - t0Ref.current;
-    const m = Math.exp(t * 0.00025);
-    setMult(m);
-    stateRef.current.mult = m;
-    draw(m, 'flying');
-    if (autoOn && m >= autoTarget && stateRef.current.phase === 'flying') {
-      cashout(autoTarget);
-      return;
-    }
-    rafRef.current = requestAnimationFrame(loop);
+  const aApuestas = () => {
+    stopLoop();
+    clearTimeout(finRef.current);
+    roundRef.current = null;
+    listaRef.current = false;
+    setApuestaLista(false);
+    setCuenta(T_APUESTAS);
+    setMult(1);
+    draw(1, 'idle');
+    stateRef.current = { phase: 'apuestas', mult: 1, roundId: null, launchAt: 0, srvOff: stateRef.current.srvOff };
+    setPhase('apuestas');
+    clearInterval(cdRef.current);
+    cdRef.current = setInterval(() => {
+      setCuenta(c => {
+        if (c <= 1) {
+          clearInterval(cdRef.current);
+          if (listaRef.current) lanzar(); // el barco zarpa solo al terminar la cuenta atrás
+          return T_APUESTAS;
+        }
+        return c - 1;
+      });
+    }, 1000);
   };
 
-  const play = async () => {
-    if (stateRef.current.phase === 'flying') return;
+  const explotada = (crash, bal, silencio) => {
+    stopLoop();
+    const c = Number(crash) || 0;
+    const mostrado = c || stateRef.current.mult;
+    setMult(mostrado);
+    draw(mostrado, 'crashed');
+    if (bal !== undefined) setBalance(bal);
+    if (c) setHistory(h => [c, ...h].slice(0, 12));
+    setPhase('explotada');
+    setMsg(silencio ? 'Ronda terminada' : `💥 ¡El barco explotó en x${c.toFixed(2)}! Perdiste la apuesta`);
+    finRef.current = setTimeout(aApuestas, T_RESULTADOS * 1000);
+  };
+
+  const cashout = async () => {
+    stopLoop();
+    setPhase('cobrando');
+    try {
+      // sin multiplicador en el body: lo calcula el reloj del servidor
+      const r = await fetch(`${API_URL}/api/games/crash/cashout`, {
+        method: 'POST', headers: authHeaders(),
+        body: JSON.stringify({ roundId: stateRef.current.roundId }),
+      });
+      const d = await r.json();
+      if (!r.ok) { setMsg(d.error || 'Error'); finRef.current = setTimeout(aApuestas, T_RESULTADOS * 1000); return; }
+      if (d.crashed) { explotada(d.crash, d.balance); return; }
+      draw(d.multip, 'cashed');
+      setMult(d.multip);
+      setBalance(d.balance);
+      setHistory(h => [d.multip, ...h].slice(0, 12));
+      setPhase('cobrado');
+      setMsg(`⚓ ¡Abordado a x${d.multip.toFixed(2)}! Ganaste ${d.payout.toFixed(2)} NTX`);
+      finRef.current = setTimeout(aApuestas, T_RESULTADOS * 1000);
+    } catch (e) { setMsg('Sin conexión con el servidor'); finRef.current = setTimeout(aApuestas, T_RESULTADOS * 1000); }
+  };
+
+  const lanzar = async () => {
+    stateRef.current.phase = 'lanzando';
+    setPhase('lanzando');
     setMsg('');
     try {
       const r = await fetch(`${API_URL}/api/games/crash/start`, {
-        method: 'POST', headers: authHeaders(), body: JSON.stringify({ bet }),
+        method: 'POST', headers: authHeaders(), body: JSON.stringify({ bet, difficulty: dif }),
       });
       const d = await r.json();
-      if (!r.ok) { setMsg(d.error || 'Error'); return; }
-      setBalance(b => b); // saldo se descuenta; se actualiza al cerrar
-      roundRef.current = d.roundId;
-      stateRef.current = { phase: 'flying', mult: 1, roundId: d.roundId };
-      setPhase('flying'); setMult(1);
-      t0Ref.current = performance.now();
-      stopLoop();
-      rafRef.current = requestAnimationFrame(loop);
-    } catch (e) { setMsg('Sin conexión con el servidor'); }
+      if (!r.ok) { setMsg(d.error || 'Error'); aApuestas(); return; }
+      if (d.balance !== undefined) setBalance(d.balance);
+      stateRef.current.roundId = d.roundId;
+      stateRef.current.launchAt = d.launchAt;
+      stateRef.current.srvOff = (d.now || Date.now()) - Date.now(); // offset reloj servidor-cliente
+      stateRef.current.phase = 'vuelo';
+      setPhase('vuelo');
+      setMult(1);
+      // curva m(t)=exp(0.045t) dibujada con el reloj del servidor (igual que el Xnova)
+      const fly = () => {
+        const t = Math.max(0, (Date.now() + stateRef.current.srvOff - stateRef.current.launchAt) / 1000);
+        const m = Math.exp(0.045 * t);
+        stateRef.current.mult = m;
+        setMult(m);
+        draw(m, 'flying');
+        if (autoRef.current.on && m >= autoRef.current.target) { cashout(); return; }
+        rafRef.current = requestAnimationFrame(fly);
+      };
+      rafRef.current = requestAnimationFrame(fly);
+      // poll: el servidor avisa cuando la ronda explota (el punto es SECRETO)
+      pollRef.current = setInterval(async () => {
+        if (!stateRef.current.roundId) return;
+        try {
+          const rs = await fetch(`${API_URL}/api/games/crash/state?roundId=${encodeURIComponent(stateRef.current.roundId)}`, { headers: authHeaders() });
+          const ds = await rs.json();
+          if (rs.ok && ds.status === 'explotada') explotada(ds.crash, ds.balance);
+          else if (rs.status === 404) explotada(0, undefined, true);
+        } catch (e) {}
+      }, 700);
+    } catch (e) {
+      setMsg('Sin conexión con el servidor');
+      finRef.current = setTimeout(aApuestas, T_RESULTADOS * 1000);
+    }
   };
 
-  const cashout = async (mOverride) => {
-    const m = mOverride || stateRef.current.mult;
-    stopLoop();
-    stateRef.current.phase = 'closing';
-    try {
-      const r = await fetch(`${API_URL}/api/games/crash/cashout`, {
-        method: 'POST', headers: authHeaders(),
-        body: JSON.stringify({ roundId: stateRef.current.roundId, multiplier: Math.floor(m * 100) / 100 }),
-      });
-      const d = await r.json();
-      if (!r.ok) { finishRound('idle', d.error || 'Error'); return; }
-      setBalance(d.balance);
-      setHistory(h => [d.crashPoint, ...h].slice(0, 12));
-      if (d.crashed) {
-        setMult(d.crashPoint);
-        draw(d.crashPoint, 'crashed');
-        finishRound('crashed', `💥 ¡El barco explotó en x${d.crashPoint.toFixed(2)}! Perdiste la apuesta`);
-      } else {
-        draw(m, 'cashed');
-        finishRound('cashed', `⚓ ¡Retirado en x${m.toFixed(2)}! Ganaste ${d.payout.toFixed(2)} NTX`);
-      }
-    } catch (e) { finishRound('idle', 'Sin conexión'); }
-  };
-
+  // arranque del ciclo al montar (y limpieza total al desmontar)
   useEffect(() => {
     draw(1, 'idle');
-    return stopLoop;
-  }, [draw]);
+    aApuestas();
+    return () => { stopLoop(); clearInterval(cdRef.current); clearTimeout(finRef.current); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
@@ -323,19 +390,35 @@ function CrashCorsario({ balance, setBalance }) {
             <button onClick={() => setBet(b => Math.max(1, b - 5))} style={btnDark}>−</button>
             <button onClick={() => setBet(b => Math.min(1000, b + 5))} style={btnDark}>+</button>
           </div>
-          <div style={{ ...labelStyle, marginTop: '12px' }}>Retiro automático {autoOn ? '' : '(apagado)'}</div>
+          <div style={{ ...labelStyle, marginTop: '12px' }}>Dificultad de la ronda (punto de explosión)</div>
+          <div style={{ display: 'flex', gap: '6px' }}>
+            {DIFICULTADES_CRASH.map(([v, label]) => (
+              <button key={v} onClick={() => setDif(v)} disabled={phase !== 'apuestas'} style={{ flex: 1, padding: '8px 4px', borderRadius: '8px', border: dif === v ? '1px solid #3cf2b6' : '1px solid #232a38', background: dif === v ? 'rgba(60,242,182,0.12)' : '#151a24', color: dif === v ? '#3cf2b6' : '#8fa1b8', fontWeight: 'bold', fontSize: '0.78rem', cursor: phase !== 'apuestas' ? 'not-allowed' : 'pointer' }}>{label}</button>
+            ))}
+          </div>
+          <div style={{ ...labelStyle, marginTop: '12px' }}>Retiro automático {autoOn ? '(activo)' : '(apagado)'}</div>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <span style={{ background: '#151a24', border: '1px solid #232a38', borderRadius: '8px', padding: '8px 12px', color: '#cfd8e3', fontWeight: 'bold', flex: 1 }}>x{autoTarget.toFixed(2)}</span>
+            <button onClick={() => setAutoTarget(t => Math.max(1.1, Math.round((t - 0.1) * 10) / 10))} style={btnDark}>−</button>
             <button onClick={() => setAutoOn(a => !a)} style={{ ...btnDark, background: autoOn ? '#00e676' : '#1c2230', color: autoOn ? '#0a0f1e' : '#cfd8e3' }}>⏻</button>
+            <button onClick={() => setAutoTarget(t => Math.min(50, Math.round((t + 0.1) * 10) / 10))} style={btnDark}>+</button>
           </div>
-          {phase === 'flying'
-            ? <button onClick={() => cashout()} style={{ width: '100%', marginTop: '16px', padding: '13px', background: '#ffd60a', color: '#12161f', fontWeight: '900', fontSize: '1rem', border: 'none', borderRadius: '10px', cursor: 'pointer' }}>
-                ⚓ ¡Retirarse ahora! x{mult.toFixed(2)} → {(bet * mult).toFixed(2)} NTX
+          {phase === 'vuelo' && <button onClick={cashout} style={{ width: '100%', marginTop: '16px', padding: '13px', background: '#ffd60a', color: '#12161f', fontWeight: '900', fontSize: '1rem', border: 'none', borderRadius: '10px', cursor: 'pointer' }}>
+              ⚓ ABORDAR ahora · x{mult.toFixed(2)} → {(bet * mult).toFixed(2)} NTX
+            </button>}
+          {phase === 'apuestas' && (apuestaLista
+            ? <button disabled style={{ width: '100%', marginTop: '16px', padding: '13px', background: '#1c2230', color: '#8fa1b8', fontWeight: '900', fontSize: '1rem', border: '1px solid #232a38', borderRadius: '10px', cursor: 'not-allowed' }}>
+                ⚔️ Apuesta lista — el barco zarpa en {cuenta}s
               </button>
-            : <button onClick={play} style={{ width: '100%', marginTop: '16px', padding: '13px', background: '#26e2a2', color: '#0a0f1e', fontWeight: '900', fontSize: '1rem', border: 'none', borderRadius: '10px', cursor: 'pointer' }}>
-                🏴‍☠️ Apostar {bet} NTX
-              </button>}
-          <div style={{ color: '#5b6a7f', fontSize: '0.72rem', marginTop: '8px' }}>Saldo: 🪙 {Number(balance || 0).toFixed(2)} NTX · Si no te retiras antes del crash, pierdes la apuesta</div>
+            : <button onClick={() => { listaRef.current = true; setApuestaLista(true); }} style={{ width: '100%', marginTop: '16px', padding: '13px', background: '#26e2a2', color: '#0a0f1e', fontWeight: '900', fontSize: '1rem', border: 'none', borderRadius: '10px', cursor: 'pointer' }}>
+                ⚔️ Apostar {bet} NTX · zarpa en {cuenta}s
+              </button>)}
+          {(phase === 'explotada' || phase === 'cobrado' || phase === 'lanzando' || phase === 'cobrando') && (
+            <div style={{ width: '100%', marginTop: '16px', padding: '13px', background: phase === 'explotada' ? 'rgba(239,68,68,0.12)' : '#1c2230', color: phase === 'explotada' ? '#ef4444' : '#8fa1b8', fontWeight: 'bold', fontSize: '0.92rem', borderRadius: '10px', textAlign: 'center', border: '1px solid #232a38' }}>
+              {phase === 'lanzando' ? '⏳ Preparando la ronda…' : (phase === 'cobrando' ? '⏳ Abordando…' : 'Nueva ronda en unos segundos')}
+            </div>
+          )}
+          <div style={{ color: '#5b6a7f', fontSize: '0.72rem', marginTop: '8px' }}>Saldo: 🪙 {Number(balance || 0).toFixed(2)} NTX · ABORDAR antes de que explote o pierdes la apuesta (el punto de explosión lo decide el servidor y es secreto hasta explotar)</div>
         </div>
       </div>
     </div>
