@@ -107,3 +107,28 @@ Analizado primero el repo fresco de GitHub (rama poker) con TODOS los cambios ma
 - `frontend/src/AdminPanel.jsx` — pestaña Inversiones · Retiro (interruptor muerto); fuera loadModules/toggleModule.
 - `frontend/src/ServerConfig.jsx` — pestaña 🧩 Módulo con la gestión completa de módulos.
 - Sin cambios de backend (GET/PUT /api/modules ya existían; retiros/inversiones siguen activos por defecto en system_settings).
+
+---
+
+# 🏆 RONDA 16 (13-dic) — CLASIFICATORIAS CON PREMIO AUTOMÁTICO + BILLETERA FUNCIONAL
+
+Basado en la captura de ClubGG ("Crear Una Tabla De Clasificación") subida por el usuario.
+
+## 1. Torneos clasificatorios (nuevo)
+- **El admin crea la tabla** en Config Servidor → pestaña nueva **🏆 Clasificatoria**: Título + Periodo (inicio ~ fin) + Premio NTX-20 al puesto 1. Botón Crear (verde, como ClubGG).
+- **Puntos = NTX-20 netos ganados en las mesas CASH** durante el periodo: el motor de poker toma un snapshot de stacks al empezar cada mano (startHand) y reporta el delta neto al terminar (showdown y awardPot) por el endpoint interno `/api/poker/internal/leaderboard-hand` (X-Internal-Token). Práctica y torneos internos NO puntúan.
+- **Burbuja flotante en el lobby** (pulso verde, estilo ClubGG) cuando hay clasificatoria activa: muestra nombre + premio y al pulsarla se abre la **Tabla de Clasificación** (página nueva TournamentClasificatoria).
+- La tabla muestra: EN VIVO, premio, **desde cuándo empezó**, **cuándo termina (cuenta atrás en vivo)**, posiciones con medallas 🥇🥈🥉 y **tu fila resaltada en verde** (aunque estés fuera del top 50 se ancla tu puesto). Refresco automático cada 20s.
+- **Premio automático**: cron cada 60s en el backend; cuando end_at llega, acredita el premio al 1º (UPDATE wallets) y le envía notificación al buzón. Botones admin "🏁 Terminar ahora" (entrega al líder actual) y "✖ Cancelar" (sin premio).
+- Tablas nuevas auto-creadas al arrancar (no hace falta re-importar init_db.sql): `leaderboard_tournaments` y `leaderboard_scores`.
+
+## 2. Admin Billetera 100% funcional (pide: DOS botones independientes)
+- La pestaña "Inversiones · Retiro" de Admin · Gestión del Casino ahora tiene **DOS interruptores independientes y funcionales**: Inversiones y Retiros (wallet_settings vía GET /api/admin/settings + POST /api/admin/settings/toggle).
+- Desactivado = el botón RECIBIR / RETIRAR **desaparece de la billetera del usuario** (Wallet.jsx ya leía systemStatus).
+
+## 3. 🔥 Bug crítico corregido: system-status invertido
+- `setting_value` es VARCHAR: con '1' guardado como texto, `=== 1` daba false y el usuario veía los botones **OCULTOS cuando el admin activaba** (y visibles al desactivar). `/wallet/system-status` ahora parsea '1'/'0'/'1' string/int correctamente.
+
+## Archivos tocados
+- backend/routes/tournaments.js (NUEVO), server.js (mount), pokerGame.js (snapshot + reportScores), routes/wallet.js (fix), init_db.sql (tablas)
+- frontend: TournamentClasificatoria.jsx (NUEVO), App.jsx (burbuja + ruta + poll), ServerConfig.jsx (pestaña Clasificatoria), AdminPanel.jsx (2 interruptores funcionales)

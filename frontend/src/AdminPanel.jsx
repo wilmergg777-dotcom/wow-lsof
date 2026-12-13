@@ -37,6 +37,44 @@ const AdminPanel = ({ user, onBack }) => {
 
   useEffect(() => { load(); }, [load]);
 
+  // 🔥 13-dic: interruptores FUNCIONALES de Inversiones / Retiros (wallet_settings)
+  const [settings, setSettings] = useState({ inversiones_activas: true, retiros_activos: true });
+  const [settingBusy, setSettingBusy] = useState(null);
+  const loadSettings = useCallback(async () => {
+    try {
+      const r = await fetch(`${API_URL}/api/admin/settings`, { headers: authHeaders() });
+      if (r.ok) {
+        const d = await r.json();
+        setSettings({ inversiones_activas: !!d.inversiones_activas, retiros_activos: !!d.retiros_activos });
+      }
+    } catch (e) { /* silencioso: se reintentará al volver a la pestaña */ }
+  }, []);
+  useEffect(() => { loadSettings(); }, [loadSettings]);
+
+  const nombreSetting = (k) => (k === 'inversiones_activas' ? 'Inversiones' : 'Retiros');
+  const alternarSetting = async (setting, value) => {
+    setSettingBusy(setting);
+    const prev = settings;
+    setSettings(s => ({ ...s, [setting]: value }));
+    try {
+      const r = await fetch(`${API_URL}/api/admin/settings/toggle`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        body: JSON.stringify({ setting, value }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      showToast(value
+        ? `${nombreSetting(setting)} ACTIVADOS — el botón ya aparece en la billetera`
+        : `${nombreSetting(setting)} DESACTIVADOS — el botón se ocultó de la billetera`);
+    } catch (e) {
+      setSettings(prev);
+      showToast(e.message, 'error');
+    } finally {
+      setSettingBusy(null);
+    }
+  };
+
   const act = async (path, requestId) => {
     setBusy(requestId);
     try {
@@ -125,20 +163,38 @@ const AdminPanel = ({ user, onBack }) => {
           <p style={{ color: '#666' }}>Cargando...</p>
         ) : tab === 'inversiones' ? (
           <>
-            <h3 style={{ color: '#00e676', fontSize: '1rem' }}>Inversiones y Retiro</h3>
-            <div style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', padding: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', maxWidth: '560px', marginTop: '10px' }}>
-              <div>
-                <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.92rem' }}>Activar inversiones o retiro 🔒</div>
-                <div style={{ color: '#718096', fontSize: '0.74rem', marginTop: '3px' }}>
-                  Fijo: las inversiones y el retiro están SIEMPRE activos. Este botón es decorativo y no hace nada.
+            <h3 style={{ color: '#00e676', fontSize: '1rem' }}>Inversiones y Retiro — activar / desactivar</h3>
+            <p style={{ color: '#718096', fontSize: '0.78rem', marginBottom: '12px' }}>
+              🔥 13-dic: 100% funcional. Desactivado = el botón desaparece de la billetera del usuario. Son dos botones INDEPENDIENTES.
+            </p>
+            {/* 🔥 DOS INTERRUPTORES FUNCIONALES (wallet_settings vía /api/admin/settings) */}
+            {[
+              { key: 'inversiones_activas', titulo: 'Inversiones', desc: 'Controla el botón RECIBIR de la billetera del usuario. Desactivado = oculto.' },
+              { key: 'retiros_activos', titulo: 'Retiros', desc: 'Controla el botón RETIRAR de la billetera del usuario. Desactivado = oculto.' },
+            ].map(sw => (
+              <div key={sw.key} style={{ background: '#1a202c', border: '1px solid #2d3748', borderRadius: '10px', padding: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', maxWidth: '560px', marginBottom: '10px' }}>
+                <div>
+                  <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.92rem' }}>
+                    {sw.titulo} <span style={{ color: settings[sw.key] ? '#00b86b' : '#e53e3e', fontSize: '0.72rem', fontWeight: 700 }}>{settings[sw.key] ? '· ACTIVO' : '· DESACTIVADO'}</span>
+                  </div>
+                  <div style={{ color: '#718096', fontSize: '0.74rem', marginTop: '3px' }}>{sw.desc}</div>
+                </div>
+                <div
+                  onClick={() => alternarSetting(sw.key, !settings[sw.key])}
+                  style={{
+                    width: '52px', height: '28px', borderRadius: '14px',
+                    background: settings[sw.key] ? '#00b86b' : '#3a3a3d',
+                    position: 'relative', cursor: settingBusy ? 'wait' : 'pointer',
+                    transition: 'background 0.2s', flexShrink: 0, opacity: settingBusy ? 0.6 : 1,
+                  }}
+                  title={settings[sw.key] ? 'Click para desactivar' : 'Click para activar'}
+                >
+                  <div style={{ position: 'absolute', top: '3px', left: settings[sw.key] ? '27px' : '3px', width: '22px', height: '22px', borderRadius: '50%', background: '#fff', transition: 'left 0.2s' }} />
                 </div>
               </div>
-              <div style={{ width: '52px', height: '28px', borderRadius: '14px', background: '#00b86b', position: 'relative', cursor: 'not-allowed', opacity: 0.55, flexShrink: 0 }} title="Fijo — siempre activo">
-                <div style={{ position: 'absolute', top: '3px', left: '27px', width: '22px', height: '22px', borderRadius: '50%', background: '#fff' }} />
-              </div>
-            </div>
+            ))}
             <p style={{ color: '#718096', fontSize: '0.78rem', marginTop: '14px' }}>
-              Las demás funciones del casino (módulos) se administran en Configuración del Sistema → pestaña 🧩 Módulo.
+              Las demás funciones del casino (módulos) se administran en Configuración del Sistema → pestañas 🧩 Módulo y 🏆 Clasificatoria.
             </p>
           </>
         ) : tab === 'pending' ? (

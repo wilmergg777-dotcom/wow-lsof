@@ -387,6 +387,12 @@ class PokerTable {
     this.currentBet = this.bigBlind;
     this.minRaise = this.bigBlind;
 
+    // 🔥 RONDA 16: clasificatorias — snapshot de stacks al empezar la mano
+    // (el delta NETO de fichas al cierre de la mano son los puntos de la tabla)
+    this.handStartStacks = this.seats
+      .filter(p => p !== null && p.chips > 0)
+      .map(p => ({ socketId: p.socketId, userId: p.userId, username: p.username, chips: p.chips }));
+
     // 🔥 REGLAS: Omaha reparte 4 cartas a cada jugador (2 en Hold'em/Short Deck)
     this.seats.forEach(p => {
       if (p) {
@@ -735,6 +741,9 @@ class PokerTable {
       communityCards: [...this.communityCards]
     };
 
+    // 🔥 RONDA 16: puntos de la clasificatoria (delta neto de esta mano)
+    this.reportScores();
+
     // 🔥 FIX #9: para el rake, usar el PRIMER GANADOR (antes usaba active[0],
     // que podía no ser ganador → su referrer cobraba el 25% por error).
     // 🔥 FIX #12: Solo enviar rake al backend si NO es mesa de práctica
@@ -769,6 +778,30 @@ class PokerTable {
     }, 5000);
   }
 
+  // 🔥 RONDA 16: clasificatorias — reporta el delta NETO de fichas de la mano
+  // al backend (endpoint interno con X-Internal-Token) para sumar puntos en
+  // las tablas de clasificación. Solo mesas CASH: práctica y torneos no son
+  // NTX-20 real. Nunca rompe la mano si falla.
+  reportScores() {
+    try {
+      if (this.isPractice || this.isTournament || !Array.isArray(this.handStartStacks)) return;
+      const deltas = [];
+      for (const p of this.seats) {
+        if (!p) continue;
+        const start = this.handStartStacks.find(s => s.socketId === p.socketId);
+        if (!start) continue; // se sentó a mitad de mano: puntúa desde la próxima
+        const delta = p.chips - start.chips;
+        if (delta !== 0) deltas.push({ userId: p.userId, username: p.username, delta });
+      }
+      this.handStartStacks = null;
+      if (deltas.length) {
+        internalPost('/api/poker/internal/leaderboard-hand', {
+          tableId: this.tableId, handNumber: this.handNumber, deltas,
+        });
+      }
+    } catch (e) { /* el leaderboard nunca debe romper una mano */ }
+  }
+
   awardPot(winnerIds) {
     if (this.turnTimeout) clearTimeout(this.turnTimeout);
 
@@ -790,6 +823,9 @@ class PokerTable {
       const firstWinner = this.seats.find(p => p !== null && p.socketId === winnerIds[0]);
       if (firstWinner) firstWinner.chips += remainder;
     }
+
+    // 🔥 RONDA 16: puntos de la clasificatoria (delta neto de esta mano)
+    this.reportScores();
 
     // 🔥 FIX #12: Solo enviar rake al backend si NO es mesa de práctica ni torneo
     if (winnerIds.length > 0 && !this.isPractice && !this.isTournament) {

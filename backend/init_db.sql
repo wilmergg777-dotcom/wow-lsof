@@ -508,3 +508,27 @@ CREATE TABLE IF NOT EXISTS minigames_history (
     played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_mg_user (user_id, played_at)
 );
+
+-- 🔥 RONDA 16 (13-dic): TORNEOS CLASIFICATORIOS (estilo ClubGG)
+-- Nota: el backend las crea solo al arrancar (CREATE TABLE IF NOT EXISTS).
+CREATE TABLE IF NOT EXISTS leaderboard_tournaments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    prize_ntx DECIMAL(18,2) NOT NULL DEFAULT 0,
+    start_at DATETIME NOT NULL,
+    end_at DATETIME NOT NULL,
+    status ENUM('active','finished','cancelled') DEFAULT 'active',
+    awarded_user_id INT NULL,
+    awarded_username VARCHAR(60) NULL,
+    awarded_points DECIMAL(18,2) NULL,
+    created_by INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS leaderboard_scores (
+    tournament_id INT NOT NULL,
+    user_id INT NOT NULL,
+    username VARCHAR(60) NOT NULL,
+    points DECIMAL(18,2) DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (tournament_id, user_id)
+);

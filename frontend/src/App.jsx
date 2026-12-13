@@ -22,6 +22,7 @@ const Settings = lazy(() => import('./Settings'));
 const Ranking = lazy(() => import('./Ranking'));
 const Guia = lazy(() => import('./Guia'));
 const Club = lazy(() => import('./Club'));
+const TournamentClasificatoria = lazy(() => import('./TournamentClasificatoria'));
 const ServerConfig = lazy(() => import('./ServerConfig'));
 const Profile = lazy(() => import('./Profile'));
 const Mailbox = lazy(() => import('./Mailbox'));
@@ -227,6 +228,19 @@ function App() {
       .then(list => { if (Array.isArray(list)) setModules(Object.fromEntries(list.map(m => [m.module_key, !!m.enabled]))); })
       .catch(() => {})
       .finally(() => setModulesLoaded(true));
+  }, [user?.id]);
+  // 🔥 RONDA 16: clasificatoria activa → burbuja flotante en el lobby
+  const [clasificatoria, setClasificatoria] = useState(null);
+  useEffect(() => {
+    if (!user) return;
+    let alive = true;
+    const load = () => fetch(`${API_URL}/api/tournaments/active`, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (alive) setClasificatoria(d?.tournament || null); })
+      .catch(() => {});
+    load();
+    const iv = setInterval(load, 60000);
+    return () => { alive = false; clearInterval(iv); };
   }, [user?.id]);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(() => {
@@ -968,6 +982,31 @@ function App() {
         <main className="main-area">
           <div className="content-scroll" style={{ padding: '1.5rem' }}>
 
+            {/* 🔥 RONDA 16: burbuja flotante de la clasificatoria (estilo ClubGG) */}
+            {clasificatoria && (
+              <div
+                onClick={() => setCurrentPage('clasificatoria')}
+                style={{
+                  position: 'fixed', right: '16px', bottom: '86px', zIndex: 60,
+                  display: 'flex', alignItems: 'center', gap: '9px',
+                  background: 'linear-gradient(135deg, #123524 0%, #0b1f16 100%)',
+                  border: '1.5px solid #00e676', borderRadius: '26px',
+                  padding: '10px 15px', cursor: 'pointer',
+                  boxShadow: '0 6px 22px rgba(0,230,118,0.35)',
+                  animation: 'lbBubble 2.2s ease-in-out infinite',
+                  maxWidth: 'calc(100vw - 32px)',
+                }}
+                title="Torneo clasificatorio — ver tabla"
+              >
+                <span style={{ fontSize: '20px' }}>🏆</span>
+                <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2, minWidth: 0 }}>
+                  <span style={{ color: '#00e676', fontSize: '11.5px', fontWeight: 800 }}>CLASIFICATORIA</span>
+                  <span style={{ color: '#fff', fontSize: '12.5px', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '150px' }}>{clasificatoria.name}</span>
+                </span>
+                <span style={{ color: '#e2b04a', fontSize: '12.5px', fontWeight: 900, whiteSpace: 'nowrap' }}>{Number(clasificatoria.prize_ntx).toLocaleString('en-US')} NTX</span>
+              </div>
+            )}
+
             {/* 🔥 MTT: bienvenida del jugador ("Welcome, Neit / 652 days") */}
             <div style={{ marginBottom: '1.1rem' }}>
               <div style={{ color: '#fff', fontSize: '1.55rem', fontWeight: 800, letterSpacing: '0.2px' }}>
@@ -1058,6 +1097,7 @@ function App() {
       {currentPage === 'activity' && modOn('activity') && <LazyPage><ActivityCenter user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
 
       {clubOn && currentPage === 'club' && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
+      {currentPage === 'clasificatoria' && <LazyPage><TournamentClasificatoria user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
 
       {/* 🔥 MTT (captura 12-dic): páginas Ranking y Guía para principiantes */}
       {currentPage === 'ranking' && <LazyPage><Ranking onBack={() => setCurrentPage('lobby')} /></LazyPage>}

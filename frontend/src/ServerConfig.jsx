@@ -84,6 +84,81 @@ const ServerConfig = ({ onBack }) => {
 
   useEffect(() => { if (activeTab === 'modulo') cargarModulos(); }, [activeTab]);
 
+  // --- 🏆 RONDA 16: CLASIFICATORIAS (crear torneo con premio NTX-20) ---
+  const [torneo, setTorneo] = useState({ name: '', prize: '', start: '', end: '' });
+  const [torneos, setTorneos] = useState([]);
+  const [torneoLoading, setTorneoLoading] = useState(false);
+  const [torneoMsg, setTorneoMsg] = useState(null);
+  const [torneoBusy, setTorneoBusy] = useState(null);
+
+  const cargarTorneos = async () => {
+    setTorneoLoading(true);
+    try {
+      const r = await fetch(`${API_URL}/api/tournaments/admin/list`, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+      const d = await r.json();
+      if (r.ok) setTorneos(d.tournaments || []);
+      else setTorneoMsg({ ok: false, text: d.error || 'Error cargando clasificatorias' });
+    } catch (e) {
+      setTorneoMsg({ ok: false, text: 'Error cargando clasificatorias' });
+    } finally {
+      setTorneoLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab !== 'clasificatoria') return;
+    cargarTorneos();
+    // valores por defecto del periodo: ahora ~ ahora + 1 día (formato datetime-local)
+    const toLocal = (d) => {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
+    const ahora = new Date();
+    const fin = new Date(Date.now() + 86400000);
+    setTorneo(t => ({ ...t, start: t.start || toLocal(ahora), end: t.end || toLocal(fin) }));
+  }, [activeTab]);
+
+  const crearTorneo = async () => {
+    setTorneoMsg(null);
+    setTorneoBusy('create');
+    try {
+      const r = await fetch(`${API_URL}/api/tournaments/admin/create`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
+        body: JSON.stringify({ name: torneo.name, prize_ntx: Number(torneo.prize), start_at: torneo.start, end_at: torneo.end }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error al crear');
+      setTorneoMsg({ ok: true, text: d.message });
+      setTorneo({ name: '', prize: '', start: torneo.start, end: torneo.end });
+      cargarTorneos();
+    } catch (e) {
+      setTorneoMsg({ ok: false, text: e.message });
+    } finally {
+      setTorneoBusy(null);
+    }
+  };
+
+  const accionTorneo = async (id, accion) => {
+    setTorneoMsg(null);
+    setTorneoBusy(`${accion}-${id}`);
+    try {
+      const r = await fetch(`${API_URL}/api/tournaments/admin/${accion}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
+        body: JSON.stringify({ id }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      setTorneoMsg({ ok: true, text: d.message });
+      cargarTorneos();
+    } catch (e) {
+      setTorneoMsg({ ok: false, text: e.message });
+    } finally {
+      setTorneoBusy(null);
+    }
+  };
+
   // Cargar configuración de Discord
   useEffect(() => {
     const fetchConfig = async () => {
@@ -321,6 +396,7 @@ const ServerConfig = ({ onBack }) => {
           {[
             { id: 'discord', label: '🤖 Discord (OAuth2)' },
             { id: 'modulo', label: '🧩 Módulo' },
+            { id: 'clasificatoria', label: '🏆 Clasificatoria' },
             { id: 'email', label: '📧 Servidor de Correos' },
             { id: 'announcements', label: '📢 Anuncios Globales' },
             { id: 'saldo', label: '💰 Acreditar Saldo' },
@@ -352,6 +428,101 @@ const ServerConfig = ({ onBack }) => {
         <div style={{ backgroundColor: '#1a1a1a', borderRadius: '12px', padding: '25px', minWidth: '300px' }}>
           
           {/* --- MÓDULO: DISCORD --- */}
+          {/* --- 🏆 CLASIFICATORIAS (Ronda 16, estilo ClubGG) --- */}
+          {activeTab === 'clasificatoria' && (
+            <div style={{ animation: 'fadeIn 0.3s' }}>
+              <h3 style={{ color: '#e2b04a', marginTop: 0 }}>🏆 Crear una tabla de clasificación</h3>
+              <p style={{ color: '#a0aec0', fontSize: '14px', marginBottom: '18px', lineHeight: '1.5' }}>
+                Los puntos son los NTX-20 <b>netos</b> ganados por cada jugador en las mesas de poker durante el periodo.
+                Al terminar el tiempo, el premio se acredita <b>automáticamente</b> al 1er puesto y recibe una notificación.
+              </p>
+
+              {torneoMsg && (
+                <p style={{ color: torneoMsg.ok ? '#00e676' : '#ef4444', fontSize: '14px', marginBottom: '12px' }}>{torneoMsg.text}</p>
+              )}
+
+              <div style={{ maxWidth: '560px' }}>
+                <label style={{ color: '#a0aec0', fontSize: '13px', display: 'block', marginBottom: '6px' }}>Título</label>
+                <input
+                  type="text" value={torneo.name} maxLength={120}
+                  onChange={e => setTorneo({ ...torneo, name: e.target.value })}
+                  placeholder="Ej: Gran Clasificatoria de la Semana"
+                  style={inputStyle}
+                />
+
+                <label style={{ color: '#a0aec0', fontSize: '13px', display: 'block', margin: '14px 0 6px' }}>
+                  Periodo en la tabla de clasificación
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <input type="datetime-local" value={torneo.start} onChange={e => setTorneo({ ...torneo, start: e.target.value })} style={inputStyle} />
+                  <span style={{ color: '#a0aec0' }}>~</span>
+                  <input type="datetime-local" value={torneo.end} onChange={e => setTorneo({ ...torneo, end: e.target.value })} style={inputStyle} />
+                </div>
+
+                <label style={{ color: '#a0aec0', fontSize: '13px', display: 'block', margin: '14px 0 6px' }}>
+                  Recompensa — puesto 1
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: '#a0aec0', fontSize: '13px' }}>🥇 1º</span>
+                  <input
+                    type="number" min="1" step="0.01" value={torneo.prize}
+                    onChange={e => setTorneo({ ...torneo, prize: e.target.value })}
+                    placeholder="Premio en NTX-20 (ej: 500)"
+                    style={inputStyle}
+                  />
+                  <span style={{ color: '#e2b04a', fontWeight: 800, fontSize: '13px', whiteSpace: 'nowrap' }}>NTX-20</span>
+                </div>
+
+                <button
+                  onClick={crearTorneo}
+                  disabled={torneoBusy === 'create' || !torneo.name || !torneo.prize || !torneo.start || !torneo.end}
+                  style={{ ...btnStyle, background: '#00b86b', color: '#04140c', marginTop: '18px', padding: '12px 34px', fontSize: '15px', fontWeight: 800, cursor: torneoBusy === 'create' ? 'wait' : 'pointer' }}
+                >
+                  {torneoBusy === 'create' ? 'Creando...' : 'Crear'}
+                </button>
+              </div>
+
+              {/* LISTA DE CLASIFICATORIAS */}
+              <h3 style={{ color: '#e2b04a', marginTop: '26px' }}>Clasificatorias creadas</h3>
+              {torneoLoading ? (
+                <p style={{ color: '#666' }}>Cargando...</p>
+              ) : (
+                <>
+                  {torneos.map(t => {
+                    const activo = t.status === 'active';
+                    return (
+                      <div key={t.id} style={{ background: '#121212', border: '1px solid #2d3748', borderRadius: '10px', padding: '12px 14px', marginBottom: '8px', maxWidth: '560px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                          <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.92rem' }}>#{t.id} · {t.name}</div>
+                          <span style={{ fontSize: '10.5px', fontWeight: 800, padding: '3px 9px', borderRadius: '14px', background: activo ? '#00b86b' : (t.status === 'cancelled' ? '#e53e3e' : '#3a3a3d'), color: activo ? '#04140c' : '#fff', whiteSpace: 'nowrap' }}>
+                            {activo ? 'ACTIVA' : (t.status === 'cancelled' ? 'CANCELADA' : 'FINALIZADA')}
+                          </span>
+                        </div>
+                        <div style={{ color: '#718096', fontSize: '0.74rem', marginTop: '4px', lineHeight: 1.5 }}>
+                          🗓 {new Date(t.start_at).toLocaleString()} ~ {new Date(t.end_at).toLocaleString()} · 👥 {t.players} jugadores · Líder: {t.top_points != null ? `${Number(t.top_points).toLocaleString('en-US')} pts` : '—'}
+                        </div>
+                        <div style={{ color: '#e2b04a', fontSize: '0.78rem', marginTop: '3px', fontWeight: 700 }}>
+                          Premio: {Number(t.prize_ntx).toLocaleString('en-US')} NTX-20 {t.awarded_username ? `→ entregado a ${t.awarded_username}` : ''}
+                        </div>
+                        {activo && (
+                          <div style={{ display: 'flex', gap: '8px', marginTop: '9px' }}>
+                            <button onClick={() => accionTorneo(t.id, 'finish')} disabled={torneoBusy === `finish-${t.id}`} style={{ ...btnStyle, background: '#2b6cb0', color: '#fff', fontSize: '12px', padding: '7px 12px', cursor: 'pointer' }}>
+                              🏁 Terminar ahora (entrega premio)
+                            </button>
+                            <button onClick={() => accionTorneo(t.id, 'cancel')} disabled={torneoBusy === `cancel-${t.id}`} style={{ ...btnStyle, background: '#e53e3e', color: '#fff', fontSize: '12px', padding: '7px 12px', cursor: 'pointer' }}>
+                              ✖ Cancelar
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {!torneos.length && <p style={{ color: '#666', fontSize: '0.85rem' }}>Todavía no has creado clasificatorias.</p>}
+                </>
+              )}
+            </div>
+          )}
+
           {/* --- 🔥 SECCIÓN MÓDULO (13-dic): funciones del casino on/off --- */}
           {activeTab === 'modulo' && (
             <div style={{ animation: 'fadeIn 0.3s' }}>

@@ -470,10 +470,18 @@ router.get('/wallet/system-status', async (req, res) => {
     try {
         const [rows] = await pool.query("SELECT setting_key, setting_value FROM wallet_settings");
         const settings = {};
-        rows.forEach(r => { settings[r.setting_key] = r.setting_value === 1; });
+        rows.forEach(r => { settings[r.setting_key] = r.setting_value; });
+        // 🔥 FIX (13-dic): setting_value es VARCHAR — '0'/'1' llegan como STRING.
+        // Antes `=== 1` daba false con '1' string y el botón del usuario quedaba
+        // OCULTO cuando el admin ACTIVABA (y visible cuando desactivaba): invertido.
+        const encendido = (k) => {
+            const v = settings[k];
+            if (v === undefined || v === null || v === '') return true; // sin fila: activo por defecto
+            return v === 1 || v === '1' || v === true;
+        };
         res.json({
-            retiros_activos: settings.retiros_activos !== false,
-            inversiones_activas: settings.inversiones_activas !== false
+            retiros_activos: encendido('retiros_activos'),
+            inversiones_activas: encendido('inversiones_activas')
         });
     } catch (error) {
         // 🔥 P2-8: no filtrar detalles internos (mensaje/código de MySQL) al cliente
