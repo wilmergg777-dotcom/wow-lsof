@@ -371,12 +371,19 @@ const validateClubTournament = [
   handleValidation,
 ];
 
+// 🔥 R13: acreditar saldo manual (superadmin) — cantidad entera 1..1M
+const validateAdminCredit = [
+  body('amount').isInt({ min: 1, max: 1000000 }).withMessage('Cantidad inválida (1 a 1.000.000)'),
+  handleValidation,
+];
+
 // ═════════════════════════════════════════════
 // EXPORTS
 // ═════════════════════════════════════════════
 
 module.exports = {
   handleValidation,
+  validateAdminCredit,
 
   // Shop (tienda)
   validateShopPurchase,

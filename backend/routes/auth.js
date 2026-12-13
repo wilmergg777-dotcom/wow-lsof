@@ -64,13 +64,15 @@ router.post('/register', validateRegister, registerLimiter, async (req, res) => 
         );
         // ?? Los usuarios nuevos empiezan con 0 fichas
         await pool.query('INSERT INTO wallets (user_id, balance_ntx) VALUES (?, 0)', [result.insertId]);
-        // 🔥 RONDA 3: bono de bienvenida por referido (invitador +500 / invitado +200 NTX)
+        // 🔥 R13: el jugador NUEVO arranca con 0 NTX-20 — el saldo se acredita
+        // manual desde el panel admin (💰 Acreditar Saldo). El INVITADOR sigue
+        // ganando +500 por referir. (Antes el invitado recibía +200 y salía
+        // del registro con saldo sin que el admin lo hubiera dado.)
         if (referrerId) {
             try {
                 await pool.query('UPDATE wallets SET balance_ntx = balance_ntx + 500 WHERE user_id = ?', [referrerId]);
-                await pool.query('UPDATE wallets SET balance_ntx = balance_ntx + 200 WHERE user_id = ?', [result.insertId]);
                 await pool.query(
-                    'INSERT INTO referral_bonuses (referrer_id, referred_id, referrer_bonus, referred_bonus) VALUES (?, ?, 500, 200)',
+                    'INSERT INTO referral_bonuses (referrer_id, referred_id, referrer_bonus, referred_bonus) VALUES (?, ?, 500, 0)',
                     [referrerId, result.insertId]
                 );
             } catch (bonusErr) {

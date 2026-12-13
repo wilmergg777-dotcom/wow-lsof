@@ -197,6 +197,56 @@ const ServerConfig = ({ onBack }) => {
     setAnnouncementLoading(false);
   };
 
+  // 🔥 R13: ACREDITAR SALDO NTX-20 MANUAL — buscar jugador por ID y acreditarle
+  const [creditId, setCreditId] = useState('');
+  const [creditInfo, setCreditInfo] = useState(null);
+  const [creditAmount, setCreditAmount] = useState('');
+  const [creditMsg, setCreditMsg] = useState('');
+  const [creditLoading, setCreditLoading] = useState(false);
+
+  const buscarJugador = async () => {
+    setCreditMsg('');
+    if (!creditId || isNaN(Number(creditId)) || Number(creditId) < 1) { setCreditMsg('⚠️ Escribe un ID numérico válido.'); return; }
+    setCreditLoading(true);
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch(`${API_URL}/api/admin/users/${Number(creditId)}`, { headers: { Authorization: `Bearer ${token}` } });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'No se pudo buscar el jugador');
+      setCreditInfo(data.user);
+    } catch (err) {
+      setCreditInfo(null);
+      setCreditMsg(`❌ ${err.message}`);
+    } finally {
+      setCreditLoading(false);
+    }
+  };
+
+  const acreditarSaldo = async () => {
+    setCreditMsg('');
+    const amt = Number(creditAmount);
+    if (!creditInfo) { setCreditMsg('⚠️ Busca primero al jugador por su ID.'); return; }
+    if (!amt || amt <= 0 || !Number.isInteger(amt)) { setCreditMsg('⚠️ Escribe una cantidad entera de NTX-20 válida.'); return; }
+    setCreditLoading(true);
+    try {
+      const token = localStorage.getItem('token');
+      const res = await fetch(`${API_URL}/api/admin/users/${creditInfo.id}/credit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ amount: amt })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'No se pudo acreditar el saldo');
+      setCreditInfo(prev => ({ ...prev, balance_ntx: data.new_balance }));
+      setCreditAmount('');
+      setCreditMsg(`✅ ${data.message}. Nuevo saldo: ${data.new_balance} NTX-20.`);
+    } catch (err) {
+      setCreditMsg(`❌ ${err.message}`);
+    } finally {
+      setCreditLoading(false);
+    }
+  };
+
   // --- ESTILOS REUTILIZABLES ---
   const inputStyle = {
     width: '100%', padding: '12px', background: '#121212', border: '1px solid #333', borderRadius: '8px', color: 'white', fontSize: '14px'
@@ -228,6 +278,7 @@ const ServerConfig = ({ onBack }) => {
             { id: 'discord', label: '🤖 Discord (OAuth2)' },
             { id: 'email', label: '📧 Servidor de Correos' },
             { id: 'announcements', label: '📢 Anuncios Globales' },
+            { id: 'saldo', label: '💰 Acreditar Saldo' },
             { id: 'payments', label: '💳 Pasarelas de Pago' },
             { id: 'api', label: '🔑 API Keys' }
           ].map(tab => (
@@ -411,6 +462,57 @@ const ServerConfig = ({ onBack }) => {
               <button onClick={handleSendAnnouncement} disabled={announcementLoading} style={{ ...btnStyle, background: '#f39c12', width: '100%', maxWidth: '300px', cursor: announcementLoading ? 'not-allowed' : 'pointer' }}>
                 {announcementLoading ? 'Enviando...' : 'Enviar Anuncio a Todos'}
               </button>
+            </div>
+          )}
+
+          {/* --- MÓDULO: ACREDITAR SALDO (R13) --- */}
+          {activeTab === 'saldo' && (
+            <div style={{ animation: 'fadeIn 0.3s' }}>
+              <h3 style={{ color: '#e2b04a', marginTop: 0 }}>💰 Acreditar Saldo NTX-20</h3>
+              <p style={{ color: '#a0aec0', fontSize: '14px', marginBottom: '25px', lineHeight: '1.5' }}>
+                Busca al jugador por su ID numérico y acredítale la cantidad de NTX-20 que quieras. El jugador recibe una notificación en su buzón al instante.
+              </p>
+
+              <div style={{ display: 'flex', gap: '10px', maxWidth: '500px', marginBottom: '15px' }}>
+                <input
+                  type="number"
+                  min="1"
+                  value={creditId}
+                  onChange={e => { setCreditId(e.target.value); setCreditInfo(null); setCreditMsg(''); }}
+                  placeholder="ID del jugador (ej: 7)"
+                  style={inputStyle}
+                />
+                <button onClick={buscarJugador} disabled={creditLoading} style={{ ...btnStyle, background: '#3498db', color: '#fff', whiteSpace: 'nowrap', cursor: creditLoading ? 'not-allowed' : 'pointer' }}>
+                  {creditLoading ? 'Buscando...' : '🔍 Buscar'}
+                </button>
+              </div>
+
+              {creditInfo && (
+                <div style={{ background: '#121212', border: '1px solid #2d3748', borderRadius: '8px', padding: '15px', maxWidth: '500px', marginBottom: '15px' }}>
+                  <p style={{ margin: '0 0 4px 0', color: '#fff', fontWeight: 'bold' }}>
+                    👤 {creditInfo.username} <span style={{ color: '#718096', fontWeight: 'normal' }}>(ID {creditInfo.id})</span>
+                  </p>
+                  <p style={{ margin: 0, color: '#00e676', fontSize: '14px' }}>
+                    Saldo actual: <b>{Number(creditInfo.balance_ntx || 0).toFixed(2)} NTX-20</b>
+                  </p>
+
+                  <div style={{ display: 'flex', gap: '10px', marginTop: '15px' }}>
+                    <input
+                      type="number"
+                      min="1"
+                      value={creditAmount}
+                      onChange={e => setCreditAmount(e.target.value)}
+                      placeholder="Cantidad de NTX-20 (ej: 500)"
+                      style={inputStyle}
+                    />
+                    <button onClick={acreditarSaldo} disabled={creditLoading} style={{ ...btnStyle, whiteSpace: 'nowrap', cursor: creditLoading ? 'not-allowed' : 'pointer' }}>
+                      {creditLoading ? 'Acreditando...' : 'Acreditar'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {creditMsg && <p style={{ color: creditMsg.includes('✅') ? '#00e676' : (creditMsg.includes('⚠️') ? '#f39c12' : '#ef4444'), fontSize: '14px' }}>{creditMsg}</p>}
             </div>
           )}
 

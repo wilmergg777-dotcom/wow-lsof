@@ -15,7 +15,7 @@ const {
 const {
   validateRequestId, validateAdminSettingsToggle, validateFundAdmin,
   validateServerConfig, validateSmtpConfig, validateSmtpTest,
-  validateAnnouncement, validateIdParam,
+  validateAnnouncement, validateIdParam, validateAdminCredit,
 } = require('../middlewares/validators');
 // ===========================================================
 // ADMIN
@@ -962,6 +962,54 @@ router.put('/admin/modules', verifyToken, requireAdmin, async (req, res) => {
     } catch (error) {
         console.error('modules PUT:', error.message);
         res.status(500).json({ error: 'Error al actualizar módulo' });
+    }
+});
+
+// ===========================================================
+// 🔥 R13: ACREDITAR SALDO NTX-20 MANUALMENTE
+//  - GET  /admin/users/:id         → buscar jugador por ID (nombre + saldo)
+//  - POST /admin/users/:id/credit  → acreditar saldo (solo SUPERADMIN)
+// ===========================================================
+router.get('/admin/users/:id', validateIdParam, async (req, res) => {
+    try {
+        const [rows] = await pool.query(
+            `SELECT u.id, u.username, u.email, COALESCE(w.balance_ntx, 0) AS balance_ntx
+             FROM users u LEFT JOIN wallets w ON w.user_id = u.id
+             WHERE u.id = ? LIMIT 1`,
+            [req.params.id]
+        );
+        if (rows.length === 0) return res.status(404).json({ error: 'No existe ningún jugador con ese ID' });
+        res.json({ user: rows[0] });
+    } catch (error) {
+        console.error('admin users/:id GET:', error.message);
+        res.status(500).json({ error: 'Error al buscar el jugador' });
+    }
+});
+
+router.post('/admin/users/:id/credit', requireSuperAdmin, validateIdParam, validateAdminCredit, async (req, res) => {
+    const playerId = Number(req.params.id);
+    const amount = Number(req.body.amount);
+    try {
+        const [users] = await pool.query('SELECT id, username FROM users WHERE id = ? LIMIT 1', [playerId]);
+        if (users.length === 0) return res.status(404).json({ error: 'No existe ningún jugador con ese ID' });
+
+        const [upd] = await pool.query('UPDATE wallets SET balance_ntx = balance_ntx + ? WHERE user_id = ?', [amount, playerId]);
+        if (upd.affectedRows === 0) {
+            // Jugador sin cartera (caso raro): la creamos con el saldo acreditado
+            await pool.query('INSERT INTO wallets (user_id, balance_ntx) VALUES (?, ?)', [playerId, amount]);
+        }
+
+        // 🔥 El jugador ve la acreditación en su buzón al instante
+        try {
+            await crearNotificacion(playerId, 'Saldo acreditado', `El administrador acreditó ${amount} NTX-20 a tu cuenta.`, 'success');
+        } catch (notifErr) { console.error('notificación crédito:', notifErr.message); }
+
+        const [wallet] = await pool.query('SELECT balance_ntx FROM wallets WHERE user_id = ? LIMIT 1', [playerId]);
+        console.log(`[ADMIN] Superadmin acreditó ${amount} NTX-20 al jugador ${users[0].username} (ID ${playerId}). Nuevo saldo: ${wallet[0]?.balance_ntx}`);
+        res.json({ message: `Acreditados ${amount} NTX-20 a ${users[0].username}`, new_balance: Number(wallet[0]?.balance_ntx || 0) });
+    } catch (error) {
+        console.error('admin credit POST:', error.message);
+        res.status(500).json({ error: 'Error al acreditar el saldo' });
     }
 });
 
