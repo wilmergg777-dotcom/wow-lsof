@@ -418,9 +418,9 @@ const PotDisplay = ({ amount, isMobile }) => {
       )}
       {/* 🔥 MTT (captura móvil 12-dic): en móvil TAMBIÉN es píldora horizontal "Pot: X" */}
       {isMobile ? (
-        <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{amount}</span></span>
+        <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{Number(amount).toFixed(2)}</span></span>
       ) : (
-        <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{amount}</span></span>
+        <span style={{ color: '#e8eaee', fontWeight: 'bold', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>Pot: <span style={{ color: '#ffd966' }}>{Number(amount).toFixed(2)}</span></span>
       )}
     </div>
   );
@@ -1125,7 +1125,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     socket.on('errorMsg', (msg) => { setError(msg); setTimeout(() => setError(''), 4000); });
     socket.on('blindIncreasePending', (data) => { setBlindMsg(data.message); setTimeout(() => setBlindMsg(''), 5000); });
     socket.on('blindLevelUp', (data) => { setBlindMsg(`¡Nuevo Nivel! Ciegas: ${data.smallBlind}/${data.bigBlind} NTX-20`); setTimeout(() => setBlindMsg(''), 5000); });
-    socket.on('showdownResult', (r) => { setWinnerMsg(`🏆 Ganó: ${r.winners.map(x => x.username).join(', ')}`); setShowdownData(r); setHandHistoryList(prev => [{ num: prev.length + 1, pot: r.pot ?? state.pot, winners: r.winners, community: state.communityCards }, ...prev].slice(0, 50)); });
+    socket.on('showdownResult', (r) => { setWinnerMsg(`🏆 Ganó: ${r.winners.map(x => x.username).join(', ')}`); setShowdownData(r); setHandHistoryList(prev => [{ num: prev.length + 1, pot: Number(r.pot ?? state.pot).toFixed(2), winners: r.winners, community: state.communityCards }, ...prev].slice(0, 50)); });
     socket.on('handWon', (r) => setWinnerMsg(`🏆 Ganó: ${r.winners.join(', ')}`));
     socket.on('countdown_start', (msg) => setError(msg));
     socket.on('countdown_cancel', (msg) => setError(msg));

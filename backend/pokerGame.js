@@ -54,6 +54,12 @@ function safeTimer(label, fn) {
         console.error(`[Poker:${label}] Error en temporizador:`, err);
     }
 }
+
+// 🔥 R14: redondeo a 2 decimales — el pot acumulado en coma flotante
+// mostraba basura tipo "Pot: 7.819999999999999" (foto del 13-dic).
+function round2(n) {
+    return Math.round(n * 100) / 100;
+}
 const VALUES = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 // 🔥 SHORT DECK (6+): el mazo no tiene 2, 3, 4 ni 5 (36 cartas)
 const SHORT_DECK_VALUES = ['6','7','8','9','10','J','Q','K','A'];
@@ -449,7 +455,7 @@ class PokerTable {
     p.chips -= actual;
     p.currentBet = actual;
     p.totalBet += actual;
-    this.pot += actual;
+    this.pot = round2(this.pot + actual);
     if (p.chips === 0) p.status = 'all-in';
   }
 
@@ -483,7 +489,7 @@ class PokerTable {
       p.chips -= pay;
       p.currentBet += pay;
       p.totalBet += pay;
-      this.pot += pay;
+      this.pot = round2(this.pot + pay);
       p.hasActed = true;
       if (p.chips === 0) p.status = 'all-in';
     } else if (action === 'raise') {
@@ -498,7 +504,7 @@ class PokerTable {
       p.chips -= cost;
       p.currentBet = amount;
       p.totalBet += cost;
-      this.pot += cost;
+      this.pot = round2(this.pot + cost);
       this.currentBet = amount;
       this.minRaise = amount - oldBet;
       p.hasActed = true;
@@ -750,7 +756,7 @@ class PokerTable {
     this.emitToTable('showdownResult', {
       winners: winnerResults,
       all: allResults,
-      pot: this.pot, rake: totalRake
+      pot: round2(this.pot), rake: totalRake
     });
 
     this.phase = 'showdown';
@@ -812,7 +818,7 @@ class PokerTable {
     // 🔥 FIX #1: solo a los jugadores de esta mesa
     this.emitToTable('handWon', {
       winners: winnerIds.map(id => this.seats.find(p => p !== null && p.socketId === id)?.username),
-      pot: this.pot, rake, share: share + remainder
+      pot: round2(this.pot), rake, share: share + remainder
     });
 
     this.phase = 'showdown';
@@ -978,7 +984,7 @@ class PokerTable {
       isTournament: this.isTournament,
       tournamentId: this.tournamentId,
       gameType: this.gameType,
-      seats: cleanSeats, pot: this.pot, communityCards: this.communityCards,
+      seats: cleanSeats, pot: round2(this.pot), communityCards: this.communityCards,
       phase: this.phase, currentTurn: this.currentTurn,
       currentBet: this.currentBet, minRaise: this.minRaise,
       dealerIndex: this.dealerIndex, smallBlind: this.smallBlind, bigBlind: this.bigBlind,
