@@ -1,10 +1,12 @@
-// 🔥 SOLO PREVIEW: montar Ranking, Guía, Perfil-hub y Minigames (sin App ni login).
-import React, { useState } from 'react';
+// 🔥 SOLO PREVIEW: montar Ranking, Guía, Perfil-hub, Minigames, ServerConfig y Admin (sin App ni login).
+import React from 'react';
 import { createRoot } from 'react-dom/client';
 import Ranking from './Ranking';
 import Guia from './Guia';
 import Profile from './Profile';
 import Minigames from './Minigames';
+import ServerConfig from './ServerConfig';
+import AdminPanel from './AdminPanel';
 
 const page = new URLSearchParams(window.location.search).get('page') || 'ranking';
 
@@ -31,10 +33,38 @@ createRoot(document.getElementById('root')).render(
       />
     )}
     {page === 'minigames' && <MinigamesWrapper />}
+    {page === 'serverconfig' && <ServerConfigAuto />}
+    {page === 'admin' && <AdminPanelWrapper />}
   </React.StrictMode>
 );
 
 function MinigamesWrapper() {
-  const [balance, setBalance] = useState(999.84);
+  // eslint-disable-next-line no-unused-vars
+  const [balance, setBalance] = React.useState(999.84);
   return <Minigames user={{ id: 1 }} balance={balance} setBalance={setBalance} onBack={() => {}} />;
 }
+
+// ServerConfig no acepta pestaña inicial: tras montar, clic automático en 🧩 Módulo
+function ServerConfigAuto() {
+  React.useEffect(() => {
+    const t = setTimeout(() => {
+      const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Módulo'));
+      if (b) b.click();
+    }, 400);
+    return () => clearTimeout(t);
+  }, []);
+  return <ServerConfig onBack={() => {}} />;
+}
+
+function AdminPanelAuto() {
+  React.useEffect(() => {
+    const t = setTimeout(() => {
+      const b = [...document.querySelectorAll('button')].find(x => x.textContent.includes('Inversiones'));
+      if (b) b.click();
+    }, 400);
+    return () => clearTimeout(t);
+  }, []);
+  return <AdminPanel user={{ id: 1, rol: 'superadmin' }} onBack={() => {}} />;
+}
+
+function AdminPanelWrapper() { return <AdminPanelAuto />; }

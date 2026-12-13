@@ -40,6 +40,50 @@ const ServerConfig = ({ onBack }) => {
   const [announcementLoading, setAnnouncementLoading] = useState(false);
   const [announcementMsg, setAnnouncementMsg] = useState('');
 
+  // --- 🔥 13-dic: SECCIÓN "MÓDULO" — funciones activables del casino ---
+  // (movidas desde Admin · Billetera; allí quedó solo el interruptor muerto
+  // de inversiones/retiro, que es decorativo: siempre están activos)
+  const [modulos, setModulos] = useState([]);
+  const [modulosLoading, setModulosLoading] = useState(true);
+  const [moduloMsg, setModuloMsg] = useState('');
+  const [moduloBusy, setModuloBusy] = useState(null);
+
+  const cargarModulos = async () => {
+    setModulosLoading(true);
+    try {
+      const r = await fetch(`${API_URL}/api/modules`, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+      if (r.ok) setModulos(await r.json());
+    } catch (e) {
+      setModuloMsg('Error cargando módulos');
+    } finally {
+      setModulosLoading(false);
+    }
+  };
+
+  const alternarModulo = async (m) => {
+    const next = !m.enabled;
+    setModulos(list => list.map(x => x.module_key === m.module_key ? { ...x, enabled: next ? 1 : 0 } : x));
+    setModuloBusy(m.module_key);
+    try {
+      const r = await fetch(`${API_URL}/api/admin/modules`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
+        body: JSON.stringify({ module_key: m.module_key, enabled: next }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'Error');
+      setModuloMsg(d.message || `Módulo ${m.module_key} ${next ? 'activado' : 'desactivado'}`);
+    } catch (e) {
+      setModulos(list => list.map(x => x.module_key === m.module_key ? { ...x, enabled: m.enabled } : x));
+      setModuloMsg(e.message);
+    } finally {
+      setModuloBusy(null);
+      setTimeout(() => setModuloMsg(''), 3000);
+    }
+  };
+
+  useEffect(() => { if (activeTab === 'modulo') cargarModulos(); }, [activeTab]);
+
   // Cargar configuración de Discord
   useEffect(() => {
     const fetchConfig = async () => {
@@ -276,6 +320,7 @@ const ServerConfig = ({ onBack }) => {
         <div style={{ display: 'flex', gap: '5px', borderBottom: '1px solid #2d3748', marginBottom: '1.5rem', overflowX: 'auto' }}>
           {[
             { id: 'discord', label: '🤖 Discord (OAuth2)' },
+            { id: 'modulo', label: '🧩 Módulo' },
             { id: 'email', label: '📧 Servidor de Correos' },
             { id: 'announcements', label: '📢 Anuncios Globales' },
             { id: 'saldo', label: '💰 Acreditar Saldo' },
@@ -307,6 +352,44 @@ const ServerConfig = ({ onBack }) => {
         <div style={{ backgroundColor: '#1a1a1a', borderRadius: '12px', padding: '25px', minWidth: '300px' }}>
           
           {/* --- MÓDULO: DISCORD --- */}
+          {/* --- 🔥 SECCIÓN MÓDULO (13-dic): funciones del casino on/off --- */}
+          {activeTab === 'modulo' && (
+            <div style={{ animation: 'fadeIn 0.3s' }}>
+              <h3 style={{ color: '#e2b04a', marginTop: 0 }}>🧩 Módulo — funciones del casino</h3>
+              <p style={{ color: '#a0aec0', fontSize: '14px', marginBottom: '6px', lineHeight: '1.5' }}>
+                Desactivado = la página y sus entradas de navegación desaparecen para <b>todos</b> (usuarios y admin). Los cambios son instantáneos.
+              </p>
+              <p style={{ color: '#718096', fontSize: '12.5px', marginBottom: '18px' }}>
+                🔒 Inversiones y retiro NO están aquí: son fijos y están siempre activos (en Admin · Billetera quedó su interruptor decorativo).
+              </p>
+
+              {moduloMsg && <p style={{ color: moduloMsg.includes('Error') || moduloMsg.includes('error') ? '#ef4444' : '#00e676', fontSize: '14px', marginBottom: '10px' }}>{moduloMsg}</p>}
+
+              {modulosLoading ? (
+                <p style={{ color: '#666' }}>Cargando módulos...</p>
+              ) : (
+                <>
+                  {modulos
+                    .filter(m => !/inversion|retiro/i.test(m.module_key))
+                    .map(m => (
+                      <div key={m.module_key} style={{ background: '#121212', border: '1px solid #2d3748', borderRadius: '10px', padding: '12px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '8px', maxWidth: '560px' }}>
+                        <div>
+                          <div style={{ color: '#fff', fontWeight: 'bold', fontSize: '0.92rem' }}>{m.label}</div>
+                          <div style={{ color: '#718096', fontSize: '0.72rem' }}>{m.module_key} · {m.enabled ? 'ACTIVO' : 'DESACTIVADO'}</div>
+                        </div>
+                        <div onClick={() => moduloBusy === null && alternarModulo(m)} style={{ width: '52px', height: '28px', borderRadius: '14px', background: m.enabled ? '#00b86b' : '#3a3a3d', position: 'relative', cursor: moduloBusy ? 'wait' : 'pointer', transition: 'background 0.2s', flexShrink: 0 }}>
+                          <div style={{ position: 'absolute', top: '3px', left: m.enabled ? '27px' : '3px', width: '22px', height: '22px', borderRadius: '50%', background: '#fff', transition: 'left 0.2s' }} />
+                        </div>
+                      </div>
+                    ))}
+                  {!modulos.filter(m => !/inversion|retiro/i.test(m.module_key)).length && (
+                    <p style={{ color: '#666', fontSize: '0.85rem' }}>Sin módulos cargados en la base de datos.</p>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+
           {activeTab === 'discord' && (
             <div style={{ animation: 'fadeIn 0.3s' }}>
               <h3 style={{ color: '#00e676', marginTop: 0 }}>🤖 Integración con Discord</h3>

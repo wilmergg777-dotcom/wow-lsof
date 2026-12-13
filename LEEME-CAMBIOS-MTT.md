@@ -81,3 +81,29 @@ Con el código de verificación se entró a la cuenta real y se capturaron:
 ## Endpoints afectados
 - `GET /api/games/ranking` (nuevo, público) — top por balance_ntx.
 - No se cambió ninguna otra ruta de backend.
+
+---
+
+# 🔧 RONDA 15 (13-dic) — ADMIN, MÓDULO Y CLUB
+
+Analizado primero el repo fresco de GitHub (rama poker) con TODOS los cambios manuales (rondas 1-14) — no se trabajó sobre versiones viejas.
+
+## 1. Admin · Billetera (Gestión del Casino)
+- La pestaña "Módulos" se sustituyó por **"Inversiones · Retiro"** con UN solo interruptor **MUERTO** (decorativo, con candado 🔒, cursor bloqueado): las inversiones y el retiro son fijos y están SIEMPRE activos.
+- El interruptor ya no llama a ninguna API.
+
+## 2. Config Servidor → nueva pestaña "🧩 Módulo"
+- Toda la gestión de módulos (activar/desactivar funciones del casino) se movió aquí, segunda pestaña después de Discord.
+- Filtra fuera las claves `inversion*` / `retiro*` (ya no son configurables).
+- Nota clara: desactivado = oculto para usuarios Y admin, instantáneo.
+
+## 3. Club: desactivado = invisible para admin y usuario
+- Causa del bug: el frontend solo miraba la clave EXACTA `clubs` y tu fila en `app_modules` puede tener otra clave (`club`), así que el filtro nunca saltaba.
+- Ahora `clubOn` exige un módulo de club EXPLÍCITAMENTE activo (`clubs` **o** `club`); sin fila activa → el Club desaparece del menú lateral, de las rutas y redirige al lobby — para admin y usuario por igual.
+- Si un día quieres el club de vuelta: actívalo en Config Servidor → 🧩 Módulo y reaparece.
+
+## Archivos tocados
+- `frontend/src/App.jsx` — `clubOn` multi-clave + guard de redirección + nav/rutas con `clubOn`.
+- `frontend/src/AdminPanel.jsx` — pestaña Inversiones · Retiro (interruptor muerto); fuera loadModules/toggleModule.
+- `frontend/src/ServerConfig.jsx` — pestaña 🧩 Módulo con la gestión completa de módulos.
+- Sin cambios de backend (GET/PUT /api/modules ya existían; retiros/inversiones siguen activos por defecto en system_settings).

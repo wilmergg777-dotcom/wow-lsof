@@ -214,13 +214,19 @@ function App() {
   const [balance, setBalance] = useState(0);
   // 🔥 R4: módulos activables desde el admin — {module_key: bool}
   const [modules, setModules] = useState({});
+  const [modulesLoaded, setModulesLoaded] = useState(false);
   const modOn = (k) => modules[k] !== false;   // por defecto todo activo
+  // 🔥 CLUB (13-dic): visible SOLO si existe un módulo de club EXPLÍCITAMENTE
+  // activo (la BD puede usar la clave 'clubs' o 'club'). Desactivado = oculto
+  // para admin y usuario, sin excepciones.
+  const clubOn = SHOW_CLUB_MODULE && (modules.clubs === true || modules.club === true);
   useEffect(() => {
     if (!user) return;
     fetch(`${API_URL}/api/modules`, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } })
       .then(r => (r.ok ? r.json() : null))
       .then(list => { if (Array.isArray(list)) setModules(Object.fromEntries(list.map(m => [m.module_key, !!m.enabled]))); })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setModulesLoaded(true));
   }, [user?.id]);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(() => {
@@ -445,7 +451,9 @@ function App() {
       }
     } catch (e) {}
   }, [focusedTableId, activeTables]);
-  useEffect(() => { if (!SHOW_CLUB_MODULE && currentPage === 'club') setCurrentPage('lobby'); }, [currentPage]);
+  // 🔥 CLUB: si el módulo está desactivado (o no existe), redirige al lobby
+  // aunque la página persistida sea 'club' — invisible para admin y usuario.
+  useEffect(() => { if (modulesLoaded && !clubOn && currentPage === 'club') setCurrentPage('lobby'); }, [currentPage, modulesLoaded, clubOn]);
 
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
@@ -862,7 +870,7 @@ function App() {
               {modOn('tournaments') && <div className="sidebar-item" onClick={() => { setCurrentPage('tournaments'); setIsSidebarOpen(false); }}><Icons.Trophy /> Torneos</div>}
               {modOn('mailbox') && <div className="sidebar-item" onClick={() => { setCurrentPage('mail'); setIsSidebarOpen(false); }}><Icons.News /> Noticias / Mail</div>}
               {modOn('mall') && <div className="sidebar-item" onClick={() => { setCurrentPage('tienda'); setIsSidebarOpen(false); }}><Icons.Market /> Tienda</div>}
-              {SHOW_CLUB_MODULE && modOn('clubs') && (
+              {clubOn && (
                 <div className="sidebar-item" onClick={() => { setCurrentPage('club'); setIsSidebarOpen(false); }}><Icons.Club /> Club</div>
               )}
               {/* 🔥 MTT (captura 12-dic): menú lateral con Ranking y Guía para principiantes */}
@@ -1049,7 +1057,7 @@ function App() {
 
       {currentPage === 'activity' && modOn('activity') && <LazyPage><ActivityCenter user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
 
-      {SHOW_CLUB_MODULE && currentPage === 'club' && modOn('clubs') && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
+      {clubOn && currentPage === 'club' && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
 
       {/* 🔥 MTT (captura 12-dic): páginas Ranking y Guía para principiantes */}
       {currentPage === 'ranking' && <LazyPage><Ranking onBack={() => setCurrentPage('lobby')} /></LazyPage>}
