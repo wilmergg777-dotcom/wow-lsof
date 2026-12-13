@@ -762,6 +762,19 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   const [handHistoryList, setHandHistoryList] = useState([]);
   const chatEndRef = useRef(null);
   const [showBuyInModal, setShowBuyInModal] = useState(false);
+  // 🔥 R5: recarga fiable — guardia anti doble-click por ref + refresco de saldo al abrir el modal
+  const buyInInFlightRef = useRef(false);
+  const [showLoadingExit, setShowLoadingExit] = useState(false);
+  useEffect(() => {
+    if (!showBuyInModal) return;
+    const token = localStorage.getItem('token');
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const apiBase = isLocal ? 'http://localhost:3000' : '';
+    fetch(`${apiBase}/api/wallet`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (d && d.balance_ntx !== undefined) setUserBalance(Number(d.balance_ntx) || 0); })
+      .catch(() => {});
+  }, [showBuyInModal]);
   const [selectedSeat, setSelectedSeat] = useState(null);
   const [buyInAmount, setBuyInAmount] = useState(0);
 
@@ -1118,7 +1131,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     socket.on('countdown_cancel', (msg) => setError(msg));
     socket.on('game_started', () => setWinnerMsg('¡EL JUEGO HA COMENZADO!'));
     socket.on('error_mesa', (msg) => setError(msg));
-    socket.on('leaveSuccess', () => onExitRef.current && onExitRef.current(tableId));
+    socket.on('leaveSuccess', () => exitWithLoading());
 
     // 🔥 MTT: podio final del torneo con premios
     socket.on('tournamentFinished', (data) => {
@@ -1186,6 +1199,12 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     </div>
   );
 
+  // 🔥 R5: salida completa — pantalla de carga + refresco automático de la página (saldo siempre fresco)
+  const exitWithLoading = () => {
+    setShowLoadingExit(true);
+    setTimeout(() => { window.location.reload(); }, 900);
+  };
+
   const executeLeaveTable = () => {
     setError('');
     setShowExitConfirm(false);
@@ -1196,10 +1215,10 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       return;
     }
     if (isPractice) { socketRef.current?.emit('leave_practice_table'); onExitRef.current && onExitRef.current(tableId); return; }
-    if (state.phase === 'waiting' || state.phase === 'showdown') { onExitRef.current && onExitRef.current(tableId); return; }
-    const seated = state.seats.findIndex(p => p !== null && p.socketId === mySocketId);
-    if (seated === -1) onExitRef.current && onExitRef.current(tableId);
-    else socketRef.current?.emit('leaveTable', { tableId });
+    // 🔥 R5: mesa de pago — soltar el asiento SIEMPRE (standUp + leaveTable) aunque estés en espera/showdown
+    try { socketRef.current?.emit('standUp'); } catch (e) {}
+    socketRef.current?.emit('leaveTable', { tableId });
+    exitWithLoading();
   };
 
   const handleStandUp = () => {
@@ -1243,7 +1262,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
   };
 
   const confirmBuyIn = async () => {
-    if (isBuyingIn) return;
+    if (isBuyingIn || buyInInFlightRef.current) return; // 🔥 R5: un solo vuelo — sin clicks repetidos
 
     const occupyingPlayer = state.seats[selectedSeat];
     if (occupyingPlayer !== null && occupyingPlayer.socketId !== mySocketId) {
@@ -1259,6 +1278,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
     if (!socketRef.current || !socketRef.current.connected) return setError('El socket no está conectado.');
 
     setIsBuyingIn(true);
+    buyInInFlightRef.current = true;
 
     try {
       const token = localStorage.getItem('token');
@@ -1273,8 +1293,9 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       let data = JSON.parse(text);
       if (!response.ok) throw new Error(data.error || 'Error al procesar el pago');
 
-      const ack = await new Promise((resolve) => {
-        const timer = setTimeout(() => resolve({ ok: false, error: 'Timeout al sentarse' }), 3000);
+      // 🔥 R5: ack con reintento automático — si el servidor tarda no obliga a apretar otra vez
+      const sitAck = () => new Promise((resolve) => {
+        const timer = setTimeout(() => resolve({ ok: false, error: 'Timeout al sentarse' }), 4000);
         socketRef.current.emit('sitDown', {
           tableId,
           seatIndex: me ? mySeatIndex : selectedSeat,
@@ -1287,6 +1308,8 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
           resolve(response || { ok: true });
         });
       });
+      let ack = await sitAck();
+      if (!ack.ok && String(ack.error || '').includes('Timeout')) ack = await sitAck();
 
       if (!ack.ok) {
         await fetch(`${apiBase}/api/poker/cash-out`, {
@@ -1299,6 +1322,11 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       }
 
       setUserBalance(Number(data.newBalance) || 0);
+      // 🔥 R5: saldo siempre fresco desde la wallet tras acreditar
+      try {
+        const wb = await fetch(`${apiBase}/api/wallet`, { headers: { Authorization: `Bearer ${token}` } });
+        if (wb.ok) { const wd = await wb.json(); if (wd.balance_ntx !== undefined) setUserBalance(Number(wd.balance_ntx) || 0); }
+      } catch (e) {}
       setShowBuyInModal(false);
       setIsSpectatorMode(false);
     } catch (err) {
@@ -1306,6 +1334,7 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
       setTimeout(() => setError(''), 4000);
     } finally {
       setIsBuyingIn(false);
+      buyInInFlightRef.current = false;
     }
   };
 
@@ -2468,6 +2497,16 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
         </div>
       )}
 
+      {/* 🔥 R5: pantalla de carga al salir de la mesa — al terminar recarga sola y trae el saldo actualizado */}
+      {showLoadingExit && (
+        <div style={{ position: 'fixed', inset: 0, background: 'radial-gradient(circle at 50% 40%, #16181d 0%, #0b0e14 70%)', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', zIndex: 999999 }}>
+          <style>{'@keyframes rbSpin{to{transform:rotate(360deg)}}'}</style>
+          <div style={{ width: '70px', height: '70px', borderRadius: '50%', border: '6px solid #1f2937', borderTopColor: '#D4AF37', animation: 'rbSpin 1s linear infinite' }} />
+          <p style={{ color: '#D4AF37', marginTop: '18px', fontWeight: 'bold', letterSpacing: '1px', margin: '18px 0 0 0' }}>Cobrando y saliendo de la mesa…</p>
+          <p style={{ color: '#718096', fontSize: '0.8rem', margin: '6px 0 0 0' }}>Actualizando tu saldo</p>
+        </div>
+      )}
+
       {/* MODAL DE CONFIRMACIÓN PARA SALIR */}
       {showExitConfirm && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(5px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999 }}>
@@ -2548,6 +2587,12 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                 {isBuyingIn ? 'Procesando...' : 'Pagar'}
               </button>
             </div>
+            {/* 🔥 R5: explicación clara — nunca apretar el botón a ciegas */}
+            {!isBuyingIn && buyInAmount > userBalance && (
+              <p style={{ color: '#e53e3e', fontSize: '0.8rem', textAlign: 'center', margin: '10px 0 0 0' }}>
+                Saldo insuficiente ({Number(userBalance || 0).toFixed(2)} NTX). Recarga en la Billetera para seguir jugando.
+              </p>
+            )}
           </div>
         </div>
       )}
