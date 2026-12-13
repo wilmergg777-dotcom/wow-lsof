@@ -1,0 +1,18 @@
+{
+ "360": {},
+ "390": {},
+ "768": {},
+ "820": {},
+ "1024": {},
+ "1440": {
+  "styles/templates/game/page.market.default.tpl": {
+   "pageOver": 8,
+   "malos": [
+    {
+     "el": "div.astromkt_panel",
+     "over": 8
+    }
+   ]
+  }
+ }
+}

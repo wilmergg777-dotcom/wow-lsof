@@ -2088,7 +2088,7 @@
             </div>
 
             <!-- Órdenes y Cruces -->
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 20px;">
                 <div class="wallet-section">
                     <h3 class="wallet-section-title" style="color: #00e0ff;">Órdenes Abiertas</h3>
                     {if $open_orders|@count > 0}

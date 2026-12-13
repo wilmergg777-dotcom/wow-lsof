@@ -1,0 +1,687 @@
+{
+ "bad_grids": {
+  "astroshopadmin_form": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/adm/shopAdminPage.tpl"
+   ]
+  },
+  "pveGrid2": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/adm/pveAdminPage.tpl"
+   ]
+  },
+  "pveGrid3": {
+   "cols": "1fr 1fr 1fr",
+   "tpls": [
+    "1fr 1fr 1fr",
+    "styles/templates/adm/pveAdminPage.tpl"
+   ]
+  },
+  "pveGrid4": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/adm/pveAdminPage.tpl"
+   ]
+  },
+  "wcfg_grid2": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/adm/warConfigAdminPage.tpl"
+   ]
+  },
+  "eva_form_row": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/adm/eventsAdminPage.tpl"
+   ]
+  },
+  "astro_wb_window": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/adm/weekendBoostAdminPage.tpl"
+   ]
+  },
+  "astrogames_stats": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/adm/gamesAdminPage.tpl"
+   ]
+  },
+  "astrogames_form_row": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/adm/gamesAdminPage.tpl"
+   ]
+  },
+  "astrogames_form_row_3": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/adm/gamesAdminPage.tpl"
+   ]
+  },
+  "astrocrossa_grid": {
+   "cols": "1fr 1fr 1fr 1fr",
+   "tpls": [
+    "1fr 1fr 1fr 1fr",
+    "styles/templates/adm/crossmarketAdminPage.tpl"
+   ]
+  },
+  "ntx_stats": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(4, 1fr)",
+    "styles/templates/adm/ntx20AdminPage.tpl"
+   ]
+  },
+  "astromkta_stats": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(3, 1fr)",
+    "repeat(6, 1fr)",
+    "styles/templates/adm/marketAdminPage.tpl"
+   ]
+  },
+  "astromkta_fund_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/adm/marketAdminPage.tpl"
+   ]
+  },
+  "astromkta_form_row": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/adm/marketAdminPage.tpl"
+   ]
+  },
+  "astrobs_columns": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.battleSimulator.default.tpl"
+   ]
+  },
+  "astrofs2_grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.fleetStep2.default.tpl"
+   ]
+  },
+  "stockgrid": {
+   "cols": "repeat(10, 1fr)",
+   "tpls": [
+    "repeat(10, 1fr)",
+    "repeat(5, 1fr)",
+    "styles/templates/game/page.improvements.default.tpl"
+   ]
+  },
+  "astrorap_vs": {
+   "cols": "1fr auto 1fr",
+   "tpls": [
+    "1fr auto 1fr",
+    "styles/templates/game/shared.mission.raport.tpl"
+   ]
+  },
+  "astrorap_round": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/shared.mission.raport.tpl"
+   ]
+  },
+  "astrorap_ships": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/shared.mission.raport.tpl"
+   ]
+  },
+  "astrorap_stats_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/shared.mission.raport.tpl"
+   ]
+  },
+  "nexus-grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.buildings.default.tpl",
+    "styles/templates/game/page.research.default.tpl",
+    "styles/templates/game/page.shipyard.default.tpl"
+   ]
+  },
+  "astroraffle_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.raffles.default.tpl"
+   ]
+  },
+  "rf-grid-2": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.referral.default.tpl"
+   ]
+  },
+  "rf-stats-grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.referral.default.tpl"
+   ]
+  },
+  "hub_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.cueva.hub.tpl"
+   ]
+  },
+  "tut-cards2": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.tutorial.default.tpl"
+   ]
+  },
+  "tut-res-grid": {
+   "cols": "repeat(3,1fr)",
+   "tpls": [
+    "repeat(3,1fr)",
+    "repeat(6,1fr)",
+    "styles/templates/game/page.tutorial.default.tpl"
+   ]
+  },
+  "tut-foto-grid": {
+   "cols": "repeat(3,1fr)",
+   "tpls": [
+    "repeat(3,1fr)",
+    "repeat(6,1fr)",
+    "styles/templates/game/page.tutorial.default.tpl"
+   ]
+  },
+  "tut-foto-grid3": {
+   "cols": "repeat(3,1fr)",
+   "tpls": [
+    "repeat(3,1fr)",
+    "styles/templates/game/page.tutorial.default.tpl"
+   ]
+  },
+  "astrotourney_stats": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.tourney.default.tpl"
+   ]
+  },
+  "astronavidad_stats": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.minijuegonavidad.default.tpl"
+   ]
+  },
+  "astronavidad_board": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.minijuegonavidad.default.tpl"
+   ]
+  },
+  "rp_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.race.default.tpl",
+    "styles/templates/game/page.racefaction.default.tpl"
+   ]
+  },
+  "rp_bonuses": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.race.default.tpl",
+    "styles/templates/game/page.racefaction.default.tpl"
+   ]
+  },
+  "astropve_events_grid": {
+   "cols": "1fr 1fr 1fr 1fr",
+   "tpls": [
+    "1fr 1fr 1fr 1fr",
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.pve.default.tpl"
+   ]
+  },
+  "astrowar_chest_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.war.chests.tpl"
+   ]
+  },
+  "astrovip_benefits_grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.vip.default.tpl"
+   ]
+  },
+  "astrovip_plans_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.vip.default.tpl"
+   ]
+  },
+  "bastionTable": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "auto 1fr auto",
+    "styles/templates/game/page.pve.bastion.tpl"
+   ]
+  },
+  "ranking": {
+   "cols": "auto 1fr auto",
+   "tpls": [
+    "auto 1fr auto",
+    "styles/templates/game/page.pve.bastion.tpl"
+   ]
+  },
+  "contrib": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.pve.bastion.tpl"
+   ]
+  },
+  "wallet-ajuste_signs": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.wallet.ajuste.tpl"
+   ]
+  },
+  "astrowar_report_bonus_grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.war.report.tpl"
+   ]
+  },
+  "astrowar_report_round_grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.war.report.tpl"
+   ]
+  },
+  "astrowar_report_totales_grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.war.report.tpl"
+   ]
+  },
+  "astrotopo_stats": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.minijuegotopo.default.tpl"
+   ]
+  },
+  "astrotopo_board": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "repeat(6, 1fr)",
+    "styles/templates/game/page.minijuegotopo.default.tpl"
+   ]
+  },
+  "cn_stats": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.containers.default.tpl"
+   ]
+  },
+  "cn_boxes_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.containers.default.tpl"
+   ]
+  },
+  "cn_climate_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.containers.default.tpl"
+   ]
+  },
+  "cn_rates_grid": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.containers.default.tpl"
+   ]
+  },
+  "iso_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.containers.default.tpl"
+   ]
+  },
+  "astropac_bets": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.minijuegopachinko.default.tpl"
+   ]
+  },
+  "astropac_balls": {
+   "cols": "repeat(5, 1fr)",
+   "tpls": [
+    "repeat(5, 1fr)",
+    "styles/templates/game/page.minijuegopachinko.default.tpl"
+   ]
+  },
+  "astropac_steps": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.minijuegopachinko.default.tpl"
+   ]
+  },
+  "astrocrash_bets": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.minijuegocrash.default.tpl"
+   ]
+  },
+  "astroraffle_stats": {
+   "cols": "repeat(4, 1fr)",
+   "tpls": [
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.raffles.view.tpl"
+   ]
+  },
+  "alerts_row": {
+   "cols": "1fr 1fr 1fr",
+   "tpls": [
+    "1fr 1fr 1fr",
+    "styles/templates/game/main.navigation.tpl"
+   ]
+  },
+  "tab_content": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/main.navigation.tpl"
+   ]
+  },
+  "acciones": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.galaxy.default.tpl"
+   ]
+  },
+  "astrotask_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.tasks.default.tpl"
+   ]
+  },
+  "xnova-planet-stats": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.overview.default.tpl"
+   ]
+  },
+  "xnova-action-grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(4, 1fr)",
+    "styles/templates/game/page.overview.default.tpl"
+   ]
+  },
+  "xnova-sidebar": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.overview.default.tpl"
+   ]
+  },
+  "wallet-stats-grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.wallet.admin.tpl"
+   ]
+  },
+  "ev_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.events.default.tpl",
+    "styles/templates/game/page.faction.default.tpl"
+   ]
+  },
+  "astrolot_stats": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.lottery.mytickets.tpl"
+   ]
+  },
+  "astrobank_resources": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(5, 1fr)",
+    "styles/templates/game/page.alliancebank.default.tpl"
+   ]
+  },
+  "astw_nodes": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.alliancetalent.default.tpl"
+   ]
+  },
+  "astrolot_grid": {
+   "cols": "repeat(10, 1fr)",
+   "tpls": [
+    "repeat(10, 1fr)",
+    "repeat(5, 1fr)",
+    "repeat(6, 1fr)",
+    "styles/templates/game/page.lottery.default.tpl"
+   ]
+  },
+  "astroach_grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.tasks.achievements.tpl"
+   ]
+  },
+  "fp_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "styles/templates/game/page.faction.default.tpl"
+   ]
+  },
+  "fp_bonuses": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.faction.default.tpl"
+   ]
+  },
+  "astromkt_grid": {
+   "cols": "repeat(2, 1fr)",
+   "tpls": [
+    "repeat(2, 1fr)",
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.market.default.tpl"
+   ]
+  },
+  "astromkt_trends_grid": {
+   "cols": "1fr 1fr",
+   "tpls": [
+    "1fr 1fr",
+    "styles/templates/game/page.market.default.tpl"
+   ]
+  },
+  "astromkt_boxes": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/game/page.market.default.tpl"
+   ]
+  },
+  "astro-dl-grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/login/page.downloads.default.tpl"
+   ]
+  },
+  "astro-dl-req-grid": {
+   "cols": "repeat(3, 1fr)",
+   "tpls": [
+    "repeat(3, 1fr)",
+    "styles/templates/login/page.downloads.default.tpl"
+   ]
+  }
+ },
+ "flex_nowrap_between": [
+  "ally_member",
+  "ast_ev_header",
+  "astro-dl-card",
+  "astro_wb_header",
+  "astroach_card",
+  "astroalap_title",
+  "astrobank_header",
+  "astrobs_row",
+  "astrobs_ships_header",
+  "astrobs_tech_header",
+  "astrocrash_fase",
+  "astrocrash_histrow",
+  "astrocross_header",
+  "astrofaq_q",
+  "astrofs2_buff_box",
+  "astrofs2_info_row",
+  "astrofs3_ship_row",
+  "astroft_exped_totales",
+  "astrolot_hist_head",
+  "astrolot_panel_title",
+  "astrolot_prize_bottom",
+  "astrolot_prize_top",
+  "astrolot_ticket_head",
+  "astromkt_chart_footer",
+  "astromkt_counter",
+  "astromkt_myhead",
+  "astromkt_price_row",
+  "astromkt_summary_row",
+  "astroofc_mistic_content",
+  "astroofc_time_row",
+  "astropac_histrow",
+  "astropac_stepper",
+  "astropve_ach_progress_head",
+  "astropve_card_progress_head",
+  "astropve_hp_head",
+  "astropvp_ach_progress_info",
+  "astroraffle_card_head",
+  "astroraffle_participant",
+  "astroraffle_prize_item",
+  "astroraffle_row",
+  "astroraffle_ticket_head",
+  "astrorap_card_head",
+  "astrores_officer",
+  "astrores_store_lbl",
+  "astros_row",
+  "astrosupa_stat_top",
+  "astrotask_card",
+  "astrotopo_tier_row",
+  "astrotourney_participant",
+  "astrotourney_prize_item",
+  "astrovip_plan_row",
+  "astw_progress",
+  "avatar_info_row",
+  "blk-row",
+  "cn_hist_row",
+  "cueva_card_header",
+  "dsc-card",
+  "ev_hist_row",
+  "ev_progress_info",
+  "ev_reward_box",
+  "ev_section_title",
+  "fleet-header",
+  "fleet-radar",
+  "hub_card",
+  "lbl",
+  "menu_header",
+  "msec_head",
+  "msg-header",
+  "msg-modal",
+  "msg-reader-top",
+  "name",
+  "nexus-time",
+  "ov_ev_footer",
+  "ov_events_title",
+  "ov_lot_footer",
+  "ov_lottery_title",
+  "ov_pve_footer",
+  "ov_pve_title",
+  "ov_pvp_footer",
+  "ov_pvp_title",
+  "ov_raf_footer",
+  "ov_raffles_title",
+  "rf-reward-header",
+  "rn-dep-calc-row",
+  "rn-panel-title",
+  "rt_pago_box",
+  "stat_item",
+  "stat_row",
+  "tooltip-row",
+  "trn_toggle_row",
+  "tut-foot",
+  "tut-head",
+  "uc-stat-row",
+  "wallet-breakdown-row",
+  "waveRow",
+  "xnova-card-header",
+  "xnova-main",
+  "xnova-planet-header",
+  "xnova-user-card"
+ ]
+}

@@ -303,6 +303,11 @@
         radial-gradient(700px 400px at 100% 110%, rgba(110,50,180,.22), transparent 70%),
         linear-gradient(180deg, #050a14, #081226 55%, #050a14);
 }
+/* v7.55: en <=1024px el marco decorativo no debe sobresalir del wrap
+   (inset -10px desbordaba 10px la pagina con la sidebar activa) */
+@media (max-width: 1024px) {
+    .astrowar_wrap::before { inset: 0; }
+}
 .astrowar_panel {
     position: relative;
     z-index: 1;

@@ -1,0 +1,111 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.55 — VISTA MOVIL Y TABLET EN TODOS LOS APARTADOS
+               (auditoria de las 287 paginas del juego: anchos fijos,
+               grids no envolventes, tablets 769-1024) + verificacion
+               con Playwright pagina por pagina
+(13/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) QUE SE HIZO
+   Auditoria completa de la vista movil y tablet del proyecto entero
+   (el propietario reporto "problemas en todos los apartados") y
+   correccion sistematica. Se analizaron las 293 plantillas Smarty y
+   TODA la cadena de CSS del juego con scripts estaticos, y las 287
+   paginas renderizables en un harness con Playwright en 6 anchuras
+   (360 / 390 / 768 movil, 820 / 1024 tablet, 1440 PC). La v7.54 arreglo
+   la capa de PLATAFORMA (tap, zoom, scroll, hover pegajoso); esta
+   version arregla la capa de LAYOUT: el contenido que no cabia.
+
+B) CAUSA RAIZ ENCONTRADA (por que fallaban "todos los apartados")
+   1. 204 clases de pagina definen su ancho fijo (400-1400px: las
+      _wrap/_panel de mercado, pvp, pve, alianza, wallet, tickets,
+      minijuegos, admins...) en los <style> embebidos de cada plantilla,
+      la mayoria SIN media queries propias -> en un movil de 360-390px
+      el contenido se cortaba por la derecha en la gran mayoria de las
+      paginas.
+   2. El PC fuerza body { min-width: 1000px } desde 769px (tema
+      gow/ingame.css): las tablets verticales (769-1024px: iPad 810/820,
+      Galaxy Tab 800) heredaban un cuerpo de 1000px y con la sidebar
+      de 276px NUNCA encajaban.
+   3. 80 grids con columnas fijas (1fr 1fr 1fr..., repeat(4,1fr)) que
+      no pueden envolver ni encoger bajo su contenido.
+   4. ~100 cabeceras display:flex sin flex-wrap (titulo + badge +
+      estado en una sola linea empujaban la pagina).
+   5. Anchors inline en el markup: width:960px, width:569px, width:519px,
+      min-width:424px, table width="960" (adm/login/install/trader/
+      bugtrack) y un grid inline 1fr 1fr en wallet.admin.
+   6. Detalles: topnav con min-width 130px por caja de recursos en
+      tablet, marco decorativo de war (::before inset -10px), chips y
+      botones w3d con nowrap, .content_page/.table569/.table519 de
+      main.css (706/569/519px) sin clamp.
+
+C) LA SOLUCION (el PC >=1025px NO cambia: todas las reglas viven en
+   media queries; el bloque <=768 del tema sigue mandando en movil)
+   1. NUEVO styles/resource/css/ingame/movil-override.css (GENERADO,
+      2416 lineas, se carga EL ULTIMO en game/adm/login/install):
+      - MOVIL <=768 y TABLET 769-1024: max-width:100% + box-sizing a
+        las 204 clases y a .content_page/.table569/.table519/
+        #contentPlanet (!important: gana tambien a los style="width:900px"
+        inline) y min-width:0 a las de min-width fijo.
+      - TABLET: contenedores fluidos CON sidebar (no se toca el
+        margin-left de #page) y tablas con scroll interno, mismo patron
+        que usa el movil en el tema.
+      - GRIDS: los 80 de columnas fijas pasan a repeat(auto-fit,
+        minmax(140px, 1fr)) (conserva columnas si caben, envuelve si
+        no); los grids con pistas px+fr mezcladas y los 3 anidados que
+        Chromium dimensiona mal (rf-stats-grid, astrorap_vs,
+        astroshopadmin_form) a columna unica; flex sin wrap -> wrap;
+        min-width:0 en los hijos de flex/grid.
+      - box-sizing: border-box en body/html/input/select/textarea
+        (el padding 6px de algunas plantillas desplazaba todo +6px).
+      - Guardas globales: img/video/canvas/svg max-width:100% (sin
+        height:auto: hay imagenes estiradas que se deformarian);
+        overflow-wrap en el contenido.
+      - Tableros (ajedrez pirata, topo, navidad, war3d inline): encajan
+        y se desplazan POR DENTRO en vez de aplastarse.
+   2. theme gow/ingame.css: el min-width:1000px del PC ahora solo
+      aplica desde 1025px (antes desde 769px: las tablets nunca
+      encajaban). Entre 769 y 1024 manda el bloque tablet nuevo.
+   3. Fixes inline en plantillas: MultiIPs 960 -> 100%/max-960,
+      LoginPage 569, trader 519 (x2), bugtrack min-424, ins_header
+      table 960 + max-width, wallet.admin grid inline -> auto-fit 240.
+   4. main.topnav.tpl: las cajas de recursos dejan su min-width de
+      130px en 769-1024 (con sidebar no cabian).
+   5. page.war.default.tpl: el marco decorativo ::before usa inset 0
+      en <=1024 (el -10px desbordaba la pagina).
+   6. war3d.css / war3d-adapt.css: chips con texto envolvente en <=480,
+      botones w3d con max-width y texto envolvente en <=1024.
+   7. El CSS nuevo es REPRODUCIBLE: scripts/gen_movil_override.py lo
+      regenera desde los JSON de auditoria (scripts/out/*.json); los
+      generadores, los datos y el checker se versionan en el repo.
+
+D) VERIFICACION (Playwright 1.57, Chromium; harness con los <style>
+   reales de cada plantilla + la cadena completa de CSS del juego;
+   el modo ANTES bloquea movil-override.css para comparar con el
+   mismo codigo; 287 paginas x 6 anchos = 1722 medidas)
+   Overflow horizontal de pagina (paginas que se desbordan):
+      ancho   ANTES   DESPUES
+      360px     35       0
+      390px     29       0
+      768px      4       0
+      820px     29       0   (tablet vertical, el peor caso antes)
+     1024px     10       0
+     1440px      1       1   (preexistente en PC: panel del mercado
+                            1240px en 1144 utiles, 8px; el PC no se
+                            toca por decision, como en v7.54)
+   - Baseline v7.54 intacto: tap-highlight transparente, overscroll
+     none, 0 errores de JS, sin overflow en 360/1440 (movil_check.js).
+   - Capturas antes/despues en scripts/resultados/ (movil_fotos.js):
+     p. ej. SendMessagesPage 390px: las barras del formulario se cortaban
+     por la derecha; ahora encajan.
+   - scripts/movil_audit_check.js antes|despues|final relanza todo;
+     scripts/gen_harness_movil.py regenera las 287 paginas del harness.
+
+E) LO QUE FALTA PROBAR EN HARDWARE (no reproducible en emulacion)
+   - Scroll interno de tablas/tableros con el dedo (iOS/Android reales).
+   - Envoltura de chips/botones w3d con letra grande del sistema.
+   - La sidebar en tablets reales (769-1024) y el menu gota al pasar
+     de 768 a 769 al girar el dispositivo.
+   Segun el skill mobile-native: "la emulacion no reproduce sticky
+   hover, tap delay, overscroll, safe areas ni teclado".
+════════════════════════════════════════════════════════════════════

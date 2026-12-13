@@ -404,6 +404,7 @@ body, p, span, div, td, th, label, b, strong, i, em {
 		{$execscript}
 	});
 	</script>
+	<link rel="stylesheet" type="text/css" href="./styles/resource/css/ingame/movil-override.css?v={$REV}">
 </head>
 <body id="{$smarty.get.page|default:'overview'|escape}" class="{$bodyclass}">
 	<div id="tooltip" class="tip"></div>

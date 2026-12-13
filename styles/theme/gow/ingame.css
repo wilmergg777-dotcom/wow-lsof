@@ -10,7 +10,10 @@
 body {
     background:url("img/bkd_page.jpg") no-repeat fixed center center #0d0d0d;
 }
-@media screen and (min-width: 769px) {
+/* v7.55: min-width de PC solo >=1025px. Antes arrancaba en 769px y las
+   tablets verticales (769-1024) heredaban un cuerpo de 1000px: scroll
+   horizontal garantizado. El movil/tablet los maneja movil-override.css. */
+@media screen and (min-width: 1025px) {
     body {
         min-width: 1000px;
     }

@@ -36,7 +36,7 @@
 }
 </style>
 
-<table style="width:960px">
+<table style="width:100%;max-width:960px">
 	<tr>
 		<th>{$LNG.mip_ip}</th>
 		<th>{$LNG.se_id_owner}</th>

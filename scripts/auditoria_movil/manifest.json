@@ -1,0 +1,1150 @@
+[
+ {
+  "tpl": "styles/templates/adm/AccountDataPageDetail.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ata_age_etail.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountDataPageIntro.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ata_age_ntro.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageAlliance.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_lliance.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageBuilds.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_uilds.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageDefenses.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_efenses.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageMenu.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_enu.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageOfficiers.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_fficiers.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPagePersonal.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_ersonal.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPagePlanets.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_lanets.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageResearch.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_esearch.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageResources.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_esources.html"
+ },
+ {
+  "tpl": "styles/templates/adm/AccountEditorPageShips.tpl",
+  "html": "scripts/auditoria_movil/adm__ccount_ditor_age_hips.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ActivePage.tpl",
+  "html": "scripts/auditoria_movil/adm__ctive_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/BanPage.tpl",
+  "html": "scripts/auditoria_movil/adm__an_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ChatConfigBody.tpl",
+  "html": "scripts/auditoria_movil/adm__hat_onfig_ody.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ConfigBasicBody.tpl",
+  "html": "scripts/auditoria_movil/adm__onfig_asic_ody.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ConfigBodyUni.tpl",
+  "html": "scripts/auditoria_movil/adm__onfig_ody_ni.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ConfigModsBody.tpl",
+  "html": "scripts/auditoria_movil/adm__onfig_ods_ody.html"
+ },
+ {
+  "tpl": "styles/templates/adm/CreatePage.tpl",
+  "html": "scripts/auditoria_movil/adm__reate_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/CreatePageMoon.tpl",
+  "html": "scripts/auditoria_movil/adm__reate_age_oon.html"
+ },
+ {
+  "tpl": "styles/templates/adm/CreatePagePlanet.tpl",
+  "html": "scripts/auditoria_movil/adm__reate_age_lanet.html"
+ },
+ {
+  "tpl": "styles/templates/adm/CreatePageUser.tpl",
+  "html": "scripts/auditoria_movil/adm__reate_age_ser.html"
+ },
+ {
+  "tpl": "styles/templates/adm/CronjobDetail.tpl",
+  "html": "scripts/auditoria_movil/adm__ronjob_etail.html"
+ },
+ {
+  "tpl": "styles/templates/adm/CronjobOverview.tpl",
+  "html": "scripts/auditoria_movil/adm__ronjob_verview.html"
+ },
+ {
+  "tpl": "styles/templates/adm/DisclamerConfigBody.tpl",
+  "html": "scripts/auditoria_movil/adm__isclamer_onfig_ody.html"
+ },
+ {
+  "tpl": "styles/templates/adm/DumpPage.tpl",
+  "html": "scripts/auditoria_movil/adm__ump_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/FacebookPage.tpl",
+  "html": "scripts/auditoria_movil/adm__acebook_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/FlyingFleetPage.tpl",
+  "html": "scripts/auditoria_movil/adm__lying_leet_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/LogDetail.tpl",
+  "html": "scripts/auditoria_movil/adm__og_etail.html"
+ },
+ {
+  "tpl": "styles/templates/adm/LogList.tpl",
+  "html": "scripts/auditoria_movil/adm__og_ist.html"
+ },
+ {
+  "tpl": "styles/templates/adm/LogOverview.tpl",
+  "html": "scripts/auditoria_movil/adm__og_verview.html"
+ },
+ {
+  "tpl": "styles/templates/adm/LoginPage.tpl",
+  "html": "scripts/auditoria_movil/adm__ogin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/MessageList.tpl",
+  "html": "scripts/auditoria_movil/adm__essage_ist.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ModVersionPage.tpl",
+  "html": "scripts/auditoria_movil/adm__od_ersion_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ModerrationRightsPage.tpl",
+  "html": "scripts/auditoria_movil/adm__oderration_ights_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ModerrationRightsPostPage.tpl",
+  "html": "scripts/auditoria_movil/adm__oderration_ights_ost_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ModerrationUsersPage.tpl",
+  "html": "scripts/auditoria_movil/adm__oderration_sers_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ModulePage.tpl",
+  "html": "scripts/auditoria_movil/adm__odule_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/MultiIPs.tpl",
+  "html": "scripts/auditoria_movil/adm__ulti__s.html"
+ },
+ {
+  "tpl": "styles/templates/adm/NewsPage.tpl",
+  "html": "scripts/auditoria_movil/adm__ews_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/OverviewBody.tpl",
+  "html": "scripts/auditoria_movil/adm__verview_ody.html"
+ },
+ {
+  "tpl": "styles/templates/adm/PassEncripterPage.tpl",
+  "html": "scripts/auditoria_movil/adm__ass_ncripter_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/QuickEditorPlanet.tpl",
+  "html": "scripts/auditoria_movil/adm__uick_ditor_lanet.html"
+ },
+ {
+  "tpl": "styles/templates/adm/QuickEditorUser.tpl",
+  "html": "scripts/auditoria_movil/adm__uick_ditor_ser.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ResetPage.tpl",
+  "html": "scripts/auditoria_movil/adm__eset_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/SearchPage.tpl",
+  "html": "scripts/auditoria_movil/adm__earch_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/SendMessagesPage.tpl",
+  "html": "scripts/auditoria_movil/adm__end_essages_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ShowIndexPage.tpl",
+  "html": "scripts/auditoria_movil/adm__how_ndex_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ShowInformationPage.tpl",
+  "html": "scripts/auditoria_movil/adm__how_nformation_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ShowMenuPage.tpl",
+  "html": "scripts/auditoria_movil/adm__how_enu_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ShowReferralRewardsPage.tpl",
+  "html": "scripts/auditoria_movil/adm__how_eferral_ewards_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ShowTopnavPage.tpl",
+  "html": "scripts/auditoria_movil/adm__how_opnav_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/StatsPage.tpl",
+  "html": "scripts/auditoria_movil/adm__tats_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/TeamspeakPage.tpl",
+  "html": "scripts/auditoria_movil/adm__eamspeak_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/UniversePage.tpl",
+  "html": "scripts/auditoria_movil/adm__niverse_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/VertifyPage.tpl",
+  "html": "scripts/auditoria_movil/adm__ertify_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/VertifyPageResult.tpl",
+  "html": "scripts/auditoria_movil/adm__ertify_age_esult.html"
+ },
+ {
+  "tpl": "styles/templates/adm/asteroidEventsAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_asteroid_vents_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/boostersAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_boosters_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/bugreportAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_bugreport_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/climasAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_climas_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/crossmarketAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_crossmarket_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/error_message_body.tpl",
+  "html": "scripts/auditoria_movil/adm_error_message_body.html"
+ },
+ {
+  "tpl": "styles/templates/adm/eventsAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_events_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/gamesAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_games_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/giveaway.tpl",
+  "html": "scripts/auditoria_movil/adm_giveaway.html"
+ },
+ {
+  "tpl": "styles/templates/adm/improvementsAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_improvements_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/marketAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_market_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/ntx20AdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_ntx20_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/overall_header.tpl",
+  "html": "scripts/auditoria_movil/adm_overall_header.html"
+ },
+ {
+  "tpl": "styles/templates/adm/page.admin.cloneuniverse.tpl",
+  "html": "scripts/auditoria_movil/adm_page.admin.cloneuniverse.html"
+ },
+ {
+  "tpl": "styles/templates/adm/page.ticket.create.tpl",
+  "html": "scripts/auditoria_movil/adm_page.ticket.create.html"
+ },
+ {
+  "tpl": "styles/templates/adm/page.ticket.default.tpl",
+  "html": "scripts/auditoria_movil/adm_page.ticket.default.html"
+ },
+ {
+  "tpl": "styles/templates/adm/page.ticket.view.tpl",
+  "html": "scripts/auditoria_movil/adm_page.ticket.view.html"
+ },
+ {
+  "tpl": "styles/templates/adm/pveAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_pve_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/pvpAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_pvp_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/shopAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_shop_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/soporteAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_soporte_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/sugerenciaAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_sugerencia_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/supportAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_support_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/tourneyAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_tourney_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/warAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_war_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/warConfigAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_war_onfig_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/adm/weekendBoostAdminPage.tpl",
+  "html": "scripts/auditoria_movil/adm_weekend_oost_dmin_age.html"
+ },
+ {
+  "tpl": "styles/templates/game/cueva_lobby.tpl",
+  "html": "scripts/auditoria_movil/game_cueva_lobby.html"
+ },
+ {
+  "tpl": "styles/templates/game/error.default.tpl",
+  "html": "scripts/auditoria_movil/game_error.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/footer.tpl",
+  "html": "scripts/auditoria_movil/game_footer.html"
+ },
+ {
+  "tpl": "styles/templates/game/layout.full.tpl",
+  "html": "scripts/auditoria_movil/game_layout.full.html"
+ },
+ {
+  "tpl": "styles/templates/game/layout.normal.tpl",
+  "html": "scripts/auditoria_movil/game_layout.normal.html"
+ },
+ {
+  "tpl": "styles/templates/game/layout.popup.tpl",
+  "html": "scripts/auditoria_movil/game_layout.popup.html"
+ },
+ {
+  "tpl": "styles/templates/game/main.footer.tpl",
+  "html": "scripts/auditoria_movil/game_main.footer.html"
+ },
+ {
+  "tpl": "styles/templates/game/main.header.tpl",
+  "html": "scripts/auditoria_movil/game_main.header.html"
+ },
+ {
+  "tpl": "styles/templates/game/main.navigation.tpl",
+  "html": "scripts/auditoria_movil/game_main.navigation.html"
+ },
+ {
+  "tpl": "styles/templates/game/main.navigation_header.tpl",
+  "html": "scripts/auditoria_movil/game_main.navigation_header.html"
+ },
+ {
+  "tpl": "styles/templates/game/main.topnav.tpl",
+  "html": "scripts/auditoria_movil/game_main.topnav.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.detailApply.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.detail_pply.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.diplomacy.create.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.diplomacy.create.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.diplomacy.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.diplomacy.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.mangeApply.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.mange_pply.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.members.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.members.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.overview.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.overview.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.permissions.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.permissions.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.rename.name.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.rename.name.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.rename.tag.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.rename.tag.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.admin.transfer.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.admin.transfer.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.apply.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.apply.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.applyWait.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.apply_ait.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.circular.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.circular.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.create.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.create.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.createSelection.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.create_election.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.home.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.home.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.info.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.info.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.memberList.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.member_ist.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliance.search.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliance.search.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliancebank.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliancebank.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.alliancetalent.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.alliancetalent.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.banList.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.ban_ist.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.battleHall.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.battle_all.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.battleSimulator.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.battle_imulator.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.battlepass.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.battlepass.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.buddyList.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.buddy_ist.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.buddyList.request.tpl",
+  "html": "scripts/auditoria_movil/game_page.buddy_ist.request.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.bugreport.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.bugreport.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.bugreport.new.tpl",
+  "html": "scripts/auditoria_movil/game_page.bugreport.new.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.bugreport.newform.tpl",
+  "html": "scripts/auditoria_movil/game_page.bugreport.newform.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.bugreport.ver.tpl",
+  "html": "scripts/auditoria_movil/game_page.bugreport.ver.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.bugtrack.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.bugtrack.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.buildings.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.buildings.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.changelog.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.changelog.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.chat.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.chat.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.containers.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.containers.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.crossmarket.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.crossmarket.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.cueva.ajedrez.tpl",
+  "html": "scripts/auditoria_movil/game_page.cueva.ajedrez.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.cueva.flota.tpl",
+  "html": "scripts/auditoria_movil/game_page.cueva.flota.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.cueva.hub.tpl",
+  "html": "scripts/auditoria_movil/game_page.cueva.hub.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.cueva.partida.tpl",
+  "html": "scripts/auditoria_movil/game_page.cueva.partida.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.descargas.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.descargas.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.empire.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.empire.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.events.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.events.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.faction.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.faction.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.fleetDealer.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.fleet_ealer.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.fleetStep1.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.fleet_tep1.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.fleetStep2.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.fleet_tep2.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.fleetStep3.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.fleet_tep3.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.fleetTable.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.fleet_able.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.fleettools.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.fleettools.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.galaxy.clasico.tpl",
+  "html": "scripts/auditoria_movil/game_page.galaxy.clasico.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.galaxy.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.galaxy.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.improvements.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.improvements.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.information.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.information.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.logout.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.logout.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.lottery.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.lottery.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.lottery.history.tpl",
+  "html": "scripts/auditoria_movil/game_page.lottery.history.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.lottery.mytickets.tpl",
+  "html": "scripts/auditoria_movil/game_page.lottery.mytickets.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.market.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.market.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.messages.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.messages.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.messages.view.tpl",
+  "html": "scripts/auditoria_movil/game_page.messages.view.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.messages.write.tpl",
+  "html": "scripts/auditoria_movil/game_page.messages.write.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.minijuegocrash.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.minijuegocrash.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.minijuegonavidad.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.minijuegonavidad.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.minijuegopachinko.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.minijuegopachinko.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.minijuegotopo.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.minijuegotopo.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.notes.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.notes.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.notes.detail.tpl",
+  "html": "scripts/auditoria_movil/game_page.notes.detail.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.officier.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.officier.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.overview.actions.tpl",
+  "html": "scripts/auditoria_movil/game_page.overview.actions.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.overview.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.overview.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.phalanx.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.phalanx.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.planet.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.planet.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.playerCard.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.player_ard.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pve.achievements.tpl",
+  "html": "scripts/auditoria_movil/game_page.pve.achievements.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pve.acsSetup.tpl",
+  "html": "scripts/auditoria_movil/game_page.pve.acs_etup.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pve.bastion.tpl",
+  "html": "scripts/auditoria_movil/game_page.pve.bastion.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pve.boss.tpl",
+  "html": "scripts/auditoria_movil/game_page.pve.boss.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pve.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.pve.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pve.empire.tpl",
+  "html": "scripts/auditoria_movil/game_page.pve.empire.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.achievements.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.achievements.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.arena.view.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.arena.view.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.arenas.create.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.arenas.create.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.arenas.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.arenas.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.history.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.history.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.profile.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.profile.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.pvp.tournaments.tpl",
+  "html": "scripts/auditoria_movil/game_page.pvp.tournaments.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.questions.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.questions.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.questions.single.tpl",
+  "html": "scripts/auditoria_movil/game_page.questions.single.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.race.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.race.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.racefaction.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.racefaction.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.racetalent.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.racetalent.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.raffles.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.raffles.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.raffles.misboletos.tpl",
+  "html": "scripts/auditoria_movil/game_page.raffles.misboletos.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.raffles.view.tpl",
+  "html": "scripts/auditoria_movil/game_page.raffles.view.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.records.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.records.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.referral.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.referral.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.research.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.research.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.resources.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.resources.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.resourcetrader.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.resourcetrader.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.search.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.search.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.search.result.ally.tpl",
+  "html": "scripts/auditoria_movil/game_page.search.result.ally.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.search.result.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.search.result.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.settings.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.settings.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.settings.vacation.tpl",
+  "html": "scripts/auditoria_movil/game_page.settings.vacation.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.shipyard.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.shipyard.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.shop.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.shop.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.soporte.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.soporte.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.statistics.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.statistics.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.tasks.achievements.tpl",
+  "html": "scripts/auditoria_movil/game_page.tasks.achievements.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.tasks.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.tasks.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.techTree.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.tech_ree.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.ticket.create.tpl",
+  "html": "scripts/auditoria_movil/game_page.ticket.create.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.ticket.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.ticket.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.ticket.view.tpl",
+  "html": "scripts/auditoria_movil/game_page.ticket.view.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.tourney.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.tourney.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.tourney.history.tpl",
+  "html": "scripts/auditoria_movil/game_page.tourney.history.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.trader.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.trader.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.trader.trade.tpl",
+  "html": "scripts/auditoria_movil/game_page.trader.trade.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.tutorial.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.tutorial.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.vip.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.vip.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.admin.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.admin.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.admin.verRetiro.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.admin.ver_etiro.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.ajuste.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.ajuste.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.deposit.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.deposit.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.deposit_qvapay.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.elegir_retiro.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.elegir_retiro.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.history.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.history.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.setbankdata.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.setbankdata.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.solicitud.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.solicitud.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.transfer.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.transfer.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.withdraw.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.withdraw.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.withdraw_qvapay.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.withdraw_qvapay.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.wallet.withdrawwar.tpl",
+  "html": "scripts/auditoria_movil/game_page.wallet.withdrawwar.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.war.chests.tpl",
+  "html": "scripts/auditoria_movil/game_page.war.chests.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.war.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.war.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.war.history.tpl",
+  "html": "scripts/auditoria_movil/game_page.war.history.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.war.ranking.tpl",
+  "html": "scripts/auditoria_movil/game_page.war.ranking.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.war.report.tpl",
+  "html": "scripts/auditoria_movil/game_page.war.report.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.warcards.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.warcards.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.warmerchant.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.warmerchant.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.warreport.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.warreport.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/page.warshop.default.tpl",
+  "html": "scripts/auditoria_movil/game_page.warshop.default.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.fleetTable.acsTable.tpl",
+  "html": "scripts/auditoria_movil/game_shared.fleet_able.acs_able.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.information.gate.tpl",
+  "html": "scripts/auditoria_movil/game_shared.information.gate.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.information.missiles.tpl",
+  "html": "scripts/auditoria_movil/game_shared.information.missiles.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.information.production.tpl",
+  "html": "scripts/auditoria_movil/game_shared.information.production.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.information.shipInfo.tpl",
+  "html": "scripts/auditoria_movil/game_shared.information.ship_nfo.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.information.storage.tpl",
+  "html": "scripts/auditoria_movil/game_shared.information.storage.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.mission.raport.tpl",
+  "html": "scripts/auditoria_movil/game_shared.mission.raport.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.mission.spyReport.tpl",
+  "html": "scripts/auditoria_movil/game_shared.mission.spy_eport.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.mission.spyReportEmpty.tpl",
+  "html": "scripts/auditoria_movil/game_shared.mission.spy_eport_mpty.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.statistics.allianceTable.tpl",
+  "html": "scripts/auditoria_movil/game_shared.statistics.alliance_able.html"
+ },
+ {
+  "tpl": "styles/templates/game/shared.statistics.playerTable.tpl",
+  "html": "scripts/auditoria_movil/game_shared.statistics.player_able.html"
+ },
+ {
+  "tpl": "styles/templates/game/unified_base.tpl",
+  "html": "scripts/auditoria_movil/game_unified_base.html"
+ },
+ {
+  "tpl": "styles/templates/install/error_message_body.tpl",
+  "html": "scripts/auditoria_movil/install_error_message_body.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_acc.tpl",
+  "html": "scripts/auditoria_movil/install_ins_acc.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_convert.tpl",
+  "html": "scripts/auditoria_movil/install_ins_convert.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_doupdate.tpl",
+  "html": "scripts/auditoria_movil/install_ins_doupdate.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_footer.tpl",
+  "html": "scripts/auditoria_movil/install_ins_footer.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_form.tpl",
+  "html": "scripts/auditoria_movil/install_ins_form.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_header.tpl",
+  "html": "scripts/auditoria_movil/install_ins_header.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_intro.tpl",
+  "html": "scripts/auditoria_movil/install_ins_intro.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_license.tpl",
+  "html": "scripts/auditoria_movil/install_ins_license.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_req.tpl",
+  "html": "scripts/auditoria_movil/install_ins_req.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_step4.tpl",
+  "html": "scripts/auditoria_movil/install_ins_step4.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_step5.tpl",
+  "html": "scripts/auditoria_movil/install_ins_step5.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_step8.tpl",
+  "html": "scripts/auditoria_movil/install_ins_step8.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_step8error.tpl",
+  "html": "scripts/auditoria_movil/install_ins_step8error.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_update.tpl",
+  "html": "scripts/auditoria_movil/install_ins_update.html"
+ },
+ {
+  "tpl": "styles/templates/install/ins_upgrade.tpl",
+  "html": "scripts/auditoria_movil/install_ins_upgrade.html"
+ },
+ {
+  "tpl": "styles/templates/login/error.default.tpl",
+  "html": "scripts/auditoria_movil/login_error.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/info.redirectPost.tpl",
+  "html": "scripts/auditoria_movil/login_info.redirect_ost.html"
+ },
+ {
+  "tpl": "styles/templates/login/layout.light.tpl",
+  "html": "scripts/auditoria_movil/login_layout.light.html"
+ },
+ {
+  "tpl": "styles/templates/login/layout.normal.tpl",
+  "html": "scripts/auditoria_movil/login_layout.normal.html"
+ },
+ {
+  "tpl": "styles/templates/login/layout.popup.tpl",
+  "html": "scripts/auditoria_movil/login_layout.popup.html"
+ },
+ {
+  "tpl": "styles/templates/login/main.header.tpl",
+  "html": "scripts/auditoria_movil/login_main.header.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.banList.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.ban_ist.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.battleHall.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.battle_all.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.buglist.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.buglist.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.changelog.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.changelog.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.disclamer.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.disclamer.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.downloads.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.downloads.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.index.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.index.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.lostPassword.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.lost_assword.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.news.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.news.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.register.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.register.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.rules.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.rules.default.html"
+ },
+ {
+  "tpl": "styles/templates/login/page.screens.default.tpl",
+  "html": "scripts/auditoria_movil/login_page.screens.default.html"
+ }
+]

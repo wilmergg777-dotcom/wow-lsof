@@ -275,6 +275,14 @@
     }
 }
 
+/* v7.55: en tablet (769-1024) la sidebar resta ~276px de ancho util;
+   el min-width de 130px por caja de recursos desbordaba la cabecera */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #header .res-box {
+        min-width: 0;
+    }
+}
+
 @media (max-width: 900px) {
     #header {
         gap: 6px;

@@ -75,10 +75,17 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .5px;
+  max-width: 100%; /* v7.55: un chip largo no debe desbordar la tarjeta en 360px */
+  overflow-wrap: break-word;
   border: 1px solid rgba(255,255,255,.22);
   background: rgba(255,255,255,.07);
   color: #dfe9f5;
   white-space: nowrap;
+}
+/* v7.55: en movil el texto largo del chip debe poder envolver (el nowrap
+   desbordaba la tarjeta y la pagina en 360px) */
+@media (max-width: 480px) {
+  .w3d-chip { white-space: normal; }
 }
 .w3d-chip.on     { background: rgba(35,170,90,.22);  border-color: rgba(70,230,140,.55); color: #b6ffdb; }
 .w3d-chip.paused { background: rgba(230,160,30,.22); border-color: rgba(255,200,90,.55); color: #ffe3b0; }

@@ -1,0 +1,14 @@
+{
+ "astrogames_premio_row": [
+  "styles/templates/adm/gamesAdminPage.tpl"
+ ],
+ "astrorap_ship": [
+  "styles/templates/game/shared.mission.raport.tpl"
+ ],
+ "astrotopo_ranking_row": [
+  "styles/templates/game/page.minijuegotopo.default.tpl"
+ ],
+ "rn-wallet-wrapper": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ]
+}

@@ -287,11 +287,12 @@
 		}
 	}
 	</style>
+	<link rel="stylesheet" type="text/css" href="./styles/resource/css/ingame/movil-override.css?v={$REV}">
 </head>
 <body id="step{if isset($smarty.get.step)}{$smarty.get.step|escape|default:'intro'}{else}intro{/if}">
 <div id="tooltip" class="tip"></div>
 <div><p>&nbsp;</p></div>
-<table width="960">
+<table width="960" style="max-width:100%">
 <tr>
 	<th colspan="3">{$header}</th>
 </tr>

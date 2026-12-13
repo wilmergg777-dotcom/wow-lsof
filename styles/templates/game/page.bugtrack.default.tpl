@@ -33,7 +33,7 @@
 <br>
 <br>
 <br>
-<table style="min-width:424px;width:60%;" >
+<table style="width:60%;" >
 {if $authlevel > 2}<tr><th colspan="7"> -._.-. Cangelog .-._.- </th></tr>
 
 <tr><td colspan="7"><form action="game.php?page=Bugtrack" method="post">

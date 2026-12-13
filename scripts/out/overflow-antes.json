@@ -1,0 +1,2129 @@
+{
+ "360": {
+  "styles/templates/adm/AccountDataPageIntro.tpl": {
+   "pageOver": 87,
+   "malos": [
+    {
+     "el": "table",
+     "over": 87
+    },
+    {
+     "el": "tbody",
+     "over": 87
+    },
+    {
+     "el": "tr",
+     "over": 87
+    },
+    {
+     "el": "th",
+     "over": 87
+    },
+    {
+     "el": "tr",
+     "over": 87
+    }
+   ]
+  },
+  "styles/templates/adm/ConfigBasicBody.tpl": {
+   "pageOver": 502,
+   "malos": [
+    {
+     "el": "table",
+     "over": 502
+    },
+    {
+     "el": "tbody",
+     "over": 501
+    },
+    {
+     "el": "tr",
+     "over": 501
+    },
+    {
+     "el": "th",
+     "over": 501
+    },
+    {
+     "el": "tr",
+     "over": 501
+    }
+   ]
+  },
+  "styles/templates/adm/CreatePage.tpl": {
+   "pageOver": 28,
+   "malos": [
+    {
+     "el": "table",
+     "over": 28
+    },
+    {
+     "el": "tbody",
+     "over": 28
+    },
+    {
+     "el": "tr",
+     "over": 28
+    },
+    {
+     "el": "th",
+     "over": 28
+    },
+    {
+     "el": "tr",
+     "over": 28
+    }
+   ]
+  },
+  "styles/templates/adm/DisclamerConfigBody.tpl": {
+   "pageOver": 20,
+   "malos": [
+    {
+     "el": "table",
+     "over": 20
+    },
+    {
+     "el": "tbody",
+     "over": 20
+    },
+    {
+     "el": "tr",
+     "over": 20
+    },
+    {
+     "el": "th",
+     "over": 20
+    },
+    {
+     "el": "tr",
+     "over": 20
+    }
+   ]
+  },
+  "styles/templates/adm/DumpPage.tpl": {
+   "pageOver": 219,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 219
+    }
+   ]
+  },
+  "styles/templates/adm/FacebookPage.tpl": {
+   "pageOver": 285,
+   "malos": [
+    {
+     "el": "table",
+     "over": 285
+    },
+    {
+     "el": "tbody",
+     "over": 285
+    },
+    {
+     "el": "tr",
+     "over": 285
+    },
+    {
+     "el": "th",
+     "over": 285
+    },
+    {
+     "el": "tr",
+     "over": 285
+    }
+   ]
+  },
+  "styles/templates/adm/LogOverview.tpl": {
+   "pageOver": 219,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 219
+    }
+   ]
+  },
+  "styles/templates/adm/NewsPage.tpl": {
+   "pageOver": 145,
+   "malos": [
+    {
+     "el": "table",
+     "over": 145
+    },
+    {
+     "el": "tbody",
+     "over": 145
+    },
+    {
+     "el": "tr",
+     "over": 145
+    },
+    {
+     "el": "th",
+     "over": 145
+    },
+    {
+     "el": "tr",
+     "over": 145
+    }
+   ]
+  },
+  "styles/templates/adm/SendMessagesPage.tpl": {
+   "pageOver": 219,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 219
+    }
+   ]
+  },
+  "styles/templates/adm/ShowReferralRewardsPage.tpl": {
+   "pageOver": 41,
+   "malos": [
+    {
+     "el": "div",
+     "over": 20
+    },
+    {
+     "el": "div",
+     "over": 20
+    },
+    {
+     "el": "div.mh_center",
+     "over": 15
+    },
+    {
+     "el": "div.mh_right",
+     "over": 15
+    },
+    {
+     "el": "div",
+     "over": 15
+    }
+   ]
+  },
+  "styles/templates/adm/StatsPage.tpl": {
+   "pageOver": 152,
+   "malos": [
+    {
+     "el": "table",
+     "over": 152
+    },
+    {
+     "el": "tbody",
+     "over": 151
+    },
+    {
+     "el": "tr",
+     "over": 151
+    },
+    {
+     "el": "th",
+     "over": 151
+    },
+    {
+     "el": "tr",
+     "over": 151
+    }
+   ]
+  },
+  "styles/templates/adm/asteroidEventsAdminPage.tpl": {
+   "pageOver": 680,
+   "malos": [
+    {
+     "el": "table.ast_ev_table",
+     "over": 680
+    },
+    {
+     "el": "tbody",
+     "over": 680
+    },
+    {
+     "el": "tr",
+     "over": 680
+    },
+    {
+     "el": "th",
+     "over": 680
+    },
+    {
+     "el": "tr",
+     "over": 680
+    }
+   ]
+  },
+  "styles/templates/adm/climasAdminPage.tpl": {
+   "pageOver": 751,
+   "malos": [
+    {
+     "el": "table.clima_table",
+     "over": 751
+    },
+    {
+     "el": "thead",
+     "over": 751
+    },
+    {
+     "el": "tr",
+     "over": 751
+    },
+    {
+     "el": "th",
+     "over": 751
+    },
+    {
+     "el": "tbody",
+     "over": 751
+    }
+   ]
+  },
+  "styles/templates/adm/crossmarketAdminPage.tpl": {
+   "pageOver": 129,
+   "malos": [
+    {
+     "el": "div.astrocrossa_card",
+     "over": 129
+    },
+    {
+     "el": "h3",
+     "over": 113
+    },
+    {
+     "el": "div.astrocrossa_stat.green",
+     "over": 113
+    },
+    {
+     "el": "div.astrocrossa_card",
+     "over": 19
+    },
+    {
+     "el": "div.astrocrossa_tab",
+     "over": 15
+    }
+   ]
+  },
+  "styles/templates/adm/eventsAdminPage.tpl": {
+   "pageOver": 149,
+   "malos": [
+    {
+     "el": "table.eva_table",
+     "over": 518
+    },
+    {
+     "el": "thead",
+     "over": 517
+    },
+    {
+     "el": "tr",
+     "over": 517
+    },
+    {
+     "el": "th",
+     "over": 517
+    },
+    {
+     "el": "tbody",
+     "over": 517
+    }
+   ]
+  },
+  "styles/templates/adm/gamesAdminPage.tpl": {
+   "pageOver": 45,
+   "malos": [
+    {
+     "el": "div.astrogames_stat",
+     "over": 45
+    },
+    {
+     "el": "div.astrogames_stat_val",
+     "over": 32
+    },
+    {
+     "el": "div.astrogames_stat_lbl",
+     "over": 32
+    },
+    {
+     "el": "button.astrogames_premio_del",
+     "over": 24
+    },
+    {
+     "el": "button.astrogames_premio_del",
+     "over": 24
+    }
+   ]
+  },
+  "styles/templates/adm/improvementsAdminPage.tpl": {
+   "pageOver": 449,
+   "malos": [
+    {
+     "el": "div.astroimpa_card.activeinactive",
+     "over": 441
+    },
+    {
+     "el": "div.astroimpa_card_header",
+     "over": 426
+    },
+    {
+     "el": "span.astroimpa_card_badge.astroimpa_badge_on",
+     "over": 426
+    },
+    {
+     "el": "span.astroimpa_card_desc",
+     "over": 426
+    },
+    {
+     "el": "div.astroimpa_card_info",
+     "over": 426
+    }
+   ]
+  },
+  "styles/templates/adm/pveAdminPage.tpl": {
+   "pageOver": 38,
+   "malos": [
+    {
+     "el": "code",
+     "over": 38
+    }
+   ]
+  },
+  "styles/templates/adm/warAdminPage.tpl": {
+   "pageOver": 400,
+   "malos": [
+    {
+     "el": "div.astrowara_panel",
+     "over": 400
+    },
+    {
+     "el": "div.astrowara_title",
+     "over": 381
+    },
+    {
+     "el": "div",
+     "over": 381
+    },
+    {
+     "el": "div.astrowara_msg",
+     "over": 381
+    },
+    {
+     "el": "div.astrowara_section",
+     "over": 381
+    }
+   ]
+  },
+  "styles/templates/game/page.changelog.default.tpl": {
+   "pageOver": 388,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 388
+    },
+    {
+     "el": "div.title",
+     "over": 382
+    },
+    {
+     "el": "div",
+     "over": 377
+    },
+    {
+     "el": "table",
+     "over": 351
+    }
+   ]
+  },
+  "styles/templates/game/page.descargas.default.tpl": {
+   "pageOver": 14,
+   "malos": [
+    {
+     "el": "div.dsc-card.dsc-reco",
+     "over": 14
+    },
+    {
+     "el": "div.dsc-card.dsc-reco",
+     "over": 14
+    },
+    {
+     "el": "div.dsc-card.dsc-reco",
+     "over": 14
+    }
+   ]
+  },
+  "styles/templates/game/page.fleetStep1.default.tpl": {
+   "pageOver": 211,
+   "malos": [
+    {
+     "el": "table.table519.astrofs_colony_table",
+     "over": 211
+    }
+   ]
+  },
+  "styles/templates/game/page.galaxy.clasico.tpl": {
+   "pageOver": 256,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 256
+    }
+   ]
+  },
+  "styles/templates/game/page.questions.single.tpl": {
+   "pageOver": 366,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 366
+    },
+    {
+     "el": "div.title",
+     "over": 360
+    },
+    {
+     "el": "div",
+     "over": 355
+    },
+    {
+     "el": "table",
+     "over": 355
+    }
+   ]
+  },
+  "styles/templates/game/shared.fleetTable.acsTable.tpl": {
+   "pageOver": 159,
+   "malos": [
+    {
+     "el": "table.table519",
+     "over": 159
+    }
+   ]
+  },
+  "styles/templates/install/ins_acc.tpl": {
+   "pageOver": 41,
+   "malos": [
+    {
+     "el": "table.req.astroins_acc_table",
+     "over": 40
+    },
+    {
+     "el": "tbody",
+     "over": 40
+    },
+    {
+     "el": "tr",
+     "over": 40
+    },
+    {
+     "el": "td.transparent",
+     "over": 40
+    },
+    {
+     "el": "tr",
+     "over": 40
+    }
+   ]
+  },
+  "styles/templates/login/error.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "table.table519.astroerr_table",
+     "over": 196
+    },
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/info.redirectPost.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "table.table519.astrorp_table",
+     "over": 196
+    },
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.buglist.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.disclamer.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.index.default.tpl": {
+   "pageOver": 52,
+   "malos": [
+    {
+     "el": "div.box-border",
+     "over": 52
+    },
+    {
+     "el": "div.box-border",
+     "over": 52
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    }
+   ]
+  },
+  "styles/templates/login/page.lostPassword.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.news.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.register.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.screens.default.tpl": {
+   "pageOver": 13,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  }
+ },
+ "390": {
+  "styles/templates/adm/AccountEditorPageShips.tpl": {
+   "pageOver": 186,
+   "malos": [
+    {
+     "el": "table",
+     "over": 186
+    },
+    {
+     "el": "tbody",
+     "over": 185
+    },
+    {
+     "el": "tr",
+     "over": 185
+    },
+    {
+     "el": "td",
+     "over": 185
+    },
+    {
+     "el": "tr",
+     "over": 185
+    }
+   ]
+  },
+  "styles/templates/adm/ConfigBodyUni.tpl": {
+   "pageOver": 425,
+   "malos": [
+    {
+     "el": "table",
+     "over": 425
+    },
+    {
+     "el": "tbody",
+     "over": 425
+    },
+    {
+     "el": "tr",
+     "over": 425
+    },
+    {
+     "el": "th",
+     "over": 425
+    },
+    {
+     "el": "tr",
+     "over": 425
+    }
+   ]
+  },
+  "styles/templates/adm/DumpPage.tpl": {
+   "pageOver": 189,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 189
+    }
+   ]
+  },
+  "styles/templates/adm/FacebookPage.tpl": {
+   "pageOver": 255,
+   "malos": [
+    {
+     "el": "table",
+     "over": 255
+    },
+    {
+     "el": "tbody",
+     "over": 255
+    },
+    {
+     "el": "tr",
+     "over": 255
+    },
+    {
+     "el": "th",
+     "over": 255
+    },
+    {
+     "el": "tr",
+     "over": 255
+    }
+   ]
+  },
+  "styles/templates/adm/LogOverview.tpl": {
+   "pageOver": 189,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 189
+    }
+   ]
+  },
+  "styles/templates/adm/SendMessagesPage.tpl": {
+   "pageOver": 189,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 189
+    }
+   ]
+  },
+  "styles/templates/adm/ShowReferralRewardsPage.tpl": {
+   "pageOver": 40,
+   "malos": [
+    {
+     "el": "div",
+     "over": 20
+    },
+    {
+     "el": "div",
+     "over": 20
+    },
+    {
+     "el": "div.mh_center",
+     "over": 15
+    },
+    {
+     "el": "div.mh_right",
+     "over": 15
+    },
+    {
+     "el": "div",
+     "over": 15
+    }
+   ]
+  },
+  "styles/templates/adm/UniversePage.tpl": {
+   "pageOver": 76,
+   "malos": [
+    {
+     "el": "table",
+     "over": 76
+    },
+    {
+     "el": "tbody",
+     "over": 76
+    },
+    {
+     "el": "tr",
+     "over": 76
+    },
+    {
+     "el": "th",
+     "over": 76
+    },
+    {
+     "el": "tr",
+     "over": 76
+    }
+   ]
+  },
+  "styles/templates/adm/asteroidEventsAdminPage.tpl": {
+   "pageOver": 79,
+   "malos": [
+    {
+     "el": "span.ast_ev_status.ast_ev_off",
+     "over": 78
+    },
+    {
+     "el": "span.ast_ev_status.ast_ev_off",
+     "over": 64
+    }
+   ]
+  },
+  "styles/templates/adm/bugreportAdminPage.tpl": {
+   "pageOver": 79,
+   "malos": [
+    {
+     "el": "button.astrobuga_btn.orange",
+     "over": 77
+    },
+    {
+     "el": "form",
+     "over": 75
+    },
+    {
+     "el": "div.astrobuga_stat.pendientes",
+     "over": 56
+    },
+    {
+     "el": "div.astrobuga_stat.aceptados",
+     "over": 56
+    },
+    {
+     "el": "div.astrobuga_stat.solucionados",
+     "over": 56
+    }
+   ]
+  },
+  "styles/templates/adm/crossmarketAdminPage.tpl": {
+   "pageOver": 99,
+   "malos": [
+    {
+     "el": "div.astrocrossa_card",
+     "over": 99
+    },
+    {
+     "el": "h3",
+     "over": 83
+    },
+    {
+     "el": "div.astrocrossa_stat.green",
+     "over": 83
+    }
+   ]
+  },
+  "styles/templates/adm/gamesAdminPage.tpl": {
+   "pageOver": 15,
+   "malos": [
+    {
+     "el": "div.astrogames_stat",
+     "over": 15
+    },
+    {
+     "el": "div.astrogames_stat_val",
+     "over": 2
+    },
+    {
+     "el": "div.astrogames_stat_lbl",
+     "over": 2
+    }
+   ]
+  },
+  "styles/templates/adm/pveAdminPage.tpl": {
+   "pageOver": 8,
+   "malos": [
+    {
+     "el": "code",
+     "over": 8
+    }
+   ]
+  },
+  "styles/templates/adm/warAdminPage.tpl": {
+   "pageOver": 370,
+   "malos": [
+    {
+     "el": "div.astrowara_panel",
+     "over": 370
+    },
+    {
+     "el": "div.astrowara_title",
+     "over": 351
+    },
+    {
+     "el": "div",
+     "over": 351
+    },
+    {
+     "el": "div.astrowara_msg",
+     "over": 351
+    },
+    {
+     "el": "div.astrowara_section",
+     "over": 351
+    }
+   ]
+  },
+  "styles/templates/game/page.changelog.default.tpl": {
+   "pageOver": 358,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 358
+    },
+    {
+     "el": "div.title",
+     "over": 352
+    },
+    {
+     "el": "div",
+     "over": 347
+    },
+    {
+     "el": "table",
+     "over": 321
+    }
+   ]
+  },
+  "styles/templates/game/page.fleetStep1.default.tpl": {
+   "pageOver": 181,
+   "malos": [
+    {
+     "el": "table.table519.astrofs_colony_table",
+     "over": 181
+    }
+   ]
+  },
+  "styles/templates/game/page.galaxy.clasico.tpl": {
+   "pageOver": 226,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 226
+    }
+   ]
+  },
+  "styles/templates/game/page.questions.single.tpl": {
+   "pageOver": 336,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 336
+    },
+    {
+     "el": "div.title",
+     "over": 330
+    },
+    {
+     "el": "div",
+     "over": 325
+    },
+    {
+     "el": "table",
+     "over": 325
+    }
+   ]
+  },
+  "styles/templates/game/shared.fleetTable.acsTable.tpl": {
+   "pageOver": 129,
+   "malos": [
+    {
+     "el": "table.table519",
+     "over": 129
+    }
+   ]
+  },
+  "styles/templates/login/error.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "table.table519.astroerr_table",
+     "over": 166
+    },
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/info.redirectPost.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "table.table519.astrorp_table",
+     "over": 166
+    },
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/layout.light.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.buglist.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.disclamer.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.index.default.tpl": {
+   "pageOver": 52,
+   "malos": [
+    {
+     "el": "div.box-border",
+     "over": 52
+    },
+    {
+     "el": "div.box-border",
+     "over": 52
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    }
+   ]
+  },
+  "styles/templates/login/page.lostPassword.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.news.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.register.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/login/page.screens.default.tpl": {
+   "pageOver": 12,
+   "malos": [
+    {
+     "el": "div",
+     "over": 6
+    },
+    {
+     "el": "div",
+     "over": 6
+    }
+   ]
+  }
+ },
+ "768": {
+  "styles/templates/adm/ShowReferralRewardsPage.tpl": {
+   "pageOver": 40,
+   "malos": [
+    {
+     "el": "div",
+     "over": 20
+    },
+    {
+     "el": "div",
+     "over": 20
+    },
+    {
+     "el": "div.mh_center",
+     "over": 15
+    },
+    {
+     "el": "div.mh_right",
+     "over": 15
+    },
+    {
+     "el": "div",
+     "over": 15
+    }
+   ]
+  },
+  "styles/templates/adm/gamesAdminPage.tpl": {
+   "pageOver": 90,
+   "malos": [
+    {
+     "el": "table.astrogames_table",
+     "over": 89
+    },
+    {
+     "el": "thead",
+     "over": 89
+    },
+    {
+     "el": "tr",
+     "over": 89
+    },
+    {
+     "el": "th",
+     "over": 89
+    },
+    {
+     "el": "tbody",
+     "over": 89
+    }
+   ]
+  },
+  "styles/templates/adm/ntx20AdminPage.tpl": {
+   "pageOver": 90,
+   "malos": [
+    {
+     "el": "table.ntx_table",
+     "over": 89
+    },
+    {
+     "el": "thead",
+     "over": 89
+    },
+    {
+     "el": "tr",
+     "over": 89
+    },
+    {
+     "el": "th",
+     "over": 89
+    },
+    {
+     "el": "tbody",
+     "over": 89
+    }
+   ]
+  },
+  "styles/templates/login/page.index.default.tpl": {
+   "pageOver": 52,
+   "malos": [
+    {
+     "el": "div.box-border",
+     "over": 52
+    },
+    {
+     "el": "div.box-border",
+     "over": 52
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 13
+    }
+   ]
+  }
+ },
+ "820": {
+  "styles/templates/adm/ConfigBasicBody.tpl": {
+   "pageOver": 54,
+   "malos": [
+    {
+     "el": "table",
+     "over": 54
+    },
+    {
+     "el": "tbody",
+     "over": 53
+    },
+    {
+     "el": "tr",
+     "over": 53
+    },
+    {
+     "el": "th",
+     "over": 53
+    },
+    {
+     "el": "tr",
+     "over": 53
+    }
+   ]
+  },
+  "styles/templates/adm/CronjobOverview.tpl": {
+   "pageOver": 127,
+   "malos": [
+    {
+     "el": "table",
+     "over": 127
+    },
+    {
+     "el": "tbody",
+     "over": 127
+    },
+    {
+     "el": "tr",
+     "over": 127
+    },
+    {
+     "el": "th",
+     "over": 127
+    },
+    {
+     "el": "tr",
+     "over": 127
+    }
+   ]
+  },
+  "styles/templates/adm/DumpPage.tpl": {
+   "pageOver": 25,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 25
+    },
+    {
+     "el": "tbody",
+     "over": 25
+    },
+    {
+     "el": "tr",
+     "over": 25
+    },
+    {
+     "el": "th",
+     "over": 25
+    },
+    {
+     "el": "tr",
+     "over": 25
+    }
+   ]
+  },
+  "styles/templates/adm/LogOverview.tpl": {
+   "pageOver": 25,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 25
+    },
+    {
+     "el": "tbody",
+     "over": 25
+    },
+    {
+     "el": "tr",
+     "over": 25
+    },
+    {
+     "el": "th",
+     "over": 25
+    },
+    {
+     "el": "tr",
+     "over": 25
+    }
+   ]
+  },
+  "styles/templates/adm/ModulePage.tpl": {
+   "pageOver": 81,
+   "malos": [
+    {
+     "el": "a",
+     "over": 81
+    }
+   ]
+  },
+  "styles/templates/adm/SendMessagesPage.tpl": {
+   "pageOver": 25,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 25
+    },
+    {
+     "el": "tbody",
+     "over": 25
+    },
+    {
+     "el": "tr",
+     "over": 25
+    },
+    {
+     "el": "th",
+     "over": 25
+    },
+    {
+     "el": "tr",
+     "over": 25
+    }
+   ]
+  },
+  "styles/templates/adm/asteroidEventsAdminPage.tpl": {
+   "pageOver": 200,
+   "malos": [
+    {
+     "el": "table.ast_ev_table",
+     "over": 200
+    },
+    {
+     "el": "tbody",
+     "over": 200
+    },
+    {
+     "el": "tr",
+     "over": 200
+    },
+    {
+     "el": "th",
+     "over": 200
+    },
+    {
+     "el": "tr",
+     "over": 200
+    }
+   ]
+  },
+  "styles/templates/adm/climasAdminPage.tpl": {
+   "pageOver": 358,
+   "malos": [
+    {
+     "el": "table.clima_table",
+     "over": 358
+    },
+    {
+     "el": "thead",
+     "over": 358
+    },
+    {
+     "el": "tr",
+     "over": 358
+    },
+    {
+     "el": "th",
+     "over": 358
+    },
+    {
+     "el": "tbody",
+     "over": 358
+    }
+   ]
+  },
+  "styles/templates/adm/gamesAdminPage.tpl": {
+   "pageOver": 17,
+   "malos": [
+    {
+     "el": "table.astrogames_table",
+     "over": 17
+    },
+    {
+     "el": "thead",
+     "over": 17
+    },
+    {
+     "el": "tr",
+     "over": 17
+    },
+    {
+     "el": "th",
+     "over": 17
+    },
+    {
+     "el": "tbody",
+     "over": 17
+    }
+   ]
+  },
+  "styles/templates/adm/marketAdminPage.tpl": {
+   "pageOver": 44,
+   "malos": [
+    {
+     "el": "table.astromkta_table",
+     "over": 44
+    },
+    {
+     "el": "thead",
+     "over": 44
+    },
+    {
+     "el": "tr",
+     "over": 44
+    },
+    {
+     "el": "th",
+     "over": 44
+    },
+    {
+     "el": "tbody",
+     "over": 44
+    }
+   ]
+  },
+  "styles/templates/adm/ntx20AdminPage.tpl": {
+   "pageOver": 313,
+   "malos": [
+    {
+     "el": "table.ntx_table",
+     "over": 313
+    },
+    {
+     "el": "thead",
+     "over": 313
+    },
+    {
+     "el": "tr",
+     "over": 313
+    },
+    {
+     "el": "th",
+     "over": 313
+    },
+    {
+     "el": "tbody",
+     "over": 313
+    }
+   ]
+  },
+  "styles/templates/adm/pveAdminPage.tpl": {
+   "pageOver": 4,
+   "malos": [
+    {
+     "el": "table.pveTable",
+     "over": 4
+    },
+    {
+     "el": "thead.bastion",
+     "over": 4
+    },
+    {
+     "el": "tr",
+     "over": 4
+    },
+    {
+     "el": "th.center",
+     "over": 4
+    },
+    {
+     "el": "tbody",
+     "over": 4
+    }
+   ]
+  },
+  "styles/templates/adm/shopAdminPage.tpl": {
+   "pageOver": 276,
+   "malos": [
+    {
+     "el": "table.astroshopadmin_table",
+     "over": 276
+    },
+    {
+     "el": "thead",
+     "over": 276
+    },
+    {
+     "el": "tr",
+     "over": 276
+    },
+    {
+     "el": "th",
+     "over": 276
+    },
+    {
+     "el": "tbody",
+     "over": 276
+    }
+   ]
+  },
+  "styles/templates/adm/warAdminPage.tpl": {
+   "pageOver": 244,
+   "malos": [
+    {
+     "el": "div.astrowara_panel",
+     "over": 244
+    },
+    {
+     "el": "div.astrowara_title",
+     "over": 225
+    },
+    {
+     "el": "div",
+     "over": 225
+    },
+    {
+     "el": "div.astrowara_msg",
+     "over": 225
+    },
+    {
+     "el": "div.astrowara_section",
+     "over": 225
+    }
+   ]
+  },
+  "styles/templates/game/page.alliance.admin.detailApply.tpl": {
+   "pageOver": 31,
+   "malos": [
+    {
+     "el": "table.table519.astroalada_reply",
+     "over": 31
+    },
+    {
+     "el": "tbody",
+     "over": 30
+    },
+    {
+     "el": "tr",
+     "over": 30
+    },
+    {
+     "el": "th",
+     "over": 30
+    },
+    {
+     "el": "tr",
+     "over": 30
+    }
+   ]
+  },
+  "styles/templates/game/page.alliance.admin.rename.name.tpl": {
+   "pageOver": 181,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 181
+    },
+    {
+     "el": "div.title",
+     "over": 170
+    },
+    {
+     "el": "div",
+     "over": 165
+    },
+    {
+     "el": "form",
+     "over": 165
+    },
+    {
+     "el": "table",
+     "over": 148
+    }
+   ]
+  },
+  "styles/templates/game/page.alliance.admin.rename.tag.tpl": {
+   "pageOver": 181,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 181
+    },
+    {
+     "el": "div.title",
+     "over": 170
+    },
+    {
+     "el": "div",
+     "over": 165
+    },
+    {
+     "el": "form",
+     "over": 165
+    },
+    {
+     "el": "table",
+     "over": 148
+    }
+   ]
+  },
+  "styles/templates/game/page.alliance.admin.transfer.tpl": {
+   "pageOver": 31,
+   "malos": [
+    {
+     "el": "table.table519.astroalat_table",
+     "over": 31
+    },
+    {
+     "el": "tbody",
+     "over": 30
+    },
+    {
+     "el": "tr",
+     "over": 30
+    },
+    {
+     "el": "td",
+     "over": 30
+    },
+    {
+     "el": "tr",
+     "over": 30
+    }
+   ]
+  },
+  "styles/templates/game/page.bugtrack.default.tpl": {
+   "pageOver": 104,
+   "malos": [
+    {
+     "el": "table",
+     "over": 104
+    },
+    {
+     "el": "tbody",
+     "over": 103
+    },
+    {
+     "el": "tr",
+     "over": 103
+    },
+    {
+     "el": "th",
+     "over": 103
+    },
+    {
+     "el": "tr",
+     "over": 103
+    }
+   ]
+  },
+  "styles/templates/game/page.changelog.default.tpl": {
+   "pageOver": 209,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 209
+    },
+    {
+     "el": "div.title",
+     "over": 203
+    },
+    {
+     "el": "div",
+     "over": 198
+    },
+    {
+     "el": "table",
+     "over": 172
+    },
+    {
+     "el": "tbody",
+     "over": 171
+    }
+   ]
+  },
+  "styles/templates/game/page.fleetStep1.default.tpl": {
+   "pageOver": 44,
+   "malos": [
+    {
+     "el": "table.table519.astrofs_colony_table",
+     "over": 44
+    },
+    {
+     "el": "tbody",
+     "over": 43
+    },
+    {
+     "el": "tr",
+     "over": 43
+    },
+    {
+     "el": "tr",
+     "over": 43
+    },
+    {
+     "el": "td",
+     "over": 43
+    }
+   ]
+  },
+  "styles/templates/game/page.galaxy.clasico.tpl": {
+   "pageOver": 94,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 94
+    },
+    {
+     "el": "tbody",
+     "over": 93
+    },
+    {
+     "el": "tr",
+     "over": 93
+    },
+    {
+     "el": "th",
+     "over": 93
+    },
+    {
+     "el": "tr",
+     "over": 93
+    }
+   ]
+  },
+  "styles/templates/game/page.market.default.tpl": {
+   "pageOver": 9,
+   "malos": [
+    {
+     "el": "div.astromkt_panel",
+     "over": 9
+    }
+   ]
+  },
+  "styles/templates/game/page.questions.default.tpl": {
+   "pageOver": 205,
+   "malos": [
+    {
+     "el": "input.astrofaq_search",
+     "over": 203
+    },
+    {
+     "el": "div.content_page",
+     "over": 187
+    },
+    {
+     "el": "div.title",
+     "over": 176
+    },
+    {
+     "el": "div.astrofaq_tools",
+     "over": 171
+    },
+    {
+     "el": "div.astrofaq_cat",
+     "over": 171
+    }
+   ]
+  },
+  "styles/templates/game/page.questions.single.tpl": {
+   "pageOver": 187,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 187
+    },
+    {
+     "el": "div.title",
+     "over": 176
+    },
+    {
+     "el": "div",
+     "over": 171
+    },
+    {
+     "el": "table",
+     "over": 171
+    },
+    {
+     "el": "tbody",
+     "over": 170
+    }
+   ]
+  },
+  "styles/templates/game/page.settings.vacation.tpl": {
+   "pageOver": 199,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 199
+    },
+    {
+     "el": "div.title",
+     "over": 198
+    },
+    {
+     "el": "div",
+     "over": 193
+    },
+    {
+     "el": "table",
+     "over": 193
+    },
+    {
+     "el": "tbody",
+     "over": 192
+    }
+   ]
+  },
+  "styles/templates/game/page.trader.trade.tpl": {
+   "pageOver": 50,
+   "malos": [
+    {
+     "el": "table.table569",
+     "over": 50
+    },
+    {
+     "el": "tbody",
+     "over": 49
+    },
+    {
+     "el": "tr",
+     "over": 49
+    },
+    {
+     "el": "th",
+     "over": 49
+    },
+    {
+     "el": "tr",
+     "over": 49
+    }
+   ]
+  },
+  "styles/templates/game/page.war.default.tpl": {
+   "pageOver": 265,
+   "malos": [
+    {
+     "el": "div.astrowar_panel",
+     "over": 265
+    },
+    {
+     "el": "div.astrowar_title",
+     "over": 248
+    },
+    {
+     "el": "div.astrowar_tabs",
+     "over": 248
+    },
+    {
+     "el": "div.astrowar_noally",
+     "over": 248
+    },
+    {
+     "el": "div.astrowar_section",
+     "over": 248
+    }
+   ]
+  },
+  "styles/templates/login/page.index.default.tpl": {
+   "pageOver": 62,
+   "malos": [
+    {
+     "el": "div.box-border",
+     "over": 62
+    },
+    {
+     "el": "div.box-border",
+     "over": 62
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 23
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 23
+    },
+    {
+     "el": "input.form-control.w-100",
+     "over": 23
+    }
+   ]
+  }
+ },
+ "1024": {
+  "styles/templates/adm/ModulePage.tpl": {
+   "pageOver": 25,
+   "malos": [
+    {
+     "el": "a",
+     "over": 25
+    }
+   ]
+  },
+  "styles/templates/adm/asteroidEventsAdminPage.tpl": {
+   "pageOver": 16,
+   "malos": [
+    {
+     "el": "table.ast_ev_table",
+     "over": 16
+    },
+    {
+     "el": "tbody",
+     "over": 16
+    },
+    {
+     "el": "tr",
+     "over": 16
+    },
+    {
+     "el": "th",
+     "over": 16
+    },
+    {
+     "el": "tr",
+     "over": 16
+    }
+   ]
+  },
+  "styles/templates/adm/climasAdminPage.tpl": {
+   "pageOver": 174,
+   "malos": [
+    {
+     "el": "table.clima_table",
+     "over": 174
+    },
+    {
+     "el": "thead",
+     "over": 174
+    },
+    {
+     "el": "tr",
+     "over": 174
+    },
+    {
+     "el": "th",
+     "over": 174
+    },
+    {
+     "el": "tbody",
+     "over": 174
+    }
+   ]
+  },
+  "styles/templates/adm/ntx20AdminPage.tpl": {
+   "pageOver": 109,
+   "malos": [
+    {
+     "el": "table.ntx_table",
+     "over": 109
+    },
+    {
+     "el": "thead",
+     "over": 109
+    },
+    {
+     "el": "tr",
+     "over": 109
+    },
+    {
+     "el": "th",
+     "over": 109
+    },
+    {
+     "el": "tbody",
+     "over": 109
+    }
+   ]
+  },
+  "styles/templates/adm/shopAdminPage.tpl": {
+   "pageOver": 120,
+   "malos": [
+    {
+     "el": "table.astroshopadmin_table",
+     "over": 120
+    },
+    {
+     "el": "thead",
+     "over": 120
+    },
+    {
+     "el": "tr",
+     "over": 120
+    },
+    {
+     "el": "th",
+     "over": 120
+    },
+    {
+     "el": "tbody",
+     "over": 120
+    }
+   ]
+  },
+  "styles/templates/adm/warAdminPage.tpl": {
+   "pageOver": 40,
+   "malos": [
+    {
+     "el": "div.astrowara_panel",
+     "over": 40
+    },
+    {
+     "el": "div.astrowara_title",
+     "over": 21
+    },
+    {
+     "el": "div",
+     "over": 21
+    },
+    {
+     "el": "div.astrowara_msg",
+     "over": 21
+    },
+    {
+     "el": "div.astrowara_section",
+     "over": 21
+    }
+   ]
+  },
+  "styles/templates/game/page.changelog.default.tpl": {
+   "pageOver": 6,
+   "malos": [
+    {
+     "el": "div.content_page",
+     "over": 6
+    }
+   ]
+  },
+  "styles/templates/game/page.market.default.tpl": {
+   "pageOver": 8,
+   "malos": [
+    {
+     "el": "div.astromkt_panel",
+     "over": 8
+    }
+   ]
+  },
+  "styles/templates/game/page.questions.default.tpl": {
+   "pageOver": 2,
+   "malos": []
+  },
+  "styles/templates/game/page.war.default.tpl": {
+   "pageOver": 62,
+   "malos": [
+    {
+     "el": "div.astrowar_panel",
+     "over": 62
+    },
+    {
+     "el": "div.astrowar_title",
+     "over": 45
+    },
+    {
+     "el": "div.astrowar_tabs",
+     "over": 45
+    },
+    {
+     "el": "div.astrowar_noally",
+     "over": 45
+    },
+    {
+     "el": "div.astrowar_section",
+     "over": 45
+    }
+   ]
+  }
+ },
+ "1440": {
+  "styles/templates/game/page.market.default.tpl": {
+   "pageOver": 8,
+   "malos": [
+    {
+     "el": "div.astromkt_panel",
+     "over": 8
+    }
+   ]
+  }
+ }
+}

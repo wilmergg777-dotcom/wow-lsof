@@ -1,0 +1,1390 @@
+{
+ "active": [
+  "styles/templates/adm/bugreportAdminPage.tpl"
+ ],
+ "admin-name": [
+  "styles/templates/game/page.wallet.admin.tpl"
+ ],
+ "ag3d_bloque": [
+  "styles/templates/game/page.galaxy.default.tpl"
+ ],
+ "ag3d_tabsmv": [
+  "styles/templates/game/page.galaxy.default.tpl"
+ ],
+ "alert_btn": [
+  "styles/templates/game/main.navigation.tpl",
+  "styles/templates/game/main.topnav.tpl"
+ ],
+ "ally_member": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "aload_stage": [
+  "styles/templates/game/main.header.tpl",
+  "styles/templates/login/main.header.tpl"
+ ],
+ "ast_ev_header": [
+  "styles/templates/adm/asteroidEventsAdminPage.tpl"
+ ],
+ "ast_ev_panel_h": [
+  "styles/templates/adm/asteroidEventsAdminPage.tpl"
+ ],
+ "ast_ev_switch": [
+  "styles/templates/adm/asteroidEventsAdminPage.tpl"
+ ],
+ "astro-dl-card": [
+  "styles/templates/login/page.downloads.default.tpl"
+ ],
+ "astro_wb_check_row": [
+  "styles/templates/adm/weekendBoostAdminPage.tpl"
+ ],
+ "astro_wb_header": [
+  "styles/templates/adm/weekendBoostAdminPage.tpl"
+ ],
+ "astro_wb_select_row": [
+  "styles/templates/adm/weekendBoostAdminPage.tpl"
+ ],
+ "astroach_card": [
+  "styles/templates/game/page.tasks.achievements.tpl"
+ ],
+ "astroach_tabs": [
+  "styles/templates/game/page.tasks.achievements.tpl"
+ ],
+ "astroalap_title": [
+  "styles/templates/game/page.alliance.admin.permissions.tpl"
+ ],
+ "astrobank_config_row": [
+  "styles/templates/game/page.alliancebank.default.tpl"
+ ],
+ "astrobank_header": [
+  "styles/templates/game/page.alliancebank.default.tpl"
+ ],
+ "astrobank_tabs": [
+  "styles/templates/game/page.alliancebank.default.tpl"
+ ],
+ "astrobs_row": [
+  "styles/templates/game/page.battleSimulator.default.tpl"
+ ],
+ "astrobs_ships_header": [
+  "styles/templates/game/page.battleSimulator.default.tpl"
+ ],
+ "astrobs_submit_row": [
+  "styles/templates/game/page.battleSimulator.default.tpl"
+ ],
+ "astrobs_tech_header": [
+  "styles/templates/game/page.battleSimulator.default.tpl"
+ ],
+ "astrobug_card_footer": [
+  "styles/templates/game/page.bugreport.default.tpl"
+ ],
+ "astrobug_cat_btn": [
+  "styles/templates/game/page.bugreport.new.tpl"
+ ],
+ "astrobug_categoria_box": [
+  "styles/templates/game/page.bugreport.newform.tpl"
+ ],
+ "astrobug_list": [
+  "styles/templates/game/page.bugreport.default.tpl"
+ ],
+ "astrobug_timeline": [
+  "styles/templates/game/page.bugreport.ver.tpl"
+ ],
+ "astrobug_timeline_item": [
+  "styles/templates/game/page.bugreport.ver.tpl"
+ ],
+ "astrobuga_card_left": [
+  "styles/templates/adm/bugreportAdminPage.tpl"
+ ],
+ "astrobuga_list": [
+  "styles/templates/adm/bugreportAdminPage.tpl"
+ ],
+ "astrobuga_modal": [
+  "styles/templates/adm/bugreportAdminPage.tpl"
+ ],
+ "astrobuga_modal_actions": [
+  "styles/templates/adm/bugreportAdminPage.tpl"
+ ],
+ "astrobugl_card_left": [
+  "styles/templates/login/page.buglist.default.tpl"
+ ],
+ "astrobugl_list": [
+  "styles/templates/login/page.buglist.default.tpl"
+ ],
+ "astrocrash_board": [
+  "styles/templates/game/page.minijuegocrash.default.tpl"
+ ],
+ "astrocrash_fase": [
+  "styles/templates/game/page.minijuegocrash.default.tpl"
+ ],
+ "astrocrash_histrow": [
+  "styles/templates/game/page.minijuegocrash.default.tpl"
+ ],
+ "astrocrash_panel": [
+  "styles/templates/game/page.minijuegocrash.default.tpl"
+ ],
+ "astrocrash_saldo": [
+  "styles/templates/game/page.minijuegocrash.default.tpl"
+ ],
+ "astrocrash_title": [
+  "styles/templates/game/page.minijuegocrash.default.tpl"
+ ],
+ "astrocross_balances": [
+  "styles/templates/game/page.crossmarket.default.tpl"
+ ],
+ "astrocross_header": [
+  "styles/templates/game/page.crossmarket.default.tpl"
+ ],
+ "astrocrossa_tabs": [
+  "styles/templates/adm/crossmarketAdminPage.tpl"
+ ],
+ "astrodisc_contact-item": [
+  "styles/templates/login/page.disclamer.default.tpl"
+ ],
+ "astrofaq_q": [
+  "styles/templates/game/page.questions.default.tpl"
+ ],
+ "astrofloat_header": [
+  "styles/templates/game/footer.tpl"
+ ],
+ "astrofloat_input_area": [
+  "styles/templates/game/footer.tpl"
+ ],
+ "astrofloat_messages": [
+  "styles/templates/game/footer.tpl"
+ ],
+ "astrofloat_tabs": [
+  "styles/templates/game/footer.tpl"
+ ],
+ "astrofs2_buff_box": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_buff_info": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_buff_texts": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_clima_alert": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_clima_header": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_clima_info": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_clima_predict": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_info_row": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_mission_item": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_mission_list": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs2_resource_row": [
+  "styles/templates/game/page.fleetStep2.default.tpl"
+ ],
+ "astrofs3_ship_row": [
+  "styles/templates/game/page.fleetStep3.default.tpl"
+ ],
+ "astrofs3_success": [
+  "styles/templates/game/page.fleetStep3.default.tpl"
+ ],
+ "astroft_exped_totales": [
+  "styles/templates/game/page.fleettools.default.tpl"
+ ],
+ "astroft_img_box": [
+  "styles/templates/game/page.fleetDealer.default.tpl"
+ ],
+ "astroft_input_row": [
+  "styles/templates/game/page.fleetDealer.default.tpl"
+ ],
+ "astroft_select_box": [
+  "styles/templates/game/page.fleetDealer.default.tpl"
+ ],
+ "astroft_val_item": [
+  "styles/templates/game/page.fleetDealer.default.tpl"
+ ],
+ "astroft_values": [
+  "styles/templates/game/page.fleetDealer.default.tpl"
+ ],
+ "astroftbl_counter": [
+  "styles/templates/game/page.fleetTable.default.tpl"
+ ],
+ "astrogames_tabs": [
+  "styles/templates/adm/gamesAdminPage.tpl"
+ ],
+ "astrogx_legend_item": [
+  "styles/templates/game/page.galaxy.clasico.tpl"
+ ],
+ "astrogx_nav_btn": [
+  "styles/templates/game/page.galaxy.clasico.tpl"
+ ],
+ "astrogx_nav_g": [
+  "styles/templates/game/page.galaxy.clasico.tpl"
+ ],
+ "astroinfopop_desc_box": [
+  "styles/templates/game/page.information.default.tpl"
+ ],
+ "astroinfopop_top_flex": [
+  "styles/templates/game/page.information.default.tpl"
+ ],
+ "astroinfopop_wrap": [
+  "styles/templates/game/page.information.default.tpl"
+ ],
+ "astroins_doupd_actions": [
+  "styles/templates/install/ins_doupdate.tpl"
+ ],
+ "astroins_step4_actions": [
+  "styles/templates/install/ins_step4.tpl"
+ ],
+ "astroins_step5_actions": [
+  "styles/templates/install/ins_step5.tpl"
+ ],
+ "astroins_step8_actions": [
+  "styles/templates/install/ins_step8.tpl"
+ ],
+ "astroins_step8err_actions": [
+  "styles/templates/install/ins_step8error.tpl"
+ ],
+ "astroins_upd_actions": [
+  "styles/templates/install/ins_update.tpl"
+ ],
+ "astroins_upd_list": [
+  "styles/templates/install/ins_update.tpl"
+ ],
+ "astrolot_balls": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_cd_wrap": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_hist_head": [
+  "styles/templates/game/page.lottery.history.tpl"
+ ],
+ "astrolot_panel_title": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_prize_bottom": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_prize_row": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_prize_top": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_prizes_table": [
+  "styles/templates/game/page.lottery.default.tpl"
+ ],
+ "astrolot_ticket_head": [
+  "styles/templates/game/page.lottery.mytickets.tpl"
+ ],
+ "astromkt_balance_box": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_body": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_box_img": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_card": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_chart_footer": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_counter": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_durations": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_hrow": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_hrow_img": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_imgwrap": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_myhead": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_pagination": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_price_row": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_quick": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_row": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_summary_row": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_title": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_trend_img": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_trend_row": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkt_widget_item": [
+  "styles/templates/game/page.market.default.tpl"
+ ],
+ "astromkta_field": [
+  "styles/templates/adm/marketAdminPage.tpl"
+ ],
+ "astromkta_stat": [
+  "styles/templates/adm/marketAdminPage.tpl"
+ ],
+ "astromw_row": [
+  "styles/templates/game/page.messages.write.tpl"
+ ],
+ "astronavidad_card_face": [
+  "styles/templates/game/page.minijuegonavidad.default.tpl"
+ ],
+ "astronavidad_control_item": [
+  "styles/templates/game/page.minijuegonavidad.default.tpl"
+ ],
+ "astronavidad_face_icon": [
+  "styles/templates/game/page.minijuegonavidad.default.tpl"
+ ],
+ "astronavidad_face_stack": [
+  "styles/templates/game/page.minijuegonavidad.default.tpl"
+ ],
+ "astrontd_footer": [
+  "styles/templates/game/page.notes.detail.tpl"
+ ],
+ "astrontd_row": [
+  "styles/templates/game/page.notes.detail.tpl"
+ ],
+ "astroofc_card": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_card_body": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_card_img": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_card_overlay": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_cost": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_mistic": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_mistic_btn": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_mistic_content": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_mistic_cost": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_mistic_footer": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_mistic_icon": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_tabs": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astroofc_time_row": [
+  "styles/templates/game/page.officier.default.tpl"
+ ],
+ "astropac_histrow": [
+  "styles/templates/game/page.minijuegopachinko.default.tpl"
+ ],
+ "astropac_panel": [
+  "styles/templates/game/page.minijuegopachinko.default.tpl"
+ ],
+ "astropac_saldo": [
+  "styles/templates/game/page.minijuegopachinko.default.tpl"
+ ],
+ "astropac_stepper": [
+  "styles/templates/game/page.minijuegopachinko.default.tpl"
+ ],
+ "astropac_title": [
+  "styles/templates/game/page.minijuegopachinko.default.tpl"
+ ],
+ "astropl_header": [
+  "styles/templates/game/page.planet.default.tpl"
+ ],
+ "astropl_header_icon": [
+  "styles/templates/game/page.planet.default.tpl"
+ ],
+ "astropve_ach_left": [
+  "styles/templates/game/page.pve.achievements.tpl"
+ ],
+ "astropve_ach_progress_head": [
+  "styles/templates/game/page.pve.achievements.tpl"
+ ],
+ "astropve_balance_badge": [
+  "styles/templates/game/page.pve.default.tpl"
+ ],
+ "astropve_balance_bar": [
+  "styles/templates/game/page.pve.default.tpl"
+ ],
+ "astropve_card_progress_head": [
+  "styles/templates/game/page.pve.default.tpl"
+ ],
+ "astropve_hp_head": [
+  "styles/templates/game/page.pve.empire.tpl"
+ ],
+ "astropve_option": [
+  "styles/templates/game/page.pve.acsSetup.tpl"
+ ],
+ "astropve_options": [
+  "styles/templates/game/page.pve.acsSetup.tpl"
+ ],
+ "astropve_tab": [
+  "styles/templates/game/page.pve.achievements.tpl",
+  "styles/templates/game/page.pve.acsSetup.tpl",
+  "styles/templates/game/page.pve.default.tpl",
+  "styles/templates/game/page.pve.empire.tpl"
+ ],
+ "astropve_user_row": [
+  "styles/templates/game/page.pve.acsSetup.tpl"
+ ],
+ "astropvp_ach_progress_info": [
+  "styles/templates/game/page.pvp.achievements.tpl"
+ ],
+ "astropvp_card": [
+  "styles/templates/game/page.pvp.default.tpl"
+ ],
+ "astroraffle_card_head": [
+  "styles/templates/game/page.raffles.default.tpl"
+ ],
+ "astroraffle_participant": [
+  "styles/templates/game/page.raffles.view.tpl"
+ ],
+ "astroraffle_prize_item": [
+  "styles/templates/game/page.raffles.view.tpl"
+ ],
+ "astroraffle_prize_line": [
+  "styles/templates/game/page.raffles.default.tpl"
+ ],
+ "astroraffle_row": [
+  "styles/templates/game/page.raffles.default.tpl"
+ ],
+ "astroraffle_ticket_head": [
+  "styles/templates/game/page.raffles.misboletos.tpl"
+ ],
+ "astrorap_card_head": [
+  "styles/templates/game/shared.mission.raport.tpl"
+ ],
+ "astrorap_side": [
+  "styles/templates/game/shared.mission.raport.tpl"
+ ],
+ "astroreg_captcha_row": [
+  "styles/templates/login/page.register.default.tpl"
+ ],
+ "astroreg_checkbox": [
+  "styles/templates/login/page.register.default.tpl"
+ ],
+ "astrores_officer": [
+  "styles/templates/game/page.resources.default.tpl"
+ ],
+ "astrores_store_lbl": [
+  "styles/templates/game/page.resources.default.tpl"
+ ],
+ "astrores_total_chip": [
+  "styles/templates/game/page.resources.default.tpl"
+ ],
+ "astros_avatar_btns": [
+  "styles/templates/game/page.settings.default.tpl"
+ ],
+ "astros_card_t": [
+  "styles/templates/game/page.settings.default.tpl"
+ ],
+ "astros_row": [
+  "styles/templates/game/page.settings.default.tpl"
+ ],
+ "astroshopadmin_checkbox_row": [
+  "styles/templates/adm/shopAdminPage.tpl"
+ ],
+ "astroshopadmin_field": [
+  "styles/templates/adm/shopAdminPage.tpl"
+ ],
+ "astrosop_hero_icon": [
+  "styles/templates/game/page.soporte.default.tpl"
+ ],
+ "astrosop_hilo": [
+  "styles/templates/game/page.soporte.default.tpl"
+ ],
+ "astrosop_list": [
+  "styles/templates/game/page.soporte.default.tpl"
+ ],
+ "astrosop_tab": [
+  "styles/templates/game/page.soporte.default.tpl"
+ ],
+ "astrosrch_section_title": [
+  "styles/templates/game/page.search.default.tpl"
+ ],
+ "astrostat_filter": [
+  "styles/templates/game/page.statistics.default.tpl"
+ ],
+ "astrosup_hilo": [
+  "styles/templates/adm/supportAdminPage.tpl"
+ ],
+ "astrosupa_header_left": [
+  "styles/templates/adm/soporteAdminPage.tpl"
+ ],
+ "astrosupa_icon": [
+  "styles/templates/adm/soporteAdminPage.tpl"
+ ],
+ "astrosupa_stat_emoji": [
+  "styles/templates/adm/soporteAdminPage.tpl"
+ ],
+ "astrosupa_stat_nombre": [
+  "styles/templates/adm/soporteAdminPage.tpl"
+ ],
+ "astrosupa_stat_top": [
+  "styles/templates/adm/soporteAdminPage.tpl"
+ ],
+ "astrosupa_tab": [
+  "styles/templates/adm/soporteAdminPage.tpl"
+ ],
+ "astrotask_card": [
+  "styles/templates/game/page.tasks.default.tpl"
+ ],
+ "astrotask_tabs": [
+  "styles/templates/game/page.tasks.default.tpl"
+ ],
+ "astrotech_req": [
+  "styles/templates/game/page.techTree.default.tpl"
+ ],
+ "astrotech_row_head": [
+  "styles/templates/game/page.techTree.default.tpl"
+ ],
+ "astrotkc_form_row": [
+  "styles/templates/game/page.ticket.create.tpl"
+ ],
+ "astrotopo_control_item": [
+  "styles/templates/game/page.minijuegotopo.default.tpl"
+ ],
+ "astrotopo_tier_row": [
+  "styles/templates/game/page.minijuegotopo.default.tpl"
+ ],
+ "astrotourney_participant": [
+  "styles/templates/game/page.tourney.default.tpl"
+ ],
+ "astrotourney_prize_item": [
+  "styles/templates/game/page.tourney.default.tpl"
+ ],
+ "astrotourney_prize_medal": [
+  "styles/templates/game/page.tourney.default.tpl"
+ ],
+ "astrotourney_prize_mo": [
+  "styles/templates/game/page.tourney.default.tpl"
+ ],
+ "astrovip_benefit_item": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrovip_daily_box": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrovip_lr_item": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrovip_lr_title": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrovip_next_reward": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrovip_plan": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrovip_plan_row": [
+  "styles/templates/game/page.vip.default.tpl"
+ ],
+ "astrowallet_title": [
+  "styles/templates/game/page.wallet.withdrawwar.tpl"
+ ],
+ "astrowar_hist_list": [
+  "styles/templates/game/page.war.history.tpl"
+ ],
+ "astrowar_rank_filters": [
+  "styles/templates/game/page.war.ranking.tpl"
+ ],
+ "astrowar_report_rounds": [
+  "styles/templates/game/page.war.report.tpl"
+ ],
+ "astw_hero_icon": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "astw_msg": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "astw_progress": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "astw_rankrow": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "astw_reset": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "astw_sq": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "astw_title": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "avatar_info_row": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "avatar_menu_head": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "avatar_menu_info": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "bastionBalanceBar": [
+  "styles/templates/game/page.pve.bastion.tpl"
+ ],
+ "bastionEntryModeBox": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "bastionTab": [
+  "styles/templates/game/page.pve.bastion.tpl"
+ ],
+ "bell_panel_item": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "bell_panel_list": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "blk-list": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "blk-row": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "blk-row-left": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "boa_card": [
+  "styles/templates/adm/boostersAdminPage.tpl"
+ ],
+ "boa_card_check": [
+  "styles/templates/adm/boostersAdminPage.tpl"
+ ],
+ "bossBalanceBar": [
+  "styles/templates/game/page.pve.boss.tpl"
+ ],
+ "bossEntryModeBox": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "box-border": [
+  "styles/templates/login/page.index.default.tpl"
+ ],
+ "bp_ico": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "brand": [
+  "styles/templates/game/page.shop.default.tpl",
+  "styles/templates/game/page.warshop.default.tpl"
+ ],
+ "cf-turnstile": [
+  "styles/templates/login/page.register.default.tpl"
+ ],
+ "cn_box_container": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "cn_buff_banner": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "cn_climate_container": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "cn_climate_section_title": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "cn_hist_row": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "cp_cell": [
+  "styles/templates/game/page.cueva.partida.tpl"
+ ],
+ "cp_letra": [
+  "styles/templates/game/page.cueva.partida.tpl"
+ ],
+ "cp_title": [
+  "styles/templates/game/page.cueva.ajedrez.tpl",
+  "styles/templates/game/page.cueva.partida.tpl"
+ ],
+ "cueva_card_header": [
+  "styles/templates/game/page.cueva.flota.tpl"
+ ],
+ "cueva_input_group": [
+  "styles/templates/game/page.cueva.flota.tpl"
+ ],
+ "cueva_sfx_btn": [
+  "styles/templates/game/page.cueva.ajedrez.tpl",
+  "styles/templates/game/page.cueva.flota.tpl",
+  "styles/templates/game/page.cueva.partida.tpl"
+ ],
+ "cueva_titulo": [
+  "styles/templates/game/page.cueva.flota.tpl"
+ ],
+ "dsc-beta-card": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc-btn": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc-btn-beta": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc-btn-sec": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc-card": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc-nota-final": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc-req-grid": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc_beta_head": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "dsc_req_title": [
+  "styles/templates/game/page.descargas.default.tpl"
+ ],
+ "ev_card": [
+  "styles/templates/game/page.events.default.tpl",
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_card_header": [
+  "styles/templates/game/page.events.default.tpl",
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_hist_row": [
+  "styles/templates/game/page.events.default.tpl"
+ ],
+ "ev_input_group": [
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_progress_info": [
+  "styles/templates/game/page.events.default.tpl",
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_progress_wrap": [
+  "styles/templates/game/page.events.default.tpl",
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_reward_box": [
+  "styles/templates/game/page.events.default.tpl",
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_section_title": [
+  "styles/templates/game/page.events.default.tpl",
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_tab_btn": [
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "ev_tabs": [
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "eva_actions_row": [
+  "styles/templates/adm/eventsAdminPage.tpl"
+ ],
+ "eva_field": [
+  "styles/templates/adm/eventsAdminPage.tpl"
+ ],
+ "fleet-header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "fleet-radar": [
+  "styles/templates/game/page.fleetTable.default.tpl",
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "fp_bonus": [
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "fp_card_header": [
+  "styles/templates/game/page.faction.default.tpl"
+ ],
+ "game_logo": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "hub_card": [
+  "styles/templates/game/page.cueva.hub.tpl"
+ ],
+ "hub_title": [
+  "styles/templates/game/page.cueva.hub.tpl"
+ ],
+ "imp_m_head": [
+  "styles/templates/game/page.improvements.default.tpl"
+ ],
+ "imp_pick_row": [
+  "styles/templates/game/page.improvements.default.tpl"
+ ],
+ "info": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "iso_body": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "iso_card": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "iso_sec_title": [
+  "styles/templates/game/page.containers.default.tpl"
+ ],
+ "lbl": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "lockmark": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "logo_emblem": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "main_list_left": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "main_list_right": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "menu_content_full": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "menu_header": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "menu_tabs": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "msec": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "msec_body": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "msec_direct": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "msec_head": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "msg-avatar": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-body": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-empty": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-header": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-item": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-modal": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-modal-actions": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-modal-bg": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-reader": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-reader-actions": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-reader-top": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-tabs": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-title-icon": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "msg-wrapper": [
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "name": [
+  "styles/templates/game/page.resources.default.tpl"
+ ],
+ "nexus-actions": [
+  "styles/templates/game/page.buildings.default.tpl",
+  "styles/templates/game/page.research.default.tpl",
+  "styles/templates/game/page.shipyard.default.tpl"
+ ],
+ "nexus-card": [
+  "styles/templates/game/page.buildings.default.tpl",
+  "styles/templates/game/page.research.default.tpl",
+  "styles/templates/game/page.shipyard.default.tpl"
+ ],
+ "nexus-content": [
+  "styles/templates/game/page.buildings.default.tpl",
+  "styles/templates/game/page.research.default.tpl",
+  "styles/templates/game/page.shipyard.default.tpl"
+ ],
+ "nexus-cost-item": [
+  "styles/templates/game/page.buildings.default.tpl",
+  "styles/templates/game/page.research.default.tpl",
+  "styles/templates/game/page.shipyard.default.tpl"
+ ],
+ "nexus-input-row": [
+  "styles/templates/game/page.shipyard.default.tpl"
+ ],
+ "nexus-time": [
+  "styles/templates/game/page.buildings.default.tpl",
+  "styles/templates/game/page.research.default.tpl",
+  "styles/templates/game/page.shipyard.default.tpl"
+ ],
+ "okmark": [
+  "styles/templates/game/page.alliancetalent.default.tpl"
+ ],
+ "online_wrap": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "open": [
+  "styles/templates/game/footer.tpl",
+  "styles/templates/game/main.navigation.tpl",
+  "styles/templates/game/page.messages.default.tpl"
+ ],
+ "ov_ev_card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_ev_footer": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_ev_header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_events_title": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_lot_card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_lot_footer": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_lot_header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_lottery_title": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pve_card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pve_footer": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pve_header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pve_title": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pvp_card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pvp_footer": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pvp_header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_pvp_title": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_raf_card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_raf_footer": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_raf_header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "ov_raffles_title": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "pips": [
+  "styles/templates/game/page.racetalent.default.tpl"
+ ],
+ "planet-node": [
+  "styles/templates/game/page.fleetTable.default.tpl",
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "planet_menu": [
+  "styles/templates/game/main.navigation_header.tpl"
+ ],
+ "pvpToggle_label": [
+  "styles/templates/adm/pvpAdminPage.tpl"
+ ],
+ "queue-requeue": [
+  "styles/templates/game/page.buildings.default.tpl",
+  "styles/templates/game/page.research.default.tpl"
+ ],
+ "radar-track-container": [
+  "styles/templates/game/page.fleetTable.default.tpl",
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "res-box": [
+  "styles/templates/game/main.topnav.tpl"
+ ],
+ "res-icon": [
+  "styles/templates/game/main.topnav.tpl"
+ ],
+ "res-top": [
+  "styles/templates/game/main.topnav.tpl"
+ ],
+ "rewardsRadioRow": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "rf-card-title": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-code-box": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-list": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-list-icon": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-list-item": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-referrer": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-reward-header": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-reward-item": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rf-title": [
+  "styles/templates/game/page.referral.default.tpl"
+ ],
+ "rn-avatar": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-chart-times": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-dep-calc-row": [
+  "styles/templates/game/page.wallet.deposit.tpl",
+  "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+  "styles/templates/game/page.wallet.withdraw_qvapay.tpl"
+ ],
+ "rn-dep-flow-list": [
+  "styles/templates/game/page.wallet.deposit.tpl"
+ ],
+ "rn-dep-input-group": [
+  "styles/templates/game/page.wallet.deposit.tpl",
+  "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+  "styles/templates/game/page.wallet.withdraw_qvapay.tpl"
+ ],
+ "rn-dep-input-suffix": [
+  "styles/templates/game/page.wallet.deposit.tpl",
+  "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+  "styles/templates/game/page.wallet.withdraw_qvapay.tpl"
+ ],
+ "rn-dep-tab": [
+  "styles/templates/game/page.wallet.deposit.tpl",
+  "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+  "styles/templates/game/page.wallet.withdraw_qvapay.tpl"
+ ],
+ "rn-dep-title": [
+  "styles/templates/game/page.wallet.deposit.tpl",
+  "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+  "styles/templates/game/page.wallet.withdraw_qvapay.tpl"
+ ],
+ "rn-header-actions": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-main": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-opcion-card": [
+  "styles/templates/game/page.wallet.elegir_retiro.tpl"
+ ],
+ "rn-panel-title": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-sidebar": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-sol-list": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-sol-right": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rn-tabs": [
+  "styles/templates/game/page.wallet.default.tpl"
+ ],
+ "rp_bonus": [
+  "styles/templates/game/page.race.default.tpl",
+  "styles/templates/game/page.racefaction.default.tpl"
+ ],
+ "rp_card_header": [
+  "styles/templates/game/page.race.default.tpl",
+  "styles/templates/game/page.racefaction.default.tpl"
+ ],
+ "rt_img_box": [
+  "styles/templates/game/page.resourcetrader.default.tpl"
+ ],
+ "rt_input_row": [
+  "styles/templates/game/page.resourcetrader.default.tpl"
+ ],
+ "rt_pago_box": [
+  "styles/templates/game/page.resourcetrader.default.tpl"
+ ],
+ "rt_val_item": [
+  "styles/templates/game/page.resourcetrader.default.tpl"
+ ],
+ "rtln_hero_icon": [
+  "styles/templates/game/page.racetalent.default.tpl"
+ ],
+ "rtln_msg": [
+  "styles/templates/game/page.racetalent.default.tpl"
+ ],
+ "rtln_sq": [
+  "styles/templates/game/page.racetalent.default.tpl"
+ ],
+ "rtln_title": [
+  "styles/templates/game/page.racetalent.default.tpl"
+ ],
+ "scheduleToggleLabel": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "sellcard": [
+  "styles/templates/game/page.improvements.default.tpl"
+ ],
+ "shopcard": [
+  "styles/templates/game/page.improvements.default.tpl"
+ ],
+ "stat_item": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "stat_row": [
+  "styles/templates/game/page.improvements.default.tpl"
+ ],
+ "stats_row": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "status": [
+  "styles/templates/game/footer.tpl"
+ ],
+ "tab_content": [
+  "styles/templates/game/main.navigation.tpl"
+ ],
+ "title-group": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "tooltip-row": [
+  "styles/templates/game/page.fleetTable.default.tpl",
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "tplCard": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "tplCardActions": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "tplShipRow": [
+  "styles/templates/adm/pveAdminPage.tpl"
+ ],
+ "traveler-container": [
+  "styles/templates/game/page.fleetTable.default.tpl",
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "trn_toggle_row": [
+  "styles/templates/adm/tourneyAdminPage.tpl"
+ ],
+ "tut-card-ico": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-dots": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-foot": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-foto": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-h2": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-head": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-orb": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-plan-n": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-plan-step": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-plan-t": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-res": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "tut-res-ico": [
+  "styles/templates/game/page.tutorial.default.tpl"
+ ],
+ "uc-stat-row": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "uc-stats": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "upanel": [
+  "styles/templates/game/page.improvements.default.tpl"
+ ],
+ "uxn_age": [
+  "styles/templates/login/page.index.default.tpl"
+ ],
+ "uxn_flex_container": [
+  "styles/templates/login/page.index.default.tpl"
+ ],
+ "uxn_stat": [
+  "styles/templates/login/page.index.default.tpl"
+ ],
+ "uxn_val": [
+  "styles/templates/login/page.index.default.tpl"
+ ],
+ "wallet-ajuste_input_group": [
+  "styles/templates/game/page.wallet.ajuste.tpl"
+ ],
+ "wallet-ajuste_input_suffix": [
+  "styles/templates/game/page.wallet.ajuste.tpl"
+ ],
+ "wallet-audit-header": [
+  "styles/templates/game/page.wallet.admin.tpl"
+ ],
+ "wallet-breakdown-row": [
+  "styles/templates/game/page.wallet.withdraw.tpl"
+ ],
+ "wallet-input-group": [
+  "styles/templates/game/page.wallet.admin.tpl",
+  "styles/templates/game/page.wallet.withdraw.tpl"
+ ],
+ "wallet-input-suffix": [
+  "styles/templates/game/page.wallet.admin.tpl",
+  "styles/templates/game/page.wallet.withdraw.tpl"
+ ],
+ "wallet-tab": [
+  "styles/templates/game/page.wallet.admin.tpl"
+ ],
+ "wallet-transf_input_group": [
+  "styles/templates/game/page.wallet.transfer.tpl"
+ ],
+ "wallet-transf_input_suffix": [
+  "styles/templates/game/page.wallet.transfer.tpl"
+ ],
+ "wallet-withdraw-detail": [
+  "styles/templates/game/page.wallet.admin.tpl"
+ ],
+ "waveRow": [
+  "styles/templates/game/page.pve.bastion.tpl"
+ ],
+ "ws-pbody": [
+  "styles/templates/game/page.shop.default.tpl",
+  "styles/templates/game/page.warshop.default.tpl"
+ ],
+ "ws-prod": [
+  "styles/templates/game/page.shop.default.tpl",
+  "styles/templates/game/page.warshop.default.tpl"
+ ],
+ "ws-shophead": [
+  "styles/templates/game/page.shop.default.tpl",
+  "styles/templates/game/page.warshop.default.tpl"
+ ],
+ "xb_close": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-action-card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-action-content": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-card-header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-clima-alert": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-clima-block": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-clima-header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-clima-info": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-clima-predict": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-layout": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-main": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-planet-body": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-planet-card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-planet-header": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-sidebar": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-stat-item": [
+  "styles/templates/game/page.overview.default.tpl"
+ ],
+ "xnova-user-card": [
+  "styles/templates/game/page.overview.default.tpl"
+ ]
+}

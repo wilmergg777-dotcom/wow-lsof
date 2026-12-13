@@ -25,7 +25,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 {include file="overall_header.tpl"}
 <div id="content">
 	<form action="" method="POST">
-    <table style="width:569px;margin-top:30px;">
+    <table style="width:100%;max-width:569px;margin-top:30px;">
 		<tr>
             <th>{$LNG.adm_login}</th>
         </tr>

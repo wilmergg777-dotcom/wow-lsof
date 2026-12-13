@@ -77,3 +77,15 @@
 /* ---------- Formularios viejos envueltos ---------- */
 #content .war3d-wrap form { color: #cbd5e1 }
 #content .war3d-wrap label { color: #8fa3c8 }
+
+/* ---------- v7.55: botones dentro de tarjetas en tablet/movil ----------
+   En 769-1024 las tarjetas .w3d-card quedan estrechas (sidebar a la
+   izquierda) y un boton .w3d-btn con texto largo desbordaba 4-10px la
+   tarjeta y la pagina. Que el texto pueda partirse y el boton encaje. */
+@media (max-width: 1024px) {
+  .war3d-wrap .w3d-btn, .war3d-wrap button[class*="btn"], .war3d-wrap a[class*="btn"] {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}

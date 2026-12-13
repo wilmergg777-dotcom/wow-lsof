@@ -1,0 +1,2610 @@
+{
+ "wide_classes": {
+  "ast_ev_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/asteroidEventsAdminPage.tpl"
+   ],
+   "sel": [
+    ".ast_ev_wrap"
+   ]
+  },
+  "astrerc_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.records.default.tpl"
+   ],
+   "sel": [
+    ".astrerc_panel"
+   ]
+  },
+  "astro-dl-container": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.downloads.default.tpl"
+   ],
+   "sel": [
+    ".astro-dl-container"
+   ]
+  },
+  "astro_wb_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/weekendBoostAdminPage.tpl"
+   ],
+   "sel": [
+    ".astro_wb_wrap"
+   ]
+  },
+  "astroach_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.tasks.achievements.tpl"
+   ],
+   "sel": [
+    ".astroach_wrap"
+   ]
+  },
+  "astroalada_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.detailApply.tpl"
+   ],
+   "sel": [
+    ".astroalada_panel"
+   ]
+  },
+  "astroalama_panel": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.mangeApply.tpl"
+   ],
+   "sel": [
+    ".astroalama_panel"
+   ]
+  },
+  "astroalao_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.overview.tpl"
+   ],
+   "sel": [
+    ".astroalao_panel"
+   ]
+  },
+  "astroalap_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.permissions.tpl",
+    "styles/templates/game/page.alliance.apply.tpl"
+   ],
+   "sel": [
+    ".astroalap_panel"
+   ]
+  },
+  "astroalat_panel": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.transfer.tpl"
+   ],
+   "sel": [
+    ".astroalat_panel"
+   ]
+  },
+  "astroalaw_panel": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.applyWait.tpl"
+   ],
+   "sel": [
+    ".astroalaw_panel"
+   ]
+  },
+  "astroalc_panel": {
+   "w": [
+    600
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.create.tpl"
+   ],
+   "sel": [
+    ".astroalc_panel"
+   ]
+  },
+  "astroalci_panel": {
+   "w": [
+    620
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.circular.tpl"
+   ],
+   "sel": [
+    ".astroalci_panel"
+   ]
+  },
+  "astroalcs_panel": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.createSelection.tpl"
+   ],
+   "sel": [
+    ".astroalcs_panel"
+   ]
+  },
+  "astroaldc_panel": {
+   "w": [
+    620
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.diplomacy.create.tpl"
+   ],
+   "sel": [
+    ".astroaldc_panel"
+   ]
+  },
+  "astroaldi_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.diplomacy.default.tpl"
+   ],
+   "sel": [
+    ".astroaldi_panel"
+   ]
+  },
+  "astroalh_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.home.tpl"
+   ],
+   "sel": [
+    ".astroalh_panel"
+   ]
+  },
+  "astroali_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.info.tpl"
+   ],
+   "sel": [
+    ".astroali_panel"
+   ]
+  },
+  "astroalm_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.admin.members.tpl"
+   ],
+   "sel": [
+    ".astroalm_panel"
+   ]
+  },
+  "astroalml_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.memberList.tpl"
+   ],
+   "sel": [
+    ".astroalml_panel"
+   ]
+  },
+  "astroalsrch_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliance.search.tpl"
+   ],
+   "sel": [
+    ".astroalsrch_panel"
+   ]
+  },
+  "astroban_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.banList.default.tpl"
+   ],
+   "sel": [
+    ".astroban_panel"
+   ]
+  },
+  "astrobank_": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliancebank.default.tpl"
+   ],
+   "sel": [
+    ".astrobank_"
+   ]
+  },
+  "astrobans_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.banList.default.tpl"
+   ],
+   "sel": [
+    ".astrobans_panel"
+   ]
+  },
+  "astrobs_panel": {
+   "w": [
+    1050
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.battleSimulator.default.tpl"
+   ],
+   "sel": [
+    ".astrobs_panel"
+   ]
+  },
+  "astrobud_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.buddyList.default.tpl"
+   ],
+   "sel": [
+    ".astrobud_panel"
+   ]
+  },
+  "astrobug_wrap": {
+   "w": [
+    900,
+    1000,
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.bugreport.default.tpl",
+    "styles/templates/game/page.bugreport.new.tpl",
+    "styles/templates/game/page.bugreport.newform.tpl",
+    "styles/templates/game/page.bugreport.ver.tpl"
+   ],
+   "sel": [
+    ".astrobug_wrap"
+   ]
+  },
+  "astrobuga_modal_content": {
+   "w": [
+    500
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/bugreportAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrobuga_modal_content"
+   ]
+  },
+  "astrobuga_wrap": {
+   "w": [
+    1300
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/bugreportAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrobuga_wrap"
+   ]
+  },
+  "astrobugl_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.buglist.default.tpl"
+   ],
+   "sel": [
+    ".astrobugl_wrap"
+   ]
+  },
+  "astrochat_panel": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.chat.default.tpl"
+   ],
+   "sel": [
+    ".astrochat_panel"
+   ]
+  },
+  "astrochg_wrap": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.changelog.default.tpl"
+   ],
+   "sel": [
+    ".astrochg_wrap"
+   ]
+  },
+  "astrocrash_wrap": {
+   "w": [
+    960
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.minijuegocrash.default.tpl"
+   ],
+   "sel": [
+    ".astrocrash_wrap"
+   ]
+  },
+  "astrocross_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.crossmarket.default.tpl"
+   ],
+   "sel": [
+    ".astrocross_wrap"
+   ]
+  },
+  "astrocrossa_wrap": {
+   "w": [
+    1200
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/crossmarketAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrocrossa_wrap"
+   ]
+  },
+  "astrodisc_wrap": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.disclamer.default.tpl"
+   ],
+   "sel": [
+    ".astrodisc_wrap"
+   ]
+  },
+  "astroemp_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.empire.default.tpl"
+   ],
+   "sel": [
+    ".astroemp_panel"
+   ]
+  },
+  "astroerr_install_main": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/error_message_body.tpl"
+   ],
+   "sel": [
+    ".astroerr_install_main"
+   ]
+  },
+  "astroerr_wrap": {
+   "w": [
+    600,
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/error_message_body.tpl",
+    "styles/templates/game/error.default.tpl",
+    "styles/templates/login/error.default.tpl"
+   ],
+   "sel": [
+    ".astroerr_wrap"
+   ]
+  },
+  "astrofs2_panel": {
+   "w": [
+    620
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.fleetStep2.default.tpl"
+   ],
+   "sel": [
+    ".astrofs2_panel"
+   ]
+  },
+  "astrofs3_panel": {
+   "w": [
+    620
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.fleetStep3.default.tpl"
+   ],
+   "sel": [
+    ".astrofs3_panel"
+   ]
+  },
+  "astrofs_panel": {
+   "w": [
+    620
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.fleetStep1.default.tpl"
+   ],
+   "sel": [
+    ".astrofs_panel"
+   ]
+  },
+  "astroft_container": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.fleettools.default.tpl"
+   ],
+   "sel": [
+    ".astroft_container"
+   ]
+  },
+  "astroft_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.fleetDealer.default.tpl"
+   ],
+   "sel": [
+    ".astroft_panel"
+   ]
+  },
+  "astroftbl_panel": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.fleetTable.default.tpl"
+   ],
+   "sel": [
+    ".astroftbl_panel"
+   ]
+  },
+  "astrogames_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/gamesAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrogames_wrap"
+   ]
+  },
+  "astrogx_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.galaxy.clasico.tpl"
+   ],
+   "sel": [
+    ".astrogx_panel"
+   ]
+  },
+  "astroimp2_container": {
+   "w": [
+    1180
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.improvements.default.tpl"
+   ],
+   "sel": [
+    ".astroimp2_container"
+   ]
+  },
+  "astroimpa_card": {
+   "w": [
+    480
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/improvementsAdminPage.tpl"
+   ],
+   "sel": [
+    ".astroimpa_card"
+   ]
+  },
+  "astroimpa_container": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/improvementsAdminPage.tpl"
+   ],
+   "sel": [
+    ".astroimpa_container"
+   ]
+  },
+  "astroinfopop_box": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.information.default.tpl"
+   ],
+   "sel": [
+    ".astroinfopop_box"
+   ]
+  },
+  "astroins_acc_table": {
+   "w": [
+    360
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_acc.tpl"
+   ],
+   "sel": [
+    ".astroins_acc_table input[type=\"text\"],\n.astroins_acc_table input[type"
+   ]
+  },
+  "astroins_doupd_box": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_doupdate.tpl"
+   ],
+   "sel": [
+    ".astroins_doupd_box"
+   ]
+  },
+  "astroins_form_table": {
+   "w": [
+    360
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_form.tpl"
+   ],
+   "sel": [
+    ".astroins_form_table input[type=\"text\"],\n.astroins_form_table input[ty"
+   ]
+  },
+  "astroins_step4_box": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_step4.tpl"
+   ],
+   "sel": [
+    ".astroins_step4_box"
+   ]
+  },
+  "astroins_step5_box": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_step5.tpl"
+   ],
+   "sel": [
+    ".astroins_step5_box"
+   ]
+  },
+  "astroins_step8_box": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_step8.tpl"
+   ],
+   "sel": [
+    ".astroins_step8_box"
+   ]
+  },
+  "astroins_step8err_box": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/install/ins_step8error.tpl"
+   ],
+   "sel": [
+    ".astroins_step8err_box"
+   ]
+  },
+  "astrolost_wrap": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.lostPassword.default.tpl"
+   ],
+   "sel": [
+    ".astrolost_wrap"
+   ]
+  },
+  "astrolot_wrap": {
+   "w": [
+    900,
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.lottery.default.tpl",
+    "styles/templates/game/page.lottery.history.tpl",
+    "styles/templates/game/page.lottery.mytickets.tpl"
+   ],
+   "sel": [
+    ".astrolot_wrap"
+   ]
+  },
+  "astromkt_form": {
+   "w": [
+    640
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.market.default.tpl"
+   ],
+   "sel": [
+    ".astromkt_form"
+   ]
+  },
+  "astromkt_panel": {
+   "w": [
+    1240
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.market.default.tpl"
+   ],
+   "sel": [
+    ".astromkt_panel"
+   ]
+  },
+  "astromod_panel": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/ModulePage.tpl"
+   ],
+   "sel": [
+    ".astromod_panel"
+   ]
+  },
+  "astromod_wrap": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/ModulePage.tpl"
+   ],
+   "sel": [
+    ".astromod_wrap"
+   ]
+  },
+  "astronavidad_board": {
+   "w": [
+    540
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.minijuegonavidad.default.tpl"
+   ],
+   "sel": [
+    ".astronavidad_board"
+   ]
+  },
+  "astronavidad_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.minijuegonavidad.default.tpl"
+   ],
+   "sel": [
+    ".astronavidad_wrap"
+   ]
+  },
+  "astronews_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.news.default.tpl"
+   ],
+   "sel": [
+    ".astronews_wrap"
+   ]
+  },
+  "astront_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.notes.default.tpl"
+   ],
+   "sel": [
+    ".astront_panel"
+   ]
+  },
+  "astrontd_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.notes.detail.tpl"
+   ],
+   "sel": [
+    ".astrontd_panel"
+   ]
+  },
+  "astroofc_main_panel": {
+   "w": [
+    1400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.officier.default.tpl"
+   ],
+   "sel": [
+    ".astroofc_main_panel"
+   ]
+  },
+  "astropac_wrap": {
+   "w": [
+    960
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.minijuegopachinko.default.tpl"
+   ],
+   "sel": [
+    ".astropac_wrap"
+   ]
+  },
+  "astropl_card": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.planet.default.tpl"
+   ],
+   "sel": [
+    ".astropl_card"
+   ]
+  },
+  "astropve_balance_bar": {
+   "w": [
+    900,
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.achievements.tpl",
+    "styles/templates/game/page.pve.acsSetup.tpl",
+    "styles/templates/game/page.pve.default.tpl"
+   ],
+   "sel": [
+    ".astropve_balance_bar"
+   ]
+  },
+  "astropve_empires": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.empire.tpl"
+   ],
+   "sel": [
+    ".astropve_empires"
+   ]
+  },
+  "astropve_events_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.default.tpl"
+   ],
+   "sel": [
+    ".astropve_events_wrap"
+   ]
+  },
+  "astropve_info": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.achievements.tpl",
+    "styles/templates/game/page.pve.acsSetup.tpl"
+   ],
+   "sel": [
+    ".astropve_info"
+   ]
+  },
+  "astropve_invites": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.empire.tpl"
+   ],
+   "sel": [
+    ".astropve_invites"
+   ]
+  },
+  "astropve_msg": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.default.tpl",
+    "styles/templates/game/page.pve.empire.tpl"
+   ],
+   "sel": [
+    ".astropve_msg"
+   ]
+  },
+  "astropve_nav_back": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.empire.tpl"
+   ],
+   "sel": [
+    ".astropve_nav_back"
+   ]
+  },
+  "astropve_rewards": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.default.tpl"
+   ],
+   "sel": [
+    ".astropve_rewards"
+   ]
+  },
+  "astropve_section": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.achievements.tpl",
+    "styles/templates/game/page.pve.acsSetup.tpl"
+   ],
+   "sel": [
+    ".astropve_section"
+   ]
+  },
+  "astropve_stats_grid": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.achievements.tpl"
+   ],
+   "sel": [
+    ".astropve_stats_grid"
+   ]
+  },
+  "astropve_tabs": {
+   "w": [
+    900,
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.achievements.tpl",
+    "styles/templates/game/page.pve.acsSetup.tpl",
+    "styles/templates/game/page.pve.default.tpl",
+    "styles/templates/game/page.pve.empire.tpl"
+   ],
+   "sel": [
+    ".astropve_tabs"
+   ]
+  },
+  "astropve_target": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.acsSetup.tpl"
+   ],
+   "sel": [
+    ".astropve_target"
+   ]
+  },
+  "astropvp_ach_grid": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.achievements.tpl"
+   ],
+   "sel": [
+    ".astropvp_ach_grid"
+   ]
+  },
+  "astropvp_ach_summary_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.achievements.tpl"
+   ],
+   "sel": [
+    ".astropvp_ach_summary_wrap"
+   ]
+  },
+  "astropvp_ach_tabs": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.achievements.tpl"
+   ],
+   "sel": [
+    ".astropvp_ach_tabs"
+   ]
+  },
+  "astropvp_arena_action_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arena.view.tpl"
+   ],
+   "sel": [
+    ".astropvp_arena_action_wrap"
+   ]
+  },
+  "astropvp_arena_back_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arena.view.tpl"
+   ],
+   "sel": [
+    ".astropvp_arena_back_wrap"
+   ]
+  },
+  "astropvp_arena_info_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arena.view.tpl"
+   ],
+   "sel": [
+    ".astropvp_arena_info_panel"
+   ]
+  },
+  "astropvp_arena_players_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arena.view.tpl"
+   ],
+   "sel": [
+    ".astropvp_arena_players_panel"
+   ]
+  },
+  "astropvp_balance_box": {
+   "w": [
+    600,
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.achievements.tpl",
+    "styles/templates/game/page.pvp.arena.view.tpl",
+    "styles/templates/game/page.pvp.arenas.create.tpl",
+    "styles/templates/game/page.pvp.arenas.tpl",
+    "styles/templates/game/page.pvp.history.tpl",
+    "styles/templates/game/page.pvp.profile.tpl",
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_balance_box"
+   ]
+  },
+  "astropvp_cards_grid": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.default.tpl"
+   ],
+   "sel": [
+    ".astropvp_cards_grid"
+   ]
+  },
+  "astropvp_create_panel": {
+   "w": [
+    600
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arenas.create.tpl"
+   ],
+   "sel": [
+    ".astropvp_create_panel"
+   ]
+  },
+  "astropvp_create_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arenas.tpl"
+   ],
+   "sel": [
+    ".astropvp_create_wrap"
+   ]
+  },
+  "astropvp_flash": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arenas.tpl"
+   ],
+   "sel": [
+    ".astropvp_flash"
+   ]
+  },
+  "astropvp_hist_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.history.tpl"
+   ],
+   "sel": [
+    ".astropvp_hist_panel"
+   ]
+  },
+  "astropvp_hist_tabs": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.history.tpl"
+   ],
+   "sel": [
+    ".astropvp_hist_tabs"
+   ]
+  },
+  "astropvp_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arenas.tpl"
+   ],
+   "sel": [
+    ".astropvp_panel"
+   ]
+  },
+  "astropvp_prof_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.profile.tpl"
+   ],
+   "sel": [
+    ".astropvp_prof_panel"
+   ]
+  },
+  "astropvp_prof_tabs": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.profile.tpl"
+   ],
+   "sel": [
+    ".astropvp_prof_tabs"
+   ]
+  },
+  "astropvp_stats_box": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.default.tpl"
+   ],
+   "sel": [
+    ".astropvp_stats_box"
+   ]
+  },
+  "astropvp_tabs": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.arenas.tpl",
+    "styles/templates/game/page.pvp.default.tpl"
+   ],
+   "sel": [
+    ".astropvp_tabs"
+   ]
+  },
+  "astropvp_tour_ally_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_ally_panel"
+   ]
+  },
+  "astropvp_tour_empty": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_empty"
+   ]
+  },
+  "astropvp_tour_flash": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_flash"
+   ]
+  },
+  "astropvp_tour_info_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_info_panel"
+   ]
+  },
+  "astropvp_tour_notice": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_notice"
+   ]
+  },
+  "astropvp_tour_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_panel"
+   ]
+  },
+  "astropvp_tour_register_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_register_wrap"
+   ]
+  },
+  "astropvp_tour_tabs": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pvp.tournaments.tpl"
+   ],
+   "sel": [
+    ".astropvp_tour_tabs"
+   ]
+  },
+  "astroraffle_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.raffles.default.tpl",
+    "styles/templates/game/page.raffles.misboletos.tpl",
+    "styles/templates/game/page.raffles.view.tpl"
+   ],
+   "sel": [
+    ".astroraffle_wrap"
+   ]
+  },
+  "astrorap_balance": {
+   "w": [
+    620
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/shared.mission.raport.tpl"
+   ],
+   "sel": [
+    ".astrorap_balance"
+   ]
+  },
+  "astrorap_moon_box": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/shared.mission.raport.tpl"
+   ],
+   "sel": [
+    ".astrorap_moon_box"
+   ]
+  },
+  "astrorap_result": {
+   "w": [
+    680
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/shared.mission.raport.tpl"
+   ],
+   "sel": [
+    ".astrorap_result"
+   ]
+  },
+  "astrorap_stats_grid": {
+   "w": [
+    820
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/shared.mission.raport.tpl"
+   ],
+   "sel": [
+    ".astrorap_stats_grid"
+   ]
+  },
+  "astrorap_wrap": {
+   "w": [
+    980
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/shared.mission.raport.tpl"
+   ],
+   "sel": [
+    ".astrorap_wrap"
+   ]
+  },
+  "astroreg_wrap": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.register.default.tpl"
+   ],
+   "sel": [
+    ".astroreg_wrap"
+   ]
+  },
+  "astrorl_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.rules.default.tpl"
+   ],
+   "sel": [
+    ".astrorl_panel"
+   ]
+  },
+  "astrorp_wrap": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/info.redirectPost.tpl"
+   ],
+   "sel": [
+    ".astrorp_wrap"
+   ]
+  },
+  "astros_wrap": {
+   "w": [
+    640
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.settings.default.tpl"
+   ],
+   "sel": [
+    ".astros_wrap"
+   ]
+  },
+  "astroscr_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.screens.default.tpl"
+   ],
+   "sel": [
+    ".astroscr_wrap"
+   ]
+  },
+  "astroshopadmin_wrap": {
+   "w": [
+    1200
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/shopAdminPage.tpl"
+   ],
+   "sel": [
+    ".astroshopadmin_wrap"
+   ]
+  },
+  "astrosop_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.soporte.default.tpl"
+   ],
+   "sel": [
+    ".astrosop_wrap"
+   ]
+  },
+  "astrosrch_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.search.default.tpl"
+   ],
+   "sel": [
+    ".astrosrch_panel"
+   ]
+  },
+  "astrostat_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.statistics.default.tpl"
+   ],
+   "sel": [
+    ".astrostat_panel"
+   ]
+  },
+  "astrosuga_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/sugerenciaAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrosuga_wrap"
+   ]
+  },
+  "astrosup_wrap": {
+   "w": [
+    1150
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/supportAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrosup_wrap"
+   ]
+  },
+  "astrosupa_wrap": {
+   "w": [
+    1400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/soporteAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrosupa_wrap"
+   ]
+  },
+  "astrotask_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.tasks.default.tpl"
+   ],
+   "sel": [
+    ".astrotask_wrap"
+   ]
+  },
+  "astrotk_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.ticket.default.tpl"
+   ],
+   "sel": [
+    ".astrotk_panel"
+   ]
+  },
+  "astrotka_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/page.ticket.default.tpl"
+   ],
+   "sel": [
+    ".astrotka_wrap"
+   ]
+  },
+  "astrotkb_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.battleHall.default.tpl"
+   ],
+   "sel": [
+    ".astrotkb_panel"
+   ]
+  },
+  "astrotkbs_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.battleHall.default.tpl"
+   ],
+   "sel": [
+    ".astrotkbs_panel"
+   ]
+  },
+  "astrotkc_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.ticket.create.tpl"
+   ],
+   "sel": [
+    ".astrotkc_panel"
+   ]
+  },
+  "astrotkca_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/page.ticket.create.tpl"
+   ],
+   "sel": [
+    ".astrotkca_wrap"
+   ]
+  },
+  "astrotkv_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.ticket.view.tpl"
+   ],
+   "sel": [
+    ".astrotkv_panel"
+   ]
+  },
+  "astrotkva_wrap": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/page.ticket.view.tpl"
+   ],
+   "sel": [
+    ".astrotkva_wrap"
+   ]
+  },
+  "astrotopo_board": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.minijuegotopo.default.tpl"
+   ],
+   "sel": [
+    ".astrotopo_board"
+   ]
+  },
+  "astrotopo_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.minijuegotopo.default.tpl"
+   ],
+   "sel": [
+    ".astrotopo_wrap"
+   ]
+  },
+  "astrotourney_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.tourney.default.tpl"
+   ],
+   "sel": [
+    ".astrotourney_wrap"
+   ]
+  },
+  "astrovip_msg": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.vip.default.tpl"
+   ],
+   "sel": [
+    ".astrovip_msg"
+   ]
+  },
+  "astrovip_panel": {
+   "w": [
+    1150
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.vip.default.tpl"
+   ],
+   "sel": [
+    ".astrovip_panel"
+   ]
+  },
+  "astrowalad_panel": {
+   "w": [
+    800,
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.admin.tpl",
+    "styles/templates/game/page.wallet.admin.verRetiro.tpl"
+   ],
+   "sel": [
+    ".astrowalad_panel"
+   ]
+  },
+  "astrowalbnk_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.setbankdata.tpl"
+   ],
+   "sel": [
+    ".astrowalbnk_panel"
+   ]
+  },
+  "astrowallet_panel": {
+   "w": [
+    700
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.withdrawwar.tpl"
+   ],
+   "sel": [
+    ".astrowallet_panel"
+   ]
+  },
+  "astrowallet_wrap": {
+   "w": [
+    750
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.withdrawwar.tpl"
+   ],
+   "sel": [
+    ".astrowallet_wrap"
+   ]
+  },
+  "astrowalsol_modal": {
+   "w": [
+    480
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.solicitud.tpl"
+   ],
+   "sel": [
+    ".astrowalsol_modal"
+   ]
+  },
+  "astrowalsol_panel": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.solicitud.tpl"
+   ],
+   "sel": [
+    ".astrowalsol_panel"
+   ]
+  },
+  "astrowar_panel": {
+   "w": [
+    920
+   ],
+   "minw": [
+    750
+   ],
+   "tpls": [
+    "styles/templates/game/page.war.default.tpl"
+   ],
+   "sel": [
+    ".astrowar_panel"
+   ]
+  },
+  "astrowar_wrap": {
+   "w": [
+    950,
+    980
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.war.default.tpl"
+   ],
+   "sel": [
+    ".astrowar_wrap"
+   ]
+  },
+  "astrowara_panel": {
+   "w": [],
+   "minw": [
+    750
+   ],
+   "tpls": [
+    "styles/templates/adm/warAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrowara_panel"
+   ]
+  },
+  "astrowara_wrap": {
+   "w": [
+    950
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/warAdminPage.tpl"
+   ],
+   "sel": [
+    ".astrowara_wrap"
+   ]
+  },
+  "astw_wrap": {
+   "w": [
+    1180
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.alliancetalent.default.tpl"
+   ],
+   "sel": [
+    ".astw_wrap"
+   ]
+  },
+  "bastionBtnBig": {
+   "w": [
+    400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.bastion.tpl"
+   ],
+   "sel": [
+    ".bastionBtnBig"
+   ]
+  },
+  "boa_input": {
+   "w": [
+    400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/boostersAdminPage.tpl"
+   ],
+   "sel": [
+    ".boa_select,\n.boa_input"
+   ]
+  },
+  "boa_select": {
+   "w": [
+    400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/boostersAdminPage.tpl"
+   ],
+   "sel": [
+    ".boa_select,\n.boa_input"
+   ]
+  },
+  "boa_wrap": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/boostersAdminPage.tpl"
+   ],
+   "sel": [
+    ".boa_wrap"
+   ]
+  },
+  "bossBtnBig": {
+   "w": [
+    400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.boss.tpl"
+   ],
+   "sel": [
+    ".bossBtnBig"
+   ]
+  },
+  "box-border": {
+   "w": [
+    400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.index.default.tpl"
+   ],
+   "sel": [
+    ".uxn_flex_container .box-border"
+   ]
+  },
+  "box-inner-content-center": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/layout.normal.tpl",
+    "styles/templates/login/layout.normal.tpl"
+   ],
+   "sel": [
+    "body:not(#index) td.box-inner-content-center"
+   ]
+  },
+  "clima_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/climasAdminPage.tpl"
+   ],
+   "sel": [
+    ".clima_wrap"
+   ]
+  },
+  "cn_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.containers.default.tpl"
+   ],
+   "sel": [
+    ".cn_wrap"
+   ]
+  },
+  "content": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/ShowReferralRewardsPage.tpl"
+   ],
+   "sel": [
+    ".content"
+   ]
+  },
+  "content_page": {
+   "w": [
+    700,
+    900,
+    1300
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/MessageList.tpl",
+    "styles/templates/adm/SendMessagesPage.tpl",
+    "styles/templates/game/page.alliance.admin.rename.name.tpl",
+    "styles/templates/game/page.alliance.admin.rename.tag.tpl",
+    "styles/templates/game/page.questions.default.tpl",
+    "styles/templates/game/page.questions.single.tpl"
+   ],
+   "sel": [
+    ".content_page"
+   ]
+  },
+  "cp_box_tablero": {
+   "w": [
+    560
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.cueva.ajedrez.tpl"
+   ],
+   "sel": [
+    ".cp_box_tablero"
+   ]
+  },
+  "cp_grid": {
+   "w": [
+    430
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.cueva.partida.tpl"
+   ],
+   "sel": [
+    ".cp_grid"
+   ]
+  },
+  "cp_mov_box": {
+   "w": [
+    800
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.cueva.ajedrez.tpl"
+   ],
+   "sel": [
+    ".cp_mov_box"
+   ]
+  },
+  "cp_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.cueva.ajedrez.tpl",
+    "styles/templates/game/page.cueva.partida.tpl"
+   ],
+   "sel": [
+    ".cp_wrap"
+   ]
+  },
+  "cueva-wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/cueva_lobby.tpl"
+   ],
+   "sel": [
+    ".cueva-wrap"
+   ]
+  },
+  "cueva_table": {
+   "w": [],
+   "minw": [
+    480
+   ],
+   "tpls": [
+    "styles/templates/game/page.cueva.flota.tpl"
+   ],
+   "sel": [
+    ".cueva_table"
+   ]
+  },
+  "cueva_wrap": {
+   "w": [
+    1200
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.cueva.flota.tpl"
+   ],
+   "sel": [
+    ".cueva_wrap"
+   ]
+  },
+  "dsc_wrap": {
+   "w": [
+    1050
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.descargas.default.tpl"
+   ],
+   "sel": [
+    ".dsc_wrap"
+   ]
+  },
+  "ev_wrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.events.default.tpl",
+    "styles/templates/game/page.faction.default.tpl"
+   ],
+   "sel": [
+    ".ev_wrap"
+   ]
+  },
+  "eva_wrap": {
+   "w": [
+    1300
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/eventsAdminPage.tpl"
+   ],
+   "sel": [
+    ".eva_wrap"
+   ]
+  },
+  "hub_wrap": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.cueva.hub.tpl"
+   ],
+   "sel": [
+    ".hub_wrap"
+   ]
+  },
+  "msg-list": {
+   "w": [
+    380
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.messages.default.tpl"
+   ],
+   "sel": [
+    ".msg-list"
+   ]
+  },
+  "msg-modal": {
+   "w": [
+    520
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.messages.default.tpl"
+   ],
+   "sel": [
+    ".msg-modal"
+   ]
+  },
+  "msg-wrapper": {
+   "w": [
+    1180
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.messages.default.tpl"
+   ],
+   "sel": [
+    ".msg-wrapper"
+   ]
+  },
+  "pveAdminWrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/pveAdminPage.tpl"
+   ],
+   "sel": [
+    ".pveAdminWrap"
+   ]
+  },
+  "pveBastionWrap": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.bastion.tpl"
+   ],
+   "sel": [
+    ".pveBastionWrap"
+   ]
+  },
+  "pveBossWrap": {
+   "w": [
+    1000
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.pve.boss.tpl"
+   ],
+   "sel": [
+    ".pveBossWrap"
+   ]
+  },
+  "pvpAdminWrap": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/pvpAdminPage.tpl"
+   ],
+   "sel": [
+    ".pvpAdminWrap"
+   ]
+  },
+  "rf-wrapper": {
+   "w": [
+    1100
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.referral.default.tpl"
+   ],
+   "sel": [
+    ".rf-wrapper"
+   ]
+  },
+  "rn-dep-wrapper": {
+   "w": [
+    900
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.deposit.tpl",
+    "styles/templates/game/page.wallet.deposit_qvapay.tpl",
+    "styles/templates/game/page.wallet.withdraw_qvapay.tpl"
+   ],
+   "sel": [
+    ".rn-dep-wrapper"
+   ]
+  },
+  "rn-elegir-wrapper": {
+   "w": [
+    800
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.elegir_retiro.tpl"
+   ],
+   "sel": [
+    ".rn-elegir-wrapper"
+   ]
+  },
+  "rn-opcion-card": {
+   "w": [
+    350
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.elegir_retiro.tpl"
+   ],
+   "sel": [
+    ".rn-opcion-card"
+   ]
+  },
+  "rp_wrap": {
+   "w": [
+    1200
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.race.default.tpl",
+    "styles/templates/game/page.racefaction.default.tpl"
+   ],
+   "sel": [
+    ".rp_wrap"
+   ]
+  },
+  "rt_panel": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.resourcetrader.default.tpl"
+   ],
+   "sel": [
+    ".rt_panel"
+   ]
+  },
+  "rtln_wrap": {
+   "w": [
+    1180
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.racetalent.default.tpl"
+   ],
+   "sel": [
+    ".rtln_wrap"
+   ]
+  },
+  "trn_wrap": {
+   "w": [
+    1280
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/tourneyAdminPage.tpl"
+   ],
+   "sel": [
+    ".trn_wrap"
+   ]
+  },
+  "uxn_flex_container": {
+   "w": [
+    400,
+    1350
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.index.default.tpl"
+   ],
+   "sel": [
+    ".uxn_flex_container",
+    ".uxn_flex_container .box-border"
+   ]
+  },
+  "uxn_intro_strip": {
+   "w": [
+    800
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.index.default.tpl"
+   ],
+   "sel": [
+    ".uxn_intro_strip"
+   ]
+  },
+  "uxn_statusbar": {
+   "w": [
+    800
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/login/page.index.default.tpl"
+   ],
+   "sel": [
+    ".uxn_statusbar"
+   ]
+  },
+  "w3d-arena-inline": {
+   "w": [
+    640
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.war.default.tpl"
+   ],
+   "sel": [
+    ".w3d-arena-inline"
+   ]
+  },
+  "wallet-admin-wrapper": {
+   "w": [
+    1050
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.admin.tpl"
+   ],
+   "sel": [
+    ".wallet-admin-wrapper"
+   ]
+  },
+  "wallet-ajuste_wrapper": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.ajuste.tpl"
+   ],
+   "sel": [
+    ".wallet-ajuste_wrapper"
+   ]
+  },
+  "wallet-input-group": {
+   "w": [
+    350
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.admin.tpl"
+   ],
+   "sel": [
+    ".wallet-input-group"
+   ]
+  },
+  "wallet-modal": {
+   "w": [
+    450
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.admin.tpl"
+   ],
+   "sel": [
+    ".wallet-modal"
+   ]
+  },
+  "wallet-transf_wrapper": {
+   "w": [
+    720
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.transfer.tpl"
+   ],
+   "sel": [
+    ".wallet-transf_wrapper"
+   ]
+  },
+  "wallet-wrapper": {
+   "w": [
+    950
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.wallet.history.tpl",
+    "styles/templates/game/page.wallet.withdraw.tpl"
+   ],
+   "sel": [
+    ".wallet-wrapper"
+   ]
+  },
+  "wcfg_wrap": {
+   "w": [
+    1180
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/adm/warConfigAdminPage.tpl"
+   ],
+   "sel": [
+    ".wcfg_wrap"
+   ]
+  },
+  "ws-shop": {
+   "w": [
+    1080
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.shop.default.tpl",
+    "styles/templates/game/page.warshop.default.tpl"
+   ],
+   "sel": [
+    ".ws-shop"
+   ]
+  },
+  "xnova-wrapper": {
+   "w": [
+    1400
+   ],
+   "minw": [],
+   "tpls": [
+    "styles/templates/game/page.overview.default.tpl"
+   ],
+   "sel": [
+    ".xnova-wrapper"
+   ]
+  }
+ },
+ "markup_widths": [
+  [
+   "styles/templates/adm/ActivePage.tpl",
+   "attr",
+   450,
+   "ocation.reload(); \t\t}); \t\treturn false; \t} </script> <table width=\"450\"> <tr> \t<th colspan="
+  ],
+  [
+   "styles/templates/adm/FacebookPage.tpl",
+   "attr",
+   519,
+   "header.tpl\"} <center> <form action=\"\" method=\"post\"> <table width=\"519\" cellpadding=\"2\" cel"
+  ],
+  [
+   "styles/templates/adm/LoginPage.tpl",
+   "w",
+   569,
+   "style=\"width:569px;margin-top:30px;\""
+  ],
+  [
+   "styles/templates/adm/ModulePage.tpl",
+   "attr",
+   500,
+   " <div class=\"astromod_panel\"> <table class=\"astromod_table\" width=\"500\"> <tr>     <th colsp"
+  ],
+  [
+   "styles/templates/adm/MultiIPs.tpl",
+   "w",
+   960,
+   "style=\"width:960px\""
+  ],
+  [
+   "styles/templates/adm/NewsPage.tpl",
+   "attr",
+   450,
+   "ubmit}\"></td> </tr> </table> </form> {/if}{/nocache} <table width=\"450\"> <tr> \t<th colspan="
+  ],
+  [
+   "styles/templates/adm/PassEncripterPage.tpl",
+   "attr",
+   768,
+   "header.tpl\"} <center> <form method=\"post\" action=\"\"> <table width=\"768\"> <tr> \t<th colspan="
+  ],
+  [
+   "styles/templates/adm/TeamspeakPage.tpl",
+   "attr",
+   519,
+   "st\"> <input type=\"hidden\" name=\"opt_save\" value=\"1\"> <table width=\"519\" cellpadding=\"2\" cel"
+  ],
+  [
+   "styles/templates/game/page.bugtrack.default.tpl",
+   "minw",
+   424,
+   "style=\"min-width:424px;width:60%;\""
+  ],
+  [
+   "styles/templates/game/page.minijuegocrash.default.tpl",
+   "attr",
+   560,
+   "    <canvas id=\"astrocrashCanvas\" class=\"astrocrash_canvas\" width=\"560\" height=\"300\"></canv"
+  ],
+  [
+   "styles/templates/game/page.minijuegopachinko.default.tpl",
+   "attr",
+   560,
+   "rd\"> \t\t\t<canvas id=\"astropacCanvas\" class=\"astropac_canvas\" width=\"560\" height=\"520\"></canv"
+  ],
+  [
+   "styles/templates/game/page.trader.default.tpl",
+   "w",
+   519,
+   "style=\"width:519px;\""
+  ],
+  [
+   "styles/templates/game/page.trader.default.tpl",
+   "w",
+   519,
+   "style=\"width:519px;\""
+  ],
+  [
+   "styles/templates/game/shared.mission.raport.tpl",
+   "w",
+   680,
+   "style=\"margin: 10px auto 20px; padding: 12px; background: linear-gradient(135deg, rgba(15,30,50,0.9)"
+  ],
+  [
+   "styles/templates/game/shared.mission.raport.tpl",
+   "w",
+   720,
+   "style=\"max-width:720px; margin:12px auto; padding:12px 16px; background:rgba(10,25,45,0.65); border:"
+  ],
+  [
+   "styles/templates/game/shared.mission.raport.tpl",
+   "w",
+   720,
+   "style=\"max-width:720px; margin:14px auto; text-align:center;\""
+  ],
+  [
+   "styles/templates/install/ins_header.tpl",
+   "attr",
+   960,
+   "tooltip\" class=\"tip\"></div> <div><p>&nbsp;</p></div> <table width=\"960\"> <tr> \t<th colspan="
+  ]
+ ]
+}

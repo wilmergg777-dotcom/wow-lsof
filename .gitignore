@@ -74,3 +74,17 @@ composer.phar
 .vscode/settings.json
 de/mc4.apk
 de/mc4.apk
+
+# ─── v7.55: artefactos generados del harness de auditoria movil ───
+# (regenerables con scripts/gen_harness_movil.py; se versionan los
+#  generadores, los JSON de datos y manifest.json, no los 287 HTML)
+scripts/auditoria_movil/*
+!scripts/auditoria_movil/manifest.json
+scripts/resultados/
+
+# skills locales del agente (herramientas, no son del juego)
+.agents/
+.claude/
+agent/
+data/skills/
+skills-lock.json

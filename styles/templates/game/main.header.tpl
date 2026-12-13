@@ -45,6 +45,8 @@
 	     ═══════════════════════════════════════════ -->
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/fontawesome-free-5.0.6/fontawesome-free-5.0.6/web-fonts-with-css/css/fontawesome-all.min.css?v={$REV}">
 	<link rel="stylesheet" type="text/css" href="./styles/resource/css/ingame/astroio-ui.css?v={$REV}">
+	<link rel="stylesheet" type="text/css" href="./styles/resource/css/ingame/movil-override.css?v={$REV}">
+	<!-- v7.55: override movil/tablet SIEMPRE el ultimo de la cadena -->
 	<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
 
 	<!-- ═══════════════════════════════════════════════

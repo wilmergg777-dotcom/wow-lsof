@@ -77,6 +77,7 @@
 	   el fondo real del login son las capas .login-background */
 	html { background-image: none !important; background: #000 !important; }
 	</style>
+	<link rel="stylesheet" type="text/css" href="./styles/resource/css/ingame/movil-override.css?v={$REV}">
 </head>
 <body id="{$smarty.get.page|default:'overview'|escape}" class="{$bodyclass} login">
 
