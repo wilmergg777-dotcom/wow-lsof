@@ -21,7 +21,7 @@
 	{* v3.5 (petición del propietario): la vista del celular debe ser IDÉNTICA a la de PC.
 	   Ancho fijo 1024 en vez de device-width: el teléfono carga el interfaz completo
 	   de PC escalado a la pantalla (zoom con los dedos para acercar). *}
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	{* v3.6 (petición antigua): el celular veia el interfaz de PC escalado a 1024. *}
 	{* v7.19: la APP (UA AstroIOMobile) ya NO se forzaba a 1024. *}
 	{* v7.40 (petición del propietario): TODOS los navegadores móviles (Chrome del

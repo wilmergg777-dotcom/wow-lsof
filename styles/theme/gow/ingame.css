@@ -33,9 +33,17 @@ input[type="radio"] {
         background-color:transparent;
 }
 
-a:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  a:hover {
         color: #9e9e9e;
         text-decoration:none
+}
+
+
 }
 
 table,td,th {
@@ -80,12 +88,31 @@ th, .ui-widget-header {
         text-align:left
 }
 
-th a:hover, .ui-widget-header a:hover, #menu a:hover  {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  th a:hover,
+.ui-widget-header a:hover,
+#menu a:hover {
         color:#FFF;
 }
 
-th a:hover, .ui-widget-header a:hover {
+
+}
+
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  th a:hover,
+.ui-widget-header a:hover {
         text-decoration:underline;
+}
+
+
 }
 
 select {
@@ -448,8 +475,16 @@ select {
         background: rgba(13, 16, 20, 0.95);
 }
 
-#menu a:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #menu a:hover {
         background: #212428;
+}
+
+
 }
 
 .menu-head a {
@@ -771,6 +806,7 @@ body#menu {
         margin: 0 !important;
         padding: 0 !important;
         min-height: 100vh !important;
+        min-height: 100svh !important;
 }
 
 /* ===== ADMIN: altura completa SOLO dentro de body#menu ===== */
@@ -779,6 +815,7 @@ body#menu #leftmenu {
         padding: 0 !important;
         margin: 0 !important;
         min-height: 100vh !important;
+        min-height: 100svh !important;
         box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5) !important;
 }
 
@@ -834,10 +871,18 @@ body#menu #leftmenu {
         font-weight: 700 !important;
 }
 
-#leftmenu ul#menu li > a[href="javascript:void(0);"]:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #leftmenu ul#menu li > a[href="javascript:void(0);"]:hover {
         background: linear-gradient(135deg, #0066cc, #0099ff) !important;
         box-shadow: 0 0 20px rgba(0, 204, 255, 0.5) !important;
         border-left-color: #00e0ff !important;
+}
+
+
 }
 
 /* ============================================================ */
@@ -873,8 +918,12 @@ body#menu #leftmenu {
         transition: transform 0.25s ease !important;
 }
 
-/* Hover de enlaces normales */
-#leftmenu ul#menu li > a:not([href="javascript:void(0);"]):hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #leftmenu ul#menu li > a:not([href="javascript:void(0);"]):hover {
         background: linear-gradient(135deg, #0066cc, #0099ff) !important;
         color: #ffffff !important;
         border-color: #00ccff !important;
@@ -882,8 +931,19 @@ body#menu #leftmenu {
         transform: translateX(3px) !important;
 }
 
-#leftmenu ul#menu li > a:not([href="javascript:void(0);"]):hover::before {
+
+}
+
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #leftmenu ul#menu li > a:not([href="javascript:void(0);"]):hover::before {
         transform: scaleY(1) !important;
+}
+
+
 }
 
 /* ============================================================ */
@@ -920,8 +980,13 @@ body#menu #leftmenu {
         background: linear-gradient(180deg, #0066cc, #00ccff);
         border-radius: 4px;
 }
-#leftmenu::-webkit-scrollbar-thumb:hover {
+
+@media (hover: hover) and (pointer: fine) {
+
+  #leftmenu::-webkit-scrollbar-thumb:hover {
         background: linear-gradient(180deg, #00ccff, #00e0ff);
+}
+
 }
 
 /* ============================================================== */
@@ -943,9 +1008,14 @@ body#menu #leftmenu {
         filter: grayscale(85%);
         transition: all 0.3s ease;
 }
-.astrogx_table tbody tr.darkened:hover td {
+
+@media (hover: hover) and (pointer: fine) {
+
+  .astrogx_table tbody tr.darkened:hover td {
         opacity: 0.75;
         filter: grayscale(30%);
+}
+
 }
 
 /* 2. Parpadeo ROJO (Ataque / Misiles) */
@@ -1123,4 +1193,48 @@ body#menu #leftmenu {
 /* Oculto en escritorio */
 #astroio-mobile-toggle {
         display: none;
+}
+
+/* ============================================================== */
+/* === ASTROIO — MOBILE-NATIVE BASELINE (skill emilkowalski) ==== */
+/* Capa de plataforma: tap, zoom, scroll y areas seguras.         */
+/* ============================================================== */
+html {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+}
+html, body {
+        overscroll-behavior: none;
+}
+button, a, [role="button"], input[type="submit"], input[type="button"],
+input[type="reset"], select, label[for] {
+        touch-action: manipulation;
+}
+button, [role="button"], input[type="submit"], input[type="button"],
+input[type="reset"] {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+}
+/* iOS hace zoom si el input baja de 16px; solo en puntero grueso (movil) */
+@media (pointer: coarse) {
+        input, textarea, select {
+                font-size: 16px !important;
+        }
+}
+/* Presion nativa: respuesta inmediata al tocar (feedback en :active) */
+button:active, input[type="submit"]:active, input[type="button"]:active,
+input[type="reset"]:active {
+        filter: brightness(0.82);
+        transition: filter 100ms ease-out;
+}
+/* Areas seguras (notch/barra home) solo en pantallas moviles */
+@media screen and (max-width: 768px) {
+        #main_header {
+                padding-top: calc(5px + env(safe-area-inset-top, 0px)) !important;
+        }
+        body {
+                padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+        }
 }

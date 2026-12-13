@@ -1,0 +1,78 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.54 — BASELINE MOBILE-NATIVE EN LA VISTA MOVIL
+               (capa de plataforma: tap, zoom, scroll, areas seguras,
+               hover pegajoso) + verificacion con Playwright
+(13/12/2026)
+════════════════════════════════════════════════════════════════════
+
+A) QUE SE HIZO
+   Aplicacion del baseline "mobile-native" (filosofia Emil Kowalski,
+   skills instalados con npx skills add emilkowalski/skills) a la capa
+   de plataforma de la vista movil: un puñado de lineas CSS/meta que
+   separan "una web en el navegador" de algo que se siente nativo.
+   NO cambia diseno ni logica: el interfaz queda identico en PC.
+
+B) LOS 9 FIXES APLICADOS
+   1. FLASH AZUL/GRIS AL TOCAR: falta -webkit-tap-highlight-color.
+      Ahora html { -webkit-tap-highlight-color: transparent } y el
+      feedback de presion lo dan los :active (fix 8), no el navegador.
+   2. HOVER PEGAJOSO: el touch no tiene hover y el navegador finge uno:
+      el primer tap deja el :hover puesto hasta tocar otro lado.
+      TODAS las reglas :hover de los CSS globales (boilerplate, main,
+      all, astroio-ui, ingame del tema gow: 38 reglas) y de la cabecera
+      persistente main.navigation_header.tpl (17 reglas) quedan dentro
+      de @media (hover: hover) and (pointer: fine): en movil NO aplican
+      y en PC aplican IGUAL que antes. Si un selector compartia lista
+      con otros sin hover, se dividió (2 casos).
+   3. ZOOM DE iOS EN INPUTS: Safari amplía la página al enfocar un
+      input con fuente < 16px (el juego usaba 10px). Ahora, SOLO con
+      puntero grueso (@media (pointer: coarse)), input/textarea/select
+      pasan a 16px. En PC siguen en su tamaño exacto de siempre.
+   4. RETRASO DE TAP: button, a, [role=button], submit/reset y select
+      llevan touch-action: manipulation (sin espera de doble-tap).
+   5. LONG-PRESS SELECCIONA EL TEXTO DEL BOTON: button y controles
+      llevan user-select: none + -webkit-touch-callout: none. El texto
+      de contenido (coordenadas, informes) sigue seleccionable.
+   6. PULL-TO-REFRESH QUE SECUESTRA EL SCROLL: html, body
+      { overscroll-behavior: none } (es un juego, no un documento).
+   7. ALTO DEL VIEWPORT: los min-height 100vh de body/html del tema
+      ganaban la barra de URL; ahora con fallback 100vh + 100svh.
+   8. FEEDBACK DE PRESION NATIVO: :active en botones/submit
+      (brightness 0.82, 100ms ease-out): responde al APRETAR, no al
+      soltar, como un boton nativo.
+   9. AREAS SEGURAS (notch/barra home): viewport-fit=cover en los
+      viewport meta del juego y del login + theme-color en el login;
+      en <=768px #main_header gana padding-top env(safe-area-inset-top)
+      y el body padding-bottom calc(90px + env(safe-area-inset-bottom)).
+
+C) ARCHIVOS TOCADOS
+   - styles/resource/css/base/boilerplate.css   (2 reglas gated)
+   - styles/resource/css/ingame/main.css        (5 reglas gated)
+   - styles/resource/css/ingame/all.css         (0 directas; revisado)
+   - styles/resource/css/ingame/astroio-ui.css  (15 reglas gated)
+   - styles/theme/gow/ingame.css                (9 gated + baseline + svh)
+   - styles/templates/game/main.navigation_header.tpl (17 gated, 1 split)
+   - styles/templates/game/main.header.tpl  (viewport-fit=cover)
+   - styles/templates/login/main.header.tpl (viewport-fit=cover + theme-color)
+   - scripts/movil_harness.html + scripts/movil_check.js (harness)
+   - scripts/aplicar_mobile_native.py (el script que aplica el gate)
+   Sin SQL. Sin PHP. Sin cambios de plantillas de pagina.
+
+D) VERIFICACION (Playwright 1.57, Chromium, CSS REALES del juego)
+   Harness con el DOM de cabecera/menu/contenido y la misma cadena de
+   CSS que main.header.tpl. Antes -> Despues:
+   - tap-highlight movil: rgba(51,181,229,.4) -> transparente
+   - overscroll: auto -> none
+   - touch-action en boton: auto -> manipulation
+   - user-select en boton: auto -> none
+   - font-size input movil (pointer grueso): 10px -> 16px (PC: 10px intacto)
+   - reglas :hover gated: 0 -> 31; libres: 31 -> 0
+   - overflow horizontal 390/360/1440: ninguno (intacto)
+   - 0 errores de JS; capturas en scripts/resultados/ (antes y despues)
+
+E) LO QUE FALTA PROBAR EN HARDWARE (no reproducible en emulacion)
+   - Presion en :active en un telefono real (iOS/Android).
+   - safe-area real con notch (APK/standalone) en iPhone con notch.
+   - Zoom de iOS al enfocar inputs: requiere Safari real.
+   Segun el skill: "la emulacion no reproduce sticky hover, tap delay,
+   overscroll, safe areas ni teclado": confirmar en el telefono.

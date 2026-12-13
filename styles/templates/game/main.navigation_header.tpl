@@ -44,13 +44,21 @@
         border: 1px solid transparent !important;
 }
 
-#main_header .main_list_left a:hover,
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header .main_list_left a:hover,
 #main_header .main_list_right a:hover {
         color: #00e0ff !important;
         background: rgba(0, 200, 255, 0.15) !important;
         box-shadow: 0 0 12px rgba(0, 200, 255, 0.3) !important;
         border-color: rgba(0, 200, 255, 0.35) !important;
         transform: translateY(-2px) !important;
+}
+
+
 }
 
 /* ===== BOTÓN DE VERSIÓN ===== */
@@ -67,10 +75,18 @@
         -webkit-backdrop-filter: blur(4px) !important;
 }
 
-#main_header .main_list_left a[href*="changelog"]:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header .main_list_left a[href*="changelog"]:hover {
         background: linear-gradient(135deg, rgba(0, 204, 102, 0.95), rgba(0, 255, 136, 0.95)) !important;
         box-shadow: 0 0 14px rgba(0, 255, 136, 0.6) !important;
         color: #fff !important;
+}
+
+
 }
 
 /* ===== BOTÓN LOGOUT (ROJO) ===== */
@@ -78,11 +94,19 @@
         color: #ff6688 !important;
 }
 
-#main_header a[href*="logout"]:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header a[href*="logout"]:hover {
         color: #ff4488 !important;
         background: rgba(255, 68, 136, 0.15) !important;
         box-shadow: 0 0 12px rgba(255, 68, 136, 0.4) !important;
         border-color: rgba(255, 68, 136, 0.45) !important;
+}
+
+
 }
 
 /* ===== SELECTOR DE PLANETA ===== */
@@ -107,12 +131,27 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
 }
 
-#main_header #planetSelector:hover,
+
+
 #main_header #planetSelector:focus {
         background: rgba(0, 200, 255, 0.20) !important;
         box-shadow: 0 0 14px rgba(0, 200, 255, 0.5) !important;
         outline: none !important;
         color: #00ffff !important;
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header #planetSelector:hover {
+        background: rgba(0, 200, 255, 0.20) !important;
+        box-shadow: 0 0 14px rgba(0, 200, 255, 0.5) !important;
+        outline: none !important;
+        color: #00ffff !important;
+}
+
+
 }
 
 #main_header #planetSelector option {
@@ -127,9 +166,17 @@
         text-decoration: none !important;
 }
 
-#main_header > a[href*="cp="]:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header > a[href*="cp="]:hover {
         color: #66ffff !important;
         text-shadow: 0 0 12px rgba(0, 224, 255, 0.7) !important;
+}
+
+
 }
 
 #main_header > a[href*="cp="] i {
@@ -221,7 +268,12 @@
         transition: background .2s ease !important;
         position: relative !important;
 }
-.bell_panel_item:hover { background: rgba(0, 212, 255, 0.07) !important; text-decoration: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  .bell_panel_item:hover { background: rgba(0, 212, 255, 0.07) !important; text-decoration: none !important; }
+
+}
 .bell_panel_item .bp_ico {
         width: 30px !important; height: 30px !important;
         border-radius: 8px !important;
@@ -284,7 +336,12 @@
         text-decoration: none !important;
         transition: background .2s ease !important;
 }
-.bell_panel_all:hover { background: rgba(0, 212, 255, 0.08) !important; color: #fff !important; text-decoration: none !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  .bell_panel_all:hover { background: rgba(0, 212, 255, 0.08) !important; color: #fff !important; text-decoration: none !important; }
+
+}
 
 /* ===== ICONO PVP EN HEADER ===== */
 #main_header .header_pvp_icon {
@@ -301,12 +358,20 @@
         text-decoration: none !important;
 }
 
-#main_header .header_pvp_icon:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header .header_pvp_icon:hover {
         color: #ffffff !important;
         background: rgba(255, 50, 50, 0.3) !important;
         box-shadow: 0 0 12px rgba(255, 50, 50, 0.6) !important;
         border-color: #ff4444 !important;
         transform: translateY(-2px) !important;
+}
+
+
 }
 
 #main_header .header_pvp_badge {
@@ -369,12 +434,20 @@
         text-decoration: none !important;
 }
 
-#main_header .header_tourney_icon:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  #main_header .header_tourney_icon:hover {
         color: #ffe0a0 !important;
         background: rgba(255, 180, 0, 0.15) !important;
         box-shadow: 0 0 12px rgba(255, 200, 50, 0.5) !important;
         border-color: rgba(255, 200, 50, 0.5) !important;
         transform: translateY(-2px) !important;
+}
+
+
 }
 
 #main_header .header_tourney_icon i {
@@ -395,12 +468,17 @@
         transition: all 0.25s ease !important;
         text-decoration: none !important;
 }
-#main_header .header_download_icon:hover {
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header .header_download_icon:hover {
         color: #ffffff !important;
         background: rgba(0, 224, 255, 0.2) !important;
         box-shadow: 0 0 12px rgba(0, 224, 255, 0.5) !important;
         border-color: rgba(0, 224, 255, 0.5) !important;
         transform: translateY(-2px) !important;
+}
+
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -424,10 +502,15 @@
         font-weight: 700 !important;
         text-decoration: none !important;
 }
-#main_header .main_list_right a.bug_direct:hover {
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header .main_list_right a.bug_direct:hover {
         background: rgba(0, 204, 255, 0.12) !important;
         color: #ffffff !important;
         border-color: #00e0ff !important;
+}
+
 }
 #main_header .main_list_right a.bug_direct svg { width: 14px !important; height: 14px !important; }
 
@@ -444,10 +527,15 @@
         color: #7fdcff !important;
         text-decoration: none !important;
 }
-#main_header .main_list_right li.astroio_bell_wrap > a.astroio_bell:hover {
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header .main_list_right li.astroio_bell_wrap > a.astroio_bell:hover {
         background: rgba(0, 204, 255, 0.12) !important;
         color: #ffffff !important;
         border-color: #00e0ff !important;
+}
+
 }
 #main_header .main_list_right li.astroio_bell_wrap > a.astroio_bell svg { width: 14px !important; height: 14px !important; }
 
@@ -465,7 +553,12 @@
     font-family: inherit !important;
     transition: border-color .15s ease, background .15s ease !important;
 }
-.planet_pill:hover { border-color: rgba(0, 240, 255, .55) !important; background: rgba(18, 28, 52, .92) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  .planet_pill:hover { border-color: rgba(0, 240, 255, .55) !important; background: rgba(18, 28, 52, .92) !important; }
+
+}
 .apball { width: 24px !important; height: 24px !important; flex: 0 0 auto !important; display: block !important; }
 .apball.mini { width: 18px !important; height: 18px !important; }
 .planet_pill_info b { display: block !important; font-size: 12.5px !important; line-height: 1.18 !important; font-weight: 800 !important; color: #e6f0ff !important; white-space: nowrap !important; }
@@ -500,7 +593,12 @@
     text-align: left !important;
     border: 1px solid transparent !important;
 }
-#main_header .planet_menu a:hover { background: rgba(0, 240, 255, .08) !important; color: #e6f0ff !important; border-color: rgba(0, 240, 255, .25) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header .planet_menu a:hover { background: rgba(0, 240, 255, .08) !important; color: #e6f0ff !important; border-color: rgba(0, 240, 255, .25) !important; }
+
+}
 #main_header .planet_menu a.current { background: rgba(0, 240, 255, .12) !important; color: #ffffff !important; border-color: rgba(0, 240, 255, .35) !important; }
 .planet_menu .pl_name { flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
 .planet_menu .pl_coord { flex: 0 0 auto !important; color: #7ee9ff !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .04em !important; }
@@ -551,11 +649,26 @@
 #main_header a.comm_link { display: inline-flex !important; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; padding: 0 !important; transition: all .25s ease !important; border: 1px solid transparent !important; }
 #main_header a.comm_link svg { width: 16px; height: 16px; }
 #main_header a.comm_whatsapp { color: #25D366 !important; }
-#main_header a.comm_whatsapp:hover { color: #fff !important; background: rgba(37, 211, 102, 0.25) !important; border-color: #25D366 !important; box-shadow: 0 0 12px rgba(37, 211, 102, 0.5) !important; transform: translateY(-2px) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header a.comm_whatsapp:hover { color: #fff !important; background: rgba(37, 211, 102, 0.25) !important; border-color: #25D366 !important; box-shadow: 0 0 12px rgba(37, 211, 102, 0.5) !important; transform: translateY(-2px) !important; }
+
+}
 #main_header a.comm_telegram { color: #229ED9 !important; }
-#main_header a.comm_telegram:hover { color: #fff !important; background: rgba(34, 158, 217, 0.25) !important; border-color: #229ED9 !important; box-shadow: 0 0 12px rgba(34, 158, 217, 0.5) !important; transform: translateY(-2px) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header a.comm_telegram:hover { color: #fff !important; background: rgba(34, 158, 217, 0.25) !important; border-color: #229ED9 !important; box-shadow: 0 0 12px rgba(34, 158, 217, 0.5) !important; transform: translateY(-2px) !important; }
+
+}
 #main_header a.comm_discord { color: #5865F2 !important; }
-#main_header a.comm_discord:hover { color: #fff !important; background: rgba(88, 101, 242, 0.25) !important; border-color: #5865F2 !important; box-shadow: 0 0 12px rgba(88, 101, 242, 0.5) !important; transform: translateY(-2px) !important; }
+
+@media (hover: hover) and (pointer: fine) {
+
+  #main_header a.comm_discord:hover { color: #fff !important; background: rgba(88, 101, 242, 0.25) !important; border-color: #5865F2 !important; box-shadow: 0 0 12px rgba(88, 101, 242, 0.5) !important; transform: translateY(-2px) !important; }
+
+}
 @media screen and (max-width: 768px) {
     #main_header a.comm_link { width: 28px !important; height: 28px !important; }
 }

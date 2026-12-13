@@ -117,8 +117,16 @@ textarea.tinymce{
 	white-space: normal;
 }
 
-.build_submit:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  .build_submit:hover {
 	text-decoration:underline;
+}
+
+
 }
 
 .build_form {
@@ -131,8 +139,16 @@ textarea.tinymce{
 	padding:0;
 }
 
-.onlist:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  .onlist:hover {
 	text-decoration:underline;
+}
+
+
 }
 
 .shortcut-edit {
@@ -362,8 +378,16 @@ div#disclamer {
     border-radius: 5px;
 }
 
-.globalWarning a:hover {
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  .globalWarning a:hover {
 	text-decoration:underline;
+}
+
+
 }
 
 .globalWarning a{
@@ -371,8 +395,16 @@ div#disclamer {
 	color:#D20000;
 }
 
-.trader_col label:hover{
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  .trader_col label:hover {
 	cursor:pointer;
+}
+
+
 }
 
 .tip {
@@ -428,8 +460,16 @@ div#disclamer {
 	background:url(../images/false.png) scroll no-repeat 0 0 transparent;
 }
 
-.shortcut-colum:hover .shortcut-delete{
+
+
+@media (hover: hover) and (pointer: fine) {
+
+
+  .shortcut-colum:hover .shortcut-delete {
 	display:block;
+}
+
+
 }
 
 .spyRaportFooter,

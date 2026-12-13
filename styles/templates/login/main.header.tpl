@@ -14,7 +14,8 @@
 <!--[if (gt IE 9)|!(IE)]><!--> <html lang="{$lang}" class="no-js"> <!--<![endif]-->
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#0f1624">
 	{* v3.6 (petición antigua): el celular veia el interfaz de PC escalado a 1024. *}
 	{* v7.19: la APP (UA AstroIOMobile) ya NO se forzaba a 1024. *}
 	{* v7.40 (petición del propietario): TODOS los navegadores móviles (Chrome del

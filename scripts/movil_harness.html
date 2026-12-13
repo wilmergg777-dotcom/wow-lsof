@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f1624">
+<title>Harness vista móvil AstroIO</title>
+<!-- MISMA CADENA DE CSS QUE EL JUEGO (main.header.tpl) -->
+<link rel="stylesheet" type="text/css" href="/styles/resource/css/base/boilerplate.css?v=harness">
+<link rel="stylesheet" type="text/css" href="/styles/resource/css/ingame/main.css?v=harness">
+<link rel="stylesheet" type="text/css" href="/styles/resource/css/ingame/all.css?v=harness">
+<link rel="stylesheet" type="text/css" href="/styles/resource/css/ingame/astroio-ui.css?v=harness">
+<link rel="stylesheet" type="text/css" href="/styles/theme/gow/ingame.css?v=harness">
+<style>
+/* Estructura mínima replicando el DOM real del juego (main.header/navigation) */
+#main_header { display: flex; align-items: center; justify-content: space-between; }
+#leftmenu { width: 190px; float: left; }
+#content { overflow: hidden; }
+.astroio_fab { position: fixed; right: 14px; bottom: 14px; width: 54px; height: 54px; border-radius: 50%; background: #0066cc; color: #fff; z-index: 300; }
+</style>
+</head>
+<body>
+<div id="main_header">
+  <a href="#" class="mh_left">&#9664;</a>
+  <div class="mh_center">
+    <strong id="namePlanet">Planeta Principal [1:1:1]</strong>
+    <span id="newmes">3</span>
+  </div>
+  <div class="mh_right">
+    <button id="astroio_bell" type="button" aria-label="Mensajes">campana</button>
+    <button id="astroio_nav_toggle" type="button" aria-label="Menú">menu</button>
+  </div>
+</div>
+
+<div id="leftmenu">
+  <div class="mnav_group">
+    <button type="button" class="mnav_btn">Resumen</button>
+    <button type="button" class="mnav_btn">Edificios</button>
+    <button type="button" class="mnav_btn">Hangar</button>
+    <button type="button" class="mnav_btn">Flota</button>
+    <button type="button" class="mnav_btn">Galaxia</button>
+    <button type="button" class="mnav_btn">Mensajes</button>
+    <button type="button" class="mnav_btn">Billetera</button>
+    <button type="button" class="mnav_btn">Ajustes</button>
+  </div>
+</div>
+
+<div id="content">
+  <h2 class="title">Vista de resumen</h2>
+  <table class="table">
+    <tr><th>Recurso</th><th>Cantidad</th><th>Producción</th></tr>
+    <tr><td>Metal</td><td>1.250.400</td><td>+12.400</td></tr>
+    <tr><td>Cristal</td><td>820.100</td><td>+7.200</td></tr>
+    <tr><td>Deuterio</td><td>334.900</td><td>+4.100</td></tr>
+  </table>
+  <form action="#" method="get">
+    <label for="gal">Galaxia</label>
+    <input type="text" id="gal" name="gal" value="1" size="3">
+    <label for="sys">Sistema</label>
+    <input type="text" id="sys" name="sys" value="42" size="3">
+    <input type="submit" value="Mostrar">
+  </form>
+  <a href="#" class="fine">Enlace de prueba para hover</a>
+  <p>Contenido de ejemplo para medir overflow horizontal en pantallas de 360-390px. La tabla debe desplazarse dentro de sí misma, nunca ensanchar la página.</p>
+</div>
+
+<button type="button" class="astroio_fab" aria-label="Acción rápida">+</button>
+
+<script>
+window.__recolectar = function () {
+  var de = document.documentElement;
+  var inp = document.getElementById('gal');
+  var btn = document.querySelector('.mnav_btn');
+  return {
+    viewport: { w: window.innerWidth, h: window.innerHeight },
+    overflowX: { scrollW: de.scrollWidth, clientW: de.clientWidth, bodyScrollW: document.body.scrollWidth },
+    tapHighlight: getComputedStyle(de).webkitTapHighlightColor || getComputedStyle(de)['-webkit-tap-highlight-color'],
+    overscroll: getComputedStyle(de).overscrollBehavior,
+    touchActionBoton: btn ? getComputedStyle(btn).touchAction : null,
+    userSelectBoton: btn ? getComputedStyle(btn).userSelect : null,
+    fontSizeInput: inp ? getComputedStyle(inp).fontSize : null,
+    hoverFine: window.matchMedia('(hover: hover) and (pointer: fine)').matches,
+    hoverSolo: window.matchMedia('(hover: none)').matches,
+    pointerCoarse: window.matchMedia('(pointer: coarse)').matches,
+    reglasHoverGated: (function () {
+      var n = 0;
+      for (var s = 0; s < document.styleSheets.length; s++) {
+        var sheet = document.styleSheets[s];
+        var rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+        (function scan(list) {
+          for (var i = 0; i < list.length; i++) {
+            var r = list[i];
+            if (r.type === CSSRule.MEDIA_RULE) {
+              if (/(hover:\s*hover)/i.test(r.conditionText)) {
+                for (var j = 0; j < r.cssRules.length; j++) {
+                  if (r.cssRules[j].selectorText && r.cssRules[j].selectorText.indexOf(':hover') !== -1) n++;
+                }
+              }
+              try { scan(r.cssRules); } catch (e) {}
+            }
+          }
+        })(rules);
+      }
+      return n;
+    })(),
+    reglasHoverLibres: (function () {
+      var n = 0;
+      for (var s = 0; s < document.styleSheets.length; s++) {
+        var sheet = document.styleSheets[s];
+        var rules; try { rules = sheet.cssRules; } catch (e) { continue; }
+        (function scan(list, depth) {
+          for (var i = 0; i < list.length; i++) {
+            var r = list[i];
+            if (r.type === CSSRule.MEDIA_RULE) { try { scan(r.cssRules, depth + 1); } catch (e) {} continue; }
+            if (r.selectorText && r.selectorText.indexOf(':hover') !== -1 && depth === 0) n++;
+          }
+        })(rules, 0);
+      }
+      return n;
+    })(),
+    safeAreaTop: getComputedStyle(document.getElementById('main_header')).paddingTop,
+    bodyPadBottom: getComputedStyle(document.body).paddingBottom
+  };
+};
+</script>
+</body>
+</html>
