@@ -24,6 +24,7 @@ const Guia = lazy(() => import('./Guia'));
 const Club = lazy(() => import('./Club'));
 const TournamentClasificatoria = lazy(() => import('./TournamentClasificatoria'));
 const Soporte = lazy(() => import('./Soporte'));
+const AdminSoporte = lazy(() => import('./AdminSoporte'));
 const ServerConfig = lazy(() => import('./ServerConfig'));
 const Profile = lazy(() => import('./Profile'));
 const Mailbox = lazy(() => import('./Mailbox'));
@@ -953,9 +954,19 @@ function App() {
                 
                 <div className="dropdown-item" onClick={() => { setCurrentPage('activity'); setIsMenuOpen(false); }}><Icons.Activity /> Mi partido</div>
 
+                {/* 🎧 13-dic: SOPORTE para TODOS los usuarios (abren tickets aquí) */}
+                <div className="dropdown-item" onClick={() => { setCurrentPage('soporte'); setIsMenuOpen(false); }}><Icons.News /> Soporte y reportes</div>
+
                 {user?.role === 'superadmin' && (
                   <div className="dropdown-item" onClick={() => { setCurrentPage('admin-billetera'); setIsMenuOpen(false); }} style={{ color: '#e2b04a' }}>
                     <Icons.Shield /> Admin Billetera
+                  </div>
+                )}
+
+                {/* 🎧 13-dic: GESTIÓN DE SOPORTE — SOLO el administrador la ve */}
+                {user?.role === 'superadmin' && (
+                  <div className="dropdown-item" onClick={() => { setCurrentPage('soporte-admin'); setIsMenuOpen(false); }} style={{ color: '#e2b04a' }}>
+                    <Icons.Shield /> Soporte Admin
                   </div>
                 )}
 
@@ -1098,6 +1109,7 @@ function App() {
       {clubOn && currentPage === 'club' && <LazyPage><Club user={user} onBack={() => setCurrentPage('lobby')} onPlayTable={joinTable} /></LazyPage>}
       {currentPage === 'clasificatoria' && <LazyPage><TournamentClasificatoria user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
       {currentPage === 'soporte' && <LazyPage><Soporte user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
+      {currentPage === 'soporte-admin' && user?.role === 'superadmin' && <LazyPage><AdminSoporte user={user} onBack={() => setCurrentPage('lobby')} /></LazyPage>}
 
       {/* 🔥 MTT (captura 12-dic): páginas Ranking y Guía para principiantes */}
       {currentPage === 'ranking' && <LazyPage><Ranking onBack={() => setCurrentPage('lobby')} /></LazyPage>}

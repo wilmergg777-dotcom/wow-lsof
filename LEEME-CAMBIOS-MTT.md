@@ -160,3 +160,10 @@ Basado en la captura de ClubGG ("Crear Una Tabla De Clasificación") subida por 
 ## Archivos tocados
 - backend: services/shop.js (ensureCatalog + regla de precios), routes/support.js (NUEVO), server.js (mount), middlewares/validators.js (anuncio 50000), init_db.sql (estilos)
 - frontend: Tienda.jsx (fix 0), Soporte.jsx (NUEVO), App.jsx (ruta Soporte, sin Tragamonedas), AdminPanel.jsx (pestaña Soporte), ServerConfig.jsx (etiqueta anuncio)
+
+## 4b. 🔥 AJUSTE 13-dic (2ª pasada): entradas del Soporte en el MENÚ DEL AVATAR
+- Dónde se marca el usuario en la captura: menú desplegable del avatar (Perfil, Billetera, ...).
+  - **"🎧 Soporte y reportes"** (icono de chat, estilo normal del menú) → TODOS los usuarios: abre la página para abrir tickets (soporte/bug/sugerencia).
+  - **"🛡 Soporte Admin"** (DORADO igual que Admin Billetera) → **SOLO superadmin** (misma condición `user.role === 'superadmin'`); los usuarios normales NO la ven. Abre la nueva página `AdminSoporte`.
+- **Quitada** la pestaña "🎧 Soporte" que estaba dentro de Admin Billetera (Gestión del Casino) — la gestión del soporte ahora vive en su propia página desde el menú.
+- El icono "Soporte" del lobby sigue existiendo (abre la misma página de tickets del usuario).

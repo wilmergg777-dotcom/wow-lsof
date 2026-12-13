@@ -10,6 +10,7 @@ import AdminPanel from './AdminPanel';
 import TournamentClasificatoria from './TournamentClasificatoria';
 import Tienda from './Tienda';
 import Soporte from './Soporte';
+import AdminSoporte from './AdminSoporte';
 
 const page = new URLSearchParams(window.location.search).get('page') || 'ranking';
 
@@ -123,7 +124,8 @@ createRoot(document.getElementById('root')).render(
     {page === 'soporte' && <Soporte user={{ id: 1, username: 'Neit' }} onBack={() => {}} />}
     {page === 'serverconfig' && <ServerConfigAuto />}
     {page === 'admin' && <AdminPanelAuto />}
-    {page === 'adminsoporte' && <AdminSoporteAuto />}
+    {page === 'adminsoporte' && <AdminPanelAuto />}
+    {page === 'soporte-admin' && <AdminSoporte onBack={() => {}} />}
   </React.StrictMode>
 );
 
