@@ -2010,22 +2010,26 @@ export default function PokerTable({ user, onExit, tableConfig, onMinimize, isFo
                           🔥 (5-dic tarde PM): asientos más COMPACTOS (petición:
                           eran tan grandes que tapaban la píldora de apuesta). */}
                       <div style={{ position: 'relative', order: 0 }}>
+                        {/* 🔥 R12: abanico LADO A LADO (flex) — el esquema viejo
+                            (offsets absolutos de 18-26px sobre cartas de 58px)
+                            dejaba la segunda carta casi tapada. Ahora cada carta
+                              muestra ~2/3: solape suave + giro leve, PC y móvil. */}
                         {seatShowsFan ? (
-                          <div style={{ position: 'relative', width: isMobile ? '64px' : '88px', height: isMobile ? '50px' : '68px', zIndex: 15 }}>
+                          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: isMobile ? '72px' : '104px', height: isMobile ? '50px' : '68px', zIndex: 15 }}>
                             {seatRevealedFan ? (
                               showdownPlayer.cards.map((c, i, arr) => (
-                                <PlayingCard key={i} cardString={c} width={arr.length > 2 ? (isMobile ? '22px' : '34px') : (isMobile ? '26px' : '40px')} height={arr.length > 2 ? (isMobile ? '31px' : '48px') : (isMobile ? '37px' : '55px')}
-                                  style={{ position: 'absolute', top: '50%', left: '50%', transform: `translate(-50%, -50%) translateX(${(i - (arr.length - 1) / 2) * (arr.length > 2 ? (isMobile ? 8 : 12) : (isMobile ? 16 : 24))}px) rotate(${(i - (arr.length - 1) / 2) * 8}deg)`, zIndex: i }} reveal={true} />
+                                <PlayingCard key={i} cardString={c} width={arr.length > 2 ? (isMobile ? '20px' : '30px') : (isMobile ? '26px' : '40px')} height={arr.length > 2 ? (isMobile ? '29px' : '43px') : (isMobile ? '37px' : '55px')}
+                                  style={{ marginLeft: i === 0 ? 0 : (arr.length > 2 ? (isMobile ? -8 : -11) : (isMobile ? -8 : -12)), transform: `rotate(${(i - (arr.length - 1) / 2) * 6}deg)`, zIndex: i }} reveal={true} />
                               ))
                             ) : !isMe ? (
                               rivalHiddenCards.map((_, i, arr) => (
-                                <PlayingCard key={i} hidden width={arr.length > 2 ? (isMobile ? '24px' : '36px') : (isMobile ? '30px' : '44px')} height={arr.length > 2 ? (isMobile ? '34px' : '50px') : (isMobile ? '42px' : '60px')}
-                                  style={{ position: 'absolute', top: '50%', left: '50%', transform: `translate(-50%, -50%) translateX(${(i - (arr.length - 1) / 2) * (arr.length > 2 ? (isMobile ? 9 : 12) : (isMobile ? 15 : 22))}px) rotate(${(i - (arr.length - 1) / 2) * 8}deg)`, zIndex: i }} animate={true} />
+                                <PlayingCard key={i} hidden width={arr.length > 2 ? (isMobile ? '24px' : '34px') : (isMobile ? '30px' : '44px')} height={arr.length > 2 ? (isMobile ? '34px' : '48px') : (isMobile ? '42px' : '60px')}
+                                  style={{ marginLeft: i === 0 ? 0 : (arr.length > 2 ? (isMobile ? -9 : -12) : (isMobile ? -10 : -14)), transform: `rotate(${(i - (arr.length - 1) / 2) * 6}deg)`, zIndex: i }} animate={true} />
                               ))
                             ) : (
                               myCards.map((c, i, arr) => (
-                                <PlayingCard key={i} cardString={c} width={arr.length > 2 ? (isMobile ? '30px' : '48px') : (isMobile ? '38px' : '58px')} height={arr.length > 2 ? (isMobile ? '42px' : '66px') : (isMobile ? '52px' : '78px')}
-                                  style={{ position: 'absolute', top: '50%', left: '50%', transform: `translate(-50%, -50%) translateX(${(i - (arr.length - 1) / 2) * (isMobile ? 18 : 26)}px) rotate(${(i - (arr.length - 1) / 2) * 9}deg)`, zIndex: i }} animate={true} />
+                                <PlayingCard key={i} cardString={c} width={arr.length > 2 ? (isMobile ? '28px' : '44px') : (isMobile ? '38px' : '58px')} height={arr.length > 2 ? (isMobile ? '40px' : '61px') : (isMobile ? '52px' : '78px')}
+                                  style={{ marginLeft: i === 0 ? 0 : (arr.length > 2 ? (isMobile ? -10 : -14) : (isMobile ? -12 : -18)), transform: `rotate(${(i - (arr.length - 1) / 2) * 6}deg)`, zIndex: i }} animate={true} />
                               ))
                             )}
                           </div>
