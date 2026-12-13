@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { API_URL } from './config'; // 🔥 R7: URL compartida — en el VPS usa ruta relativa (antes localhost:3000 roto = "Sin conexión")
 
 // ============================================================
 // 🎮 Minigames.jsx — RONDA 3: Pachinko + Crash del Corsario 🎮
@@ -6,8 +7,6 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 // El resultado SIEMPRE lo decide el servidor (/api/games/...);
 // el canvas solo anima lo que el servidor devolvió.
 // ============================================================
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-
 const authHeaders = () => {
   const token = localStorage.getItem('token');
   return { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };

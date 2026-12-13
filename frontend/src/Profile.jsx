@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_URL } from './config'; // 🔥 R7: URL compartida del config (antes localhost:3000 roto en producción)
 
 export default function Profile({
   user,
@@ -172,7 +173,7 @@ export default function Profile({
                       const reader = new FileReader();
                       reader.onload = async () => {
                         try {
-                          const r = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/user/avatar`, {
+                          const r = await fetch(`${API_URL}/api/user/avatar`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` },
                             body: JSON.stringify({ dataUrl: reader.result }),
