@@ -35,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $accion = $_POST['accion'] ?? 'enviar';
 
     if ($accion === 'enviar' || $accion === 'reenviar') {
+      try {
         $fullName = trim($_POST['full_name'] ?? '');
         $idNumber = trim($_POST['id_number'] ?? '');
         $phone = trim($_POST['phone'] ?? '');
@@ -91,8 +92,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ->execute([$fullName, $idNumber, $phone, $province, $municipality ?: null, $address ?: null, $vehicle, $idFront, $idBack, $face, $perfil['id']]);
                 flash('Perfil de mensajero actualizado.', 'ok');
             } else {
-                db()->prepare('INSERT INTO messengers (user_id, full_name, id_number, phone, province, municipality, address, vehicle, id_front, id_back, face_photo, status, submitted_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-                    ->execute([$u['id'], $fullName, $idNumber, $phone, $province, $municipality ?: null, $address ?: null, $vehicle, $idFront, $idBack, $face, $now]);
+                // 13 columnas = 13 placeholders (antes había 12 y PDO lanzaba HY093:
+                // "salta a una página dando error" al enviar el KYC).
+                db()->prepare('INSERT INTO messengers (user_id, full_name, id_number, phone, province, municipality, address, vehicle, id_front, id_back, face_photo, status, submitted_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)')
+                    ->execute([$u['id'], $fullName, $idNumber, $phone, $province, $municipality ?: null, $address ?: null, $vehicle, $idFront, $idBack, $face, 'pendiente', $now]);
                 // Avisar a los admins para que revisen el KYC
                 foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
                     notify((int)$adm['id'], 'Nuevo perfil de mensajero pendiente', $fullName . ' se postuló como mensajero en ' . province_name($province) . ($municipality ? ', ' . municipality_name($province, $municipality) : '') . '. Revisa su KYC.', 'admin/mensajeros.php');
@@ -103,6 +106,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             redirect('mensajero-kyc.php');
         }
+      } catch (Throwable $e) {
+        // Blindaje: un fallo de base de datos NUNCA debe saltar a una página de error.
+        flash('No se pudo enviar tu perfil ahora mismo. Inténtalo de nuevo en unos minutos; si sigue fallando, avisa al soporte.', 'err');
+        redirect('mensajero-kyc.php');
+      }
     }
 }
 

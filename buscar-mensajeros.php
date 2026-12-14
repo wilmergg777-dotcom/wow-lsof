@@ -38,7 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         else {
             if ($municipality !== '' && !isset($provs[$province]['municipalities'][$municipality])) $municipality = '';
             $storeId = $myStore ? (int)$myStore['id'] : 0;
-            db()->prepare('INSERT INTO messenger_offers (store_id, owner_id, title, description, province, municipality, pay_cup, status, created_at) VALUES (?,?,?,?,?,?,?,?)')
+            try {
+            // 9 columnas = 9 placeholders (antes había 8 y PDO lanzaba HY093 al publicar oferta).
+            db()->prepare('INSERT INTO messenger_offers (store_id, owner_id, title, description, province, municipality, pay_cup, status, created_at) VALUES (?,?,?,?,?,?,?,?,?)')
                 ->execute([$storeId, $u['id'], $title, $desc, $province, $municipality ?: null, $pay > 0 ? $pay : null, 'abierta', date('Y-m-d H:i:s')]);
             // Avisar a los mensajeros aprobados de la zona (municipio primero, luego provincia, luego cercanas)
             $nearby = nearby_provinces($province, 1);
@@ -52,6 +54,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $n++;
             }
             sec_log('oferta_publicada', 'Oferta: ' . $title . ' en ' . $province . ' (' . $n . ' mensajeros avisados)', (int)$u['id']);
+            } catch (Throwable $e) {
+                // Blindaje: un fallo de base de datos NUNCA debe saltar a una página de error.
+                flash('La oferta no se pudo publicar ahora mismo. Inténtalo de nuevo en unos minutos; si sigue fallando, avisa al soporte.', 'err');
+                redirect('buscar-mensajeros.php?tab=mis-ofertas');
+            }
             flash('Oferta publicada. Se avisó a ' . $n . ' mensajero(s) de la zona.', 'ok');
         }
         redirect('buscar-mensajeros.php?tab=mis-ofertas');
