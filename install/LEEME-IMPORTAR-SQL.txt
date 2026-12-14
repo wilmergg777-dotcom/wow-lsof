@@ -1,7 +1,42 @@
 ============================================================
-  ASTROIO v7.57 - LEEME: ARREGLAR LA IMPORTACION SQL
-  (errores 1064 y 1146 de phpMyAdmin)
+  ASTROIO v7.58 - LEEME: ARREGLAR LA IMPORTACION SQL
+  (errores 1064, 1146 y 1109 de phpMyAdmin)
 ============================================================
+
+REGLA 0 - EN QUE BASE DE DATOS ESTAS PARADO (leer primero)
+----------------------------------------------------------
+
+Antes de pegar o importar CUALQUIER consulta, mira el panel
+izquierdo de phpMyAdmin y haz CLIC en xnova_db (tu base de
+datos del juego). Dentro de xnova_db abre la pestana SQL.
+
+Por que importa: MariaDB busca las tablas SIN nombre de base
+delante DENTRO de la base que este seleccionada en ese panel.
+Si tenias information_schema seleccionada (la base interna de
+MariaDB, que solo tiene vistas del sistema y NINGUNA tabla del
+juego), cualquier consulta sobre uni1_vars da:
+
+   #1109 - Tabla desconocida 'uni1_vars' en information_schema
+
+Ese error NO rompio nada (la consulta era de solo lectura y la
+tabla real xnova_db.uni1_vars esta intacta, con sus 217 tablas
+uni1_). Es solo un aviso de "estabas parado en la base
+equivocada".
+
+Desde v7.58 los archivos VERIFICAR-estado-BD.sql y
+CONSULTA-ESTADISTICAS-NAVES.sql llevan xnova_db delante en
+todas las consultas: funcionan aunque estes parado en otra
+base. La LIMPIEZA tambien (borra de verdad en xnova_db).
+
+CONSULTA CORREGIDA (la del error #1109), para pegar tal cual:
+
+   SELECT elementID, name, attack, defend, capacity
+   FROM `xnova_db`.`uni1_vars`
+   WHERE elementID IN (238, 239, 240, 241, 242, 243, 423, 424, 425)
+   ORDER BY elementID;
+
+Debe devolver 9 filas (las unidades nuevas ya estan aplicadas
+en tu juego desde la migration_21).
 
 QUE TE PASO
 -----------
@@ -57,8 +92,10 @@ PASO 2 (RECOMENDADO, aunque ya no haga falta) - ASEGURAR LA MIGRACION
   en 21 (que es lo que le corresponde a tu servidor).
 
 PASO 3 - VERIFICAR
-  phpMyAdmin -> tu base de datos -> pestana SQL -> pega TODO el
-  contenido de install/VERIFICAR-estado-BD.sql -> Continuar.
+  phpMyAdmin -> xnova_db en el panel izquierdo -> pestana SQL ->
+  pega TODO el contenido de install/VERIFICAR-estado-BD.sql ->
+  Continuar. (Desde v7.58 funciona incluso si te equivocas de
+  base seleccionada: todo lleva xnova_db delante.)
   Debe devolver:
     A) 0 tablas basura
     B) las 9 unidades nuevas en uni1

@@ -1,0 +1,108 @@
+ASTROIO v7.58 - CAMBIOS
+=======================
+
+QUE DISPARO ESTA VERSION
+------------------------
+El propietario ejecuto la consulta de verificacion entregada en v7.57
+(bloque B de VERIFICAR-estado-BD.sql) y phpMyAdmin devolvio:
+
+  #1109 - Tabla desconocida 'uni1_vars' en information_schema
+
+CAUSA REAL: NO HABIA NADA ROTO
+------------------------------
+La consulta usaba FROM `uni1_vars` SIN el nombre de la base delante.
+MariaDB resuelve esas tablas DENTRO de la base que este seleccionada
+en el panel izquierdo de phpMyAdmin; estaba seleccionada
+information_schema (la base interna de MariaDB: solo vistas del
+sistema, ninguna tabla del juego) y ahi no existe uni1_vars. La tabla
+real xnova_db.uni1_vars existe (217 tablas uni1_ en la base) y no se
+toco nada: la consulta es de solo lectura.
+
+El mismo problema latente afectaba a LIMPIEZA-eliminar-tablas-prefijo-
+roto.sql: sus 182 DROP no llevaban la base delante, asi que ejecutado
+desde information_schema NO habria borrado nada (IF EXISTS ni siquiera
+da error) y la basura habria seguido ahi sin que se supiera. Ademas
+su comprobacion final usaba el patron '%PREFIX\_%' (con guion bajo
+escapado): las tablas basura se llaman %PREFIX%xxx (con % despues de
+PREFIX), asi que ese patron NUNCA coincidia y devolvia 0 filas siempre,
+estuviera limpia la base o no.
+
+CAMBIOS (solo SQL de ayuda; 0 cambios de PHP/Smarty/JS)
+--------------------------------------------------------
+1) install/VERIFICAR-estado-BD.sql REESCRITO:
+   - todas las consultas llevan xnova_db delante (funcionan desde
+     cualquier base seleccionada; si la base se renombra, basta
+     cambiar el nombre);
+   - la deteccion de basura usa el patron correcto \%PREFIX\%%;
+   - bloque F nuevo que LISTA los nombres de las basuras que queden;
+   - cabecera con el significado del #1109 y el resultado esperado
+     de cada bloque.
+2) install/LIMPIEZA-eliminar-tablas-prefijo-roto.sql:
+   - los 182 DROP llevan xnova_db delante (borra de verdad en
+     xnova_db aunque estes parado en otra base);
+   - la comprobacion final pasa a un COUNT sobre information_schema
+     (0 = limpia) con el patron corregido;
+   - cabecera v7.58 con la nota de uso.
+3) install/CONSULTA-ESTADISTICAS-NAVES.sql NUEVO (solo lectura):
+   volcado completo para construir las proximas unidades por SQL
+   manual SOBRE LO QUE YA EXISTE, sin inventar numeros ni
+   sobreescribir nada:
+     bloque 1: stats completas de naves 202-299, defensas 401-499 y
+       misiles 501-503 de uni1 (cost901/902/903/911/921/931/932/933,
+       consumption1, speedTech, speed1, capacity, attack, defend,
+       sort_order);
+     bloque 2: fuego rapido completo (uni1_vars_rapidfire);
+     bloque 3: requisitos completos (uni1_vars_requriements);
+     bloque 4: comprobacion de las 9 unidades nuevas.
+   Con el resultado de esos bloques el siguiente paquete se genera
+   calibrado contra los numeros reales del servidor, en el mismo
+   estilo idempotente de migration_21 (INSERT ... WHERE NOT EXISTS y
+   UPDATE con guard), sin tocar flotas, planetas ni usuarios.
+4) install/LEEME-IMPORTAR-SQL.txt:
+   - REGLA 0 nueva al principio: en que base estas parado, como se
+     evita y que significa el #1109 (con la consulta corregida inline
+     para comprobar las 9 unidades sin abrir mas archivos);
+   - PASO 3 actualizado; cabecera v7.58.
+5) docs/cambios-v7.58.txt (este archivo).
+
+QUE NO CAMBIA
+-------------
+- install/migrations/migration_21.sql: intacta (idempotente y ya
+  aplicada en uni1 y uni2; sigue siendo la via del juego para
+  universos nuevos).
+- install/astroio_install_full.sql y astroio_install_full_phpmyadmin.sql
+  (y su gemela INSTALAR-BD-NUEVA_...): intactos de v7.57.
+- 0 cambios de interfaz o logica: Playwright no aplica en esta
+  version; el paquete es 100 por 100 SQL de ayuda.
+
+VERIFICACION (MariaDB 10.11.9 real, servidor local del sandbox)
+---------------------------------------------------------------
+Escenario T0: base xnova_db limpia creada con el esquema REAL del
+instalador (uni1_/uni2_ vars+system+rapidfire+requriements), 3 tablas
+basura %PREFIX%xxx, y datos (205 y 401 + las 9 unidades nuevas, 3
+rapidfire, 3 requisitos, dbVersion 21).
+
+  T1  se reproduce el error del propietario EJECUTANDO LA MISMA
+      CONSULTA SIN CALIFICAR con information_schema como base activa:
+      errno=1109 "Unknown table 'uni1_vars' in information_schema"
+      (identico a lo que vio en phpMyAdmin).
+  T2  VERIFICAR-estado-BD.sql v7.58 ejecutado entero con base activa
+      information_schema: 6 SELECT sin errores y resultados correctos
+      (A basuras=3, B 9 filas, C 9 filas, D dbVersion=21, E tablas
+      uni1_=4, F 3 nombres de basura).
+  T3  LIMPIEZA v7.58 ejecutada con base activa information_schema:
+      183 sentencias sin errores, las 3 basuras borradas DE VERDAD en
+      xnova_db, las 8 tablas reales intactas, los 11 datos intactos y
+      el contador final en 0.
+  T4  VERIFICAR de nuevo: A=0 y F sin filas.
+  T5  CONSULTA-ESTADISTICAS-NAVES.sql con base activa
+      information_schema: 4 bloques, 11/3/3/9 filas, IDs correctos
+      (238 239 240 241 242 243 423 424 425).
+
+Conclusion: con la calificacion xnova_db delante, el contexto del
+panel izquierdo de phpMyAdmin deja de importar, y la LIMPIEZA borra
+donde debe sin tocar el juego.
+
+Script de prueba versionado: scripts/test_v758_mariadb.py (usado con
+pymysql contra un mariadbd 10.11.9 local; el escenario se destruye y
+se recrea en cada pasada).
