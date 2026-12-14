@@ -245,16 +245,16 @@
 <style>
 /* ═══ WAR 3D: adaptación de Edificios (estilo Cartas de Héroe) — las fotos de los edificios se mantienen ═══ */
 .aui_hero{background:linear-gradient(180deg,#161b36,#0e1226); border:1px solid rgba(143,163,200,.3);
-	border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
+        border-radius:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .aui_hero_icon{background:radial-gradient(circle at 30% 25%, #ffd166, #b8860b); color:#2c1c00; border-radius:12px;
-	box-shadow:0 6px 14px rgba(255,209,102,.35)}
+        box-shadow:0 6px 14px rgba(255,209,102,.35)}
 .aui_title{color:#ffd166; font-weight:800}
 .aui_chip{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px}
 .aui_tab{background:rgba(10,16,32,.7); border:1px solid rgba(143,163,200,.3); border-radius:999px; font-weight:700; transition:.2s}
 .aui_tab:hover{transform:translateY(-2px); border-color:rgba(0,240,255,.5)}
 .aui_tab.active{background:rgba(255,122,24,.18); border-color:#ff7a18; color:#fff; box-shadow:0 0 12px rgba(255,122,24,.3)}
 .aui_btn{background:linear-gradient(180deg,#8ff0ff,#00f0ff 55%,#00b6d8); color:#031018; font-weight:800;
-	border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
+        border-radius:10px; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 0 #0b7290, 0 6px 14px rgba(0,240,255,.3); transition:.2s}
 .aui_btn:hover{transform:translateY(-2px)}
 .aui_btn_ghost{background:rgba(10,16,32,.7); color:#8fa3c8; box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(143,163,200,.2)}
 .aui_box{background:rgba(10,16,32,.6); border:1px solid rgba(143,163,200,.3); border-radius:14px}
@@ -442,9 +442,17 @@
                     {/if}
 
                     {if $Element.level > 0 && $ID != 43 && ($ID != 44 || $HaveMissiles)}
-                        <button class="nexus-btn-demolish" onclick="return Dialog.info({$ID}, true);">
-                            &darr; Demolish Lv. {$Element.level}
-                        </button>
+                        {* v7.56 FIX: antes el boton llamaba a Dialog.info(ID, true)
+                           que SOLO abre el popup de informacion (el 2do argumento
+                           se ignora) y la demolicion nunca se enviaba. Ahora manda
+                           el POST real que el controlador espera: cmd=destroy. *}
+                        <form action="game.php?page=buildings" method="post" style="margin:0;display:inline-flex;" onsubmit="return confirm('¿Demoler 1 nivel de este edificio?\n\nCuesta la mitad de los recursos del nivel actual (se pagan ahora).\nAl terminar, el nivel baja en 1 y se libera 1 campo del planeta.');">
+                            <input type="hidden" name="cmd" value="destroy">
+                            <input type="hidden" name="building" value="{$ID}">
+                            <button type="submit" class="nexus-btn-demolish">
+                                &darr; Demolish Lv. {$Element.level}
+                            </button>
+                        </form>
                     {/if}
                 </div>
             </div>

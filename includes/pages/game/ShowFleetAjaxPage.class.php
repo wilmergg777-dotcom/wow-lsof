@@ -55,7 +55,14 @@ class ShowFleetAjaxPage extends AbstractGamePage
 
                 // ASTROIO v2.4.15: la misión 6 puede llegar SIN planetID
                 // (espionaje de posiciones sin colonizar, con coordenadas).
-                if (empty($planetID) && (int)$targetMission !== 6) {
+                // v7.56 FIX: la misión 32 (asteroide / asteroide GIGANTE,
+                // posicion vacia) TAMBIEN llega solo con coordenadas y el
+                // guard la rechazaba antes de llegar al case 32: el boton
+                // "Reciclar (automatico)" respondia fa_planet_not_exist y
+                // los recicladores nunca salian. El case 32 prepara su
+                // propio targetData con galaxy/system/planet, aqui solo
+                // debe dejarse pasar.
+                if (empty($planetID) && (int)$targetMission !== 6 && (int)$targetMission !== 32) {
                         $this->sendData(601, $LNG['fa_planet_not_exist']);
                 }
 

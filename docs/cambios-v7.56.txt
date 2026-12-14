@@ -1,0 +1,282 @@
+════════════════════════════════════════════════════════════════════
+ASTROIO v7.56 — NAVES Y DEFENSAS NUEVAS (238-243 / 423-425) +
+               CALIBRACION DE BALANCE CON LA BD REAL +
+               FIX: asteroide gigante no enviaba recicladores +
+               FIX: boton Demolish Lv. no demolia
+(15/12/2026)
+════════════════════════════════════════════════════════════════════
+
+ESTA VERSION SE HIZO ANALIZANDO PRIMERO:
+  - el repositorio sincronizado con GitHub (rama testeo, v7.55) y
+  - el RESPALDO REAL DE LA BASE DE DATOS del servidor
+    (respaldo_xnova_db.sql: tabla uni1_vars con las 36 naves
+    202-237, las 22 defensas 401-422, los 4 misiles 502-505,
+    sus requisitos y su fuego rapido).
+Nada se trabajo a ciegas: todas las cifras de esta version salen
+de la comparacion entre el codigo del juego y la BD real.
+
+────────────────────────────────────────────────────────────────────
+A) FIX — ASTEROIDE GIGANTE: "Reciclar (automatico)" NO enviaba
+   los recicladores (reporte del propietario)
+────────────────────────────────────────────────────────────────────
+CAUSA (encontrada en el codigo):
+  El boton de galaxia llama a doitAst() que pide a
+  game.php?page=fleetAjax&ajax=1&mission=32&galaxy=..&system=..
+  &planet=.. SOLO CON COORDENADAS (el asteroide no tiene registro
+  de planeta, por eso no hay planetID).
+  Al inicio de ShowFleetAjaxPage habia un guard:
+      if (empty($planetID) && mission !== 6) -> error 601
+      "fa_planet_not_exist"
+  La mision 32 llegaba SIN planetID y el guard la RECHAZABA antes
+  de llegar al case 32 (que SI esta preparado para coordenadas).
+  Resultado: el toast decia "El planeta no existe" y los
+  recicladores nunca salian. Ocurria igual con el asteroide
+  normal y con el GIGANTE.
+
+FIX:
+  El guard ahora excluye tambien la mision 32:
+      if (empty($planetID) && mission !== 6 && mission !== 32)
+  Todo lo demas ya estaba bien y NO se toca:
+  - case 32 busca el asteroide normal (AsteroidHelper) y tambien
+    el GIGANTE (AsteroidGiantHelper::getGiantAt).
+  - La carga del gigante es metal+cristal+deuterio y
+    buildRecyclerFleet manda Mega-Recicladores (219) y
+    Recicladores (209) suficientes (o todos los que tengas).
+  - Al llegar la flota, MissionCaseRecycling cobra el gigante con
+    su BONUS % y entrega el DROP de Norium/Germanium al primer
+    reclamador (recycleGiantAsteroid).
+
+Fichero: includes/pages/game/ShowFleetAjaxPage.class.php
+
+COMO PROBARLO: entrar a Galaxia, buscar el asteroide (o el
+GIGANTE con halo azul), pulsar "Reciclar" -> el toast debe decir
+"Enviando X Mega-Reciclador/Reciclador a G:S:P..." y en Flotas
+aparece la mision 32 en vuelo.
+
+────────────────────────────────────────────────────────────────────
+B) FIX — BOTON "Demolish Lv." DE EDIFICIOS NO DEMOLIA
+   (reporte del propietario)
+────────────────────────────────────────────────────────────────────
+CAUSA:
+  El boton llamaba a Dialog.info(ID, true). Esa funcion JS solo
+  abre el POPUP DE INFORMACION del edificio (el segundo argumento
+  se IGNORA: Dialog.info no lo acepta). Nunca se enviaba la
+  demolicion: el nivel nunca bajaba.
+
+FIX (page.buildings.default.tpl):
+  El boton es ahora un FORMULARIO POST real, exactamente lo que
+  el controlador espera:
+      <form method="post" ...>
+        <input name="cmd" value="destroy">
+        <input name="building" value="ID del edificio">
+      </form>
+  con confirm() antes de enviar: "¿Demoler 1 nivel de este
+  edificio? Cuesta la mitad de los recursos del nivel actual
+  (se pagan ahora). Al terminar, el nivel baja en 1 y se libera
+  1 campo del planeta."
+  (El texto del confirm describe el comportamiento REAL del
+  juego: el coste de demolicion es la mitad del nivel y se paga
+  al encolar; al completarse la cola, PlanetRessUpdate resta el
+  nivel y libera el campo.)
+
+Fichero: styles/templates/game/page.buildings.default.tpl
+
+COMO PROBARLO: Edificios -> cualquier edificio con nivel > 0 ->
+"Demolish Lv." -> confirmar -> aparece en la cola de edificios
+como demolision y al terminar el nivel baja en 1.
+
+────────────────────────────────────────────────────────────────────
+C) 6 NAVES NUEVAS (238-243) — TERMINAN LAS MEJORAS DE LAS NAVES
+   ANTIGUAS + 2 DISENOS NUEVOS (pedido del propietario)
+────────────────────────────────────────────────────────────────────
+El roster tenia mejoras para muchas naves viejas (227 sobre la
+203, 228 sobre la 204, 230 sobre la 206, 223 sobre la 207,
+226 sobre la 211, 222 sobre la 213, 221 sobre la 214, 237 sobre
+la 218...), pero 4 lineas quedaban SIN su mejora. Se cierran asi:
+
+  238 CAZADOR DE ELITE (elite_hunter) — mejora del Cazador
+      Pesado (205). Cazador medio-rapido de la era plasma.
+      Coste 30.000 metal / 18.000 cristal / 6.000 deut.
+      Ataque 950, escudo 280, carga 400, velocidad 11.800
+      (motor impulso), consumo 500.
+      Requisitos: Hangar 6, Motor Impulso 6, Energia 5,
+      Tecn. Plasma 4.
+      Rapidfire contra N.C (x4), N.C grande (x4), Cazador
+      pesado (x5), Crucero (x5), Nave de batalla (x10),
+      sondas/satelite (x6), Taladrador (x6).
+  239 SONDA CUANTICA (quantum_probe) — mejora de la Sonda de
+      Espionaje (210). Igual de barata, mas rapida.
+      Coste 4.000 cristal, consumo 1, velocidad 150.000.000
+      (combustion), carga 2, sin ataque.
+      Requisitos: Hangar 3, Motor Combustion 4, Espionaje 6.
+  240 LUNA CARMESI (crimson_moon) — mejora de la Luna Negra
+      (216). Acorazado-esferico de endgame con gran bodega.
+      Coste 18M metal / 9M cristal / 6M deut.
+      Ataque 480.000, escudo 190.000, carga 34.000.000,
+      velocidad 1.150 (hiperespacio), consumo 400.
+      Requisitos: Hangar 17, Metal 18, Cristal 18, Deut 18,
+      Energia 13, Motor Hiperespacio 20, Laser 26, Graviton 6.
+      Rapidfire igual al de la Luna Negra/Avatar (barre satelites,
+      sondas y cargueros por lotes y tambien las defensas medias).
+  241 COSECHADORA DE M.O. (dm_harvester) — mejora del Recolector
+      de Materia Oscura (220). El doble de bodega para
+      expediciones de M.O.
+      Coste 12M metal / 15M cristal / 8M deut.
+      Escudo 120.000, carga 15.000.000, velocidad 140
+      (hiperespacio), consumo 180.000.
+      Requisitos: Hangar 20, Metal 22, Cristal 22, Deut 22,
+      Energia 18, Hiperespacio 22, Laser 28, Graviton 10.
+  242 CANONERA NOVA (nova_gunship) — nave NUEVA: canonera rapida
+      de impacto medio, entre la Fragata Pesada y la Fragata del
+      General. Coste 55.000 / 38.000 / 14.000.
+      Ataque 2.600, escudo 420, carga 300, velocidad 12.800
+      (hiperespacio), consumo 700.
+      Requisitos: Hangar 10, Cristal 8, Energia 9, Iones 8,
+      Plasma 6.
+  243 CORBETA DE TORMENTA (storm_corvette) — nave NUEVA:
+      incursora muy rapida y barata para raiding temprano-medio.
+      Coste 18.000 / 11.000 / 4.000.
+      Ataque 650, escudo 160, carga 120, velocidad 15.500
+      (combustion), consumo 320.
+      Requisitos: Hangar 6, Cristal 6, Combustion 4, Iones 5.
+
+Cada nave con SU IMAGEN en styles/theme/gow/gebaeude/{id}.gif
+(736x736, mismo sitio que el resto) y SU NOMBRE en
+language/es/TECH.php + language/en/TECH.php (nombre corto para
+los reportes de combate y nombre largo para Hangar/Info).
+
+────────────────────────────────────────────────────────────────────
+D) 3 DEFENSAS NUEVAS (423-425) — COMPLETAN LAS LINEAS QUE FALTABAN
+   (pedido del propietario)
+────────────────────────────────────────────────────────────────────
+Las defensas viejas ya tenian mejoras para casi todas las lineas
+(412 sobre Gauss, 417 sobre Iones, 416 sobre Plasma, 415/419 sobre
+escudos, 420 sobre Graviton...). Faltaban misiles y lasers:
+
+  423 BATERIA DE MISILES MEJORADA (missile_battery) — mejora del
+      Lanzamisiles (401). Coste 7.000 / 2.500 / 1.000.
+      Ataque 300, escudo 75.
+      Requisitos: Hangar 4, Lazer 4, Laser 5.
+  424 LASER DE FUSION (fusion_laser) — mejora del Laser pequeno
+      (402). Coste 6.000 / 2.500 / 0.
+      Ataque 350, escudo 85.
+      Requisitos: Hangar 4, Lazer 4, Laser 6.
+  425 CANON DE PRISMA (prism_cannon) — mejora del Laser pesado
+      (403). Coste 18.000 / 10.000 / 0.
+      Ataque 900, escudo 260.
+      Requisitos: Hangar 7, Lazer 7, Laser 9.
+
+Con sus imagenes (423.gif, 424.gif, 425.gif) y sus nombres en
+es/en.
+
+────────────────────────────────────────────────────────────────────
+E) CALIBRACION DE BALANCE (analizada contra la BD REAL)
+────────────────────────────────────────────────────────────────────
+E.1) GRAVE: 3 naves NO PODIAN VOLAR (velocidad 0).
+     En la BD real, la Corbeta de Asalto (225) tenia speedTech=117,
+     el Acorazado de Asedio (226) 118 y el Super Carguero (227) 115.
+     Esos numeros son IDs de INVESTIGACIONES, pero GetShipSpeed
+     espera el TIPO DE MOTOR (1 combustion, 2 impulso, 3
+     hiperespacio, 4/5 auto) y cualquier otro valor cae en
+     "velocidad 0". Esas 3 naves compradas y sacadas no llegaban
+     nunca a destino. Ahora: 225 -> motor 1, 226 -> motor 2,
+     227 -> motor 1. Tambien su maxLevel 0 pasa a NULL como todas
+     las demas naves.
+
+E.2) JERARQUIA DE ATAQUE (cada nave debe tener sentido por su
+     precio y su era):
+     - 237 DREADNOUGHT DEL EMPERADOR: tenia 25.000.000 de ataque
+       SIENDO LA NAVE FINAL (el Titan Estelar 221 tiene 70M y el
+       Avatar 218 35M). Ahora 70.000.000 de ataque y 3.000.000 de
+       escudo: es la nave de guerra suprema del rango Emperador,
+       por encima del Titan en ataque y con menos bodega (8M
+       frente a 100M).
+     - 232 ACORAZADO DE NORIO: era un CLON EXACTO de la 223
+       (Acorazado de Elite: mismos costes, ataque casi igual).
+       Ahora 3.400 de ataque, 800 de escudo y 3.000 de carga: es
+       el crucero pesado premium de la linea Norio.
+     - 228 CAZADOR FURTIVO: 150 de ataque por 12.000 de coste era
+       inviable (3 veces el precio de un cazador ligero por el
+       mismo ataque). Ahora 550 de ataque y 95 de escudo: es un
+       cazador rapido medio por debajo de la 238.
+     - 231 NODRIZA LIGERA: 25.000 de carga siendo mas cara que el
+       Super Carguero (100.000). Ahora 50.000 de carga y 700 de
+       ataque: transporta escuadrones y se defiende.
+
+E.3) FUEGO RAPIDO (rapidfire) para que el combate sea fluido:
+     - Las naves nuevas disparan con los mismos patrones del
+       propietario (la 238 como la 223/224; la 240 como la 216/218
+       con barridos x250/x1250 contra cargueros, sondas y
+       satelites; 241/242/243 como las naves de su tier).
+     - Las naves grandes existentes (214, 216, 218, 221, 222)
+       AHORA TAMBIEN barren las defensas nuevas 423/424/425 con
+       los mismos multiplicadores que ya usan contra 401/402/403
+       (si no, una Titan pelearia raro contra un Bateria de
+       Misiles).
+     - El Bombardero (211) tambien dispara a las 3 defensas nuevas
+       (como ya hacian con 401/402/403).
+     - Las defensas nuevas 423/424/425 disparan a sondas/satelites
+       y cazadores igual que sus versiones viejas.
+
+     TODOS los requisitos de las unidades nuevas siguen el nivel
+     de su era (ninguna unidad nueva desbloquea antes de tiempo).
+
+────────────────────────────────────────────────────────────────────
+F) SQL — migration_21.sql (NUEVO, para el servidor en produccion)
+────────────────────────────────────────────────────────────────────
+install/migrations/migration_21.sql hace TODO lo anterior en la BD,
+para uni1..uni5 (si existen), 100% IDEMPOTENTE (se puede ejecutar
+dos veces sin error):
+  1) INSERTA las 9 unidades nuevas (238-243, 423-425) con
+     WHERE NOT EXISTS.
+  2) ACTUALIZA la calibracion (motores 225/226/227, maxLevel,
+     237, 232, 228, 231) con guard <> valor (no repite trabajo).
+  3) INSERTA requisitos y fuego rapido con WHERE NOT EXISTS.
+  4) NO toca misiones, flotas, planetas ni usuarios.
+La caché de unidades del juego (includes/vars.php -> cache de
+VarsBuildCache) SE REGENERA SOLA: la firma de las tablas vars
+cambia cuando este SQL entra y el juego recarga el roster en el
+primer pedido (no hay que borrar nada a mano).
+
+────────────────────────────────────────────────────────────────────
+G) INSTALL SINCRONIZADO CON LA BD REAL (install/astroio_install_full.sql)
+────────────────────────────────────────────────────────────────────
+El instalador limpio NO tenia las unidades que el propietario anadio
+a mano en phpMyAdmin: faltaban 225-237 (13 naves) y 416-422 (7
+defensas). Una instalacion nueva quedaba SIN ellas.
+Ahora el install incluye:
+  - 225-237 y 416-422 con los valores REALES de la BD del servidor
+    (y con la calibracion v7.56 ya aplicada en las afectadas),
+  - las 9 unidades nuevas v7.56,
+  - sus requisitos y su fuego rapido, SIN duplicar ninguna fila que
+    ya existia en el install (verificado por script: 0 PK duplicadas).
+
+────────────────────────────────────────────────────────────────────
+H) VERIFICACION (hecha ANTES de entregar, como siempre)
+────────────────────────────────────────────────────────────────────
+- Chequeo estatico por script (scripts/check_v756.py):
+  migration_21 balanceada (parentesis/comillas por statement),
+  simulacion de 2 pasadas sin excepciones (idempotencia real),
+  install con 322 requisitos y 314 rapidfire SIN duplicados,
+  balance de llaves PHP, guard mision 32 presente, formulario
+  destroy presente, balance {if}/{foreach} de la plantilla.
+- Playwright 12/12 (scripts/test_v756.js):
+  A) Demolish: confirm() aparece, el form manda cmd=destroy y
+     building, 0 errores JS.
+  B) doitAst con el galaxy.js REAL: llama fleetAjax mission=32 con
+     coordenadas y sin planetID; el guard del PHP ya no la bloquea;
+     el case 32 consulta al gigante.
+  C) Las 9 imagenes nuevas cargan (naturalWidth > 0).
+  D) 0 emoji en los archivos de la version.
+- Las 9 imagenes verificadas visualmente en collage (naves y
+  torretas coherentes con el tema gow).
+
+RESUMEN DE FICHEROS:
+  includes/pages/game/ShowFleetAjaxPage.class.php      (fix gigante)
+  styles/templates/game/page.buildings.default.tpl     (fix demolish)
+  styles/theme/gow/gebaeude/238.gif ... 243.gif        (6 naves)
+  styles/theme/gow/gebaeude/423.gif, 424.gif, 425.gif  (3 defensas)
+  language/es/TECH.php, language/en/TECH.php           (nombres)
+  install/migrations/migration_21.sql                  (SQL nuevo)
+  install/astroio_install_full.sql                     (install sync)
+  scripts/test_v756.js, scripts/check_v756.py          (pruebas)
