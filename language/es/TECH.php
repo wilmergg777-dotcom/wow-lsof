@@ -92,6 +92,15 @@
     423 => 'Bat. Misiles',
     424 => 'L&aacute;ser Fusi&oacute;n',
     425 => 'Ca&ntilde;&oacute;n Prisma',
+
+    244 => 'C. Veloz',
+    245 => 'Bomb. Plasma',
+    246 => 'Destr. Aniq.',
+    247 => 'Est. Oscura',
+    248 => 'Rec. Cu&aacute;nt.',
+    426 => 'Gauss P.',
+    427 => 'Antim. R.',
+    428 => 'Bast. Imp.',
     932 => 'Norium',
     933 => 'Germanium',
 );
@@ -284,6 +293,15 @@
     423 => 'Bater&iacute;a de Misiles Mejorada',
     424 => 'L&aacute;ser de Fusi&oacute;n',
     425 => 'Ca&ntilde;&oacute;n de Prisma',
+
+    244 => 'C. Veloz',
+    245 => 'Bomb. Plasma',
+    246 => 'Destr. Aniq.',
+    247 => 'Est. Oscura',
+    248 => 'Rec. Cu&aacute;nt.',
+    426 => 'Gauss P.',
+    427 => 'Antim. R.',
+    428 => 'Bast. Imp.',
 );
 
  $LNG['shortDescription'] = array(

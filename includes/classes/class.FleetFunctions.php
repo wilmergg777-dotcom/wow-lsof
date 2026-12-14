@@ -819,7 +819,7 @@ class FleetFunctions
                 if ($MissionInfo['planet'] == (Config::get($USER['universe'])->max_planets + 1) && isModuleAvailable(MODULE_MISSION_EXPEDITION))
                         $availableMissions[]    = 15;   
                 elseif ($MissionInfo['planettype'] == 2) {
-                        if ((isset($MissionInfo['Ship'][209]) || isset($MissionInfo['Ship'][219])) && isModuleAvailable(MODULE_MISSION_RECYCLE) && !($GetInfoPlanet['der_metal'] == 0 && $GetInfoPlanet['der_crystal'] == 0))
+                        if ((isset($MissionInfo['Ship'][209]) || isset($MissionInfo['Ship'][219]) || isset($MissionInfo['Ship'][248])) && isModuleAvailable(MODULE_MISSION_RECYCLE) && !($GetInfoPlanet['der_metal'] == 0 && $GetInfoPlanet['der_crystal'] == 0))
                                 $availableMissions[]    = 8;
                 } else {
                         if (!$UsedPlanet) {
@@ -838,7 +838,7 @@ class FleetFunctions
                                 // ============================================
                                 // ASTROIO - Permitir reciclaje de ASTEROIDES (mision 32)
                                 // ============================================
-                                if ((isset($MissionInfo['Ship'][209]) || isset($MissionInfo['Ship'][219]))) {
+                                if ((isset($MissionInfo['Ship'][209]) || isset($MissionInfo['Ship'][219]) || isset($MissionInfo['Ship'][248]))) {
                                         $__astGalaxy = isset($MissionInfo['galaxy']) ? (int) $MissionInfo['galaxy'] : (int) HTTP::_GP('galaxy', 0);
                                         $__astSystem = isset($MissionInfo['system']) ? (int) $MissionInfo['system'] : (int) HTTP::_GP('system', 0);
                                         $__astPlanet = isset($MissionInfo['planet']) ? (int) $MissionInfo['planet'] : (int) HTTP::_GP('planet', 0);

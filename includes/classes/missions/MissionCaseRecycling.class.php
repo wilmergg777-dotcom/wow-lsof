@@ -141,7 +141,7 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
 
                                 foreach ($fleetData as $shipId => $shipAmount)
                                 {
-                                        if ($shipId == 209 ||  $shipId == 219)
+                                        if ($shipId == 209 ||  $shipId == 219 || $shipId == 248)
                                         {
                                                 $recyclerStorage   += $pricelist[$shipId]['capacity'] * $shipAmount;
                                         }
@@ -446,7 +446,7 @@ class MissionCaseRecycling extends MissionFunctions implements Mission
                         $recyclerStorage   = 0;
                         $otherFleetStorage = 0;
                         foreach ($fleetData as $shipId => $shipAmount) {
-                                if ($shipId == 209 || $shipId == 219) {
+                                if ($shipId == 209 || $shipId == 219 || $shipId == 248) {
                                         $recyclerStorage += $pricelist[$shipId]['capacity'] * $shipAmount;
                                 } else {
                                         $otherFleetStorage += $pricelist[$shipId]['capacity'] * $shipAmount;

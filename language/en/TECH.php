@@ -91,6 +91,15 @@ $LNG['shortNames'] = array (
     423 => "Msl Battery",
     424 => "Fus. Laser",
     425 => "Prism Cann.",
+
+    244 => 'S. Freighter',
+    245 => 'P. Bomber',
+    246 => 'Annih. Dest.',
+    247 => 'Dark Star',
+    248 => 'Q. Recycler',
+    426 => 'H. Gauss',
+    427 => 'Antim. Ref.',
+    428 => 'Imp. Bastion',
 );
 
 $LNG['bonus'] = array(
@@ -270,6 +279,15 @@ $LNG['tech'] = array(
     423 => "Improved Missile Battery",
     424 => "Fusion Laser",
     425 => "Prism Cannon",
+
+    244 => 'Swift Freighter',
+    245 => 'Plasma Bomber',
+    246 => 'Annihilator Destroyer',
+    247 => 'Dark Star',
+    248 => 'Quantum Recycler',
+    426 => 'Heavy Gauss Cannon',
+    427 => 'Reinforced Antimatter Cannon',
+    428 => 'Imperial Bastion',
 );
 
 $LNG['shortDescription'] = array(

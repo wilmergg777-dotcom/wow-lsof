@@ -19,8 +19,9 @@ juego), cualquier consulta sobre uni1_vars da:
    #1109 - Tabla desconocida 'uni1_vars' en information_schema
 
 Ese error NO rompio nada (la consulta era de solo lectura y la
-tabla real xnova_db.uni1_vars esta intacta, con sus 217 tablas
-uni1_). Es solo un aviso de "estabas parado en la base
+tabla real xnova_db.uni1_vars esta intacta (217 tablas uni1_ en el
+respaldo; hoy tu servidor tiene 230: la base crecio con tablas
+nuevas). Es solo un aviso de "estabas parado en la base
 equivocada".
 
 Desde v7.58 los archivos VERIFICAR-estado-BD.sql y
@@ -101,7 +102,7 @@ PASO 3 - VERIFICAR
     B) las 9 unidades nuevas en uni1
     C) las 9 unidades nuevas en uni2
     D) dbVersion = 21
-    E) 217 tablas uni1_
+    E) 217 o mas tablas uni1_ (tu servidor actual: 230)
 
 PASO 4 - COMPROBARLO EN EL JUEGO
   Entra al juego (refresca con F5): Hangar -> abajo del todo deben

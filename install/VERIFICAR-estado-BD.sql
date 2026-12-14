@@ -18,7 +18,7 @@
 --    B) 9 filas (unidades nuevas en uni1: 238 239 240 241 242 243 423 424 425)
 --    C) 9 filas (unidades nuevas en uni2)
 --    D) dbVersion = 21
---    E) tablas uni1_ = 217 (instalacion completa)
+--    E) tablas uni1_ = 217 o mas (respaldo: 217; tu servidor actual: 230)
 --    F) (solo si A no es 0) nombres de las basuras que quedan
 -- ================================================================
 
@@ -42,7 +42,9 @@ ORDER BY elementID;
 -- D) Version de la base de datos (debe ser 21)
 SELECT dbVersion FROM `xnova_db`.`uni1_system`;
 
--- E) Tablas reales del universo 1 (instalacion completa: 217)
+-- E) Tablas reales del universo 1 (instalacion completa: 217 o mas;
+--    el respaldo tenia 217 y tu servidor actual tiene 230: crecio con
+--    tablas nuevas. Mientras A sea 0 y B/C devuelvan las 9, todo bien)
 SELECT COUNT(*) AS tablas_uni1
 FROM information_schema.TABLES
 WHERE TABLE_SCHEMA = 'xnova_db' AND TABLE_NAME LIKE 'uni1\_%';

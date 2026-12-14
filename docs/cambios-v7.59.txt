@@ -1,0 +1,166 @@
+ASTROIO v7.59 - CAMBIOS
+=======================
+
+QUE ES ESTA VERSION
+-------------------
+El lote de 8 UNIDADES NUEVAS acordado: 5 naves que terminan TODAS las
+mejoras que faltaban del roster + 3 defensas mejoradas. Todo disenado
+SOBRE LO QUE YA EXISTE en la base de datos real que el propietario
+volco con CONSULTA-ESTADISTICAS-NAVES.sql (69 unidades, 293 fuego
+rapido, 343 requisitos): nada inventado, nada sobreescribido.
+
+Con este lote el roster queda COMPLETO: cada nave clasica tiene ya su
+mejora (202->244, 203->227, 204->228, 205->238, 206->230, 207->223,
+209->219->248, 210->239, 211->245, 213->246, 214->247, 215->224,
+216->240, 220->241).
+
+LAS 8 UNIDADES NUEVAS
+---------------------
+
+NAVES (mejoras, misma familia de costes/stats ~3x de su base):
+
+  244 Carguero Veloz            (mejora de la N.C pequena 202)
+      coste 12.000 M / 9.000 C / 3.000 D; bodega 40.000; velocidad
+      12.000 (motor 4, el carguero MAS RAPIDO del juego, casi el doble
+      que el N.C grande); consumo 50; ataque 15, escudo 50.
+      Requisitos: hangar 5, motor combustion 10.
+
+  245 Bombardero de Plasma      (mejora del Bombardero 211)
+      coste 150.000 / 80.000 / 45.000; ataque 3.500, escudo 1.800;
+      bodega 1.500; velocidad 4.500 (motor 5); consumo 3.000.
+      Fuego rapido x2 del bombardero: barre lanzamisiles x40, laser
+      x40, laser pesado x20, ionico x20, y las torretas nuevas
+      423/424/425 (x40/x40/x20).
+      Requisitos: hangar 10, impulso 8, plasma 7.
+
+  246 Destructor Aniquilador    (mejora del Destructor 213)
+      coste 180.000 / 150.000 / 45.000; ataque 6.200, escudo 1.600;
+      bodega 6.000; velocidad 5.500; consumo 3.000.
+      Barre acorazados x4, laser x20, y TAMBIEN las torretas pesadas:
+      Gauss x10, Riel x10, Antimateria x3, y las nuevas 426/427
+      (x10/x3).
+      Requisitos: hangar 11, escudo 6, hiperespacio 8.
+
+  247 Estrella Oscura           (mejora de la Estrella de la Muerte 214)
+      coste 15M / 12M / 3M; ataque 600.000, escudo 150.000; bodega 3M;
+      velocidad 250; consumo 3.
+      Barrido x2 de la EdoM: naves pequenas x500, sondas/satelites
+      x2500, defenses x400-100, y puede morder a otra EdoM (x2).
+      Requisitos: hangar 14, escudo 8, hiperespacio 9, graviton 3.
+
+  248 Reciclador Cuantico       (mejora del Mega-Reciclador 219)
+      coste 3M / 1.8M / 600K; bodega 500.000.000 (el doble de la del
+      Mega-Reciclador); velocidad 9.000 (x1.2); consumo 800; escudo
+      3.000.
+      RECONOCIDO POR EL JUEGO para mision 8 (Reciclar escombros) y
+      mision 32 (asteroides gigantes): se parchearon los 6 puntos
+      donde el codigo tenia hardcodeado 209/219 (ver abajo).
+      Requisitos: hangar 18, blindaje 18, hiperespacio 10.
+
+DEFENSAS (mejoras de las lineas que quedaban sueltas):
+
+  426 Canon Gauss Pesado        (mejora del Canon Gauss 404)
+      coste 60.000 / 45.000 / 8.000; ataque 3.600, escudo 700.
+      Barre cazadores ligeros/pesados y sondas.
+      Requisitos: hangar 9, armas 9 (laser), blindaje 4.
+
+  427 Canon Antimateria Reforzado (mejora del Canon Antimateria 413)
+      coste 600.000 / 450.000 / 150.000; ataque 45.000, escudo 4.500.
+      Barre cruceros x3, naves de batalla x2 y acorazados x2.
+      Requisitos: hangar 13, armas 13, blindaje 11, plasma 11.
+
+  428 Bastion Imperial          (mejora del Bastion Estelar 414)
+      coste 180M / 90M / 30M; ataque 15.000.000, escudo 2.500.000.
+      Igual que su base, pega a las naves mega (EdoM x4, Estrella
+      Negra x4, Avatar x4, Titan x4, Coloso x4).
+      Requisitos: hangar 20, armas 20, blindaje 20, energia 20,
+      graviton 8.
+
+REGLA DE BALANCE USADA (la de v7.56, ahora contra la BD real)
+--------------------------------------------------------------
+- cada mejora cuesta ~3x su base y rinde ~3x (con nicho propio:
+  244 velocidad, 245 barrido, 246 anti-torretas, 247 asesino puro,
+  248 reciclaje masivo).
+- barridos ENTRANTES: quien barre a la base, barre a la mejora con el
+  MISMO multiplicador (Titan barre 244 x500 igual que barre la 202;
+  Luna Carmesi barre 427 x20 igual que barre la 413). Calculado
+  automaticamente desde los 293 fuego rapido reales.
+- jerarquia revisada: 247 (600K atk) se queda entre Luna Carmesi
+  (480K) y Avatar (35M); 246 (6.2K) entre Fragata General (5K) y la
+  linea mega; ninguna unidad nueva rompe la escalera.
+
+ARCHIVOS CAMBIADOS
+------------------
+1) install/SQL-MANUAL-unidades-v759.sql NUEVO (el corazon de la
+   entrega): 290 sentencias idempotentes (INSERT ... SELECT ... WHERE
+   NOT EXISTS), secciones uni1 y uni2, 100% calificado con xnova_db
+   (funciona desde cualquier base seleccionada en phpMyAdmin), NO
+   cambia dbVersion, NO toca flotas/planetas/usuarios. Termina con la
+   comprobacion de las 8 unidades por universo. Contenido por
+   universo: 8 INSERT de vars + 63 fuego rapido propio + 46 barridos
+   entrantes espejo + 27 requisitos.
+2) includes/classes/missions/MissionCaseRecycling.class.php: 2 puntos
+   donde el almacen de escombros contaba SOLO 209/219: ahora tambien
+   el 248 (sin esto, los escombros recogidos por un 248 se habrian
+   perdido).
+3) includes/classes/AsteroidHelper.class.php y
+   includes/classes/AsteroidGiantHelper.class.php: el mismo calculo
+   de bodega recicladora para el evento de asteroides: el 248 cuenta.
+4) includes/classes/class.FleetFunctions.php: 2 puntos donde la
+   mision 8 (y la 32 de asteroides) solo se activaba con 209/219 en
+   la flota: ahora tambien con 248.
+5) language/es/TECH.php y language/en/TECH.php: nombres cortos
+   (informes de combate) y nombres largos de las 8 unidades, en los
+   2 arrays, tras las entradas 425.
+6) styles/theme/gow/gebaeude/{244,245,246,247,248,426,427,428}.gif
+   NUEVOS: 8 imagenes 736x736 mismas dimensiones que el resto del
+   roster (generadas con arte propio, 0 emoji).
+7) install/LIMPIEZA-eliminar-tablas-prefijo-roto.sql: +1 DROP. La
+   verificacion del propietario mostro 1 basura viva
+   (%PREFIX%user_race_talent_points): era de las 35 tablas que el
+   install viejo NO tenia, por eso la lista de 182 no la incluia.
+   Ahora son 183 DROPs (queda en 0 tras ejecutarla).
+8) install/VERIFICAR-estado-BD.sql y LEEME-IMPORTAR-SQL.txt: el
+   bloque E ahora espera 217 O MAS tablas uni1_ (el respaldo tenia
+   217 y el servidor actual tiene 230: la base crecio con tablas
+   nuevas; mientras A sea 0 y B/C devuelvan las 9 de v7.56, todo
+   bien).
+9) docs/cambios-v7.59.txt (este archivo).
+
+COMO APLICAR ESTA VERSION
+-------------------------
+1) Extraer el ZIP en la raiz del juego (sobreescribir SI a todo):
+   caen imagenes, TECH.php, los 4 PHP del reciclador, y los SQL de
+   install/.
+2) phpMyAdmin -> pestana SQL -> pegar TODO
+   install/SQL-MANUAL-unidades-v759.sql -> Continuar. Al final deben
+   salir 2 bloques de 8 filas (uni1 y uni2). Si da la casualidad de
+   que ya lo importaste antes, no pasa nada: no duplica nada.
+3) Si el bloque F de VERIFICAR todavia mostraba
+   %PREFIX%user_race_talent_points: importar de nuevo
+   install/LIMPIEZA-eliminar-tablas-prefijo-roto.sql (ahora son 183
+   DROPs y la borra).
+4) F5 en el juego: Hangar -> las 5 naves nuevas al final; Defensas ->
+   las 3 torretas nuevas. La cache de unidades se regenera sola.
+
+VERIFICACION ANTES DE ENTREGAR
+------------------------------
+- MariaDB 10.11.9 real (scripts/test_v759_mariadb.py, escenario
+  xnova_db reconstruido desde cero con el instalador + uni2 simulado
+  como el del servidor): T1 primera pasada del SQL con base activa
+  information_schema (contexto del #1109): vars uni1/uni2 142->150,
+  fuego rapido +109 por universo (63 propio + 46 entrantes espejo),
+  requisitos +27, comprobacion final 8 filas por universo, IDs
+  correctos. T2 segunda pasada: 0 cambios (idempotente). T3: valores
+  exactos de costes/ataque/escudo/bodega/velocidad/motor de las 8
+  unidades. T4: conteos de fuego rapido y requisitos + 5 puntuales
+  (247 barre 202 x500, 247 denta 214 x2, 221 barre 244 x500 igual
+  que a 202, 240 barre 427 x20 igual que a 413, 248 con anti-sonda).
+- PHP 8.4: php -l SIN errores en los 6 archivos PHP tocados (TECH
+  es/en + los 4 del reciclador).
+- Imagenes: 8 GIF 736x736 verificados (dimension exacta, contenido
+  no vacio, paleta 256, pesos 310-460 KB).
+- Playwright NO aplica: 0 cambios de plantillas Smarty ni JS; los
+  cambios de interfaz se limitan a nombres (arrays de idioma) e
+  imagenes (assets), que el hangar lista automaticamente por las
+  tablas vars.

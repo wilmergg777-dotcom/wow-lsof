@@ -155,6 +155,7 @@ DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%topkb`;
 DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%tourney`;
 DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%tourney_logs`;
 DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%tourney_participante`;
+DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%user_race_talent_points`;
 DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%user_race_talents`;
 DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%users`;
 DROP TABLE IF EXISTS `xnova_db`.`%PREFIX%users_achievements`;
