@@ -1,0 +1,138 @@
+============================================================
+  ASTROIO v7.57 - LEEME: ARREGLAR LA IMPORTACION SQL
+  (errores 1064 y 1146 de phpMyAdmin)
+============================================================
+
+QUE TE PASO
+-----------
+
+1) Al importar astroio_install_full.sql phpMyAdmin devolvio:
+
+   #1064 - Existe un error en su sintaxis ... cerca de '%DB_VERSION%)'
+
+   CAUSA: ese archivo NO se importa a mano. Es el archivo del
+   INSTALADOR DEL JUEGO (install/index.php), que sustituye
+   automaticamente los placeholders %PREFIX% y %DB_VERSION% por el
+   prefijo real (uni1_) y por el numero de version de la base de
+   datos. Importado directamente, MySQL interpreta %DB_VERSION% como
+   el operador modulo y aborta.
+
+   EFECTO SECUNDARIO: como los CREATE TABLE si eran validos, la
+   importacion creo 182 tablas con nombre literal %PREFIX%xxx
+   (basura, con datos por defecto dentro) y aborto justo en el
+   INSERT de la version, que esta en medio del archivo. Lo
+   importante: tus tablas reales del juego (uni1_xxx) NO fueron
+   tocadas por esa importacion.
+
+2) Al importar migration_21.sql phpMyAdmin devolvio:
+
+   #1146 - La tabla 'xnova_db.uni3_vars' no existe
+
+   CAUSA: el archivo tenia secciones literales para uni1 uni2 uni3
+   uni4 y uni5, y en tu base de datos uni3 solo tiene 6 tablas de
+   asteroides (no existe uni3_vars; uni4 y uni5 igual).
+
+   DATO IMPORTANTE (BUENAS NOTICIAS): phpMyAdmin importa en orden y
+   para en el primer error. Como el error salto en uni3, las
+   secciones de uni1 y uni2 ya se habian ejecutado COMPLETAS: las 9
+   unidades nuevas (238 239 240 241 242 243 y 423 424 425) y toda la
+   calibracion de balance YA ESTAN aplicadas en tu juego. No tienes
+   que reimportar nada para tener las naves nuevas: solo limpiar la
+   basura y verificar.
+
+QUE HACER - CASO A: tu base de datos del juego (el caso normal)
+---------------------------------------------------------------
+
+PASO 1 - LIMPIAR LA BASURA
+  phpMyAdmin -> tu base de datos -> Importar ->
+  install/LIMPIEZA-eliminar-tablas-prefijo-roto.sql -> Continuar.
+  Borra SOLO las 182 tablas basura %PREFIX%xxx. Seguro y repetible:
+  no toca ni una tabla real del juego.
+
+PASO 2 (RECOMENDADO, aunque ya no haga falta) - ASEGURAR LA MIGRACION
+  phpMyAdmin -> tu base de datos -> Importar ->
+  install/migrations/migration_21.sql -> Continuar.
+  La migration_21 nueva SOLO toca uni1 y uni2 y es idempotente: si ya
+  esta aplicada no duplica nada y no falla. Al final deja dbVersion
+  en 21 (que es lo que le corresponde a tu servidor).
+
+PASO 3 - VERIFICAR
+  phpMyAdmin -> tu base de datos -> pestana SQL -> pega TODO el
+  contenido de install/VERIFICAR-estado-BD.sql -> Continuar.
+  Debe devolver:
+    A) 0 tablas basura
+    B) las 9 unidades nuevas en uni1
+    C) las 9 unidades nuevas en uni2
+    D) dbVersion = 21
+    E) 217 tablas uni1_
+
+PASO 4 - COMPROBARLO EN EL JUEGO
+  Entra al juego (refresca con F5): Hangar -> abajo del todo deben
+  estar las 6 naves nuevas (238 Cazador de Elite, 239 Sonda
+  Cuantica, 240 Luna Carmesi, 241 Cosechadora de M.O., 242 Canonera
+  Nova, 243 Corbeta de Tormenta) y Defensas -> las 3 torretas (423
+  Bateria de Misiles, 424 Laser de Fusion, 425 Canon de Prisma).
+  La cache de unidades se regenera sola al detectar el cambio.
+
+QUE HACER - CASO B: base de datos NUEVA Y VACIA (instalar de cero)
+-------------------------------------------------------------------
+
+SOLO importa este archivo:
+  install/INSTALAR-BD-NUEVA_astroio_install_full_uni1_phpmyadmin.sql
+
+Es la instalacion completa reconstruida desde la base de datos REAL
+de tu servidor:
+  - las 217 tablas uni1_ con el esquema exacto (incluye las tablas
+    de asteroides gigantes y pve, cueva de juegos, wallets, qvapay,
+    sugerencias, telegram, ntx20_log y todo lo que le faltaba al
+    archivo viejo),
+  - los catalogos reales: unidades 202 a 243 y 401 a 425 con la
+    calibracion, requisitos, rapidfire, oficiales 601 a 620, 43
+    misiones de eventos, 990 mejoras, 190 logros, monedas, climas,
+    cronjobs, loteria, contenedores...
+  - config por defecto SIN las claves ni secretos de tu servidor,
+  - version de la BD 21 al final del archivo.
+  - SIN datos de jugadores: usuarios, planetas, flotas e historiales
+    empiezan vacios.
+
+Despues de importar: crea el includes/config.php con los datos de
+esa base (host, usuario, clave, nombre de la BD y prefijo uni1_) y
+entra al juego. Si prefieres el asistente, abre install/index.php y
+salta el paso de creacion de tablas.
+
+OJO: si al importar ves el error Table uni1_xxx already exists,
+significa que la base de datos NO esta vacia (tiene las tablas del
+juego) y por seguridad no se importo nada. En ese caso estas en el
+CASO A.
+
+POR QUE ESTA ENTREGA RECONSTRUYE EL INSTALADOR COMPLETO
+-------------------------------------------------------
+
+Al auditar tu respaldo contra el archivo viejo aparecieron tres
+problemas graves que el archivo viejo arrastraba desde hacia
+versiones (solo se notaban al instalar de cero):
+  1) 8 tablas definidas DOS VECES (chat, records, users_vip...):
+     a mitad de importacion phpMyAdmin abortaba con already exists.
+  2) El esquema estaba DETRAS del servidor: faltaban 35 tablas
+     enteras y columnas en planets (+46), users (+27), vars (+8),
+     config (+17), fleets (+8) y mas. Una instalacion desde el
+     archivo viejo habria dejado el juego ROTO de serie.
+  3) Faltaban 79 requisitos y 73 fuego rapido reales del servidor y
+     catalogos incompletos (eventos, mejoras, logros, monedas).
+El nuevo archivo se genero directamente desde tu base de datos real
+y se probo importandolo entero en un MariaDB 10.11 limpio: 294
+sentencias, 0 errores, y las 35 comprobaciones de contenido OK.
+
+REGLAS DE ORO
+-------------
+
+- NUNCA importes a mano install/astroio_install_full.sql (el de los
+  placeholders %PREFIX%): ese es SOLO para el instalador del juego.
+  La copia para phpMyAdmin es install/astroio_install_full_phpmyadmin.sql
+  (y su gemela INSTALAR-BD-NUEVA_...uni1_phpmyadmin.sql).
+- El archivo de instalacion completa es SOLO para bases de datos
+  nuevas y vacias.
+- La cache cache/cache.vars.php se regenera sola: no hace falta
+  borrar nada a mano.
+- Si el dia de mañana existieran los universos uni3, uni4 o uni5 con
+  tabla vars, avisame y te genero la seccion de migracion para ellos.

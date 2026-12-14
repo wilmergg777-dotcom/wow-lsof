@@ -1,0 +1,160 @@
+════════════════════════════════════════════════════════════════
+  ASTROIO v7.57 — ARREGLO DE LA IMPORTACION SQL (#1064 y #1146)
+  + INSTALADOR COMPLETO RECONSTRUIDO DESDE LA BD REAL
+════════════════════════════════════════════════════════════════
+
+LO REPORTADO
+------------
+1) Importar install/astroio_install_full.sql con phpMyAdmin:
+   #1064 ... cerca de '%DB_VERSION%)' en la linea 2.
+2) Importar install/migrations/migration_21.sql con phpMyAdmin:
+   #1146 - La tabla 'xnova_db.uni3_vars' no existe.
+
+CAUSA RAIZ 1: astroio_install_full.sql es el archivo DEL INSTALADOR
+(install/index.php), que sustituye %PREFIX% / %DB_VERSION% /
+%VERSION% al ejecutarlo. Importado a mano, MySQL lee %DB_VERSION%
+como el operador modulo -> #1064. Ademas los CREATE TABLE si eran
+validos, asi que la importacion parcial dejo creadas 182 tablas
+basura con nombre literal %PREFIX%xxx (aks, alliance, vars, users...)
+con datos por defecto dentro, y aborto en el INSERT de la version
+(que ademas estaba en medio del archivo, dejando el resto sin
+importar). Las tablas reales del juego (uni1_) NO fueron tocadas.
+
+CAUSA RAIZ 2: migration_21.sql traia secciones literales para
+uni1..uni5. En la BD real (xnova_db, confirmado con el respaldo)
+uni3, uni4 y uni5 solo tienen 6 tablas de asteroides cada uno: no
+existe uni3_vars. phpMyAdmin para en el primer error, y como el
+error salto en uni3, las secciones de uni1 y uni2 se habian
+ejecutado COMPLETAS: las 9 unidades nuevas y la calibracion YA
+estaban aplicadas cuando el propietario vio el error.
+
+AUDITORIA (respaldo_xnova_db.sql: 452 tablas = uni1 217, uni2 214,
+uni3/4/5 6+6+6) contra el install_full viejo:
+  A) 8 CREATE TABLE duplicados (chat_bans, chat_invitations,
+     chat_messages, chat_online, records, users_vip,
+     wallet_tasa_historial, users_auth): a mitad de importacion
+     phpMyAdmin habria abortado con #1050 already exists.
+  B) Esquema DETRAS del servidor: 35 tablas enteras ausentes
+     (asteroid_giant(+spawn), asteroid_pve(+spawn),
+     blackmarket_listings, broadcast_queue, cross_orders,
+     cross_trades, cueva_ajedrez, cueva_disparos, cueva_flota,
+     cueva_movimientos, cueva_partidas, cueva_salas, currencies,
+     events_backup_v1, events_backup_v12, ledger_entries, ntx20_log,
+     qvapay_accounts, qvapay_deposits, qvapay_webhook_log,
+     qvapay_withdrawals, rebalance_events, referral_rewards,
+     referral_rewards_history, sugerencias, sugerencias_comentarios,
+     sugerencias_log, sugerencias_votos, telegram_links,
+     trader_daily, user_race_talent_points, wallets,
+     withdraw_requests) y columnas ausentes en planets (+46: las
+     unidades nuevas son columnas del planeta), users (+27: norium,
+     germanium_proc_tech, ntx20_*, avatar, is_pve...), vars (+8:
+     cost931/932/933, production932/933, storage932/933,
+     sort_order), config (+17), fleets (+8), log_fleets (+3),
+     raports (+2), messages (+1), users_market (+3 box_climate_*),
+     market_offers (+3), bp_config (+5), races/factions (img),
+     users_vip (+1), wallet_withdrawals (+13), bug_reports (+1),
+     events (+1), cronjobs_log (+3), users_valid (+8). Una
+     instalacion desde cero con el archivo viejo habria dejado el
+     juego ROTO (SELECT de columnas inexistentes).
+  C) Datos incompletos y desviados: faltaban 79 requisitos y 73
+     rapidfire reales del servidor (ej. el Titan 221 barren de 202
+     a 211), las unidades reales no tenian sort_order ni costes de
+     norium/germanio, y faltaban catalogos completos (43 eventos,
+     990 mejoras, 190 logros, 2 monedas, 10 cronjobs, 46 loot,
+     32 gamedu_config).
+
+QUE SE HIZO
+-----------
+1) install/astroio_install_full.sql RECONSTRUIDO (389 KB):
+   - ESQUEMA: las 217 tablas uni1_ EXACTAS del respaldo (orden del
+     dump, sin AUTO_INCREMENT residual), con uni1_ -> %PREFIX%.
+   - DATOS: catalogos reales del respaldo (vars 133 filas con sus
+     sort_order/cost932/933 reales, vars_requriements 302,
+     vars_rapidfire 195, races 6 con race_img, factions 6 con
+     faction_img, events 43, currencies 2, achievements_catalog
+     190, improvements_catalog 990, improvements_seasons 4, boosters
+     11, bug_categories 12, ticket_category 1, climas 14,
+     container_loot 46, lottery_config 1 + percentages 5,
+     gamedu_config 32, weekend_boost 1, war_seasons 1, pve_config
+     148, pvp_config 11, cronjobs 10, bp_config 1, reserves 2,
+     market_fund 1).
+   - CONFIG: la fila por defecto del install (SIN secretos del
+     servidor: verificado discord_apikey y compania en NULL/defecto).
+   - WALLET_FUND: el INSERT viejo usaba columnas del esquema viejo
+     (fondo_visible, tasa_war_kyber...) que ya no existen ->
+     remapeado al esquema real (13 columnas, fila 1 con
+     min_retiro_nxt20=300 y saldos a cero).
+   - OVERLAY de migration_21 SOLO uni1 al final: las 9 unidades
+     238-243 y 423-425 con INSERT WHERE NOT EXISTS + la calibracion
+     con UPDATE con guard (idempotente) -> el resultado final es
+     exactamente el estado del servidor tras aplicar la migracion.
+   - dbVersion 21 en el ULTIMO lugar del archivo (antes estaba en
+     medio: un fallo a mitad dejaba el resto sin importar).
+   - SET FOREIGN_KEY_CHECKS=0 al principio y =1 al final: los FK de
+     uni1_clima_planeta apuntan a uni1_climas que va despues en
+     orden alfabetico y sin esto la importacion moria con errno 150.
+   - Sin secretos, sin datos de jugadores: usuarios, planetas,
+     flotas, mensajes, wallets e historiales quedan vacios.
+2) install/astroio_install_full_phpmyadmin.sql NUEVO: gemelo del
+   anterior con los valores reales puestos (uni1_, dbVersion 21,
+   version juego 2.4.31) para importar con phpMyAdmin en una BD
+   nueva y vacia. En BD con tablas del juego falla enseguida con
+   already exists y no toca nada (protegido: sin DROP ni IF NOT
+   EXISTS que pisen datos).
+3) install/INSTALAR-BD-NUEVA_astroio_install_full_uni1_phpmyadmin.sql
+   (copia de entrega con el mismo contenido).
+4) install/migrations/migration_21.sql CORREGIDA: solo uni1 y uni2
+   (los universos que existen en xnova_db). Se conservan los INSERT
+   WHERE NOT EXISTS y los UPDATE con guard (idempotente) y se anade
+   al final la sincronizacion dbVersion -> 21 con guard dinamico
+   (si uni1_system no existe, se avisa y no toca nada).
+5) install/LIMPIEZA-eliminar-tablas-prefijo-roto.sql NUEVO: DROP
+   TABLE IF EXISTS de las 182 tablas basura %PREFIX%xxx + SHOW
+   TABLES de comprobacion. No toca ni una tabla real.
+6) install/VERIFICAR-estado-BD.sql NUEVO: solo lectura (tablas
+   basura restantes, las 9 unidades en uni1 y uni2, dbVersion,
+   conteo de tablas uni1_).
+7) install/LEEME-IMPORTAR-SQL.txt NUEVO: guia de los dos casos
+   (BD del juego ya instalada / BD nueva vacia).
+
+VERIFICACION (MariaDB 10.11.9 real, import sentencia a sentencia
+como hace phpMyAdmin, abortando en el primer error)
+---------------------------------------------------------------
+T1 INSTALACION FRESCA con el archivo phpMyAdmin: 294 sentencias,
+   0 errores; 35 comprobaciones OK: 217 tablas uni1_, 0 tablas
+   %PREFIX%, vars con 142 unidades (133 reales + 9 nuevas), 237
+   Dreadnought attack=70000000, 225 speedTech=1, sort_order=100 de
+   metal_mine, cost932=300 de la 203, requisitos >=302 (343
+   finales), rapidfire >=195 (293 finales), events 43,
+   improvements 990, achievements 190, currencies 2, cronjobs 10,
+   climas 14, container_loot 46, gamedu_config 32, race_img real,
+   wallet_fund esquema real, config 1 fila y SIN secretos,
+   dbVersion 21, presentes las tablas asteroid_giant(+spawn),
+   asteroid_pve, cueva_partidas, wallets, qvapay_accounts,
+   sugerencias, telegram_links, ntx20_log, y en planets/users/vars
+   las columnas nuevas (armored_cruiser, norium, cost932...).
+T2 REPRODUCCION del fallo original: el archivo viejo con
+   placeholders importa a mano y aborta en el INSERT de dbVersion
+   con el MISMO error #1064 cerca de '%DB_VERSION%)'.
+T3 SIMULACRO xnova_db (basura %PREFIX% + uni1/uni2 con esquema
+   real y dbVersion 4): LIMPIEZA deja 0 tablas basura y no toca
+   uni1_vars; migration_21 pasada 1 y pasada 2 sin errores
+   (idempotente), 9 unidades en uni1 y en uni2, sin duplicados,
+   dbVersion 21; VERIFICAR se ejecuta completo.
+T4 PROTECCION: importar el archivo completo en una BD que YA tiene
+   tablas uni1_ falla enseguida con already exists y NO toca los
+   datos existentes (uni1_users intacta).
+Playwright NO aplica en esta version: no hay cambios de interfaz,
+PHP, Smarty ni JS; el cambio es 100% SQL de instalador/migracion y
+se verifico importandolo en un servidor MariaDB real.
+
+QUE NO CAMBIA
+-------------
+- Ningun PHP, Smarty, JS ni CSS del juego: el juego en marcha sigue
+  igual (los archivos SQL solo se usan al importar).
+- La migration_21 corregida es idempotente: reimportarla en el
+  servidor no duplica nada (INSERT WHERE NOT EXISTS + UPDATE con
+  guard) y deja dbVersion en 21.
+- El instalador (install/index.php) consume el install_full
+  reconstruido igual que antes (placeholders sustituidos por el
+  propio instalador).
