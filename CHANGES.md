@@ -1,3 +1,208 @@
+### AstroIO v7.60 — 15.12.2026
+
+**Versión actual de AstroIO (Satélite Fotónico 249 + Galaxia 3D: asteroides y escombros a la vista y todos los botones vivos)**
+- **NUEVA UNIDAD 249 «Satélite Fotónico»**: la mejora del Satélite Solar (212) que faltaba en los lotes v7.56/v7.59. Produce el TRIPLE de energía por unidad (misma fórmula con factor 0.1→0.3), costes 3x (0 M / 6.000 C / 1.500 D), igual de fija (no vuela), requisitos Hangar 6 + Tecnología de energía 10, y 30 barridos entrantes espejo por universo con el MISMO multiplicador que usan contra la 212 (regla de balance v7.56, lista sacada de la BD real del respaldo del 14/12). Aparece solo en Hangar, Recursos y Mejoras por la tabla vars.
+- **FIX TECH.php es**: el array de nombres largos en español traía los nombres CORTOS de las unidades v7.59 (C. Veloz, Bomb. Plasma...) — se corrigen a los largos. El 427 pasa a llamarse Antimisil de Riel (es) / Rail Antimissile (en) para coincidir con las descripciones que el propietario escribió a mano (commit "ctau nueav", que se conserva intacto). En inglés se completan las 17 descripciones cortas y largas de 238-248/423-428 que solo estaban en español.
+- **Galaxia 3D — asteroides y escombros VISIBLES a simple vista**: los escombros ahora son un cinturón de 16 rocas reales + polvo + halo naranja + imagen debris.jpg del juego con etiqueta permanente "Escombros" (antes un polvo casi invisible); el asteroide crece x1.4 con etiqueta "Asteroides" en planeta, ruinas y posición libre; el ASTEROIDE GIGANTE y el PVE en posiciones libres ahora SE DIBUJAN (sus marcadores solo existían para planetas ocupados y como esos eventos nacen en posiciones libres, nunca se veían).
+- **Galaxia 3D — clic en asteroide o escombros = su misión**: el cinturón de escombros y las rocas (y sus etiquetas) son clicables: se abre el OBJETIVO de la posición con la misión correspondiente DESTACADA con borde cian pulsante (Reciclar m.8 / Reciclar asteroide m.32 / gigante / PVE).
+- **Galaxia 3D — auditoría de TODOS los botones** (Espiar 6, Reciclar 8, asteroide 32, fantasma PVE, Espiar posición, Atacar/Transportar/Retener/Desplegar/Colonizar/Destruir luna/Expedir por fleetTable, Misiles, Phalanx, Mensaje/Amigo/ficha, Gestionar/Flotas, IR y flechas): 3 botones rotos arreglados — los planetas PROPIOS no ofrecían Desplegar (mision 4 era inalcanzable), ni Transportar, ni Reciclar (los escombros propios no se podían reciclar desde la 3D); y no existía Espiar luna. Además FIX heredado de v7.16: el servicio envía "moon" y el JS leía "f.luna", así que las LUNAS NUNCA se dibujaban en la escena 3D.
+- Archivos tocados: `install/SQL-MANUAL-unidades-v760.sql` (nuevo, 66 INSERT idempotentes uni1/uni2, 70 columnas como la v7.59, funciona desde cualquier base activa), `language/es/TECH.php`, `language/en/TECH.php`, `styles/theme/gow/gebaeude/249.gif` (nuevo 736x736), `includes/pages/game/ShowFleetStep1Page.class.php` y `ShowInformationPage.class.php` (249 nave fija como el 212/234), `scripts/game/galaxy3d.js`, `styles/templates/game/page.galaxy.default.tpl` (?v=astro3d36 + CSS de misión destacada), `install/VERIFICAR-estado-BD.sql` (nuevo bloque G del 249), `docs/cambios-v7.60.txt`. Verificado: SQL 70/70 columnas-valores, node --check OK, y GALAXIA 3D REAL en Chromium con 21 comprobaciones (clic raycast en escombros/asteroide/gigante → misión destacada; misiones capturadas por doit/doitAst reales; capturas incluidas). Sin SQL destructivo, sin emojis.
+
+### AstroIO v7.59 — 14.12.2026
+
+- LOTE DE 8 UNIDADES NUEVAS por SQL manual sobre la BD real (5 naves 244-248 que TERMINAN todas las mejoras que faltaban + 3 defensas 426-428) + reciclador cuantico reconocido por el juego + limpieza final de basura...
+
+### AstroIO v7.58 — 14.12.2026
+
+- FIX #1109 (Tabla desconocida ... en information_schema) + SQL de ayuda 100% CALIFICADO + volcado de estadisticas para el SQL manual...
+
+### AstroIO v7.57 — 14.12.2026
+
+- ARREGLO IMPORTACION SQL (#1064 %DB_VERSION% y #1146 uni3_vars) + INSTALADOR COMPLETO RECONSTRUIDO desde la BD real...
+
+### AstroIO v7.56 — 14.12.2026
+
+- NAVES Y DEFENSAS NUEVAS + BALANCE con la BD real + 2 fixes reportados...
+
+### AstroIO v7.55 — 13.12.2026
+
+- VISTA MOVIL Y TABLET EN TODOS LOS APARTADOS: auditoria de las 287 paginas con Playwright en 6 anchos...
+
+### AstroIO v7.54 — 13.12.2026
+
+- BASELINE MOBILE-NATIVE en la vista movil (skill emilkowalski/skills): tap-highlight transparente...
+
+### AstroIO v7.53 — 12.12.2026
+
+- FIX del Syntax error de Smarty en la MEMORIA NAVIDENA ('Unexpected : ' con el literal de METAL en la linea 431: cada '{name:' del JS era tomado como etiqueta Smarty porque el script no tenia literal): el JS entero va ahora dentro de un bloque literal que Smarty no toca y los 2 valores de PHP...
+
+### AstroIO v7.52 — 12.12.2026
+
+- COFRES DEL JUEGO en expediciones + tutorial v1.1 (primer objetivo exacto) + FAQ/Crash mas cortos en movil...
+
+### AstroIO v7.51 — 11.12.2026
+
+- MINI TUTORIAL para cuentas nuevas (guia inicial omitible, como los de otros juegos): al crear una cuenta y elegir Raza + Faccion el juego la lleva UNA vez a page=tutorial con lo basico en 8 pasos...
+
+### AstroIO v7.50 — 11.12.2026
+
+- VERIFICACION contra las 2 fotos del propietario (vista movil que seguia viendose mal) + 2 mejoras reales...
+
+### AstroIO v7.49 — 11.12.2026
+
+- MEJORAS DE NAVES con el roster REAL del universo + Crash overflow 360px corregido...
+
+### AstroIO v7.48 — 11.12.2026
+
+- CRASH refresco automatico al explotar + FAQ contencion total...
+
+### AstroIO v7.47 — 11.12.2026
+
+- CRASH DEL CORSARIO VISTA MOVIL REAL (paquete del propietario 11/12/2026, no estaba en el repo): el canvas se dibuja a resolucion fisica clientWidth x devicePixelRatio...
+
+### AstroIO v7.46 — 11.12.2026
+
+- CRASH: botón ABORDAR TODO (cobra todas las apuestas activas de una vez al mismo multiplicador del reloj del servidor, claim atómico por lote UPDATE..IN, botón con conteo ABORDAR TODO...
+
+### AstroIO v7.45 — 11.12.2026
+
+- CRASH PIRATA automatico global + COMERCIANTE corregido: (A) CRASH: antes cada jugador lanzaba su ronda en sesion y al retirarse el grafico se congelaba...
+
+### AstroIO v7.44 — 11.12.2026
+
+- Memoria Navidena 100% jugable: (1) CARTAS SIN IMAGEN al voltear: las caras eran PNG 1248x832 de 326-525KB...
+
+### AstroIO v7.43 — 11.12.2026
+
+- contador de la barra superior (24h: 7/41) alineado con la tabla de Estadisticas...
+
+### AstroIO v7.42 — 11.12.2026
+
+- CRASH DEL CORSARIO funcionando + SISTEMA WAR auditado al 100%...
+
+### AstroIO v7.41 — 11.12.2026
+
+- flujo de flotas (reunir recursos / reunir flotas / distribuir) blindado...
+
+### AstroIO v7.40 — 11.12.2026
+
+- vista MOVIL también en el navegador del celular (Chrome): el header...
+
+### AstroIO v7.39 — 10.12.2026
+
+- dos arreglos de las fotos del propietario (10/12/2026): (1) ENERGIA de la barra de recursos vuelve a marcar negativo/positivo: el motor guarda energy_used YA NEGATIVO...
+
+### AstroIO v7.38 — 10.12.2026
+
+- Herramienta de diagnóstico diagnostico_v737.php: detecta la carpeta real del universo, comprueba si los 4 fixes están aplicados, vacía la caché Smarty, crea la tarea WhatsApp en todos los tasks_catalog y muestra la vista previa limpia de la campanita
+
+### AstroIO v7.37 — 10.12.2026
+
+- El panel de la campanita limpia <span class=admin> de TODOS los mensajes del admin (tipos 50 y 100, viejos y nuevos): el formulario ShowSendMessagesPage guarda el span en cada envío y el panel solo filtraba el tipo 100
+
+### AstroIO v7.36 — 10.12.2026
+
+- Tarea WhatsApp auto-instalable al copiar TaskHelper (sin SQL, idempotente, 250 MO) y campanas del admin en texto plano también en getRecent (blindaje junto al fix JS v7.35)
+
+### AstroIO v7.35 — 10.12.2026
+
+- Panel de notificaciones: campanas del admin como texto limpio (sin <span class=admin>) y layout blindado: mensajes siempre apilados uno debajo del otro e icono SVG a la izquierda del texto en la misma fila (PC y móvil)
+
+### AstroIO v7.34 — 10.12.2026
+
+- Memoria navideña visible, tarea de WhatsApp (250 MO) y bienvenida con comunidad
+
+### AstroIO v7.33 — 09.12.2026
+
+- 4 correcciones: Cartógrafo en colonización, botones de galaxia, reporte de batalla y flujo PVE
+
+### AstroIO v7.31 — 09.12.2026
+
+- navegación de los 4 minijuegos, retirada de Dados/Blackjack, fix del Pachinko...
+
+### AstroIO v7.30 — 09.12.2026
+
+- pantalla de carga fuera de contenedores/talentos, recursos sin superposición y planeta siempre en su pestaña...
+
+### AstroIO v7.29 — 09.12.2026
+
+- las 4 cosas pedidas: requisitos exactos de los 20 oficiales, cambio de planeta conserva la página, Pachinko en pirámide con bolas paralelas, Crash estilo casino y radar de vuelo con progreso real...
+
+### AstroIO v7.28 — 09.12.2026
+
+- dibujos por código en el vuelo (sin imágenes ni emojis), guía de oficiales en el árbol, filtrado de bloqueados y Pachinko Pirata con dificultad y steppers como el Plinko de la foto. VUELO DIBUJADO POR CODIGO...
+
+### AstroIO v7.27 — 09.12.2026
+
+- la misión volando recupera su estética: GIFS REALES DE NAVES del juego en el radar del overview, en la tabla de flotas en vuelo y en la Base de flotas...
+
+### AstroIO v7.26 — 09.12.2026
+
+- Pachinko y Crash con interfaz 3D del proyecto, mínimo 100 DM y selector de bolas en el Pachinko; Crash arreglado...
+
+### AstroIO v7.25 — 09.12.2026
+
+- el radar táctico vuelve a tener imágenes y la barra de recursos se lee completa. RADAR TÁCTICO...
+
+### AstroIO v7.24 — 09.12.2026
+
+- las 3 cosas de las fotos: tarjetas de Pachinko y Crash EN la Cueva Pirata, campanas del admin ya no muestran HTML crudo y Guerra WAR/Tienda de Guerra pasan a la fila de pestañas del Pase de Batalla. CUEVA...
+
+### AstroIO v7.23 — 09.12.2026
+
+- las 3 cosas de las fotos: panel de notificaciones limpio, minijuegos visibles SIN admin NI SQL y tarjetas de la Cueva alineadas. NOTIFICACIONES...
+
+### AstroIO v7.22 — 09.12.2026
+
+- contadores con el formato del propietario + Pachinko y Crash con apuestas de materia oscura. BARRA DE RECURSOS...
+
+### AstroIO v7.21 — 09.12.2026
+
+- pagina de Recursos como la referencia del propietario + descargas a prueba de enlaces rotos. RECURSOS...
+
+### AstroIO v7.20 — 09.12.2026
+
+- tres arreglos de la foto del propietario: contador 24h, energia del planeta en la barra de recursos y descripcion de la APK BETA. RECURSOS...
+
+### AstroIO v7.19 — 09.12.2026
+
+- la beta APK abre la VISTA MOVIL (ya no la de PC): el script heredado de v3.5/v3.6 forzaba el viewport a width=1024 en cuanto habia pantalla tactil o UA Android/Mobile, y el WebView de la app cumple las dos condiciones, asi que la APK siempre cargaba la interfaz de PC escalada...
+
+### AstroIO v7.18 — 09.12.2026
+
+- como la foto del propietario: (1) el triangulo del boton del menu movil...
+
+### AstroIO v7.17 — 09.12.2026
+
+- vuelven las FOTOS REALES de Raza y Faccion (igual que en Oficiales v7.15): las 3 paginas de eleccion...
+
+### AstroIO v7.16 — 09.12.2026
+
+- Galaxia 3D como pide la foto del propietario: (1) OBJETIVO en movil pasa de hoja inferior que tapaba el 62% de la pantalla a tarjeta compacta en la esquinita superior derecha bajo la barra G/S...
+
+### AstroIO v7.15 — 09.12.2026
+
+- Oficiales: vuelven las fotos reales de las tarjetas (Tienda de Bonus con gebaeude/701-707.gif y Oficiales con los retratos gebaeude/601-609.jpg que existen en el tema), fuera los SVG genericos de rayo y estrella; CSS .astroofc_card_img arreglado para que las fotos no se deformen nunca: el shorthand background del bloque war3d reseteaba...
+
+### AstroIO v7.14 — 09.12.2026
+
+- navegacion igual en todas las paginas de comercio: (1) Contenedores ahora tiene la barra Contenedores/Referidos con el MISMO visual de pastillas que Referidos...
+
+### AstroIO v7.13 — 09.12.2026
+
+- Galaxia movil: la barra G/S ya no se corta por la derecha (S» e IR volvian cortados en la foto del propietario): la barra ocupa justo el ancho del visor...
+
+### AstroIO v7.12 — 09.12.2026
+
+- Recursos: la tabla compacta de la referencia vale tambien en PC...
+
+### AstroIO v7.11 — 08.12.2026
+
+- el Comerciante abre SIEMPRE la pagina buena en PC y movil: cualquier entrada al antiguo Mercader (page=trader, 750 MO por intercambio) redirige al Comerciante de Recursos (resourceTrader, 50 MO), tambien trade/send por si hay paginas viejas en cache; el boton Comercio del Mercado de Flotas lleva directo a resourceTrader
+
+### AstroIO v7.10 — 08.12.2026
+
+- vista movil de Recursos como la referencia: orden Balance->Produccion->Almacenes->Oficiales, tabla compacta con las 7 columnas visibles sin scroll, botones 100%/0%/Reset compactos, balance en 3 tarjetas, almacenes en fila, oficiales 2 columnas, subtitulo con planeta y coordenadas
 ### AstroIO v7.9 — 09.12.2026
 
 **Versión actual de AstroIO (Campana → sistema de mensajes, deep-link infalible)**

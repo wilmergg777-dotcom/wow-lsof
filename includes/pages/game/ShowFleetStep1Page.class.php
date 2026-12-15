@@ -136,7 +136,8 @@ class ShowFleetStep1Page extends AbstractGamePage
                         
                         // v2.4.31 — 234 Taladrador de Norio NO vuela (igual que el 212
                         // Satélite Solar): es una nave fija del planeta y no se puede enviar.
-                        if ($amount < 1 || $ShipID == 212 || $ShipID == 234) continue;
+                        // v7.60 — 249 Satélite Fotónico tampoco vuela (mejora del 212, nave fija).
+                        if ($amount < 1 || $ShipID == 212 || $ShipID == 234 || $ShipID == 249) continue;
 
                         $Fleet[$ShipID]                         = $amount;
                         $FleetRoom                                 += $pricelist[$ShipID]['capacity'] * $amount;

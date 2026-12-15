@@ -98,8 +98,9 @@ $LNG['shortNames'] = array (
     247 => 'Dark Star',
     248 => 'Q. Recycler',
     426 => 'H. Gauss',
-    427 => 'Antim. Ref.',
+    427 => 'Rail AM',
     428 => 'Imp. Bastion',
+    249 => 'Photonic Sat.',
 );
 
 $LNG['bonus'] = array(
@@ -286,8 +287,9 @@ $LNG['tech'] = array(
     247 => 'Dark Star',
     248 => 'Quantum Recycler',
     426 => 'Heavy Gauss Cannon',
-    427 => 'Reinforced Antimatter Cannon',
+    427 => 'Rail Antimissile',
     428 => 'Imperial Bastion',
+    249 => 'Photonic Satellite',
 );
 
 $LNG['shortDescription'] = array(
@@ -421,6 +423,24 @@ $LNG['shortDescription'] = array(
     420 => "Planet superweapon powered by Norium.",
     421 => "Premium turret of the Defender officer.",
     422 => "Defensive fortress of the Bunker officer.",
+    238 => "Elite Hunter: improved version of the heavy fighter with faster engines and greater firepower.",
+    239 => "Quantum Probe: ultra-fast espionage unit able to cross the universe in seconds.",
+    240 => "Crimson Moon: assault battleship with great cargo capacity and heavy armor.",
+    241 => "Dark Matter Harvester: ship designed to harvest dark matter on moons.",
+    242 => "Nova Gunship: gunship armed with plasma cannons able to melt shields and armor.",
+    243 => "Storm Corvette: agile, fast ship designed for quick raids.",
+    244 => "Swift Freighter: fast cargo ship with great transport capacity.",
+    245 => "Plasma Bomber: ship specialized in destroying planetary defenses.",
+    246 => "Annihilator Destroyer: capital ship with devastating firepower.",
+    247 => "Dark Star: elite super-ship with exceptional shields and attack.",
+    248 => "Quantum Recycler: advanced recycler with enormous storage capacity.",
+    423 => "Improved Missile Battery: multi-launch platform that saturates enemy antimissile defenses.",
+    424 => "Fusion Laser: continuous energy beam that melts heavy armor.",
+    425 => "Prism Cannon: concentrates fire on a focal point, piercing shields and structures.",
+    426 => "Heavy Gauss Cannon: improved version of the gauss cannon with greater penetration power.",
+    427 => "Rail Antimissile: advanced antimissile system that intercepts enemy missiles with great precision.",
+    428 => "Imperial Bastion: elite defensive fortress with unmatched shield and firepower.",
+    249 => "Photonic Satellite: improved solar satellite producing three times the energy.",
 );
 
 $LNG['longDescription'] = array(
@@ -555,4 +575,22 @@ $LNG['longDescription'] = array(
     420 => "The Improved Graviton Cannon collapses space in front of its target using a Norium core: it is the defensive endgame superweapon and demands the advanced server research.",
     421 => "The Defender Tower is the Defender officer premium turret: assisted targeting and accelerated reload on a reinforced chassis.",
     422 => "The Bunker Bastion is a full fortress: only the Bunker officer may raise it, and it turns any planet into a hard nut to crack.",
+    238 => "The Elite Hunter is the definitive evolution of the heavy fighter. Its last-generation engine and advanced armament make it one of the most versatile ships of the imperial fleet.",
+    239 => "The Quantum Probe is the definitive espionage tool. It uses quantum technology to move at impossible speeds and obtain detailed information from any enemy planet.",
+    240 => "The Crimson Moon is an assault battleship combining heavy armor with great cargo capacity. It is ideal to carry troops and resources on long-duration missions.",
+    241 => "The Dark Matter Harvester is a ship designed specifically to harvest dark matter on moons. Its storage capacity is enormous and its production multiplies when operating near moons.",
+    242 => "The Nova Gunship is a gunship armed with last-generation plasma cannons able to melt shields and armor. It is the perfect answer against heavy fleets.",
+    243 => "The Storm Corvette is an agile, fast ship designed for quick raids. Its combination of speed and firepower makes it ideal to strike and withdraw before the enemy reacts.",
+    244 => "The Swift Freighter is a fast cargo ship with great transport capacity. Its last-generation engine lets it travel faster than any other cargo ship.",
+    245 => "The Plasma Bomber is a ship specialized in destroying planetary defenses. Its plasma bombs can melt the toughest shields and destroy enemy defensive structures.",
+    246 => "The Annihilator Destroyer is a capital ship with devastating firepower. Its multi-phalanx armament can wipe out several targets at once.",
+    247 => "The Dark Star is an elite super-ship with exceptional shields and attack. Its presence on the battlefield guarantees victory in any engagement.",
+    248 => "The Quantum Recycler is an advanced recycler with enormous storage capacity. Its quantum technology lets it collect debris at impossible speeds.",
+    423 => "The Improved Missile Battery is the evolution of the classic missile launcher. It fires guided missile volleys that saturate enemy antimissile systems before they reach the planet.",
+    424 => "The Fusion Laser merges several laser beams into one continuous high-energy beam. Its penetration makes it ideal against heavy-armored ships.",
+    425 => "The Prism Cannon concentrates fire on a calculated focal point to pierce shields and structures. It is the most precise anti-ship turret of the imperial arsenal.",
+    426 => "The Heavy Gauss Cannon is the improved version of the gauss cannon. It uses last-generation electromagnetic coils to accelerate large-caliber projectiles at extreme speeds.",
+    427 => "The Rail Antimissile is an advanced antimissile system that intercepts enemy missiles with great precision. Its electromagnetic rail technology lets it destroy several targets at once.",
+    428 => "The Imperial Bastion is the elite defensive fortress. It combines a last-generation shield with unmatched firepower, turning any planet into a nearly impenetrable fortress.",
+    249 => "The Photonic Satellite is the evolution of the solar satellite: next-generation photovoltaic panels capture three times the energy per unit. Like the basic version, it orbits the planet and cannot move.",
 );

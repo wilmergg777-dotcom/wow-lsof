@@ -1,0 +1,177 @@
+ASTROIO v7.60 - CAMBIOS
+=======================
+
+QUE ES ESTA VERSION
+-------------------
+Dos peticiones del propietario del 15/12/2026:
+
+1) "Te faltó agregar la mejora del Satélite Solar": el lote v7.59 decia
+   que todas las naves clasicas tenian su mejora, pero el Satelite
+   Solar (212) se quedo fuera. Con esta version tiene la suya: el
+   SATELITE FOTONICO (249), que produce el TRIPLE de energia.
+
+2) "En la vista 3D de galaxia no se ven los asteroides ni los
+   escombros": ahora se ven A SIMPLE VISTA (cinturon de rocas +
+   etiquetas permanentes), son CLICABLES (al pulsarlos sale su
+   mision destacada) y TODOS los botones de la galaxia 3D fueron
+   auditados uno por uno (se encontraron y arreglaron 3 botones que
+   NO funcionaban y 1 objeto que nunca se dibujaba).
+
+PARTE 1 - SATELITE FOTONICO (249)
+---------------------------------
+NAVE NUEVA (Hangar, al final), disenada sobre la BD REAL del servidor
+(respaldo del 14/12/2026): nada inventado, nada sobrescrito.
+
+  249 Satelite Fotonico   (mejora del Satelite Solar 212)
+      coste 0 M / 6.000 C / 1.500 D (3x de la base).
+      formula de energia con factor 0.3 (la base usa 0.1): produce el
+      TRIPLE por unidad, misma dependencia de la temperatura del
+      planeta ((temp + 160) / 6).
+      Igual que la base: nave FIJA (no vuela), sin bodega, sin ataque,
+      lo primero que cae en un combate. Se construye en planeta y luna.
+      Requisitos: Hangar 6 + Tecnologia de energia 10 (la base pedia
+      solo Hangar 1).
+      Barridos ENTRANTES espejo (regla de balance v7.56): quien barre
+      a la 212 barre a la 249 con el MISMO multiplicador: 202-209 x5,
+      211/213/215/217/219/220 x5, 225/226 x5, 223/224 x6, 214/216/218/
+      222 x1250, 221 x2500, y las mejoras v7.59 que tambien la barren
+      (244 x5, 245 x10, 246 x10, 247 x2500, 248 x5, 426/427 x6). Son
+      30 barridos entrantes por universo, sacados de la BD real.
+
+Reconocido por el juego automaticamente:
+  - Hangar/Defensas: aparece al final por la tabla vars (cache se
+    regenera sola).
+  - Recursos: su produccion de energia sale en la pagina de Recursos
+    (formula 911 de la tabla vars).
+  - Mejoras: el selector de Mejoras se arma con el roster real de la
+    BD desde v7.49, asi que el 249 sale solo, con su nombre oficial.
+  - Flotas: parcheados los 3 puntos donde el codigo excluye al 212
+    (nave fija) para que el 249 tampoco se pueda enviar:
+    ShowFleetStep1Page (no vuela) y ShowInformationPage x2.
+
+TAMBIEN EN TECH.php (es/en):
+  - El array tech en ESPANOL tenia los nombres CORTOS de las unidades
+    v7.59 (C. Veloz, Bomb. Plasma...): era un error de la v7.59, en el
+    Hangar y las fichas salian abrevados. Ahora los nombres LARGOS.
+  - El 427 pasa a llamarse Antimisil de Riel (es) / Rail Antimissile
+    (en) para coincidir con las descripciones que el propietario escribio
+    a mano en su commit (el nombre corto queda 'Antim. R.' / 'Rail AM').
+  - En INGLES se completaron las 17 descripciones (corta y larga) de las
+    unidades 238-248/423-428 que el propietario anadio solo en espanol,
+    mas las del 249 (traducidas de sus textos).
+
+PARTE 2 - GALAXIA 3D
+--------------------
+A) ASTEROIDES Y ESCOMBROS SE VEN A SIMPLE VISTA
+   - Escombros: el polvo naranja casi invisible se sustituye por un
+     CINTURON de 16 rocas reales + polvo + halo naranja + imagen
+     debris.jpg del juego + etiqueta permanente "Escombros".
+   - Asteroides: la roca crece (x1.4) y lleva etiqueta permanente
+     "Asteroides" en planeta ocupado, en ruinas y en posicion libre.
+   - Asteroide GIGANTE y Asteroide PVE en posiciones libres AHORA SE
+     DIBUJAN (halo azul pulsante del gigante, halo rojo/amarillo/verde
+     del PVE + etiquetas): antes sus marcadores solo estaban en el
+     codigo de planetas ocupados y como esos eventos aparecen en
+     posiciones LIBRES, nunca se veian.
+
+B) CLIC EN EL ASTEROIDE O EN LOS ESCOMBROS = SU MISION
+   - Los escombros son una zona CLICABLE (toro invisible que cubre el
+     cinturon) y el asteroide es clicable en los 3 casos. Tambien sus
+     etiquetas.
+   - Al pulsarlos se abre el OBJETIVO de esa posicion y la mision que
+     le corresponde sale DESTACADA (borde cian pulsante 3 veces):
+     Reciclar (mision 8) para escombros, Reciclar asteroide (mision
+     32) para asteroides, gigante y PVE derrotado.
+
+C) AUDITORIA DE TODOS LOS BOTONES (ninguno muerto)
+   Se reviso cada boton del OBJETIVO contra su backend real:
+   Espiar (fleetAjax 6), Reciclar (fleetAjax 8), Reciclar asteroide/
+   GIGANTE/PVE (fleetAjax 32 / 8 fantasma), Espiar posicion (fleetAjax
+   6 por coordenadas), Atacar/Transportar/Retener/Desplegar/Colonizar/
+   Destruir luna/Expedir (fleetTable con target_mission), Misiles
+   (formulario sendMissle clasico), Phalanx (popup), Mensaje/Amigo/
+   ficha (Dialog de base.js), Gestionar/Flotas (enlaces), IR y flechas
+   (API fetch con coste de deuterio).
+   3 BOTONES ROTOS encontrados y arreglados:
+   1. Planetas PROPIOS no mostraban Desplegar (mision 4): la mision
+      solo existe para planetas propios, pero la rama "propio" del
+      panel no la tenia. Era INALCANZABLE.
+   2. Planetas PROPIOS no mostraban Transportar ni Reciclar: los
+      escombros de tus propias batallas no se podian reciclar desde
+      la vista 3D (la vista clasica si deja).
+   3. No existia Espiar luna: solo se podia espiar el planeta aunque
+      la tabla clasica espia la luna con su ID real.
+   Ademas se arregla un error heredado de v7.16: el servicio envia la
+   clave "moon" y el JS leia "f.luna", asi que las LUNAS NUNCA SE
+   DIBUJABAN en la escena 3D (ni su ficha ni Destruir luna). Ahora
+   las lunas se ven orbitando el planeta, con su fila en el OBJETIVO,
+   su Espiar luna y su Destruir luna.
+
+ARCHIVOS CAMBIADOS
+------------------
+1) install/SQL-MANUAL-unidades-v760.sql NUEVO: 66 sentencias
+   idempotentes (INSERT ... SELECT ... WHERE NOT EXISTS), secciones
+   uni1 y uni2, 100% calificado con xnova_db, 70 columnas por fila
+   (las mismas de la v7.59, probadas en el servidor real de 78
+   columnas). NO cambia dbVersion, NO toca flotas/planetas/usuarios,
+   es independiente del SQL de v7.59 (da igual el orden). Termina con
+   la comprobacion del 249 y de los 30 barridos por universo.
+2) language/es/TECH.php: 249 en los 4 arrays (nombre corto, nombre
+   largo, descripcion corta, descripcion larga); nombres largos en el
+   array tech para 244-248/426-428; 427 renombrado a Antimisil de
+   Riel. Se conservan INTACTAS las descripciones que el propietario
+   anadio a mano en el commit "ctau nueav".
+3) language/en/TECH.php: 249 en los 4 arrays + las 17 descripciones
+   de 238-248/423-428 que faltaban en ingles (traduccion de las del
+   propietario) + 427 renombrado a Rail Antimissile.
+4) styles/theme/gow/gebaeude/249.gif NUEVO: 736x736 paleta 256, arte
+   propio (via z-ai), mismo formato que el resto del roster.
+5) includes/pages/game/ShowFleetStep1Page.class.php: el 249 no vuela.
+6) includes/pages/game/ShowInformationPage.class.php: el 249 fuera de
+   las listas de flotas (2 puntos, igual que el 212 y el 234).
+7) scripts/game/galaxy3d.js: campo de escombros visible y clicable,
+   asteroides visibles y clicables (3 casos), gigante y PVE en
+   posiciones libres dibujados y clicables, etiquetas permanentes,
+   destacar la mision al pulsar un marcador, Espiar luna, bloque de
+   botones propio/ajeno reorganizado (Transportar/Desplegar/Reciclar
+   en planetas propios), FIX luna (f.moon), controles expuestos en el
+   gancho de diagnostico ASTRO_G3D_DEBUG para los tests.
+8) styles/templates/game/page.galaxy.default.tpl: CSS de la mision
+   destacada y version del JS subida (?v=astro3d36) para forzar la
+   descarga nueva en los navegadores.
+9) install/VERIFICAR-estado-BD.sql: nuevo bloque G) comprueba el 249
+   (fila por universo + 30 barridos entrantes + 2 requisitos).
+10) CHANGES.md: puesta al dia completa (las versiones v7.10 a v7.59
+    que faltaban) + esta v7.60.
+11) docs/cambios-v7.60.txt (este archivo).
+
+COMO APLICAR ESTA VERSION
+-------------------------
+1) Extraer el ZIP en la raiz del juego (sobreescribir SI a todo).
+2) phpMyAdmin -> pestana SQL -> pegar TODO
+   install/SQL-MANUAL-unidades-v760.sql -> Continuar. Al final deben
+   salir 2 filas (249 en uni1 y uni2) y los contadores con 30+2 por
+   universo. Idempotente: se puede importar dos veces sin duplicar.
+   Si todavia no importaste el SQL de v7.59, da igual: son
+   independientes y el orden no importa.
+3) F5 en el juego (o Ctrl+F5): Hangar -> Satelite Fotonico al final;
+   Galaxia 3D -> los escombros y asteroides se ven solos.
+
+VERIFICACION ANTES DE ENTREGAR
+------------------------------
+- SQL: conteo exacto columnas/valores (70/70 por fila), 66 INSERT,
+  30 barridos espejo x universo sacados de la BD real del respaldo,
+  formula 911 con factor 0.3 verizada textualmente.
+- PHP: los 2 archivos tocados son parches de 1-2 lineas del patron
+  212/234 existente (sin sintaxis nueva).
+- JS: node --check sin errores en galaxy3d.js.
+- GALAXIA 3D REAL con Three.js r128 en Chromium (Playwright,
+  scripts/render_check_v760.py, 21 comprobaciones OK): el sistema se
+  construye sin errores de consola; clic REAL (raycast) sobre el
+  cinturon de escombros abre el OBJETIVO con Reciclar destacado y sus
+  cantidades; clic sobre el asteroide de un planeta, de una posicion
+  libre y del GIGANTE abre Reciclar asteroide destacado; Espiar luna
+  con el ID de la luna y Espiar planeta conviven; las misiones salen
+  por doit/doitAst reales (capturadas: doit(6,88), doit(8,101),
+  doitAst(1,5,3)); capturas de la vista general y del panel.
+- 0 emojis: los iconos siguen siendo SVG dibujados por codigo.

@@ -82,7 +82,8 @@ class ShowInformationPage extends AbstractGamePage
                 foreach($reslist['fleet'] as $Ship)
                 {
                         // v2.4.31 — 234 Taladrador de Norio tampoco salta (nave fija)
-                        if(!isset($Ships[$Ship]) || $Ship == 212 || $Ship == 234)
+                        // v7.60 — 249 Satélite Fotónico tampoco salta (nave fija)
+                        if(!isset($Ships[$Ship]) || $Ship == 212 || $Ship == 234 || $Ship == 249)
                                 continue;
 
                         $ShipArray[$Ship]       = max(0, min($Ships[$Ship], $PLANET[$resource[$Ship]]));
@@ -130,7 +131,8 @@ class ShowInformationPage extends AbstractGamePage
                 foreach($reslist['fleet'] as $Ship)
                 {
                         // v2.4.31 — 234 Taladrador de Norio fuera de las flotas (nave fija)
-                        if ($Ship == 212 || $Ship == 234 || $PLANET[$resource[$Ship]] <= 0)
+                        // v7.60 — 249 Satélite Fotónico fuera de las flotas (nave fija)
+                        if ($Ship == 212 || $Ship == 234 || $Ship == 249 || $PLANET[$resource[$Ship]] <= 0)
                                 continue;
 
                         $fleetList[$Ship]       = $PLANET[$resource[$Ship]];

@@ -471,7 +471,7 @@
                                         grupoOrb.add(etqA);
                                         f._pulso = grupoOrb.children[grupoOrb.children.length - 2];
                                 }
-                                if (f.luna) {
+                                if (f.moon) {
                                         var luna = new THREE.Mesh(
                                                 new THREE.SphereGeometry(radio * 0.24, 12, 10),
                                                 new THREE.MeshStandardMaterial({ color: 0xb8bcc4, roughness: 0.95 })
@@ -483,27 +483,23 @@
                                         f._lunaMalla = luna;
                                         texturaReal(DPATH + 'planeten/mond.jpg', luna, true);
                                 }
-                                if (f.deb) { // escombros: imagen real debris.jpg + polvo naranja
-                                        grupoOrb.add(campoEscombros(rng, radio));
-                                        var chispa = glow('#ffaa33', 3);
-                                        grupoOrb.add(chispa);
-                                        var sprDeb = new THREE.Sprite(new THREE.SpriteMaterial({
-                                                color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
-                                        }));
-                                        sprDeb.scale.set(radio * 2.4, radio * 2.4, 1);
-                                        grupoOrb.add(sprDeb);
-                                        texturaReal(DPATH + 'planeten/debris.jpg', sprDeb);
+                                if (f.deb) { // v7.60: campo de escombros VISIBLE y CLICABLE
+                                        grupoOrb.add(campoEscombros(rng, radio, f.pos));
                                 }
-                                if (f.ast) { // asteroide del sistema AsteroidHelper
-                                        grupoOrb.add(mallaAsteroide(radio, rng));
+                                if (f.ast) { // v7.60: asteroide del sistema AsteroidHelper, VISIBLE y CLICABLE
+                                        grupoOrb.add(mallaAsteroide(radio, rng, f.pos));
+                                        grupoOrb.add(etqMarcador('Asteroides', '#d9a05b', f.pos, radio + 1.9, 1.3, 0.72));
                                 }
                                 // v2.4.17 — EVENTO 1: ASTEROIDE GIGANTE (halo AZUL pulsante)
                                 if (f.giant) {
                                         grupoOrb.add(anilloAlerta(radio + 0.75, 0x00aaff));
                                         f._pulsoGigante = grupoOrb.children[grupoOrb.children.length - 1];
-                                        var gAst = mallaAsteroide(radio * 1.5, rng);
+                                        var gAst = mallaAsteroide(radio * 1.5, rng, undefined);
                                         gAst.scale.multiplyScalar(1.35);
+                                        gAst.userData = { tipo: 'asteroide', pos: f.pos };
+                                        rayTargets.push(gAst);
                                         grupoOrb.add(gAst);
+                                        grupoOrb.add(etqMarcador('Asteroide GIGANTE', '#00aaff', f.pos, radio + 1.9, 1.85, 0.72));
                                         var etqG = etiqueta('', '#00aaff', 1.0);
                                         etqG.position.y = radio + 1.8;
                                         grupoOrb.add(etqG);
@@ -513,9 +509,12 @@
                                         var colPve = f.pve.st === 'alive' ? 0xff4d4d : (f.pve.st === 'regen' ? 0xffc107 : 0x4caf50);
                                         grupoOrb.add(anilloAlerta(radio + 1.1, colPve));
                                         f._pulsoPve = grupoOrb.children[grupoOrb.children.length - 1];
-                                        var pAst = mallaAsteroide(radio, rng);
+                                        var pAst = mallaAsteroide(radio, rng, undefined);
+                                        pAst.userData = { tipo: 'asteroide', pos: f.pos };
+                                        rayTargets.push(pAst);
                                         grupoOrb.add(pAst);
-                                        var txtPve = f.pve.st === 'alive' ? '' : (f.pve.st === 'regen' ? '' : '✔');
+                                        var txtPve = f.pve.st === 'alive' ? '' : (f.pve.st === 'regen' ? '' : 'OK');
+                                        grupoOrb.add(etqMarcador('Asteroide PVE', f.pve.st === 'alive' ? '#ff4d4d' : (f.pve.st === 'regen' ? '#ffc107' : '#4caf50'), f.pos, radio + 1.9, 2.5, 0.72));
                                         var etqP = etiqueta(txtPve, f.pve.st === 'alive' ? '#ff4d4d' : (f.pve.st === 'regen' ? '#ffc107' : '#4caf50'), 1.0);
                                         etqP.position.y = radio + 2.3;
                                         grupoOrb.add(etqP);
@@ -532,12 +531,53 @@
                                 var cala = etiqueta('', '#94a3b8', 0.8);
                                 cala.position.y = 1.0;
                                 grupoOrb.add(cala);
-                                if (f.ast) grupoOrb.add(mallaAsteroide(0.42, rng));
+                                if (f.ast) { // v7.60: asteroide en ruinas, VISIBLE y CLICABLE
+                                        grupoOrb.add(mallaAsteroide(0.42, rng, f.pos));
+                                        grupoOrb.add(etqMarcador('Asteroides', '#d9a05b', f.pos, 2.3, 1.1, 0.66));
+                                }
                         } else if (f.t === 'e' && f.ast) { // posición libre con asteroide
-                                var ast2 = mallaAsteroide(0.34, rng);
+                                var ast2 = mallaAsteroide(0.34, rng, f.pos);
+                                ast2.position.set(0.55, 0, 0);
                                 ast2.userData = { tipo: 'asteroide', pos: f.pos };
                                 grupoOrb.add(ast2);
-                                rayTargets.push(ast2);
+                                grupoOrb.add(etqMarcador('Asteroides', '#d9a05b', f.pos, 0.55, 1.2, 0.66));
+                        } else if (f.t === 'e' && (f.giant || f.pve)) { // v7.60: GIGANTE / PVE en posición libre (antes no se dibujaban)
+                                var radioE = 0.45;
+                                if (f.img) { // planeta potencial detrás (espiable / colonizable tras el evento)
+                                        var mallaV = new THREE.Mesh(
+                                                new THREE.SphereGeometry(radioE * 0.72, 18, 14),
+                                                new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0.05 })
+                                        );
+                                        mallaV.userData = { tipo: 'planeta', pos: f.pos };
+                                        grupoOrb.add(mallaV);
+                                        rayTargets.push(mallaV);
+                                        f._malla = mallaV; f._radio = radioE * 0.72;
+                                        texturaReal(DPATH + 'planeten/' + f.img + '.jpg', mallaV, true);
+                                }
+                                if (f.giant) {
+                                        var gAst2 = mallaAsteroide(radioE * 1.9, rng, undefined);
+                                        gAst2.scale.multiplyScalar(1.35);
+                                        gAst2.position.set(radioE + 1.5, 0.3, 0);
+                                        gAst2.userData = { tipo: 'asteroide', pos: f.pos };
+                                        rayTargets.push(gAst2);
+                                        grupoOrb.add(gAst2);
+                                        var pulG2 = anilloAlerta(radioE + 1.15, 0x00aaff);
+                                        f._pulsoGigante = pulG2;
+                                        grupoOrb.add(pulG2);
+                                        grupoOrb.add(etqMarcador('Asteroide GIGANTE', '#00aaff', f.pos, 0, radioE + 1.9, 0.72));
+                                }
+                                if (f.pve) {
+                                        var colPve2 = f.pve.st === 'alive' ? 0xff4d4d : (f.pve.st === 'regen' ? 0xffc107 : 0x4caf50);
+                                        var pAst2 = mallaAsteroide(radioE, rng, undefined);
+                                        pAst2.position.set(radioE + 1.5, 0.3, 0);
+                                        pAst2.userData = { tipo: 'asteroide', pos: f.pos };
+                                        rayTargets.push(pAst2);
+                                        grupoOrb.add(pAst2);
+                                        var pulP2 = anilloAlerta(radioE + 1.15, colPve2);
+                                        f._pulsoPve = pulP2;
+                                        grupoOrb.add(pulP2);
+                                        grupoOrb.add(etqMarcador('Asteroide PVE', colPve2 === 0xff4d4d ? '#ff4d4d' : (colPve2 === 0xffc107 ? '#ffc107' : '#4caf50'), f.pos, 0, radioE + 2.2, 0.72));
+                                }
                         } else if (f.t === 'e' && f.img) { // v2.4.16: planeta potencial (sin colonizar)
                                 var diaV = f.dia || 8000;
                                 var radioV = 0.45 + (Math.min(diaV, 16800) / 16800) * 0.75;
@@ -572,30 +612,93 @@
                 pul.rotation.x = Math.PI / 2;
                 return pul;
         }
-        function campoEscombros(rng, radio) {
-                var polvo = [];
-                for (var d = 0; d < 46; d++) {
-                        var th = (d / 46) * Math.PI * 2;
-                        polvo.push(new THREE.Vector3(Math.cos(th) * (radio + 0.8 + rng() * 0.5), (rng() - 0.5) * 0.18, Math.sin(th) * (radio + 0.8 + rng() * 0.5)));
+
+        /* v7.60 — CAMPO DE ESCOMBROS VISIBLE: anillo de rocas reales + polvo
+           + halo naranja + etiqueta "Escombros". Todo el conjunto es CLICABLE
+           (toro invisible que cubre el anillo): al pulsarlo se abre el OBJETIVO
+           con su mision (Reciclar, mision 8). Antes era un polvo casi invisible
+           que solo se identificaba entrando al planeta. */
+        var geoEscom = null, texEscom = null;
+        function campoEscombros(rng, radio, pos) {
+                if (!geoEscom) geoEscom = new THREE.DodecahedronGeometry(1, 0);
+                if (!texEscom) texEscom = texPlaneta('#c98a4b', '#7a5230', 4242);
+                var matEscom = new THREE.MeshStandardMaterial({ map: texEscom, roughness: 1 });
+                var grupo = new THREE.Group();
+                // rocas del cinturon (16, repartidas en el anillo inclinado)
+                var incl = (rng() - 0.5) * 0.5;
+                for (var d = 0; d < 16; d++) {
+                        var th = (d / 16) * Math.PI * 2 + rng() * 0.3;
+                        var rr = radio + 0.85 + rng() * 0.7;
+                        var roca = new THREE.Mesh(geoEscom, matEscom);
+                        roca.scale.set(0.09 + rng() * 0.09, 0.06 + rng() * 0.06, 0.07 + rng() * 0.07);
+                        roca.position.set(Math.cos(th) * rr, Math.sin(th) * rr * Math.sin(incl) * 0.4 + (rng() - 0.5) * 0.22, Math.sin(th) * rr * Math.cos(incl));
+                        roca.rotation.set(rng() * Math.PI, rng() * Math.PI, rng() * Math.PI);
+                        grupo.add(roca);
                 }
-                return new THREE.Points(
+                // polvo fino del anillo
+                var polvo = [];
+                for (var p2 = 0; p2 < 60; p2++) {
+                        var th2 = (p2 / 60) * Math.PI * 2;
+                        var r2 = radio + 0.8 + rng() * 0.8;
+                        polvo.push(new THREE.Vector3(Math.cos(th2) * r2, (rng() - 0.5) * 0.2, Math.sin(th2) * r2));
+                }
+                grupo.add(new THREE.Points(
                         new THREE.BufferGeometry().setFromPoints(polvo),
-                        new THREE.PointsMaterial({ color: 0xffaa33, size: 0.075, transparent: true, opacity: 0.9 })
+                        new THREE.PointsMaterial({ color: 0xffaa33, size: 0.09, transparent: true, opacity: 0.9 })
+                ));
+                // halo naranja + imagen real debris.jpg del juego (mas grande)
+                var chispa = glow('#ffaa33', radio * 3.4);
+                grupo.add(chispa);
+                var sprDeb = new THREE.Sprite(new THREE.SpriteMaterial({
+                        color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+                }));
+                sprDeb.scale.set(radio * 3.0, radio * 3.0, 1);
+                grupo.add(sprDeb);
+                texturaReal(DPATH + 'planeten/debris.jpg', sprDeb);
+                // objetivo CLICABLE: toro invisible que cubre todo el anillo
+                var hit = new THREE.Mesh(
+                        new THREE.TorusGeometry(radio + 1.15, 0.62, 6, 40),
+                        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
                 );
+                hit.rotation.x = Math.PI / 2;
+                hit.userData = { tipo: 'escombros', pos: pos };
+                grupo.add(hit);
+                rayTargets.push(hit);
+                // etiqueta permanente para identificarlo de un vistazo
+                var etq = etiqueta(' Escombros ', '#ffaa33', 0.78);
+                etq.position.set(0, -(radio + 1.5), 0);
+                etq.userData = { tipo: 'escombros', pos: pos };
+                grupo.add(etq);
+                rayTargets.push(etq);
+                return grupo;
         }
-        function mallaAsteroide(radioRef, rng) {
+        function mallaAsteroide(radioRef, rng, pos) {
                 var ast = new THREE.Mesh(
-                        new THREE.DodecahedronGeometry(Math.max(radioRef * 0.32, 0.3)),
+                        new THREE.DodecahedronGeometry(Math.max(radioRef * 0.45, 0.42), 0),
                         new THREE.MeshStandardMaterial({
                                 map: texPlaneta('#b08050', '#6b4f2e', Math.floor(rng() * 9999)),
                                 roughness: 1
                         })
                 );
                 ast.scale.set(1, 0.7, 0.85);
-                ast.position.set(radioRef + 1.9, 0.2, 0);
+                ast.position.set(radioRef + 1.9, 0.3, 0);
                 // imagen real del asteroide del juego (fallback: procedural de arriba)
                 texturaReal(DPATH + 'planeten/small/s_asteroid.jpg', ast, true);
+                // v7.60: CLICABLE — abre el OBJETIVO con sus misiones (Reciclar asteroide, mision 32)
+                if (pos !== undefined) {
+                        ast.userData = { tipo: 'asteroide', pos: pos };
+                        rayTargets.push(ast);
+                }
                 return ast;
+        }
+        /* v7.60 — etiqueta CLICABLE de los marcadores (asteroides / gigante / PVE)
+           junto al objeto, para identificarlos a simple vista sin abrir el planeta */
+        function etqMarcador(texto, color, pos, x, y, escala) {
+                var etq = etiqueta(' ' + texto + ' ', color, escala || 0.72);
+                etq.position.set(x, y, 0);
+                etq.userData = { tipo: 'asteroide', pos: pos };
+                rayTargets.push(etq);
+                return etq;
         }
 
         /* ---------- animación ---------- */
@@ -673,7 +776,7 @@
         }
 
         /* ---------- selección ---------- */
-        function seleccionar(pos, sinCamara) {
+        function seleccionar(pos, sinCamara, destacar) {
                 var f = null;
                 for (var i = 0; i < estado.filas.length; i++) if (estado.filas[i].pos === pos) f = estado.filas[i];
                 if (!f) return;
@@ -706,7 +809,24 @@
                 /* v2.4.34 (petición del propietario): el panel OBJETIVO se abre en
                    cuanto se marca un planeta, en PC y en móvil */
                 appEl.classList.add('det-open');
+                /* v7.60: si el clic vino del ASTEROIDE o de los ESCOMBROS, la mision
+                   que le corresponde (Reciclar asteroide / Reciclar) sale DESTACADA
+                   dentro del panel, sin buscarla */
+                destacarMision(destacar);
                 if (esMovil()) vistaRecorte();
+        }
+
+        /* v7.60 — subraya la mision del marcador pulsado dentro del OBJETIVO */
+        function destacarMision(tipo) {
+                var caja = $('ag3d_detbody');
+                if (!caja) return;
+                var previos = caja.querySelectorAll('.btn-accion.destacar');
+                for (var i = 0; i < previos.length; i++) previos[i].classList.remove('destacar');
+                if (!tipo || !estado.sel) return;
+                var btn = null;
+                if (tipo === 'ast') btn = caja.querySelector('[data-doitast]');
+                else if (tipo === 'deb') btn = caja.querySelector('[data-doit="8"]');
+                if (btn) btn.classList.add('destacar');
         }
 
         /* v2.4.34 (petición del propietario): clic en el vacío desmarca el
@@ -721,6 +841,7 @@
                 appEl.classList.remove('det-open');
                 if (esMovil()) vistaRecorte(); // v7.16: recupera el encuadre al cerrar la tarjeta
                 pintarDetalle();
+                destacarMision(null); // v7.60: limpia el subrayado al deseleccionar
         }
 
         /* ---------- picking ---------- */
@@ -743,6 +864,8 @@
                 if (hits.length) {
                         var u = hits[0].object.userData;
                         if (u.tipo === 'profundo') seleccionar(MAX_P + 1);
+                        else if (u.tipo === 'asteroide') seleccionar(u.pos, false, 'ast'); // v7.60: clic en el asteroide
+                        else if (u.tipo === 'escombros') seleccionar(u.pos, false, 'deb'); // v7.60: clic en los escombros
                         else if (u.pos) seleccionar(u.pos);
                 } else if (estado.sel) {
                         deseleccionar();
@@ -836,31 +959,40 @@
                                 (f.act ? '<div class="kv"><span>Actividad</span><b> ' + esc(f.act) + '</b></div>' : '') +
                                 (f.clima ? '<div class="kv"><span>Clima</span><b style="color:#00e0ff">' + climaEmoji(f.clima.c) + ' ' + esc(f.clima.n) + '</b></div>' : '') +
                                 (f.deb ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Escombros</span><b style="color:#ffaa33">' + fmtCorto(f.deb.m) + ' M · ' + fmtCorto(f.deb.c) + ' C</b></div>' : '') +
-                                (f.luna ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> Luna</span><b><img class="thumb" src="' + DPATH + 'planeten/small/s_mond.jpg" alt="" onerror="this.style.display=\'none\'"> ' + fmt(f.luna.dia) + ' km</b></div>' : '') +
+                                (f.moon ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> Luna</span><b><img class="thumb" src="' + DPATH + 'planeten/small/s_mond.jpg" alt="" onerror="this.style.display=\'none\'"> ' + fmt(f.moon.dia) + ' km</b></div>' : '') +
                                 (f.inc === 'a' ? '<div class="kv"><span style="color:#ff4488"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> ¡Ataque entrante!</span><b style="color:#ff4488">Defiende</b></div>' : '') +
                                 (f.inc === 's' ? '<div class="kv"><span style="color:#ffaa33"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> Espionaje entrante</span><b style="color:#ffaa33">—</b></div>' : '') +
                                 (f.inc === 't' ? '<div class="kv"><span style="color:#4a9eff"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Transporte entrante</span><b style="color:#4a9eff">—</b></div>' : '');
 
+                        /* v7.60 — AUDITORIA DE BOTONES: en los planetas PROPIOS faltaban
+                           Transportar, Desplegar y todo el bloque de escombros/asteroide
+                           (el Desplegar era inalcanzable y los escombros propios no se
+                           podian reciclar desde la vista 3D). Ahora: propio y ajeno
+                           comparten el bloque de escombros/asteroide al final. */
                         var btns = '';
                         if (f.own) {
                                 btns = '<button class="btn-accion acc-gestion" data-url="game.php?page=overview"> Gestionar</button>' +
                                         '<button class="btn-accion acc-gestion" data-url="game.php?page=fleetTable"> Flotas</button>';
+                                if (puede(3)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 3) + '"> Transportar</button>';
+                                if (puede(4)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 4) + '">↔ Desplegar</button>';
                         } else {
                                 if (puede(6)) btns += '<button class="btn-accion acc-espia" data-doit="6" data-pid="' + f.pid + '"> Espiar</button>';
+                                if (f.moon && puede(6)) btns += '<button class="btn-accion acc-espia" data-doit="6" data-pid="' + f.moon.id + '"> Espiar luna</button>'; // v7.60: espiar la LUNA con su ID real (antes solo el planeta)
                                 if (puede(1)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 1) + '"> Atacar</button>';
                                 if (puede(3)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 3) + '"> Transportar</button>';
                                 if (puede(5)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 5) + '"> Retener</button>';
                                 if (puede(4)) btns += '<button class="btn-accion acc-trans" data-url="' + urlFleet(f.pos, 4) + '">↔ Desplegar</button>';
-                                if (f.deb && puede(8)) btns += '<button class="btn-accion acc-recic" data-doit="8" data-pid="' + f.pid + '"> Reciclar</button>';
-                                if (f.ast && !pveBloquea(f)) btns += '<button class="btn-accion acc-recic" data-doitast="1"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Reciclar asteroide</button>';
-                                if (f.giant) btns += '<button class="btn-accion acc-recic" data-doitast="1"> Reciclar GIGANTE</button>';
-                                if (f.pve) btns += pveBotones(f);
-                                if (f.luna && puede(9)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 9, 3) + '"> Destruir luna</button>';
+                                if (f.moon && puede(9)) btns += '<button class="btn-accion acc-ataca" data-url="' + urlFleet(f.pos, 9, 3) + '"> Destruir luna</button>';
                                 if (puede(10)) btns += '<button class="btn-accion acc-ataca" data-url="game.php?page=galaxy&amp;action=sendMissle&amp;galaxy=' + estado.g + '&amp;system=' + estado.s + '&amp;planet=' + f.pos + '&amp;type=1"> Misiles</button>';
                                 if (f.phx) btns += '<button class="btn-accion acc-espia" data-popup="game.php?page=phalanx&amp;galaxy=' + estado.g + '&amp;system=' + estado.s + '&amp;planet=' + f.pos + '&amp;planettype=1"> Phalanx</button>';
                                 if (f.actBtns && f.actBtns.msg) btns += '<button class="btn-accion acc-gestion" data-dlg="pm" data-uid="' + f.uid + '"> Mensaje</button>';
                                 if (f.actBtns && f.actBtns.bud) btns += '<button class="btn-accion acc-gestion" data-dlg="buddy" data-uid="' + f.uid + '"> Amigo</button>';
                         }
+                        // escombros y asteroides: igual en planeta propio que ajeno
+                        if (f.deb && puede(8)) btns += '<button class="btn-accion acc-recic" data-doit="8" data-pid="' + f.pid + '"> Reciclar</button>';
+                        if (f.ast && !pveBloquea(f)) btns += '<button class="btn-accion acc-recic" data-doitast="1"><svg class="mico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Reciclar asteroide</button>';
+                        if (f.giant) btns += '<button class="btn-accion acc-recic" data-doitast="1"> Reciclar GIGANTE</button>';
+                        if (f.pve) btns += pveBotones(f);
                         if (btns) html += '<div class="acciones">' + btns + '</div>';
                         if (!f.own && f.uid) {
                                 html += '<p class="ag3d_nota"><a href="#" data-dlg="pc" data-uid="' + f.uid + '"> Ver ficha del jugador</a>' +
@@ -992,8 +1124,10 @@
 
         /* v7.16 — gancho de diagnóstico (solo lectura, para tests de render):
            permite verificar que el sistema, las órbitas y las etiquetas de
-           nombre se construyeron, y proyectar planetas para clics reales. */
-        window.ASTRO_G3D_DEBUG = { estado: estado, camara: camara, seleccionar: seleccionar };
+           nombre se construyeron, y proyectar planetas para clics reales.
+           v7.60: se expone también controles para que los tests puedan
+           devolver la cámara al encuadre inicial tras un clic con foco. */
+        window.ASTRO_G3D_DEBUG = { estado: estado, camara: camara, controles: controles, seleccionar: seleccionar };
 
         /* v2.4.20 — compensación del zoom de texto del WebView: las APK heredan
            la escala de fuente del sistema (textZoom ~1.5×) y el HUD sale con

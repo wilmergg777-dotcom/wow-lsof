@@ -101,6 +101,7 @@
     426 => 'Gauss P.',
     427 => 'Antim. R.',
     428 => 'Bast. Imp.',
+    249 => 'Sat. Fot&oacute;nico',
     932 => 'Norium',
     933 => 'Germanium',
 );
@@ -294,14 +295,15 @@
     424 => 'L&aacute;ser de Fusi&oacute;n',
     425 => 'Ca&ntilde;&oacute;n de Prisma',
 
-    244 => 'C. Veloz',
-    245 => 'Bomb. Plasma',
-    246 => 'Destr. Aniq.',
-    247 => 'Est. Oscura',
-    248 => 'Rec. Cu&aacute;nt.',
-    426 => 'Gauss P.',
-    427 => 'Antim. R.',
-    428 => 'Bast. Imp.',
+    244 => 'Carguero Veloz',
+    245 => 'Bombardero de Plasma',
+    246 => 'Destructor Aniquilador',
+    247 => 'Estrella Oscura',
+    248 => 'Reciclador Cu&aacute;ntico',
+    426 => 'Ca&ntilde;&oacute;n Gauss Pesado',
+    427 => 'Antimisil de Riel',
+    428 => 'Basti&oacute;n Imperial',
+    249 => 'Sat&eacute;lite Fot&oacute;nico',
 );
 
  $LNG['shortDescription'] = array(
@@ -445,7 +447,7 @@
     420 => 'Superarma de planeta alimentada con Norium.',
     421 => 'Torreta premium del oficial Defensor.',
     422 => 'Fortaleza defensiva del oficial B&uacute;nker.',
-	238 => 'Cazador de &Eacute;lite: versi&oacute;n mejorada del cazador pesado con motores m&aacute;s r&aacute;pidos y mayor potencia de fuego.',
+        238 => 'Cazador de &Eacute;lite: versi&oacute;n mejorada del cazador pesado con motores m&aacute;s r&aacute;pidos y mayor potencia de fuego.',
     239 => 'Sonda Cu&aacute;ntica: unidad de espionaje ultrarr&aacute;pida capaz de cruzar el universo en segundos.',
     240 => 'Luna Carmes&iacute;: acorazado de asalto con gran capacidad de carga y blindaje pesado.',
     241 => 'Cosechadora de Materia Oscura: nave dise&ntilde;ada para recolectar materia oscura en las lunas.',
@@ -462,6 +464,7 @@
     426 => 'Ca&ntilde;&oacute;n Gauss Pesado: versi&oacute;n mejorada del ca&ntilde;&oacute;n gauss con mayor poder de penetraci&oacute;n.',
     427 => 'Antimisil de Riel: sistema antimisil avanzado que intercepta misiles enemigos con gran precisi&oacute;n.',
     428 => 'Basti&oacute;n Imperial: fortaleza defensiva de &eacute;lite con escudo y potencia de fuego sin igual.',
+    249 => 'Sat&eacute;lite Fot&oacute;nico: versi&oacute;n mejorada del sat&eacute;lite solar que produce el triple de energ&iacute;a.',
         932 => 'Metal raro l&iacute;quido extra&iacute;do en las profundidades del planeta.',
     933 => 'Metaloide blanco-azulado base de circuitos y aleaciones militares.',
 );
@@ -624,6 +627,7 @@
     426 => 'El Ca&ntilde;&oacute;n Gauss Pesado es la versi&oacute;n mejorada del ca&ntilde;&oacute;n gauss. Utiliza bobinas electromagn&eacute;ticas de &uacute;ltima generaci&oacute;n para acelerar proyectiles de gran calibre a velocidades extremas.',
     427 => 'El Antimisil de Riel es un sistema antimisil avanzado que intercepta misiles enemigos con gran precisi&oacute;n. Su tecnolog&iacute;a de riel electromagn&eacute;tico le permite destruir m&uacute;ltiples objetivos simult&aacute;neamente.',
     428 => 'El Basti&oacute;n Imperial es la fortaleza defensiva de &eacute;lite. Combina un escudo de &uacute;ltima generaci&oacute;n con una potencia de fuego sin igual, convirtiendo cualquier planeta en una fortaleza casi impenetrable.',
+    249 => 'El Sat&eacute;lite Fot&oacute;nico es la evoluci&oacute;n del sat&eacute;lite solar: paneles fotovoltaicos de nueva generaci&oacute;n que capturan el triple de energ&iacute;a por unidad. Igual que la versi&oacute;n base, orbita el planeta y no puede moverse.',
         932 => 'El Norium es un metal raro extra&iacute;do en estado l&iacute;quido de las profundidades del planeta y que se solidifica al llegar a la superficie. La Mina de Norio lo bombea y refine para uso militar: es el recurso de las naves capitales y las superarmas.',
     933 => 'El Germanio es un metaloide blanco-azulado de la familia del cristal, materia prima de circuitos electr&oacute;nicos y aleaciones militares. M&aacute;s escaso que el cristal com&uacute;n, alimenta las defensas avanzadas, los escudos y las investigaciones de soporte.',
 );

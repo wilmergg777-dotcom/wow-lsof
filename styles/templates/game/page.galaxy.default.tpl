@@ -347,6 +347,17 @@ tr.vacia td { color: #475569; font-style: italic; }
              margin: 0 4px 2px 0; border: 1px solid rgba(0,224,255,.35); }
     .det-img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover;
                border: 1px solid rgba(0,224,255,.4); float: right; margin: 0 0 4px 8px; }
+
+    /* ===== v7.60: mision DESTACADA al pulsar un asteroide o los escombros ===== */
+    @keyframes ag3d_destacar {
+        0%, 100% { box-shadow: 0 0 0 1px #00e0ff, 0 0 10px rgba(0,224,255,.55); }
+        50%      { box-shadow: 0 0 0 2px #00e0ff, 0 0 18px rgba(0,224,255,.95); }
+    }
+    #ag3d_detbody .btn-accion.destacar {
+        animation: ag3d_destacar 1.1s ease-in-out 3;
+        border-color: #00e0ff !important;
+        color: #00e0ff !important;
+    }
 </style>
 {/literal}
 
@@ -438,7 +449,7 @@ tr.vacia td { color: #475569; font-style: italic; }
 
 {* v2.4.17 — FIX CRÍTICO: el visor no arrancaba porque este <script> faltaba.
    Sube ?v= cada vez que cambies galaxy3d.js para forzar la descarga nueva. *}
-<script type="text/javascript" src="scripts/game/galaxy3d.js?v=astro3d35"></script>
+<script type="text/javascript" src="scripts/game/galaxy3d.js?v=astro3d36"></script>
 
 </div>
 
