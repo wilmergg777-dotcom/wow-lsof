@@ -1,3 +1,14 @@
+### AstroIO v2.5.1 — 17.12.2026
+
+**Versión actual de AstroIO**
+**FIX página Imperium (Undefined array key "heavy_gauss") — unidades registradas en la BD sin su columna física**
+- **Causa raíz encontrada**: el error `Undefined array key "heavy_gauss"` en `ShowImperiumPage.class.php` (línea 99, PHP 8.2) venía de que las unidades nuevas de los lotes v7.56/v7.59 (238-249, 423-428) se registraron en `uni1_vars`/`uni2_vars` pero NINGÚN SQL creó su columna física en `uni1_users`/`uni1_planets` (el `SQL-MANUAL-unidades-v759.sql` solo hace INSERT en vars, no tiene ni un ALTER TABLE). En la BD del servidor la 426 `heavy_gauss` está clasificada como investigación (clase 100), así que el Imperium pedía `$USER['heavy_gauss']`, la columna no existe y PHP 8.2 aborta la página.
+- **FIX en código**: `ShowImperiumPage.class.php` blindado con `isset()` en los 4 bucles (build/fleet/defense sobre `$Planet` y tech sobre `$USER`): si a una unidad le falta su columna, se muestra 0 y la página NO se cae. La página Imperium vuelve a funcionar con solo subir el archivo, incluso antes de tocar la BD.
+- **FIX en BD (la raíz)**: `install/SQL-MANUAL-fix-columnas-faltantes.sql` NUEVO, idempotente y para uni1+uni2: un procedimiento recorre TODAS las unidades de clase 0/100/200/400/500 de la tabla vars, valida el nombre (RLIKE), comprueba con information_schema si su columna existe y la crea con PREPARE solo si falta — clase 100 (investigación) en `users` como int(11) y el resto en `planets` como double(255,0), el mismo tipo que usan las defensas existentes. Termina con un CONTROL que debe salir SIN filas (si sale alguna, esa unidad se revisa a mano).
+- **Cómo aplicarlo**: 1) subir el PHP corregido (o hacer pull de la rama testeo), 2) phpMyAdmin sobre `xnova_db` → pegar el SQL-MANUAL-fix-columnas-faltantes.sql completo y ejecutar (se puede ejecutar varias veces sin daño), 3) el CONTROL final debe venir vacío.
+- **Decisión pendiente del propietario**: si la 426 heavy_gauss debe ser DEFENSA (como la clasifica el SQL v7.59 con class=400), el nuevo SQL trae comentado el UPDATE de uni1/uni2 para devolverla a clase 400 y luego re-ejecutar el archivo, que creará su columna en `planets`. Tal como está ahora (clase 100), funciona como investigación y también queda operativa.
+- **Registro del BLOQUE 2** (que se subió en el commit e52e111b sin entrar en CHANGES): `.htaccess` raíz con compresión HTTP al vuelo (Brotli si existe, si no Gzip; nunca los dos) para html/css/js/json/svg + caché del navegador (imágenes 1 mes, fuentes 1 año, css/js 1 día, version.json de la APK siempre fresco); medido con los JS/CSS reales del juego: 1.723 KB → 501 KB (71% menos). Las páginas PHP del juego no se tocan.
+
 ### AstroIO v2.5.0 — 16.12.2026
 
 **Versión actual de AstroIO**
