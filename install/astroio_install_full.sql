@@ -6081,3 +6081,32 @@ DEALLOCATE PREPARE stv;
 INSERT INTO `%PREFIX%system` (`dbVersion`) VALUES
 (%DB_VERSION%);
 SET FOREIGN_KEY_CHECKS=1;
+
+-- ═══════════════════════════════════════════════════════════════
+-- AstroIO v2.5.3 — REQUISITOS DE FLOTA Y DEFENSA (17.12.2026)
+-- Bloque añadido al final para que las instalaciones nuevas salgan ya
+-- con los requisitos correctos. Idempotente (se puede re-ejecutar).
+-- Las universas extra (uni2, uni3...) se arreglan con
+-- install/SQL-MANUAL-requisitos-flota-defensa.sql (uni1 + uni2).
+-- Detalle de cada requisito: ver la cabecera de ese archivo.
+-- ═══════════════════════════════════════════════════════════════
+
+-- Fragata de Plasma (229): hangar 7 + impulso 8 + plasma 4 (fuera expedición)
+-- Crucero Blindado (230): hangar 8 + defensa 12 + hiper tec 6 + propulsor hiper 5 + ionica 8
+-- Acorazado de Norio (232): hangar 8 + hiper tec 6 + propulsor hiper 5 + ionica 10 + norium 3
+-- Cañón de plasma pesado (416): hangar 9 + plasma 12 + expedicion 6
+DELETE FROM `uni1_vars_requriements` WHERE elementID IN (229,230,232,416);
+INSERT INTO `uni1_vars_requriements` (`elementID`, `requireID`, `requireLevel`) VALUES
+(229,21,7),(229,117,8),(229,122,4),
+(230,21,8),(230,110,12),(230,114,6),(230,118,5),(230,121,8),
+(232,21,8),(232,114,6),(232,118,5),(232,121,10),(232,134,3),
+(416,21,9),(416,122,12),(416,124,6);
+
+-- HANGAR obligatorio para el resto de naves y defensas que no lo llevaban
+DELETE FROM `uni1_vars_requriements` WHERE requireID = 21 AND elementID IN (228,231,233,235,236,237,409,417,418,419,420,421,422);
+INSERT INTO `uni1_vars_requriements` (`elementID`, `requireID`, `requireLevel`) VALUES
+(228,21,5),(231,21,9),(233,21,11),(235,21,9),(236,21,12),(237,21,16),
+(409,21,15),(417,21,8),(418,21,7),(419,21,9),(420,21,17),(421,21,9),(422,21,11);
+
+-- Motor real de la Fragata de Plasma: HIPER -> IMPULSO
+UPDATE `uni1_vars` SET speedTech = 2 WHERE elementID = 229 AND speedTech <> 2;

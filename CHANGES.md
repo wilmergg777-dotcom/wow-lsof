@@ -1,3 +1,18 @@
+### AstroIO v2.5.3 — 17.12.2026
+
+**Versión actual de AstroIO**
+**Requisitos de flota y defensa: motor de la Fragata de Plasma, plasma/hiperespacio y HANGAR obligatorio en todas las naves y defensas**
+- **Fragata de Plasma (229) — el fallo de "pide motor impulso y dice que es motor hiper"**: su requisito era de impulso (117@8) pero la nave VOLABA con `speedTech=3` (hiperespacial) en `uni1_vars`/`uni2_vars` — esa es la causa de la contradicción que se ve en la foto del foro. Ahora `speedTech=2` (impulso, +20% de velocidad por nivel): requisito y motor dicen lo mismo. Con impulso 8 la nave va a 28.600 de base (antes con hiper 3 iba a 20.900), o sea que sale MÁS rápida, encaja con ser una fragata.
+- **Fragata de Plasma**: requisito de expedición (124@4) ELIMINADO y sustituido por **Plasma 4** (122@4), y **hangar 7** añadido.
+- **Crucero Blindado (230)**: + **Tecnología de hiperespacio 6** (114@6) + **Propulsor hiperespacial 5** (118@5), **iónica 5 → 8** (121@8) y **hangar 8**. Defensa 12 se mantiene.
+- **Acorazado de Norio (232)**: + **Tecnología de hiperespacio 6** (114@6) + **Propulsor hiperespacial 5** (118@5) y **hangar 8**. Iónica 10 y Norium 3 se mantienen.
+- **Cañón de plasma pesado (416)**: en uni1 le FALTABA el requisito de plasma 12 (uni2 sí lo tenía) — unificado: plasma 12 + expedición 6 + hangar 9 en las dos universas.
+- **HANGAR OBLIGATORIO en TODA la flota y la defensa** (21 en `vars_requriements`): les faltaba a 9 naves y 8 defensas y por eso en el foro se veían sin requisito de hangar. Niveles asignados siguiendo la escalera de las unidades que ya lo tenían (coste + nivel tecnológico): 228 Cazador furtivo → 5, 231 Nodriza ligera → 9, 233 Portaestaciones → 11, 235 Corbeta destructora → 9, 236 Fragata de general → 12, 237 Dreadnought del emperador → 16, 409 Protector planetario → 15, 417 Torre iónica avanzada → 8, 418 Red antimisiles orbital → 7, 419 Escudo planetario → 9, 420 Cañón de gravitón mejorado → 17, 421 Torre de defensa → 9, 422 Bastión búnker → 11 (y 229 → 7, 230 → 8, 232 → 8 según lo pedido). Misiles (clase 500) ya los llevaban todos.
+- **Archivo nuevo `install/SQL-MANUAL-requisitos-flota-defensa.sql`**: uni1 + uni2, IDEMPOTENTE (se puede ejecutar varias veces), borrado + re-inserción limpia de los sets de 229/230/232/416 y filas de hangar para el resto; UPDATE de `speedTech` para la 229. Termina con 4 consultas de CONTROL que DEBEN salir sin filas: (1) toda nave/defensa/misil con su requisito de hangar, (2) sets exactos de las unidades retocadas, (3) cero requisitos duplicados, (4) motor de la 229 en 2.
+- **Los 3 dumps de instalación** (`astroio_install_full.sql`, `astroio_install_full_phpmyadmin.sql`, `INSTALAR-BD-NUEVA_astroio_install_full_uni1_phpmyadmin.sql`) llevan al final el mismo bloque en versión uni1, así que una instalación nueva sale ya con los requisitos correctos.
+- **No hace falta tocar código ni limpiar caché**: `BuildFunctions::isTechnologieAccessible` comprueba estos requisitos al construir (el hangar se lee del planeta), y la caché de variables (`includes/vars.php`) se regenera SOLA porque la firma `astrosig` incluye la suma de `requireLevel` de `vars_requriements`. El hangar sólo exige nivel para CONSTRUIR unidades nuevas: las flotas y defensas ya construidas no se tocan y las misiones de transporte siguen igual.
+- **VERIFICACIÓN**: simulación en Python del SQL completo sobre el dump real de la BD (`xnova_db_2026-12-17_01-30`), uni1 y uni2, ejecutado DOS veces para probar idempotencia — sets exactos de las 4 unidades, hangar universal (16 elementos), otros requisitos intactos, cero duplicados y `speedTech=2` en ambas universas: TODO CORRECTO.
+
 ### AstroIO v2.5.2 — 17.12.2026
 
 **Versión actual de AstroIO**
