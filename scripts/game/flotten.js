@@ -91,57 +91,60 @@ function FleetTime(){
 }
 
 function setResource(id, val) {
+        // ASTROIO v2.5.2 — antes escribia en "resource"+id (elemento que nunca
+        // existe): ahora escribe en el input real.
         if (document.getElementsByName(id)[0]) {
-                document.getElementsByName("resource" + id)[0].value = val;
+                document.getElementsByName(id)[0].value = val;
         }
 }
 
-function maxResource(id) {
-        // ASTROIO v2.4.13 — si el input no existe en esta pagina, no hace nada
-        if (!document.getElementsByName(id)[0]) return;
-        var thisresource = getRessource(id);
-        var thisresourcechosen = parseInt(document.getElementsByName(id)[0].value);
-        if (isNaN(thisresourcechosen)) {
-                thisresourcechosen = 0;
+// ASTROIO v2.5.2 — stock real de carga: primero data.stocks (lo manda el
+// servidor en fleetData, garantizado y crudo) y como respaldo el topnav
+// (#current_x con data-real). Nunca NaN y nunca negativo.
+function getStock(id) {
+        var s = NaN;
+        if (typeof data == "object" && data && data.stocks && typeof data.stocks[id] != "undefined") {
+                s = parseFloat(data.stocks[id]);
         }
-        if (isNaN(thisresource)) {
-                thisresource = 0;
+        if (isNaN(s) && typeof getRessource == "function") {
+                s = getRessource(id);
         }
-        
-        var storCap = data.fleetroom - data.consumption;
+        if (isNaN(s)) s = 0;
+        return Math.floor(Math.max(0, s));
+}
 
+// ASTROIO v2.5.2 — valor actual de un input de recursos, saneado:
+// sin elemento, vacio, no numerico o negativo cuenta como 0.
+function inputVal(name) {
+        var el = document.getElementsByName(name)[0];
+        if (!el) return 0;
+        var v = parseInt(el.value);
+        if (isNaN(v) || v < 0) v = 0;
+        return v;
+}
+
+function maxResource(id) {
+        // ASTROIO v2.5.2 — reescrito: nunca negativos ni NaN, usa el stock real
+        // del servidor (data.stocks) y respeta el combustible (el deuterio que
+        // viaja como carga no puede comerse el combustible del vuelo).
+        if (!document.getElementsByName(id)[0]) return;
+        if (typeof data == "undefined" || !data) return;
+        var thisresource = getStock(id);
         if (id == 'deuterium') {
-                thisresource -= data.consumption;
+                thisresource = Math.max(0, getStock('deuterium') - Math.max(0, Math.ceil(parseFloat(data.consumption) || 0)));
         }
-        var metalToTransport = parseInt(document.getElementsByName("metal")[0].value);
-        var crystalToTransport = parseInt(document.getElementsByName("crystal")[0].value);
-        var deuteriumToTransport = parseInt(document.getElementsByName("deuterium")[0].value);
-        // ASTROIO v2.4.13 — norium/germanium (opcionales)
-        var noriumToTransport = 0;
-        var germaniumToTransport = 0;
-        if (document.getElementsByName("norium")[0]) {
-                noriumToTransport = parseInt(document.getElementsByName("norium")[0].value);
-                if (isNaN(noriumToTransport)) {
-                        noriumToTransport = 0;
-                }
-        }
-        if (document.getElementsByName("germanium")[0]) {
-                germaniumToTransport = parseInt(document.getElementsByName("germanium")[0].value);
-                if (isNaN(germaniumToTransport)) {
-                        germaniumToTransport = 0;
-                }
-        }
-        if (isNaN(metalToTransport)) {
-                metalToTransport = 0;
-        }
-        if (isNaN(crystalToTransport)) {
-                crystalToTransport = 0;
-        }
-        if (isNaN(deuteriumToTransport)) {
-                deuteriumToTransport = 0;
-        }
-        var freeCapacity = Math.max(storCap - metalToTransport - crystalToTransport - deuteriumToTransport - noriumToTransport - germaniumToTransport, 0);
-        document.getElementsByName(id)[0].value = Math.min(freeCapacity + thisresourcechosen, thisresource);
+        var thisresourcechosen = inputVal(id);
+
+        var storCap = Math.max(0, parseFloat(data.fleetroom) || 0);
+        storCap = Math.max(0, storCap - Math.max(0, parseFloat(data.consumption) || 0));
+
+        var freeCapacity = Math.max(
+                storCap - inputVal('metal') - inputVal('crystal') - inputVal('deuterium')
+                - inputVal('norium') - inputVal('germanium'), 0);
+
+        var nuevo = Math.min(freeCapacity + thisresourcechosen, thisresource);
+        if (isNaN(nuevo) || nuevo < 0) nuevo = 0;
+        document.getElementsByName(id)[0].value = Math.floor(nuevo);
         calculateTransportCapacity();
 }
 
@@ -163,15 +166,13 @@ function maxResources() {
         if (document.getElementsByName("norium")[0]) ids.push('norium');
         if (document.getElementsByName("germanium")[0]) ids.push('germanium');
 
-        var storCap = Math.max(data.fleetroom - data.consumption, 0);
+        var storCap = Math.max(0, Math.max(0, parseFloat(data.fleetroom) || 0) - Math.max(0, parseFloat(data.consumption) || 0));
         var stock = {};
         var totalStock = 0;
         var inputsVivos = [];
         for (var i = 0; i < ids.length; i++) {
                 if (!document.getElementsByName(ids[i])[0]) continue;
-                var s = getRessource(ids[i]);
-                if (isNaN(s)) s = 0;
-                s = Math.max(0, Math.floor(s));
+                var s = getStock(ids[i]);
                 if (ids[i] == 'deuterium') s = Math.max(0, Math.floor(s - data.consumption));
                 stock[ids[i]] = s;
                 totalStock += s;
@@ -213,15 +214,17 @@ function maxResources() {
 }
 
 function calculateTransportCapacity() {
-        var metal = Math.abs(document.getElementsByName("metal")[0].value);
-        var crystal = Math.abs(document.getElementsByName("crystal")[0].value);
-        var deuterium = Math.abs(document.getElementsByName("deuterium")[0].value);
-        // ASTROIO v2.4.13 — norium/germanium (opcionales)
+        // ASTROIO v2.5.2 — valores saneados (un input negativo escrito a mano ya
+        // no infla la capacidad: cuenta como 0) y con proteccion si algun input
+        // no existe en la pagina.
+        var metal = inputVal("metal");
+        var crystal = inputVal("crystal");
+        var deuterium = inputVal("deuterium");
         var norium = 0;
         var germanium = 0;
-        if (document.getElementsByName("norium")[0]) norium = Math.abs(document.getElementsByName("norium")[0].value) || 0;
-        if (document.getElementsByName("germanium")[0]) germanium = Math.abs(document.getElementsByName("germanium")[0].value) || 0;
-        transportCapacity = data.fleetroom - data.consumption - metal - crystal - deuterium - norium - germanium;
+        if (document.getElementsByName("norium")[0]) norium = inputVal("norium");
+        if (document.getElementsByName("germanium")[0]) germanium = inputVal("germanium");
+        transportCapacity = Math.max(0, parseFloat(data.fleetroom) || 0) - Math.max(0, parseFloat(data.consumption) || 0) - metal - crystal - deuterium - norium - germanium;
         if (transportCapacity < 0) {
                 document.getElementById("remainingresources").innerHTML = "<font color=red>" + NumberGetHumanReadable(transportCapacity) + "</font>";
         } else {
