@@ -459,7 +459,7 @@
     <div class="astrotourney_panel">
         <div class="astrotourney_title">División {$tourneyDetail.tourneyName}</div>
         <div class="astrotourney_img_wrap">
-            <img alt="{$tourneyDetail.tourneyName}" src="{$dpath}tourney/divisions/{$touneyGroup}.png">
+            <img alt="{$tourneyDetail.tourneyName}" src="{$dpath}tourney/divisions/{$touneyGroup}.webp">
         </div>
     </div>
 
@@ -474,7 +474,7 @@
                 <div class="astrotourney_prize_lugar">LUGAR 1</div>
                 <div class="astrotourney_prize_texto">{$LNG.tourney_pts}</div>
                 <div class="astrotourney_prize_medal">
-                    <img alt="1" src="styles/theme/gow/premios/oro.png">
+                    <img alt="1" src="styles/theme/gow/premios/oro.webp">
                     <span class="astrotourney_prize_mo">
                         {$tourneyDetail.priceOne|number}
                         <img src="{$dpath}img/resources/921f.png">
@@ -487,7 +487,7 @@
                 <div class="astrotourney_prize_lugar">LUGAR 2</div>
                 <div class="astrotourney_prize_texto">{$LNG.tourney_pts}</div>
                 <div class="astrotourney_prize_medal">
-                    <img alt="2" src="styles/theme/gow/premios/plata.png">
+                    <img alt="2" src="styles/theme/gow/premios/plata.webp">
                     <span class="astrotourney_prize_mo">
                         {$tourneyDetail.priceTwo|number}
                         <img src="{$dpath}img/resources/921f.png">
@@ -500,7 +500,7 @@
                 <div class="astrotourney_prize_lugar">LUGAR 3</div>
                 <div class="astrotourney_prize_texto">{$LNG.tourney_pts}</div>
                 <div class="astrotourney_prize_medal">
-                    <img alt="3" src="styles/theme/gow/premios/bronce.png">
+                    <img alt="3" src="styles/theme/gow/premios/bronce.webp">
                     <span class="astrotourney_prize_mo">
                         {$tourneyDetail.priceThree|number}
                         <img src="{$dpath}img/resources/921f.png">

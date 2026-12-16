@@ -15,68 +15,68 @@ JPG para razas/facciones).
 
 | ID | Elemento | Ubicación |
 |----|----------|-----------|
-| 7 | Mina de Norio | `styles/theme/gow/gebaeude/7.gif` |
-| 17 | Mina de Germanio | `styles/theme/gow/gebaeude/17.gif` |
-| 25 | Almacén de Norio | `styles/theme/gow/gebaeude/25.gif` |
-| 26 | Almacén de Germanio | `styles/theme/gow/gebaeude/26.gif` |
-| 134 | Tecnología de Procesado de Norium | `styles/theme/gow/gebaeude/134.gif` |
-| 135 | Tecnología de Procesado de Germanium | `styles/theme/gow/gebaeude/135.gif` |
+| 7 | Mina de Norio | `styles/theme/gow/gebaeude/7.webp` |
+| 17 | Mina de Germanio | `styles/theme/gow/gebaeude/17.webp` |
+| 25 | Almacén de Norio | `styles/theme/gow/gebaeude/25.webp` |
+| 26 | Almacén de Germanio | `styles/theme/gow/gebaeude/26.webp` |
+| 134 | Tecnología de Procesado de Norium | `styles/theme/gow/gebaeude/134.webp` |
+| 135 | Tecnología de Procesado de Germanium | `styles/theme/gow/gebaeude/135.webp` |
 
 ## 2. Naves nuevas (228-237)
 
 | ID | Nave | Ubicación |
 |----|------|-----------|
-| 228 | Cazador Furtivo | `styles/theme/gow/gebaeude/228.gif` |
-| 229 | Fragata de Plasma | `styles/theme/gow/gebaeude/229.gif` |
-| 230 | Crucero Blindado | `styles/theme/gow/gebaeude/230.gif` |
-| 231 | Nodriza Ligera | `styles/theme/gow/gebaeude/231.gif` |
-| 232 | Acorazado de Norio | `styles/theme/gow/gebaeude/232.gif` |
-| 233 | Portaestaciones | `styles/theme/gow/gebaeude/233.gif` |
-| 234 | Taladrador de Norio | `styles/theme/gow/gebaeude/234.gif` |
-| 235 | Corbeta del Destructor | `styles/theme/gow/gebaeude/235.gif` |
-| 236 | Fragata del General | `styles/theme/gow/gebaeude/236.gif` |
-| 237 | Dreadnought del Emperador | `styles/theme/gow/gebaeude/237.gif` |
+| 228 | Cazador Furtivo | `styles/theme/gow/gebaeude/228.webp` |
+| 229 | Fragata de Plasma | `styles/theme/gow/gebaeude/229.webp` |
+| 230 | Crucero Blindado | `styles/theme/gow/gebaeude/230.webp` |
+| 231 | Nodriza Ligera | `styles/theme/gow/gebaeude/231.webp` |
+| 232 | Acorazado de Norio | `styles/theme/gow/gebaeude/232.webp` |
+| 233 | Portaestaciones | `styles/theme/gow/gebaeude/233.webp` |
+| 234 | Taladrador de Norio | `styles/theme/gow/gebaeude/234.webp` |
+| 235 | Corbeta del Destructor | `styles/theme/gow/gebaeude/235.webp` |
+| 236 | Fragata del General | `styles/theme/gow/gebaeude/236.webp` |
+| 237 | Dreadnought del Emperador | `styles/theme/gow/gebaeude/237.webp` |
 
 ## 3. Defensas nuevas (416-422)
 
 | ID | Defensa | Ubicación |
 |----|---------|-----------|
-| 416 | Cañón de Plasma Pesado | `styles/theme/gow/gebaeude/416.gif` |
-| 417 | Torre de Iones Avanzada | `styles/theme/gow/gebaeude/417.gif` |
-| 418 | Red Antimisiles Orbital | `styles/theme/gow/gebaeude/418.gif` |
-| 419 | Escudo Planetario | `styles/theme/gow/gebaeude/419.gif` |
-| 420 | Cañón Gravitónico Mejorado | `styles/theme/gow/gebaeude/420.gif` |
-| 421 | Torre del Defensor | `styles/theme/gow/gebaeude/421.gif` |
-| 422 | Bastión del Búnker | `styles/theme/gow/gebaeude/422.gif` |
+| 416 | Cañón de Plasma Pesado | `styles/theme/gow/gebaeude/416.webp` |
+| 417 | Torre de Iones Avanzada | `styles/theme/gow/gebaeude/417.webp` |
+| 418 | Red Antimisiles Orbital | `styles/theme/gow/gebaeude/418.webp` |
+| 419 | Escudo Planetario | `styles/theme/gow/gebaeude/419.webp` |
+| 420 | Cañón Gravitónico Mejorado | `styles/theme/gow/gebaeude/420.webp` |
+| 421 | Torre del Defensor | `styles/theme/gow/gebaeude/421.webp` |
+| 422 | Bastión del Búnker | `styles/theme/gow/gebaeude/422.webp` |
 
 ## 4. Iconos del mercado (módulo 45)
 
 | Recurso | Ubicación |
 |---------|-----------|
-| Norium | `styles/theme/gow/mercado/norium.gif` |
-| Germanio | `styles/theme/gow/mercado/germanio.gif` |
+| Norium | `styles/theme/gow/mercado/norium.webp` |
+| Germanio | `styles/theme/gow/mercado/germanio.webp` |
 
 ## 5. Razas (tabla `uni1_races`, columna `race_img`)
 
 | race_id | Raza | Ubicación |
 |---------|------|-----------|
-| 1 | PREDATORS | `styles/theme/gow/razas/raza_predators.jpg` |
-| 2 | ALIENS | `styles/theme/gow/razas/raza_aliens.jpg` |
-| 3 | CHARTER | `styles/theme/gow/razas/raza_charter.jpg` |
-| 4 | SARCKS | `styles/theme/gow/razas/raza_sarcks.jpg` |
-| 5 | ESPECTROS | `styles/theme/gow/razas/raza_espectros.jpg` |
-| 6 | MERCADERES | `styles/theme/gow/razas/raza_mercaderes.jpg` |
+| 1 | PREDATORS | `styles/theme/gow/razas/raza_predators.webp` |
+| 2 | ALIENS | `styles/theme/gow/razas/raza_aliens.webp` |
+| 3 | CHARTER | `styles/theme/gow/razas/raza_charter.webp` |
+| 4 | SARCKS | `styles/theme/gow/razas/raza_sarcks.webp` |
+| 5 | ESPECTROS | `styles/theme/gow/razas/raza_espectros.webp` |
+| 6 | MERCADERES | `styles/theme/gow/razas/raza_mercaderes.webp` |
 
 ## 6. Facciones (tabla `uni1_factions`, columna `faction_img`)
 
 | faction_id | Facción | Ubicación |
 |------------|---------|-----------|
-| 1 | Pirata | `styles/theme/gow/facciones/fac_pirata.jpg` |
-| 2 | Mineros | `styles/theme/gow/facciones/fac_mineros.jpg` |
-| 3 | Defensores | `styles/theme/gow/facciones/fac_defensores.jpg` |
-| 4 | Tecnócratas | `styles/theme/gow/facciones/fac_tecnocratas.jpg` |
-| 5 | Exploradores | `styles/theme/gow/facciones/fac_exploradores.jpg` |
-| 6 | Comerciantes | `styles/theme/gow/facciones/fac_comerciantes.jpg` |
+| 1 | Pirata | `styles/theme/gow/facciones/fac_pirata.webp` |
+| 2 | Mineros | `styles/theme/gow/facciones/fac_mineros.webp` |
+| 3 | Defensores | `styles/theme/gow/facciones/fac_defensores.webp` |
+| 4 | Tecnócratas | `styles/theme/gow/facciones/fac_tecnocratas.webp` |
+| 5 | Exploradores | `styles/theme/gow/facciones/fac_exploradores.webp` |
+| 6 | Comerciantes | `styles/theme/gow/facciones/fac_comerciantes.webp` |
 
 ## 7. Cómo actualizar una imagen en el futuro
 

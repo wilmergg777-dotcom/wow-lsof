@@ -217,7 +217,7 @@
                 <td class="astroaldi_name">{$diploName}</td>
                 <td class="astroaldi_actions">
                     <a class="astroaldi_icon" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$diploID}" onclick="return confirm('{$LNG.al_diplo_confirm_delete}');">
-                        <img src="styles/resource/images/false.png" alt="" width="16" height="16">
+                        <img src="styles/resource/images/false.webp" alt="" width="16" height="16">
                     </a>
                 </td>
             </tr>
@@ -251,10 +251,10 @@
                     <td class="astroaldi_name">{$diploName}</td>
                     <td class="astroaldi_actions">
                         <a class="astroaldi_icon" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyAccept&amp;id={$diploID}" onclick="return confirm('{$LNG.al_diplo_accept_yes_confirm}');">
-                            <img src="styles/resource/images/true.png" alt="" width="16" height="16">
+                            <img src="styles/resource/images/true.webp" alt="" width="16" height="16">
                         </a>
                         <a class="astroaldi_icon" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$diploID}" onclick="return confirm('{$LNG.al_diplo_accept_no_confirm}');">
-                            <img src="styles/resource/images/false.png" alt="" width="16" height="16">
+                            <img src="styles/resource/images/false.webp" alt="" width="16" height="16">
                         </a>
                     </td>
                 </tr>
@@ -285,7 +285,7 @@
                     <td class="astroaldi_name">{$diploName}</td>
                     <td class="astroaldi_actions">
                         <a class="astroaldi_icon" href="game.php?page=alliance&amp;mode=admin&amp;action=diplomacyDelete&amp;id={$diploID}" onclick="return confirm('{$LNG.al_diplo_confirm_delete}');">
-                            <img src="styles/resource/images/false.png" alt="" width="16" height="16">
+                            <img src="styles/resource/images/false.webp" alt="" width="16" height="16">
                         </a>
                     </td>
                 </tr>

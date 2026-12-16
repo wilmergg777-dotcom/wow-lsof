@@ -169,7 +169,7 @@ class ShowStatisticsPage extends AbstractGamePage
                         // AstroIO — avatar del jugador en el ranking
                         'avatar'        => self::astroio_avatarPath(isset($StatRow['avatar']) ? (string)$StatRow['avatar'] : ''),
                         // v6.0/v2.4.11 — país del jugador para la bandera en el ranking.
-                        // IMPORTANTE: los archivos de banderas son MAYÚSCULAS (ES.png, AR.png...)
+                        // IMPORTANTE: los archivos de banderas son MAYÚSCULAS (ES.webp, AR.png...)
                         // y el país se guarda en mayúsculas (strtoupper en registro/ajustes).
                         // Se normaliza aquí para que la ruta del img SIEMPRE coincida en Linux.
                         'country'       => isset($StatRow['country']) ? strtoupper(trim((string)$StatRow['country'])) : '',
@@ -186,7 +186,7 @@ class ShowStatisticsPage extends AbstractGamePage
 
                 // v2.4.11 — Foto de la raza elegida por cada jugador (tabla races)
                 // Cada fila del ranking lleva race_img (ruta relativa al tema, ej.
-                // 'razas/raza_predators.jpg') y race_name para el tooltip.
+                // 'razas/raza_predators.webp') y race_name para el tooltip.
                 if (!empty($RangeList)) {
                     $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'uni1_';
                     $raceMap = array();
@@ -197,6 +197,8 @@ class ShowStatisticsPage extends AbstractGamePage
                                 $img = isset($r['race_img']) ? trim((string)$r['race_img']) : '';
                                 if ($img === '' && class_exists('RaceFactionHelper')) {
                                     $img = RaceFactionHelper::imgForRace($r);
+                                } elseif ($img !== '' && class_exists('RaceFactionHelper')) {
+                                    $img = RaceFactionHelper::normalizeImagePath($img);
                                 }
                                 $raceMap[(int)$r['race_id']] = array(
                                     'img'  => $img,

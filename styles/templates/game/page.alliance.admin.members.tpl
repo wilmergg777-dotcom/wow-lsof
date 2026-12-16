@@ -304,7 +304,7 @@
                     <td style="text-align:center;">{$memberListRow.register_time}</td>
                     <td style="text-align:center;">{if $rights.ONLINESTATE}{if $memberListRow.onlinetime < 4}<span class="astroalm_online">{$LNG.al_memberlist_on}</span>{elseif $memberListRow.onlinetime >= 4 && $memberListRow.onlinetime <= 15}<span class="astroalm_away">{$memberListRow.onlinetime} {$LNG.al_memberlist_min}</span>{else}<span class="astroalm_offline">{$LNG.al_memberlist_off}</span>{/if}{else}-{/if}</td>
                     <td style="text-align:center;">{if $memberListRow.rankID != -1}
-                            {if $canKick}<a class="astroalm_kick" href="game.php?page=alliance&amp;mode=admin&amp;action=membersKick&amp;id={$userID}" onclick="return confirm('{$memberListRow.kickQuestion}');"><img src="{$dpath}pic/abort.gif" border="0" alt=""></a>{/if}{else}-{/if}
+                            {if $canKick}<a class="astroalm_kick" href="game.php?page=alliance&amp;mode=admin&amp;action=membersKick&amp;id={$userID}" onclick="return confirm('{$memberListRow.kickQuestion}');"><img src="{$dpath}pic/abort.webp" border="0" alt=""></a>{/if}{else}-{/if}
                     </td>
                 </tr>
             {/foreach}

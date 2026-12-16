@@ -16,13 +16,13 @@ QUE ERA EL PROBLEMA
    lugar habia un escudo SVG generico (el mismo dibujo para las 6
    razas y para las 6 facciones, solo cambiaba el color). Las fotos
    de verdad SIEMPRE estuvieron en el tema:
-     - Razas:     styles/theme/gow/razas/raza_predators.jpg,
-                  raza_aliens.jpg, raza_charter.jpg, raza_sarcks.jpg,
-                  raza_espectros.jpg, raza_mercaderes.jpg
-     - Facciones: styles/theme/gow/facciones/fac_pirata.jpg,
-                  fac_mineros.jpg, fac_defensores.jpg,
-                  fac_tecnocratas.jpg, fac_exploradores.jpg,
-                  fac_comerciantes.jpg
+     - Razas:     styles/theme/gow/razas/raza_predators.webp,
+                  raza_aliens.webp, raza_charter.webp, raza_sarcks.webp,
+                  raza_espectros.webp, raza_mercaderes.webp
+     - Facciones: styles/theme/gow/facciones/fac_pirata.webp,
+                  fac_mineros.webp, fac_defensores.webp,
+                  fac_tecnocratas.webp, fac_exploradores.webp,
+                  fac_comerciantes.webp
    La BD guarda la ruta en las columnas race_img / faction_img
    (migration_10) y el PHP ya la rellenaba con un respaldo por
    nombre/icono/ID (RaceFactionHelper) cuando la columna viene vacia;
@@ -48,7 +48,7 @@ COMO QUEDA AHORA
    La caja del icono ahora pinta la foto de la BD:
      class="rp_icon{if $race.race_img} rp_photo{/if}"
      style="background-image:url('{$dpath}{$race.race_img}');"
-     ({$dpath} = styles/theme/gow/ + ruta de la BD, ej. razas/raza_predators.jpg)
+     ({$dpath} = styles/theme/gow/ + ruta de la BD, ej. razas/raza_predators.webp)
    CSS nuevo .rp_icon.rp_photo / .fp_icon.fp_photo:
        background-size: cover        -> la foto llena la caja sin
                                         deformarse (solo recorta)

@@ -166,6 +166,8 @@ class ShowFactionPage extends AbstractGamePage
             if (!isset($factionRow['faction_img'])) $factionRow['faction_img'] = '';
             if ($factionRow['faction_img'] === '' && class_exists('RaceFactionHelper')) {
                 $factionRow['faction_img'] = RaceFactionHelper::imgForFaction($factionRow);
+            } elseif ($factionRow['faction_img'] !== '' && class_exists('RaceFactionHelper')) {
+                $factionRow['faction_img'] = RaceFactionHelper::normalizeImagePath($factionRow['faction_img']);
             }
         }
         unset($factionRow);

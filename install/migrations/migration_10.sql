@@ -92,19 +92,19 @@ ALTER TABLE `%PREFIX%races`
 ALTER TABLE `%PREFIX%factions`
   ADD COLUMN `faction_img` varchar(120) NOT NULL DEFAULT '' AFTER `faction_icon`;
 
-UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_predators.jpg' WHERE `race_id` = 1;
-UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_aliens.jpg' WHERE `race_id` = 2;
-UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_charter.jpg' WHERE `race_id` = 3;
-UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_sarcks.jpg' WHERE `race_id` = 4;
-UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_espectros.jpg' WHERE `race_id` = 5;
-UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_mercaderes.jpg' WHERE `race_id` = 6;
+UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_predators.webp' WHERE `race_id` = 1;
+UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_aliens.webp' WHERE `race_id` = 2;
+UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_charter.webp' WHERE `race_id` = 3;
+UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_sarcks.webp' WHERE `race_id` = 4;
+UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_espectros.webp' WHERE `race_id` = 5;
+UPDATE `%PREFIX%races` SET `race_img` = 'razas/raza_mercaderes.webp' WHERE `race_id` = 6;
 
-UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_pirata.jpg' WHERE `faction_id` = 1;
-UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_mineros.jpg' WHERE `faction_id` = 2;
-UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_defensores.jpg' WHERE `faction_id` = 3;
-UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_tecnocratas.jpg' WHERE `faction_id` = 4;
-UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_exploradores.jpg' WHERE `faction_id` = 5;
-UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_comerciantes.jpg' WHERE `faction_id` = 6;
+UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_pirata.webp' WHERE `faction_id` = 1;
+UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_mineros.webp' WHERE `faction_id` = 2;
+UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_defensores.webp' WHERE `faction_id` = 3;
+UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_tecnocratas.webp' WHERE `faction_id` = 4;
+UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_exploradores.webp' WHERE `faction_id` = 5;
+UPDATE `%PREFIX%factions` SET `faction_img` = 'facciones/fac_comerciantes.webp' WHERE `faction_id` = 6;
 
 -- ============================================================
 -- 5) CONTENIDO NUEVO en uni1_vars

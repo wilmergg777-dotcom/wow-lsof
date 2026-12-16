@@ -78,7 +78,7 @@
                                 {* FIN NUEVO *}
 
                                 {if isset($RangeInfo.is_vip) && $RangeInfo.is_vip}
-                                        <img src="{$dpath}img/vip_badge.png" alt="Jugador VIP" class="astrostat_vip_badge tooltip" data-tooltip-content="<span style='color:#ffcc00;font-weight:bold;'>Jugador VIP</span><br><span style='color:#c8d6e5;font-size:11px;'>Suscripción activa</span>" style="width:24px;height:auto;vertical-align:middle;margin-left:3px;">
+                                        <img src="{$dpath}img/vip_badge.webp" alt="Jugador VIP" class="astrostat_vip_badge tooltip" data-tooltip-content="<span style='color:#ffcc00;font-weight:bold;'>Jugador VIP</span><br><span style='color:#c8d6e5;font-size:11px;'>Suscripción activa</span>" style="width:24px;height:auto;vertical-align:middle;margin-left:3px;">
                                 {/if}
                         </td>
 
@@ -102,7 +102,7 @@
                         </td>
 
                         {* v2.4.11 — Bandera del país (users.country), en su propia columna
-                           entre Alianza y Puntos. Los archivos son MAYÚSCULAS (ES.png) y el
+                           entre Alianza y Puntos. Los archivos son MAYÚSCULAS (ES.webp) y el
                            país llega ya normalizado en mayúsculas desde el PHP, así que la
                            ruta coincide en Linux. Si el archivo faltara, onerror la oculta
                            para que nunca se vea una imagen rota. *}

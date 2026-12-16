@@ -102,7 +102,7 @@ PRUEBAS (Playwright, plantilla real + servidor simulado) 53/53
  A) Movil 390x844 DPR3 — flujo completo:
     el gate de page=buildings lleva al tutorial; Paso 1 de 8 con
     barra 12.5%; paso 2 con PREDATORS + Pirata y SU foto real
-    (razas/raza_predators.jpg); paso 3 con los 6 recursos; paso 4
+    (razas/raza_predators.webp); paso 3 con los 6 recursos; paso 4
     con las 6 fotos gebaeude cargando (naturalWidth>0); paso 5 con
     Hangar/202/401; Atras y re-avance hasta Paso 8; boton A jugar!
     visible; Omitir 44px y A jugar 46px medidos CON ingame.css

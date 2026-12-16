@@ -166,7 +166,7 @@ escudos, 420 sobre Graviton...). Faltaban misiles y lasers:
       Ataque 900, escudo 260.
       Requisitos: Hangar 7, Lazer 7, Laser 9.
 
-Con sus imagenes (423.gif, 424.gif, 425.gif) y sus nombres en
+Con sus imagenes (423.webp, 424.webp, 425.webp) y sus nombres en
 es/en.
 
 ────────────────────────────────────────────────────────────────────
@@ -274,8 +274,8 @@ H) VERIFICACION (hecha ANTES de entregar, como siempre)
 RESUMEN DE FICHEROS:
   includes/pages/game/ShowFleetAjaxPage.class.php      (fix gigante)
   styles/templates/game/page.buildings.default.tpl     (fix demolish)
-  styles/theme/gow/gebaeude/238.gif ... 243.gif        (6 naves)
-  styles/theme/gow/gebaeude/423.gif, 424.gif, 425.gif  (3 defensas)
+  styles/theme/gow/gebaeude/238.webp ... 243.webp        (6 naves)
+  styles/theme/gow/gebaeude/423.webp, 424.webp, 425.webp  (3 defensas)
   language/es/TECH.php, language/en/TECH.php           (nombres)
   install/migrations/migration_21.sql                  (SQL nuevo)
   install/astroio_install_full.sql                     (install sync)

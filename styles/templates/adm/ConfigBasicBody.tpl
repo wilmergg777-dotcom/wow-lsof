@@ -37,7 +37,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
     <td>{$LNG.se_ttf_file}</td>
     <td><input name="ttf_file" size="40" value="{$ttf_file}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_ttf_file_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_ttf_file_info}"></td>
 </tr><tr>
     <td>{$LNG.se_timzone}</td>
 	<td>{html_options name=timezone options=$Selector.timezone selected=$timezone}</td>
@@ -48,15 +48,15 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
 	<td>{$LNG.se_del_oldstuff}</td>
 	<td><input name="del_oldstuff" maxlength="3" size="2" value="{$del_oldstuff}" type="text"> {$LNG.se_days}</td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_oldstuff_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_oldstuff_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_del_user_manually}</td>
 	<td><input name="del_user_manually" maxlength="3" size="2" value="{$del_user_manually}" type="text"> {$LNG.se_days}</td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_user_manually_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_user_manually_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_del_user_automatic}</td>
 	<td><input name="del_user_automatic" maxlength="3" size="2" value="{$del_user_automatic}" type="text"> {$LNG.se_days}</td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_user_automatic_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_user_automatic_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_sendmail_inactive}<br></td>
     <td><input name="sendmail_inactive"{if $sendmail_inactive} checked="checked"{/if}  type="checkbox"></td>
@@ -64,7 +64,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
 	<td>{$LNG.se_del_user_sendmail}</td>
 	<td><input name="del_user_sendmail" maxlength="3" size="2" value="{$del_user_sendmail}" type="text"> {$LNG.se_days}</td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_user_sendmail_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_del_user_sendmail_info}"></td>
 </tr>
 
 <!-- ═══ CLOUDFLARE TURNSTILE - AJUSTES ═══ -->
@@ -73,25 +73,25 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
 	<td>Activar Turnstile<br></td>
     <td><input name="capaktiv"{if $capaktiv} checked="checked"{/if}  type="checkbox"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Marca esta casilla para activar la protección antibots de Cloudflare Turnstile."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Marca esta casilla para activar la protección antibots de Cloudflare Turnstile."></td>
 </tr><tr>
 	<td>Tipo de CAPTCHA</td>
 	<td>{html_options name=captipo options=$Selector.captipo selected=$captipo}</td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Elige qué sistema antibots usar: Cloudflare Turnstile (servicio externo) o Imagen propia (generada por el propio juego, sin servicios externos)."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Elige qué sistema antibots usar: Cloudflare Turnstile (servicio externo) o Imagen propia (generada por el propio juego, sin servicios externos)."></td>
 </tr><tr>
 	<td>Site Key (Clave del sitio)</td>
 	<td><input name="cappublic" maxlength="100" size="60" value="{$cappublic}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Pega aquí la Site Key que te dio Cloudflare."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Pega aquí la Site Key que te dio Cloudflare."></td>
 </tr><tr>
 	<td>Secret Key (Clave secreta)</td>
 	<td><input name="capprivate" maxlength="100" size="60" value="{$capprivate}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Pega aquí la Secret Key que te dio Cloudflare."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Pega aquí la Secret Key que te dio Cloudflare."></td>
 </tr>
 <!-- ═══ FIN CLOUDFLARE TURNSTILE ═══ -->
 
 <tr>
 	<th colspan="2">{$LNG.se_smtp}</th>
-	<th><center><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_info}"></center></th>
+	<th><center><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_info}"></center></th>
 </tr><tr>
 	<td>{$LNG.se_mail_active}</td>
 	<td><input name="mail_active"{if $mail_active} checked="checked"{/if}  type="checkbox"></td>
@@ -103,7 +103,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
 	<td>{$LNG.se_smtp_sendmail}</td>
 	<td><input name="smtp_sendmail" size="20" value="{$smtp_sendmail}" type="text" autocomplete="off"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_sendmail_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_sendmail_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_smail_path}</td>
 	<td><input name="smail_path" size="20" value="{$smail_path}" type="text"></td>
@@ -111,15 +111,15 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
 	<td>{$LNG.se_smtp_host}</td>
 	<td><input name="smtp_host" size="20" value="{$smtp_host}" type="text" autocomplete="off"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_host_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_host_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_smtp_ssl}</td>
 	<td>{html_options name=smtp_ssl options=$Selector.encry selected=$smtp_ssl}</td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_ssl_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_ssl_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_smtp_port}</td>
 	<td><input name="smtp_port" size="20" value="{$smtp_port}" type="text" autocomplete="off"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_port_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_smtp_port_info}"></td>
 </tr><tr>
 	<td>{$LNG.se_smtp_user}</td>
 	<td><input name="smtp_user" size="20" value="{$smtp_user}" type="text" autocomplete="off"></td>
@@ -143,25 +143,25 @@ select option { background:#0f172a; color:#cbd5e1 }
 </tr><tr>
     <td>{$LNG.se_google_active}</td>
     <td><input name="ga_active"{if $ga_active} checked="checked"{/if}  type="checkbox"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_google_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_google_info}"></td>
 </tr><tr>
     <td>{$LNG.se_google_key}</td>
     <td><input name="ga_key" size="20" maxlength="15" value="{$ga_key}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_google_key_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_google_key_info}"></td>
 </tr><tr>
 	<th colspan="2">Discord Connect</th><th>&nbsp;</th>
 </tr><tr>
     <td>Activar conexión con Discord</td>
     <td><input name="discord_on"{if $discord_on} checked="checked"{/if}  type="checkbox"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Permite a los jugadores iniciar sesión usando su cuenta de Discord."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="Permite a los jugadores iniciar sesión usando su cuenta de Discord."></td>
 </tr><tr>
     <td>Discord Client ID</td>
     <td><input name="discord_apikey" size="60" maxlength="64" value="{$discord_apikey}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="El Client ID de tu aplicación de Discord (Developer Portal OAuth2)."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="El Client ID de tu aplicación de Discord (Developer Portal OAuth2)."></td>
 </tr><tr>
     <td>Discord Client Secret</td>
     <td><input name="discord_skey" size="60" maxlength="128" value="{$discord_skey}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="El Client Secret de tu aplicación de Discord. No lo compartas con nadie."></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="El Client Secret de tu aplicación de Discord. No lo compartas con nadie."></td>
 </tr><tr>
 	<td colspan="3"><input value="{$LNG.se_save_parameters}" type="submit"></td>
 </tr>

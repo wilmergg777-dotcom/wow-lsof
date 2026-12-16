@@ -12,8 +12,8 @@ Las tarjetas de la pagina Oficiales ya no mostraban sus fotos reales:
 en su lugar habia un dibujo SVG generico (un rayo en la Tienda de
 Bonus y una estrella en Oficiales). Las fotos reales SIEMPRE estuvieron
 en el servidor:
-  - Tienda de Bonus: styles/theme/gow/gebaeude/701.gif ... 707.gif
-  - Oficiales:       styles/theme/gow/gebaeude/601.jpg ... 609.jpg
+  - Tienda de Bonus: styles/theme/gow/gebaeude/701.webp ... 707.webp
+  - Oficiales:       styles/theme/gow/gebaeude/601.webp ... 609.webp
 Ademas, el bloque de estilo WAR-3D de la plantilla usaba el atajo
 "background:" (shorthand) que RESETEABA background-size y
 background-position: si se ponia una foto, se recortaba mal (se veia

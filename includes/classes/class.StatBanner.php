@@ -17,7 +17,7 @@
 
 class StatBanner {
 
-	private $source = "styles/resource/images/banner.jpg";
+	private $source = "styles/resource/images/banner.webp";
 
 	public function GetData($id)
 	{

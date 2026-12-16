@@ -140,13 +140,13 @@
 
 	/* ─── Status containers ─── */
 	.statusContainerOn {
-		background-image: url('../img/loading.png');
+		background-image: url('../img/loading.webp');
 	}
 	.statusContainerOff {
-		background-image: url('../img/loading-done.png');
+		background-image: url('../img/loading-done.webp');
 	}
 	.statusContainerAlert {
-		background-image: url('../img/loading-trouble.png');
+		background-image: url('../img/loading-trouble.webp');
 	}
 	
 	/* ─── BBCode y botones ─── */
@@ -197,25 +197,25 @@
 		filter: brightness(1.3);
 	}
 	#content #optionsContainer #helpButton {
-	    background: url('../img/help.png') no-repeat;
+	    background: url('../img/help.webp') no-repeat;
 	}
 	#content #optionsContainer #settingsButton {
-	    background: url('../img/settings.png') no-repeat;
+	    background: url('../img/settings.webp') no-repeat;
 	}
 	#content #optionsContainer #onlineListButton {
-	    background: url('../img/users.png') no-repeat;
+	    background: url('../img/users.webp') no-repeat;
 	}
 	#content #optionsContainer #audioButton {
-	    background: url('../img/audio.png') no-repeat;
+	    background: url('../img/audio.webp') no-repeat;
 	}
 	#content #optionsContainer #audioButton.off {
-	    background: url('../img/audio-off.png') no-repeat;
+	    background: url('../img/audio-off.webp') no-repeat;
 	}
 	#content #optionsContainer #autoScrollButton {
-	    background: url('../img/autoscroll.png') no-repeat;
+	    background: url('../img/autoscroll.webp') no-repeat;
 	}
 	#content #optionsContainer #autoScrollButton.off {
-	    background: url('../img/autoscroll-off.png') no-repeat;
+	    background: url('../img/autoscroll-off.webp') no-repeat;
 	}
 	
 	/* ─── Filas alternas ─── */
@@ -265,7 +265,7 @@
 	
 	/* ─── Botón borrar ─── */
 	#content #chatList .delete {
-		background: url('../img/delete.png') no-repeat right;
+		background: url('../img/delete.webp') no-repeat right;
 		transition: all 0.2s ease;
 	}
 	#content #chatList .delete:hover {
@@ -300,7 +300,7 @@
 	
 	/* ─── Settings (playback) ─── */
 	#content #settingsContainer > #settingsList input.playback {
-	    background: url('../img/playback.png') no-repeat;
+	    background: url('../img/playback.webp') no-repeat;
 	    transition: all 0.2s ease;
 	    cursor: pointer;
 	}

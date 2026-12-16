@@ -1350,7 +1350,7 @@ html, body {
                 </div>
 
                 <div class="xnova-planet-body">
-                    <div class="xnova-planet-image" style="background-image: url({$dpath}planeten/{$planetimage}.jpg);">
+                    <div class="xnova-planet-image" style="background-image: url({$dpath}planeten/{$planetimage}.webp);">
                         <div class="planet-badge">{$LNG["type_planet_{$planet_type}"]}</div>
                     </div>
                     
@@ -1551,7 +1551,7 @@ html, body {
             <!-- GRID DE 4 ACCIONES -->
             <div class="xnova-action-grid">
                 <div class="xnova-action-card">
-                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_buildings.jpg');"></div>
+                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_buildings.webp');"></div>
                     <div class="xnova-action-content">
                         <div class="xnova-action-title">{$LNG.ov_list_title_build}</div>
                         <div class="xnova-action-status">
@@ -1567,7 +1567,7 @@ html, body {
                 </div>
 
                 <div class="xnova-action-card">
-                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_research.jpg');"></div>
+                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_research.webp');"></div>
                     <div class="xnova-action-content">
                         <div class="xnova-action-title">Investigaciones</div>
                         <div class="xnova-action-status">
@@ -1583,7 +1583,7 @@ html, body {
                 </div>
 
                 <div class="xnova-action-card">
-                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_hangar.jpg');"></div>
+                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_hangar.webp');"></div>
                     <div class="xnova-action-content">
                         <div class="xnova-action-title">Flota</div>
                         <div class="xnova-action-status">
@@ -1599,7 +1599,7 @@ html, body {
                 </div>
 
                 <div class="xnova-action-card">
-                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_defense.jpg');"></div>
+                    <div class="xnova-action-image" style="background-image: url('./styles/theme/gow/img/overview_defense.webp');"></div>
                     <div class="xnova-action-content">
                         <div class="xnova-action-title">Defensa</div>
                         <div class="xnova-action-status">

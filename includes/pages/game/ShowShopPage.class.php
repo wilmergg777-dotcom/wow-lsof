@@ -96,9 +96,9 @@ class ShowShopPage extends AbstractGamePage
         }
 
         $cofreImages = array(
-            'cofre_common'    => '100.gif',
-            'cofre_rare'      => '200.gif',
-            'cofre_legendary' => '300.gif',
+            'cofre_common'    => '100.webp',
+            'cofre_rare'      => '200.webp',
+            'cofre_legendary' => '300.webp',
         );
 
         if (isset($cofreImages[$tipo])) {

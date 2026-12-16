@@ -696,20 +696,20 @@ class MarketHelper
     public static function itemImage($itemType, $itemId)
     {
         switch ($itemType) {
-            case 'metal':       return 'styles/theme/gow/mercado/metal.gif';
-            case 'crystal':     return 'styles/theme/gow/mercado/cristal.gif';
-            case 'deuterium':   return 'styles/theme/gow/mercado/dulterio.gif';
-            case 'norium': return 'styles/theme/gow/mercado/norium.gif'; // v2.6
-            case 'germanium': return 'styles/theme/gow/mercado/germanio.gif'; // v2.6
-            case 'dark_matter': return 'styles/theme/gow/mercado/materia oscura.gif';
+            case 'metal':       return 'styles/theme/gow/mercado/metal.webp';
+            case 'crystal':     return 'styles/theme/gow/mercado/cristal.webp';
+            case 'deuterium':   return 'styles/theme/gow/mercado/dulterio.webp';
+            case 'norium': return 'styles/theme/gow/mercado/norium.webp'; // v2.6
+            case 'germanium': return 'styles/theme/gow/mercado/germanio.webp'; // v2.6
+            case 'dark_matter': return 'styles/theme/gow/mercado/materia oscura.webp';
             case 'ship':
             case 'defense':
                 return 'styles/theme/gow/gebaeude/'.(int)$itemId.'.gif';
             case 'box':
             case 'box_climate':
-                return 'styles/theme/gow/gebaeude/'.(int)$itemId.'00.gif';
+                return 'styles/theme/gow/gebaeude/'.(int)$itemId.'00.webp';
             case 'container':
-                return 'styles/theme/gow/gebaeude/generico.gif';
+                return 'styles/theme/gow/gebaeude/generico.webp';
             case 'improvement':
                 return 'styles/theme/gow/gebaeude/'.(int)$itemId.'.gif';
         }

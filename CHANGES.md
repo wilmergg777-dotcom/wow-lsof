@@ -1,3 +1,13 @@
+### AstroIO v7.61 — 16.12.2026
+
+**Optimización masiva de datos móviles: TODAS las imágenes del juego en formato WebP (mismo nombre, mismas dimensiones, cero distorsión)**
+- **910 imágenes del tema eliminadas y 513 .webp nuevas**: todo `styles/theme/gow` (gebaeude, planeten + planeten/small, img, premios, tourney/divisions, minijuego/navidad, mercado, razas, facciones, pic), `styles/resource` (login, flags, fancybox, screens, admin, icons), chat (sprites, emoticonos) y capturas que usaban las plantillas. El tema pasa de ~124 MB a ~33 MB de imágenes (73% menos) con dimensiones EXACTAS verificadas una a una con PIL (513/513) — nada se reescala, nada se deforma; los GIF animados conservan sus frames y los PNG con transparencia conservan el canal alfa.
+- **612 referencias actualizadas** en 129 archivos (tpl/css/php/js/sql): patrones dinámicos de Smarty (`gebaeude/{$ID}`, `planeten/{$planetimage}`, `planeten/small/s_{$image}`, `tourney/divisions/{$touneyGroup}`, `{$elementID}.{if 600-699}jpg{else}gif`), concatenaciones de galaxia3D (`DPATH + 'planeten/' + f.img + '.jpg'`) y todos los nombres estáticos, con barrido insensible a mayúsculas (GO.png/CLOSE.png incluidos).
+- **398 archivos basura borrados del repo (~35 MB)**: fondos sin usar (img/Designer.png, img/bkd_page1.jpg), PNGs de prueba de install/, gemelos .png de navidad no referenciados, topo1/topo2, alien_cyber.png, 214.gif raíz y capturas huérfanas. Barrera final anti-rotura: 0 borrados citados en el código (verificado con límites de palabra).
+- **Código preparado para la BD**: class.RaceFactionHelper v7.61 añade normalizeImagePath() y las rutas race_img/faction_img que vengan de la BD con extensión vieja se apuntan solas al .webp equivalente (ShowRace/ShowFaction/ShowRacefaction/ShowStatistics). Pantallas de login aceptan .webp (ShowScreensPage). Se puede limpiar la BD con install/SQL-MANUAL-imagenes-webp.sql (idempotente, uni1 y uni2).
+- **VERIFICACIÓN**: 513/513 webp válidos con dimensiones exactas; 0 referencias viejas apuntando a archivos convertidos; 604 referencias .webp resueltas; fuentes SVG/ICO, avatares y los recursos de la carpeta apk/ (los PNG son obligatorios en Android) se conservan intactos.
+- **AJUSTE**: el icono de Telegram del footer (icons8-aplicación-telegrama-48) restaurado y convertido con su referencia de entidad HTML intacta; fancybox ahora reconoce .webp como imagen; y se corrigió de paso la caché del menu-top en los cambios de referencia.
+
 ### AstroIO v7.60 — 15.12.2026
 
 **Versión actual de AstroIO (Satélite Fotónico 249 + Galaxia 3D: asteroides y escombros a la vista y todos los botones vivos)**
@@ -6,7 +16,7 @@
 - **Galaxia 3D — asteroides y escombros VISIBLES a simple vista**: los escombros ahora son un cinturón de 16 rocas reales + polvo + halo naranja + imagen debris.jpg del juego con etiqueta permanente "Escombros" (antes un polvo casi invisible); el asteroide crece x1.4 con etiqueta "Asteroides" en planeta, ruinas y posición libre; el ASTEROIDE GIGANTE y el PVE en posiciones libres ahora SE DIBUJAN (sus marcadores solo existían para planetas ocupados y como esos eventos nacen en posiciones libres, nunca se veían).
 - **Galaxia 3D — clic en asteroide o escombros = su misión**: el cinturón de escombros y las rocas (y sus etiquetas) son clicables: se abre el OBJETIVO de la posición con la misión correspondiente DESTACADA con borde cian pulsante (Reciclar m.8 / Reciclar asteroide m.32 / gigante / PVE).
 - **Galaxia 3D — auditoría de TODOS los botones** (Espiar 6, Reciclar 8, asteroide 32, fantasma PVE, Espiar posición, Atacar/Transportar/Retener/Desplegar/Colonizar/Destruir luna/Expedir por fleetTable, Misiles, Phalanx, Mensaje/Amigo/ficha, Gestionar/Flotas, IR y flechas): 3 botones rotos arreglados — los planetas PROPIOS no ofrecían Desplegar (mision 4 era inalcanzable), ni Transportar, ni Reciclar (los escombros propios no se podían reciclar desde la 3D); y no existía Espiar luna. Además FIX heredado de v7.16: el servicio envía "moon" y el JS leía "f.luna", así que las LUNAS NUNCA se dibujaban en la escena 3D.
-- Archivos tocados: `install/SQL-MANUAL-unidades-v760.sql` (nuevo, 66 INSERT idempotentes uni1/uni2, 70 columnas como la v7.59, funciona desde cualquier base activa), `language/es/TECH.php`, `language/en/TECH.php`, `styles/theme/gow/gebaeude/249.gif` (nuevo 736x736), `includes/pages/game/ShowFleetStep1Page.class.php` y `ShowInformationPage.class.php` (249 nave fija como el 212/234), `scripts/game/galaxy3d.js`, `styles/templates/game/page.galaxy.default.tpl` (?v=astro3d36 + CSS de misión destacada), `install/VERIFICAR-estado-BD.sql` (nuevo bloque G del 249), `docs/cambios-v7.60.txt`. Verificado: SQL 70/70 columnas-valores, node --check OK, y GALAXIA 3D REAL en Chromium con 21 comprobaciones (clic raycast en escombros/asteroide/gigante → misión destacada; misiones capturadas por doit/doitAst reales; capturas incluidas). Sin SQL destructivo, sin emojis.
+- Archivos tocados: `install/SQL-MANUAL-unidades-v760.sql` (nuevo, 66 INSERT idempotentes uni1/uni2, 70 columnas como la v7.59, funciona desde cualquier base activa), `language/es/TECH.php`, `language/en/TECH.php`, `styles/theme/gow/gebaeude/249.webp` (nuevo 736x736), `includes/pages/game/ShowFleetStep1Page.class.php` y `ShowInformationPage.class.php` (249 nave fija como el 212/234), `scripts/game/galaxy3d.js`, `styles/templates/game/page.galaxy.default.tpl` (?v=astro3d36 + CSS de misión destacada), `install/VERIFICAR-estado-BD.sql` (nuevo bloque G del 249), `docs/cambios-v7.60.txt`. Verificado: SQL 70/70 columnas-valores, node --check OK, y GALAXIA 3D REAL en Chromium con 21 comprobaciones (clic raycast en escombros/asteroide/gigante → misión destacada; misiones capturadas por doit/doitAst reales; capturas incluidas). Sin SQL destructivo, sin emojis.
 
 ### AstroIO v7.59 — 14.12.2026
 
@@ -292,7 +302,7 @@
   • Coste: 1.000 MO · nivel máximo 1 · bono +35% poder de espionaje.
   • SOLO con el Cartógrafo contratado se puede sondear posiciones sin colonizar
     (controlado en el servidor; sin él, el botón muestra un candado).
-  • Incluye imagen nueva (styles/theme/gow/gebaeude/620.jpg) y textos en español.
+  • Incluye imagen nueva (styles/theme/gow/gebaeude/620.webp) y textos en español.
   
 ### AstroIO Beta v2.4.28 — 02.12.2026
 - **🖼️ FIX: Captcha de imagen propio REHECHO por SESIÓN (ya se puede entrar)**
@@ -320,7 +330,7 @@
   • Coste: 1.000 MO · nivel máximo 1 · bono +35% poder de espionaje.
   • SOLO con el Cartógrafo contratado se puede sondear posiciones sin colonizar
     (controlado en el servidor; sin él, el botón muestra un candado).
-  • Incluye imagen nueva (styles/theme/gow/gebaeude/620.jpg) y textos en español.
+  • Incluye imagen nueva (styles/theme/gow/gebaeude/620.webp) y textos en español.
   
 ### AstroIO Beta v2.4.27 — 02.12.2026
 - **🛠️ FIX: Multi-Expediciones vuelve a funcionar con VIP activo**
@@ -443,7 +453,7 @@ Nuevo sistema antibots generado por el propio servidor, alternativa a Cloudflare
 - **🌟 Estadísticas: insignia VIP dorada en lugar de la estrella**
   En la tabla de puntuación, los jugadores con VIP activo ya no se marcan con la
   estrellita de texto (⭐): ahora llevan la **insignia VIP dorada** oficial
-  (escudo con corona y alas azules, `styles/theme/gow/img/vip_badge.png`), con
+  (escudo con corona y alas azules, `styles/theme/gow/img/vip_badge.webp`), con
   brillo animado, tooltip "Jugador VIP" y tamaño adaptado también al móvil.
 
 - **🚑 Corrección crítica: naves huérfanas (flotas que nunca volvían a casa)**

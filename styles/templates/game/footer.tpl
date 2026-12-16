@@ -319,7 +319,7 @@
 
 <!-- Botón flotante — icono del tema gow -->
 <div id="astrofloat_chat_btn" onclick="astrofloat_toggle()" title="Chat rápido">
-    <img class="astrofloat_icon" src="styles/theme/gow/images/icons8-aplicaci&oacute;n-telegrama-48.png" alt="Chat">
+    <img class="astrofloat_icon" src="styles/theme/gow/images/icons8-aplicaci&oacute;n-telegrama-48.webp" alt="Chat">
     <span id="astrofloat_chat_badge">0</span>
 </div>
 

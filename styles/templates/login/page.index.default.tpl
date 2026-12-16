@@ -474,7 +474,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         {if $facebookEnable}
             <a href="#" data-href="index.php?page=externalAuth&method=facebook" class="fb_login" style="display:block; margin-top:15px; text-align:center;">
-                <img src="styles/resource/images/facebook/fb-connect-large.png" alt="Facebook" style="max-width:100%;">
+                <img src="styles/resource/images/facebook/fb-connect-large.webp" alt="Facebook" style="max-width:100%;">
             </a>
         {/if}
 

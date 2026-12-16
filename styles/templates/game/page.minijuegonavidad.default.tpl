@@ -201,7 +201,7 @@
     box-shadow: inset 0 2px 18px rgba(0,0,0,.55), 0 4px 16px rgba(0,0,0,.4);
 }
 /* ─── v2.4.36 REDISEÑO DE CARTAS (petición del propietario, foto): el
-       reverso.png se veía recortado/descentrado dentro de las cartas, así
+       reverso.webp se veía recortado/descentrado dentro de las cartas, así
        que el reverso ahora se DIBUJA POR CÓDIGO (SVG navideño dorado sobre
        verde profundo) y las caras llevan marco dorado con tapete azul noche
        para que las imágenes 1.75:1 (norio/germanio) floten sin bandas feas.
@@ -423,17 +423,17 @@ var NAVIDAD_COOLDOWN_LEFT = {if !$navidad_stats.can_play}{$navidad_stats.cooldow
     var PAIRS = 10;
     var BASE_PATH = 'styles/theme/gow/minijuego/navidad/';
     var IMAGES = { 
-        1: BASE_PATH + 'metal.jpg', 
-        2: BASE_PATH + 'cristal.jpg', 
-        3: BASE_PATH + 'deuterio.jpg', 
-        4: BASE_PATH + 'nave.jpg', 
-        5: BASE_PATH + 'defensa.jpg', 
-        6: BASE_PATH + 'mo.jpg', 
-        7: BASE_PATH + 'cofres.jpg', 
-        8: BASE_PATH + 'especial.jpg',
+        1: BASE_PATH + 'metal.webp', 
+        2: BASE_PATH + 'cristal.webp', 
+        3: BASE_PATH + 'deuterio.webp', 
+        4: BASE_PATH + 'nave.webp', 
+        5: BASE_PATH + 'defensa.webp', 
+        6: BASE_PATH + 'mo.webp', 
+        7: BASE_PATH + 'cofres.webp', 
+        8: BASE_PATH + 'especial.webp',
         // ASTROIO v2.4.13 — recursos nuevos
-        9: BASE_PATH + 'norio.jpg', 
-        10: BASE_PATH + 'germanio.jpg'
+        9: BASE_PATH + 'norio.webp', 
+        10: BASE_PATH + 'germanio.webp'
     };
     /* v7.44 — identidad de cada carta: icono SVG por codigo (cero emojis,
        convencion del proyecto) + nombre. Es lo que el jugador ve SIEMPRE al

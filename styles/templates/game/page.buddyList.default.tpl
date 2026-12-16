@@ -16,7 +16,7 @@
      - Wrapper padding 15px
      - CRÍTICO: #result_search intacto
      - CRÍTICO: 3 bloques con {if !empty(...)} + 3 {foreach} + {foreachelse} intactos
-     - CRÍTICO: Dialog.PM + mode=accept/delete + true/false.png + colores online intactos
+     - CRÍTICO: Dialog.PM + mode=accept/delete + true/false.webp + colores online intactos
    ============================================================ *}
 
 <style>
@@ -275,10 +275,10 @@
 					<td>{$otherRequestRow.text}</td>
 					<td>
 						<a href="game.php?page=buddyList&amp;mode=accept&amp;id={$otherRequestID}">
-							<img src="styles/resource/images/true.png" alt="{$LNG.bu_accept}" title="{$LNG.bu_accept}">
+							<img src="styles/resource/images/true.webp" alt="{$LNG.bu_accept}" title="{$LNG.bu_accept}">
 						</a>
 						<a href="game.php?page=buddyList&amp;mode=delete&amp;id={$otherRequestID}">
-							<img src="styles/resource/images/false.png" alt="{$LNG.bu_decline}" title="{$LNG.bu_decline}">
+							<img src="styles/resource/images/false.webp" alt="{$LNG.bu_decline}" title="{$LNG.bu_decline}">
 						</a>
 					</td>
 				</tr>
@@ -307,7 +307,7 @@
 					<td>{$myRequestRow.text}</td>
 					<td>
 						<a href="game.php?page=buddyList&amp;mode=delete&amp;id={$myRequestID}">
-							<img src="styles/resource/images/false.png" alt="{$LNG.bu_cancel_request}" title="{$LNG.bu_cancel_request}">
+							<img src="styles/resource/images/false.webp" alt="{$LNG.bu_cancel_request}" title="{$LNG.bu_cancel_request}">
 						</a>
 					</td>
 				</tr>
@@ -343,7 +343,7 @@
 					</td>
 					<td>
 						<a href="game.php?page=buddyList&amp;mode=delete&amp;id={$myBuddyID}">
-							<img src="styles/resource/images/false.png" alt="{$LNG.bu_delete}" title="{$LNG.bu_delete}">
+							<img src="styles/resource/images/false.webp" alt="{$LNG.bu_delete}" title="{$LNG.bu_delete}">
 						</a>
 					</td>
 				</tr>

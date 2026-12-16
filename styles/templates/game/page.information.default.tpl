@@ -244,7 +244,7 @@
                 {* Columna Izquierda: Imagen *}
                 <div class="astroinfopop_img_box">
                     <img class="astroinfopop_img"
-                         src="{$dpath}gebaeude/{$elementID}.{if $elementID >=600 && $elementID <= 699}jpg{else}gif{/if}"
+                         src="{$dpath}gebaeude/{$elementID}.webp"
                          alt="">
                 </div>
 

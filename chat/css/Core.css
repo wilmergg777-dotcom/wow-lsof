@@ -56,7 +56,7 @@
    ICONO DE ESTADO
    ═══════════════════════════════════════════ */
 #content #statusIconContainer {
-	background: url('../img/loading-sprite.png') no-repeat 0px 0px;
+	background: url('../img/loading-sprite.webp') no-repeat 0px 0px;
 	filter: drop-shadow(0 0 6px rgba(0, 204, 255, 0.5));
 }
 #content #statusIconContainer.waiting {

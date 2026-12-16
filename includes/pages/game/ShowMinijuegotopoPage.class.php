@@ -96,7 +96,7 @@ class ShowMinijuegotopoPage extends AbstractGamePage
             'topo_config_json'   => json_encode($config),
             'topo_username'      => $username,
             'topo_user_id'       => $userId,
-            'topo_image_url'     => 'styles/theme/gow/minijuego/topo.png'
+            'topo_image_url'     => 'styles/theme/gow/minijuego/topo.webp'
         ));
 
         $this->display('page.minijuegotopo.default.tpl');

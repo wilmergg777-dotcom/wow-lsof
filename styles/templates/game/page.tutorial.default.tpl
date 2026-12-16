@@ -132,12 +132,12 @@
         </div>
         <p class="tut-text">Después sigue subiendo <strong>metal y cristal</strong> (y la energía cuando falte): es el ritmo clásico del principio del juego. Cuando el planeta crezca, añade el <strong>Sintetizador de deuterio</strong> y tus primeros <strong>almacenes</strong>.</p>
         <div class="tut-foto-grid">
-          <div class="tut-foto"><img src="{$dpath}gebaeude/1.gif" alt="Mina de metal" loading="lazy"><span>Mina de metal</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/2.gif" alt="Mina de cristal" loading="lazy"><span>Mina de cristal</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/4.gif" alt="Planta de energía solar" loading="lazy"><span>Planta solar</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/3.gif" alt="Sintetizador de deuterio" loading="lazy"><span>Sintetizador de deutério</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/7.gif" alt="Mina de Norio" loading="lazy"><span>Mina de Norio</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/17.gif" alt="Mina de Germanio" loading="lazy"><span>Mina de Germanio</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/1.webp" alt="Mina de metal" loading="lazy"><span>Mina de metal</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/2.webp" alt="Mina de cristal" loading="lazy"><span>Mina de cristal</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/4.webp" alt="Planta de energía solar" loading="lazy"><span>Planta solar</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/3.webp" alt="Sintetizador de deuterio" loading="lazy"><span>Sintetizador de deutério</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/7.webp" alt="Mina de Norio" loading="lazy"><span>Mina de Norio</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/17.webp" alt="Mina de Germanio" loading="lazy"><span>Mina de Germanio</span></div>
         </div>
         <p class="tut-note">Los <strong>almacenes</strong> guardan lo producido (si un almacén se llena, la mina para). El <strong>Norium</strong> y el <strong>Germanium</strong> son los recursos raros para naves capitales y defensas avanzadas: necesitarán sus propias minas y almacenes.</p>
       </section>
@@ -150,9 +150,9 @@
         </h2>
         <p class="tut-text">En el <strong>Hangar</strong> (menú) construyes <strong>naves</strong>: para transportar recursos, explorar, atacar y colonizar. En <strong>Defensas</strong> construyes lanzamisiles, láseres y escudos para que nadie te saquee fácilmente.</p>
         <div class="tut-foto-grid tut-foto-grid3">
-          <div class="tut-foto"><img src="{$dpath}gebaeude/21.gif" alt="Hangar" loading="lazy"><span>Hangar</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/202.gif" alt="Nave de carga pequeña" loading="lazy"><span>Nave de carga</span></div>
-          <div class="tut-foto"><img src="{$dpath}gebaeude/401.gif" alt="Lanzamisiles" loading="lazy"><span>Lanzamisiles</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/21.webp" alt="Hangar" loading="lazy"><span>Hangar</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/202.webp" alt="Nave de carga pequeña" loading="lazy"><span>Nave de carga</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/401.webp" alt="Lanzamisiles" loading="lazy"><span>Lanzamisiles</span></div>
         </div>
         <p class="tut-note">Tu flota completa se gestiona en <strong>Flota</strong>, y cada nave tiene su ficha en el <strong>Árbol tecnológico</strong>. <strong>Base de flotas</strong> para empezar: <strong>naves de carga pequeña</strong> para mover recursos, unas pocas <strong>sondas de espionaje</strong> para mirar antes de saltar y, cuando tengas energía y cristal, tus primeros <strong>cazadores</strong> para defender y atacar.</p>
       </section>
@@ -165,7 +165,7 @@
         </h2>
         <p class="tut-text">En <strong>Investigaciones</strong> mejoras tu imperio con ciencia: energías más eficientes, motores más rápidos, naves nuevas y mejor espionaje. Investigar cuesta <strong>recursos y tiempo</strong>.</p>
         <div class="tut-foto-grid tut-foto-grid1">
-          <div class="tut-foto"><img src="{$dpath}gebaeude/6.gif" alt="Universidad" loading="lazy"><span>Universidad</span></div>
+          <div class="tut-foto"><img src="{$dpath}gebaeude/6.webp" alt="Universidad" loading="lazy"><span>Universidad</span></div>
         </div>
         <p class="tut-note">La <strong>Universidad</strong> (edificio) acorta el tiempo de investigación. Las tecnologías grandes desbloquean naves y defensas avanzadas: consulta el <strong>Árbol tecnológico</strong> del menú para ver qué necesitas.</p>
       </section>

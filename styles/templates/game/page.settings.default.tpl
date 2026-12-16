@@ -218,19 +218,19 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
                                 <span class="astros_field"><input class="astros_input" name="fleetactions" maxlength="2" size="{$fleetActions|count_characters + 2}" value="{$fleetActions}" type="int"></span>
                         </div>
                         <div class="astros_row">
-                                <span class="astros_lbl"><img src="{$dpath}img/e.gif" alt=""> {$LNG.op_spy}</span>
+                                <span class="astros_lbl"><img src="{$dpath}img/e.webp" alt=""> {$LNG.op_spy}</span>
                                 <label class="astros_switch"><input name="galaxySpy" type="checkbox" value="1" {if $galaxySpy == 1}checked="checked"{/if}><span class="astros_track"></span></label>
                         </div>
                         <div class="astros_row">
-                                <span class="astros_lbl"><img src="{$dpath}img/m.gif" alt=""> {$LNG.op_write_message}</span>
+                                <span class="astros_lbl"><img src="{$dpath}img/m.webp" alt=""> {$LNG.op_write_message}</span>
                                 <label class="astros_switch"><input name="galaxyMessage" type="checkbox" value="1" {if $galaxyMessage == 1}checked="checked"{/if}><span class="astros_track"></span></label>
                         </div>
                         <div class="astros_row">
-                                <span class="astros_lbl"><img src="{$dpath}img/b.gif" alt=""> {$LNG.op_add_to_buddy_list}</span>
+                                <span class="astros_lbl"><img src="{$dpath}img/b.webp" alt=""> {$LNG.op_add_to_buddy_list}</span>
                                 <label class="astros_switch"><input name="galaxyBuddyList" type="checkbox" value="1" {if $galaxyBuddyList == 1}checked="checked"{/if}><span class="astros_track"></span></label>
                         </div>
                         <div class="astros_row">
-                                <span class="astros_lbl"><img src="{$dpath}img/r.gif" alt=""> {$LNG.op_missile_attack}</span>
+                                <span class="astros_lbl"><img src="{$dpath}img/r.webp" alt=""> {$LNG.op_missile_attack}</span>
                                 <label class="astros_switch"><input name="galaxyMissle" type="checkbox" value="1" {if $galaxyMissle == 1}checked="checked"{/if}><span class="astros_track"></span></label>
                         </div>
                 </div>
@@ -263,7 +263,7 @@ select.astros_input option { background:#0f172a; color:#cbd5e1 }
                         <div class="astros_row">
                                 <span class="astros_lbl">&nbsp;</span>
                                 <span class="astros_field wide">
-                                        {* v2.4.11 — los archivos son MAYÚSCULAS (ES.png); antes se pedía
+                                        {* v2.4.11 — los archivos son MAYÚSCULAS (ES.webp); antes se pedía
                                            {$userCountry|lower}.png y en Linux no existía → imagen rota. *}
                                         <img id="astroio_flag_prev" src="styles/theme/gow/images/flags/{$userCountry|upper}.png" alt=""
                                              style="width:40px;height:27px;vertical-align:middle;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.2);{if empty($userCountry)}display:none;{/if}">

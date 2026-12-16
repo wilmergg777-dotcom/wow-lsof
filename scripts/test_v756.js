@@ -98,7 +98,7 @@ function check(name, cond, extra) {
   console.log('C) Imagenes gebaeude 238-243 / 423-425');
   {
     const ids = [238, 239, 240, 241, 242, 243, 423, 424, 425];
-    const imgs = ids.map(id => `<figure><img src="file:///home/z/my-project/repo/styles/theme/gow/gebaeude/${id}.gif" width="180" height="180"><figcaption>${id}</figcaption></figure>`).join('');
+    const imgs = ids.map(id => `<figure><img src="file:///home/z/my-project/repo/styles/theme/gow/gebaeude/${id}.webp" width="180" height="180"><figcaption>${id}</figcaption></figure>`).join('');
     fs.writeFileSync(path.join(OUT, 'harness_img.html'),
       `<html><body style="background:#111;color:#eee;display:flex;flex-wrap:wrap;margin:0;">${imgs}</body></html>`);
     const page = await browser.newPage({ viewport: { width: 1000, height: 760 } });

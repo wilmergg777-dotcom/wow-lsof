@@ -8,7 +8,7 @@
 }
 
 body {
-    background:url("img/bkd_page.jpg") no-repeat fixed center center #0d0d0d;
+    background:url("img/bkd_page.webp") no-repeat fixed center center #0d0d0d;
 }
 /* v7.55: min-width de PC solo >=1025px. Antes arrancaba en 769px y las
    tablets verticales (769-1024) heredaban un cuerpo de 1000px: scroll
@@ -572,7 +572,7 @@ th a,.res_current{
 }
 
 .ui-progressbar-value {
-        background-image: url(img/processbar.gif);
+        background-image: url(img/processbar.webp);
         background-position:top left;
         border-color:#000;
 }
@@ -956,7 +956,7 @@ body#menu #leftmenu {
         background-color: rgba(0, 0, 0, 0.3) !important;
         border-radius: 8px !important;
         margin-bottom: 10px !important;
-        background-image: url('./styles/theme/gow/img/menu-top.png') !important;
+        background-image: url('./styles/theme/gow/img/menu-top.webp') !important;
         background-size: contain !important;
         background-repeat: no-repeat !important;
         background-position: center !important;
@@ -966,7 +966,7 @@ body#menu #leftmenu {
         background-color: rgba(0, 0, 0, 0.3) !important;
         border-radius: 8px !important;
         margin-top: 10px !important;
-        background-image: url('./styles/theme/gow/img/menu-foot.png') !important;
+        background-image: url('./styles/theme/gow/img/menu-foot.webp') !important;
         background-size: contain !important;
         background-repeat: no-repeat !important;
         background-position: center !important;

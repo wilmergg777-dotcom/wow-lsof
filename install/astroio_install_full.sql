@@ -4376,19 +4376,19 @@ INSERT INTO `%PREFIX%vars_rapidfire` VALUES
 (422,206,2),
 (422,211,1);
 INSERT INTO `%PREFIX%races` VALUES
-(1,'PREDATORS','Cazadores natos. Especialistas en combate y espionaje rápido.','PRED','#ff4488',5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,2.00,0.00,0.00,0.00,0.00,0.00,10.00,-5.00,0.00,0.00,'razas/raza_predators.jpg'),
-(2,'ALIENS','Exploradores del espacio profundo. Expertos en expediciones.','ALIE','#aa44ff',0.00,5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,2.00,10.00,10.00,0.00,0.00,0.00,0.00,'razas/raza_aliens.jpg'),
-(3,'CHARTER','Mercenarios eficientes. Reducen costes y aprovechan escombros.','CHAR','#00ccff',0.00,0.00,5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,10.00,0.00,0.00,-5.00,0.00,0.00,0.00,0.00,0.00,2.00,0.00,'razas/raza_charter.jpg'),
-(4,'SARCKS','Imperio industrial. Producción masiva y almacenes enormes.','SARC','#66ff99',0.00,0.00,0.00,5.00,0.00,0.00,0.00,5.00,5.00,5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,'razas/raza_sarcks.jpg'),
-(5,'ESPECTROS','Sombras veloces. Maestros del espionaje y la velocidad.','ESPE','#88ddff',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.00,15.00,0.00,0.00,0.00,0.00,10.00,0.00,0.00,0.00,'razas/raza_espectros.jpg'),
-(6,'MERCADERES','Reyes del comercio. Carga enorme y saqueos óptimos.','MERC','#ffcc00',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,15.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,5.00,'razas/raza_mercaderes.jpg');
+(1,'PREDATORS','Cazadores natos. Especialistas en combate y espionaje rápido.','PRED','#ff4488',5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,2.00,0.00,0.00,0.00,0.00,0.00,10.00,-5.00,0.00,0.00,'razas/raza_predators.webp'),
+(2,'ALIENS','Exploradores del espacio profundo. Expertos en expediciones.','ALIE','#aa44ff',0.00,5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,2.00,10.00,10.00,0.00,0.00,0.00,0.00,'razas/raza_aliens.webp'),
+(3,'CHARTER','Mercenarios eficientes. Reducen costes y aprovechan escombros.','CHAR','#00ccff',0.00,0.00,5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,10.00,0.00,0.00,-5.00,0.00,0.00,0.00,0.00,0.00,2.00,0.00,'razas/raza_charter.webp'),
+(4,'SARCKS','Imperio industrial. Producción masiva y almacenes enormes.','SARC','#66ff99',0.00,0.00,0.00,5.00,0.00,0.00,0.00,5.00,5.00,5.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,'razas/raza_sarcks.webp'),
+(5,'ESPECTROS','Sombras veloces. Maestros del espionaje y la velocidad.','ESPE','#88ddff',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.00,15.00,0.00,0.00,0.00,0.00,10.00,0.00,0.00,0.00,'razas/raza_espectros.webp'),
+(6,'MERCADERES','Reyes del comercio. Carga enorme y saqueos óptimos.','MERC','#ffcc00',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,15.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,5.00,'razas/raza_mercaderes.webp');
 INSERT INTO `%PREFIX%factions` VALUES
-(1,'Pirata','Astilleros rápidos y vuelos veloces. Ataca sin perder tiempo.','PIRA','#ff4488',-10.00,0.00,0.00,0.00,-10.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,'facciones/fac_pirata.jpg'),
-(2,'Mineros','Maestros de la construcción y la extracción de recursos.','MINE','#ffaa00',0.00,-10.00,0.00,0.00,0.00,0.00,15.00,0.00,0.00,0.00,0.00,0.00,0.00,'facciones/fac_mineros.jpg'),
-(3,'Defensores','Fortalezas vivientes. Defensas baratas y rápidas de construir.','DEFE','#00ccff',0.00,0.00,-10.00,0.00,0.00,0.00,0.00,-5.00,0.00,0.00,0.00,0.00,0.00,'facciones/fac_defensores.jpg'),
-(4,'Tecnócratas','Mentes brillantes. Investigaciones rápidas y económicas.','TECN','#aa44ff',0.00,0.00,0.00,-10.00,0.00,0.00,0.00,0.00,-5.00,0.00,0.00,0.00,0.00,'facciones/fac_tecnocratas.jpg'),
-(5,'Exploradores','Viajeros incansables. Más expediciones y mejores botines.','EXPL','#66ff99',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.00,15.00,'facciones/fac_exploradores.jpg'),
-(6,'Comerciantes','Logística perfecta. Mercantes baratos y menos combustible.','COME','#ffcc00',0.00,0.00,0.00,0.00,0.00,-15.00,0.00,0.00,0.00,0.00,-10.00,0.00,0.00,'facciones/fac_comerciantes.jpg');
+(1,'Pirata','Astilleros rápidos y vuelos veloces. Ataca sin perder tiempo.','PIRA','#ff4488',-10.00,0.00,0.00,0.00,-10.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,'facciones/fac_pirata.webp'),
+(2,'Mineros','Maestros de la construcción y la extracción de recursos.','MINE','#ffaa00',0.00,-10.00,0.00,0.00,0.00,0.00,15.00,0.00,0.00,0.00,0.00,0.00,0.00,'facciones/fac_mineros.webp'),
+(3,'Defensores','Fortalezas vivientes. Defensas baratas y rápidas de construir.','DEFE','#00ccff',0.00,0.00,-10.00,0.00,0.00,0.00,0.00,-5.00,0.00,0.00,0.00,0.00,0.00,'facciones/fac_defensores.webp'),
+(4,'Tecnócratas','Mentes brillantes. Investigaciones rápidas y económicas.','TECN','#aa44ff',0.00,0.00,0.00,-10.00,0.00,0.00,0.00,0.00,-5.00,0.00,0.00,0.00,0.00,'facciones/fac_tecnocratas.webp'),
+(5,'Exploradores','Viajeros incansables. Más expediciones y mejores botines.','EXPL','#66ff99',0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.00,15.00,'facciones/fac_exploradores.webp'),
+(6,'Comerciantes','Logística perfecta. Mercantes baratos y menos combustible.','COME','#ffcc00',0.00,0.00,0.00,0.00,0.00,-15.00,0.00,0.00,0.00,0.00,-10.00,0.00,0.00,'facciones/fac_comerciantes.webp');
 INSERT INTO `%PREFIX%events` VALUES
 (1,'Cazador','Destruye 100 unidades enemigas en combate.','ATK','#00ccff','destroy_units',100,0,'metal',500,'daily',0,0,0,0),
 (2,'Reciclador','Recicla 50.000 recursos de escombros.','REC','#00ccff','recycle_debris',50000,0,'crystal',500,'daily',0,0,0,0),

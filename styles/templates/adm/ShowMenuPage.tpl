@@ -257,7 +257,7 @@ body.astroadms-mobile #leftmenu ul#menu li[style*="menu-foot"] { width: 268px !i
 
 <div id="leftmenu">
 	<ul id="menu">
-		<li style="background-image: url('./styles/theme/gow/img/menu-top.png');height:100px;"></li>
+		<li style="background-image: url('./styles/theme/gow/img/menu-top.webp');height:100px;"></li>
 		<li><a href="javascript:void(0);"><span>{$LNG.mu_general}</span></a></li>
 		{if allowedTo('ShowInformationPage')}<li><a href="?page=infos" target="Hauptframe" title="{$LNG.mu_game_info}"><i class="fa-solid fa-circle-info sb_icon"></i><span class="sb_text">{$LNG.mu_game_info}</span></a></li>{/if}
 		{if allowedTo('ShowConfigBasicPage')}<li><a href="?page=config" target="Hauptframe" title="{$LNG.mu_settings}"><i class="fa-solid fa-cogs sb_icon"></i><span class="sb_text">{$LNG.mu_settings}</span></a></li>{/if}
@@ -315,7 +315,7 @@ body.astroadms-mobile #leftmenu ul#menu li[style*="menu-foot"] { width: 268px !i
 		{if allowedTo('ShowPassEncripterPage')}<li><a href="?page=password" target="Hauptframe" title="{$LNG.mu_md5_encripter}"><i class="fa-solid fa-lock sb_icon"></i><span class="sb_text">{$LNG.mu_md5_encripter}</span></a></li>{/if}
 		{if allowedTo('ShowStatUpdatePage')}<li><a href="?page=statsupdate" target="Hauptframe" onClick=" return confirm('{$LNG.mu_mpu_confirmation}');" title="{$LNG.mu_manual_points_update}"><i class="fa-solid fa-arrows-rotate sb_icon"></i><span class="sb_text">{$LNG.mu_manual_points_update}</span></a></li>{/if}
 		{if allowedTo('ShowClearCachePage')}<li><a href="?page=clearcache" target="Hauptframe" title="{$LNG.mu_clear_cache}"><i class="fa-solid fa-broom sb_icon"></i><span class="sb_text">{$LNG.mu_clear_cache}</span></a></li>{/if}
-		<li style="background-image: url('./styles/theme/gow/img/menu-foot.png');height:30px;"></li>
+		<li style="background-image: url('./styles/theme/gow/img/menu-foot.webp');height:30px;"></li>
 	</ul>
 </div>
 

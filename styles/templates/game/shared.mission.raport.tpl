@@ -43,7 +43,7 @@
     position: relative;
     text-align: center;
 
-    background-image: url('./styles/theme/gow/img/battle_report.jpg');
+    background-image: url('./styles/theme/gow/img/battle_report.webp');
     background-size: cover;
     background-position: center top;
     background-attachment: fixed;

@@ -246,7 +246,7 @@
 					{foreach $planetList.image as $planetID => $image}
 					<td class="astroemp_planet_img">
 						<a href="game.php?page=overview&amp;cp={$planetID}">
-							<img src="{$dpath}planeten/small/s_{$image}.jpg" alt="">
+							<img src="{$dpath}planeten/small/s_{$image}.webp" alt="">
 						</a>
 					</td>
 					{/foreach}

@@ -143,6 +143,8 @@ class ShowRacefactionPage extends AbstractGamePage
             // se busca la foto oficial por nombre, icono o ID (1-6).
             if ($race['race_img'] === '' && class_exists('RaceFactionHelper')) {
                 $race['race_img'] = RaceFactionHelper::imgForRace($race);
+            } elseif ($race['race_img'] !== '' && class_exists('RaceFactionHelper')) {
+                $race['race_img'] = RaceFactionHelper::normalizeImagePath($race['race_img']);
             }
         }
         unset($race); // Romper la referencia
@@ -163,6 +165,8 @@ class ShowRacefactionPage extends AbstractGamePage
             // se busca la foto oficial por nombre, icono o ID (1-6).
             if ($faction['faction_img'] === '' && class_exists('RaceFactionHelper')) {
                 $faction['faction_img'] = RaceFactionHelper::imgForFaction($faction);
+            } elseif ($faction['faction_img'] !== '' && class_exists('RaceFactionHelper')) {
+                $faction['faction_img'] = RaceFactionHelper::normalizeImagePath($faction['faction_img']);
             }
         }
         unset($faction); // Romper la referencia

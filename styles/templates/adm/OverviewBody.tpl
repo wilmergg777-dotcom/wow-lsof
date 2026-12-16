@@ -146,7 +146,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 									<table width="250px;">
 										<tr>
 											<td class="transparent">
-												<img src="styles/resource/images/login/flags/us.png" alt="(english)">
+												<img src="styles/resource/images/login/flags/us.webp" alt="(english)">
 											</td>
 											<td class="transparent left">
 												QwataKayean
@@ -154,7 +154,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 										</tr>
 										<tr>
 											<td class="transparent">
-												<img src="styles/resource/images/login/flags/pt.png" alt="(portuguese)">
+												<img src="styles/resource/images/login/flags/pt.webp" alt="(portuguese)">
 											</td>
 											<td class="transparent left">
 												QwataKayean
@@ -162,7 +162,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 										</tr>
 										<tr>
 											<td class="transparent">
-												<img src="styles/resource/images/login/flags/fr.png" alt="(french)">
+												<img src="styles/resource/images/login/flags/fr.webp" alt="(french)">
 											</td>
 											<td class="transparent left">
 												<a href="https://github.com/BigTwoProduction" target="_blank">BigTwoProduction</a>
@@ -170,7 +170,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 										</tr>
 										<tr>
 											<td class="transparent">
-												<img src="styles/resource/images/login/flags/ru.png" alt="(russian)">
+												<img src="styles/resource/images/login/flags/ru.webp" alt="(russian)">
 											</td>
 											<td class="transparent left">
 												InquisitorEA
@@ -178,7 +178,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 										</tr>
 										<tr>
 											<td class="transparent">
-												<img src="styles/resource/images/login/flags/es.png" alt="(spanish)">
+												<img src="styles/resource/images/login/flags/es.webp" alt="(spanish)">
 											</td>
 											<td class="transparent left">
 												Orion
@@ -186,7 +186,7 @@ select option { background:#0f172a; color:#cbd5e1 }
 										</tr>
 										<tr>
 											<td class="transparent">
-												<img src="styles/resource/images/login/flags/tr.png" alt="(turkish)">
+												<img src="styles/resource/images/login/flags/tr.webp" alt="(turkish)">
 											</td>
 											<td class="transparent left">
 												romansmac

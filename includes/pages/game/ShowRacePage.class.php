@@ -152,6 +152,8 @@ class ShowRacePage extends AbstractGamePage
             if (!isset($raceRow['race_img'])) $raceRow['race_img'] = '';
             if ($raceRow['race_img'] === '' && class_exists('RaceFactionHelper')) {
                 $raceRow['race_img'] = RaceFactionHelper::imgForRace($raceRow);
+            } elseif ($raceRow['race_img'] !== '' && class_exists('RaceFactionHelper')) {
+                $raceRow['race_img'] = RaceFactionHelper::normalizeImagePath($raceRow['race_img']);
             }
         }
         unset($raceRow);

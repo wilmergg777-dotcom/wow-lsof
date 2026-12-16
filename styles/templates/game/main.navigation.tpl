@@ -1598,7 +1598,7 @@
 	#leftmenu .ally_section { margin: 0 8px 8px !important; }
 
 	/* ═══════════════════════════════════════════════════════════════
-	   ASTROIO v4.7 — PANEL estilo XNOVA (a.png): el menú se puede
+	   ASTROIO v4.7 — PANEL estilo XNOVA (a.webp): el menú se puede
 	   CORRER siempre (área superior con scroll propio) y los botones
 	   de abajo quedan FIJOS al fondo del panel, como JACKPOT /
 	   Personalización / Ayuda en la foto. La barra inferior se estira

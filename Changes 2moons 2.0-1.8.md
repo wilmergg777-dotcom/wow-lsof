@@ -57,7 +57,7 @@ Despues de:
 <tr>
     <td>{$LNG.se_google_key}</td>
     <td><input name="ga_key" size="20" maxlength="15" value="{$ga_key}" type="text"></td>
-	<td><img src="./styles/resource/images/admin/i.gif" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_google_key_info}"></td>
+	<td><img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{$LNG.se_google_key_info}"></td>
 </tr>
 
 Añades:

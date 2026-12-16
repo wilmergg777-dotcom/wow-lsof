@@ -75,7 +75,7 @@ D) VERIFICACION PLAYWRIGHT 104/104 (scripts/render_check_v750.py,
      selector tiene EXACTAMENTE las 36 naves 202..237 sin huecos +
      las 22 defensas 401..422; las 58 fotos gebaeude/{id}.gif
      existen; la pagina de la nave 232 muestra SU foto
-     (gebaeude/232.gif), SU nombre oficial en el selector y SU
+     (gebaeude/232.webp), SU nombre oficial en el selector y SU
      titulo ("Acorazado de Norio") — el bug de "se muestra la nave
      que no es" sigue corregido; 490px y 390px sin overflow.
 E) ARCHIVOS CAMBIADOS EN v7.50

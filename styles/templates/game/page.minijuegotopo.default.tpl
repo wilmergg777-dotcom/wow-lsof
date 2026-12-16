@@ -245,7 +245,7 @@
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background-image: url('styles/theme/gow/minijuego/topo.png');
+	background-image: url('styles/theme/gow/minijuego/topo.webp');
 	background-size: 70%;
 	background-position: center bottom;
 	background-repeat: no-repeat;

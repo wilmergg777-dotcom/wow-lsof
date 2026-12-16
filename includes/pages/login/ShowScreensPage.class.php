@@ -47,7 +47,7 @@ class ShowScreensPage extends AbstractLoginPage
 				
 				// Comprobamos que sea una imagen válida (jpg, png, gif)
 				$extension = strtolower($fileInfo->getExtension());
-				if (!in_array($extension, array('jpg', 'jpeg', 'png', 'gif'))) {
+				if (!in_array($extension, array('jpg', 'jpeg', 'png', 'gif', 'webp'))) {
 					continue; // Ignoramos archivos que no sean imágenes
 				}
 				

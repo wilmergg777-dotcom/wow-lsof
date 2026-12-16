@@ -265,7 +265,7 @@ TMOONS-345 - Cheat on the speed of the ships
 TMOONS-348 - Error.log nach login
 TMOONS-349 - SQL injection
 TMOONS-352 - SQL Error: Unknown column &#39;s.user_id&#39; in &#39;on clause&#39;
-TMOONS-353 - In Statistik ... /styles/theme/gow/img/m.gif  für Private Nachrichten nicht vorhanden
+TMOONS-353 - In Statistik ... /styles/theme/gow/img/m.webp  für Private Nachrichten nicht vorhanden
 TMOONS-359 - Plane namen ändern
 TMOONS-360 - ENABLE_INSTALL_TOOL
 TMOONS-361 - Colorful background in ACP

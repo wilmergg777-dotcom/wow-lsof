@@ -65,7 +65,7 @@ PARTE 2 - GALAXIA 3D
 A) ASTEROIDES Y ESCOMBROS SE VEN A SIMPLE VISTA
    - Escombros: el polvo naranja casi invisible se sustituye por un
      CINTURON de 16 rocas reales + polvo + halo naranja + imagen
-     debris.jpg del juego + etiqueta permanente "Escombros".
+     debris.webp del juego + etiqueta permanente "Escombros".
    - Asteroides: la roca crece (x1.4) y lleva etiqueta permanente
      "Asteroides" en planeta ocupado, en ruinas y en posicion libre.
    - Asteroide GIGANTE y Asteroide PVE en posiciones libres AHORA SE
@@ -124,7 +124,7 @@ ARCHIVOS CAMBIADOS
 3) language/en/TECH.php: 249 en los 4 arrays + las 17 descripciones
    de 238-248/423-428 que faltaban en ingles (traduccion de las del
    propietario) + 427 renombrado a Rail Antimissile.
-4) styles/theme/gow/gebaeude/249.gif NUEVO: 736x736 paleta 256, arte
+4) styles/theme/gow/gebaeude/249.webp NUEVO: 736x736 paleta 256, arte
    propio (via z-ai), mismo formato que el resto del roster.
 5) includes/pages/game/ShowFleetStep1Page.class.php: el 249 no vuela.
 6) includes/pages/game/ShowInformationPage.class.php: el 249 fuera de

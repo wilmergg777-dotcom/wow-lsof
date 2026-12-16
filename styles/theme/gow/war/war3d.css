@@ -17,13 +17,13 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  /* v4.3: escena cósmica real de fondo (escena3d.jpg). Con
+  /* v4.3: escena cósmica real de fondo (escena3d.webp). Con
      background-size: cover ocupa TODO el espacio disponible sin
      deformarse ni quedar recortada/chiquita en ninguna resolución;
      attachment fixed la mantiene a tamaño de pantalla al hacer scroll.
      Los degradados quedan debajo como respaldo si falta la imagen. */
   background-image:
-    url('escena3d.jpg'),
+    url('escena3d.webp'),
     radial-gradient(1200px 600px at 50% -10%, rgba(34,84,140,.35), transparent 70%),
     radial-gradient(900px 500px at 90% 110%, rgba(110,50,180,.28), transparent 70%),
     linear-gradient(180deg, #050a14 0%, #081226 55%, #050a14 100%);

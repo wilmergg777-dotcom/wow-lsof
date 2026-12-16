@@ -333,7 +333,7 @@
     vertical-align: middle;
     line-height: 1;
 }
-/* v2.4.14 — Insignia VIP dorada (vip_badge.png) en la tabla de estadísticas */
+/* v2.4.14 — Insignia VIP dorada (vip_badge.webp) en la tabla de estadísticas */
 .astrostat_vip_badge {
     width: 24px;
     height: auto;

@@ -441,7 +441,7 @@
                                 f._malla = malla; f._radio = radio;
                                 // textura REAL del juego (imagen grande de styles/theme/gow/planeten)
                                 // + relieve (bump) para que no se vea pintada por código
-                                if (f.img) texturaReal(DPATH + 'planeten/' + f.img + '.jpg', malla, true);
+                                if (f.img) texturaReal(DPATH + 'planeten/' + f.img + '.webp', malla, true);
 
                                 /* v7.16 (petición del propietario): sobre cada planeta COLONIZADO
                                    se ve SIEMPRE el nombre del jugador, así el usuario nunca se
@@ -481,7 +481,7 @@
                                         grupoOrb.add(luna);
                                         rayTargets.push(luna);
                                         f._lunaMalla = luna;
-                                        texturaReal(DPATH + 'planeten/mond.jpg', luna, true);
+                                        texturaReal(DPATH + 'planeten/mond.webp', luna, true);
                                 }
                                 if (f.deb) { // v7.60: campo de escombros VISIBLE y CLICABLE
                                         grupoOrb.add(campoEscombros(rng, radio, f.pos));
@@ -552,7 +552,7 @@
                                         grupoOrb.add(mallaV);
                                         rayTargets.push(mallaV);
                                         f._malla = mallaV; f._radio = radioE * 0.72;
-                                        texturaReal(DPATH + 'planeten/' + f.img + '.jpg', mallaV, true);
+                                        texturaReal(DPATH + 'planeten/' + f.img + '.webp', mallaV, true);
                                 }
                                 if (f.giant) {
                                         var gAst2 = mallaAsteroide(radioE * 1.9, rng, undefined);
@@ -589,7 +589,7 @@
                                 grupoOrb.add(mallaV);
                                 rayTargets.push(mallaV);
                                 f._malla = mallaV; f._radio = radioV;
-                                texturaReal(DPATH + 'planeten/' + f.img + '.jpg', mallaV, true);
+                                texturaReal(DPATH + 'planeten/' + f.img + '.webp', mallaV, true);
                                 var etqV = etiqueta('', '#4aff88', 0.7);
                                 etqV.position.y = radioV + 1.2;
                                 grupoOrb.add(etqV);
@@ -654,7 +654,7 @@
                 }));
                 sprDeb.scale.set(radio * 3.0, radio * 3.0, 1);
                 grupo.add(sprDeb);
-                texturaReal(DPATH + 'planeten/debris.jpg', sprDeb);
+                texturaReal(DPATH + 'planeten/debris.webp', sprDeb);
                 // objetivo CLICABLE: toro invisible que cubre todo el anillo
                 var hit = new THREE.Mesh(
                         new THREE.TorusGeometry(radio + 1.15, 0.62, 6, 40),
@@ -683,7 +683,7 @@
                 ast.scale.set(1, 0.7, 0.85);
                 ast.position.set(radioRef + 1.9, 0.3, 0);
                 // imagen real del asteroide del juego (fallback: procedural de arriba)
-                texturaReal(DPATH + 'planeten/small/s_asteroid.jpg', ast, true);
+                texturaReal(DPATH + 'planeten/small/s_asteroid.webp', ast, true);
                 // v7.60: CLICABLE — abre el OBJETIVO con sus misiones (Reciclar asteroide, mision 32)
                 if (pos !== undefined) {
                         ast.userData = { tipo: 'asteroide', pos: pos };
@@ -922,7 +922,7 @@
                 var detImg = '';
                 if (f.t === 'p' && f.img) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_' + f.img + '.jpg" alt="" onerror="this.remove()">';
                 else if (f.t === 'e' && f.img) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_' + f.img + '.jpg" alt="" onerror="this.remove()">'; // v2.4.16
-                else if ((f.t === 'r' || f.t === 'e') && f.ast) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_asteroid.jpg" alt="" onerror="this.remove()">';
+                else if ((f.t === 'r' || f.t === 'e') && f.ast) detImg = '<img class="det-img" src="' + DPATH + 'planeten/small/s_asteroid.webp" alt="" onerror="this.remove()">';
                 var html = '<div class="ag3d_pt-titulo">OBJETIVO <span class="mono">' + coords + '</span>' + detImg + '</div>';
                 if (f.t === 'd') {
                         html += '<div class="kv"><span>Zona</span><b style="color:#b06cff">Espacio Profundo</b></div>' +
@@ -959,7 +959,7 @@
                                 (f.act ? '<div class="kv"><span>Actividad</span><b> ' + esc(f.act) + '</b></div>' : '') +
                                 (f.clima ? '<div class="kv"><span>Clima</span><b style="color:#00e0ff">' + climaEmoji(f.clima.c) + ' ' + esc(f.clima.n) + '</b></div>' : '') +
                                 (f.deb ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> Escombros</span><b style="color:#ffaa33">' + fmtCorto(f.deb.m) + ' M · ' + fmtCorto(f.deb.c) + ' C</b></div>' : '') +
-                                (f.moon ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> Luna</span><b><img class="thumb" src="' + DPATH + 'planeten/small/s_mond.jpg" alt="" onerror="this.style.display=\'none\'"> ' + fmt(f.moon.dia) + ' km</b></div>' : '') +
+                                (f.moon ? '<div class="kv"><span><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg> Luna</span><b><img class="thumb" src="' + DPATH + 'planeten/small/s_mond.webp" alt="" onerror="this.style.display=\'none\'"> ' + fmt(f.moon.dia) + ' km</b></div>' : '') +
                                 (f.inc === 'a' ? '<div class="kv"><span style="color:#ff4488"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l6.5 6.5"/><path d="M20 4l-6.5 6.5"/><path d="M9.5 12 4 17.5 5.5 19 11 13.5"/><path d="M14.5 12 20 17.5 18.5 19 13 13.5"/><path d="M4 20l1-1M20 20l-1-1"/></svg> ¡Ataque entrante!</span><b style="color:#ff4488">Defiende</b></div>' : '') +
                                 (f.inc === 's' ? '<div class="kv"><span style="color:#ffaa33"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg> Espionaje entrante</span><b style="color:#ffaa33">—</b></div>' : '') +
                                 (f.inc === 't' ? '<div class="kv"><span style="color:#4a9eff"><svg class="mico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Transporte entrante</span><b style="color:#4a9eff">—</b></div>' : '');
