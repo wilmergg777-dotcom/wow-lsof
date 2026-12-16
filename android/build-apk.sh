@@ -21,7 +21,7 @@ echo "== 2) aapt2 compile =="
 echo "== 3) aapt2 link =="
 "$BT/aapt2" link -o "$BUILD/base.apk" -I "$PLAT" \
   --manifest "$SRC/AndroidManifest.xml" \
-  --min-sdk-version 24 --target-sdk-version 34 \
+  --min-sdk-version 21 --target-sdk-version 34 \
   --java "$BUILD/gen" \
   --auto-add-overlay -R "$BUILD/res.zip"
 
@@ -29,9 +29,15 @@ echo "== 4) Compilar Java (ecj) =="
 java -jar "$SDK/ecj.jar" -source 1.8 -target 1.8 -bootclasspath "$PLAT" -classpath "$PLAT" \
   -d "$BUILD/obj" -nowarn -proceedOnError $(find "$SRC/src" "$BUILD/gen" -name "*.java"); true
 [ "$(find "$BUILD/obj" -name '*.class' | wc -l)" -gt 0 ] || { echo "ERROR: no se produjeron clases"; exit 1; }
+# CRÍTICO: MainActivity y KlikApp DEBEN estar compiladas (si falta alguna,
+# la APK instala pero "se abre y se cierra sola": ClassNotFoundException al
+# arrancar; con KlikApp faltando falla el propio arranque de la aplicación).
+for CLASE in MainActivity KlikApp R$string R$mipmap; do
+  [ -f "$BUILD/obj/cu/klikcuba/tienda/$CLASE.class" ] || { echo "ERROR: falta compilar $CLASE.class"; exit 1; }
+done
 
 echo "== 5) d8 (dex) =="
-"$BT/d8" --release --lib "$PLAT" --min-api 24 --output "$BUILD/dex" $(find "$BUILD/obj" -name "*.class")
+"$BT/d8" --release --lib "$PLAT" --min-api 21 --output "$BUILD/dex" $(find "$BUILD/obj" -name "*.class")
 [ -f "$BUILD/dex/classes.dex" ] || { echo "ERROR: sin classes.dex"; exit 1; }
 
 echo "== 6) Empaquetar classes.dex =="

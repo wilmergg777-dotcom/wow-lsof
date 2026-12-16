@@ -10,6 +10,7 @@
     <string name="crash_msj">Guarda o comparte este detalle y pulsa «Borrar e iniciar» para abrir la tienda con normalidad.</string>
     <string name="crash_copiar">Copiar</string>
     <string name="crash_borrar">Borrar e iniciar</string>
+    <string name="crash_seguro">Iniciar en modo seguro</string>
     <string name="version_titulo">Nueva versión disponible</string>
     <string name="version_msj">La tienda publicó una versión nueva con mejoras y correcciones. Actualízala desde «App Android».</string>
     <string name="version_actualizar">Actualizar ahora</string>

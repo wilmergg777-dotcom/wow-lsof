@@ -1,8 +1,18 @@
 # Código fuente de la APK de KlikCuba
 
 WebView de la tienda: https://astroio.duckdns.org/violetero/index.php
-- versionCode 210, versionName 2.3 · minSdk 24 (Android 7.0+), targetSdk 34
+- versionCode 211, versionName 2.4 · minSdk 21 (Android 5.0+), targetSdk 34
 - Firma v1+v2+v3 con `klikcuba.keystore` (validez 100 años)
+
+## Novedades v2.4 (ver CAMBIOS-APK-v2.4.md para el detalle)
+
+- `KlikApp` (Application): capturador de errores desde ANTES de que la
+  pantalla exista — cubre también fallos del propio arranque.
+- `onRenderProcessGone`: si el motor del WebView muere (crash nativo de
+  Chromium), la app se reconstruye y recarga en vez de "cerrarse sola".
+- Modo seguro desde la pantalla de reporte (arranque mínimo de una sesión).
+- Soporta Android 5.0 en adelante; todas las APIs 23+ con guarda.
+- configChanges ampliado: girar/cambiar tema no recarga la actividad.
 
 ## Arquitectura v2.3 (una sola clase, sin servicios en segundo plano)
 

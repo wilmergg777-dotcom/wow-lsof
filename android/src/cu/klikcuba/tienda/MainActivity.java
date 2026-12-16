@@ -96,6 +96,11 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private boolean online = true;
     private boolean cargada = false;
+    /** Última página conocida: para reconstruir el WebView si su motor muere. */
+    private String paginaActual = START_URL;
+    /** Modo seguro: una sesión sin avisos/versiones/callbacks de red, para
+     *  arrancar lo más liviano posible tras un error repetido. */
+    private boolean modoSeguro = false;
 
     /* Menú lateral deslizante */
     private FrameLayout root;
@@ -150,9 +155,9 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Capturador de crashes: guarda el error dentro del teléfono para que
-        // la próxima vez se pueda ver qué pasó (y no solo "se cerró").
-        instalarCapturadorCrashes();
+        // El capturador de crashes ya está instalado por KlikApp (Application)
+        // desde ANTES de que esta pantalla existiera: cualquier error de Java,
+        // incluso durante el arranque, queda guardado y se muestra aquí.
 
         // Si la última vez la app se cerró por un error, se muestra el
         // reporte con botones (el usuario decide qué hacer) y aquí termina:
@@ -163,7 +168,7 @@ public class MainActivity extends Activity {
 
         // Permiso de notificaciones (Android 13+ lo exige en pantalla)
         try {
-            if (Build.VERSION.SDK_INT >= 33
+            if (!modoSeguro && Build.VERSION.SDK_INT >= 33
                     && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                         != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, PERM_NOTIF_REQ);
@@ -171,10 +176,11 @@ public class MainActivity extends Activity {
         } catch (Throwable t) { /* sin permiso solo no habrá notificaciones */ }
 
         // Canal de avisos de la tienda
-        try { crearCanalAvisos(); } catch (Throwable t) { }
+        try { if (!modoSeguro) crearCanalAvisos(); } catch (Throwable t) { }
 
         // Estado de la red: pantalla de error sin internet + caché offline
         try {
+            if (!modoSeguro) {
             ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
             if (cm != null) {
                 cm.registerDefaultNetworkCallback(new ConnectivityManager.NetworkCallback() {
@@ -192,6 +198,7 @@ public class MainActivity extends Activity {
                     }
                 });
             }
+            }
         } catch (Throwable t) { /* la red no es imprescindible para abrir */ }
 
         online = isConnectedNow();
@@ -205,6 +212,7 @@ public class MainActivity extends Activity {
             String actual = null;
             try { if (web != null) actual = web.getUrl(); } catch (Throwable t) { }
             if (actual == null || actual.length() == 0) {
+                paginaActual = START_URL;
                 if (online) {
                     try { if (web != null) web.loadUrl(START_URL); } catch (Throwable t) { }
                     try { arrancarTimeoutError(); } catch (Throwable t) { }
@@ -212,6 +220,31 @@ public class MainActivity extends Activity {
                     mostrarError();
                 }
             }
+        }
+    }
+
+    /** El motor del WebView (Chromium) murió de forma NATIVA: sin este
+     *  método Android mata la app entera (“se cierra sola”). Con v2.4 la
+     *  app SOBREVIVE: destruye el visor roto, crea uno nuevo y recarga
+     *  la última página. Devolver true le dice a Android “yo me encargo”. */
+    private void reconstruirWebView() {
+        try {
+            try { if (web != null && root != null) root.removeView(web); } catch (Throwable t) { }
+            try { if (web != null) web.destroy(); } catch (Throwable t) { }
+        } catch (Throwable t) { }
+        web = null;
+        try {
+            web = new WebView(this);
+            try { configurarWebView(); } catch (Throwable t) { }
+            if (root != null) {
+                root.addView(web, new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            }
+            String destino = (paginaActual == null || paginaActual.length() == 0) ? START_URL : paginaActual;
+            try { web.loadUrl(destino); } catch (Throwable t) { }
+            try { arrancarTimeoutError(); } catch (Throwable t) { }
+        } catch (Throwable t) {
+            pantallaWebViewRoto();
         }
     }
 
@@ -381,6 +414,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 cargada = true;
+                try { if (url != null && url.startsWith("http")) paginaActual = url; } catch (Throwable t) { }
                 pararTimeoutError();
                 try { if (progress != null) progress.setVisibility(View.GONE); } catch (Throwable t) { }
                 if (online && errorView != null) errorView.setVisibility(View.GONE);
@@ -390,6 +424,21 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
                 try { if (req != null && req.isForMainFrame()) mostrarError(); } catch (Throwable t) { }
+            }
+
+            // v2.4: rescate del crash NATIVO del motor del WebView. En los
+            // teléfonos donde Chromium muere (memoria/versión vieja del visor),
+            // antes la app entera se cerraba sola; ahora se reconstruye el
+            // visor y la página vuelve a cargar. (API 26+; abajo nunca se
+            // llama y no afecta a Android 5/6/7.)
+            @Override
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail detail) {
+                try {
+                    reconstruirWebView();
+                } catch (Throwable t) {
+                    try { pantallaWebViewRoto(); } catch (Throwable t2) { }
+                }
+                return true; // el proceso de la app NO se mata
             }
         });
 
@@ -658,13 +707,18 @@ public class MainActivity extends Activity {
         }
         online = isConnectedNow();
         if (online || page.startsWith("logout")) {
-            try { if (errorView != null) errorView.setVisibility(View.GONE); } catch (Throwable t) { }
+            try { errorViewHide(); } catch (Throwable t) { }
             try { if (progress != null) { progress.setProgress(5); progress.setVisibility(View.VISIBLE); } } catch (Throwable t) { }
+            try { paginaActual = BASE_URL + page; } catch (Throwable t) { }
             try { if (web != null) web.loadUrl(BASE_URL + page); } catch (Throwable t) { }
             if (!page.startsWith("logout")) try { arrancarTimeoutError(); } catch (Throwable t) { }
         } else {
             mostrarError();
         }
+    }
+
+    private void errorViewHide() {
+        try { if (errorView != null) errorView.setVisibility(View.GONE); } catch (Throwable t) { }
     }
 
     /** Abre una página pedida por una notificación (extra "goto").
@@ -703,62 +757,12 @@ public class MainActivity extends Activity {
         } catch (Throwable t) { return 0; }
     }
 
-    private String versionNombre() {
-        try {
-            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-        } catch (Throwable t) { return ""; }
-    }
-
     /* ============================================================
-     * Capturador de crashes: si algo se rompe de verdad, el detalle
-     * queda guardado dentro del teléfono y la próxima vez se muestra
-     * una pantalla clara con «Copiar» y «Borrar e iniciar».
+     * Capturador de crashes: ahora vive en KlikApp (Application) y
+     * se instala ANTES de que esta pantalla exista, de modo que
+     * también cubre fallos del propio arranque. Aquí solo queda la
+     * pantalla que MUESTRA el reporte del último error.
      * ============================================================ */
-    private void instalarCapturadorCrashes() {
-        try {
-            final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
-            final Context ctx = this;
-            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-                @Override public void uncaughtException(Thread t, Throwable e) {
-                    try {
-                        FileOutputStream f = ctx.openFileOutput("klikcuba_crash.txt", Context.MODE_PRIVATE);
-                        OutputStreamWriter w = new OutputStreamWriter(f, Charset.forName("UTF-8"));
-                        w.write(informeCrash(e));
-                        w.close();
-                    } catch (Throwable ignorado) { }
-                    if (prev != null) prev.uncaughtException(t, e);
-                }
-            });
-        } catch (Throwable t) { /* nada: sigue igual */ }
-    }
-
-    private String informeCrash(Throwable e) {
-        StringBuilder sb = new StringBuilder();
-        try {
-            sb.append("La app KlikCuba se cerró por un error\n");
-            sb.append("App: v").append(versionNombre()).append(" (código ").append(versionActual()).append(")\n");
-            try {
-                sb.append("Fecha: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date())).append('\n');
-            } catch (Throwable t) { }
-            sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
-            sb.append("Modelo: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append("\n\n");
-            apilar(sb, e, 0);
-        } catch (Throwable t) { sb.append("(no se pudo armar el detalle)"); }
-        return sb.toString();
-    }
-
-    private void apilar(StringBuilder sb, Throwable e, int nivel) {
-        try {
-            sb.append(nivel == 0 ? "Excepción: " : "\nCausado por: ")
-              .append(e.getClass().getName());
-            if (e.getMessage() != null) sb.append(": ").append(e.getMessage());
-            sb.append('\n');
-            StackTraceElement[] st = e.getStackTrace();
-            for (int i = 0; i < st.length && i < 30; i++) sb.append("    at ").append(st[i].toString()).append('\n');
-            Throwable c = e.getCause();
-            if (c != null && c != e) apilar(sb, c, nivel + 1);
-        } catch (Throwable t) { }
-    }
 
     /** Muestra el reporte del último crash (si lo hay). Devuelve true si
      *  se mostró y NO hay que abrir la tienda en esta arranque.
@@ -826,12 +830,29 @@ public class MainActivity extends Activity {
                 }
             });
 
+            // v2.4: modo seguro — arranque mínimo (sin avisos, sin versión,
+            // sin callbacks de red). Sirve cuando el error parece repetirse:
+            // la app abre y de ahí se ve si el problema venía de un módulo.
+            Button seguro = new Button(this);
+            seguro.setText(getString(R.string.crash_seguro));
+            seguro.setTextColor(Color.WHITE);
+            seguro.setBackgroundColor(Color.parseColor("#6B7280"));
+            seguro.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    try { deleteFile("klikcuba_crash.txt"); } catch (Throwable t) { }
+                    modoSeguro = true; // solo dura esta sesión (en memoria)
+                    recreate();
+                }
+            });
+
             box.addView(titulo);
             box.addView(msj);
             box.addView(det);
             box.addView(copiar, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             box.addView(iniciar, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            box.addView(seguro, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             sc.addView(box);
             setContentView(sc);
@@ -920,7 +941,7 @@ public class MainActivity extends Activity {
             cn.setConnectTimeout(10_000);
             cn.setReadTimeout(10_000);
             cn.setRequestProperty("Cookie", cookie);
-            cn.setRequestProperty("User-Agent", "KlikCubaApp/2.3 (+avisos)");
+            cn.setRequestProperty("User-Agent", "KlikCubaApp/2.4 (+avisos)");
             int code = cn.getResponseCode();
             if (code != 200) return; // 401 = sesión vencida: esperará al próximo ciclo
             InputStream is = cn.getInputStream();
@@ -1055,8 +1076,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        try { arrancarAvisos(); } catch (Throwable t) { }
-        try { comprobarVersion(); } catch (Throwable t) { }
+        try { if (!modoSeguro) arrancarAvisos(); } catch (Throwable t) { }
+        try { if (!modoSeguro) comprobarVersion(); } catch (Throwable t) { }
     }
 
     @Override
