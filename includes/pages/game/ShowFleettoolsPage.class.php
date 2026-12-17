@@ -30,6 +30,15 @@
  *    de expedición, que YA incluye el bonus VIP (+1 o +2 según pack).
  *  - Antes se usaba floor(sqrt(tech124)) puro, ignorando el VIP.
  *  - El template ahora muestra los slots con VIP incluido.
+ *
+ * v7.42 (FIX HY093 en reunirRecursos):
+ *  - Las consultas UPDATE de reunirRecursos() NO tenían WHERE: faltaba
+ *    la cláusula "WHERE `id` = :pid", por lo que PDO veía 5 tokens
+ *    (:m,:c,:d,:n932,:n933) y 6 parámetros (incluido :pid) ->
+ *    "SQLSTATE[HY093]: Invalid parameter number".
+ *  - Además, sin WHERE el UPDATE habría restado los recursos a TODOS
+ *    los planetas del universo. Corregido en la deducción principal y
+ *    en la compensación del catch.
  */
 if (!defined('MODE')) exit;
 
@@ -634,19 +643,28 @@ class ShowFleetToolsPage extends AbstractGamePage
 
             $deuterioTotalARestar = $consumo + $cargaDeut;
 
+            // ================================================================
+            // v7.42 — FIX HY093 (bug reportado):
+            // La consulta original NO tenía WHERE (ni :pid), por lo que PDO veía
+            // 5 tokens (:m,:c,:d,:n932,:n933) y 6 parámetros (incluido :pid) ->
+            // "SQLSTATE[HY093]: Invalid parameter number".
+            // Además, sin WHERE el UPDATE habría restado los recursos a TODOS
+            // los planetas del universo. Ahora se añade "WHERE `id` = :pid".
+            // ================================================================
             // v7.41 — GREATEST(0,...): ninguna deducción deja saldos negativos
             $sqlUpd = "UPDATE `".$prefix."planets` SET `metal` = GREATEST(0, `metal` - :m), `crystal` = GREATEST(0, `crystal` - :c), `deuterium` = GREATEST(0, `deuterium` - :d)";
             $paramsUpd = array(
                 ':m'   => $cargaMetal,
                 ':c'   => $cargaCrystal,
                 ':d'   => $deuterioTotalARestar,
-                ':pid' => $planetaId
             );
             if ($hayResNuevos) {
                 $sqlUpd .= ", `norium` = GREATEST(0, `norium` - :n932), `germanium` = GREATEST(0, `germanium` - :n933)";
                 $paramsUpd[':n932'] = $cargaNorium;
                 $paramsUpd[':n933'] = $cargaGermanium;
             }
+            $sqlUpd .= " WHERE `id` = :pid";
+            $paramsUpd[':pid'] = $planetaId;
             $db->update($sqlUpd, $paramsUpd);
 
             $now = TIMESTAMP;
@@ -672,19 +690,24 @@ class ShowFleetToolsPage extends AbstractGamePage
                     $fleetStart, $fleetStay, $fleetEnd, 0, 0
                 );
             } catch (Exception $e) {
+                // ============================================================
+                // v7.42 — FIX HY093 (mismo bug que arriba): la compensación
+                // tampoco tenía WHERE. Se añade "WHERE `id` = :pid".
+                // ============================================================
                 // v7.41 — compensación: la flota no se creó, devolver TODO lo descontado
                 $sqlBack = "UPDATE `".$prefix."planets` SET `metal` = `metal` + :m, `crystal` = `crystal` + :c, `deuterium` = `deuterium` + :d";
                 $paramsBack = array(
                     ':m'   => $cargaMetal,
                     ':c'   => $cargaCrystal,
                     ':d'   => $deuterioTotalARestar,
-                    ':pid' => $planetaId
                 );
                 if ($hayResNuevos) {
                     $sqlBack .= ", `norium` = `norium` + :n932, `germanium` = `germanium` + :n933";
                     $paramsBack[':n932'] = $cargaNorium;
                     $paramsBack[':n933'] = $cargaGermanium;
                 }
+                $sqlBack .= " WHERE `id` = :pid";
+                $paramsBack[':pid'] = $planetaId;
                 $db->update($sqlBack, $paramsBack);
                 $saltadas++;
                 continue;

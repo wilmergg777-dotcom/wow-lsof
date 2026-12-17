@@ -46,7 +46,10 @@ class ShowFleetStep2Page extends AbstractGamePage
         
         public function show()
         {
-                global $USER, $PLANET, $LNG;
+                // v7.66: $resource añadido al global — el bloque stocks (linea 164)
+                // usa $PLANET[$resource[901]] y PHP 8.2 abortaba la pagina con
+                // "Undefined variable $resource" (fleetStep2 entera caida).
+                global $USER, $PLANET, $LNG, $resource;
         
                 $this->tplObj->loadscript('flotten.js');
                 
@@ -92,7 +95,11 @@ class ShowFleetStep2Page extends AbstractGamePage
             ':targetPlanet' => $targetPlanet
         ));
 
-        if($targetType == 2 && $targetPlanetData['der_metal'] == 0 && $targetPlanetData['der_crystal'] == 0)
+        // v7.66: guardia — si el objetivo no tiene fila de planeta (coords sin
+        // planeta o POST manipulado) PHP 8.2 abortaba en ['der_metal'] con
+        // "Trying to access array offset on null". Con fila vacia el mensaje de
+        // escombros vacios sale correcto y el resto del flujo no cambia.
+        if ($targetType == 2 && (empty($targetPlanetData) || ($targetPlanetData['der_metal'] == 0 && $targetPlanetData['der_crystal'] == 0)))
                 {
                         $this->printMessage($LNG['fl_error_empty_derbis'], array(array(
                                 'label' => $LNG['sys_back'],
@@ -146,7 +153,10 @@ class ShowFleetStep2Page extends AbstractGamePage
                 $_SESSION['fleet'][$token]['fleetGroup']        = $fleetGroup;
                 $_SESSION['fleet'][$token]['fleetSpeed']        = $fleetSpeed;
                 
-                if(!empty($fleet_group))
+                // v7.66: $fleet_group ya no existe (la variable es $fleetGroup desde
+                // el refactor de AstroIO) — con ACS activo la mision se fuerza a 2
+                // como en el 2Moons original; antes nunca entraba por el nombre viejo.
+                if(!empty($fleetGroup))
                         $targetMission  = 2;
 
                 $fleetData      = array(
