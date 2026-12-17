@@ -1051,7 +1051,7 @@ function ensure_core_tables(): void {
                 id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
                 user_id INT UNSIGNED NOT NULL,
                 title VARCHAR(160) NOT NULL,
-                body VARCHAR(500) NULL,
+                body TEXT NULL,
                 link VARCHAR(200) NULL,
                 is_read TINYINT NOT NULL DEFAULT 0,
                 created_at DATETIME NOT NULL,
@@ -1205,6 +1205,23 @@ function ensure_core_tables(): void {
 
     // Por si existiera ya una tabla news antigua sin la columna recipients.
     db_add_column('news', 'recipients', 'INT NOT NULL DEFAULT 0', 'INTEGER NOT NULL DEFAULT 0');
+
+    // Anuncios largos: MySQL estricto rechaza con error 1406 (Data too long)
+    // cualquier texto más largo que un VARCHAR. El body de las notificaciones
+    // y de las noticias debe ser TEXT (65 mil caracteres) porque el panel
+    // admite anuncios sin límite. En SQLite no aplica (TEXT no mide longitud).
+    if (DB_DRIVER === 'mysql') {
+        foreach ([['notifications', 'body'], ['news', 'body']] as [$t, $c]) {
+            try {
+                $rs = db()->query("SHOW COLUMNS FROM $t LIKE " . db()->quote($c));
+                $r = $rs ? $rs->fetch() : null;
+                if ($r && stripos((string)$r['Type'], 'text') === false) {
+                    // No es TEXT (p.ej. VARCHAR(500)): se ensancha una vez.
+                    db()->exec("ALTER TABLE $t MODIFY $c TEXT NULL");
+                }
+            } catch (Throwable $e) { /* nunca romper la web */ }
+        }
+    }
 }
 
 /* ============================================================
