@@ -29,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('Escribe el texto del anuncio (sin límite de caracteres).', 'err');
         } else {
             $fecha = date('Y-m-d H:i:s');
+            try { // nunca página 500 al publicar: cualquier error de BD muestra un aviso claro
             // Guarda el anuncio en el historial del panel (body TEXT: sin límite).
             db()->prepare('INSERT INTO news (admin_id, title, body, recipients, created_at) VALUES (?,?,?,?,?)')
                 ->execute([(int)$admin['id'], $titulo, $descr, 0, $fecha]);
@@ -41,6 +42,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             db()->prepare('UPDATE news SET recipients = ? WHERE id = ?')->execute([$total, $newsId]);
             sec_log('noticia_publicada', 'Anuncio #' . $newsId . ' «' . $titulo . '» (' . mb_strlen($descr) . ' caracteres) enviado a ' . $total . ' usuarios', (int)$admin['id']);
             flash('Anuncio publicado: le llegó a ' . $total . ' usuario(s) registrado(s).', 'ok');
+            } catch (Throwable $e) {
+                // La tabla news se auto-crea en cada petición por ensure_core_tables(),
+                // así que reintentar tras este aviso suele funcionar.
+                sec_log('noticia_error', 'Error al publicar anuncio: ' . mb_substr($e->getMessage(), 0, 200), (int)$admin['id']);
+                flash('No se pudo publicar el anuncio (' . mb_substr($e->getMessage(), 0, 180) . '). Espera unos segundos e inténtalo de nuevo; si sigue fallando, avisa con ese texto.', 'err');
+            }
         }
         redirect('noticias.php');
     }
@@ -48,9 +55,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     /* ---------- Eliminar noticia del historial ---------- */
     if ($accion === 'eliminar') {
         $id = (int)($_POST['id'] ?? 0);
-        db()->prepare('DELETE FROM news WHERE id = ?')->execute([$id]);
-        sec_log('noticia_eliminada', 'Noticia #' . $id . ' eliminada del historial', (int)$admin['id']);
-        flash('Noticia eliminada del historial. Las notificaciones ya entregadas no se retiran.', 'ok');
+        try {
+            db()->prepare('DELETE FROM news WHERE id = ?')->execute([$id]);
+            sec_log('noticia_eliminada', 'Noticia #' . $id . ' eliminada del historial', (int)$admin['id']);
+            flash('Noticia eliminada del historial. Las notificaciones ya entregadas no se retiran.', 'ok');
+        } catch (Throwable $e) {
+            sec_log('noticia_error', 'Error al eliminar noticia #' . $id . ': ' . mb_substr($e->getMessage(), 0, 200), (int)$admin['id']);
+            flash('No se pudo eliminar la noticia: ' . mb_substr($e->getMessage(), 0, 180), 'err');
+        }
         redirect('noticias.php');
     }
 }

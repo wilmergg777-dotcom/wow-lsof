@@ -1090,6 +1090,18 @@ function ensure_core_tables(): void {
                 UNIQUE KEY uq_sub (store_id, user_id),
                 INDEX (user_id)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+            // Noticias/anuncios del panel (Admin → Noticias). Sin esta tabla la
+            // página caía con HTTP 500 al abrirla o al publicar un anuncio
+            // (era la única tabla crítica que no estaba en esta lista).
+            "CREATE TABLE IF NOT EXISTS news (
+                id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                admin_id INT UNSIGNED NOT NULL,
+                title VARCHAR(200) NOT NULL,
+                body TEXT NULL,
+                recipients INT NOT NULL DEFAULT 0,
+                created_at DATETIME NOT NULL,
+                INDEX (admin_id), INDEX (created_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
         ];
     } else {
         // SQLite
@@ -1145,6 +1157,14 @@ function ensure_core_tables(): void {
             )",
             "CREATE UNIQUE INDEX IF NOT EXISTS uq_sub_store_user ON store_subscriptions(store_id, user_id)",
             "CREATE INDEX IF NOT EXISTS idx_sub_user ON store_subscriptions(user_id)",
+            "CREATE TABLE IF NOT EXISTS news (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                admin_id INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                body TEXT,
+                recipients INTEGER NOT NULL DEFAULT 0,
+                created_at DATETIME NOT NULL
+            )",
         ];
     }
     foreach ($ddl as $q) {
@@ -1175,6 +1195,16 @@ function ensure_core_tables(): void {
     // Teléfono de contacto PÚBLICO de la tienda: el dueño lo pone en Mi Tienda
     // y los compradores lo ven en la ficha de la tienda para llamarlo directo.
     db_add_column('stores', 'contact_phone', 'VARCHAR(40) NULL');
+
+    // Tablas/columnas de la migración v2 (mensajeros KYC, inversiones, bancos
+    // por admin) re-ejecutadas SIEMPRE: esa migración corre una sola vez por
+    // flag ('features_v2_migrated') y si el flag quedó marcado sin las tablas
+    // creadas, esas páginas caían con 500 para siempre. Es idempotente
+    // (CREATE IF NOT EXISTS + SHOW COLUMNS), así que no cuesta nada repetirla.
+    try { migrate_features_v2(); } catch (Throwable $e) { /* nunca romper la web */ }
+
+    // Por si existiera ya una tabla news antigua sin la columna recipients.
+    db_add_column('news', 'recipients', 'INT NOT NULL DEFAULT 0', 'INTEGER NOT NULL DEFAULT 0');
 }
 
 /* ============================================================
