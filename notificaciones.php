@@ -25,6 +25,7 @@ include __DIR__ . '/includes/header.php';
 <div class="row-between mb">
   <h1 style="color:var(--violet-dark)"><?= icon('bell', 26) ?> Notificaciones</h1>
   <form method="post" class="row"><?= csrf_field() ?>
+    <a class="btn btn-outline btn-sm" href="suscripciones.php" title="Las tiendas que sigues"><?= icon('store', 14) ?> Mis suscripciones</a>
     <button class="btn btn-outline btn-sm" name="accion" value="marcar_todas">Marcar todas como leídas</button>
     <button class="btn btn-red btn-sm" name="accion" value="borrar_todas" onclick="return confirmDel('¿Vaciar toda la bandeja?')">Vaciar</button>
   </form>

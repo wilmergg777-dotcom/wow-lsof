@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS stores (
     address VARCHAR(240) NULL,
     lat DECIMAL(10,7) NULL,
     lng DECIMAL(10,7) NULL,
+    contact_phone VARCHAR(40) NULL,
     trial_until DATE NULL,
     subscription_until DATE NULL,
     admin_exempt TINYINT NOT NULL DEFAULT 0,
@@ -203,6 +204,19 @@ CREATE TABLE IF NOT EXISTS news (
     recipients INT NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL,
     INDEX (admin_id), INDEX (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Suscripciones a mini tiendas (estilo canal de YouTube): el usuario elige a
+-- qué tiendas seguir y SOLO esas le notifican cuando publican una oferta.
+-- Quien no está suscrito no recibe los avisos de esa tienda. Una fila única
+-- por (tienda, usuario); el dueño no puede suscribirse a su propia tienda.
+CREATE TABLE IF NOT EXISTS store_subscriptions (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    store_id INT UNSIGNED NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL,
+    UNIQUE KEY uq_sub (store_id, user_id),
+    INDEX (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS security_log (

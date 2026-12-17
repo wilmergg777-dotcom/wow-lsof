@@ -143,6 +143,7 @@ public class MainActivity extends Activity {
         {"\uD83E\uDDFE", "Mis pedidos",           "pedidos.php"},
         {"\uD83D\uDCB0", "Inversiones y saldo",   "invertir.php"},
         {"\uD83D\uDD14", "Notificaciones",        "notificaciones.php"},
+        {"\uD83D\uDD15", "Mis suscripciones",     "suscripciones.php"},
         {"\uD83D\uDEA2", "Mis entregas",          "mis-entregas.php"},
         {"\uD83D\uDEA7", "Soporte",               "soporte.php"},
         {"\uD83D\uDCE2", "Noticias de la tienda", "notificaciones.php"},

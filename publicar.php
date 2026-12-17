@@ -123,10 +123,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             db()->prepare('INSERT INTO products (store_id, category_id, title, description, price_cup, old_price_cup, currency, payment_method, stock, photos, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
                 ->execute([$store['id'], $catId, $title, $desc, $price, $oldPrice > 0 ? $oldPrice : null, $currency, $paymentMethod, $stock, json_encode($photos), 'active', date('Y-m-d H:i:s')]);
-            foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
-                notify((int)$adm['id'], 'Nuevo producto publicado', '«' . $title . '» en la tienda ' . $store['name'] . ' por ' . money($price), 'producto.php?id=' . (int)db()->lastInsertId());
-            }
-            flash('¡Producto publicado! Ya se ve en tu tienda y en el catálogo.', 'ok');
+            // Aviso SOLO a los suscriptores de ESTA tienda (estilo canal de
+            // YouTube): quien no está suscrito a la tienda no recibe nada,
+            // aunque haya muchas tiendas publicando (antes se avisaba a todos
+            // los administradores y con el tiempo era una aluvión de avisos).
+            // El bloque va blindado: un fallo de aviso nunca rompe la publicación.
+            $nAvisados = 0;
+            try {
+                $pidNuevo = (int)db()->lastInsertId();
+                $stSub = db()->prepare('SELECT user_id FROM store_subscriptions WHERE store_id = ?');
+                $stSub->execute([$store['id']]);
+                foreach ($stSub->fetchAll() as $sub) {
+                    notify((int)$sub['user_id'], 'Nueva oferta en ' . $store['name'],
+                        '«' . $title . '» por ' . money($price) . ' en la tienda ' . $store['name'] . ' que sigues. ¡Entra y míralo antes de que se agote!',
+                        'producto.php?id=' . $pidNuevo);
+                    $nAvisados++;
+                }
+                sec_log('producto_publicado', '«' . $title . '» en ' . $store['name'] . ' (' . $nAvisados . ' suscriptores avisados)', (int)$u['id']);
+            } catch (Throwable $e) { /* el producto YA está publicado */ }
+            flash('¡Producto publicado! Ya se ve en tu tienda y en el catálogo.' . ($nAvisados > 0 ? ' Se avisó a tus ' . $nAvisados . ' suscriptor(es).' : ''), 'ok');
         }
         redirect('mis-productos.php');
     }

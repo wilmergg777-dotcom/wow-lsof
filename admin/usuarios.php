@@ -101,6 +101,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Postulaciones a las ofertas de mensajería del usuario, antes de borrarlas
                 db()->prepare('DELETE FROM messenger_applications WHERE offer_id IN (SELECT id FROM messenger_offers WHERE owner_id = ?)')->execute([$uid]);
                 db()->prepare('DELETE FROM messenger_offers WHERE store_id = ? OR owner_id = ?')->execute([(int)$t['id'], $uid]);
+                // Suscriptores de la tienda que se elimina
+                try { db()->prepare('DELETE FROM store_subscriptions WHERE store_id = ?')->execute([(int)$t['id']]); } catch (Throwable $e) {}
                 db()->prepare('DELETE FROM stores WHERE id = ?')->execute([(int)$t['id']]);
             }
             // Ofertas de mensajería que pudiera tener aunque no tenga tienda abierta

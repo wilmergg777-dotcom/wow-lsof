@@ -53,6 +53,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $address = mb_substr(trim($_POST['address'] ?? ''), 0, 240);
     $lat = trim($_POST['lat'] ?? '');
     $lng = trim($_POST['lng'] ?? '');
+    // Teléfono de contacto PÚBLICO de la tienda (opcional): lo verán los
+    // compradores en la ficha de la tienda para llamar directo al dueño.
+    $contactPhone = trim(preg_replace('/[^0-9+\s()\-]/', '', (string)($_POST['contact_phone'] ?? '')));
+    $contactPhone = mb_substr($contactPhone, 0, 40);
     $latVal = ($lat !== '' && is_numeric($lat)) ? $lat : null;
     $lngVal = ($lng !== '' && is_numeric($lng)) ? $lng : null;
     // Valida que la provincia y municipio existan en el catálogo de Cuba
@@ -78,6 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash('El nombre de la tienda necesita al menos 3 letras.', 'err');
     } elseif ($province === '') {
         flash('Selecciona la provincia donde está ubicada tu tienda (necesario para que te encuentren los compradores de tu zona).', 'err');
+    } elseif ($contactPhone !== '' && mb_strlen(preg_replace('/[^0-9]/', '', $contactPhone)) < 8) {
+        flash('El teléfono de contacto necesita al menos 8 números (o déjalo vacío si prefieres no mostrarlo).', 'err');
     } else {
         // Datos bancarios obligatorios si el usuario todavía no tiene ninguna cuenta
         $bancoOk = true;
@@ -100,8 +106,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 sec_log('banco_usuario_guardado', 'Cuenta al crear tienda: ' . $bLabel . ' (' . $bBank . ')', (int)$u['id']);
             }
             if ($store) {
-                db()->prepare('UPDATE stores SET name = ?, description = ?, photo = ?, province = ?, municipality = ?, address = ?, lat = ?, lng = ? WHERE id = ?')
-                    ->execute([$name, $desc, $photo, $province, $municipality, $address ?: null, $latVal, $lngVal, $store['id']]);
+                db()->prepare('UPDATE stores SET name = ?, description = ?, photo = ?, province = ?, municipality = ?, address = ?, lat = ?, lng = ?, contact_phone = ? WHERE id = ?')
+                    ->execute([$name, $desc, $photo, $province, $municipality, $address ?: null, $latVal, $lngVal, $contactPhone !== '' ? $contactPhone : null, $store['id']]);
                 flash('Datos de tu tienda actualizados.', 'ok');
             } else {
             $slug = slug($name);
@@ -116,8 +122,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $yaUsoPrueba = user_trial_used((int)$u['id']);
             $trial = $yaUsoPrueba ? null : date('Y-m-d', time() + TRIAL_DAYS * 86400);
             $adminExempt = $esAdmin ? 1 : 0;
-            db()->prepare('INSERT INTO stores (owner_id, name, slug, description, photo, province, municipality, address, lat, lng, trial_until, subscription_until, admin_exempt, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,NULL,?,?)')
-                ->execute([$u['id'], $name, $slug, $desc, $photo, $province, $municipality, $address ?: null, $latVal, $lngVal, $trial, $adminExempt, date('Y-m-d H:i:s')]);
+            db()->prepare('INSERT INTO stores (owner_id, name, slug, description, photo, province, municipality, address, lat, lng, contact_phone, trial_until, subscription_until, admin_exempt, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,NULL,?,?,?)')
+                ->execute([$u['id'], $name, $slug, $desc, $photo, $province, $municipality, $address ?: null, $latVal, $lngVal, $contactPhone !== '' ? $contactPhone : null, $trial, $adminExempt, date('Y-m-d H:i:s')]);
             // La prueba queda marcada como usada desde la PRIMERA tienda del usuario
             if (!$esAdmin) mark_trial_used((int)$u['id']);
             // Si ya es admin no le bajamos el rol; si era cliente, pasa a vendedor
@@ -188,6 +194,11 @@ include __DIR__ . '/includes/header.php';
       <input class="input" name="name" required value="<?= e($store['name'] ?? '') ?>" placeholder="Ej: Cosas de María"></div>
     <div><label class="f">Descripción</label>
       <textarea class="input" name="description" placeholder="¿Qué vendes? ¿Cómo entregas? ¿Horarios?"><?= e($store['description'] ?? '') ?></textarea></div>
+
+    <!-- Teléfono de contacto público: el comprador lo ve en la ficha de la tienda -->
+    <div><label class="f"><?= icon('phone', 16) ?> Teléfono de contacto de la tienda (opcional)</label>
+      <input class="input" name="contact_phone" inputmode="tel" value="<?= e($_POST['contact_phone'] ?? ($store['contact_phone'] ?? '')) ?>" placeholder="Ej: +53 5 123 4567">
+      <p class="help">Si lo pones, los compradores verán un botón «Llamar» en tu tienda y en tus productos para contactarte directo. Déjalo vacío si prefieres no mostrarlo. Se puede cambiar aquí cuando quieras.</p></div>
 
     <div class="row" style="gap:12px;align-items:flex-start">
       <div style="flex:1;min-width:200px">

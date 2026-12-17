@@ -166,6 +166,41 @@ function unread_count(int $userId): int {
     return (int)($st->fetch()['c'] ?? 0);
 }
 
+/* ---------- Suscripciones a mini tiendas (estilo canal de YouTube) ----------
+   Cada usuario decide a qué tiendas SUSCRIBIRSE. Cuando una tienda publica
+   una oferta, la notificación va SOLO a sus suscriptores: quien no está
+   suscrito a esa tienda no recibe nada, aunque haya cien tiendas publicando. */
+function store_subscribed(int $storeId, int $userId): bool {
+    if ($storeId <= 0 || $userId <= 0) return false;
+    $st = db()->prepare('SELECT 1 FROM store_subscriptions WHERE store_id = ? AND user_id = ?');
+    $st->execute([$storeId, $userId]);
+    return (bool)$st->fetch();
+}
+function store_subscribers_count(int $storeId): int {
+    $st = db()->prepare('SELECT COUNT(*) c FROM store_subscriptions WHERE store_id = ?');
+    $st->execute([$storeId]);
+    return (int)($st->fetch()['c'] ?? 0);
+}
+/* Devuelve false si la tienda no existe o es del propio usuario (no tiene
+   sentido suscribirse a tu propia tienda: tus ventas ya te llegan a ti). */
+function store_subscribe(int $storeId, int $userId): bool {
+    if ($storeId <= 0 || $userId <= 0) return false;
+    $st = db()->prepare('SELECT owner_id FROM stores WHERE id = ?');
+    $st->execute([$storeId]);
+    $s = $st->fetch();
+    if (!$s || (int)$s['owner_id'] === $userId) return false;
+    try {
+        db()->prepare('INSERT INTO store_subscriptions (store_id, user_id, created_at) VALUES (?,?,?)')
+            ->execute([$storeId, $userId, date('Y-m-d H:i:s')]);
+    } catch (Throwable $e) { /* ya estaba suscrito */ }
+    return true;
+}
+function store_unsubscribe(int $storeId, int $userId): void {
+    if ($storeId <= 0 || $userId <= 0) return;
+    db()->prepare('DELETE FROM store_subscriptions WHERE store_id = ? AND user_id = ?')
+        ->execute([$storeId, $userId]);
+}
+
 /* ---------- Estado de una mini tienda ---------- */
 // 'activa' (suscripción pagada) | 'prueba' (dentro de los días gratis) | 'suspendida'
 function store_status(array $store): string {
@@ -1044,6 +1079,17 @@ function ensure_core_tables(): void {
                 created_at DATETIME NOT NULL,
                 INDEX (ticket_id)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
+            // Suscripciones a mini tiendas (estilo canal de YouTube): el usuario
+            // elige a qué tiendas quiere seguir y SOLO esas le notifican cuando
+            // publican una oferta. Única por (tienda, usuario).
+            "CREATE TABLE IF NOT EXISTS store_subscriptions (
+                id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                store_id INT UNSIGNED NOT NULL,
+                user_id INT UNSIGNED NOT NULL,
+                created_at DATETIME NOT NULL,
+                UNIQUE KEY uq_sub (store_id, user_id),
+                INDEX (user_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4",
         ];
     } else {
         // SQLite
@@ -1090,6 +1136,15 @@ function ensure_core_tables(): void {
                 created_at DATETIME NOT NULL
             )",
             "CREATE INDEX IF NOT EXISTS idx_support_replies_ticket ON support_replies(ticket_id)",
+            // Suscripciones a mini tiendas (versión SQLite)
+            "CREATE TABLE IF NOT EXISTS store_subscriptions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                store_id INTEGER NOT NULL,
+                user_id INTEGER NOT NULL,
+                created_at DATETIME NOT NULL
+            )",
+            "CREATE UNIQUE INDEX IF NOT EXISTS uq_sub_store_user ON store_subscriptions(store_id, user_id)",
+            "CREATE INDEX IF NOT EXISTS idx_sub_user ON store_subscriptions(user_id)",
         ];
     }
     foreach ($ddl as $q) {
@@ -1116,6 +1171,10 @@ function ensure_core_tables(): void {
             }
         }
     } catch (Throwable $e) {}
+
+    // Teléfono de contacto PÚBLICO de la tienda: el dueño lo pone en Mi Tienda
+    // y los compradores lo ven en la ficha de la tienda para llamarlo directo.
+    db_add_column('stores', 'contact_phone', 'VARCHAR(40) NULL');
 }
 
 /* ============================================================

@@ -20,6 +20,29 @@ $me = current_user();
 $isOwnerOrAdmin = $me && ($me['role'] === 'admin' || (int)$me['id'] === (int)$store['owner_id']);
 $visible = $status !== 'suspendida' || $isOwnerOrAdmin;
 
+// Suscribirse / dejar de seguir esta tienda (solo usuarios con sesión).
+// El dueño no puede suscribirse a su propia tienda: sus ventas ya le llegan a él.
+$isOwnStore = $me && (int)$me['id'] === (int)$store['owner_id'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $me) {
+    csrf_check();
+    if (!rate_limit('suscripcion', 30, 300)) { flash('Espera un momento antes de volver a intentarlo.', 'err'); }
+    else {
+        $accion = $_POST['accion'] ?? '';
+        if ($accion === 'suscribir' && !$isOwnStore) {
+            if (store_subscribe((int)$store['id'], (int)$me['id'])) {
+                flash('Te suscribiste a «' . $store['name'] . '»: recibirás un aviso cada vez que publique una oferta. Puedes dejar de seguirlo cuando quieras desde Mis suscripciones.', 'ok');
+            } else {
+                flash('No se pudo completar la suscripción.', 'err');
+            }
+        } elseif ($accion === 'desuscribir') {
+            store_unsubscribe((int)$store['id'], (int)$me['id']);
+            flash('Dejaste de seguir «' . $store['name'] . '». Ya no recibirás más avisos de esta tienda.', 'info');
+        }
+    }
+    redirect('tienda.php?id=' . (int)$store['id']);
+}
+$isSubscribed = $me && store_subscribed((int)$store['id'], (int)$me['id']);
+
 $page_title = $store['name'] . ' — Mini Tienda en ' . SITE_NAME;
 include __DIR__ . '/includes/header.php';
 
@@ -54,6 +77,32 @@ if ($visible) {
       <?php if (!empty($store['lat']) && !empty($store['lng'])): ?>
         <a class="badge badge-loc" href="https://www.google.com/maps/search/?api=1&query=<?= e($store['lat']) ?>,<?= e($store['lng']) ?>" target="_blank" rel="noopener"><?= icon('map-pin', 14) ?> Ver en Google Maps</a>
       <?php endif; ?>
+      <?php if (!empty($store['contact_phone'])): ?>
+        <!-- Teléfono de contacto público: el dueño lo define en Mi Tienda -->
+        <a class="badge badge-loc" href="tel:<?= e(preg_replace('/[^+0-9]/', '', (string)$store['contact_phone'])) ?>"><?= icon('phone', 13) ?> Llamar: <?= e($store['contact_phone']) ?></a>
+      <?php endif; ?>
+    </div>
+    <?php elseif (!empty($store['contact_phone'])): ?>
+    <div class="row" style="margin-top:8px">
+      <a class="badge badge-loc" href="tel:<?= e(preg_replace('/[^+0-9]/', '', (string)$store['contact_phone'])) ?>"><?= icon('phone', 13) ?> Llamar: <?= e($store['contact_phone']) ?></a>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($visible): ?>
+    <!-- Suscripción estilo canal: solo los suscritos reciben avisos de esta tienda -->
+    <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+      <?php $nSubs = store_subscribers_count((int)$store['id']); ?>
+      <?php if ($me && !$isOwnStore): ?>
+        <form method="post" style="display:inline"><?= csrf_field() ?>
+          <input type="hidden" name="accion" value="<?= $isSubscribed ? 'desuscribir' : 'suscribir' ?>">
+          <button class="btn <?= $isSubscribed ? 'btn-outline' : 'btn-yellow' ?> btn-sm" type="submit">
+            <?= $isSubscribed ? icon('check', 15) . ' Suscrito — dejar de seguir' : icon('bell', 15) . ' Suscribirse a sus ofertas' ?>
+          </button>
+        </form>
+      <?php elseif (!$me): ?>
+        <a class="btn btn-yellow btn-sm" href="login.php"><?= icon('bell', 15) ?> Suscribirse para recibir sus ofertas</a>
+      <?php endif; ?>
+      <span class="badge b-info"><?= icon('users', 13) ?> <?= $nSubs ?> suscriptor<?= $nSubs === 1 ? '' : 'es' ?></span>
     </div>
     <?php endif; ?>
   </div>

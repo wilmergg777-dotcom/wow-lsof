@@ -60,12 +60,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['eliminar_tienda'])) {
         db()->prepare('DELETE FROM media WHERE seller_id = ?')->execute([(int)$u['id']]);
     } catch (Throwable $e) {}
 
-    // 4) Reseñas y ofertas de mensajería ligadas a esta tienda
+    // 4) Reseñas, ofertas de mensajería y SUSCRIPCIONES ligadas a esta tienda
     try { db()->prepare('DELETE FROM store_reviews WHERE store_id = ?')->execute([$store['id']]); } catch (Throwable $e) {}
     try {
         db()->prepare('DELETE FROM messenger_applications WHERE offer_id IN (SELECT id FROM messenger_offers WHERE store_id = ?)')->execute([$store['id']]);
         db()->prepare('DELETE FROM messenger_offers WHERE store_id = ?')->execute([$store['id']]);
     } catch (Throwable $e) {}
+    // Los usuarios que la seguían pierden la suscripción junto con la tienda
+    try { db()->prepare('DELETE FROM store_subscriptions WHERE store_id = ?')->execute([$store['id']]); } catch (Throwable $e) {}
 
     // 5) La tienda, por completo
     db()->prepare('DELETE FROM stores WHERE id = ?')->execute([$store['id']]);

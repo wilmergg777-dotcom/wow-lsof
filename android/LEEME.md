@@ -1,8 +1,15 @@
 # Código fuente de la APK de KlikCuba
 
 WebView de la tienda: https://astroio.duckdns.org/violetero/index.php
-- versionCode 211, versionName 2.4 · minSdk 21 (Android 5.0+), targetSdk 34
+- versionCode 212, versionName 2.5 · minSdk 21 (Android 5.0+), targetSdk 34
 - Firma v1+v2+v3 con `klikcuba.keystore` (validez 100 años)
+
+## Novedades v2.5
+
+- Menú lateral: nueva opción **Mis suscripciones** (las tiendas que sigues;
+  solo esas te notifican sus ofertas, ver CAMBIOS-SUSCRIPCIONES.md).
+- El servidor ya sirve `api-notificaciones.php` (antes no existía en el
+  repositorio y los avisos push de la app no llegaban).
 
 ## Novedades v2.4 (ver CAMBIOS-APK-v2.4.md para el detalle)
 

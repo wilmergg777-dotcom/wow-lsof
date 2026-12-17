@@ -125,15 +125,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $totalTxt = implode(' + ', array_map(fn($c, $t) => number_format((float)$t, 0, ',', ' ') . ' ' . $c, array_keys($totales), $totales));
         // Ubicación legible para los avisos
         $locTxt = province_name($province) . ($municipality ? ' / ' . municipality_name($province, $municipality) : '');
-        // Avisos: comprador, vendedores implicados y administradores
+        // Avisos: comprador y DUEÑOS de las tiendas implicadas, y NADIE más.
+        // (Antes cada pedido también se les notificaba a todos los administradores:
+        // el dueño de la tienda es el único que necesita saber que le compraron.)
         notify((int)$u['id'], 'Pedido ' . $code . ' creado', 'Tu pedido (' . $totalTxt . ') quedó pendiente para entregar en ' . $locTxt . '. ' . ($metodo === 'transferencia' ? ($transferId ? 'El dueño de la tienda revisará el ID de tu transferencia y la confirmará.' : 'Transfiere a los datos del vendedor y envía el ID desde el detalle del pedido.') : 'Coordinarás el pago en efectivo al entregar.'), 'pedido.php?id=' . $orderId);
         $sellerIds = [];
         foreach ($items as $it) if (!empty($it['store_owner'])) $sellerIds[(int)$it['store_owner']] = true;
         foreach (array_keys($sellerIds) as $sid) {
             notify($sid, '¡Nueva venta en tu mini tienda!', 'Te compraron productos para el pedido ' . $code . ' con entrega en ' . $locTxt . '. Revísalo en Ventas recibidas.', 'ventas.php');
-        }
-        foreach (db()->query("SELECT id FROM users WHERE role = 'admin'")->fetchAll() as $adm) {
-            notify((int)$adm['id'], 'Nuevo pedido ' . $code, 'Compra de ' . $totalTxt . ' por ' . $metodo . ' con entrega en ' . $locTxt . '. Revisa el pedido en el panel.', 'admin/pedidos.php');
         }
         sec_log('pedido', 'Pedido ' . $code . ' (' . $totalTxt . ') ' . $metodo . ' entrega en ' . $locTxt, (int)$u['id']);
         flash('¡Pedido ' . $code . ' creado! Revisa los detalles y el pago.', 'ok');

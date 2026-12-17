@@ -118,6 +118,7 @@ function fillMunis(prov, selId, opts) {
             <a href="<?= $__up ?>ir-tienda.php"><?= icon('home', 16) ?> Ir a la tienda</a>
             <a href="<?= $__up ?>descargar-app.php"><?= icon('home', 16) ?> 📱 App Android</a>
             <a href="<?= $__up ?>pedidos.php"><?= icon('package', 16) ?> Mis Pedidos</a>
+            <a href="<?= $__up ?>suscripciones.php"><?= icon('bell', 16) ?> Mis suscripciones</a>
             <?php if ($__is_seller): ?><a href="<?= $__up ?>invertir.php"><?= icon('trending-up', 16) ?> Saldo e inversiones</a><?php endif; ?>
             <a href="<?= $__up ?>vender.php"><?= icon('store', 16) ?> Mi Mini Tienda</a>
             <a href="<?= $__up ?>mensajero-kyc.php"><?= icon('bike', 16) ?> Perfil de mensajero</a>
