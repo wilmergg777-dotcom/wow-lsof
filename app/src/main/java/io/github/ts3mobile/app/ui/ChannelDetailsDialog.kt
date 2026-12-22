@@ -30,6 +30,7 @@ import io.github.ts3mobile.protocol.ChannelDetails
 import io.github.ts3mobile.protocol.ChannelInfoResult
 import io.github.ts3mobile.protocol.ControlStatus
 import io.github.ts3mobile.protocol.Ts3Channel
+import io.github.ts3mobile.app.Compat21
 
 @Composable
 internal fun ChannelDetailsDialog(
@@ -106,7 +107,7 @@ internal fun ChannelDetailsDialog(
                         UiIcon.Copy,
                         stringResource(R.string.action_copy),
                         onClick = {
-                            context.getSystemService(ClipboardManager::class.java)
+                            Compat21.systemService(context, ClipboardManager::class.java)
                                 ?.setPrimaryClip(ClipData.newPlainText(displayName, description))
                             copied = true
                         },

@@ -46,7 +46,15 @@ internal class ProbeRecorder {
                     started = SystemClock.elapsedRealtime()
                     onStarted(started)
                     while (held.get()) {
-                        val count = recorder.read(samples, 0, samples.size, AudioRecord.READ_NON_BLOCKING)
+                        // The readMode overloads need API 23; below that fall back to the
+                        // classic blocking read (debug-only audio QA path).
+                        val count =
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                recorder.read(samples, 0, samples.size, AudioRecord.READ_NON_BLOCKING)
+                            } else {
+                                @Suppress("DEPRECATION")
+                                recorder.read(samples, 0, samples.size)
+                            }
                         check(count >= 0)
                         if (!effective && held.get() && count > 0 && !silenced(recorder)) {
                             effective = (0 until count).any { abs(samples[it].toInt()) >= 128 }

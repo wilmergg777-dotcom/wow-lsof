@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import io.github.ts3mobile.app.Compat21
 
 /** Export formatting and provider writes run away from the UI/audio threads. */
 internal class DiagnosticReportActions(
@@ -68,9 +69,7 @@ internal class DiagnosticReportActions(
                     toast(R.string.diagnostics_copy_too_large)
                     return@launch
                 }
-                activity.getSystemService(
-                    ClipboardManager::class.java,
-                ).setPrimaryClip(ClipData.newPlainText("TS3 Mobile diagnostics", text))
+                Compat21.systemService(activity, ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("TS3 Mobile diagnostics", text))
                 toast(R.string.diagnostics_copied)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error

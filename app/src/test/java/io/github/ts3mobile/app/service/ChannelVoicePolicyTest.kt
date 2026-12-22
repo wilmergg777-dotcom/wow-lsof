@@ -13,8 +13,15 @@ class ChannelVoicePolicyTest {
     private fun ownChannel(channelId: Int) =
         SessionSnapshot(ownClientId = 1, participants = listOf(Ts3Participant(1, channelId, "Fixture", false, false, false)))
 
+    // TeamSpeakX default is voice activation (VOLUME_GATE), which pauses on unexpected
+    // channel moves (see anUnexpectedIntermediateChannelRequiresConsent...). These visit-
+    // token tests are mode-agnostic, so pin PTT to keep them decoupled from the default.
     private val connected =
-        TeamSpeakServiceState(status = ConnectionStatus(ConnectionPhase.CONNECTED), snapshot = ownChannel(1))
+        TeamSpeakServiceState(
+            status = ConnectionStatus(ConnectionPhase.CONNECTED),
+            snapshot = ownChannel(1),
+            microphoneMode = MicrophoneMode.PUSH_TO_TALK,
+        )
 
     @Test fun aMissingOrInvalidLocationNeverAuthorizesCapture() {
         assertTrue(connected.canUseChannelMicrophone)

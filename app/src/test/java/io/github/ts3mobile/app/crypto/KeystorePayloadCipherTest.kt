@@ -22,6 +22,8 @@ class KeystorePayloadCipherTest {
     private class Keys(var existing: SecretKey?) : PayloadKeyAccess {
         var newDataRequests = 0
 
+        override fun delete() {}
+
         override fun findExistingKey() = existing
 
         override fun getOrCreateKeyForNewData(): SecretKey {

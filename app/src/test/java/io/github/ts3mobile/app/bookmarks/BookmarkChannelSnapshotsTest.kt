@@ -109,6 +109,7 @@ class BookmarkChannelSnapshotsTest {
     ) = BookmarkChannelSnapshot(endpoint, listOf(BookmarkChannelChoice(23, "$name (#23)")))
 
     private class TestKeys : PayloadKeyAccess {
+        override fun delete() {}
         private val key = SecretKeySpec(ByteArray(32), "AES")
         var available = true
 

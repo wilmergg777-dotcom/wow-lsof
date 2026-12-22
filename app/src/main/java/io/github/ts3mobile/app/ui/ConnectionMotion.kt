@@ -12,12 +12,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import io.github.ts3mobile.app.appearance.LocalStage
+import io.github.ts3mobile.app.Compat21
 
 private const val RevealDurationMs = 320
 private val Settle = CubicBezierEasing(.22f, 1f, .36f, 1f)
 
 @Composable
-internal fun connectionMotionEnabled(): Boolean = !LocalStage.current.reduceMotion && ValueAnimator.areAnimatorsEnabled()
+internal fun connectionMotionEnabled(): Boolean = !LocalStage.current.reduceMotion && Compat21.areAnimatorsEnabled()
 
 /** The launch overlay owns the start signal. Changing connection phase never restarts this timeline. */
 @Composable

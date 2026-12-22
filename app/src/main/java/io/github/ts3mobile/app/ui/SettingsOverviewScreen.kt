@@ -38,6 +38,7 @@ import io.github.ts3mobile.app.probe.floatingPttStyle
 import io.github.ts3mobile.app.service.TeamSpeakServiceState
 import io.github.ts3mobile.app.settings.SoundCueMode
 import io.github.ts3mobile.app.settings.SoundCueStyle
+import io.github.ts3mobile.app.Compat21
 
 @Composable
 internal fun SettingsOverviewScreen(
@@ -68,7 +69,7 @@ internal fun SettingsOverviewScreen(
     LaunchedEffect(resumeTick) { app.appLocale.refresh(context) }
 
     val notificationStatus = remember(resumeTick, context) { context.readNotificationChannelStatus() }
-    val overlayAllowed = remember(resumeTick, context) { Settings.canDrawOverlays(context) }
+    val overlayAllowed = remember(resumeTick, context) { Compat21.canDrawOverlays(context) }
     val pttStyle = remember(resumeTick, context) { context.floatingPttStyle }
 
     val selectedOutput = state.audioRouting.selectedRoute.resolveLabel(context)

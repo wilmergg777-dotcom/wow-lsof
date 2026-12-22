@@ -82,6 +82,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import java.time.Duration
 import java.time.Instant
+import androidx.core.app.ActivityCompat
 
 class MainActivity : ComponentActivity() {
     private val viewModel by viewModels<MainViewModel>()
@@ -178,7 +179,7 @@ class MainActivity : ComponentActivity() {
                 isLauncherIntent = isLauncherEntry,
                 hasDirectEntryTarget = hasDirectEntryTarget,
                 reduceMotion = reduceMotion,
-                animatorsEnabled = ValueAnimator.areAnimatorsEnabled(),
+                animatorsEnabled = Compat21.areAnimatorsEnabled(),
             )
         val useNativeSplashAnimation = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         val initialPlayLegacyIntro = initialPlayLaunchIntro && !useNativeSplashAnimation
@@ -796,7 +797,7 @@ class MainActivity : ComponentActivity() {
             permissionRefreshTick++
             return
         }
-        if (microphonePromptAttempted && !shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) {
+        if (microphonePromptAttempted && !ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.RECORD_AUDIO)) {
             openAppSettings()
             return
         }

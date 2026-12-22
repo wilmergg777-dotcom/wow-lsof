@@ -3,6 +3,8 @@ package io.github.ts3mobile.app.settings
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import io.github.ts3mobile.app.Compat21
+import android.os.Build
 
 enum class ChatImagePreviewMode(val storageKey: String) {
     ALWAYS("always"),
@@ -56,8 +58,9 @@ internal object ChatImagePreviewPreferences {
 
     internal fun isUnmeteredWifi(context: Context): Boolean =
         try {
-            val manager = context.applicationContext.getSystemService(ConnectivityManager::class.java)
-            val network = manager?.activeNetwork
+            val manager = Compat21.systemService(context.applicationContext, ConnectivityManager::class.java)
+            val network =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) manager?.activeNetwork else null
             val caps = if (network != null) manager.getNetworkCapabilities(network) else null
             caps != null &&
                 caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&

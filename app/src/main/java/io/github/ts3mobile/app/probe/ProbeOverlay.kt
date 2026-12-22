@@ -19,6 +19,7 @@ import android.view.WindowManager
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.service.MicrophoneMode
 import io.github.ts3mobile.app.settings.wrapAppLocaleContext
+import io.github.ts3mobile.app.Compat21
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -40,13 +41,13 @@ internal class ProbeOverlay(
 ) {
     private val windowContext by lazy {
         if (Build.VERSION.SDK_INT >= 30) {
-            val display = context.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
+            val display = Compat21.systemService(context, DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
             context.createDisplayContext(display).createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
         } else {
             context
         }
     }
-    private val manager by lazy { windowContext.getSystemService(WindowManager::class.java) }
+    private val manager by lazy { Compat21.systemService(windowContext, WindowManager::class.java) }
     private val preferences by lazy { FloatingPttPlacementPreferences(context.floatingPttPreferences()) }
     private var card: ProbeOverlayCard? = null
     private var layout: WindowManager.LayoutParams? = null
@@ -91,9 +92,15 @@ internal class ProbeOverlay(
     }
 
     internal fun localizedViewContext(): Context {
-        val appLocales = wrapAppLocaleContext(context).resources.configuration.locales
-        if (windowContext.resources.configuration.locales == appLocales) return windowContext
-        return windowContext.createConfigurationContext(Configuration().apply { setLocales(appLocales) })
+        val appConfig = wrapAppLocaleContext(context).resources.configuration
+        val current = windowContext.resources.configuration
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            @Suppress("DEPRECATION")
+            if (current.locale == appConfig.locale) return windowContext
+            return windowContext.createConfigurationContext(Configuration().apply { @Suppress("DEPRECATION") setLocale(appConfig.locale) })
+        }
+        if (current.locales == appConfig.locales) return windowContext
+        return windowContext.createConfigurationContext(Configuration().apply { setLocales(appConfig.locales) })
     }
 
     private fun buildLayout() =

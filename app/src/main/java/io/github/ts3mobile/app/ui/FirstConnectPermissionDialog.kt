@@ -30,6 +30,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.github.ts3mobile.app.R
+import io.github.ts3mobile.app.Compat21
+import android.os.Build
 
 internal enum class SetupPermissionStep {
     MICROPHONE,
@@ -86,9 +88,13 @@ internal object FirstConnectPermissionPrefs {
                 PackageManager.PERMISSION_GRANTED
         val background =
             backgroundExemptOverride
-                ?: context.getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(context.packageName)
+                ?: (
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                        Compat21.systemService(context, PowerManager::class.java)
+                            ?.isIgnoringBatteryOptimizations(context.packageName) == true
+                    )
                 ?: false
-        val overlay = Settings.canDrawOverlays(context)
+        val overlay = Compat21.canDrawOverlays(context)
         return FirstConnectPermissionStatus(
             microphoneGranted = mic,
             backgroundExempt = background,

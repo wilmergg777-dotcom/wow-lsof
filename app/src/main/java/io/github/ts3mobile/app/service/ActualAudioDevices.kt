@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.media.AudioManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import io.github.ts3mobile.app.Compat21
 import io.github.ts3mobile.audio.opus.ActualAudioDevice
 import io.github.ts3mobile.audio.opus.OpusAudioPlayer
 import kotlinx.coroutines.CoroutineScope
@@ -32,7 +33,8 @@ internal class AudioDeviceReadout(
     private val state: MutableStateFlow<TeamSpeakServiceState>,
     private val player: OpusAudioPlayer,
 ) : AutoCloseable {
-    private val audio = context.getSystemService(AudioManager::class.java)
+    private val audio = Compat21.systemService(context, AudioManager::class.java)
+        ?: context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private val muteChanges =
         object : BroadcastReceiver() {
             override fun onReceive(

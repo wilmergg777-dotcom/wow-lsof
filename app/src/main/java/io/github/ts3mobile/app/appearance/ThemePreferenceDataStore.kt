@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.github.ts3mobile.app.settings.resetCorruptPreferences
+import io.github.ts3mobile.app.Compat21
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -44,7 +45,7 @@ internal fun syncPlatformThemeMode(
         .putString(APPEARANCE_BOOT_THEME_KEY, mode.stored)
         .apply()
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val uiModeManager = appContext.getSystemService(UiModeManager::class.java) ?: return
+        val uiModeManager = Compat21.systemService(appContext, UiModeManager::class.java) ?: return
         val nightMode =
             when (mode) {
                 ThemeMode.LIGHT -> UiModeManager.MODE_NIGHT_NO

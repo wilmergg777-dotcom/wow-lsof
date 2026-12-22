@@ -4,9 +4,12 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.os.Build
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import io.github.ts3mobile.app.Compat21
 
 /**
  * Tracks the identity-aware state of the device's default network.
@@ -29,7 +32,7 @@ internal class DefaultNetworkMonitor(
     context: Context,
     private val onStateChanged: ((DefaultNetworkState) -> Unit)? = null,
 ) : AutoCloseable {
-    private val connectivityManager = context.getSystemService(ConnectivityManager::class.java)
+    private val connectivityManager = Compat21.systemService(context, ConnectivityManager::class.java)
     private val tracker = DefaultNetworkStateTracker()
     private val lock = Any()
 
@@ -98,7 +101,15 @@ internal class DefaultNetworkMonitor(
 
     fun start() {
         publish { seedFromCurrentNetwork() }
-        connectivityManager.registerDefaultNetworkCallback(callback)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            connectivityManager.registerDefaultNetworkCallback(callback)
+        } else {
+            // TeamSpeakX: registerDefaultNetworkCallback needs API 24. Below Android 7
+            // we register the same callback against the internet-capability request
+            // (API 21+) so voice reconnects still react to network changes.
+            val request = NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build()
+            connectivityManager.registerNetworkCallback(request, callback)
+        }
     }
 
     override fun close() {
@@ -106,6 +117,23 @@ internal class DefaultNetworkMonitor(
     }
 
     private fun seedFromCurrentNetwork(): DefaultNetworkState {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            // No Network-handle APIs on Android 5.x; derive the state from the
+            // deprecated active-network-info and report a synthetic capability.
+            val connected = connectivityManager.activeNetworkInfo?.isConnected == true
+            val key = "network-legacy"
+            return if (connected) {
+                currentNetwork = null
+                currentKey = key
+                tracker.onAvailable(key).let {
+                    tracker.onCapabilitiesChanged(key, true)
+                }
+            } else {
+                currentNetwork = null
+                currentKey = null
+                tracker.onUnavailable()
+            }
+        }
         val network = connectivityManager.activeNetwork
         if (network == null) {
             currentNetwork = null

@@ -14,6 +14,7 @@ import android.os.Looper
 import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import io.github.ts3mobile.app.Compat21
 import io.github.ts3mobile.app.MainActivity
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.floatingPttRecallIntent
@@ -28,7 +29,8 @@ internal class SessionNotifications(
     private val service: Service,
     private val onTypesApplied: (Int) -> Unit,
 ) {
-    private val manager = service.getSystemService(NotificationManager::class.java)
+    private val manager = Compat21.systemService(service, NotificationManager::class.java)
+        ?: service.getSystemService(Service.NOTIFICATION_SERVICE) as NotificationManager
     val channelId =
         SessionNotificationChannel.register(manager, wrapAppLocaleContext(service).getString(R.string.notification_channel_name))
     private val playbackActions = PlaybackNotificationActions()
@@ -55,9 +57,12 @@ internal class SessionNotifications(
             cancel = { handler.removeCallbacksAndMessages(callbackToken) },
             deliver = { manager.notify(NOTIFICATION_ID, it) },
             confirmed = { expected ->
-                manager.activeNotifications.any { posted ->
-                    posted.id == NOTIFICATION_ID && posted.notification.extras.getString(REVISION) == expected.extras.getString(REVISION)
-                }
+                // getActiveNotifications() needs API 23; on 5.x/6.x we cannot confirm the
+                // posted state, so assume delivery succeeded (delivery re-posts would loop).
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                    manager.activeNotifications.any { posted ->
+                        posted.id == NOTIFICATION_ID && posted.notification.extras.getString(REVISION) == expected.extras.getString(REVISION)
+                    }
             },
             onUndelivered = { System.err.println("TS3_NOTIFICATION: final update was not confirmed") },
         )
@@ -119,8 +124,7 @@ internal class SessionNotifications(
         if (stopped) return
         if (ready) {
             check(state.floatingPttTarget() != null && state.serverLabel != null)
-            val channel = manager.getNotificationChannel(channelId)
-            check(manager.areNotificationsEnabled() && channel != null && channel.importance != NotificationManager.IMPORTANCE_NONE)
+            check(Compat21.areNotificationsEnabled(service) && Compat21.channelDeliverable(manager, channelId))
             promote(build(state, prepared = true), includeMicrophone = true)
         } else if (state.status.phase in foregroundPhases && state.serverLabel != null) {
             pttPrepared = false
@@ -145,7 +149,7 @@ internal class SessionNotifications(
         pttPrepared = false
         playbackActions.clear()
         listeningIntent.clear()
-        service.stopForeground(Service.STOP_FOREGROUND_REMOVE)
+        Compat21.stopForeground(service, removeNotification = true)
         foregroundActive = false
     }
 

@@ -63,6 +63,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import io.github.ts3mobile.app.Compat21
+import android.os.Build
 
 internal class TeamSpeakService : Service(), ConnectionCoordinatorHost {
     override val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -112,7 +114,7 @@ internal class TeamSpeakService : Service(), ConnectionCoordinatorHost {
                     LocalMicrophoneTrialSource(capture)
                 }
             LocalMicrophoneTrial(scope, state, trial, microphoneController::isInputReleasedForTrial) {
-                checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                Compat21.selfPermissionGranted(this, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
             }
         }
     private val microphoneTrial by microphoneTrialDelegate
@@ -160,7 +162,7 @@ internal class TeamSpeakService : Service(), ConnectionCoordinatorHost {
         chatController = SessionChatController(serviceScope, history = app.chatHistory)
         sessionControls =
             SessionControlsController(serviceScope, mutableState) {
-                checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                Compat21.selfPermissionGranted(this, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
             }
         channelActions = SessionChannelActions(state)
         moderationActions = SessionModerationActions(state)
@@ -489,7 +491,10 @@ internal class TeamSpeakService : Service(), ConnectionCoordinatorHost {
 
     private fun requestQuickTileRefresh() {
         try {
-            TileService.requestListeningState(this, ComponentName(this, Ts3QuickTileService::class.java))
+            // Quick Settings tiles only exist on Android 7.0+ (API 24).
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                TileService.requestListeningState(this, ComponentName(this, Ts3QuickTileService::class.java))
+            }
         } catch (_: Exception) {
             // Tile may not be added or system service may reject refresh during teardown.
         }
@@ -715,7 +720,11 @@ internal class TeamSpeakService : Service(), ConnectionCoordinatorHost {
         val input = audioRouter.preferredInputDevice()
         captureRoutes.update(routing.selectedRouteId, input?.id)?.let { change ->
             val call = routing.selectedRoute.bluetoothCall
-            val bluetoothMedia = output?.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || routing.selectedRoute.leAudio
+            // AudioDeviceInfo needs API 23; below that the legacy platform never
+            // reports devices, so output is null and the flag falls back to leAudio.
+            val bluetoothMedia =
+                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && output?.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) ||
+                    routing.selectedRoute.leAudio
             microphoneController.setInputRoute(input, call, bluetoothMedia)
             if (!change.inputChanged && call == mutableState.value.audioRouting.selectedRoute.bluetoothCall) {
                 microphoneController.invalidateRouting()

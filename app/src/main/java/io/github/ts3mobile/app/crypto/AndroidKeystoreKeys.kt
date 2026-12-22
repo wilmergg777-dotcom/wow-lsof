@@ -8,8 +8,10 @@ import java.security.KeyStore
 import java.security.KeyStoreException
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import androidx.annotation.RequiresApi
 
 /** Alias remains a Vault-owned constant. No cache, read-time generation or unusable-alias replacement. */
+@RequiresApi(Build.VERSION_CODES.M)
 internal class AndroidKeystoreKeys(private val alias: String) : PayloadKeyAccess {
     override fun findExistingKey(): SecretKey? {
         val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -26,7 +28,7 @@ internal class AndroidKeystoreKeys(private val alias: String) : PayloadKeyAccess
         return key
     }
 
-    fun delete() {
+    override fun delete() {
         KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(alias)
     }
 

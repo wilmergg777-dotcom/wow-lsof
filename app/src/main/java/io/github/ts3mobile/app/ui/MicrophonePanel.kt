@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.appearance.LocalStage
 import io.github.ts3mobile.app.service.MicrophoneMode
+import io.github.ts3mobile.app.Compat21
 
 @Composable
 internal fun sendingColor() = if (MaterialTheme.colorScheme.background.luminance() < .5f) Color(0xFFFFBE9D) else Color(0xFF91361C)
@@ -236,7 +237,7 @@ internal fun PushToTalkButton(
         wasTransmitting = isTransmitting
     }
     if (pressed) ReleasePushToTalkEffect { change(false) }
-    val motionReduced = LocalStage.current.reduceMotion || !ValueAnimator.areAnimatorsEnabled()
+    val motionReduced = LocalStage.current.reduceMotion || !Compat21.areAnimatorsEnabled()
     val durationMs =
         when {
             motionReduced -> 0

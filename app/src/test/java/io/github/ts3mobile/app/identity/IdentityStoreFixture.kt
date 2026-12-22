@@ -23,6 +23,7 @@ internal class IdentityStoreFixture : DataStore<Preferences>, PayloadKeyAccess {
     var existing: SecretKey? = SecretKeySpec(ByteArray(32) { 7 }, "AES")
     var keyCreations = 0
     val cipher = KeystorePayloadCipher(this)
+    override fun delete() {}
     val storage get() = IdentityStore(this, cipher)
 
     override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =

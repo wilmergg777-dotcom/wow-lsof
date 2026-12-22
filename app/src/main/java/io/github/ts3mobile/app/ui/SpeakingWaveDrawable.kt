@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.sin
+import io.github.ts3mobile.app.Compat21
 
 private val WAVE_PHASES = doubleArrayOf(0.0, 1.65, 3.25, 4.7)
 private val WAVE_SPEEDS = doubleArrayOf(6.8, 9.2, 5.9, 8.1)
@@ -64,14 +65,14 @@ internal class SpeakingWaveDrawable(
         object : Runnable {
             override fun run() {
                 frameScheduled = false
-                if (!running || !isVisible || !ValueAnimator.areAnimatorsEnabled()) return
+                if (!running || !isVisible || !Compat21.areAnimatorsEnabled()) return
                 invalidateSelf()
                 scheduleNextFrame()
             }
         }
 
     private fun scheduleNextFrame() {
-        if (frameScheduled || !running || !isVisible || !ValueAnimator.areAnimatorsEnabled()) return
+        if (frameScheduled || !running || !isVisible || !Compat21.areAnimatorsEnabled()) return
         frameScheduled = true
         scheduleSelf(frameTick, SystemClock.uptimeMillis() + WAVE_FRAME_INTERVAL_MS)
     }
@@ -98,7 +99,7 @@ internal class SpeakingWaveDrawable(
         val usableWidth = (width - padX * 2f).coerceAtLeast(stroke)
         val usableHeight = (height - stroke * 1.15f).coerceAtLeast(stroke)
         val centerY = b.exactCenterY()
-        val animated = running && ValueAnimator.areAnimatorsEnabled()
+        val animated = running && Compat21.areAnimatorsEnabled()
         val elapsedMs = if (animated) SystemClock.uptimeMillis() - startUptimeMs else 0L
         val heights = speakingWaveBarHeights(elapsedMs, animated)
         val step = usableWidth / (heights.size - 1)
@@ -140,7 +141,7 @@ internal class SpeakingWaveDrawable(
         val changed = super.setVisible(visible, restart)
         if (!visible) {
             cancelScheduledFrame()
-        } else if (running && ValueAnimator.areAnimatorsEnabled()) {
+        } else if (running && Compat21.areAnimatorsEnabled()) {
             if (restart) startUptimeMs = SystemClock.uptimeMillis()
             cancelScheduledFrame()
             scheduleNextFrame()

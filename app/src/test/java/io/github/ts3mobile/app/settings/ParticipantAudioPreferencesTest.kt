@@ -244,6 +244,8 @@ class ParticipantAudioPreferencesTest {
     private class TestKeys : PayloadKeyAccess {
         private var key: SecretKey? = null
 
+        override fun delete() {}
+
         override fun findExistingKey(): SecretKey? = key
 
         override fun getOrCreateKeyForNewData(): SecretKey =

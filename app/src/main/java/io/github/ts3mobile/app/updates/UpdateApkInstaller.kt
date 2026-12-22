@@ -32,7 +32,8 @@ internal class AndroidUpdateApkInstaller(
 ) : UpdateApkInstallPort {
     private val appContext = context.applicationContext
 
-    override fun canRequestInstalls(): Boolean = appContext.packageManager.canRequestPackageInstalls()
+    override fun canRequestInstalls(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O || appContext.packageManager.canRequestPackageInstalls()
 
     override suspend fun commit(
         apkFile: File,

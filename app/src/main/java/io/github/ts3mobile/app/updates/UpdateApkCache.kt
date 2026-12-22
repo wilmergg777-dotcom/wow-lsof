@@ -12,6 +12,10 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 /** All cache access runs on IO. The mutex protects directory edits and finalized APK verification. */
+// TeamSpeakX: java.nio.file is backported to API 21+ by core library
+// desugaring (desugar_jdk_libs 2.1.2 bundles java/nio/file/*), so these
+// NewApi warnings are false positives on Android 5.x-7.x.
+@Suppress("NewApi")
 internal class UpdateApkCache(
     private val directory: File,
     private val archiveVerifier: UpdateApkArchiveVerifier,

@@ -49,6 +49,7 @@ import io.github.ts3mobile.app.ui.SettingsSection
 import io.github.ts3mobile.app.ui.UiIcon
 import io.github.ts3mobile.app.ui.connectionFieldColors
 import io.github.ts3mobile.app.ui.guideAnchor
+import io.github.ts3mobile.app.Compat21
 import io.github.ts3mobile.protocol.Ts3IdentitySummary
 import kotlinx.coroutines.launch
 
@@ -75,7 +76,7 @@ internal fun IdentityManagementScreen(
     val canExport = idle && useState == IdentityUseState.IDLE && state.snapshot?.active != null && !state.snapshot.unreadable
 
     val copyUid: (String) -> Unit = { uid ->
-        context.getSystemService(ClipboardManager::class.java)
+        Compat21.systemService(context, ClipboardManager::class.java)
             ?.setPrimaryClip(ClipData.newPlainText("TeamSpeak UID", uid))
         scope.launch { snackbar.showSnackbar(copiedLabel) }
     }

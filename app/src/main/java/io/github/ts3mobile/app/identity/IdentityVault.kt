@@ -5,7 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.datastore.preferences.preferencesDataStoreFile
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 
 internal const val IDENTITY_DATA_STORE_NAME = "ts3_identity"
@@ -19,7 +19,7 @@ class IdentityVault internal constructor(
 ) {
     constructor(context: Context) : this(
         context.identityDataStore,
-        KeystorePayloadCipher(AndroidKeystoreKeys("ts3_mobile_identity_v1")),
+        KeystorePayloadCipher(payloadKeyAccess("ts3_mobile_identity_v1")),
         { context.preferencesDataStoreFile(IDENTITY_DATA_STORE_NAME).exists() },
     )
 

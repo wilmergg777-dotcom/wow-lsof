@@ -27,6 +27,7 @@ import io.github.ts3mobile.app.appearance.AvatarStyle
 import io.github.ts3mobile.app.appearance.LocalStage
 import io.github.ts3mobile.app.appearance.StageBackground
 import java.util.Locale
+import android.os.Build
 
 @Composable
 internal fun StageArtwork(
@@ -98,9 +99,15 @@ internal fun StageScrim(
 internal fun firstAvatarGlyph(name: String): String {
     val text = name.trim()
     if (text.isEmpty()) return ""
-    val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
-    iterator.setText(text)
-    return text.substring(0, iterator.next())
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        val iterator = android.icu.text.BreakIterator.getCharacterInstance(Locale.ROOT)
+        iterator.setText(text)
+        return text.substring(0, iterator.next())
+    }
+    @Suppress("DEPRECATION")
+    val legacy = java.text.BreakIterator.getCharacterInstance(Locale.ROOT)
+    legacy.setText(text)
+    return text.substring(0, legacy.next())
 }
 
 private val warmColors =
@@ -120,7 +127,12 @@ internal fun DefaultAvatar(
 ) {
     val glyph =
         remember(name) {
-            firstAvatarGlyph(name).takeIf { it.isNotBlank() && android.graphics.Paint().hasGlyph(it) }.orEmpty()
+            firstAvatarGlyph(name)
+                .takeIf {
+                    it.isNotBlank() &&
+                        (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || android.graphics.Paint().hasGlyph(it))
+                }
+                .orEmpty()
         }
     val colors =
         if (style == AvatarStyle.WARM) {

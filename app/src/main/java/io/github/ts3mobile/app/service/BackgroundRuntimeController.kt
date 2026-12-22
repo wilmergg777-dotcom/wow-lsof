@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import io.github.ts3mobile.app.Compat21
 
 /** Android power observation and user opt-in; all leases and release rules live in the controller. */
 internal class BackgroundRuntimeController(
@@ -31,7 +32,7 @@ internal class BackgroundRuntimeController(
     private val sessionGeneration: SessionGeneration,
     private val recordEvent: (DiagnosticEventKind, Long) -> Unit,
 ) : AutoCloseable {
-    private val powerManager = context.getSystemService(PowerManager::class.java)
+    private val powerManager = Compat21.systemService(context, PowerManager::class.java)
     private val preferences = context.getSharedPreferences("background_voice", Context.MODE_PRIVATE)
     private val wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ts3-mobile:voice-session")
     private var observeJob: Job? = null
@@ -117,9 +118,11 @@ internal class BackgroundRuntimeController(
     }
 
     fun refresh() {
-        val batteryExempt = powerManager.isIgnoringBatteryOptimizations(context.packageName)
+        // Doze/battery-optimization reporting needs API 23; on Android 5.x neither exists.
+        val marshmallow = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+        val batteryExempt = marshmallow && powerManager.isIgnoringBatteryOptimizations(context.packageName)
         val powerSave = powerManager.isPowerSaveMode
-        val idle = powerManager.isDeviceIdleMode
+        val idle = marshmallow && powerManager.isDeviceIdleMode
         state.update {
             it.copy(
                 backgroundRuntime =
@@ -152,7 +155,7 @@ internal class BackgroundRuntimeController(
 
         private fun createWifiLock(context: Context): SessionWifiLock? {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
-            val manager = context.applicationContext.getSystemService(WifiManager::class.java) ?: return null
+            val manager = Compat21.systemService(context.applicationContext, WifiManager::class.java) ?: return null
             val lock =
                 try {
                     manager.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "ts3-mobile:voice-playback")

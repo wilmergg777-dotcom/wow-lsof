@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import io.github.ts3mobile.app.Compat21
 
 internal class SessionDiagnostics(
     private val context: Context,
@@ -90,7 +91,7 @@ internal class SessionDiagnostics(
         val preferences = context.getSharedPreferences("diagnostic_exit", Context.MODE_PRIVATE)
         val lastTimestamp = preferences.getLong("timestamp", 0L)
         try {
-            val manager = context.getSystemService(ActivityManager::class.java)
+            val manager = Compat21.systemService(context, ActivityManager::class.java)
             val exits = manager.getHistoricalProcessExitReasons(context.packageName, 0, 4)
             val exit = exits.firstOrNull { it.pid != Process.myPid() && it.timestamp > lastTimestamp } ?: return
             record(DiagnosticEventKind.PREVIOUS_PROCESS_EXIT, exit.reason.toLong(), exit.timestamp)

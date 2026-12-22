@@ -34,6 +34,7 @@ import io.github.ts3mobile.app.service.TeamSpeakServiceState
 import io.github.ts3mobile.protocol.ChannelAttachmentFormatter
 import io.github.ts3mobile.protocol.ChannelFiles
 import io.github.ts3mobile.protocol.TextSendOutcome
+import io.github.ts3mobile.app.Compat21
 
 @Composable
 internal fun rememberChatImageSender(
@@ -90,7 +91,7 @@ private fun ChatImageSendDialog(
     close: () -> Unit,
 ) {
     val context = LocalContext.current
-    val clipboard = context.getSystemService(ClipboardManager::class.java)
+    val clipboard = Compat21.systemService(context, ClipboardManager::class.java)
     val prepared = session.prepared
     val uploading = session.uploading
     val sending = session.sending

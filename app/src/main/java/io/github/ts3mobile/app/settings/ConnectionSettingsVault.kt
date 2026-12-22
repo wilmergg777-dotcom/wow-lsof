@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -24,7 +24,7 @@ class ConnectionSettingsVault internal constructor(
 ) {
     constructor(context: Context) : this(
         context.applicationContext.connectionSettingsDataStore,
-        KeystorePayloadCipher(AndroidKeystoreKeys("ts3_mobile_connection_settings_v1")),
+        KeystorePayloadCipher(payloadKeyAccess("ts3_mobile_connection_settings_v1")),
     )
 
     suspend fun read(): RememberedConnection? =

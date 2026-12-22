@@ -99,7 +99,9 @@ class LocalMicrophoneTrialTest {
 
     @Test fun disconnectedTrialLeavesVoiceModeUntouchedAndStopsOnConnectionChange() =
         runTest {
-            val session = MutableStateFlow(TeamSpeakServiceState())
+            // TeamSpeakX: the default is voice activation (VOLUME_GATE); the trial
+            // must leave whatever voice mode is active untouched, so pin it explicitly.
+            val session = MutableStateFlow(TeamSpeakServiceState(microphoneMode = MicrophoneMode.PUSH_TO_TALK))
             val capture = TrialSource()
             val trial = LocalMicrophoneTrial(backgroundScope, session, MicrophoneTrial(backgroundScope) { capture }, { true }) { true }
             trial.watchSession()

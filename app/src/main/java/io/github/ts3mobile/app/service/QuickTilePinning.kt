@@ -6,6 +6,7 @@ import android.content.Context
 import android.graphics.drawable.Icon
 import android.os.Build
 import io.github.ts3mobile.app.R
+import io.github.ts3mobile.app.Compat21
 
 internal enum class QuickTilePinOutcome {
     ADDED,
@@ -30,7 +31,7 @@ internal fun requestAddQuickTile(
         onResult(QuickTilePinOutcome.UNAVAILABLE)
         return
     }
-    val manager = context.getSystemService(StatusBarManager::class.java)
+    val manager = Compat21.systemService(context, StatusBarManager::class.java)
     if (manager == null) {
         onResult(QuickTilePinOutcome.UNAVAILABLE)
         return

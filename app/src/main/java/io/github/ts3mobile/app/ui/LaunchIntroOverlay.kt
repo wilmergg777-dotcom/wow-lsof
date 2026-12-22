@@ -41,6 +41,7 @@ import io.github.ts3mobile.app.appearance.LocalStage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
+import io.github.ts3mobile.app.Compat21
 
 internal object SplashExitTiming {
     const val TARGET_STROKE_MS = 480L
@@ -109,7 +110,7 @@ internal fun LaunchIntroOverlay(
     if (!visible) return
 
     val reduceMotion = LocalStage.current.reduceMotion
-    val animatorsEnabled = remember { ValueAnimator.areAnimatorsEnabled() }
+    val animatorsEnabled = remember { Compat21.areAnimatorsEnabled() }
     val strokeProgress = remember { Animatable(0f) }
     val glowAlpha = remember { Animatable(0f) }
     val glowScale = remember { Animatable(0.6f) }

@@ -2,6 +2,7 @@ package io.github.ts3mobile.audio.opus
 
 import android.content.Context
 import android.media.AudioDeviceInfo
+import android.os.Build
 import io.github.ts3mobile.protocol.sanitizedFailureTypes
 
 class AudioDeviceRouter internal constructor(
@@ -13,10 +14,10 @@ class AudioDeviceRouter internal constructor(
         this(platform, onRoutingChanged, { false })
 
     constructor(context: Context, onRoutingChanged: (AudioRoutingState) -> Unit) :
-        this(AndroidAudioRoutePlatform(context), onRoutingChanged)
+        this(platformFor(context), onRoutingChanged)
 
     constructor(context: Context, onRoutingChanged: (AudioRoutingState) -> Unit, hasProtectedPlayback: () -> Boolean) :
-        this(AndroidAudioRoutePlatform(context), onRoutingChanged, hasProtectedPlayback)
+        this(platformFor(context), onRoutingChanged, hasProtectedPlayback)
 
     private val lifecycleLock = Any()
     private var started = false
@@ -347,3 +348,8 @@ class AudioDeviceRouter internal constructor(
         fun inputTypesFor(outputType: Int): List<Int> = AudioRouteDevices.inputTypesFor(outputType)
     }
 }
+
+private fun platformFor(context: Context): AudioRoutePlatform =
+    // TeamSpeakX (Android 5.0+): device enumeration needs API 23. Below that the
+    // system default route keeps voice working without explicit device selection.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) AndroidAudioRoutePlatform(context) else LegacyAudioRoutePlatform()

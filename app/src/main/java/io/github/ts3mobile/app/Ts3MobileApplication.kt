@@ -39,6 +39,9 @@ class Ts3MobileApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // TeamSpeakX: software key fallback storage for Android 5.x (API 21-22)
+        // must be bound before any vault can be created.
+        io.github.ts3mobile.app.crypto.SoftwareKeystoreKeys.attach(filesDir)
         audioDiagnosticScope.launch {
             if (UpdateInstallerRuntime.hasCacheArtifacts(this@Ts3MobileApplication)) {
                 updateInstaller.cleanCache()

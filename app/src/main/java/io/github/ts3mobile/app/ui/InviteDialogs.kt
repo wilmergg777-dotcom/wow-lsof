@@ -40,6 +40,7 @@ import io.github.ts3mobile.app.invite.ServerInvite
 import io.github.ts3mobile.app.invite.configuration
 import io.github.ts3mobile.app.service.allowsOfflineActions
 import io.github.ts3mobile.protocol.ConnectionPhase
+import io.github.ts3mobile.app.Compat21
 
 @Composable
 internal fun ShareInviteDialog(
@@ -130,7 +131,7 @@ internal fun PasteInviteDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
                 OutlinedButton(onClick = {
-                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                    val clipboard = Compat21.systemService(context, ClipboardManager::class.java)
                     val clip = clipboard?.primaryClip
                     val clipboardText =
                         clip?.takeIf {

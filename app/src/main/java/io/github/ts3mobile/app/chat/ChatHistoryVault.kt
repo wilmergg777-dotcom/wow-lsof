@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 import io.github.ts3mobile.app.settings.resetCorruptPreferences
 import kotlinx.coroutines.CoroutineDispatcher
@@ -44,7 +44,7 @@ internal class ChatHistoryVault(
 ) : ChatHistoryStore {
     constructor(context: Context) : this(
         context.applicationContext.chatHistoryPreferences,
-        KeystorePayloadCipher(AndroidKeystoreKeys("ts3_mobile_chat_history_v1")),
+        KeystorePayloadCipher(payloadKeyAccess("ts3_mobile_chat_history_v1")),
     )
 
     override suspend fun enabled(): Boolean = withContext(dispatcher) { store.data.first()[ENABLED] == true }

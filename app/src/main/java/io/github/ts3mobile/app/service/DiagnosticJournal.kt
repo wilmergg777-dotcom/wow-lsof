@@ -66,6 +66,10 @@ internal data class DiagnosticEvent(
 )
 
 /** A small atomic, privacy-safe event journal that survives service and process recreation. */
+// TeamSpeakX: java.nio.file is backported to API 21+ by core library
+// desugaring (desugar_jdk_libs 2.1.2 bundles java/nio/file/*), so these
+// NewApi warnings are false positives on Android 5.x-7.x.
+@Suppress("NewApi")
 internal class DiagnosticJournal(
     private val file: File,
     private val clockMs: () -> Long = System::currentTimeMillis,

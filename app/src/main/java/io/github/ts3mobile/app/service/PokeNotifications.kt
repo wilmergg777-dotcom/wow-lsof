@@ -13,6 +13,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import io.github.ts3mobile.app.Compat21
 import io.github.ts3mobile.app.MainActivity
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.settings.wrapAppLocaleContext
@@ -27,8 +28,10 @@ internal class PokeNotifications(
     private val publish: (NotificationManager, Int, Notification) -> Unit = NotificationManager::notify,
     private val readNotificationVolume: (AudioManager) -> Int = { it.getStreamVolume(AudioManager.STREAM_NOTIFICATION) },
 ) {
-    private val manager = context.getSystemService(NotificationManager::class.java)
-    private val audioManager = context.getSystemService(AudioManager::class.java)
+    private val manager = Compat21.systemService(context, NotificationManager::class.java)
+        ?: context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    private val audioManager = Compat21.systemService(context, AudioManager::class.java)
+        ?: context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
     init {
         registerChannel(context)
@@ -37,6 +40,9 @@ internal class PokeNotifications(
     fun allowsCustomBackgroundFeedback(): Boolean {
         if (!permissionGranted() || !NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
         if (readNotificationVolume(audioManager) <= 0) return false
+        // Channels and DND state only exist on 8.0+/6.0+; below that the platform
+        // always plays alerts with the stream volume above.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true
         val channel = manager.getNotificationChannel(CHANNEL_ID) ?: return false
         return channel.importance >= NotificationManager.IMPORTANCE_DEFAULT && channel.sound != null &&
             manager.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL &&
@@ -47,7 +53,7 @@ internal class PokeNotifications(
     fun show(silent: Boolean = false) {
         if (!permissionGranted()) return
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
-        if (manager.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE) return
+        if (Compat21.notificationImportance(manager, CHANNEL_ID) == NotificationManager.IMPORTANCE_NONE) return
         try {
             publish(manager, NOTIFICATION_ID, build(silent))
         } catch (_: SecurityException) {
@@ -85,7 +91,8 @@ internal class PokeNotifications(
         const val NOTIFICATION_ID = 4104
 
         fun registerChannel(context: Context) {
-            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+            Compat21.systemService(context, NotificationManager::class.java)?.createNotificationChannel(
                 NotificationChannel(CHANNEL_ID, context.getString(R.string.poke_notification_channel), NotificationManager.IMPORTANCE_HIGH),
             )
         }

@@ -10,7 +10,9 @@ import io.github.ts3mobile.app.MainActivity
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.Ts3MobileApplication
 import io.github.ts3mobile.app.settings.wrapAppLocaleContext
+import androidx.annotation.RequiresApi
 
+@RequiresApi(Build.VERSION_CODES.N)
 class Ts3QuickTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()

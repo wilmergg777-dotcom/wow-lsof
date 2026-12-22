@@ -8,6 +8,10 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
 /** Small append checkpoints; compact atomically only on recovery/rotation, never per voice packet. */
+// TeamSpeakX: java.nio.file is backported to API 21+ by core library
+// desugaring (desugar_jdk_libs 2.1.2 bundles java/nio/file/*), so these
+// NewApi warnings are false positives on Android 5.x-7.x.
+@Suppress("NewApi")
 internal class AudioDiagnosticStorage(private val file: File) {
     fun read(): AudioDiagnosticArchiveState {
         if (!file.exists()) return AudioDiagnosticArchiveState()

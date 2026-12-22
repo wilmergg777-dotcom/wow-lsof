@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 import io.github.ts3mobile.app.settings.resetCorruptPreferences
 import io.github.ts3mobile.protocol.boundedText
@@ -24,7 +24,7 @@ private val Context.channelSnapshotDataStore by preferencesDataStore(
     name = "ts3_bookmark_channels",
     corruptionHandler = resetCorruptPreferences("bookmark channel cache"),
 )
-private val snapshotKeys = AndroidKeystoreKeys("ts3_mobile_bookmark_channels_v1")
+private val snapshotKeys = payloadKeyAccess("ts3_mobile_bookmark_channels_v1")
 
 internal data class BookmarkChannelEndpoint private constructor(val host: String, val port: Int) {
     override fun toString(): String = "BookmarkChannelEndpoint(<redacted>)"

@@ -9,6 +9,9 @@ internal interface PayloadKeyAccess {
     fun findKeyForDecryption(): SecretKey? = findExistingKey()
 
     fun getOrCreateKeyForNewData(): SecretKey
+
+    /** Removes the stored key material for this alias. */
+    fun delete()
 }
 
 /** Missing key is unrecoverable from a local ciphertext alone; never create one during a read. */

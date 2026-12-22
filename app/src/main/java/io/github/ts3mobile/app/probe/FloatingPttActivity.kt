@@ -35,6 +35,7 @@ import io.github.ts3mobile.app.ui.ServiceLiveMicrophoneHost
 import io.github.ts3mobile.app.ui.guideRoute
 import io.github.ts3mobile.app.ui.theme.ApplicationTheme
 import io.github.ts3mobile.app.ui.theme.applyInitialWindowTheme
+import io.github.ts3mobile.app.Compat21
 
 internal class FloatingPttActivity : ComponentActivity() {
     private var session by mutableStateOf<TeamSpeakService.SessionBinder?>(null)
@@ -191,7 +192,8 @@ internal class FloatingPttActivity : ComponentActivity() {
     }
 
     private fun refreshNotificationStatus() {
-        val manager = getSystemService(NotificationManager::class.java)
+        val manager = Compat21.systemService(this, NotificationManager::class.java)
+            ?: getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         val channelId = session?.notificationChannelId ?: SessionNotificationChannel.preferredId(manager)
         notificationBlock = manager.floatingPttNotificationBlock(channelId)
     }
@@ -205,8 +207,8 @@ internal class FloatingPttActivity : ComponentActivity() {
     }
 
     private fun refreshPermissionState() {
-        overlayAllowed = Settings.canDrawOverlays(this)
-        micPermissionGranted = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        overlayAllowed = Compat21.canDrawOverlays(this)
+        micPermissionGranted = Compat21.selfPermissionGranted(applicationContext, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         refreshNotificationStatus()
     }
 
@@ -257,11 +259,11 @@ internal class FloatingPttActivity : ComponentActivity() {
 
     private fun missingPermissions(): List<String> =
         buildList {
-            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            if (Compat21.selfPermissionGranted(applicationContext, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
                 add(Manifest.permission.RECORD_AUDIO)
             }
             if (Build.VERSION.SDK_INT >= 33 &&
-                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                Compat21.selfPermissionGranted(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             ) {
                 add(Manifest.permission.POST_NOTIFICATIONS)
             }

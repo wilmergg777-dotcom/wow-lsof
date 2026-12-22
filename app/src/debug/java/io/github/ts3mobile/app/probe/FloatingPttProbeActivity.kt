@@ -25,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.service.TeamSpeakService
+import io.github.ts3mobile.app.Compat21
 
 internal class FloatingPttProbeActivity : ComponentActivity() {
     private var lab: FloatingPttProbeService.LabBinder? = null
@@ -155,7 +156,7 @@ internal class FloatingPttProbeActivity : ComponentActivity() {
 
     private fun prepare(connectedMode: Boolean) {
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
-        if (!Settings.canDrawOverlays(this)) {
+        if (!Compat21.canDrawOverlays(this)) {
             denied(connectedMode)
             return
         }
@@ -183,11 +184,11 @@ internal class FloatingPttProbeActivity : ComponentActivity() {
 
     private fun missingPermissions(): List<String> =
         buildList {
-            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            if (Compat21.selfPermissionGranted(applicationContext, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
                 add(Manifest.permission.RECORD_AUDIO)
             }
             if (Build.VERSION.SDK_INT >= 33 &&
-                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                Compat21.selfPermissionGranted(applicationContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
             ) {
                 add(Manifest.permission.POST_NOTIFICATIONS)
             }

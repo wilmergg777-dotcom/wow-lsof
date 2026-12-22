@@ -29,6 +29,7 @@ import io.github.ts3mobile.app.Ts3MobileApplication
 import io.github.ts3mobile.app.identity.IdentityUseState
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import io.github.ts3mobile.app.Compat21
 
 internal class FloatingPttProbeService : Service() {
     private class Press(val token: Long, val down: Long) {
@@ -121,8 +122,13 @@ internal class FloatingPttProbeService : Service() {
         super.onCreate()
         application.registerActivityLifecycleCallbacks(activityVisibility)
         ContextCompat.registerReceiver(this, screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
-        val channel = NotificationChannel(CHANNEL, getString(R.string.ptt_probe_title), NotificationManager.IMPORTANCE_LOW)
-        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        val manager = Compat21.systemService(this, NotificationManager::class.java)
+            ?: getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL, getString(R.string.ptt_probe_title), NotificationManager.IMPORTANCE_LOW)
+            )
+        }
     }
 
     override fun onBind(intent: Intent): Binder = LabBinder()
@@ -157,9 +163,10 @@ internal class FloatingPttProbeService : Service() {
     }
 
     private fun canProbe(): Boolean =
-        !destroyed && Settings.canDrawOverlays(this) &&
-            checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED &&
-            !getSystemService(KeyguardManager::class.java).isKeyguardLocked &&
+        !destroyed && Compat21.canDrawOverlays(this) &&
+            Compat21.selfPermissionGranted(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED &&
+            !(Compat21.systemService(this, KeyguardManager::class.java)
+                ?: getSystemService(KEYGUARD_SERVICE) as KeyguardManager).isKeyguardLocked &&
             (application as Ts3MobileApplication).identities.gate.state.value == IdentityUseState.IDLE
 
     private fun press(): Long? {
@@ -203,7 +210,7 @@ internal class FloatingPttProbeService : Service() {
         session.disarm()
         overlay.hide()
         main.removeCallbacks(tick)
-        if (foreground) stopForeground(STOP_FOREGROUND_REMOVE)
+        if (foreground) Compat21.stopForeground(this, removeNotification = true)
         foreground = false
         if (!destroyed) stopSelf()
         ProbeJournal.event(reason)
@@ -244,7 +251,11 @@ internal class FloatingPttProbeService : Service() {
             },
             activeTone = phase == ProbePhase.SAMPLING,
         )
-        if (foreground) getSystemService(NotificationManager::class.java).notify(NOTICE, notification())
+        if (foreground) {
+            val manager = Compat21.systemService(this, NotificationManager::class.java)
+                ?: getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+            manager.notify(NOTICE, notification())
+        }
     }
 
     companion object {

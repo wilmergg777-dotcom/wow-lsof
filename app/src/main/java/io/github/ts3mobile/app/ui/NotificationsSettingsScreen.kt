@@ -34,6 +34,7 @@ import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.service.PokeNotifications
 import io.github.ts3mobile.app.service.PrivateMessageNotifications
 import io.github.ts3mobile.app.service.SessionNotificationChannel
+import io.github.ts3mobile.app.Compat21
 
 internal enum class NotificationChannelState { ENABLED, DISABLED, NOT_CREATED }
 
@@ -56,12 +57,13 @@ internal data class NotificationChannelStatus(
 }
 
 internal fun Context.readNotificationChannelStatus(): NotificationChannelStatus {
-    val manager = getSystemService(NotificationManager::class.java)
+    val manager = Compat21.systemService(this, NotificationManager::class.java)
 
-    fun channel(id: String) = notificationChannelState(manager?.getNotificationChannel(id)?.importance)
+    // Channels exist on Android 8.0+; below that every channel reports as created/enabled.
+    fun channel(id: String) = notificationChannelState(Compat21.notificationImportanceOrEnabled(manager, id))
     return NotificationChannelStatus(
-        manager?.areNotificationsEnabled() == true,
-        channel(SessionNotificationChannel.preferredId(manager)),
+        Compat21.areNotificationsEnabled(this),
+        channel(SessionNotificationChannel.preferredId(manager ?: getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)),
         channel(PrivateMessageNotifications.CHANNEL_ID),
         channel(PokeNotifications.CHANNEL_ID),
     )
@@ -118,7 +120,7 @@ internal fun NotificationChannelsSection(
             appEnabled = status.appEnabled,
             channelState = status.connection,
             onClick = {
-                val manager = context.getSystemService(NotificationManager::class.java)
+                val manager = Compat21.systemService(context, NotificationManager::class.java)
                 context.openChannelSettings(
                     manager?.let { SessionNotificationChannel.register(it, context.getString(R.string.notification_channel_name)) },
                 )
@@ -193,9 +195,12 @@ internal fun Context.openChannelSettings(channelId: String?) {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
     try {
-        val manager = getSystemService(NotificationManager::class.java)
-        val hasChannel = channelId != null && manager?.getNotificationChannel(channelId) != null
-        startActivity(if (hasChannel && manager?.areNotificationsEnabled() == true) channelIntent else fallbackIntent)
+        val manager = Compat21.systemService(this, NotificationManager::class.java)
+        val hasChannel =
+            channelId != null && manager != null && Compat21.notificationChannel(manager, channelId) != null
+        startActivity(
+            if (hasChannel && Compat21.areNotificationsEnabled(this)) channelIntent else fallbackIntent
+        )
     } catch (_: ActivityNotFoundException) {
         try {
             startActivity(fallbackIntent)

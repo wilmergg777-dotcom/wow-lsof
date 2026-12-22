@@ -46,6 +46,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
+import android.os.Build
 
 private sealed interface HistoryRead {
     data object Loading : HistoryRead
@@ -187,7 +188,14 @@ internal fun ChatHistoryBrowser(
                                     }
                                     val ordered = messages.asReversed()
                                     itemsIndexed(ordered) { index, record ->
-                                        val locale = LocalConfiguration.current.locales[0]
+                                        val configuration = LocalConfiguration.current
+                                        val locale =
+                                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                                                configuration.locales[0]
+                                            } else {
+                                                @Suppress("DEPRECATION")
+                                                configuration.locale ?: java.util.Locale.getDefault()
+                                            }
                                         val dates = remember(locale) { DateFormat.getDateInstance(DateFormat.MEDIUM, locale) }
                                         val date = dates.format(Date(record.receivedAtMs))
                                         if (index == 0 || dates.format(Date(ordered[index - 1].receivedAtMs)) != date) {

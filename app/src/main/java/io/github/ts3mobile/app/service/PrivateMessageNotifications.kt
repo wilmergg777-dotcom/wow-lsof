@@ -13,6 +13,7 @@ import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import io.github.ts3mobile.app.Compat21
 import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.settings.wrapAppLocaleContext
 
@@ -25,7 +26,8 @@ internal class PrivateMessageNotifications(
     },
     private val publish: (NotificationManager, Int, Notification) -> Unit = NotificationManager::notify,
 ) {
-    private val manager = context.getSystemService(NotificationManager::class.java)
+    private val manager = Compat21.systemService(context, NotificationManager::class.java)
+        ?: context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     private val openMessage =
         NotificationIntentSlot(
             create = { token ->
@@ -48,7 +50,7 @@ internal class PrivateMessageNotifications(
         onlyAlertOnce: Boolean,
     ): Boolean {
         if (!permissionGranted() || !NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
-        if (manager.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE) return false
+        if (Compat21.notificationImportance(manager, CHANNEL_ID) == NotificationManager.IMPORTANCE_NONE) return false
         return try {
             openMessage.publish(token) { intent -> publish(manager, NOTIFICATION_ID, build(intent, onlyAlertOnce)) }
             true
@@ -91,7 +93,8 @@ internal class PrivateMessageNotifications(
         const val NOTIFICATION_ID = 4105
 
         fun registerChannel(context: Context) {
-            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+            Compat21.systemService(context, NotificationManager::class.java)?.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_ID,
                     context.getString(R.string.private_message_notification_channel),

@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 import io.github.ts3mobile.app.crypto.MalformedLocalCipherPayload
 import io.github.ts3mobile.app.service.ParticipantAudioSettings
@@ -31,7 +31,7 @@ internal fun participantAudioPreferences(
     ParticipantAudioPreferences(
         context.applicationContext.participantAudioDataStore,
         scope,
-        KeystorePayloadCipher(AndroidKeystoreKeys("ts3_mobile_participant_audio_v1")),
+        KeystorePayloadCipher(payloadKeyAccess("ts3_mobile_participant_audio_v1")),
     )
 
 internal data class ParticipantAudioPreferenceState(

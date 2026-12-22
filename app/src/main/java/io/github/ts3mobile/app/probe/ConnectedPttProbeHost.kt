@@ -37,6 +37,7 @@ import io.github.ts3mobile.app.service.floatingPttTarget
 import io.github.ts3mobile.app.service.isRecoveringFloatingPttChannel
 import io.github.ts3mobile.app.service.needsTalkPowerToSpeak
 import io.github.ts3mobile.app.settings.wrapAppLocaleContext
+import io.github.ts3mobile.app.Compat21
 import io.github.ts3mobile.protocol.SessionSnapshot
 import kotlinx.coroutines.flow.StateFlow
 
@@ -51,10 +52,10 @@ internal class ConnectedPttProbeHost(
     private val application = owner.application
     private val context = owner.applicationContext
     private val main = Handler(Looper.getMainLooper())
-    private val keyguard = context.getSystemService(KeyguardManager::class.java)
-    private val power = context.getSystemService(PowerManager::class.java)
-    private val audio = context.getSystemService(AudioManager::class.java)
-    private val notifications = context.getSystemService(NotificationManager::class.java)
+    private val keyguard = Compat21.systemService(context, KeyguardManager::class.java)
+    private val power = Compat21.systemService(context, PowerManager::class.java)
+    private val audio = Compat21.systemService(context, AudioManager::class.java)
+    private val notifications = Compat21.systemService(context, NotificationManager::class.java)
     private val lifecycle = FloatingPttLifecycle(clockMs = SystemClock::elapsedRealtime)
     private var active: Press? = null
     private var registered = false
@@ -302,8 +303,8 @@ internal class ConnectedPttProbeHost(
         return FloatingPttEnvironment(
             interactive = power.isInteractive,
             keyguardLocked = keyguard.isKeyguardLocked,
-            overlayAllowed = Settings.canDrawOverlays(context),
-            notificationsEnabled = notifications.areNotificationsEnabled(),
+            overlayAllowed = Compat21.canDrawOverlays(context),
+            notificationsEnabled = Compat21.areNotificationsEnabled(context),
             inCallOrRinging = inCall,
             recordAudioGranted = micPermission,
             foregroundMicActive = preparation.isForegroundMicActive,

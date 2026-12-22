@@ -8,6 +8,7 @@ import android.os.LocaleList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
+import io.github.ts3mobile.app.Compat21
 
 internal enum class AppLanguage(
     val stored: String,
@@ -45,7 +46,7 @@ internal fun readStoredAppLanguage(context: Context): AppLanguage {
 
 internal fun readCurrentAppLanguage(context: Context): AppLanguage {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        val manager = context.getSystemService(LocaleManager::class.java)
+        val manager = Compat21.systemService(context, LocaleManager::class.java)
         if (manager != null) {
             val locales = runCatching { manager.applicationLocales }.getOrNull()
             val primaryTag = locales?.takeIf { !it.isEmpty }?.get(0)?.toLanguageTag()
@@ -65,7 +66,12 @@ internal fun wrapAppLocaleContext(base: Context): Context {
     val tag = selected.languageTag ?: return base
     val locale = Locale.forLanguageTag(tag)
     val config = Configuration(base.resources.configuration)
-    config.setLocales(LocaleList(locale))
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        config.setLocales(LocaleList(locale))
+    } else {
+        @Suppress("DEPRECATION")
+        config.locale = locale
+    }
     return base.createConfigurationContext(config)
 }
 
@@ -90,7 +96,7 @@ internal class AppLocaleController(initial: AppLanguage) {
         persistStoredLanguage(appContext, target, synchronous = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
         mutableLanguage.value = target
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val manager = appContext.getSystemService(LocaleManager::class.java)
+            val manager = Compat21.systemService(appContext, LocaleManager::class.java)
             if (manager != null) {
                 val locales =
                     if (target.languageTag == null) {

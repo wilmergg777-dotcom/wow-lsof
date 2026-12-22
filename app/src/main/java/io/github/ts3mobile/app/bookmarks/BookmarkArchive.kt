@@ -7,6 +7,7 @@ import io.github.ts3mobile.app.crypto.MissingLocalCipherKey
 import io.github.ts3mobile.app.crypto.UnusableLocalCipherKey
 import java.io.IOException
 import javax.crypto.BadPaddingException
+import android.os.Build
 
 internal fun <T> decodeBookmarkArchive(
     payload: String,
@@ -21,9 +22,16 @@ internal fun <T> decodeBookmarkArchive(
         } catch (error: Exception) {
             when (error) {
                 is MalformedLocalCipherPayload, is MissingLocalCipherKey, is UnusableLocalCipherKey,
-                is KeyPermanentlyInvalidatedException, is BadPaddingException,
+                is BadPaddingException,
                 -> throw UnreadableBookmarkArchive(error)
-                else -> throw error
+                // KeyPermanentlyInvalidatedException exists only on API 23+; below that
+                // the class cannot be instantiated, so the guarded check is dead there.
+                else ->
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && error is KeyPermanentlyInvalidatedException) {
+                        throw UnreadableBookmarkArchive(error)
+                    } else {
+                        throw error
+                    }
             }
         }
     return try {

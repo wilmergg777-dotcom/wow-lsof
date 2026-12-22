@@ -33,6 +33,7 @@ import io.github.ts3mobile.app.R
 import io.github.ts3mobile.app.ui.SettingsSection
 import io.github.ts3mobile.app.ui.UiIcon
 import java.util.Locale
+import android.os.Build
 
 @Composable
 internal fun ReleaseNotesPreview(
@@ -119,7 +120,14 @@ internal fun ReleaseNotesReader(
 
 @Composable
 private fun isChineseLocale(): Boolean {
-    val locales = LocalConfiguration.current.locales
-    val primary = if (locales.isEmpty) Locale.getDefault() else locales[0]
+    val configuration = LocalConfiguration.current
+    val primary =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            val locales = configuration.locales
+            if (locales.isEmpty) Locale.getDefault() else locales[0]
+        } else {
+            @Suppress("DEPRECATION")
+            configuration.locale ?: Locale.getDefault()
+        }
     return primary?.language.equals("zh", ignoreCase = true)
 }

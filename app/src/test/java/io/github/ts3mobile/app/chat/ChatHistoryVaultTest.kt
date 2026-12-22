@@ -159,6 +159,7 @@ class ChatHistoryVaultTest {
     }
 
     private class FixtureKeys : PayloadKeyAccess {
+        override fun delete() {}
         private var key: SecretKey? = null
         var generated = 0
             private set

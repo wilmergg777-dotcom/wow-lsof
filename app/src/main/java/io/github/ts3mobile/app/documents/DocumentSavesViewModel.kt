@@ -9,6 +9,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import java.io.File
 
+// TeamSpeakX: java.nio.file is backported to API 21+ by core library
+// desugaring (desugar_jdk_libs 2.1.2 bundles java/nio/file/*), so these
+// NewApi warnings are false positives on Android 5.x-7.x.
+@Suppress("NewApi")
 internal class DocumentSavesViewModel(application: Application) : AndroidViewModel(application) {
     val downloadDirectory: File = application.cacheDir.resolve("verified-document-staging")
     private val diagnosticsDirectory = application.noBackupFilesDir.resolve("diagnostic-exports")

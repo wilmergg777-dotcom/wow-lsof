@@ -49,6 +49,10 @@ private const val MAX_INLINE_SOURCE_EDGE_PX = 16_384
  * `ts3file://` chat image previews. Never fetches external URLs and always removes
  * staged temporary files immediately after decoding.
  */
+// TeamSpeakX: java.nio.file is backported to API 21+ by core library
+// desugaring (desugar_jdk_libs 2.1.2 bundles java/nio/file/*), so these
+// NewApi warnings are false positives on Android 5.x-7.x.
+@Suppress("NewApi")
 internal class ChatInlineImageScope(
     private val scope: CoroutineScope,
     private val cacheDirectory: File,

@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 import io.github.ts3mobile.app.settings.ConfirmedPreferencesReset
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 private val bookmarkReset = ConfirmedPreferencesReset("bookmarks")
-private val bookmarkKeys = AndroidKeystoreKeys("ts3_mobile_bookmarks_v1")
+private val bookmarkKeys = payloadKeyAccess("ts3_mobile_bookmarks_v1")
 private val Context.bookmarksDataStore by preferencesDataStore(name = "ts3_bookmarks", corruptionHandler = bookmarkReset.handler)
 
 /** One independent ciphertext snapshot. Failed decryption never overwrites the file. */

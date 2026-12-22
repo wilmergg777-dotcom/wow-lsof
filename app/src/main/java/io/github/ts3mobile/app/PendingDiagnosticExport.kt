@@ -8,6 +8,10 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
 /** One bounded, already-redacted report survives the document picker's Activity/process recreation. */
+// TeamSpeakX: java.nio.file is backported to API 21+ by core library
+// desugaring (desugar_jdk_libs 2.1.2 bundles java/nio/file/*), so these
+// NewApi warnings are false positives on Android 5.x-7.x.
+@Suppress("NewApi")
 internal class PendingDiagnosticExport(private val file: File) {
     private val temporary get() = File(file.parentFile, "${file.name}.tmp")
 

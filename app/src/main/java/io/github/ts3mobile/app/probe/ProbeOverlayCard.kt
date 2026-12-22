@@ -19,6 +19,7 @@ import io.github.ts3mobile.app.service.MicrophoneMode
 import io.github.ts3mobile.app.ui.SpeakingWaveDrawable
 import io.github.ts3mobile.app.ui.theme.tailSyncColors
 import kotlin.math.roundToInt
+import android.os.Build
 
 internal data class ProbeOverlayDetails(
     val title: String,
@@ -77,7 +78,7 @@ internal class ProbeOverlayCard(
                 importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
                 setPadding(dp(11), dp(11), dp(11), dp(11))
                 contentDescription = context.getText(R.string.notification_mute_playback)
-                tooltipText = contentDescription
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) tooltipText = contentDescription
                 setOnClickListener { if (isEnabled) toggle() }
             }
         }
@@ -271,7 +272,7 @@ internal class ProbeOverlayCard(
                 else -> R.string.notification_mute_playback
             }
         button.contentDescription = context.getText(label)
-        button.tooltipText = button.contentDescription
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) button.tooltipText = button.contentDescription
     }
 
     private fun makeFooter(stop: () -> Unit) =
@@ -284,7 +285,7 @@ internal class ProbeOverlayCard(
                     importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
                     setPadding(dp(13), dp(13), dp(13), dp(13))
                     contentDescription = context.getText(R.string.ptt_overlay_close)
-                    tooltipText = contentDescription
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) tooltipText = contentDescription
                     setOnClickListener { stop() }
                 },
                 LayoutParams(dp(44), LayoutParams.MATCH_PARENT),

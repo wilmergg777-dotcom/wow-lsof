@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.github.ts3mobile.app.crypto.AndroidKeystoreKeys
+import io.github.ts3mobile.app.crypto.payloadKeyAccess
 import io.github.ts3mobile.app.crypto.KeystorePayloadCipher
 import io.github.ts3mobile.protocol.InvalidIdentityMaterial
 import io.github.ts3mobile.protocol.Ts3IdentityCodec
@@ -50,7 +50,7 @@ internal class IdentityProfileStore(
 ) {
     constructor(context: Context) : this(
         context.applicationContext.identityProfilesDataStore,
-        KeystorePayloadCipher(AndroidKeystoreKeys(IDENTITY_PROFILES_KEY_ALIAS)),
+        KeystorePayloadCipher(payloadKeyAccess(IDENTITY_PROFILES_KEY_ALIAS)),
     )
 
     suspend fun listSummaries(): List<IdentityProfileSummary> = decodeAll(store.data.first()[PAYLOAD]).map(StoredIdentityProfile::toSummary)
