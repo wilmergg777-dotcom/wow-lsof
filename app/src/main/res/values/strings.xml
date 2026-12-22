@@ -114,7 +114,7 @@
     <string name="playback_failed">Audio playback stopped. Try changing the audio output or reconnecting.</string>
     <string name="action_more">More options</string>
     <string name="connection_memory_failed">Could not save or restore connection details securely. Re-enter them if needed; connection is still available.</string>
-    <string name="app_name" translatable="false">TS3 Mobile</string>
+    <string name="app_name" translatable="false">TeamSpeakX</string>
 
     <!-- Foreground service notification -->
     <string name="notification_channel_name">TeamSpeak connection</string>

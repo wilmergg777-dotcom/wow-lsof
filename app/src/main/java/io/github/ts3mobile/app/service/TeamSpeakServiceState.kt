@@ -18,7 +18,9 @@ data class TeamSpeakServiceState(
     val playbackMuted: Boolean = false,
     val playbackStatus: PlaybackStatus = PlaybackStatus.STOPPED,
     val participantAudioSettings: Map<String, ParticipantAudioSettings> = emptyMap(),
-    val microphoneMode: MicrophoneMode = MicrophoneMode.PUSH_TO_TALK,
+    // TeamSpeakX: voice activation on by default (like TS3's default). Push-to-talk
+    // remains selectable from Settings > Microphone > Mode.
+    val microphoneMode: MicrophoneMode = MicrophoneMode.VOLUME_GATE,
     val presence: PresenceSyncState = PresenceSyncState(),
     val isTransmitting: Boolean = false,
     val isCapturing: Boolean = false,

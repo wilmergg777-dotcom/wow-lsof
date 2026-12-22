@@ -16,7 +16,7 @@ android {
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 21
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resValue("bool", "bluetooth_standard_output_experiment", bluetoothStandardOutputExperiment.toString())
         resValue("bool", "dynamic_speech_playout_experiment", "false")

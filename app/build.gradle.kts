@@ -13,11 +13,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.ts3mobile.app"
-        minSdk = 26
+        applicationId = "com.teamspeakx.app"
+        minSdk = 21
         targetSdk = 35
-        versionCode = 20
-        versionName = "1.5.0"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -58,6 +58,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
@@ -102,6 +103,8 @@ configurations.all {
 dependencies {
     implementation(project(":ts3-protocol"))
     implementation(project(":audio-opus"))
+
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.2")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
