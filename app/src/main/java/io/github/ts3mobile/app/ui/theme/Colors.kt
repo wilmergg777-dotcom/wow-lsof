@@ -4,7 +4,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// Warm paper and terracotta, following TailSync's Canvas palette. No dynamic colors.
+// TeamSpeakX dark modern palette: near-black stage, teal action accent, blue links.
 internal fun tailSyncColors(dark: Boolean) = if (dark) DarkColors else LightColors
 
 private val LightColors =
@@ -32,22 +32,22 @@ private val LightColors =
 
 private val DarkColors =
     darkColorScheme(
-        primary = Color(0xFFF19B74), onPrimary = Color(0xFF291B15),
-        primaryContainer = Color(0xFF473327), onPrimaryContainer = Color(0xFFF2AB8A),
-        secondary = Color(0xFFBFB3A8), onSecondary = Color(0xFF221F1C),
-        secondaryContainer = Color(0xFF413A32), onSecondaryContainer = Color(0xFFEEE4D0),
-        tertiary = Color(0xFFE2A26C), onTertiary = Color(0xFF38230E),
-        tertiaryContainer = Color(0xFF493423), onTertiaryContainer = Color(0xFFEFC093),
-        background = Color(0xFF221F1C), onBackground = Color(0xFFF5EFE7),
-        surface = Color(0xFF2B2723), onSurface = Color(0xFFF5EFE7),
-        surfaceVariant = Color(0xFF413A32), onSurfaceVariant = Color(0xFFBFB3A8),
-        surfaceDim = Color(0xFF221F1C), surfaceBright = Color(0xFF443C30),
-        surfaceContainerLowest = Color(0xFF17140F), surfaceContainerLow = Color(0xFF242019),
-        surfaceContainer = Color(0xFF2C261D), surfaceContainerHigh = Color(0xFF352E23),
-        surfaceContainerHighest = Color(0xFF403729),
-        inverseSurface = Color(0xFFF5EFE7), inverseOnSurface = Color(0xFF413A32), inversePrimary = Color(0xFFA84023),
-        outline = Color(0xFF9D937F), outlineVariant = Color(0xFF50463B),
+        primary = Color(0xFF00B8D4), onPrimary = Color(0xFF04252B),
+        primaryContainer = Color(0xFF0E3A44), onPrimaryContainer = Color(0xFF7EE7F7),
+        secondary = Color(0xFF5B9BD5), onSecondary = Color(0xFF0B1B2B),
+        secondaryContainer = Color(0xFF1D3550), onSecondaryContainer = Color(0xFFBDD7F2),
+        tertiary = Color(0xFF22C55E), onTertiary = Color(0xFF052E14),
+        tertiaryContainer = Color(0xFF14532D), onTertiaryContainer = Color(0xFF8FF0B0),
+        background = Color(0xFF0B0C0E), onBackground = Color(0xFFE6E8EB),
+        surface = Color(0xFF14161A), onSurface = Color(0xFFE6E8EB),
+        surfaceVariant = Color(0xFF1E2228), onSurfaceVariant = Color(0xFF9BA3AE),
+        surfaceDim = Color(0xFF0B0C0E), surfaceBright = Color(0xFF2A2E35),
+        surfaceContainerLowest = Color(0xFF08090B), surfaceContainerLow = Color(0xFF101215),
+        surfaceContainer = Color(0xFF14161A), surfaceContainerHigh = Color(0xFF1B1E23),
+        surfaceContainerHighest = Color(0xFF22262C),
+        inverseSurface = Color(0xFFE6E8EB), inverseOnSurface = Color(0xFF14161A), inversePrimary = Color(0xFF00849B),
+        outline = Color(0xFF5A6470), outlineVariant = Color(0xFF2A2E35),
         surfaceTint = Color.Transparent,
-        error = Color(0xFFFFAAA3), onError = Color(0xFF3E1710),
-        errorContainer = Color(0xFF4C2B23), onErrorContainer = Color(0xFFF6B0A1),
+        error = Color(0xFFE53935), onError = Color(0xFF2B0B0A),
+        errorContainer = Color(0xFF4C1A18), onErrorContainer = Color(0xFFFFB4AB),
     )

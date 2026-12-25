@@ -12,7 +12,7 @@ internal enum class ThemeMode(val stored: String) {
 internal enum class ThemePreferenceStatus { LOADING, SAVING, SAVED, READ_FAILED, WRITE_FAILED }
 
 internal data class ThemePreferenceState(
-    val mode: ThemeMode = ThemeMode.LIGHT,
+    val mode: ThemeMode = ThemeMode.DARK,
     val status: ThemePreferenceStatus = ThemePreferenceStatus.LOADING,
 ) {
     val busy: Boolean get() = status == ThemePreferenceStatus.LOADING || status == ThemePreferenceStatus.SAVING

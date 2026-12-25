@@ -31,7 +31,7 @@ internal fun readCachedThemeMode(context: Context): ThemeMode {
         context.applicationContext
             .getSharedPreferences(APPEARANCE_BOOT_PREFS, Context.MODE_PRIVATE)
             .getString(APPEARANCE_BOOT_THEME_KEY, null)
-    return ThemeMode.entries.firstOrNull { it.stored == stored } ?: ThemeMode.LIGHT
+    return ThemeMode.entries.firstOrNull { it.stored == stored } ?: ThemeMode.DARK
 }
 
 internal fun syncPlatformThemeMode(
@@ -76,10 +76,10 @@ internal class ThemePreferenceDataStore(private val store: DataStore<Preferences
     private fun decode(preferences: Preferences): ThemeMode {
         if (preferences[version] == null) {
             require(preferences.asMap().isEmpty()) { "Missing appearance version" }
-            return ThemeMode.LIGHT
+            return ThemeMode.DARK
         }
         require(preferences[version] == 1) { "Unsupported appearance version" }
-        val value = preferences[theme] ?: return ThemeMode.LIGHT
+        val value = preferences[theme] ?: return ThemeMode.DARK
         return requireNotNull(ThemeMode.entries.firstOrNull { it.stored == value }) { "Unsupported appearance mode" }
     }
 

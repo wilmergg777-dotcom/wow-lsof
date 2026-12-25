@@ -22,14 +22,14 @@ import java.io.File
 class ThemePreferenceDataStoreTest {
     @get:Rule val folder = TemporaryFolder()
 
-    @Test fun emptyStoreUsesLightAndEveryModeSurvivesReconstruction() =
+    @Test fun emptyStoreUsesDarkAndEveryModeSurvivesReconstruction() =
         runBlocking {
             val file = File(folder.root, "appearance.preferences_pb")
             for (mode in ThemeMode.entries) {
                 var scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
                 try {
                     var store = ThemePreferenceDataStore(PreferenceDataStoreFactory.create(scope = scope) { file })
-                    if (!file.exists()) assertEquals(ThemeMode.LIGHT, store.read())
+                    if (!file.exists()) assertEquals(ThemeMode.DARK, store.read())
                     store.write(mode)
                     scope.coroutineContext.job.cancelAndJoin()
                     scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
