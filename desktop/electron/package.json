@@ -1,0 +1,9 @@
+{
+  "name": "teamspeakx",
+  "productName": "TeamSpeakX",
+  "version": "1.0.0",
+  "description": "TeamSpeakX para Windows - cliente TeamSpeak moderno",
+  "main": "main.js",
+  "author": "TeamSpeakX",
+  "license": "Apache-2.0"
+}

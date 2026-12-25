@@ -50,4 +50,5 @@ rootProject.name = "Ts3Mobile"
 include(":app")
 include(":ts3-protocol")
 include(":audio-opus")
+include(":desktop")
 
